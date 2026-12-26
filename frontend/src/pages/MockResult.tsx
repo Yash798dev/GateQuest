@@ -357,6 +357,7 @@ export default function MockResult() {
                           <QuestionRenderer question={row.question} readOnly showBookmark={false} />
                         </div>
                         <SolutionPanel
+                          questionId={row.questionId}
                           correctAnswers={row.solution.correctAnswers}
                           acceptedAnswers={row.solution.acceptedAnswers}
                           mta={row.solution.mta}

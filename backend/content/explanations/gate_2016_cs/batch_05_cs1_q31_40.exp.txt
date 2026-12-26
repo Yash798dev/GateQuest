@@ -1,0 +1,299 @@
+# GATE 2016, paper CS-1 (session 1) - Computer Science Q31-40.
+
+=== 2016 | CS-1 | 1 | CS-1 | 31
+status: verified
+derived: 456
+@@ concept | Concept: DMA data transfer in blocks
+A **DMA controller** moves data between an I/O device and memory without the CPU. It first takes control of the system bus (**cycle stealing / burst**), transfers up to as many bytes as its **data count register** allows, then releases the bus. For a bigger transfer, the CPU (or the controller) programs the next block, and the controller must **acquire the bus again**.
+The data count register of $r$ bits can hold counts up to $2^r$ (it counts the number of bytes to move when memory is byte addressable).
+@@ understanding | Understanding the question
+The count register is 16 bits, so one bus acquisition transfers at most $2^{16}$ bytes $= 64$ KB. The file is $29{,}154$ KB. The minimum number of bus acquisitions is the number of 64 KB blocks needed.
+@@ solution | Step-by-step solution
+1. Bytes per acquisition $= 2^{16} = 65{,}536$ bytes $= 64$ KB.
+2. File size $= 29{,}154 \times 1024$ bytes.
+3. Number of acquisitions $= \lceil 29{,}154 \text{ KB} / 64 \text{ KB} \rceil = \lceil 455.53 \rceil = 456$.
+4. 455 full transfers move $455 \times 64 = 29{,}120$ KB; the last (456th) moves the remaining $34$ KB.
+@@ final | Final answer
+**456.**
+@@ mistakes | Common mistakes
+Using $29{,}154/64 = 455.5$ and rounding down to 455 (the leftover 34 KB still needs one more acquisition), or using 16 KB blocks.
+@@ takeaways | GATE takeaway
+Number of DMA bus grants $= \lceil \text{total bytes} / 2^{\text{count register bits}} \rceil$ (for byte-addressable memory).
+
+=== 2016 | CS-1 | 1 | CS-1 | 32
+status: verified
+derived: 33.33
+@@ concept | Concept: pipeline clock period and throughput
+In a synchronous pipeline all stages advance together, so the **clock period is set by the slowest stage**: $T_{clk} = \max(\text{stage delays})$. In steady state one instruction completes per clock, so throughput $= 1/T_{clk}$.
+@@ understanding | Understanding the question
+Original stage delays: 800, 500, 400, 300 ps. The 800 ps stage is replaced by two stages (600 ps and 350 ps). We compare the throughput before and after, as a percentage increase.
+@@ solution | Step-by-step solution
+1. Before: $T_{clk} = \max(800, 500, 400, 300) = 800$ ps, so throughput $= 1/800$ per ps.
+2. After: the stages are $600, 350, 500, 400, 300$; $T_{clk} = 600$ ps, throughput $= 1/600$ per ps.
+3. Ratio $= \dfrac{1/600}{1/800} = \dfrac{800}{600} = 1.3333$.
+4. Increase $= (1.3333 - 1) \times 100 \approx 33.33\%$.
+
+| Design | Stages (ps) | Clock (ps) | Throughput |
+|---|---|---|---|
+| Original | 800, 500, 400, 300 | 800 | 1/800 |
+| Modified | 600, 350, 500, 400, 300 | 600 | 1/600 |
+@@ final | Final answer
+**33.33 percent** (accepted range 33 to 34).
+@@ mistakes | Common mistakes
+Splitting the slow stage helps only until another stage becomes the bottleneck: here 600 is now slowest, so the 350 ps stage adds latency without further speed-up. Also, throughput gain is a ratio of clock rates, not of delays subtracted.
+@@ takeaways | GATE takeaway
+Throughput increase $= \dfrac{T_{old}}{T_{new}} - 1$, with $T = $ slowest stage delay (latch overhead ignored unless given).
+
+=== 2016 | CS-1 | 1 | CS-1 | 33
+status: verified
+derived: B
+@@ concept | Concept: carry-lookahead adder (CLA)
+A **ripple-carry adder** passes the carry from bit to bit, so its delay is $\Theta(n)$. A **carry-lookahead adder** computes every carry directly from *generate* $G_i = a_i b_i$ and *propagate* $P_i = a_i \oplus b_i$ signals:
+$$c_{i+1} = G_i + P_i c_i = G_i + P_iG_{i-1} + P_iP_{i-1}G_{i-2} + \cdots$$
+With unlimited fan-in this takes constant depth, but gates are limited to fan-in 2 here.
+@@ understanding | Understanding the question
+How does the addition time scale with $n$ if every gate has fan-in at most two?
+@@ solution | Step-by-step solution
+1. The carry out of the whole word depends on **all $n$** pairs $(G_i, P_i)$, so it needs a combination of $n$ inputs.
+2. With 2-input gates, combining $n$ signals requires a tree of depth $\lceil \log_2 n \rceil$. This is done with a **parallel-prefix (tree) structure** over the pairs $(G, P)$ using the associative operator $(G, P)\circ(G', P') = (G + PG', PP')$.
+3. Computing $G_i, P_i$ takes constant time, and the final sum bits take constant time more.
+4. Total depth $= \Theta(\log n)$. This is also a lower bound, because the last carry depends on all $n$ inputs.
+@@ final | Final answer
+**Option B - $\Theta(\log n)$.**
+@@ option A | incorrect
+$\Theta(1)$ would need gates of unbounded fan-in. With fan-in 2, an output depending on $n$ inputs needs depth at least $\log_2 n$.
+@@ option B | correct
+A prefix tree of 2-input gates combines $n$ bits in $\lceil\log_2 n\rceil$ levels, and that is optimal.
+@@ option C | incorrect
+$\sqrt n$ arises in some carry-skip block designs, but the standard lookahead structure with a tree is better than that.
+@@ option D | incorrect
+$\Theta(n)$ is the delay of a ripple-carry adder, which is exactly what lookahead is meant to improve.
+@@ takeaways | GATE takeaway
+Ripple carry: $\Theta(n)$. Carry lookahead with fan-in 2 (tree): $\Theta(\log n)$. Any function of $n$ inputs needs depth $\Omega(\log n)$ with fan-in 2.
+
+=== 2016 | CS-1 | 1 | CS-1 | 34
+status: verified
+derived: D
+@@ concept | Concept: loop invariant for the two-pointer maximum search
+A **loop invariant** is a statement that holds before and after every iteration. Here the invariant is: *the maximum of the array lies somewhere in $p[a..b]$*. Each iteration shrinks the range without discarding the maximum, and the loop must stop exactly when the range has a single element.
+@@ understanding | Understanding the question
+`a = 0`, `b = n-1`; inside the loop, `if (p[a] <= p[b]) a++; else b--;`. After the loop `p[a]` is returned as the maximum. Which loop condition makes this correct?
+@@ solution | Step-by-step solution
+1. If $p[a] \le p[b]$, then $p[a]$ cannot be the unique maximum of $p[a..b]$ unless it equals $p[b]$; moving $a$ right discards a value that is not larger than $p[b]$, so the invariant holds.
+2. Otherwise $p[b] < p[a]$, and moving $b$ left discards a smaller value.
+3. The range shrinks by one each time. When $a = b$ exactly one element remains - the maximum. The loop must therefore run **while $a \ne b$**.
+4. Trace for $p = [3, 9, 4]$: $(a,b)=(0,2)$: $3 \le 4 \Rightarrow a=1$; $(1,2)$: $9 > 4 \Rightarrow b=1$; $a = b$ stop; return $p[1] = 9$. ✔
+
+Why other conditions fail:
+- `a != n`: $a$ can move to $b$ and beyond; $p[a]$ may then read outside the array.
+- `b != 0`: when $a = b > 0$ the loop continues and increments $a$ past $b$.
+- `b > a+1`: stops with two elements left; for $p=[1,2]$ it never runs and returns $p[0]=1$, which is wrong.
+@@ final | Final answer
+**Option D** - `b != a`.
+@@ option A | incorrect
+`a != n` only stops when $a$ reaches $n$, which is outside the array (the last valid index is $n-1$), so reads beyond the array can occur.
+@@ option B | incorrect
+`b != 0` does not stop when $a = b$; for $p = [1,2]$ the loop would keep going and push $a$ to 2, reading out of bounds.
+@@ option C | incorrect
+It leaves the loop while two candidates remain. For $p = [1, 2]$ the loop is skipped and the function returns $p[0] = 1$, but the maximum is 2.
+@@ option D | correct
+The loop ends exactly when one element remains, which the invariant guarantees to be the maximum.
+@@ takeaways | GATE takeaway
+For shrinking-window loops, find the invariant, then choose the condition that stops at a single remaining candidate.
+
+=== 2016 | CS-1 | 1 | CS-1 | 35
+status: verified
+derived: A
+@@ concept | Concept: static variables and recursion
+A `static` local variable is created and initialised **once** and keeps its value across all calls (including recursive ones). All recursive invocations therefore share the single `d`, whereas the parameter `n` is a separate copy in each call frame.
+@@ understanding | Understanding the question
+`count(3)` prints `n`, then `d`, increments `d`, recurses while `n > 1`, and after returning prints `d` again. We trace carefully.
+@@ solution | Step-by-step solution
+Starting with `d = 1`:
+
+| Call | prints n | prints d (before ++) | d after ++ | recurse? | prints d (after return) |
+|---|---|---|---|---|---|
+| count(3) | 3 | 1 | 2 | yes | **4** (last) |
+| count(2) | 2 | 2 | 3 | yes | **4** |
+| count(1) | 1 | 3 | 4 | no | **4** |
+
+Order of output: `3 1` (call 3), `2 2` (call 2), `1 3` (call 1), then call 1 ends printing `4`, call 2 prints `4`, call 3 prints `4`.
+
+Output: `3 1 2 2 1 3 4 4 4`.
+@@ final | Final answer
+**Option A** - 3 1 2 2 1 3 4 4 4.
+@@ option A | correct
+Matches the trace: the three "unwinding" prints all see the final value $d = 4$ because the static variable is shared.
+@@ option B | incorrect
+It shows `d` restarting at 1 in each call, as if `d` were a normal local variable. A static variable is initialised only once.
+@@ option C | incorrect
+It stops after one `4`, missing the other two prints that happen when the two outer calls resume.
+@@ option D | incorrect
+It treats `d` as non-static (value 1 each time) and also has too few outputs.
+@@ takeaways | GATE takeaway
+Static variable: one copy, initialised once, shared across recursion. Prints after the recursive call run in reverse order and see the final shared value.
+
+=== 2016 | CS-1 | 1 | CS-1 | 36
+status: review
+derived: D
+note: The dataset's pseudo-code lost a local declaration. In the original paper, procedure m reads "int a = 1;" (a local variable). As printed here ("a = 1;") a is the global variable and the program prints 0, 0, which matches no option. The answer D (4, 4) is correct for the original code; please confirm the code against the paper.
+@@ concept | Concept: dynamic scoping and call by reference
+- **Pass by reference:** the parameter is an *alias* of the caller's variable; assigning to the parameter changes the caller's variable.
+- **Dynamic scoping:** a free (non-local) name is resolved using the **call chain at run time** (the most recently called procedure that declares it), not the place where the function is written.
+@@ understanding | Understanding the question
+Global `a = 3`. `main` calls `m(a)`; `m(y)` (with its own local `int a = 1` in the original paper) computes `a = y - a`, calls `n(a)`, then prints `a`. `n(x)` does `x = x * a; print(x)`. We must follow the aliases and the scoping rule carefully.
+@@ solution | Step-by-step solution
+Using the original program (m declares a local `a`):
+1. `main` calls `m(a)` with the **global** `a = 3`; `y` is an alias of the global $a$, so $y = 3$.
+2. In `m`, the local `a` is set to 1. Then `a = y - a` $= 3 - 1 = 2$ (here `y` is still the global 3).
+3. `m` calls `n(a)`: `x` is an alias of **m's local `a`** (value 2).
+4. Inside `n`, the free variable `a` is resolved dynamically: the most recent caller that declares `a` is `m`, so `a` means m's local $a = 2$.
+5. `x = x * a` $= 2 \times 2 = 4$. Since `x` aliases m's `a`, m's `a` becomes 4. `n` prints **4**.
+6. Back in `m`: `print(a)` prints m's local `a`, now **4**.
+
+Output: **4, 4**.
+
+| Step | Variable | Value |
+|---|---|---|
+| global a | | 3 |
+| m: local a = 1; a = y - a | m.a | 2 |
+| n: x = x * a (x aliases m.a, a is m.a) | m.a | 4 |
+| prints | | 4, 4 |
+
+**Why this is under review:** the dataset text shows "a = 1" without `int`. If `a` were the global, the aliases would collapse (y, x and a all the same cell) and the output would be 0, 0, which is not an option.
+@@ final | Final answer
+**Option D - 4, 4** (for the original paper's code with local `int a = 1;`).
+@@ option A | incorrect
+"6, 2" is what you get with **static scoping and pass by value**: `n` would multiply by the global $a = 3$ ($2 \times 3 = 6$, printed), and `m`'s own `a` would stay 2. Both mistakes are present: wrong scope for `a` inside `n`, and ignoring the aliasing of `x`.
+@@ option B | incorrect
+"6, 6" is **static scoping with pass by reference**: `x` aliases `m`'s `a`, so `m` prints the updated 6, but `n` used the global $a = 3$ instead of `m`'s $a = 2$. Dynamic scoping makes `n` see `m`'s `a`.
+@@ option C | incorrect
+"4, 2" is **dynamic scoping with pass by value**: `n` correctly prints $2 \times 2 = 4$, but with call by value `m`'s `a` would stay 2. The question says parameters are passed by reference, so `m`'s `a` becomes 4.
+@@ option D | correct
+Dynamic scoping resolves `a` in `n` to m's local value 2, giving $x = 2\times 2 = 4$; by reference m's `a` becomes 4 too.
+@@ mistakes | Common mistakes
+Using the textual (static) scope for `a` in `n`, or forgetting that `x` and `a` are aliases.
+@@ takeaways | GATE takeaway
+Dynamic scoping: look *up the call stack*, not up the source text. Call by reference: the parameter is the same memory cell as the argument.
+
+=== 2016 | CS-1 | 1 | CS-1 | 37
+status: verified
+derived: B
+@@ concept | Concept: deleting an arbitrary element from a binary heap
+A binary heap is a **complete binary tree** stored in an array: children of index $i$ are $2i$ and $2i+1$. Its depth is $d = \lfloor \log_2 n \rfloor$. To delete node $i$:
+1. Replace $A[i]$ with the **last** element $A[n]$ and shrink the heap (constant time).
+2. The moved element may violate the heap property either **upwards** (it is smaller than its new parent in a min-heap) or **downwards**. Fix with a *sift-up* or a *sift-down*; each moves at most along one root-to-leaf path.
+@@ understanding | Understanding the question
+Find the cost of repairing the heap, in terms of the depth $d$, after deleting the item at an arbitrary index $i$.
+@@ solution | Step-by-step solution
+1. The replacement is $O(1)$.
+2. Sift-down compares with two children per level and goes down at most $d$ levels: $O(d)$.
+3. Sift-up moves toward the root at most $d$ levels: $O(d)$.
+4. Only one of them is needed, so the repair is $O(d)$ (which is $O(\log n)$).
+5. It is **not** $O(1)$: in the worst case the new element travels the whole depth, i.e. $\Omega(d)$.
+@@ final | Final answer
+**Option B** - $O(d)$ but not $O(1)$.
+@@ option A | incorrect
+$O(1)$ is impossible in general; a worst case needs $d$ swaps (for example when the replacement belongs near the root or near a leaf).
+@@ option B | correct
+The repair follows a single path of length at most $d$, so it is $O(d)$, and the worst case needs $\Theta(d)$ swaps, so not $O(1)$.
+@@ option C | incorrect
+$2^d$ is about the number of nodes at the bottom level; the repair never touches that many nodes.
+@@ option D | incorrect
+$d\,2^d$ would be a cost for processing a large part of the tree, which a single-path repair does not do.
+@@ takeaways | GATE takeaway
+Insert, delete-min and delete(i) in a binary heap are all $O(\log n)$. Building a heap with Floyd's method is $O(n)$.
+
+=== 2016 | CS-1 | 1 | CS-1 | 38
+status: verified
+derived: 12
+@@ concept | Concept: when does an edge lie on a shortest path?
+An edge $\{u,v\}$ of weight $w$ is on a shortest path between $u$ and $v$ exactly when $w \le$ the length of the **best alternative path** between $u$ and $v$. If $w$ is strictly larger than every alternative, no shortest path uses it. With ties ($w$ equal to the alternative) *at least one shortest path* still uses it.
+@@ understanding | Understanding the question
+Four vertices 1,2,3,4 with $w(1,2)=2$, $w(1,3)=8$, $w(1,4)=5$, $w(2,3)=5$, $w(2,4)=8$, and the unknown edge $w(3,4) = x$. We want the largest integer $x$ such that the edge $\{3,4\}$ still lies on some shortest path.
+@@ solution | Step-by-step solution
+1. Any shortest path that uses the edge $\{3,4\}$ has that edge as a shortest 3-to-4 sub-path (sub-paths of shortest paths are shortest). So the edge is usable if and only if it is itself a shortest path between 3 and 4, and we only need to compare $x$ with the best **alternative** 3-to-4 route.
+2. Alternatives from 3 to 4 not using the direct edge:
+
+| Path | Length |
+|---|---|
+| 3 - 1 - 4 | 8 + 5 = 13 |
+| 3 - 2 - 4 | 5 + 8 = 13 |
+| 3 - 2 - 1 - 4 | 5 + 2 + 5 = **12** |
+| 3 - 1 - 2 - 4 | 8 + 2 + 8 = 18 |
+
+3. The best alternative is 12. The direct edge belongs to a shortest path iff $x \le 12$.
+4. The largest integer is $x = 12$ (tie with the path via 2 and 1).
+
+```svg
+<svg viewBox="0 0 260 170" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12">
+  <line x1="50" y1="30" x2="210" y2="30" stroke="#334155"/><text x="125" y="22">2</text>
+  <line x1="50" y1="30" x2="50" y2="130" stroke="#334155"/><text x="30" y="85">8</text>
+  <line x1="210" y1="30" x2="210" y2="130" stroke="#334155"/><text x="218" y="85">5</text>
+  <line x1="50" y1="30" x2="210" y2="130" stroke="#334155"/><text x="150" y="70">5</text>
+  <line x1="210" y1="30" x2="50" y2="130" stroke="#334155"/><text x="95" y="72">8</text>
+  <line x1="50" y1="130" x2="210" y2="130" stroke="#dc2626" stroke-dasharray="5 4"/><text x="120" y="148" fill="#dc2626">x (3-4)</text>
+  <circle cx="50" cy="30" r="13" fill="#dbeafe" stroke="#1e3a8a"/><text x="46" y="35">1</text>
+  <circle cx="210" cy="30" r="13" fill="#dbeafe" stroke="#1e3a8a"/><text x="206" y="35">2</text>
+  <circle cx="50" cy="130" r="13" fill="#dbeafe" stroke="#1e3a8a"/><text x="46" y="135">3</text>
+  <circle cx="210" cy="130" r="13" fill="#dbeafe" stroke="#1e3a8a"/><text x="206" y="135">4</text>
+</svg>
+```
+(The drawing is schematic: vertices 1, 2 on top; 3, 4 below; labels are edge weights.)
+@@ final | Final answer
+**12.**
+@@ mistakes | Common mistakes
+Taking the best alternative as 13 (using only two-edge detours) or forgetting the three-edge path 3-2-1-4 of length 12.
+@@ takeaways | GATE takeaway
+An edge is used iff its weight does not exceed the shortest alternative path. Enumerate *all* alternatives, including paths with three edges.
+
+=== 2016 | CS-1 | 1 | CS-1 | 39
+status: verified
+derived: 7
+@@ concept | Concept: Kruskal's algorithm and the cut/cycle properties
+Kruskal's algorithm sorts the edges and adds an edge if it does **not** form a cycle with the edges already chosen. An MST of a 4-vertex graph has 3 edges. The MST weight is large only if the small edges are forced into cycles.
+@@ understanding | Understanding the question
+$K_4$ has 6 edges with weights $1,\dots,6$ in some arrangement. We choose the arrangement that makes the MST **heaviest**.
+@@ solution | Step-by-step solution
+1. Kruskal always accepts edges of weight 1 and 2 (two edges cannot form a cycle). Weight so far $= 3$.
+2. The next edge, weight 3, is rejected **only** if it closes a triangle with edges 1 and 2. To maximise the MST we make 1, 2, 3 form a triangle on three vertices $a, b, c$.
+3. The fourth vertex $d$ is joined to the triangle only by the remaining edges, weights 4, 5, 6. Kruskal accepts the lightest of them, weight 4.
+4. MST weight $= 1 + 2 + 4 = 7$.
+5. This is the maximum: if the weight-3 edge is not a triangle-closer, it is accepted and the MST has weight at most $1 + 2 + 3 = 6$.
+
+| Arrangement | Kruskal picks | MST weight |
+|---|---|---|
+| 1, 2, 3 form a triangle | 1, 2, then 4 | **7** |
+| 1, 2, 3 do not form a triangle | 1, 2, 3 | 6 |
+@@ final | Final answer
+**7.**
+@@ takeaways | GATE takeaway
+Worst-case MST questions: arrange weights so the cheap edges form cycles. The heaviest edge of any cycle is never in the MST.
+
+=== 2016 | CS-1 | 1 | CS-1 | 40
+status: verified
+derived: B
+@@ concept | Concept: the cycle property and the cut property of MSTs
+- **Cycle property:** if an edge $e$ is the **unique heaviest** edge on some cycle, then $e$ belongs to **no** MST.
+- **Cut property:** the lightest edge crossing a particular *cut* belongs to every MST (when weights are distinct). Being the lightest on a *cycle* says nothing special.
+@@ understanding | Understanding the question
+All edge weights are distinct. Statement I: lightest edge of *some* cycle $\Rightarrow$ in every MST. Statement II: heaviest edge of *some* cycle $\Rightarrow$ in no MST.
+@@ solution | Step-by-step solution
+1. **Statement II (true):** Let $e$ be the heaviest edge of cycle $C$. If an MST $T$ contained $e$, removing $e$ splits $T$ into two parts; another edge of $C$ reconnects them and is **lighter** than $e$, giving a lighter spanning tree. Contradiction. So every MST excludes $e$.
+2. **Statement I (false):** take a triangle $x,y,z$ with $xy = 1$, $yz = 2$, $xz = 3$, and add a vertex $w$ with $zw = 4$, $wx = 5$.
+   - In the cycle $x - z - w - x$ the edge $xz = 3$ is the **lightest** (the others are 4 and 5).
+   - But in the triangle $x,y,z$ the same edge $xz = 3$ is the **heaviest**, so by the cycle property it is in **no** MST (the MST uses 1, 2 and 4, total 7).
+   So "lightest edge of some cycle" does not force the edge into every MST.
+3. Hence only II is true.
+@@ final | Final answer
+**Option B - II only.**
+@@ option A | incorrect
+Statement I fails: an edge can be the lightest edge of one cycle and still be excluded because it is the heaviest edge of a different cycle (as $xz = 3$ is heaviest in the triangle $x,y,z$).
+@@ option B | correct
+II is exactly the cycle property; I is false by the example above.
+@@ option C | incorrect
+It accepts statement I, but the triangle-plus-vertex example above is a counter-example: the edge $xz$ is the lightest edge of one cycle yet is excluded from the MST.
+@@ option D | incorrect
+It rejects II, but II is a standard theorem (the unique heaviest edge of a cycle is in no MST).
+@@ takeaways | GATE takeaway
+**Heaviest in some cycle $\Rightarrow$ never in an MST** (distinct weights). **Lightest in some cut $\Rightarrow$ in every MST.** Do not confuse cycle-lightest with cut-lightest.

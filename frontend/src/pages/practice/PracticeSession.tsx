@@ -412,6 +412,7 @@ export function PracticeSession({
           />
           {result && !isSkipped(result) ? (
             <SolutionPanel
+              questionId={reviewQuestion.id}
               className="mt-4"
               correctAnswers={result.correctAnswers}
               acceptedAnswers={result.acceptedAnswers}
@@ -505,6 +506,7 @@ export function PracticeSession({
             answered && !isSkipped(currentResult) ? (
               <div className="mt-4 space-y-3">
                 <SolutionPanel
+                  questionId={question.id}
                   correctAnswers={(currentResult as PracticeAnswerResponse)?.correctAnswers}
                   acceptedAnswers={(currentResult as PracticeAnswerResponse)?.acceptedAnswers}
                   mta={(currentResult as PracticeAnswerResponse)?.mta}

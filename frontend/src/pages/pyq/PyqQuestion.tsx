@@ -370,6 +370,7 @@ export function PyqQuestion({ questionId }: { questionId: string }) {
                 <p className="text-[12px] text-muted-foreground">Answer revealed · not counted in your progress.</p>
               )}
               <SolutionPanel
+                questionId={questionId}
                 correctAnswers={reveal.correctAnswers}
                 acceptedAnswers={reveal.acceptedAnswers}
                 mta={reveal.mta}

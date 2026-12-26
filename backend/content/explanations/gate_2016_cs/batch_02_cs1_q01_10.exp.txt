@@ -1,0 +1,258 @@
+# GATE 2016, paper CS-1 (session 1) - Computer Science Q1-10 (dataset numbering 1-10, section CS-1).
+
+=== 2016 | CS-1 | 1 | CS-1 | 1
+status: verified
+derived: 11
+@@ concept | Concept: propositional logic and negation of an implication
+Useful equivalences:
+- $p \Rightarrow q \equiv \lnot p \lor q$, so $\lnot(p \Rightarrow q) \equiv p \land \lnot q$.
+- De Morgan: $\lnot(A \land B) \equiv \lnot A \lor \lnot B$ and $\lnot(\lnot A) \equiv A$.
+A **composite** number has a divisor other than 1 and itself; a **prime** has exactly two divisors; a **perfect square** is $k^2$.
+@@ understanding | Understanding the question
+Find $x \ge 2$ for which $\lnot\big((p \Rightarrow q) \land (\lnot r \lor \lnot s)\big)$ is true, where $p$: $x \in \{8,9,10,11,12\}$, $q$: composite, $r$: perfect square, $s$: prime.
+@@ solution | Step-by-step solution
+1. Apply De Morgan: $\lnot\big((p\Rightarrow q) \land (\lnot r \lor \lnot s)\big) \equiv \lnot(p\Rightarrow q) \lor \lnot(\lnot r \lor \lnot s)$.
+2. Simplify each part: $\lnot(p \Rightarrow q) \equiv p \land \lnot q$, and $\lnot(\lnot r \lor \lnot s) \equiv r \land s$.
+3. So we need $(p \land \lnot q) \lor (r \land s)$.
+4. $r \land s$ means "perfect square **and** prime". A perfect square $k^2 \ge 4$ has the divisor $k$ (other than 1 and itself), so it is never prime. Hence $r \land s$ is **always false**.
+5. We therefore need $p \land \lnot q$: $x$ in $\{8,9,10,11,12\}$ and **not composite**.
+
+| x | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|
+| composite? | yes | yes | yes | **no (prime)** | yes |
+
+6. Only $x = 11$ is not composite.
+
+Verification: for $x = 11$: $p$ is true, $q$ false so $p\Rightarrow q$ is false, the conjunction is false and its negation is true. For $x = 9$: $p \Rightarrow q$ is true and $\lnot r \lor \lnot s$ is true (9 is not prime), so the conjunction is true and the negation false.
+@@ final | Final answer
+**x = 11.**
+@@ mistakes | Common mistakes
+Forgetting that $r \land s$ can never hold, or treating 9 (a perfect square) as satisfying the formula. Also, $p \Rightarrow q$ is true when $p$ is false, so numbers outside $\{8,...,12\}$ make the implication true and therefore *fail* the negated formula.
+@@ takeaways | GATE takeaway
+Negate an implication as $p \land \lnot q$. Reduce the formula symbolically first; enumeration then needs only a few values.
+
+=== 2016 | CS-1 | 1 | CS-1 | 2
+status: verified
+derived: B
+@@ concept | Concept: counting binary strings with a forbidden pattern
+To build a recurrence, classify strings by their **last bit(s)** so that the forbidden pattern ("11") can be checked locally. Appending to a valid shorter string must never create the forbidden pattern.
+@@ understanding | Understanding the question
+$a_n$ = number of $n$-bit strings with no two consecutive 1s. We want the recurrence that $a_n$ satisfies.
+@@ solution | Step-by-step solution
+1. Split valid $n$-bit strings by the **last bit**.
+2. **Ends in 0:** the first $n-1$ bits can be *any* valid $(n-1)$-bit string. Count $= a_{n-1}$.
+3. **Ends in 1:** the bit before must be **0** (otherwise "11"). So the string is (a valid $(n-2)$-bit string) followed by "01". Count $= a_{n-2}$.
+4. Therefore $a_n = a_{n-1} + a_{n-2}$ (a Fibonacci recurrence).
+
+Check with initial values: $a_1 = 2$ (0, 1), $a_2 = 3$ (00, 01, 10), $a_3 = 5$ (000, 001, 010, 100, 101), $a_4 = 8$. Indeed $3 + 2 = 5$ and $5 + 3 = 8$.
+@@ final | Final answer
+**Option B:** $a_n = a_{n-1} + a_{n-2}$.
+@@ option A | incorrect
+$a_3 = a_2 + 2a_1 = 3 + 4 = 7$, but listing all 3-bit strings without "11" gives only 5. The factor 2 would double count the strings ending in "01".
+@@ option B | correct
+Strings ending in 0 contribute $a_{n-1}$ and strings ending in "01" contribute $a_{n-2}$. The values 2, 3, 5, 8 confirm it.
+@@ option C | incorrect
+$a_3 = 2a_2 + a_1 = 6 + 2 = 8$ - that is the count of *all* 3-bit strings, so it ignores the restriction.
+@@ option D | incorrect
+$a_3 = 2a_2 + 2a_1 = 6 + 4 = 10$, more than the 8 total 3-bit strings, which is impossible.
+@@ takeaways | GATE takeaway
+"No two consecutive 1s" counts follow the Fibonacci numbers: $a_n = F_{n+2}$. Test candidate recurrences against $a_1, a_2, a_3$ to eliminate options quickly.
+
+=== 2016 | CS-1 | 1 | CS-1 | 3
+status: verified
+derived: 1
+@@ concept | Concept: the standard limit $\lim_{t\to 0} \sin t / t = 1$
+The limit $\displaystyle\lim_{t \to 0}\frac{\sin t}{t} = 1$ (t in radians) is derived with the squeeze theorem and used to evaluate many limits through a **substitution**.
+@@ understanding | Understanding the question
+Compute $\displaystyle\lim_{x \to 4}\frac{\sin(x-4)}{x-4}$. As $x \to 4$, both numerator and denominator tend to 0 (a 0/0 form), but the expression matches the standard limit after a substitution.
+@@ solution | Step-by-step solution
+1. Let $t = x - 4$. As $x \to 4$, $t \to 0$.
+2. The expression becomes $\displaystyle\lim_{t \to 0}\frac{\sin t}{t}$.
+3. By the standard limit this equals $1$.
+
+Cross-check with L'Hopital: $\displaystyle\lim_{x\to 4}\frac{\cos(x-4)}{1} = \cos 0 = 1$.
+@@ final | Final answer
+**1.**
+@@ mistakes | Common mistakes
+Answering 0 because the numerator "goes to 0", or $\sin 0 = 0$. A 0/0 form is **indeterminate** and needs a limit argument.
+@@ takeaways | GATE takeaway
+Whenever $\sin(\text{something})/(\text{same something})$ appears with the something $\to 0$, the answer is 1.
+
+=== 2016 | CS-1 | 1 | CS-1 | 4
+status: verified
+derived: 0.5
+@@ concept | Concept: probability density functions
+A function $f(x)$ is a valid PDF on $[a, b]$ if $f(x) \ge 0$ and $\displaystyle\int_a^b f(x)\,dx = 1$ (total probability is 1).
+@@ understanding | Understanding the question
+$f(x) = 1/x^2$ on $[a, 1]$ and 0 elsewhere. Find $a$ so that the total probability is 1. Since $f$ must integrate over a valid interval, $0 < a < 1$.
+@@ solution | Step-by-step solution
+1. Set $\displaystyle\int_a^1 \frac{1}{x^2}\,dx = 1$.
+2. An antiderivative of $x^{-2}$ is $-1/x$. So the integral is $\left[-\frac{1}{x}\right]_a^1 = -1 + \frac{1}{a}$.
+3. Equate: $\frac{1}{a} - 1 = 1 \Rightarrow \frac{1}{a} = 2 \Rightarrow a = 0.5$.
+
+Check: $\int_{0.5}^{1} x^{-2}dx = (-1) - (-2) = 1$. ✔
+@@ final | Final answer
+**a = 0.5.**
+@@ mistakes | Common mistakes
+Using $\ln x$ (the antiderivative of $1/x$) instead of $-1/x$; or a sign slip when evaluating at the lower limit.
+@@ takeaways | GATE takeaway
+Normalisation condition: the area under a PDF is 1. Solve for the unknown limit or constant.
+
+=== 2016 | CS-1 | 1 | CS-1 | 5
+status: verified
+derived: 15
+@@ concept | Concept: eigenvalues and determinant
+- The **determinant** of a square matrix equals the **product of its eigenvalues** (counted with multiplicity).
+- For a **real** matrix, complex eigenvalues occur in **conjugate pairs**: if $a + bi$ is an eigenvalue then so is $a - bi$.
+@@ understanding | Understanding the question
+$P$ is a real $3\times3$ matrix with eigenvalues $2+i$ and $3$ given. A $3\times3$ matrix has three eigenvalues; the third is not stated, but it is forced by the conjugate-pair rule.
+@@ solution | Step-by-step solution
+1. $P$ is real, so $2 + i$ forces $2 - i$ to be an eigenvalue.
+2. The eigenvalues are therefore $2+i$, $2-i$, $3$ (exactly three, as required).
+3. $\det P = (2+i)(2-i)\cdot 3 = (4 - i^2)\cdot 3 = (4+1)\cdot 3 = 15$.
+@@ final | Final answer
+**15.**
+@@ mistakes | Common mistakes
+Multiplying only $(2+i)\cdot 3$ and getting a complex number: a determinant of a real matrix is real. Always include the conjugate eigenvalue.
+@@ takeaways | GATE takeaway
+$\det A = \prod \lambda_i$ and $\operatorname{tr} A = \sum \lambda_i$. Real matrix $\Rightarrow$ conjugate pairs.
+
+=== 2016 | CS-1 | 1 | CS-1 | 6
+status: verified
+derived: A
+@@ concept | Concept: identifying a Boolean operator from its properties
+A two-input operator is fully determined by its truth table. The four given properties fix the output whenever one input is 0, 1, equal to the other, or the complement of the other. XOR ($\oplus$) has $x \oplus 0 = x$, $x \oplus 1 = x'$, $x\oplus x = 0$, $x \oplus x' = 1$.
+@@ understanding | Understanding the question
+We must find the Boolean expression equal to $x \# y$ using only the stated identities.
+@@ solution | Step-by-step solution
+1. Fix $y = 0$: $x \# 0 = x$.
+2. Fix $y = 1$: $x \# 1 = x'$.
+3. Truth table of $x \# y$:
+
+| x | y | x # y |
+|---|---|---|
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 0 |
+
+4. This is XOR. Sum of products: $x y' + x' y$.
+5. Check the other properties: $x \# x = 0$ (rows 00 and 11) and $x \# x' = 1$ (rows 01 and 10). ✔
+@@ final | Final answer
+**Option A:** $x y' + x' y$.
+@@ option A | correct
+$xy' + x'y$ is XOR, which gives $x$ when $y=0$, $x'$ when $y=1$, 0 when $x=y$ and 1 when $x \ne y$.
+@@ option B | incorrect
+$xy' + x'y' = y'(x + x') = y'$. For $y = 0$ this is 1 regardless of $x$, but we need $x \# 0 = x$.
+@@ option C | incorrect
+$x'y + xy = y(x' + x) = y$. For $y = 0$ it gives 0, not $x$.
+@@ option D | incorrect
+$xy + x'y'$ is XNOR (1 when $x = y$). It gives $x \# x = 1$, contradicting $x \# x = 0$.
+@@ takeaways | GATE takeaway
+Build the truth table from the given identities; $x\#0=x$ and $x\#x=0$ together identify XOR instantly.
+
+=== 2016 | CS-1 | 1 | CS-1 | 7
+status: verified
+derived: -11
+@@ concept | Concept: two's complement representation
+In an $n$-bit two's complement number a leading bit of 1 means the value is **negative**. Value $= -2^{n-1}\cdot b_{n-1} + \sum_{i<n-1} 2^i b_i$. To decode a negative number: invert all bits, add 1, and attach a minus sign.
+@@ understanding | Understanding the question
+16-bit pattern $1111\ 1111\ 1111\ 0101$. The MSB is 1, so the number is negative.
+@@ solution | Step-by-step solution
+1. Invert every bit: $0000\ 0000\ 0000\ 1010$.
+2. Add 1: $0000\ 0000\ 0000\ 1011 = 11$.
+3. Attach the sign: $-11$.
+
+Alternative: the unsigned value is $65536 - 11 = 65525$; subtracting $2^{16} = 65536$ gives $-11$. Also, low nibble $0101 = 5$ and the 12 upper ones are weighted $-16$: $-16 + 5 = -11$.
+@@ final | Final answer
+**-11.**
+@@ mistakes | Common mistakes
+Forgetting the "+1" after inverting (answering -10), or ignoring the sign bit and reading 65525.
+@@ takeaways | GATE takeaway
+Leading run of 1s: only the last few bits matter. $\dots 0101$ with all-ones above $= -16 + 5 = -11$.
+
+=== 2016 | CS-1 | 1 | CS-1 | 8
+status: verified
+derived: 3
+@@ concept | Concept: minimum flip-flops for a counter
+An $n$-flip-flop circuit has at most $2^n$ distinct states. A counter must have **one distinct internal state for every position in its repeating cycle**, even if the displayed output value repeats, because the next state depends on where it is in the cycle.
+@@ understanding | Understanding the question
+The count sequence $0 \to 1 \to 0 \to 2 \to 0 \to 3 \to$ (repeat) has **6 positions**. The value 0 appears three times, but each 0 is followed by a different value (1, 2 or 3), so the three zeros require three different internal states.
+@@ solution | Step-by-step solution
+1. Distinct states needed $= 6$ (positions 1 to 6 of the cycle).
+2. With $n$ flip-flops we have $2^n$ states, so we need $2^n \ge 6$.
+3. $2^2 = 4 < 6$ and $2^3 = 8 \ge 6$, so $n = 3$.
+4. Three J-K flip-flops suffice: assign binary codes 000 to 101 to the six positions, and the counter uses two unused states as don't-cares.
+
+| Position | Output | Example state code |
+|---|---|---|
+| 1 | 0 | 000 |
+| 2 | 1 | 001 |
+| 3 | 0 | 010 |
+| 4 | 2 | 011 |
+| 5 | 0 | 100 |
+| 6 | 3 | 101 |
+@@ final | Final answer
+**3** (the official range accepts 3 or 4; the minimum is 3).
+@@ mistakes | Common mistakes
+Answering 2 because the *values* 0-3 fit in 2 bits. The hardware must remember the position in the cycle, not just the output value.
+@@ takeaways | GATE takeaway
+Minimum flip-flops $= \lceil \log_2(\text{number of distinct states}) \rceil$, where states count positions in the full sequence.
+
+=== 2016 | CS-1 | 1 | CS-1 | 9
+status: verified
+derived: 31
+@@ concept | Concept: address bus width with word addressing
+If memory has $N$ **addressable units**, the address bus needs $\lceil \log_2 N \rceil$ bits. With **byte addressing** each byte is a unit; with **word addressing** each word is a unit, so the unit count is (memory size) / (word size).
+@@ understanding | Understanding the question
+Total memory $= 4\ \text{GB} = 2^{32}$ bytes. Each word is 2 bytes and the memory is word addressable.
+@@ solution | Step-by-step solution
+1. Number of words $= 2^{32} / 2 = 2^{31}$.
+2. Each word needs one distinct address, so we need $2^{31}$ addresses.
+3. Address bits $= \log_2 2^{31} = 31$.
+@@ final | Final answer
+**31 bits.**
+@@ mistakes | Common mistakes
+Answering 32 (byte addressing). Word addressing removes one address bit when the word is 2 bytes.
+@@ takeaways | GATE takeaway
+Address bits $= \log_2(\text{memory size} / \text{addressable unit size})$.
+
+=== 2016 | CS-1 | 1 | CS-1 | 10
+status: verified
+derived: A
+@@ concept | Concept: queue as a circular array
+A queue is FIFO. Implemented on an array, keep two indices: **front** (next to dequeue) and **rear** (where the next item goes). Instead of shifting elements, indices **wrap around** modulo the array size, i.e. the array is used as a circle.
+@@ understanding | Understanding the question
+We are asked which statement about the worst-case time of ENQUEUE and DEQUEUE is correct for an array-based queue implemented "such that the operations are performed efficiently".
+@@ solution | Step-by-step solution
+1. ENQUEUE: store the item at `rear`, then set `rear = (rear + 1) mod size`, and increase the count. Constant work: $O(1)$.
+2. DEQUEUE: read the item at `front`, then set `front = (front + 1) mod size`, and decrease the count. Constant work: $O(1)$.
+3. No element is ever moved, so neither operation depends on the number of items $n$.
+4. Hence both operations take $O(1)$ in the worst case. (If the array fills up, a resize would cost $O(n)$, but a fixed-capacity circular queue never needs it, and growth is amortised $O(1)$.)
+
+```svg
+<svg viewBox="0 0 300 90" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <rect x="20" y="30" width="40" height="30" fill="#e2e8f0" stroke="#334155"/>
+  <rect x="60" y="30" width="40" height="30" fill="#bbf7d0" stroke="#334155"/>
+  <rect x="100" y="30" width="40" height="30" fill="#bbf7d0" stroke="#334155"/>
+  <rect x="140" y="30" width="40" height="30" fill="#bbf7d0" stroke="#334155"/>
+  <rect x="180" y="30" width="40" height="30" fill="#e2e8f0" stroke="#334155"/>
+  <rect x="220" y="30" width="40" height="30" fill="#e2e8f0" stroke="#334155"/>
+  <text x="68" y="20" fill="#15803d">front</text>
+  <text x="188" y="20" fill="#1d4ed8">rear</text>
+  <text x="30" y="80">0</text><text x="70" y="80">1</text><text x="110" y="80">2</text><text x="150" y="80">3</text><text x="190" y="80">4</text><text x="230" y="80">5</text>
+  <text x="265" y="50">wraps to 0</text>
+</svg>
+```
+@@ final | Final answer
+**Option A** - both operations take $O(1)$ time.
+@@ option A | correct
+With a circular array and two indices, ENQUEUE and DEQUEUE each do a constant number of steps, so both are $O(1)$.
+@@ option B | incorrect
+It describes a **naive** array queue that always keeps the front at index 0 (DEQUEUE then shifts all elements, $\Omega(n)$). The question specifies an efficient implementation, which avoids shifting.
+@@ option C | incorrect
+Both operations being $\Omega(n)$ would apply to a design in which each operation scans or shifts the array. That is not necessary for a queue.
+@@ option D | incorrect
+$\Omega(\log n)$ is the type of cost for tree-based structures (such as heaps for priority queues). A plain FIFO queue has no such cost.
+@@ takeaways | GATE takeaway
+Circular array queue: index arithmetic is `(i + 1) mod size`; full when `count == size`, empty when `count == 0`. Both operations are $O(1)$.

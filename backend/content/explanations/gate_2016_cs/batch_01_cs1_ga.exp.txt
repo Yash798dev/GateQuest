@@ -1,0 +1,327 @@
+# GATE 2016, paper CS-1 (session 1) - General Aptitude Q1-10. Hand-written solutions.
+
+=== 2016 | CS-1 | 1 | GA | 1
+status: verified
+derived: D
+@@ concept | Concept: "until" and subject-verb agreement
+**Until** is a conjunction of time meaning "up to the moment when". Because the idea of "not yet" is already built into the sentence by the main clause (*I will not leave*), the clause after *until* must be **affirmative**. Using a negative verb there creates a double negative.
+
+Two rules decide this question:
+- **Rule 1 (no double negative):** `will not ... until ... does not` is wrong. Write `will not ... until ... does`.
+- **Rule 2 (subject-verb agreement):** in the simple present tense, a singular third-person subject (he, she, it, *the minister*) takes a verb ending in **-s**: *meets*. Plural or first/second person subjects take the bare form: *meet*.
+@@ understanding | Understanding the question
+All four sentences share the frame *I will not leave the place until the minister ___ me*. Only the verb phrase changes, so we test each verb phrase against the two rules above: is it affirmative, and does it agree with the singular subject *the minister*?
+@@ solution | Step-by-step solution
+1. Identify the subject of the *until* clause: **the minister** (singular, third person).
+2. The main clause already contains the negation *will not leave*, so the *until* clause must be affirmative.
+3. For a singular third-person subject in the simple present, the affirmative verb form is **meets**.
+4. Check each choice:
+
+| Choice | Verb phrase | Affirmative? | Agrees with "minister"? |
+|---|---|---|---|
+| A | does not meet | No (double negative) | Yes |
+| B | doesn't meet | No (double negative) | Yes |
+| C | meet | Yes | **No** (needs *meets*) |
+| D | meets | Yes | Yes |
+
+Only D passes both tests.
+@@ final | Final answer
+**Option D** - "I will not leave the place until the minister meets me."
+@@ option A | incorrect
+Contains a **double negative**: *will not leave ... until ... does not meet*. The word *until* already carries the sense "not before", so adding *does not* makes the sentence say the opposite of what is intended (it suggests the speaker will wait only while the minister keeps avoiding the meeting). Subject-verb agreement is fine here, so the only fault is the negation.
+@@ option B | incorrect
+This is the contracted version of A (*doesn't meet*), so it has the **same double-negative error**. Contracting *does not* to *doesn't* changes the style but not the grammar: the clause after *until* is still negative.
+@@ option C | incorrect
+Here the negation problem is fixed, but the verb is wrong: the singular subject *the minister* needs **meets**, not *meet*. This is a subject-verb agreement error, typically caused by treating *meet* as an infinitive after a modal.
+@@ option D | correct
+Affirmative verb in the *until* clause (no double negative) and *meets* agrees with the singular subject *the minister*. It reads naturally: "I will not leave until the minister meets me".
+@@ mistakes | Common mistakes
+- Thinking "not ... until ... not" adds emphasis; in standard English it is an error.
+- Choosing C because it "looks shorter" and forgetting the -s on third-person singular verbs.
+@@ takeaways | GATE takeaway
+In GA grammar questions, check **negation** and **subject-verb agreement** first; they eliminate most options within seconds. After *until*, *unless*, *before* and *lest*, avoid adding another negative.
+
+=== 2016 | CS-1 | 1 | GA | 2
+status: verified
+derived: A
+@@ concept | Concept: commonly confused words
+Vocabulary questions give four words that *sound or look alike* but mean different things. The reliable method is to understand the **root** of each word and substitute it into the sentence.
+
+The prefix **para-** (Greek) means "beside / alongside"; the root **phrase** means "a group of words expressing an idea". So a *para-phrase* is a statement placed beside the original that says the same thing in other words.
+@@ understanding | Understanding the question
+We need a noun that means "a rewording of something written or spoken". The blank is the definition of a word, so we look for the word whose dictionary meaning is exactly "restating in different words".
+@@ solution | Step-by-step solution
+1. Read the definition: *a rewording of something written or spoken* = saying the same thing differently.
+2. Recall the meaning of each candidate:
+
+| Word | Meaning |
+|---|---|
+| paraphrase | restatement of a text in other words |
+| paradox | a statement that seems self-contradictory but may be true |
+| paradigm | a typical model or pattern; a framework of thinking |
+| paraffin | a waxy hydrocarbon used in candles and fuel |
+
+3. Only *paraphrase* matches the definition.
+@@ final | Final answer
+**Option A - paraphrase.**
+@@ option A | correct
+A paraphrase restates a passage in different words while keeping its meaning, which is exactly "a rewording of something written or spoken". Summarising and translating are related but not identical activities.
+@@ option B | incorrect
+A *paradox* is a seemingly contradictory statement such as "less is more" or "the only constant is change". It does not mean rewording; it is a figure of thought, not a restatement.
+@@ option C | incorrect
+A *paradigm* is a model, pattern or worldview (for example, the object-oriented paradigm in programming). It names a framework, not the act of restating text.
+@@ option D | incorrect
+*Paraffin* is a chemical (wax or kerosene-type oil). It only shares the prefix *para-* with the correct word, which is why it is used as a look-alike distractor.
+@@ takeaways | GATE takeaway
+When options share a prefix, they are deliberately chosen as distractors. Decide by **meaning**, not by sound.
+
+=== 2016 | CS-1 | 1 | GA | 3
+status: verified
+derived: A
+@@ concept | Concept: literal vs figurative language
+A **literal** statement means exactly what the words say. A **figurative** statement uses imagery (metaphor, hyperbole, simile) to convey an idea that is not meant to be taken word for word. *Collateral* means "additional but secondary" (also security for a loan) and *figurine* is a small statue; neither describes a type of statement.
+@@ understanding | Understanding the question
+Archimedes' quote claims that with a long enough lever and a place to stand he could move the entire world. We are asked what kind of statement this is.
+@@ solution | Step-by-step solution
+1. Ask: can the statement be true word for word? A lever long enough to move the Earth would be longer than any physically possible object, and no fulcrum point exists outside the Earth to place it on.
+2. So the speaker is not predicting an event; he is **dramatising the power of the lever principle** (a small force over a long arm can balance a huge load).
+3. A statement that exaggerates to make a point is **figurative** (specifically hyperbole).
+4. *Collateral* and *figurine* are not types of statement, and *literal* contradicts step 1.
+@@ final | Final answer
+**Option A - figurative.**
+@@ option A | correct
+The claim is a vivid exaggeration meant to illustrate the lever's mechanical advantage. Nobody expects the world to actually be moved, so it is figurative (hyperbole), not factual.
+@@ option B | incorrect
+*Collateral* means secondary/accompanying (collateral damage) or an asset pledged against a loan. It is not a way of classifying a statement.
+@@ option C | incorrect
+A literal reading would require that Archimedes really could move the world with some actual lever. Because that is physically impossible, the statement cannot be literal.
+@@ option D | incorrect
+A *figurine* is a small statuette. It only resembles *figurative* in spelling and is not a category of statement.
+@@ takeaways | GATE takeaway
+If a sentence is clearly impossible or exaggerated yet meant to teach or persuade, label it **figurative**. Beware of look-alike words (*figurative / figurine*).
+
+=== 2016 | CS-1 | 1 | GA | 4
+status: verified
+derived: C
+@@ concept | Concept: coding-decoding with word parts
+In coding-decoding questions, a *code word* is built from the codes of its **meaning parts** (morphemes). We solve them by finding which syllable stands for which part, and also by noticing the **order** in which parts are joined.
+@@ understanding | Understanding the question
+Given: carefree = relftaga, careful = otaga, careless = fertaga. We must code *aftercare*. Notice that all three given words contain the syllable **taga** and each also ends with it, so it must stand for *care*.
+@@ solution | Step-by-step solution
+1. Common part in all three: **taga** = *care*.
+2. Remaining parts: *relf* = *free*, *o* = *ful* (from otaga = o + taga), *fer* = *less* (from fertaga = fer + taga).
+3. Look at the order. In English the word is *care + free*, but the code is *relf + taga* = *free + care*. So the code **writes the second part first**, then the first part.
+4. Now *aftercare* = *after + care*. Reverse the order: *care + after*. In code that is **taga + (code for after)**.
+5. Only options that contain *taga* can mean something with *care*, and *taga* must come **first**: option C, **tagazen**, has *taga* followed by *zen* (= *after*).
+6. Option A *zentaga* would mean *after* placed before care in code, i.e. "careafter" in English; B *tagafer* means *care + less* in the wrong order (the code for *careless* is fertaga).
+
+| Part | Code |
+|---|---|
+| care | taga |
+| free | relf |
+| ful | o |
+| less | fer |
+| after | zen (the only unknown syllable left) |
+@@ final | Final answer
+**Option C - tagazen.**
+@@ option A | incorrect
+*zentaga* contains *care* (taga) but with *zen* in front. The code writes the **second** part first, so zen+taga is read as *care + after* = "careafter", the reverse of *aftercare*.
+@@ option B | incorrect
+*tagafer* is *taga* (care) followed by *fer* (less). Using the reversed-order rule it reads as *less + care*, which is not a real word, and we already know *careless* is coded **fertaga**. It contains no code for "after".
+@@ option C | correct
+*taga* (care) comes first and *zen* is the remaining syllable available for *after*, matching the reversed-order rule used in relftaga, otaga and fertaga.
+@@ option D | incorrect
+*relffer* combines *relf* (free) and *fer* (less), so it describes "freeless"-type meaning. It has no *taga*, so it cannot contain *care*.
+@@ takeaways | GATE takeaway
+In coding questions find the **common syllable** first, then test whether the code keeps or reverses the word order.
+
+=== 2016 | CS-1 | 1 | GA | 5
+status: verified
+derived: D
+@@ concept | Concept: surface area of solids built from unit cubes
+The surface area of a cuboid with dimensions $l \times b \times h$ is $2(lb + bh + hl)$. When a small cube is removed from a **corner**, three faces of the removed cube were part of the outer surface (they disappear) but three new faces of the neighbouring blocks become exposed (they appear). The net change is zero.
+@@ understanding | Understanding the question
+64 unit blocks form a big cube: $4^3 = 64$, so the side is 4 units. One block is removed from each of the 8 corners. We need the new surface area.
+@@ solution | Step-by-step solution
+1. Original cube: side 4, so surface area $= 6 \times 4^2 = 96$ square units.
+2. Take one corner block. It touches the outside through **3 faces** (each of area 1). Removing it takes away $3$ units of outer area.
+3. The three internal faces of that block were hidden before (they touched the neighbouring blocks). After removal those three faces belong to the neighbouring blocks and are now exposed, adding $3$ units.
+4. Net change per corner $= -3 + 3 = 0$.
+5. Eight corners give a total change of $8 \times 0 = 0$.
+6. New surface area $= 96 + 0 = 96$.
+
+```svg
+<svg viewBox="0 0 260 130" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <polygon points="40,40 100,40 100,100 40,100" fill="#dbeafe" stroke="#1e3a8a"/>
+  <polygon points="40,40 70,20 130,20 100,40" fill="#bfdbfe" stroke="#1e3a8a"/>
+  <polygon points="100,40 130,20 130,80 100,100" fill="#93c5fd" stroke="#1e3a8a"/>
+  <rect x="40" y="40" width="15" height="15" fill="#fff" stroke="#dc2626"/>
+  <text x="150" y="45">Corner block removed:</text>
+  <text x="150" y="62" fill="#dc2626">-3 outer faces</text>
+  <text x="150" y="79" fill="#15803d">+3 newly exposed faces</text>
+  <text x="150" y="98">Net change = 0</text>
+</svg>
+```
+@@ final | Final answer
+**Option D - 96 square units** (unchanged).
+@@ option A | incorrect
+56 would be less than half the original area. It might come from subtracting 3 faces for every corner (96 - 24 = 72) and then making further errors, but it ignores the three new faces that appear at each corner.
+@@ option B | incorrect
+64 is the number of blocks, not an area. It confuses the volume count with surface area.
+@@ option C | incorrect
+72 comes from only subtracting the three disappearing faces at each of the 8 corners ($96 - 8 \times 3 = 72$) and forgetting the three faces that become newly exposed.
+@@ option D | correct
+Each removed corner block loses 3 outer unit faces but exposes 3 new unit faces, so the area stays $6 \times 16 = 96$.
+@@ mistakes | Common mistakes
+Counting only what disappears. For *corner* cubes the new exposed area exactly equals the lost area; for an **edge** block the area would increase by 2 and for a **face-centre** block by 4.
+@@ takeaways | GATE takeaway
+Corner removal keeps surface area unchanged: $-3 + 3 = 0$.
+
+=== 2016 | CS-1 | 1 | GA | 6
+status: verified
+derived: B
+@@ concept | Concept: revenue share from a table
+Revenue of a product $=$ (price per unit) $\times$ (total units sold in the year). The product contributing the largest **fraction** of the company's revenue is the one with the largest revenue, because all fractions share the same denominator (total revenue).
+@@ understanding | Understanding the question
+Four razor types with different prices and quarterly unit sales are given. We compare yearly revenue, not units. A cheap product may sell the most units but earn less than an expensive one that sells fewer.
+@@ solution | Step-by-step solution
+1. Add the quarterly units for each type.
+2. Multiply by the price.
+
+| Product | Units (Q1+Q2+Q3+Q4) | Price (Rs.) | Revenue (Rs.) |
+|---|---|---|---|
+| Elegance | 102,510 | 48 | 4,920,480 |
+| Smooth | 80,059 | 63 | 5,043,717 |
+| Soft | 72,186 | 78 | 5,630,508 |
+| Executive | 39,284 | 173 | 6,796,132 |
+
+3. Total revenue $= 22{,}390{,}837$.
+4. Executive share $= 6{,}796{,}132 / 22{,}390{,}837 \approx 30.4\%$, followed by Soft $25.2\%$, Smooth $22.5\%$ and Elegance $22.0\%$.
+5. Executive has the largest revenue, even though it has the fewest units.
+@@ final | Final answer
+**Option B - Executive** (about 30% of revenue).
+@@ option A | incorrect
+Elegance has the highest unit sales (102,510) but the lowest price among the large sellers, giving Rs. 4.92 million, only about 22% of revenue and the smallest share.
+@@ option B | correct
+Executive: 39,284 units at Rs. 173 is Rs. 6.80 million, the largest of the four and about 30.4% of the total.
+@@ option C | incorrect
+Smooth earns 80,059 x 63 = Rs. 5.04 million (about 22.5%), which is below both Soft and Executive.
+@@ option D | incorrect
+Soft earns 72,186 x 78 = Rs. 5.63 million (about 25.2%). It is second, behind Executive's Rs. 6.80 million.
+@@ mistakes | Common mistakes
+Comparing units sold instead of revenue (price x units). The question asks about *revenue*.
+@@ takeaways | GATE takeaway
+For "greatest fraction of revenue" questions, compute price x quantity per item and compare; the denominator is common, so there is no need to compute percentages.
+
+=== 2016 | CS-1 | 1 | GA | 7
+status: verified
+derived: D
+@@ concept | Concept: logical inference from a passage
+A statement can be **logically inferred** only if it follows necessarily (or with strong support) from the given sentences without adding outside facts. Words such as *only*, *exactly*, *all* are strong claims; the passage must justify them.
+@@ understanding | Understanding the question
+Passage: notes show the denomination in at least seventeen languages, and "if this is not an indication of the nation's diversity, nothing else is". This says that the multilingual notes are a **very strong** indicator of diversity.
+@@ solution | Step-by-step solution
+1. "At least seventeen" means 17 or more languages, so "exactly seventeen" is not supported.
+2. "If this is not an indication ..., nothing else is" means this is *an excellent* indicator of diversity. It does not say it is the *only* indicator.
+3. The passage says nothing about the space available on currency notes.
+4. What remains: linguistic plurality (many languages on the note) is **strong evidence** of India's diversity. This is the intended message.
+
+| Option | Why it fails or holds |
+|---|---|
+| A | "exactly" contradicts "at least" |
+| B | "only indicator" is too strong |
+| C | not mentioned |
+| D | follows from the last sentence |
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+The passage says *at least* seventeen languages, which allows more than seventeen. The word *exactly* narrows it to a number the passage never gives.
+@@ option B | incorrect
+The second sentence stresses that this is a very strong indicator, but it does not claim that language is the *only* indicator. That is an over-generalisation.
+@@ option C | incorrect
+No information about the physical space on the notes is provided; this is an unsupported assumption.
+@@ option D | correct
+The passage uses language plurality on the notes as proof of diversity ("nothing else is" an indication if this is not), so it can be inferred that linguistic pluralism is strong evidence of diversity.
+@@ takeaways | GATE takeaway
+In inference questions, reject options with absolutes (*only, exactly, all, never*) unless the passage states them.
+
+=== 2016 | CS-1 | 1 | GA | 8
+status: verified
+derived: D
+@@ concept | Concept: logical deduction with partial information
+The statements give only some "always" relations. A conclusion is valid only if it is true in **every** scenario consistent with the statements. If we can build a consistent scenario where the conclusion fails, it cannot be inferred.
+@@ understanding | Understanding the question
+Facts: (I) P always beats Q. (II) R always beats S. (III) S loses to P only sometimes. (IV) R always loses to Q.
+Candidate inferences: (i) P is likely to beat all three others. (ii) S is the absolute worst player.
+@@ solution | Step-by-step solution
+1. Chain the "always" facts: P beats Q, Q beats R, R beats S. So P > Q > R > S in that chain.
+2. Fact III says S loses to P *only sometimes*, which means S **sometimes beats P**.
+3. Test (i): "P is likely to beat all others". P always beats Q. But the chain shows Q beats R and R beats S, so if beating were transitive P would beat R and S too. Fact III shows it is **not** transitive (S sometimes beats P). Since S sometimes beats P, and nothing is said about P versus R, "likely to beat all" is not guaranteed.
+4. Test (ii): S is the worst. S loses to R always, but S sometimes beats P, so S is **not** worse than P in every game. Nothing is stated between S and Q. So S cannot be called the absolute worst.
+5. Neither (i) nor (ii) is forced by the statements.
+@@ final | Final answer
+**Option D - neither (i) nor (ii).**
+@@ option A | incorrect
+(i) fails because P's results against R are unknown and S sometimes beats P, so we cannot be sure P is likely to beat all three others.
+@@ option B | incorrect
+(ii) fails: S sometimes beats P, so S is not worse than P in every contest, and nothing is said about S versus Q.
+@@ option C | incorrect
+Both statements fail the necessity test; accepting both would require assuming transitivity of "beats", which Fact III contradicts.
+@@ option D | correct
+No scenario forced by the facts guarantees either claim, because the relation "beats" is not transitive here (S sometimes beats P).
+@@ takeaways | GATE takeaway
+"Sometimes" and "likely" statements are weak. Never apply transitivity unless every link in the chain is an *always* relation of the same kind.
+
+=== 2016 | CS-1 | 1 | GA | 9
+status: verified
+derived: B
+@@ concept | Concept: Factor Theorem
+If $f(x)$ is a polynomial, then $(x - a)$ is a factor of $f(x)$ **if and only if** $f(a) = 0$.
+For a factor of the form $(cx - d)$, the root is $a = d/c$.
+@@ understanding | Understanding the question
+$f(x) = 2x^7 + 3x - 5$. We must find which of the given expressions divides $f(x)$ exactly. Instead of dividing, test whether $f$ vanishes at the root of each candidate.
+@@ solution | Step-by-step solution
+1. Candidate B: $x - 1$ has root $x = 1$. $f(1) = 2(1)^7 + 3(1) - 5 = 2 + 3 - 5 = 0$. So $(x-1)$ is a factor.
+2. Candidate D: $x + 1$ has root $x = -1$. $f(-1) = 2(-1)^7 + 3(-1) - 5 = -2 - 3 - 5 = -10 \ne 0$. Not a factor.
+3. Candidate C: $2x - 5$ has root $5/2$. $f(5/2) = 2(5/2)^7 + 3(5/2) - 5$ is a large positive number ($2.5^7 \approx 610.4$, so $f \approx 1223$), not zero.
+4. Candidate A: $x^3 + 8 = (x+2)(x^2 - 2x + 4)$. Root $x = -2$: $f(-2) = 2(-128) - 6 - 5 = -267 \ne 0$. Not a factor.
+@@ final | Final answer
+**Option B - $(x - 1)$.**
+@@ option A | incorrect
+$x^3 + 8$ has the real root $x = -2$. $f(-2) = 2(-2)^7 + 3(-2) - 5 = -256 - 6 - 5 = -267 \ne 0$, so $x+2$ (and hence $x^3+8$) does not divide $f$.
+@@ option B | correct
+$f(1) = 2 + 3 - 5 = 0$, so $(x-1)$ is a factor by the Factor Theorem.
+@@ option C | incorrect
+The root of $2x - 5$ is $x = 5/2$. $f(5/2) = 2(2.5)^7 + 7.5 - 5 \approx 1220.7 + 2.5 \approx 1223$, which is not zero.
+@@ option D | incorrect
+$f(-1) = -2 - 3 - 5 = -10$, not zero. It is a common trap: students test $-1$ because odd powers look symmetric.
+@@ takeaways | GATE takeaway
+Always test $x = 1$ and $x = -1$ first. For polynomials, if the coefficients sum to zero then $(x-1)$ is a factor ($2 + 3 - 5 = 0$ here).
+
+=== 2016 | CS-1 | 1 | GA | 10
+status: verified
+derived: B
+@@ concept | Concept: exponential decay model
+"Decreases exponentially with load" means cycles to failure follow $N(L) = A\,e^{-kL}$ with constants $A, k > 0$. Two data points determine $A$ and $k$; then we can invert the model to find $L$ for a given $N$.
+@@ understanding | Understanding the question
+Data: $N(80) = 100$ and $N(40) = 10000$ (halving 80 gives 40). Required: the load $L$ with $N(L) = 5000$.
+@@ solution | Step-by-step solution
+1. Divide the two equations: $\dfrac{N(40)}{N(80)} = \dfrac{A e^{-40k}}{A e^{-80k}} = e^{40k} = \dfrac{10000}{100} = 100$.
+2. So $40k = \ln 100 = 4.6052$, giving $k = 0.11513$.
+3. Find $A$: $A = N(80)\,e^{80k} = 100 \times e^{9.2103} = 100 \times 10^4 = 10^6$.
+4. Solve $10^6 e^{-kL} = 5000$: $e^{-kL} = 0.005 \Rightarrow kL = \ln 200 = 5.2983$.
+5. $L = 5.2983 / 0.11513 = 46.02$ units.
+
+Sanity check: $5000$ cycles lies between $100$ cycles (load 80) and $10000$ cycles (load 40), so the load must lie between 40 and 80, and closer to 40 since 5000 is closer to 10000 on a log scale: 46.02 fits.
+@@ final | Final answer
+**Option B - 46.02**.
+@@ option A | incorrect
+40.00 is the load that gives 10,000 cycles (half the load of 80). 5,000 is fewer cycles than 10,000, so the load must be higher than 40.
+@@ option B | correct
+Solving $10^6 e^{-0.11513 L} = 5000$ gives $L = \ln(200)/0.11513 = 46.02$.
+@@ option C | incorrect
+60.01 would correspond to a cycle count of about $10^6 e^{-6.909} \approx 1000$, far fewer than 5000.
+@@ option D | incorrect
+At load 92.02 the model gives $10^6 e^{-0.11513 \times 92.02} \approx 25$ cycles, far below 5000. (Note that 92.02 is exactly twice 46.01: it comes from doubling the answer instead of solving the equation.)
+@@ takeaways | GATE takeaway
+For exponential-decay data, divide two points to eliminate $A$, take logarithms to get $k$, and always sanity-check the answer lies between the known loads.

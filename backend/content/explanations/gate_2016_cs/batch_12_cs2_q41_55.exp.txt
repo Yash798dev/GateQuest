@@ -1,0 +1,421 @@
+# GATE 2016, paper CS-2 (session 2) - Computer Science Q41-55.
+
+=== 2016 | CS-2 | 2 | CS-2 | 41
+status: verified
+derived: B
+@@ concept | Concept: adjacency lists and linear-time processing
+An undirected graph in adjacency-list form stores each edge $\{u,v\}$ **twice**: once in $\mathrm{adj}[u]$ and once in $\mathrm{adj}[v]$. The total number of entries is $2m$ and the number of lists is $n$, so one full scan of the structure costs $\Theta(n + m)$. **Bucketing by vertex number** (as in radix/counting sort) arranges items by vertex in linear time.
+@@ understanding | Understanding the question
+Set, for each adjacency entry $[v]$ in $\mathrm{adj}[u]$, a pointer to its *twin* $[u]$ in $\mathrm{adj}[v]$. Memory is unlimited; we need the most efficient time bound.
+@@ solution | Step-by-step solution
+1. **Pass 1 (transpose):** for $u = 1, \dots, n$, for each entry $e = [v]$ in $\mathrm{adj}[u]$, append $e$ to a new list $L[v]$. Since $u$ increases, every $L[v]$ ends up containing the entries $[v]$-pointing-to-$v$ coming from each neighbour $u$ **in increasing order of $u$**. Cost $\Theta(n + m)$.
+2. **Pass 2 (sort the original lists):** apply the same trick once more, now moving through $L$, to rebuild every adjacency list $\mathrm{adj}'[v]$ sorted by neighbour id. Cost $\Theta(n+m)$.
+3. Now the $i$-th entry of $L[v]$ is the entry $u_i \to v$ and the $i$-th entry of $\mathrm{adj}'[v]$ is the entry $v \to u_i$ for the **same** $u_i$ (both enumerate the neighbours of $v$ in increasing order). They are twins, so set the pointers in a final scan: $\Theta(n+m)$.
+4. Total $\Theta(n+m)$. This is optimal because each of the $2m$ entries needs a pointer written ($\Omega(m)$), and each vertex's list must be visited ($\Omega(n)$).
+@@ final | Final answer
+**Option B - $\Theta(n+m)$.**
+@@ option A | incorrect
+$\Theta(n^2)$ is the cost of building and scanning an adjacency **matrix**; the lists need only $n + 2m$ steps, which can be far less than $n^2$ for sparse graphs.
+@@ option B | correct
+Two bucket-sort passes plus one scan solve it in $\Theta(n + m)$, which is also a lower bound.
+@@ option C | incorrect
+$\Theta(m^2)$ would be what a naive "for every entry search the other list" approach costs in the worst case, but a bucket-based method avoids searching.
+@@ option D | incorrect
+$\Theta(n^4)$ is far larger than the straightforward quadratic approach and is not an efficient algorithm.
+@@ takeaways | GATE takeaway
+Bucket (radix) techniques turn "match up the two copies of each edge" into linear time: $\Theta(V+E)$.
+
+=== 2016 | CS-2 | 2 | CS-2 | 42
+status: verified
+derived: B
+@@ concept | Concept: acceptance in NFAs and closure properties
+An NFA accepts a string if **some** run ends in an accepting state. Making **every** state accepting means every string the automaton can *read to completion* is accepted, but strings that cannot be read at all (no valid run) are still rejected. Also, **regular languages are closed under intersection with any language that is itself regular**, but intersection with an arbitrary language need not be regular, except for trivial choices of $A$ such as $\emptyset$.
+@@ understanding | Understanding the question
+I: if all states of an NFA are accepting, then $L = \Sigma^*$. II: there is a regular language $A$ such that for **all** languages $B$, $A \cap B$ is regular.
+@@ solution | Step-by-step solution
+1. **Statement I is false.** Take the NFA with states $q_0$ (start) and $q_1$, both accepting, and the only transition $q_0 \xrightarrow{a} q_1$ (over $\Sigma = \{a\}$ or $\{a,b\}$). It accepts $\varepsilon$ and $a$, but not $aa$ (no move from $q_1$) and not $b$. So $L \ne \Sigma^*$. The accepted language is *prefix-closed* but not necessarily everything.
+2. **Statement II is true.** Choose $A = \emptyset$ (a regular language). For every language $B$, $A\cap B = \emptyset$ is regular.
+3. So only II holds.
+@@ final | Final answer
+**Option B - only II.**
+@@ option A | incorrect
+Statement I fails with the two-state NFA above; it accepts only $\varepsilon$ and $a$.
+@@ option B | correct
+II is true with $A = \emptyset$ (empty language), and I is false by the counter-example.
+@@ option C | incorrect
+It accepts I, but the NFA with transition $q_0 \xrightarrow{a} q_1$ and both states accepting accepts only $\{\varepsilon, a\}$, not all strings.
+@@ option D | incorrect
+It rejects II, but $A = \emptyset$ makes $A \cap B$ equal to $\emptyset$ (regular) for every $B$, so II is true.
+@@ takeaways | GATE takeaway
+"All states accepting" does not give $\Sigma^*$ unless the automaton can read every string. "There exists" statements are proved by a single example, here the empty set.
+
+=== 2016 | CS-2 | 2 | CS-2 | 43
+status: verified
+derived: B
+@@ concept | Concept: context-free languages and the pumping lemma
+A language is context-free if a **PDA** (one stack) accepts it. A stack can match **one** pair of counts at a time (push for one symbol, pop for the next). Languages that require checking **two independent equalities** at the same time, such as $a^nb^nc^n$, are not context-free (pumping lemma for CFLs).
+@@ understanding | Understanding the question
+$L_1 = \{a^nb^mc^{n+m} : m,n \ge 1\}$ and $L_2 = \{a^nb^nc^{2n} : n \ge 1\}$. Which are context-free?
+@@ solution | Step-by-step solution
+1. **$L_1$ is context-free.** The number of $c$'s equals the **sum** of the $a$'s and $b$'s. A PDA pushes a marker for every $a$ and for every $b$, then pops one marker per $c$. Grammar: $S \to aSc \mid aTc$, $T \to bTc \mid bc$.
+2. **$L_2$ is not context-free.** It needs $\#a = \#b$ **and** $\#c = 2\#a$. After a stack is used to compare $a$'s with $b$'s it has been emptied; there is nothing left to compare $c$'s against $a$'s. Formally, by the pumping lemma for CFLs, pick $z = a^pb^pc^{2p}$; any decomposition $z = uvwxy$ with $|vwx|\le p$ and $vx \ne \varepsilon$ affects at most two adjacent kinds of symbols, and pumping breaks at least one of the two required equalities.
+3. So $L_1$ is context-free and $L_2$ is not.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+$L_2$ is not context-free; it needs two simultaneous equalities.
+@@ option B | correct
+$L_1$ has a single counting relation ($\#c = \#a + \#b$) that one stack handles; $L_2$ has two independent relations.
+@@ option C | incorrect
+This reverses the truth: $L_2$ is the language that is not context-free.
+@@ option D | incorrect
+$L_1$ is context-free (grammar above), so "neither" is wrong.
+@@ takeaways | GATE takeaway
+One stack can enforce one counting relation, even a sum; two independent relations over three blocks ($a^nb^nc^n$ and variants like $a^nb^nc^{2n}$) are beyond CFLs.
+
+=== 2016 | CS-2 | 2 | CS-2 | 44
+status: verified
+derived: C
+@@ concept | Concept: decidability and bounded simulation
+A property is **decidable** if a halting algorithm can answer yes/no. "Runs for at least $k$ steps" is a *bounded* property: simulating a TM for only $k$ steps always terminates. Key fact: in $k$ steps a single-tape TM head moves at most $k$ cells, so only the first $k$ symbols of the input can influence the first $k$ steps. In contrast, "accepts the empty string" is a **semantic** property of $L(M)$ (non-trivial), undecidable by **Rice's theorem**.
+@@ understanding | Understanding the question
+$L_1$: $M$ takes at least 2016 steps on **some** input. $L_2$: $M$ takes at least 2016 steps on **all** inputs. $L_3$: $M$ accepts $\varepsilon$. Which are recursive (decidable)?
+@@ solution | Step-by-step solution
+1. **$L_1$ is decidable.** The first 2016 steps depend only on the first 2016 symbols of the input, so it is enough to try the finitely many input strings of length $\le 2016$ and simulate $M$ on each for at most 2016 steps. If any of them is still running after 2015 steps, answer yes. Otherwise no.
+2. **$L_2$ is decidable** for the same reason: check the finitely many inputs of length $\le 2016$ (longer inputs behave like their length-2016 prefix for the first 2016 steps); answer yes only if every one of them needs at least 2016 steps.
+3. **$L_3$ is not decidable.** "Does $M$ accept $\varepsilon$?" is the acceptance problem for a fixed input; it is undecidable (and by Rice's theorem it is a non-trivial property of $L(M)$).
+4. So $L_1$ and $L_2$ are recursive, $L_3$ is not.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+It claims $L_2$ is not recursive, but $L_2$ is decidable by bounded simulation on finitely many inputs.
+@@ option B | incorrect
+It claims $L_1$ is not recursive, but a 2016-step bound makes it decidable.
+@@ option C | correct
+$L_1$ and $L_2$ are decidable via bounded simulation; $L_3$ is undecidable.
+@@ option D | incorrect
+$L_3$ cannot be decidable, since deciding whether an arbitrary TM accepts $\varepsilon$ would solve the halting problem.
+@@ takeaways | GATE takeaway
+Anything checkable by a **fixed number of steps** is decidable; questions about what a machine *eventually* does (accepts, halts, language empty) are undecidable.
+
+=== 2016 | CS-2 | 2 | CS-2 | 45
+status: verified
+derived: B
+@@ concept | Concept: left recursion in grammars
+A grammar has **direct left recursion** if some rule is $A \to A\alpha$. It has **indirect left recursion** if $A \Rightarrow^+ A\alpha$ through other non-terminals (for example $A \to Bx$, $B \to Ay$). Top-down (LL) parsers loop forever on left recursion, so it must be eliminated.
+Test: for each non-terminal, follow only the **leftmost** symbol (and further through nullable symbols) and see whether you can come back to the same non-terminal.
+@@ understanding | Understanding the question
+Choose the grammar with **no** left recursion (direct or indirect).
+@@ solution | Step-by-step solution
+| Grammar | Leftmost-symbol chains | Left recursive? |
+|---|---|---|
+| A | $A \to Aa$ | **yes (direct)** |
+| B | $S \to A, B, c$; $A \to B, \varepsilon$; $B \to e$ | no cycle |
+| C | $S \to A$; $A \to S\ldots$ via $A \to Sc$, so $S \Rightarrow Aa \Rightarrow Sca$ | **yes (indirect)** |
+| D | $B \to Ae$ and $A \to Bd$: $A \Rightarrow Bd \Rightarrow Aed$ | **yes (indirect)** |
+
+For option B: from $S$ the leftmost symbols are $A$, $B$ or $c$. From $A$: $B$ or $\varepsilon$. From $B$: terminal $e$. The chain $S \to A \to B \to e$ never returns to $S$, $A$ or $B$ itself, so there is no left recursion. (Because $A$ is nullable, the symbol after $A$ in $S \to Ab$ is $b$, a terminal.)
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The rule $A \to Aa$ has the non-terminal $A$ as the leftmost symbol of its own right-hand side, which is **direct left recursion**; a top-down parser would expand $A$ forever without consuming input.
+@@ option B | correct
+No non-terminal can derive a sentential form beginning with itself.
+@@ option C | incorrect
+$S \to Aa$ and $A \to Sc$ give $S \Rightarrow Aa \Rightarrow Sca$: indirect left recursion.
+@@ option D | incorrect
+$A \to Bd$ and $B \to Ae$ give $A \Rightarrow Bd \Rightarrow Aed$: indirect left recursion.
+@@ takeaways | GATE takeaway
+Draw the "leftmost-first" graph (including through nullable symbols). A cycle means left recursion.
+
+=== 2016 | CS-2 | 2 | CS-2 | 46
+status: verified
+derived: A
+@@ concept | Concept: grammars for array declarations
+A declaration `int a[10][3];` has the shape `int id [num] [num] ... ;` with **one or more** bracketed dimensions. A grammar is correct for the task if it generates exactly strings of that form (the semicolon and the dimension number are not essential for the comparison; here both grammars ignore them).
+@@ understanding | Understanding the question
+G1: $D \to \text{int } L;\ L \to \text{id}[E;\ E \to \text{num}]\ \mid \text{num}][E$.
+G2: $D \to \text{int } L;\ L \to \text{id } E;\ E \to E[\text{num}] \mid [\text{num}]$.
+Do they generate a single array declaration with at least one dimension?
+@@ solution | Step-by-step solution
+1. **G1:** $L \to \text{id}[E$ and $E \to \text{num}]$ gives `id[num]` (one dimension). Using $E \to \text{num}][E$ repeatedly: $E \Rightarrow \text{num}][E \Rightarrow \text{num}][\text{num}][E \Rightarrow \dots \Rightarrow \text{num}][\text{num}]$, so `id[num][num]...[num]` for any number of dimensions $\ge 1$. G1 is correct.
+2. **G2:** $E \to [\text{num}]$ gives one dimension, and $E \to E[\text{num}]$ (left recursive) appends further dimensions: $E \Rightarrow E[\text{num}] \Rightarrow [\text{num}][\text{num}]$. So `id[num]...[num]` with $\ge 1$ dimensions. G2 is correct (left recursion is fine for the *language* it generates).
+3. Both generate the required declarations.
+
+| Dimensions | G1 derivation | G2 derivation |
+|---|---|---|
+| 1 | $L \to \text{id}[E \to \text{id}[\text{num}]$ | $E \to [\text{num}]$ |
+| 2 | $E \to \text{num}][E \to \text{num}][\text{num}]$ | $E \to E[\text{num}] \to [\text{num}][\text{num}]$ |
+@@ final | Final answer
+**Option A - both G1 and G2.**
+@@ option A | correct
+Each grammar can produce one or more dimensions with the correct brackets.
+@@ option B | incorrect
+It claims G2 is wrong, but its left-recursive rule only affects parsing technique, not the language generated.
+@@ option C | incorrect
+It claims G1 is wrong, but its right-recursive rule $E \to \text{num}][E$ correctly produces any number of dimensions.
+@@ option D | incorrect
+Both grammars generate valid declarations, so "neither" is incorrect.
+@@ takeaways | GATE takeaway
+To judge a grammar, test it with 1 and 2 repetitions; left vs right recursion changes the parsing method, not the generated language.
+
+=== 2016 | CS-2 | 2 | CS-2 | 47
+status: verified
+derived: 8.25
+@@ concept | Concept: preemptive SJF (SRTF) scheduling
+At every instant (arrival or completion) run the process with the **shortest remaining burst**. Turnaround time $=$ completion time $-$ arrival time.
+@@ understanding | Understanding the question
+P1 (AT 0, BT 10), P2 (AT 3, BT 6), P3 (AT 7, BT 1), P4 (AT 8, BT 3).
+@@ solution | Step-by-step solution
+Timeline:
+- 0-3: P1 runs (remaining 7 at $t=3$).
+- 3: P2 arrives (6 < 7): P2 runs 3-7 (remaining 2).
+- 7: P3 arrives (1 < 2): P3 runs 7-8 and finishes at 8.
+- 8: P4 arrives (3); remaining: P2 = 2, P4 = 3, P1 = 7. P2 runs 8-10 and finishes at 10.
+- 10-13: P4 runs and finishes at 13.
+- 13-20: P1 runs its remaining 7 ms and finishes at 20.
+
+| Process | Arrival | Completion | Turnaround |
+|---|---|---|---|
+| P1 | 0 | 20 | 20 |
+| P2 | 3 | 10 | 7 |
+| P3 | 7 | 8 | 1 |
+| P4 | 8 | 13 | 5 |
+| **Sum** | | | **33** |
+
+Average $= 33 / 4 = 8.25$ ms.
+
+```svg
+<svg viewBox="0 0 440 70" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <g stroke="#334155">
+    <rect x="10" y="15" width="60" height="26" fill="#bfdbfe"/><rect x="70" y="15" width="80" height="26" fill="#bbf7d0"/>
+    <rect x="150" y="15" width="20" height="26" fill="#fde68a"/><rect x="170" y="15" width="40" height="26" fill="#bbf7d0"/>
+    <rect x="210" y="15" width="60" height="26" fill="#fecaca"/><rect x="270" y="15" width="140" height="26" fill="#bfdbfe"/>
+  </g>
+  <g text-anchor="middle"><text x="40" y="32">P1</text><text x="110" y="32">P2</text><text x="160" y="32">P3</text><text x="190" y="32">P2</text><text x="240" y="32">P4</text><text x="340" y="32">P1</text></g>
+  <g text-anchor="middle" fill="#475569"><text x="10" y="58">0</text><text x="70" y="58">3</text><text x="150" y="58">7</text><text x="170" y="58">8</text><text x="210" y="58">10</text><text x="270" y="58">13</text><text x="410" y="58">20</text></g>
+</svg>
+```
+@@ final | Final answer
+**8.25 ms** (accepted range 8.2 to 8.3).
+@@ mistakes | Common mistakes
+Reporting *waiting* time (average $= (10 + 4 + 0 + 2)/4 = 4$) or forgetting that P2 is pre-empted at $t = 7$.
+@@ takeaways | GATE takeaway
+Turnaround $=$ completion $-$ arrival. SRTF re-evaluates the choice at every arrival.
+
+=== 2016 | CS-2 | 2 | CS-2 | 48
+status: verified
+derived: C
+@@ concept | Concept: requirements of a critical-section solution
+1. **Mutual exclusion:** at most one process in the critical section.
+2. **Progress:** if no process is in the critical section, the decision of who enters next involves only processes that want to enter, and cannot be postponed forever; a process outside its critical section must not block others.
+3. **Bounded waiting:** a bound on the number of times others may enter before a waiting process.
+@@ understanding | Understanding the question
+Shared variable `turn` (initially 0). P0: `while (turn == 1);` CS `turn = 1;`. P1: `while (turn == 0);` CS `turn = 0;`. Which requirement fails?
+@@ solution | Step-by-step solution
+1. **Mutual exclusion holds:** P0 enters only when `turn == 0`; P1 only when `turn == 1`; `turn` cannot be both.
+2. **Progress fails (strict alternation):** suppose `turn == 1` and P1 has no wish to enter its critical section (it is busy elsewhere or has terminated). P0 wants to enter but `while (turn == 1)` keeps it waiting indefinitely, even though the critical section is free. A process *outside* its critical section blocks another.
+3. Bounded waiting is satisfied while both keep alternating (each waits at most one entry of the other), so D is not the issue.
+
+| Scenario | Result |
+|---|---|
+| both processes want CS repeatedly | alternate correctly |
+| P1 stops needing the CS while turn = 1 | P0 starved: **progress violated** |
+@@ final | Final answer
+**Option C - violates progress.**
+@@ option A | incorrect
+It is not correct: strict alternation forces a process to wait for a process that may never run.
+@@ option B | incorrect
+Mutual exclusion holds because only the process whose turn it is can enter.
+@@ option C | correct
+A process that does not want the critical section can keep the other out forever by never setting `turn`.
+@@ option D | incorrect
+Bounded waiting holds: while both processes keep requesting entry, each can enter at most once between two entries of the other, so no process is overtaken more than once. (When the other process never requests entry, the count of overtakes is zero, so the bound is not violated either.) The real failure is progress, not bounded waiting.
+@@ takeaways | GATE takeaway
+Strict alternation (with a single `turn` variable) gives mutual exclusion but not progress. Peterson's algorithm adds `flag[]` to fix this.
+
+=== 2016 | CS-2 | 2 | CS-2 | 49
+status: verified
+derived: 7
+@@ concept | Concept: counting semaphore
+A counting semaphore $S$ starts with an initial value. $P(S)$ (wait) decrements $S$ and **blocks** if the value would become negative (the caller waits until a $V$ arrives). $V(S)$ (signal) increments $S$ and wakes one blocked process if any. Number of successful $P$ operations is limited by initial value plus the number of $V$'s done.
+@@ understanding | Understanding the question
+20 $P$ operations and 12 $V$ operations are issued in some order. We want the **largest initial value** for which at least one $P$ **can** remain blocked (for some ordering).
+@@ solution | Step-by-step solution
+1. To make blocking as likely as possible, all 20 $P$'s run first. The initial value $s$ lets the first $s$ of them proceed; the rest block.
+2. The 12 $V$'s then release 12 of the blocked ones. Blocked processes remaining $= 20 - s - 12 = 8 - s$.
+3. At least one remains blocked iff $8 - s \ge 1$, i.e. $s \le 7$.
+4. The largest possible initial value is $s = 7$: then 7 $P$'s proceed, 13 block, 12 $V$'s release 12 of them, and **one** stays blocked forever.
+
+| $s$ | P's passing at once | Blocked after P's | After 12 V's |
+|---|---|---|---|
+| 7 | 7 | 13 | **1 blocked** |
+| 8 | 8 | 12 | 0 blocked |
+@@ final | Final answer
+**7.**
+@@ takeaways | GATE takeaway
+Total decrements $-$ (initial value $+$ increments) $>0$ means some $P$ is stuck: $20 - (s + 12) > 0 \Rightarrow s < 8$.
+
+=== 2016 | CS-2 | 2 | CS-2 | 50
+status: verified
+derived: 30
+@@ concept | Concept: average access time of a cache
+$\text{Average latency} = (\text{hit rate})\times t_{cache} + (\text{miss rate})\times t_{disk}$, where hit rate $=1-$ miss rate. (If a miss must first check the cache, one may add $t_{cache}$ to every access; the conclusion is the same here.)
+@@ understanding | Understanding the question
+$t_{cache} = 1$ ms, $t_{disk} = 10$ ms. Miss rate by cache size: 10 MB 80%, 20 MB 60%, 30 MB 40%, 40 MB 35%, ... We need the smallest size (a multiple of 10 MB) giving **average latency below 6 ms**.
+@@ solution | Step-by-step solution
+Average latency $= (1 - m)\cdot 1 + m \cdot 10 = 1 + 9m$.
+
+| Cache | Miss rate $m$ | Average latency |
+|---|---|---|
+| 10 MB | 0.80 | $1 + 7.2 = 8.2$ ms |
+| 20 MB | 0.60 | $1 + 5.4 = 6.4$ ms |
+| **30 MB** | 0.40 | $1 + 3.6 = 4.6$ ms |
+| 40 MB | 0.35 | $1 + 3.15 = 4.15$ ms |
+
+Latency $< 6$ ms needs $1 + 9m < 6 \Rightarrow m < 0.5556$. The first size with miss rate below 55.6% is **30 MB** (20 MB gives 60%).
+
+(With the alternative model "always pay 1 ms for the cache lookup, plus 10 ms on a miss": $1 + 10m < 6 \Rightarrow m < 0.5$, again satisfied first at 30 MB.)
+@@ final | Final answer
+**30 MB.**
+@@ takeaways | GATE takeaway
+Compute the **maximum allowed miss rate** first, then read the first cache size meeting it from the table.
+
+=== 2016 | CS-2 | 2 | CS-2 | 51
+status: verified
+derived: C
+@@ concept | Concept: recoverable, cascadeless and strict schedules
+- **Recoverable:** if $T_j$ reads a value written by $T_i$, then $T_i$ commits before $T_j$ commits.
+- **Cascadeless (ACA):** no transaction reads a value written by an **uncommitted** transaction (so an abort never forces other aborts).
+- **Strict:** no transaction reads **or overwrites** a value written by an uncommitted transaction until it commits or aborts.
+Strict $\subset$ cascadeless $\subset$ recoverable.
+@@ understanding | Understanding the question
+$S = r_2(X);\ r_1(X);\ r_2(Y);\ w_1(X);\ r_1(Y);\ w_2(X);\ a_1;\ a_2$.
+@@ solution | Step-by-step solution
+List who touches what and when:
+
+| Step | Operation | Comment |
+|---|---|---|
+| 1 | $r_2(X)$ | reads initial $X$ |
+| 2 | $r_1(X)$ | reads initial $X$ |
+| 3 | $r_2(Y)$ | reads initial $Y$ |
+| 4 | $w_1(X)$ | $T_1$ writes $X$ (uncommitted) |
+| 5 | $r_1(Y)$ | reads initial $Y$ |
+| 6 | $w_2(X)$ | $T_2$ **overwrites** $X$ written by uncommitted $T_1$ |
+| 7 | $a_1$ | $T_1$ aborts |
+| 8 | $a_2$ | $T_2$ aborts |
+
+1. **Dirty reads:** every read ($r_2(X), r_1(X), r_2(Y), r_1(Y)$) happens before any write to that item, or reads the initial value. No transaction ever reads an uncommitted write. So the schedule is **cascadeless**, hence also **recoverable** (nobody committed anyway).
+2. **Strictness:** $w_2(X)$ overwrites $T_1$'s uncommitted write before $T_1$ ends, which violates strictness. So the schedule is **not strict**.
+3. Therefore "S does not have a cascading abort" is the true statement.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+The schedule is recoverable: no transaction reads uncommitted data, and both transactions abort rather than commit, so no commit order can be violated.
+@@ option B | incorrect
+It is recoverable but has no cascading abort: no read depends on another transaction's uncommitted write, so aborting $T_1$ does not force $T_2$ to abort.
+@@ option C | correct
+No dirty read occurs, so the schedule is cascadeless.
+@@ option D | incorrect
+$w_2(X)$ overwrites the uncommitted value written by $T_1$, so the schedule is not strict.
+@@ takeaways | GATE takeaway
+Cascadeless means no reads of uncommitted data; strict also forbids overwriting uncommitted data. Look for write-then-read and write-then-write pairs before the first transaction ends.
+
+=== 2016 | CS-2 | 2 | CS-2 | 52
+status: verified
+derived: 2
+@@ concept | Concept: SQL aggregation with `WITH` (common table expressions)
+`WITH name AS (query)` defines a temporary named result that later queries can use. `GROUP BY district_name` with `SUM(capacity)` produces one row per district. `AVG` over a derived table averages those per-district totals (not the original rows).
+@@ understanding | Understanding the question
+The first CTE `total` gives the total capacity per district; `total_avg` gives the average of those totals; the final query returns districts whose total is $\ge$ that average.
+@@ solution | Step-by-step solution
+1. District totals:
+
+| District | Rows | Total capacity |
+|---|---|---|
+| Ajmer | 20 | 20 |
+| Bikaner | 10 + 10 + 20 | 40 |
+| Churu | 10 + 20 | 30 |
+| Dungargarh | 10 | 10 |
+
+2. Average of the four totals $= (20 + 40 + 30 + 10)/4 = 100/4 = 25$.
+3. Districts with total $\ge 25$: **Bikaner (40)** and **Churu (30)**.
+4. The query returns 2 tuples.
+@@ final | Final answer
+**2.**
+@@ mistakes | Common mistakes
+Averaging the raw capacity column ($(20+10+10+20+10+20+10)/7 = 14.3$), which would return Ajmer, Bikaner and Churu.
+@@ takeaways | GATE takeaway
+Evaluate CTEs one after another; an aggregate of an aggregate uses the grouped rows, not the base table.
+
+=== 2016 | CS-2 | 2 | CS-2 | 53
+status: verified
+derived: 200
+@@ concept | Concept: minimum frame size in CSMA/CD
+For a sender to **detect a collision while still transmitting**, the frame transmission time must be at least the **round-trip time**: $T_{frame} \ge 2T_p$. So
+$$L_{min} = 2 \times T_p \times B.$$
+@@ understanding | Understanding the question
+Bandwidth $B = 20 \times 10^6$ bit/s; maximum one-way propagation time $T_p = 40\ \mu s$.
+@@ solution | Step-by-step solution
+1. Round-trip time $= 2T_p = 80\ \mu s = 80 \times 10^{-6}$ s.
+2. Minimum frame length in bits $= 80\times 10^{-6} \times 20 \times 10^6 = 1600$ bits.
+3. In bytes: $1600 / 8 = 200$ bytes.
+@@ final | Final answer
+**200 bytes.**
+@@ mistakes | Common mistakes
+Using one-way propagation time (100 bytes) instead of the round trip, or leaving the answer in bits (1600).
+@@ takeaways | GATE takeaway
+CSMA/CD: $L_{min} = 2T_pB$ bits. Classic Ethernet: 10 Mbps and 51.2 $\mu$s round trip give 512 bits = 64 bytes.
+
+=== 2016 | CS-2 | 2 | CS-2 | 54
+status: verified
+derived: B
+@@ concept | Concept: IEEE 802.11 (Wi-Fi) MAC
+802.11 uses **CSMA/CA** (collision *avoidance*) because a radio cannot reliably detect collisions while transmitting. Features: virtual carrier sensing with **RTS/CTS** to solve the *hidden terminal* problem, **link-layer ACKs** for unicast frames, and several channels in the 2.4 GHz band, of which channels 1, 6 and 11 do not overlap.
+@@ understanding | Understanding the question
+Evaluate I (at least three non-overlapping channels), II (RTS-CTS is used for collision detection), III (unicast frames are ACKed).
+@@ solution | Step-by-step solution
+1. **I true:** the 2.4 GHz band has three non-overlapping channels (1, 6, 11); 5 GHz has many more.
+2. **II false:** RTS/CTS is used for **collision avoidance** (reserving the medium and handling hidden nodes); wireless stations cannot detect collisions, so it is not "collision detection".
+3. **III true:** every unicast frame is acknowledged with an ACK after a short interframe space; a missing ACK triggers retransmission.
+4. True: I and III.
+@@ final | Final answer
+**Option B - I and III only.**
+@@ option A | incorrect
+It includes II, but RTS/CTS prevents collisions (avoidance); detection is not possible in wireless.
+@@ option B | correct
+I is true (channels 1, 6 and 11 do not overlap in the 2.4 GHz band) and III is true (unicast frames are acknowledged); II is false because RTS/CTS avoids collisions rather than detecting them.
+@@ option C | incorrect
+It includes II (false) and leaves out I, which is true.
+@@ option D | incorrect
+It selects only statement II, which is the one false statement: RTS/CTS reserves the channel to avoid collisions (collision *avoidance*), it does not detect them. It also drops I and III, which are both true.
+@@ takeaways | GATE takeaway
+Wired Ethernet: CSMA/CD (detect). Wireless 802.11: CSMA/CA (avoid) with ACKs and optional RTS/CTS.
+
+=== 2016 | CS-2 | 2 | CS-2 | 55
+status: verified
+derived: 4
+@@ concept | Concept: window size and sequence numbers in Selective Repeat
+To keep the link **100% utilised**, the sender's window must cover the whole round trip: $W = \left\lceil\dfrac{T_{frame} + 2T_p}{T_{frame}}\right\rceil = 1 + 2a$ (rounded up), with $a = T_p / T_{frame}$. In **Selective Repeat**, the sequence-number space must be at least **twice the window**: $2^k \ge 2W$, to avoid confusing old and new frames.
+@@ understanding | Understanding the question
+Link rate 128 kbps, one-way delay 150 ms, frame size 1 KB $= 8192$ bits, ACK transmission ignored. Find the minimum number of sequence-number bits.
+@@ solution | Step-by-step solution
+1. $T_{frame} = 8192 / 128{,}000 = 0.064$ s $= 64$ ms.
+2. Round trip (ignoring ACK transmission) $= 2 \times 150 = 300$ ms.
+3. Window needed $W = \lceil (64 + 300)/64 \rceil = \lceil 5.69 \rceil = 6$ frames.
+4. Selective Repeat needs sequence numbers $\ge 2W = 12$.
+5. $2^k \ge 12 \Rightarrow k = 4$ (since $2^3 = 8 < 12 \le 16 = 2^4$).
+
+| Quantity | Value |
+|---|---|
+| $T_{frame}$ | 64 ms |
+| round trip | 300 ms |
+| window $W$ | 6 |
+| sequence numbers needed | 12 |
+| bits | **4** |
+@@ final | Final answer
+**4 bits.**
+@@ mistakes | Common mistakes
+Using $\lceil\log_2 Wceil = 3$ bits (forgetting that Selective Repeat needs the sequence space to be **twice** the window), or using the Go-Back-N rule $W + 1 = 7$ numbers, which would also give 3 bits.
+@@ takeaways | GATE takeaway
+Selective Repeat: $\text{seq bits} = \lceil \log_2 (2W) \rceil$; Go-Back-N: $\lceil\log_2(W+1)\rceil$.

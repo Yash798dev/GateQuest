@@ -1,0 +1,263 @@
+# GATE 2016, paper CS-2 (session 2) - Computer Science Q21-30.
+
+=== 2016 | CS-2 | 2 | CS-2 | 21
+status: verified
+derived: A
+@@ concept | Concept: B+ tree structure
+A **B+ tree** is a multi-way search tree used for database indexes. All **records (or record pointers) are stored in the leaves**; internal nodes only guide the search. Leaves are linked for range scans. Each node (except the root) is at least half full. Insertion and deletion keep the tree **height-balanced** by splitting and merging nodes.
+@@ understanding | Understanding the question
+Why are B+ trees called *balanced*? We must identify the structural property that the term refers to, among four candidate descriptions of path lengths and node sizes.
+@@ solution | Step-by-step solution
+1. When a node overflows it **splits** and pushes a separator key up; when the root splits, the *whole tree grows taller by one at the top*. So all leaves always move down together.
+2. Therefore every leaf stays at **exactly the same depth** from the root: the path length from the root to any leaf is identical.
+3. This guarantees the search cost is $O(\log_m n)$ for every key.
+4. Other properties (sibling fan-out, number of records per leaf) are only constrained by minimum/maximum occupancy, not by being equal or within one.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The defining balance property: all root-to-leaf paths have equal length.
+@@ option B | incorrect
+"At most 1 difference" describes weaker balance as in AVL trees. B+ trees guarantee **zero** difference.
+@@ option C | incorrect
+Sibling nodes may have different numbers of children (anything between the minimum $\lceil m/2\rceil$ and the maximum $m$).
+@@ option D | incorrect
+The number of records per leaf can differ by a lot (anywhere between half full and full), so leaves are not equalised.
+@@ takeaways | GATE takeaway
+B+ tree: all leaves at the same level; height $\approx \log_{\text{fanout}}(\text{records})$; leaves hold the data and are linked.
+
+=== 2016 | CS-2 | 2 | CS-2 | 22
+status: verified
+derived: A
+@@ concept | Concept: conflict serializability and the precedence graph
+Draw a vertex per transaction and an edge $T_i \to T_j$ if an operation of $T_i$ **conflicts with and precedes** an operation of $T_j$ (read-write, write-read or write-write on the same item). A schedule is **conflict-serializable iff the precedence graph is acyclic**. Any **topological order** of that DAG is an equivalent serial schedule.
+@@ understanding | Understanding the question
+The schedule is serializable, so the graph is a DAG. Which ordering of its vertices is guaranteed to give an equivalent serial schedule?
+@@ solution | Step-by-step solution
+1. A topological order lists each transaction after every transaction it must follow ($T_i$ before $T_j$ for every edge $T_i \to T_j$).
+2. Executing the transactions serially in that order respects every conflict direction, so every conflicting pair keeps the same relative order as in $S$: the serial schedule is conflict-equivalent to $S$.
+3. Depth-first or breadth-first visiting orders, or sorting by index, do not ensure that edge directions are respected (a vertex can be visited before its predecessors).
+@@ final | Final answer
+**Option A - topological order.**
+@@ option A | correct
+A topological order places every transaction after those it depends on, so it is an equivalent serial schedule.
+@@ option B | incorrect
+A DFS visiting order may visit a vertex before one of its predecessors (DFS *finishing* order reversed is a topological order, but the plain visiting order is not).
+@@ option C | incorrect
+BFS order from some start vertex can place a vertex before a predecessor that is not reachable from the start vertex through earlier levels, violating edges.
+@@ option D | incorrect
+Transaction indices are arbitrary labels; an edge $T_5 \to T_2$ would be violated by ascending index order.
+@@ takeaways | GATE takeaway
+Serializable $\Leftrightarrow$ precedence graph acyclic; equivalent serial order = topological sort.
+
+=== 2016 | CS-2 | 2 | CS-2 | 23
+status: verified
+derived: A
+@@ concept | Concept: digital signature verification
+A signature is created with the **sender's private key** and verified with the **sender's public key**. Public keys are available to everyone, which lets anyone check the signature, while only the owner can create it.
+@@ understanding | Understanding the question
+Anarkali signs and sends; Salim verifies. Which key does Salim use?
+@@ solution | Step-by-step solution
+1. Anarkali signs with her **private** key (only she holds it).
+2. Salim needs to check that the signature came from Anarkali, so he applies her **public** key to the signature and compares with the message digest.
+3. Salim's own keys are irrelevant to verifying *her* signature (they would only be used for encrypting messages *to* him).
+@@ final | Final answer
+**Option A - Anarkali's public key.**
+@@ option A | correct
+Verification uses the signer's public key: Salim applies Anarkali's public key to her signature and compares the result with the digest of the received message. Only her private key could have produced a signature that passes this check.
+@@ option B | incorrect
+Salim's public key is used by others to encrypt messages for Salim, not to verify Anarkali's signature.
+@@ option C | incorrect
+Salim's private key decrypts messages encrypted to him; it has no role in verifying Anarkali's signature.
+@@ option D | incorrect
+Anarkali's private key is secret and not available to Salim; if it were shared the signature would prove nothing.
+@@ takeaways | GATE takeaway
+Sign = sender's private key; verify = sender's public key. Encrypt = receiver's public key; decrypt = receiver's private key.
+
+=== 2016 | CS-2 | 2 | CS-2 | 24
+status: verified
+derived: D
+@@ concept | Concept: Ethernet CSMA/CD
+**CSMA/CD** (Carrier Sense Multiple Access with Collision Detection): a station (1) listens before sending, (2) while transmitting continues to **listen** for a collision, (3) on a collision it **stops** and sends a short **jam signal** so that all stations notice, then (4) waits a random time chosen by **binary exponential backoff** and retries. After the $n$-th collision the waiting time is chosen from $0, 1, \dots, 2^n - 1$ slot times.
+@@ understanding | Understanding the question
+Find the statement about Ethernet that is true.
+@@ solution | Step-by-step solution
+1. **A is false:** a station keeps sensing the medium while transmitting; that is how collision detection works.
+2. **B is false:** padding to reach the minimum frame size is a separate mechanism; the jam signal's job is to make sure all stations detect the collision.
+3. **C is false:** on detecting a collision a station **stops** sending the frame (after the jam signal).
+4. **D is true:** the backoff window doubles with each collision, so two colliding stations choose different delays with higher probability, reducing repeated collisions.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+Collision detection requires the transmitter to monitor the channel during transmission, so it does not stop sensing.
+@@ option B | incorrect
+The jam signal is a 32-bit pattern ensuring that every station sees the collision; padding is added separately to frames shorter than 64 bytes.
+@@ option C | incorrect
+After detecting a collision the sender aborts the transmission and sends the jam signal.
+@@ option D | correct
+Binary exponential backoff widens the random-delay range after every collision, lowering the chance of colliding again.
+@@ takeaways | GATE takeaway
+Ethernet: min frame 64 bytes so that the sender is still transmitting when a collision signal returns; retries use binary exponential backoff.
+
+=== 2016 | CS-2 | 2 | CS-2 | 25
+status: verified
+derived: C
+@@ concept | Concept: lifecycle of a web request
+To fetch `http://www.example.com/page` a freshly started host needs: (1) the server's **IP address** (DNS), (2) a **TCP connection** to port 80 (three-way handshake starting with SYN), and only then (3) the **HTTP request** over that connection.
+@@ understanding | Understanding the question
+The host was just restarted, so it has no cached DNS entry. Choose the correct order of the transmitted packets.
+@@ solution | Step-by-step solution
+1. The browser knows only the **name**, so the first packet is a **DNS query** (ARP for the gateway may precede it, but ARP is not in the options).
+2. After the DNS reply gives the IP address, TCP opens a connection: **SYN** is sent.
+3. Once the handshake completes, the browser sends the **HTTP GET**.
+4. Order: DNS query, TCP SYN, HTTP GET.
+
+| Step | Packet | Purpose |
+|---|---|---|
+| 1 | DNS query | name to IP |
+| 2 | TCP SYN | start connection |
+| 3 | HTTP GET | request page |
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+HTTP GET before DNS and SYN is impossible: without an IP address and a connection there is nowhere to send it.
+@@ option B | incorrect
+HTTP GET cannot precede TCP SYN because HTTP runs on top of an established TCP connection.
+@@ option C | correct
+Name resolution, then connection set-up, then the request.
+@@ option D | incorrect
+TCP SYN needs the server's IP address, which comes from the DNS query; SYN before DNS is not possible.
+@@ takeaways | GATE takeaway
+Order for a cold request: (ARP) $\rightarrow$ DNS $\rightarrow$ TCP handshake $\rightarrow$ HTTP.
+
+=== 2016 | CS-2 | 2 | CS-2 | 26
+status: verified
+derived: B
+@@ concept | Concept: reflexive and transitive relations
+- **Reflexive:** $xRx$ for every $x$.
+- **Transitive:** $xRy$ and $yRz$ imply $xRz$.
+Prove a property for all elements, but **disprove** it with one counter-example.
+@@ understanding | Understanding the question
+Relation on $\mathbb{N}\times\mathbb{N}$: $(a,b)\,R\,(c,d)$ iff $a \le c$ **or** $b \le d$. P: R is reflexive. Q: R is transitive.
+@@ solution | Step-by-step solution
+1. **P (reflexive):** $(a,b)R(a,b)$ because $a \le a$. True for every pair, so **P is true**.
+2. **Q (transitive):** find a counter-example. Take $(1,5)$, $(2,3)$, $(0,4)$.
+   - $(1,5)\,R\,(2,3)$: $1 \le 2$ ✔.
+   - $(2,3)\,R\,(0,4)$: $3 \le 4$ ✔.
+   - $(1,5)\,R\,(0,4)$? $1 \le 0$ is false and $5 \le 4$ is false, so **not related**.
+3. Transitivity fails, so **Q is false**.
+@@ final | Final answer
+**Option B - P true, Q false.**
+@@ option A | incorrect
+It claims transitivity, which the triple $(1,5),(2,3),(0,4)$ refutes.
+@@ option B | correct
+Reflexive because $a \le a$; not transitive because of the counter-example.
+@@ option C | incorrect
+It denies reflexivity, but $(a,b)R(a,b)$ always holds since $a\le a$.
+@@ option D | incorrect
+It denies reflexivity; but $a \le a$ is always true.
+@@ takeaways | GATE takeaway
+For "$p$ or $q$"-style relations, reflexivity is easy, but transitivity usually fails: look for a middle element related to both ends by *different* disjuncts.
+
+=== 2016 | CS-2 | 2 | CS-2 | 27
+status: verified
+derived: D
+@@ concept | Concept: validity in first-order logic
+A formula is **valid** if it is true in every interpretation. To show a formula is **not valid**, give one small interpretation (domain and predicates) that makes it false. Key quantifier facts: $\exists$ distributes over $\lor$; $\forall$ distributes over $\land$; but $\forall$ does **not** distribute over $\lor$.
+@@ understanding | Understanding the question
+Find the formula that is NOT valid among A-D.
+@@ solution | Step-by-step solution
+1. **A:** $(\forall x\,p \Rightarrow \forall x\,q)$ is equivalent to $\lnot\forall x\,p \lor \forall x\,q \equiv \exists x\,\lnot p \lor \forall x\,q$. The consequent is the same formula, so A is valid.
+2. **B:** $(\exists x\,p \lor \exists x\,q) \Rightarrow \exists x\,(p \lor q)$: if either witness exists it also witnesses $p\lor q$. Valid (indeed the two are equivalent).
+3. **C:** $\exists x(p\land q) \Rightarrow (\exists x\,p \land \exists x\,q)$: the same witness works for both. Valid.
+4. **D:** $\forall x(p\lor q) \Rightarrow (\forall x\,p \lor \forall x\,q)$. Counter-model: domain $\{1,2\}$, $p(1) = T,\ p(2) = F$, $q(1) = F,\ q(2) = T$. Then $p(x) \lor q(x)$ holds for both $x$, but $\forall x\,p$ is false and $\forall x\,q$ is false. The implication is **false**: D is not valid.
+
+| Element | $p$ | $q$ | $p \lor q$ |
+|---|---|---|---|
+| 1 | T | F | T |
+| 2 | F | T | T |
+| for all elements | $\forall p$: **F** | $\forall q$: **F** | $\forall (p\lor q)$: **T** |
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+It is valid: the antecedent $\forall p \Rightarrow \forall q$ is equivalent to $\exists \lnot p \lor \forall q$, exactly the consequent.
+@@ option B | incorrect
+It is valid: a witness for $p$ or for $q$ is a witness for $p \lor q$.
+@@ option C | incorrect
+It is valid: one element satisfying both $p$ and $q$ shows each of $\exists p$ and $\exists q$.
+@@ option D | correct
+It fails in the two-element model above: each element satisfies one predicate but neither predicate holds for everything.
+@@ takeaways | GATE takeaway
+$\forall x(p \lor q)$ does **not** imply $\forall x\,p \lor \forall x\,q$. Pairs that do distribute: $\forall$ over $\land$, $\exists$ over $\lor$.
+
+=== 2016 | CS-2 | 2 | CS-2 | 28
+status: verified
+derived: B
+@@ concept | Concept: Handshaking lemma
+In any undirected graph, $\sum_v \deg(v) = 2|E|$, which is **even**. Hence the number of vertices with **odd degree is always even**. A "reacts with" relation is symmetric, so compounds and reactions form an undirected graph.
+@@ understanding | Understanding the question
+23 compounds. Subset $S$ of 9 compounds, each reacting with exactly 3 others. The remaining 14 compounds $U \setminus S$ have unknown reaction counts. Which statement is always true?
+@@ solution | Step-by-step solution
+1. Sum of degrees in $S$ $= 9 \times 3 = 27$ (odd).
+2. The total degree sum over all 23 vertices must be even, so the degree sum over $U\setminus S$ must be **odd** (odd + odd = even).
+3. A sum of integers is odd only if **at least one of them is odd**. So **at least one** compound in $U\setminus S$ has odd degree: statement **II** is always true.
+4. Statement I (every one is odd) is not forced: for example 13 vertices of degree 2 and one of degree 1 give an odd sum.
+5. Statement III (every one even) would make the sum even, contradicting step 2, so III is false.
+@@ final | Final answer
+**Option B - only II.**
+@@ option A | incorrect
+It says every outside compound has odd degree. The sum only needs *one* odd degree, so I is not forced.
+@@ option B | correct
+The degree sum outside $S$ must be odd, so at least one vertex there has odd degree.
+@@ option C | incorrect
+All even degrees would give an even sum, contradicting the odd sum required, so III can never hold.
+@@ option D | incorrect
+"None" is wrong because statement II is always true: the 9 compounds in $S$ contribute an odd degree sum (27), so the other 14 compounds must contribute an odd sum too, which forces at least one odd-degree compound among them.
+@@ takeaways | GATE takeaway
+Handshaking lemma: odd-degree vertices come in even numbers. Parity of partial sums tells you about the rest.
+
+=== 2016 | CS-2 | 2 | CS-2 | 29
+status: verified
+derived: 4
+@@ concept | Concept: Fermat's little theorem
+If $p$ is prime and $\gcd(a, p) = 1$, then $a^{p-1} \equiv 1 \pmod p$. Reduce large exponents modulo $p-1$ and use small negative representatives to ease arithmetic.
+@@ understanding | Understanding the question
+Find the remainder of $13^{99}$ when divided by the prime 17. The exponent is large, so we shall reduce it using Fermat's little theorem instead of multiplying out.
+@@ solution | Step-by-step solution
+1. $17$ is prime and $\gcd(13,17)=1$, so $13^{16} \equiv 1 \pmod{17}$.
+2. $99 = 6 \times 16 + 3$, so $13^{99} \equiv (13^{16})^6 \cdot 13^3 \equiv 13^3 \pmod{17}$.
+3. $13 \equiv -4$, so $13^2 \equiv 16 \equiv -1$.
+4. $13^3 = 13^2 \cdot 13 \equiv (-1)(13) = -13 \equiv 4 \pmod{17}$.
+@@ final | Final answer
+**4.**
+@@ mistakes | Common mistakes
+Reducing the exponent modulo 17 instead of modulo 16 ($p - 1$), or forgetting that $13^2 \equiv -1$ makes the order of 13 equal to 4.
+@@ takeaways | GATE takeaway
+Exponent mod $(p-1)$ for prime moduli. Use $13 \equiv -4$ to keep the numbers small.
+
+=== 2016 | CS-2 | 2 | CS-2 | 30
+status: verified
+derived: 28
+@@ concept | Concept: scheduling work on parallel functional units
+With several identical units, each unit processes jobs one after another, so the total time is governed by the **bottleneck stage** and by the delay before it can start working. Here a job $F(G(X_i))$ must pass through a $G$ unit (3 ns) and then an $F$ unit (5 ns).
+@@ understanding | Understanding the question
+Two copies of $U_G$ (3 ns) and two of $U_F$ (5 ns), ten inputs $X_1 \dots X_{10}$. Minimum time to compute all ten results.
+@@ solution | Step-by-step solution
+1. **Stage G:** two units, ten jobs: each unit handles 5 jobs, so results appear in pairs at $t = 3, 6, 9, 12, 15$ ns.
+2. **Stage F:** the first two results arrive at $t = 3$, so both $F$ units can start at $t = 3$. With two units each does 5 jobs of 5 ns: $5 \times 5 = 25$ ns of work per unit.
+3. The $F$ units are slower than the $G$ units (a pair of results every 5 ns versus a pair every 3 ns), so after the first start at 3 ns they never run out of input and stay busy all the time.
+4. Finish time $= 3 + 25 = 28$ ns.
+
+| Time (ns) | G units finish | F units |
+|---|---|---|
+| 3 | pair 1 | start jobs 1, 2 |
+| 8 | (pairs 2, 3 ready) | jobs 1, 2 done; start 3, 4 |
+| 13 | | start 5, 6 |
+| 18 | | start 7, 8 |
+| 23 | | start 9, 10 |
+| 28 | | **all done** |
+@@ final | Final answer
+**28 ns.**
+@@ mistakes | Common mistakes
+Adding $5 \times 3 + 5 \times 5 = 40$ (no overlap) or ignoring the 3 ns start-up delay of the first $G$ result (giving 25).
+@@ takeaways | GATE takeaway
+Two-stage pipelines: total $=$ (latency of the first stage) $+$ (work of the slower stage spread over its units).

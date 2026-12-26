@@ -1,0 +1,285 @@
+# GATE 2016, paper CS-1 (session 1) - Computer Science Q21-30.
+
+=== 2016 | CS-1 | 1 | CS-1 | 21
+status: verified
+derived: B
+@@ concept | Concept: superkeys and candidate keys
+A **superkey** is any set of attributes that uniquely identifies a tuple. Every superset of a superkey is also a superkey. A **candidate key** is a *minimal* superkey, and the **primary key** is the candidate key chosen by the designer.
+So if $K$ is a key, an attribute set $S$ is a superkey **iff** $K \subseteq S$ (assuming $K$ is the only candidate key).
+@@ understanding | Understanding the question
+Schema $R(V, W, X, Y, Z)$ with primary key $VY$. We must find the set that is **not** a superkey, i.e. the set that does not contain both $V$ and $Y$.
+@@ solution | Step-by-step solution
+1. $VY$ uniquely identifies tuples, so any set containing both $V$ and $Y$ is a superkey.
+2. Check each option for containment of $\{V, Y\}$:
+
+| Option | Attributes | Contains V and Y? | Superkey? |
+|---|---|---|---|
+| A | V X Y Z | yes | yes |
+| B | V W X Z | **no Y** | **no** |
+| C | V W X Y | yes | yes |
+| D | V W X Y Z | yes | yes |
+
+3. Set B lacks $Y$. Without $Y$ two tuples could share the same $V, W, X, Z$ values but differ only in $Y$, so B cannot guarantee uniqueness.
+@@ final | Final answer
+**Option B** - $\{V, W, X, Z\}$ is not a superkey.
+@@ option A | incorrect
+$VXYZ$ contains the key $VY$, so it is a superkey (adding $X$ and $Z$ does not remove uniqueness).
+@@ option B | correct
+It omits $Y$. Since the primary key needs both $V$ and $Y$, this set cannot be shown to determine the whole tuple.
+@@ option C | incorrect
+$VWXY$ contains both $V$ and $Y$, hence it contains the key $VY$ and is therefore a superkey (the extra attributes $W$ and $X$ cannot break uniqueness).
+@@ option D | incorrect
+The set of all attributes is always a superkey, and it also contains $VY$.
+@@ takeaways | GATE takeaway
+Superkey test: closure of the set must be all attributes. When the only candidate key is known, simply check whether the set contains it.
+
+=== 2016 | CS-1 | 1 | CS-1 | 22
+status: verified
+derived: D
+@@ concept | Concept: ACID properties
+| Letter | Property | Meaning |
+|---|---|---|
+| A | Atomicity | all operations of a transaction happen, or none do |
+| C | Consistency | a transaction moves the database from one valid state to another |
+| I | Isolation | concurrent transactions behave as if executed one after another |
+| D | **Durability** | once committed, the effects survive crashes |
+@@ understanding | Understanding the question
+The question lists three genuine ACID properties and one that is not part of ACID. We need the odd one out: "Deadlock-freedom".
+@@ solution | Step-by-step solution
+1. ACID stands for Atomicity, Consistency, Isolation, **Durability**.
+2. Atomicity, Consistency and Isolation are in the list; *Durability* is not.
+3. "Deadlock-freedom" is a desirable property of a concurrency-control scheme, but it is **not** one of the four ACID guarantees. Databases may in fact allow deadlocks and resolve them by aborting a victim transaction, which still preserves ACID.
+@@ final | Final answer
+**Option D - Deadlock-freedom.**
+@@ option A | incorrect
+Atomicity is the "A" in ACID: a transaction is all-or-nothing.
+@@ option B | incorrect
+Consistency is the "C" in ACID: integrity constraints hold before and after the transaction.
+@@ option C | incorrect
+Isolation is the "I" in ACID: intermediate states of one transaction are invisible to the others.
+@@ option D | correct
+Deadlock-freedom is not an ACID property; the fourth ACID property is durability.
+@@ takeaways | GATE takeaway
+ACID = Atomicity, Consistency, Isolation, Durability. Deadlock handling belongs to concurrency control, not to the ACID definition.
+
+=== 2016 | CS-1 | 1 | CS-1 | 23
+status: verified
+derived: B
+@@ concept | Concept: First, Second and Third normal forms
+- **1NF:** attributes are atomic.
+- **2NF:** 1NF and no **partial dependency**: no non-prime attribute depends on a *proper subset* of a candidate key.
+- **3NF:** 2NF and no **transitive dependency** of a non-prime attribute on a key.
+- **BCNF:** for every non-trivial FD $X \to Y$, $X$ is a superkey.
+@@ understanding | Understanding the question
+Old schema: $(V, N, S, E, \text{TITLE}, \text{YEAR}, \text{PRICE})$, key $(V, N, S, E)$, FDs: key $\to$ TITLE; $(V,N) \to$ YEAR; key $\to$ PRICE.
+New design: $R_1(V,N,S,E,\text{TITLE},\text{PRICE})$ and $R_2(V,N,\text{YEAR})$. Which normal form does the new design satisfy that the old did not (the weakest such form)?
+@@ solution | Step-by-step solution
+1. **Old schema:** $(V,N) \to \text{YEAR}$, where $(V,N)$ is a *proper subset* of the key and YEAR is non-prime. This is a **partial dependency**, so the old schema violates **2NF** (it is only in 1NF).
+2. **New design:** in $R_1$ the only key is $(V,N,S,E)$ and TITLE and PRICE depend on the whole key; no partial or transitive dependency. $R_1$ is in BCNF. In $R_2$ the key is $(V,N)$ and YEAR depends on it; it is also in BCNF.
+3. The new design satisfies 2NF, 3NF and BCNF; the old one satisfies none of them (they all include 2NF). The **weakest** form (lowest in the hierarchy) gained is **2NF**.
+
+| Normal form | Old schema | New design |
+|---|---|---|
+| 1NF | yes | yes |
+| 2NF | no (partial FD) | yes |
+| 3NF | no | yes |
+| BCNF | no | yes |
+@@ final | Final answer
+**Option B - 2NF.**
+@@ option A | incorrect
+Both the old and new designs have atomic attributes, so 1NF held before the change; it is not something the redesign newly achieves.
+@@ option B | correct
+The redesign removes the partial dependency $(V,N)\to$ YEAR by moving YEAR into its own relation, which is exactly the 2NF repair.
+@@ option C | incorrect
+The new design is indeed in 3NF, but 3NF is *stronger* than 2NF. The question asks for the weakest form newly satisfied, which is 2NF.
+@@ option D | incorrect
+The new design is in BCNF too, but BCNF is the strongest of the listed forms, so it is not the weakest.
+@@ takeaways | GATE takeaway
+"Weakest normal form that the new design satisfies but the old does not" = the first level in the chain 1NF < 2NF < 3NF < BCNF at which the old schema fails. Partial dependency $\Rightarrow$ 2NF violated.
+
+=== 2016 | CS-1 | 1 | CS-1 | 24
+status: verified
+derived: C
+@@ concept | Concept: address-resolution protocols
+| Protocol | Resolves | Layer |
+|---|---|---|
+| DNS | domain name $\to$ IP address | Application |
+| ARP | IP address $\to$ MAC address | Link/Network |
+| RARP | MAC address $\to$ IP address | Link/Network |
+| DHCP | **assigns** IP address and configuration to a host | Application |
+@@ understanding | Understanding the question
+Three protocols translate one kind of address into another. We need the one that does not.
+@@ solution | Step-by-step solution
+1. DNS translates names such as `www.example.com` into IP addresses.
+2. ARP translates an IP address into the MAC address of the host on the local network.
+3. RARP translates a MAC address into an IP address (older diskless-host mechanism).
+4. DHCP does not translate one form of address into another: it **leases a new IP address** (plus mask, gateway, DNS server) from a pool. It is allocation, not resolution.
+@@ final | Final answer
+**Option C - DHCP.**
+@@ option A | incorrect
+DNS maps a hostname to an IP address, so it is a resolution protocol.
+@@ option B | incorrect
+ARP maps an IPv4 address to a link-layer (MAC) address.
+@@ option C | correct
+DHCP allocates addresses dynamically instead of resolving one address form to another.
+@@ option D | incorrect
+RARP (Reverse ARP) maps a MAC address back to an IP address, so it does translate one form of address into another.
+@@ takeaways | GATE takeaway
+Resolve = translate (DNS, ARP, RARP). Assign/configure = DHCP (and BOOTP).
+
+=== 2016 | CS-1 | 1 | CS-1 | 25
+status: verified
+derived: C
+@@ concept | Concept: stateful vs stateless protocols
+A **stateless** protocol treats every request independently; the server keeps no memory of earlier requests (HTTP). A **stateful** protocol keeps session information between requests (FTP keeps login and current directory; POP3 keeps the authenticated mailbox session). The question asks only about **application-layer** protocols.
+@@ understanding | Understanding the question
+We must pick which of HTTP, FTP, TCP and POP3 are stateful *application layer* protocols.
+@@ solution | Step-by-step solution
+1. **HTTP** is stateless (cookies are added on top to simulate state). Not stateful.
+2. **FTP** keeps a control connection with login, current directory and transfer mode. Stateful.
+3. **TCP** is stateful (connection state, sequence numbers) but it is a **transport layer** protocol, so it does not qualify.
+4. **POP3** keeps authentication and transaction states (AUTHORIZATION, TRANSACTION, UPDATE). Stateful.
+5. Stateful application protocols: FTP and POP3 $\Rightarrow$ (ii) and (iv).
+@@ final | Final answer
+**Option C** - (ii) and (iv) only.
+@@ option A | incorrect
+It includes HTTP, which is stateless at the protocol level.
+@@ option B | incorrect
+It includes TCP; TCP is stateful but belongs to the transport layer, not the application layer.
+@@ option C | correct
+FTP and POP3 maintain session state and are application-layer protocols.
+@@ option D | incorrect
+POP3 is indeed stateful, but this option leaves out FTP, which also keeps session state (login, current directory, transfer mode) and is an application-layer protocol.
+@@ takeaways | GATE takeaway
+HTTP stateless; FTP, POP3, IMAP, SMTP sessions stateful. Check the **layer** named in the question before counting TCP.
+
+=== 2016 | CS-1 | 1 | CS-1 | 26
+status: verified
+derived: 10
+@@ concept | Concept: generating functions and coefficient extraction
+For $\dfrac{1}{1-x} = 1 + x + x^2 + \dots$, we have $\dfrac{1}{(1-x)^k} = \sum_{m \ge 0}\binom{m + k - 1}{k - 1} x^m$.
+Also $x^a + x^{a+1} + \dots = \dfrac{x^a}{1-x}$.
+@@ understanding | Understanding the question
+Find the coefficient of $x^{12}$ in $(x^3 + x^4 + x^5 + \cdots)^3$. It equals the number of ordered triples $(a, b, c)$ with each $\ge 3$ and $a + b + c = 12$.
+@@ solution | Step-by-step solution
+1. Rewrite: $x^3 + x^4 + \dots = \dfrac{x^3}{1-x}$. Cube: $\dfrac{x^9}{(1-x)^3}$.
+2. We need the coefficient of $x^{12}$, so the coefficient of $x^{12-9} = x^3$ in $\dfrac{1}{(1-x)^3}$.
+3. That coefficient is $\binom{3 + 3 - 1}{3 - 1} = \binom{5}{2} = 10$.
+
+Check by counting: put $a = 3 + a'$, $b = 3 + b'$, $c = 3 + c'$ with $a', b', c' \ge 0$ and $a'+b'+c' = 3$: stars and bars gives $\binom{3+2}{2} = 10$ solutions.
+@@ final | Final answer
+**10.**
+@@ takeaways | GATE takeaway
+Shift each variable by its minimum, then use stars and bars: non-negative solutions of $x_1 + \dots + x_k = n$ number $\binom{n+k-1}{k-1}$.
+
+=== 2016 | CS-1 | 1 | CS-1 | 27
+status: verified
+derived: 198
+@@ concept | Concept: unrolling a linear recurrence into a sum
+For $a_n = a_{n-1} + g(n)$ the solution is $a_n = a_1 + \sum_{k=2}^{n} g(k)$. Useful sums: $\sum_{k=1}^{n} k = \dfrac{n(n+1)}{2}$ and $\sum_{k=1}^{n} k^2 = \dfrac{n(n+1)(2n+1)}{6}$.
+@@ understanding | Understanding the question
+$a_1 = 8$ and $a_n = a_{n-1} + 6n^2 + 2n$. Find $a_{99}$ and express it as $K \times 10^4$.
+@@ solution | Step-by-step solution
+1. Notice $a_1 = 8 = 6(1)^2 + 2(1)$. So the pattern $g(n) = 6n^2 + 2n$ also holds at $n=1$ if we start from $a_0 = 0$. Hence $a_n = \sum_{k=1}^{n}(6k^2 + 2k)$.
+2. $\sum_{k=1}^{n}6k^2 = n(n+1)(2n+1)$ and $\sum_{k=1}^{n}2k = n(n+1)$.
+3. So $a_n = n(n+1)(2n+1) + n(n+1) = n(n+1)(2n+2) = 2n(n+1)^2$.
+4. For $n = 99$: $a_{99} = 2 \times 99 \times 100^2 = 2 \times 99 \times 10^4 = 198 \times 10^4$.
+5. So $K = 198$.
+
+Check small case: $a_2 = 8 + 6(4) + 4 = 36$ and $2\cdot 2\cdot 3^2 = 36$. ✔
+@@ final | Final answer
+**K = 198** (accepted range 197.9 to 198.1).
+@@ mistakes | Common mistakes
+Adding $a_1 = 8$ to the sum from $k = 1$ (double-counting the first term) gives $198.0008\times10^4$; remember that $a_1 = 8$ is already $g(1)$.
+@@ takeaways | GATE takeaway
+Telescoping: $a_n = a_0 + \sum g(k)$. Closed form here is $2n(n+1)^2$.
+
+=== 2016 | CS-1 | 1 | CS-1 | 28
+status: verified
+derived: 2
+@@ concept | Concept: equivalence classes generated by a function's rules
+If $f(n) = f(m)$ is forced, then $n$ and $m$ must receive the same value. Chains of such forced equalities partition $\mathbb{N}^+$ into **classes**; $f$ is constant on each class and can take **any** value on different classes. The maximum size of the range $R$ equals the **number of classes**.
+@@ understanding | Understanding the question
+Rules: $f(n) = f(n/2)$ for even $n$; $f(n) = f(n+5)$ for odd $n$. Count the maximum number of distinct values, i.e. the number of classes.
+@@ solution | Step-by-step solution
+1. **Invariant:** both rules preserve divisibility by 5. If $5 \mid n$ then $5 \mid n/2$ (when $n$ is even) and $5 \mid n+5$; if $5 \nmid n$ then neither $n/2$ nor $n+5$ is divisible by 5. So multiples of 5 and non-multiples can never be linked: **at least 2 classes**.
+2. **Non-multiples are all linked:** for any $n > 5$: if $n$ is even, $f(n) = f(n/2)$ with $n/2 < n$; if $n$ is odd, $f(n) = f(n+5) = f((n+5)/2)$ and $(n+5)/2 < n$. So any $n > 5$ reduces to a smaller number; eventually we reach a value in $\{1,2,3,4,5\}$. The chain among $1..4$: $f(1) = f(6) = f(3) = f(8) = f(4) = f(2) = f(1)$, so $1,2,3,4$ (and everything non-multiple) share one value.
+3. **Multiples of 5 are all linked:** they reduce the same way to 5 (or 10): $f(5) = f(10) = f(5)$, and every multiple reduces to one of these.
+4. Exactly **two classes**, so $|R| \le 2$ and $2$ is achievable by assigning two different values.
+
+| Class | Members | Linking chain |
+|---|---|---|
+| A | not multiples of 5 | 1 - 6 - 3 - 8 - 4 - 2 - 1 ... |
+| B | multiples of 5 | 5 - 10 - 5 ... |
+@@ final | Final answer
+**2.**
+@@ takeaways | GATE takeaway
+For "maximum size of the range" questions, find an invariant that separates classes, then show each class is connected.
+
+=== 2016 | CS-1 | 1 | CS-1 | 29
+status: verified
+derived: 0.33
+@@ concept | Concept: probability with a repeating experiment
+When an experiment may repeat with the same probabilities, write an equation for the required probability in terms of itself. For outcomes of two fair coin flips the four ordered results HH, HT, TH, TT each have probability $1/4$.
+@@ understanding | Understanding the question
+Flip two fair coins. (T,H) $\to$ output Y and stop. (H,H) or (H,T) $\to$ output N and stop. (T,T) $\to$ repeat. Find $P(\text{output Y})$.
+@@ solution | Step-by-step solution
+1. $P(T,H) = 1/4$ (stop with Y); $P(H,H) + P(H,T) = 1/2$ (stop with N); $P(T,T) = 1/4$ (restart).
+2. Let $p$ = probability of eventually outputting Y. Then $p = \dfrac14 + \dfrac14\, p$ (either we finish now with Y, or we restart and the situation is identical).
+3. $\dfrac34 p = \dfrac14 \Rightarrow p = \dfrac13 \approx 0.33$.
+
+Series check: $p = \tfrac14\left(1 + \tfrac14 + \tfrac1{16} + \cdots\right) = \tfrac14 \cdot \dfrac{1}{1 - 1/4} = \tfrac13$.
+
+Another view: given that the experiment stops, Y has weight 1/4 and N has weight 1/2, so $P(Y) = \dfrac{1/4}{1/4 + 1/2} = \dfrac13$.
+@@ final | Final answer
+**0.33** (exactly $1/3$).
+@@ takeaways | GATE takeaway
+For "repeat until stop" problems use $P = P(\text{success now}) / P(\text{experiment stops})$, here $\frac{1/4}{3/4}$.
+
+=== 2016 | CS-1 | 1 | CS-1 | 30
+status: verified
+derived: D
+@@ concept | Concept: multiplexer outputs as Boolean functions
+A 2-to-1 MUX with select $S$ and data inputs $I_0, I_1$ outputs $Y = S'\,I_0 + S\,I_1$. Cascading MUXes means substituting the output of one into the input of another.
+@@ understanding | Understanding the question
+MUX1: select $P$, $I_0 = 0$, $I_1 = R$. MUX2: select $Q$, $I_0 = R'$, $I_1 = $ output of MUX1. $X$ is the output of MUX2. Find the minimal SOP of $X$.
+@@ solution | Step-by-step solution
+1. MUX1 output: $M = P'\cdot 0 + P\cdot R = PR$.
+2. MUX2 output: $X = Q'\,R' + Q\,M = Q'R' + QPR$.
+3. This is already a minimal sum of products (three-variable function with two product terms; no pair of minterms merges further).
+
+Truth table check:
+
+| P | Q | R | M = PR | X |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 1 |
+| 0 | 0 | 1 | 0 | 0 |
+| 0 | 1 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 0 | 0 |
+| 1 | 0 | 0 | 0 | 1 |
+| 1 | 0 | 1 | 1 | 0 |
+| 1 | 1 | 0 | 0 | 0 |
+| 1 | 1 | 1 | 1 | 1 |
+
+$X = 1$ for $(0,0,0), (1,0,0), (1,1,1)$, i.e. $Q'R' + PQR$. ✔
+@@ visual | Visual explanation: the cascaded multiplexers
+```svg
+<svg viewBox="0 0 400 170" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12" text-anchor="middle">
+<g stroke="#334155" fill="#e0f2fe"><polygon points="90,20 150,40 150,100 90,120"/><polygon points="250,40 310,60 310,130 250,150"/></g>
+<g stroke="#334155" fill="none"><line x1="40" y1="45" x2="90" y2="45"/><line x1="40" y1="95" x2="90" y2="95"/><line x1="150" y1="70" x2="250" y2="70" /><line x1="40" y1="125" x2="250" y2="125"/><line x1="310" y1="95" x2="360" y2="95"/><line x1="120" y1="115" x2="120" y2="150"/><line x1="280" y1="145" x2="280" y2="165"/></g>
+<g fill="#0f172a"><text x="22" y="49">0</text><text x="22" y="99">R</text><text x="22" y="129">R'</text><text x="120" y="75">MUX1</text><text x="280" y="105">MUX2</text><text x="120" y="162">P</text><text x="280" y="166">Q</text><text x="380" y="99">X</text><text x="200" y="62">PR</text><text x="76" y="40" font-size="10">I0</text><text x="76" y="110" font-size="10">I1</text></g>
+</svg>
+```
+MUX1 gives $PR$ (select $P$: inputs $0$ and $R$). MUX2 selects between $R'$ (when $Q=0$) and $PR$ (when $Q=1$): $X = Q'R' + QPR$.
+@@ final | Final answer
+**Option D:** $X = Q'R' + PQR$.
+@@ option A | incorrect
+$P'Q' + PQR$ has the term $P'Q'$ which would make $X = 1$ for $(0,0,1)$, but the table gives $X=0$ there.
+@@ option B | incorrect
+$P'Q + QR$ gives 1 for $(0,1,0)$-type inputs such as $(0,1,1)$, where the table shows $X = 0$.
+@@ option C | incorrect
+$PQ + P'Q'R$ gives 1 at $(1,1,0)$, but $X(1,1,0) = 0$.
+@@ option D | correct
+Matches the truth table: $X=1$ exactly for 000, 100 and 111.
+@@ takeaways | GATE takeaway
+Write the MUX equation $Y = S'I_0 + SI_1$, substitute level by level, and verify with a truth table.

@@ -75,6 +75,7 @@ import {
 } from './api/questions';
 import { startPracticeSession, submitPracticeAnswer } from './api/practice';
 import { getCatalog } from './api/catalog';
+import { getQuestionExplanation } from './api/explanations';
 import { getBookmarks, addBookmark, updateBookmark, removeBookmark } from './api/bookmarks';
 import { getMistakes, reviseMistake, addMistake, removeMistake } from './api/mistakes';
 import { getNotes, createNote, updateNote, deleteNote } from './api/notes';
@@ -167,6 +168,7 @@ app.get('/api/questions/paper-progress', authenticate, getPaperProgress);
 app.get('/api/questions/subject-progress', authenticate, getSubjectProgress);
 app.get('/api/questions/random', optionalAuth, getRandomQuestion);
 app.get('/api/questions', optionalAuth, getQuestions);
+app.get('/api/questions/:id/explanation', authenticate, requireFeature(FEATURE_KEYS.EXPLANATION_VIEW), getQuestionExplanation);
 app.get('/api/questions/:id', optionalAuth, getQuestionById);
 app.post('/api/questions/:id/answer', optionalAuth, submitAnswer);
 

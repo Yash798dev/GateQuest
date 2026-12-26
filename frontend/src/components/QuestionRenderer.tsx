@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { PremiumLock } from './premium/PremiumUI';
+import { RichExplanation, type RichState } from './explanation/RichExplanation';
 import { CheckCircle2, FileImage, Info, Lightbulb, ShieldAlert, ShieldCheck, XCircle } from 'lucide-react';
 import type { Question } from '../lib/types';
 import { DIFFICULTY_TONE, formatMarks, verificationLabel } from '../lib/format';
@@ -170,8 +171,11 @@ export function SolutionPanel({
   isCorrect,
   marksObtained,
   locked,
+  questionId,
   className
 }: {
+  /** When given, the stored hand-written solution for this question is loaded from the database. */
+  questionId?: string;
   /** Set by the server when premium solution content was withheld. */
   locked?: { explanation?: boolean; incorrectOptions?: boolean } | null;
   correctAnswers?: string[];
@@ -187,6 +191,9 @@ export function SolutionPanel({
   marksObtained?: number | null;
   className?: string;
 }) {
+  const [richState, setRichState] = useState<RichState>('loading');
+  const wantRich = Boolean(questionId) && !locked?.explanation;
+  const richShown = wantRich && richState === 'ok';
   const primary = (correctAnswers ?? []).filter(Boolean);
   const accepted = (acceptedAnswers ?? []).filter(Boolean);
   const extras = accepted.filter((a) => !primary.includes(a));
@@ -248,7 +255,9 @@ export function SolutionPanel({
         />
       ) : null}
 
-      {explanation ? (
+      {wantRich ? <RichExplanation questionId={questionId!} onState={setRichState} /> : null}
+
+      {richShown ? null : explanation ? (
         <div>
           <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Explanation</p>
           <RichText text={explanation} className="text-[13.5px] leading-6" />
@@ -259,7 +268,7 @@ export function SolutionPanel({
         </p>
       )}
 
-      {wrongEntries.length > 0 ? (
+      {!richShown && wrongEntries.length > 0 ? (
         <div>
           <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Why other options are wrong</p>
           <ul className="space-y-1.5">
@@ -277,7 +286,7 @@ export function SolutionPanel({
         </div>
       ) : null}
 
-      {optionExplanations && optionExplanations.length > 0 ? (
+      {!richShown && optionExplanations && optionExplanations.length > 0 ? (
         <details className="group">
           <summary className="cursor-pointer text-[11px] font-semibold uppercase tracking-wider text-muted-foreground hover:text-foreground">
             Option-by-option notes ({optionExplanations.length})

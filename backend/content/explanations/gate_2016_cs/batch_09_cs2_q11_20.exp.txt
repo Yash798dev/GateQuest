@@ -1,0 +1,292 @@
+# GATE 2016, paper CS-2 (session 2) - Computer Science Q11-20.
+
+=== 2016 | CS-2 | 2 | CS-2 | 11
+status: verified
+derived: 31
+@@ concept | Concept: BFS order on a binary tree
+**Breadth-first search** visits vertices **level by level** (all vertices at distance $k$ from the root before any at distance $k+1$). In a binary tree, level $k$ has at most $2^k$ vertices. Within a level, the order depends on how children are listed, so the position $n$ of a vertex at distance 4 can vary; we want the **maximum** position.
+@@ understanding | Understanding the question
+Vertex $t$ lies at distance 4 from the root. We need the largest possible BFS position $n$ of $t$.
+@@ solution | Step-by-step solution
+1. To push $t$ as late as possible, make all earlier levels as full as possible: levels 0, 1, 2, 3 contain at most $1 + 2 + 4 + 8 = 15$ vertices.
+2. Level 4 can contain at most $2^4 = 16$ vertices. All of them are visited after level 3, and $t$ can be the **last** vertex of level 4.
+3. Maximum $n = 15 + 16 = 31$.
+
+| Level | Max vertices | Cumulative |
+|---|---|---|
+| 0 | 1 | 1 |
+| 1 | 2 | 3 |
+| 2 | 4 | 7 |
+| 3 | 8 | 15 |
+| 4 | 16 | **31** |
+@@ final | Final answer
+**31.**
+@@ takeaways | GATE takeaway
+Max position at depth $d$ in a binary tree BFS $= 2^{d+1} - 1$ (a full tree up to level $d$ with $t$ last).
+
+=== 2016 | CS-2 | 2 | CS-2 | 12
+status: verified
+derived: 30
+@@ concept | Concept: call by value vs pointers
+In C, an argument is copied into the parameter. Changing the **parameter** `m` does not change the caller's variable; but writing through a pointer parameter (`*p = ...`) changes the **pointed-to** variable, because the pointer holds the caller variable's address.
+@@ understanding | Understanding the question
+`f(&i, j)` with `i = 5`, `j = 10`. Inside `f`, `p` points to `i` and `m` is a copy of `j`.
+@@ solution | Step-by-step solution
+1. `m = m + 5` $\Rightarrow$ local `m = 15`. The caller's `j` stays 10.
+2. `*p = *p + m` $\Rightarrow$ `i = 5 + 15 = 20`.
+3. Back in `main`: `i + j = 20 + 10 = 30`.
+
+| Variable | Before | After f |
+|---|---|---|
+| i (via pointer) | 5 | 20 |
+| j (by value) | 10 | 10 |
+| i + j | 15 | **30** |
+@@ final | Final answer
+**30.**
+@@ takeaways | GATE takeaway
+Pass by value protects the caller's variable; dereferencing a pointer parameter modifies it.
+
+=== 2016 | CS-2 | 2 | CS-2 | 13
+status: verified
+derived: D
+@@ concept | Concept: behaviour of sorting algorithms on already sorted input
+| Algorithm | Already sorted input | Reason |
+|---|---|---|
+| Quicksort (first or last element as pivot) | $\Theta(n^2)$ | the pivot is always the smallest/largest, so partitions are $0$ and $n-1$ |
+| Bubble sort (with early-exit flag) | $\Theta(n)$ | a single pass finds no swaps and stops |
+| Merge sort | $\Theta(n\log n)$ | it always splits and merges, whatever the order |
+| Insertion sort | $\Theta(n)$ | each element is compared once and not moved |
+@@ understanding | Understanding the question
+Input is already in ascending order. Which of I (quicksort $\Theta(n^2)$), II (bubble sort $\Theta(n^2)$), III (merge sort $\Theta(n)$), IV (insertion sort $\Theta(n)$) are true?
+@@ solution | Step-by-step solution
+1. **I true:** with the standard pivot choice (first/last element) a sorted array gives the worst-case partition each time: $T(n) = T(n-1) + \Theta(n) = \Theta(n^2)$.
+2. **II false:** bubble sort as normally analysed stops when a full pass makes no swap; a sorted array needs one pass, so it takes $\Theta(n)$. (The version without the early-exit flag would take $\Theta(n^2)$ on every input; the intended answer assumes the standard optimised bubble sort.)
+3. **III false:** merge sort always costs $\Theta(n \log n)$; it has no shortcut for sorted data.
+4. **IV true:** insertion sort makes $n-1$ comparisons and no shifts: $\Theta(n)$.
+5. True statements: I and IV.
+@@ final | Final answer
+**Option D - I and IV only.**
+@@ option A | incorrect
+It includes II. Bubble sort with the usual "no swaps in a pass" check finishes a sorted array in $\Theta(n)$, so II is false.
+@@ option B | incorrect
+It includes III, but merge sort needs $\Theta(n\log n)$ even for sorted data.
+@@ option C | incorrect
+It includes II (false) and omits I (true): quicksort with an end-element pivot is quadratic on sorted input.
+@@ option D | correct
+Quicksort degrades to $\Theta(n^2)$ and insertion sort is $\Theta(n)$ on sorted input.
+@@ takeaways | GATE takeaway
+Sorted input is best for insertion sort and optimised bubble sort ($\Theta(n)$), worst for naive quicksort ($\Theta(n^2)$), and neutral for merge sort.
+
+=== 2016 | CS-2 | 2 | CS-2 | 14
+status: verified
+derived: C
+@@ concept | Concept: algorithmic paradigms
+- **Greedy:** make the locally best choice at each step (Kruskal, Dijkstra).
+- **Divide and conquer:** split into independent subproblems, solve, combine (merge sort).
+- **Dynamic programming:** solve **overlapping** subproblems once and store the answers in a table, building bigger answers from smaller ones.
+@@ understanding | Understanding the question
+Which paradigm underlies the Floyd-Warshall all-pairs shortest-path algorithm?
+@@ solution | Step-by-step solution
+1. Let $d_k(i,j)$ be the length of the shortest path from $i$ to $j$ using only the first $k$ vertices as intermediates.
+2. Recurrence: $d_k(i,j) = \min\big(d_{k-1}(i,j),\ d_{k-1}(i,k) + d_{k-1}(k,j)\big)$.
+3. The same subproblems $d_{k-1}(\cdot,\cdot)$ are reused many times and are stored in a table $\Rightarrow$ **dynamic programming**.
+4. It is not greedy (it never commits to a partial choice without examining all intermediates) and the subproblems overlap, so it is not plain divide and conquer.
+@@ final | Final answer
+**Option C - Dynamic Programming.**
+@@ option A | incorrect
+Greedy algorithms commit to locally best choices; Floyd-Warshall systematically tries every vertex as an intermediate and keeps the minimum.
+@@ option B | incorrect
+Divide and conquer needs independent subproblems; here the sub-results $d_{k-1}$ overlap and are reused.
+@@ option C | correct
+The table-based recurrence over intermediate vertices is textbook dynamic programming, with $\Theta(n^3)$ time.
+@@ option D | incorrect
+It clearly uses a recurrence with memoised overlapping subproblems, so it belongs to dynamic programming.
+@@ takeaways | GATE takeaway
+Floyd-Warshall: DP, $\Theta(V^3)$, works with negative edges (no negative cycles). Dijkstra: greedy. Bellman-Ford: DP.
+
+=== 2016 | CS-2 | 2 | CS-2 | 15
+status: verified
+derived: C
+@@ concept | Concept: cost of operations on a sorted doubly linked list
+- With a **pointer to the node**, deleting from a doubly linked list takes $O(1)$ (re-link prev and next).
+- **Finding** or **inserting** at the correct position in a sorted *linked list* needs a linear scan: $O(N)$ (no binary search, since there is no random access).
+- **Decrease-key** on a sorted list: after lowering the key, the node may have to move toward the head to keep the list sorted: $O(N)$ in the worst case, even though the pointer is given.
+@@ understanding | Understanding the question
+Operations performed: $\Theta(N)$ deletes, $O(\log N)$ inserts, $O(\log N)$ finds, $\Theta(N)$ decrease-keys. Find the total time.
+@@ solution | Step-by-step solution
+1. Deletes: $\Theta(N) \times O(1) = \Theta(N)$.
+2. Inserts: $O(\log N)$ operations $\times\ O(N)$ each $= O(N\log N)$.
+3. Finds: $O(\log N)$ operations $\times\ O(N)$ each $= O(N \log N)$.
+4. Decrease-key: $\Theta(N) \times O(N)$ each $= \Theta(N^2)$ in the worst case (each node may have to be moved across the list).
+5. Total $= \Theta(N) + O(N\log N) + O(N\log N) + \Theta(N^2) = O(N^2)$; the decrease-key term dominates.
+
+| Operation | Count | Cost each | Total |
+|---|---|---|---|
+| delete (with pointer) | $\Theta(N)$ | $O(1)$ | $\Theta(N)$ |
+| insert | $O(\log N)$ | $O(N)$ | $O(N \log N)$ |
+| find | $O(\log N)$ | $O(N)$ | $O(N \log N)$ |
+| decrease-key | $\Theta(N)$ | $O(N)$ | $\Theta(N^2)$ |
+| **Sum** | | | $O(N^2)$ |
+@@ final | Final answer
+**Option C - $O(N^2)$.**
+@@ option A | incorrect
+The sequence performs $\Theta(N)$ deletes (each costing at least a constant), so the total is at least $\Omega(N)$. A bound of $O(\log^2 N)$ is therefore impossible.
+@@ option B | incorrect
+$O(N)$ would need every decrease-key to be $O(1)$. In a sorted list a decreased key may have to move up to $N$ positions, so the decrease-key phase alone can take $\Theta(N^2)$.
+@@ option C | correct
+The decrease-key phase dominates with $\Theta(N^2)$ worst-case cost; the other phases are at most $O(N\log N)$.
+@@ option D | incorrect
+$\Theta(N^2\log N)$ is more than the actual worst case. Each operation costs at most $O(N)$ and there are at most $O(N)$ operations of the expensive kind.
+@@ takeaways | GATE takeaway
+"Pointer given" makes deletion $O(1)$ but does not make *re-sorting* free. Searching a linked list is linear, never logarithmic.
+
+=== 2016 | CS-2 | 2 | CS-2 | 16
+status: verified
+derived: 2
+@@ concept | Concept: minimal DFA from a regular expression
+First simplify the expression to identify the language, then count the Myhill-Nerode classes (equivalence classes of strings with the same future behaviour). The number of classes equals the number of states of the **minimal DFA**.
+@@ understanding | Understanding the question
+$(0+1)^*(0+1)(0+1)^*$: some prefix, then one symbol, then some suffix.
+@@ solution | Step-by-step solution
+1. $(0+1)^* = \Sigma^*$, and $(0+1) = \Sigma$, so the expression is $\Sigma^*\Sigma\Sigma^* = \Sigma^+$ - all **non-empty** strings.
+2. Classes of the Myhill-Nerode relation: the empty string $\varepsilon$ (not accepted; after reading any symbol it becomes accepted) and every non-empty string (accepted, and every extension is accepted). These are **2 classes**.
+3. Minimal DFA: start state $q_0$ (non-accepting) goes to accepting state $q_1$ on 0 or 1; $q_1$ loops on 0, 1.
+
+```svg
+<svg viewBox="0 0 300 110" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12">
+  <circle cx="60" cy="55" r="22" fill="#fff" stroke="#334155"/>
+  <text x="52" y="59">q0</text>
+  <circle cx="200" cy="55" r="22" fill="#dcfce7" stroke="#334155"/>
+  <circle cx="200" cy="55" r="17" fill="none" stroke="#334155"/>
+  <text x="192" y="59">q1</text>
+  <line x1="12" y1="55" x2="38" y2="55" stroke="#334155"/>
+  <line x1="82" y1="55" x2="178" y2="55" stroke="#334155"/>
+  <text x="118" y="46">0, 1</text>
+  <path d="M190 34 C190 6 214 6 214 34" fill="none" stroke="#334155"/>
+  <text x="188" y="10">0, 1</text>
+</svg>
+```
+@@ final | Final answer
+**2 states.**
+@@ mistakes | Common mistakes
+Building a larger NFA-style DFA with 3+ states; always simplify the regex first.
+@@ takeaways | GATE takeaway
+$\Sigma^+$ needs 2 states; $\Sigma^*$ needs 1; "contains symbol $a$" needs 2.
+
+=== 2016 | CS-2 | 2 | CS-2 | 17
+status: verified
+derived: C
+@@ concept | Concept: regular vs non-regular languages from grammars
+A language is regular if it can be generated by a **regular (linear) grammar** or described by a finite automaton. A grammar like $S \to aSb \mid \varepsilon$ generates **matched counts** ($a^nb^n$), which needs unbounded memory, so the language is **not regular** (pumping lemma).
+@@ understanding | Understanding the question
+$L_1$ from $S_1 \to aS_1b \mid \varepsilon$; $L_2$ from $S_2 \to abS_2 \mid \varepsilon$. Check P: $L_1$ regular; Q: $L_2$ regular.
+@@ solution | Step-by-step solution
+1. $L_1 = \{a^nb^n \mid n \ge 0\}$. It is the classic non-regular language: to accept it, a machine must count the $a$'s. By the pumping lemma, pumping the $a$-part of $a^pb^p$ gives unequal counts. **P is false.**
+2. $L_2$: each application of $S_2 \to abS_2$ appends the block "ab"; so $L_2 = \{(ab)^n \mid n \ge 0\} = (ab)^*$, a regular expression. **Q is true.**
+3. P false and Q true $\Rightarrow$ option C.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+It claims both are regular. Q is right ($L_2 = (ab)^*$), but P is wrong: $L_1 = \{a^nb^n\}$ needs an unbounded counter, and the pumping lemma shows no finite automaton accepts it.
+@@ option B | incorrect
+It reverses the truth values: $L_1$ is the non-regular language and $L_2 = (ab)^*$ is regular.
+@@ option C | correct
+$L_1 = a^nb^n$ is not regular; $L_2 = (ab)^*$ is regular.
+@@ option D | incorrect
+It denies Q, but $(ab)^*$ is clearly regular (two-state DFA).
+@@ takeaways | GATE takeaway
+A rule that puts a symbol on **both sides** of a recursive $S$ (nested) gives a non-regular language; a rule that appends on one side only stays regular.
+
+=== 2016 | CS-2 | 2 | CS-2 | 18
+status: verified
+derived: D
+@@ concept | Concept: closure properties of language classes
+| Class | Union | Intersection | Complement | Concatenation / Kleene star |
+|---|---|---|---|---|
+| Regular | yes | yes | yes | yes |
+| Context-free | yes | **no** | **no** | yes |
+| Recursive | yes | yes | yes | yes |
+| Recursively enumerable | yes | yes | **no** | yes |
+Additional facts: CFL $\cap$ regular is CFL; every CFL is recursive.
+@@ understanding | Understanding the question
+$L_1$ regular, $L_2$ context-free, $L_3$ recursive, $L_4$ r.e. Evaluate I-IV.
+@@ solution | Step-by-step solution
+1. **I** $\overline{L_3} \cup L_4$: recursive languages are closed under complement, so $\overline{L_3}$ is recursive (hence r.e.). The union of two r.e. languages is r.e. **True.**
+2. **II** $\overline{L_2} \cup L_3$: $L_2$ is context-free, hence recursive, so $\overline{L_2}$ is recursive (even if not context-free). A union of two recursive languages is recursive. **True.**
+3. **III** $L_1^* \cap L_2$: $L_1^*$ is regular (closure under star). CFL $\cap$ regular is context-free. **True.**
+4. **IV** $L_1 \cup \overline{L_2}$: the complement of a CFL need **not** be context-free (CFLs are not closed under complement), and the union with a regular language need not repair that. **Not always true.**
+5. True: I, II, III.
+@@ final | Final answer
+**Option D - I, II and III only.**
+@@ option A | incorrect
+It accepts only statement I. Statement I is true, but II (the complement of a CFL is recursive, so its union with a recursive language is recursive) and III (star of a regular language is regular, and CFL intersected with regular is CFL) are also true.
+@@ option B | incorrect
+It omits II: the complement of a CFL is recursive (a CFL is decidable), so $\overline{L_2} \cup L_3$ is recursive.
+@@ option C | incorrect
+It accepts IV, which is not always true. CFLs are **not closed under complement** (otherwise, with union, they would be closed under intersection, which they are not), so for some CFL $L_2$ the language $\overline{L_2}$ is not context-free, and taking the union with a suitable regular $L_1$ (for example $L_1=\emptyset$) leaves it non-context-free.
+@@ option D | correct
+I, II and III all hold (closure of recursive languages under complement and union, decidability of CFLs, and CFL-regular intersection), while IV can fail because CFLs are not closed under complement.
+@@ takeaways | GATE takeaway
+Every context-free language is recursive, so its complement is recursive (but maybe not context-free). CFL $\cap$ regular stays context-free.
+
+=== 2016 | CS-2 | 2 | CS-2 | 19
+status: verified
+derived: B
+@@ concept | Concept: where each compiler topic belongs
+| Phase / topic | Associated notion |
+|---|---|
+| Lexical analysis | **regular expressions** / finite automata (token patterns) |
+| Top-down parsing | **leftmost derivation** (LL parsers) |
+| Semantic analysis | **type checking** (symbol tables, attribute rules) |
+| Runtime environment | **activation records** (stack frames) |
+@@ understanding | Understanding the question
+Match P, Q, R, S with (i) leftmost derivation, (ii) type checking, (iii) regular expressions, (iv) activation records.
+@@ solution | Step-by-step solution
+1. Lexical analysis (P): tokens are specified with regular expressions $\Rightarrow$ **P-iii**.
+2. Top-down parsing (Q): builds the parse tree from the root following a leftmost derivation $\Rightarrow$ **Q-i**.
+3. Semantic analysis (R): checks types and scopes $\Rightarrow$ **R-ii**.
+4. Runtime environments (S): manage function calls with activation records $\Rightarrow$ **S-iv**.
+5. P-iii, Q-i, R-ii, S-iv is option B.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+It pairs lexical analysis with leftmost derivation and runtime environments with regular expressions, which mixes up scanning with parsing.
+@@ option B | correct
+P-iii, Q-i, R-ii, S-iv are all the standard associations.
+@@ option C | incorrect
+It pairs lexical analysis with type checking and top-down parsing with regular expressions, which is wrong for both.
+@@ option D | incorrect
+It pairs lexical analysis with activation records and runtime environments with regular expressions, both wrong.
+@@ takeaways | GATE takeaway
+Scanner = regular expressions; parser = grammar derivations; semantic analyser = types; runtime = activation records.
+
+=== 2016 | CS-2 | 2 | CS-2 | 20
+status: verified
+derived: D
+@@ concept | Concept: Belady's anomaly
+Normally, giving a process **more frames** does not increase page faults. **Belady's anomaly** is the surprising case where it does. It occurs for algorithms that are **not stack algorithms**, such as **FIFO**. Stack algorithms (LRU, OPT, LFU) satisfy an *inclusion property*: the pages in memory with $k$ frames are always a subset of those with $k+1$ frames, so more frames can never hurt.
+@@ understanding | Understanding the question
+Which page replacement algorithm can have its fault rate rise when frames increase?
+@@ solution | Step-by-step solution
+1. LRU and OPT are **stack algorithms**: no anomaly.
+2. MRU (evict the most recently used) is also a stack algorithm (it keeps the least-recently-used pages in memory consistently), so the inclusion property holds.
+3. **FIFO** is not a stack algorithm. Classic example: reference string 1 2 3 4 1 2 5 1 2 3 4 5:
+
+| Frames | Page faults |
+|---|---|
+| 3 | 9 |
+| 4 | **10** |
+
+More frames, more faults - the anomaly.
+@@ final | Final answer
+**Option D - FIFO.**
+@@ option A | incorrect
+LRU is a stack algorithm, so the contents with $k$ frames are always a subset of those with $k+1$. Faults never increase.
+@@ option B | incorrect
+OPT is optimal and a stack algorithm: more frames cannot give more faults.
+@@ option C | incorrect
+MRU also has the inclusion property, so it does not suffer from the anomaly.
+@@ option D | correct
+FIFO shows the anomaly: with the string 1 2 3 4 1 2 5 1 2 3 4 5 it incurs 9 faults with 3 frames and 10 faults with 4 frames.
+@@ takeaways | GATE takeaway
+Belady's anomaly $\Leftrightarrow$ FIFO (and similar non-stack policies). LRU and OPT are anomaly-free.

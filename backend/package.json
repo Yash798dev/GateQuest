@@ -18,7 +18,10 @@
         "lint:fix": "eslint src --ext .ts --fix",
         "type-check": "tsc --noEmit",
         "smoke": "node scripts/smoke.mjs",
-        "plan:set": "node scripts/set-plan.mjs"
+        "plan:set": "node scripts/set-plan.mjs",
+        "explanations:validate": "ts-node -T scripts/explanations/cli.ts validate",
+        "explanations:import": "ts-node -T scripts/explanations/cli.ts import",
+        "explanations:progress": "ts-node -T scripts/explanations/cli.ts progress"
     },
     "keywords": [
         "gate",

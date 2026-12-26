@@ -1,0 +1,294 @@
+# GATE 2016, paper CS-2 (session 2) - General Aptitude Q1-10.
+
+=== 2016 | CS-2 | 2 | GA | 1
+status: verified
+derived: B
+@@ concept | Concept: definite and indefinite articles
+- **A / an** (indefinite article) introduces a *non-specific* member of a class: "a security guard" = one of many possible security-guard jobs.
+- **The** (definite article) points to something *specific and already known* to speaker and listener: "the university" = a particular university that the context identifies.
+- With a singular countable noun, **some article is required**; "security guard at university" (no article) is incorrect.
+@@ understanding | Understanding the question
+"The man who is now Municipal Commissioner worked as ___." We choose the article pattern for *security guard* and *university*.
+@@ solution | Step-by-step solution
+1. *Security guard* is a job title being described for the first time as a past role: it is one job among many, so use **a**.
+2. *University* here refers to one specific university understood from the context (the one where he was employed), so use **the**.
+3. The correct phrase is "worked as **a** security guard at **the** university".
+
+| Option | Pattern | Verdict |
+|---|---|---|
+| A | the security guard at a university | *the* guard implies one known post; *a* university is unspecific (reversed) |
+| B | a security guard at the university | correct |
+| C | a security guard at university | missing article before a singular countable noun |
+| D | the security guard at the university | *the* guard implies a unique, already-mentioned position |
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+"the security guard at a university" treats the job as unique and known (*the* guard) but the place as unspecific, which is the reverse of what the sentence needs.
+@@ option B | correct
+*a security guard* (one of several possible roles) and *the university* (a specific, understood institution).
+@@ option C | incorrect
+"at university" omits the article. In British idiom "at university" means "as a student", which also changes the meaning; here we need the physical place where he was a guard.
+@@ option D | incorrect
+"the security guard" suggests a single, particular guard already identified in the text. Nothing in the sentence has introduced him, so the indefinite *a* is correct.
+@@ takeaways | GATE takeaway
+Use **a** when introducing a role or an unspecified item, **the** when the item is unique or already identified. Never leave a singular countable noun without a determiner.
+
+=== 2016 | CS-2 | 2 | GA | 2
+status: verified
+derived: A
+@@ concept | Concept: phrasal verbs
+A **phrasal verb** is a verb plus a particle whose meaning is not simply the sum of its parts. *Cope with* means "to deal successfully with a difficult situation". In many contexts it can be replaced by *put up with* (tolerate / endure and manage).
+@@ understanding | Understanding the question
+"Nobody knows how the Indian cricket team is going to 'cope with' the difficult and seamer-friendly wickets in Australia." Which phrase is closest to *cope with*?
+@@ solution | Step-by-step solution
+1. In the sentence, the team must **deal with / endure** tough pitches.
+2. Meanings of the options:
+
+| Phrase | Meaning |
+|---|---|
+| put up with | tolerate, endure, manage in spite of difficulty |
+| put in with | join with / share (e.g. put in with someone for a gift) |
+| put down to | attribute to (a cause) |
+| put up against | place in competition against (an opponent) |
+
+3. Only *put up with* matches "endure and deal with".
+@@ final | Final answer
+**Option A - put up with.**
+@@ option A | correct
+"Cope with" and "put up with" both mean to handle or endure a difficult situation.
+@@ option B | incorrect
+"Put in with" means to join someone in an arrangement or to contribute alongside others; nothing to do with handling difficulty.
+@@ option C | incorrect
+"Put down to" means to *attribute* something to a cause ("I put the mistake down to tiredness").
+@@ option D | incorrect
+"Put up against" is used for matching one competitor with another ("he was put up against the champion"), not for managing conditions.
+@@ takeaways | GATE takeaway
+Substitute each option into the sentence and keep the one that preserves the meaning; phrasal verbs depend on the *particle*, not just the verb.
+
+=== 2016 | CS-2 | 2 | GA | 3
+status: verified
+derived: C
+@@ concept | Concept: odd one out by connotation
+Words can be grouped by **meaning and tone**. *Mock, deride, jeer* all mean to make fun of someone with contempt (negative, scornful). *Praise* means to express approval (positive).
+@@ understanding | Understanding the question
+Three of the four words describe ridiculing; one describes admiring. We pick the word that does not belong.
+@@ solution | Step-by-step solution
+1. mock - to tease or laugh at someone unkindly.
+2. deride - to express contempt for, ridicule.
+3. jeer - to shout rude, mocking remarks.
+4. praise - to commend, express warm approval.
+5. The first three share the same negative meaning; *praise* is their opposite.
+@@ final | Final answer
+**Option C - praise.**
+@@ option A | incorrect
+*Mock* belongs with the group: it means to ridicule.
+@@ option B | incorrect
+*Deride* belongs with the group: it means to treat with scornful laughter.
+@@ option C | correct
+*Praise* is positive, while the other three express scorn.
+@@ option D | incorrect
+*Jeer* belongs with the group: it is loud, mocking taunting.
+@@ takeaways | GATE takeaway
+In odd-one-out questions, find the shared meaning of three words; the remaining word usually has an opposite meaning.
+
+=== 2016 | CS-2 | 2 | GA | 4
+status: verified
+derived: D
+@@ concept | Concept: letter-series patterns
+Convert letters to positions (A=1, ..., Z=26) and compare the **differences between consecutive letters** within each string. Strings built with the same difference pattern belong together; the odd one has a different pattern.
+@@ understanding | Understanding the question
+Four five-letter strings: CADBE, JHKIL, XVYWZ, ONPMQ. Three follow one rule, one does not.
+@@ solution | Step-by-step solution
+Write each string as an offset pattern from its first letter (call the first letter $x$).
+
+| String | Letters as numbers | Pattern relative to first letter |
+|---|---|---|
+| CADBE | 3, 1, 4, 2, 5 | $x, x-2, x+1, x-1, x+2$ |
+| JHKIL | 10, 8, 11, 9, 12 | $x, x-2, x+1, x-1, x+2$ |
+| XVYWZ | 24, 22, 25, 23, 26 | $x, x-2, x+1, x-1, x+2$ |
+| ONPMQ | 15, 14, 16, 13, 17 | $x, x-1, x+1, x-2, x+2$ |
+
+The first three use the pattern $(0,-2,+1,-1,+2)$. ONPMQ has $(0,-1,+1,-2,+2)$: the second and fourth offsets are swapped, so it is the odd one out.
+@@ final | Final answer
+**Option D - ONPMQ.**
+@@ option A | incorrect
+CADBE follows the common pattern $(0,-2,+1,-1,+2)$.
+@@ option B | incorrect
+JHKIL also follows $(0,-2,+1,-1,+2)$ (J, J-2, J+1, J-1, J+2).
+@@ option C | incorrect
+XVYWZ follows the same pattern too (X, X-2, X+1, X-1, X+2).
+@@ option D | correct
+ONPMQ goes O, O-1, O+1, O-2, O+2, which differs from the other three.
+@@ takeaways | GATE takeaway
+Convert letters to numbers and list differences; patterns that look alike visually may differ in one swapped step.
+
+=== 2016 | CS-2 | 2 | GA | 5
+status: verified
+derived: B
+@@ concept | Concept: roots of a quadratic and negative powers
+For $\alpha, \beta$ the roots of a quadratic $ax^2+bx+c=0$, the **product** of the roots is $\alpha\beta = c/a$. Negative exponent: $\alpha^{-n} = 1/\alpha^n$. Also $\alpha^{-n} + \beta^{-n} = \dfrac{\alpha^n + \beta^n}{(\alpha\beta)^n}$.
+@@ understanding | Understanding the question
+$\alpha\beta = 4$. Find $\dfrac{\alpha^n + \beta^n}{\alpha^{-n} + \beta^{-n}}$.
+@@ solution | Step-by-step solution
+1. $\alpha^{-n} + \beta^{-n} = \dfrac{1}{\alpha^n} + \dfrac{1}{\beta^n} = \dfrac{\beta^n + \alpha^n}{\alpha^n \beta^n} = \dfrac{\alpha^n + \beta^n}{(\alpha\beta)^n}$.
+2. Therefore the ratio $= \dfrac{\alpha^n+\beta^n}{\left(\dfrac{\alpha^n+\beta^n}{(\alpha\beta)^n}\right)} = (\alpha\beta)^n$.
+3. With $\alpha\beta = 4$, the value is $4^n$.
+
+Check with $n = 1$ and roots $\alpha = 1, \beta = 4$: $\dfrac{1+4}{1 + 1/4} = \dfrac{5}{5/4} = 4 = 4^1$. ✔
+@@ final | Final answer
+**Option B - $4^n$.**
+@@ option A | incorrect
+$n^4$ does not depend on the product of the roots at all; for $n=1$ it gives 1, but the ratio is 4.
+@@ option B | correct
+The ratio simplifies exactly to $(\alpha\beta)^n = 4^n$.
+@@ option C | incorrect
+$2^{2n-1} = 4^n/2$ is half of the correct value; for $n=1$ it gives 2 instead of 4.
+@@ option D | incorrect
+$4^{n-1}$ is one factor of 4 too small; for $n = 1$ it gives 1 instead of 4.
+@@ takeaways | GATE takeaway
+Combine the reciprocal terms over a common denominator; the symmetric quantity $\alpha\beta$ is all that survives.
+
+=== 2016 | CS-2 | 2 | GA | 6
+status: verified
+derived: A
+@@ concept | Concept: inclusion-exclusion for two sets
+$|F \cup W| = |F| + |W| - |F \cap W|$. People with neither account $= \text{Total} - |F \cup W|$. "Only Facebook" $= |F| - |F\cap W|$.
+@@ understanding | Understanding the question
+Total 150; Facebook (F) 55; WhatsApp (W) 85; neither 30. Find the number connected **only** through Facebook.
+@@ solution | Step-by-step solution
+1. At least one account: $|F \cup W| = 150 - 30 = 120$.
+2. $|F \cap W| = |F| + |W| - |F \cup W| = 55 + 85 - 120 = 20$.
+3. Only Facebook $= 55 - 20 = 35$.
+
+| Region | Count |
+|---|---|
+| only Facebook | 35 |
+| both | 20 |
+| only WhatsApp | 65 |
+| neither | 30 |
+| **total** | **150** |
+@@ final | Final answer
+**Option A - 35.**
+@@ option A | correct
+$55 - 20 = 35$ members have Facebook but no WhatsApp.
+@@ option B | incorrect
+45 does not correspond to any region of the Venn diagram. The regions are: only Facebook 35, both 20, only WhatsApp 65, neither 30.
+@@ option C | incorrect
+65 is the number connected **only through WhatsApp** ($85 - 20$), not through Facebook.
+@@ option D | incorrect
+90 is not any region either (it would be bigger than the whole Facebook set of 55, so it cannot be "only Facebook").
+@@ takeaways | GATE takeaway
+Draw the Venn diagram regions: only A, only B, both, neither, and check that they sum to the total.
+
+=== 2016 | CS-2 | 2 | GA | 7
+status: verified
+derived: D
+@@ concept | Concept: valid inference from a passage
+A statement is **logically valid** only if it must be true given the passage. Opinions, hints and questions in the passage must not be turned into firm claims. Watch for words such as *unintended*, *many believe*, *one is left wondering*.
+@@ understanding | Understanding the question
+Passage: computers were invented for high-end computations; they now dominate our lives; "many believe" the internet is an unintended consequence; mobile computing adds a new dimension; "one is left wondering if all these developments are good or ... required".
+Statements: (i) the author believes computers are not good for us; (ii) mobile computers and the internet are both intended inventions.
+@@ solution | Step-by-step solution
+1. **(i)** The author only *wonders* whether the developments are good or required; that is neutral questioning, not a belief that they are bad. Not valid.
+2. **(ii)** The passage says *many believe* the internet is an **unintended** consequence, i.e. the opposite of "intended". The mobile case is not described as intended either. Not valid.
+3. Neither statement follows.
+@@ final | Final answer
+**Option D - neither (i) nor (ii).**
+@@ option A | incorrect
+Statement (i) treats the author's open question as a negative verdict. "One is left wondering" shows doubt, not conclusion.
+@@ option B | incorrect
+Statement (ii) contradicts the passage, which calls the internet an *unintended consequence* according to many.
+@@ option C | incorrect
+Both statements are unsupported, so accepting both is wrong.
+@@ option D | correct
+(i) over-reads a question as an opinion, (ii) reverses the stated claim.
+@@ takeaways | GATE takeaway
+Separate what the author *states* from what is merely *asked* or *attributed to others*.
+
+=== 2016 | CS-2 | 2 | GA | 8
+status: verified
+derived: D
+@@ concept | Concept: syllogisms and universal statements
+"All hill-stations have a lake" means: **every** hill-station has **at least one** lake. It says nothing about non-hill-stations and nothing about how *many* lakes a hill-station may have.
+@@ understanding | Understanding the question
+Premises: (1) All hill-stations have a lake. (2) Ooty has two lakes. Check: (i) Ooty is not a hill-station; (ii) no hill-station can have more than one lake.
+@@ solution | Step-by-step solution
+1. **(i)** Ooty having lakes does not tell us whether it is a hill-station. Places that are not hill-stations can also have lakes ("having a lake" is not sufficient to be a hill-station, but it does not rule it out). The conclusion does not follow.
+2. **(ii)** The first premise says each hill-station has *a* lake (at least one). Ooty, which may be a hill-station, has two lakes; the premises do not prevent that. Nothing forbids a hill-station from having two lakes. The conclusion does not follow.
+3. Neither follows.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+"Ooty is not a hill-station" cannot be deduced: the premises allow Ooty to be a hill-station with two lakes.
+@@ option B | incorrect
+"No hill-station can have more than one lake" misreads *a lake* as *exactly one lake*. The premise sets a minimum, not a maximum.
+@@ option C | incorrect
+Neither (i) nor (ii) is forced, so accepting both is wrong.
+@@ option D | correct
+Neither inference is forced: Ooty may or may not be a hill-station (so (i) fails), and the premises set only a minimum of one lake per hill-station (so (ii) fails). Hence neither statement can be logically inferred.
+@@ takeaways | GATE takeaway
+"All A have B" gives a lower bound (at least one B) and does not exclude other cases.
+
+=== 2016 | CS-2 | 2 | GA | 9
+status: verified
+derived: C
+@@ concept | Concept: counting rectangles in a grid
+In an $m \times n$ grid of unit cells, a rectangle is determined by choosing **two distinct horizontal lines** and **two distinct vertical lines** from the grid lines. There are $m+1$ horizontal lines and $n+1$ vertical lines, so the count is $\binom{m+1}{2}\binom{n+1}{2}$.
+@@ understanding | Understanding the question
+A $2 \times 4$ grid of cells: 2 rows and 4 columns, so 3 horizontal lines and 5 vertical lines.
+@@ solution | Step-by-step solution
+1. Choose 2 of the 3 horizontal lines: $\binom{3}{2} = 3$.
+2. Choose 2 of the 5 vertical lines: $\binom{5}{2} = 10$.
+3. Total rectangles $= 3 \times 10 = 30$.
+
+Check by size: 1x1: 8; 1x2: 6; 1x3: 4; 1x4: 2; 2x1: 4; 2x2: 3; 2x3: 2; 2x4: 1. Sum = $8+6+4+2+4+3+2+1 = 30$.
+@@ visual | Visual explanation: a 2 x 4 grid
+The grid has 3 horizontal and 5 vertical lines. One rectangle (highlighted) is chosen by picking 2 horizontal lines (here lines 1 and 3) and 2 vertical lines (here lines 2 and 5).
+
+```svg
+<svg viewBox="0 0 280 130" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11" text-anchor="middle">
+<rect x="70" y="20" width="150" height="60" fill="#bfdbfe" opacity="0.7"/>
+<g stroke="#334155" fill="none"><rect x="20" y="20" width="200" height="80"/><line x1="20" y1="60" x2="220" y2="60"/><line x1="70" y1="20" x2="70" y2="100"/><line x1="120" y1="20" x2="120" y2="100"/><line x1="170" y1="20" x2="170" y2="100"/></g>
+<g fill="#0f172a"><text x="20" y="15">1</text><text x="70" y="15">2</text><text x="120" y="15">3</text><text x="170" y="15">4</text><text x="220" y="15">5</text><text x="140" y="120">3 horizontal x 5 vertical lines: C(3,2) x C(5,2) = 3 x 10 = 30</text></g>
+</svg>
+```
+@@ final | Final answer
+**Option C - 30.**
+@@ option A | incorrect
+21 $= 3 \times 7$: it pairs the 3 horizontal-line choices with only 7 vertical-line choices, but there are $\binom{5}{2} = 10$ ways to pick two of the 5 vertical lines.
+@@ option B | incorrect
+27 $= 3 \times 9$: again too few vertical choices; the correct factor is 10, giving 30.
+@@ option C | correct
+$\binom32 \times \binom52 = 3 \times 10 = 30$, confirmed by the size-by-size table.
+@@ option D | incorrect
+36 would need $3 \times 12$ or $6 \times 6$ choices of line pairs; but there are only 3 horizontal pairs and 10 vertical pairs.
+@@ takeaways | GATE takeaway
+Rectangles in an $m\times n$ grid $= \dfrac{m(m+1)}{2}\cdot\dfrac{n(n+1)}{2}$.
+
+=== 2016 | CS-2 | 2 | GA | 10
+status: verified
+derived: C
+@@ concept | Concept: reading a function with an absolute value
+$f(x) = c - |x - h|$ is a **tent** (inverted V) with **peak at $(h, c)$** and slopes $+1$ to the left of $h$ and $-1$ to the right. $f(x) = c + |x-h|$ is a V with its minimum at $(h, c)$.
+@@ understanding | Understanding the question
+The graph is a tent with its peak at $(1, 2)$ passing through $(-1,0)$, $(0,1)$, $(2,1)$, $(3,0)$ and $(-3,-2)$.
+@@ solution | Step-by-step solution
+1. A tent with peak $(1, 2)$ has the form $f(x) = 2 - |x - 1|$.
+2. Check the given points: $f(0) = 2 - 1 = 1$ ✔; $f(2) = 2 - 1 = 1$ ✔; $f(-1) = 2 - 2 = 0$ ✔; $f(3) = 2-2 = 0$ ✔; $f(-3) = 2 - 4 = -2$ ✔.
+3. Options with $+|x-1|$ produce a V (minimum at the point), not a tent. Option A has peak value 1, not 2.
+
+| x | -3 | -1 | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|---|---|
+| $2-\lvert x-1vert$ | -2 | 0 | 1 | 2 | 1 | 0 |
+@@ final | Final answer
+**Option C - $f(x) = 2 - |x-1|$.**
+@@ option A | incorrect
+$1 - |x-1|$ has its peak at $(1, 1)$, not $(1, 2)$; for example it gives $f(0) = 0$ but the graph shows $f(0) = 1$, and $f(3) = -1$ but the graph shows $0$.
+@@ option B | incorrect
+$1 + |x-1|$ is a V-shape with minimum 1 at $x = 1$; the graph is a tent with a maximum.
+@@ option C | correct
+Its peak is $(1, 2)$ and it reproduces all five given points.
+@@ option D | incorrect
+$2 + |x-1|$ is a V-shape with minimum value 2 at $x=1$ and increases on both sides, the opposite of the tent.
+@@ takeaways | GATE takeaway
+For $f(x) = c \pm |x - h|$: the sign gives max/min, $(h, c)$ gives the vertex. Test two or three points.

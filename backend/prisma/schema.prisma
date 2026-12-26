@@ -122,6 +122,7 @@ model Question {
   options              Option[]
   answerKeys           AnswerKey[]
   explanation          Explanation?
+  richExplanation      QuestionExplanation?
   optionExplanations   OptionExplanation[]
   diagram              Diagram?
   verificationHistory  VerificationHistory[]
@@ -867,4 +868,39 @@ model DeviceReplacementRequest {
   @@index([userId, requestedAt])
   @@index([status, requestedAt])
   @@map("device_replacement_requests")
+}
+
+// ============================================
+// AUTHORED SOLUTION BOOK (pre-written explanations; never generated at runtime)
+// ============================================
+
+enum ExplanationStatus {
+  PENDING
+  IN_PROGRESS
+  PREPARED
+  VERIFIED
+  NEEDS_REVIEW
+  FAILED
+}
+
+/// One structured, hand-written explanation per question. `content` holds the ordered sections
+/// (concept, theory, formulas, solution, visuals, takeaways...) and the option-wise reasoning.
+/// The legacy short `explanations` / `option_explanations` rows are left untouched as a fallback.
+model QuestionExplanation {
+  id             String            @id @default(uuid())
+  questionId     String            @unique @map("question_id")
+  question       Question          @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  status         ExplanationStatus @default(PREPARED)
+  content        Json
+  derivedAnswer  String?           @map("derived_answer")
+  keyMatches     Boolean?          @map("key_matches")
+  reviewNote     String?           @map("review_note") @db.Text
+  contentVersion Int               @default(1) @map("content_version")
+  sourceBatch    String?           @map("source_batch")
+  verifiedAt     DateTime?         @map("verified_at")
+  createdAt      DateTime          @default(now()) @map("created_at")
+  updatedAt      DateTime          @updatedAt @map("updated_at")
+
+  @@index([status])
+  @@map("question_explanations")
 }

@@ -1,0 +1,1387 @@
+{
+ "dataset": "Data/gate_2016_cs_dataset.json",
+ "totalQuestions": 130,
+ "explanationsWritten": 130,
+ "remainingToWrite": 0,
+ "byAuthoredStatus": {
+  "verified": 128,
+  "review": 2
+ },
+ "notStorableInDatabaseUntilImporterNumberingIsFixed": [
+  "2016|CS-1|1|CS-1|1",
+  "2016|CS-1|1|CS-1|10",
+  "2016|CS-1|1|CS-1|2",
+  "2016|CS-1|1|CS-1|3",
+  "2016|CS-1|1|CS-1|4",
+  "2016|CS-1|1|CS-1|5",
+  "2016|CS-1|1|CS-1|6",
+  "2016|CS-1|1|CS-1|7",
+  "2016|CS-1|1|CS-1|8",
+  "2016|CS-1|1|CS-1|9",
+  "2016|CS-2|2|CS-2|1",
+  "2016|CS-2|2|CS-2|10",
+  "2016|CS-2|2|CS-2|2",
+  "2016|CS-2|2|CS-2|3",
+  "2016|CS-2|2|CS-2|4",
+  "2016|CS-2|2|CS-2|5",
+  "2016|CS-2|2|CS-2|6",
+  "2016|CS-2|2|CS-2|7",
+  "2016|CS-2|2|CS-2|8",
+  "2016|CS-2|2|CS-2|9"
+ ],
+ "questions": [
+  {
+   "question": "2016|CS-1|1|GA|1",
+   "file": "batch_01_cs1_ga.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "D",
+   "officialKey": [
+    "D"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|GA|2",
+   "file": "batch_01_cs1_ga.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "A",
+   "officialKey": [
+    "A"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|GA|3",
+   "file": "batch_01_cs1_ga.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "A",
+   "officialKey": [
+    "A"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|GA|4",
+   "file": "batch_01_cs1_ga.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "C",
+   "officialKey": [
+    "C"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|GA|5",
+   "file": "batch_01_cs1_ga.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "D",
+   "officialKey": [
+    "D"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|GA|6",
+   "file": "batch_01_cs1_ga.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "B",
+   "officialKey": [
+    "B"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|GA|7",
+   "file": "batch_01_cs1_ga.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "D",
+   "officialKey": [
+    "D"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|GA|8",
+   "file": "batch_01_cs1_ga.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "D",
+   "officialKey": [
+    "D"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|GA|9",
+   "file": "batch_01_cs1_ga.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "B",
+   "officialKey": [
+    "B"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|GA|10",
+   "file": "batch_01_cs1_ga.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "B",
+   "officialKey": [
+    "B"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|1",
+   "file": "batch_02_cs1_q01_10.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "11",
+   "officialKey": [
+    11.0,
+    11.0
+   ],
+   "importableWithCurrentImporter": false
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|2",
+   "file": "batch_02_cs1_q01_10.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "B",
+   "officialKey": [
+    "B"
+   ],
+   "importableWithCurrentImporter": false
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|3",
+   "file": "batch_02_cs1_q01_10.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "1",
+   "officialKey": [
+    1.0,
+    1.0
+   ],
+   "importableWithCurrentImporter": false
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|4",
+   "file": "batch_02_cs1_q01_10.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "0.5",
+   "officialKey": [
+    0.5,
+    0.5
+   ],
+   "importableWithCurrentImporter": false
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|5",
+   "file": "batch_02_cs1_q01_10.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "15",
+   "officialKey": [
+    15.0,
+    15.0
+   ],
+   "importableWithCurrentImporter": false
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|6",
+   "file": "batch_02_cs1_q01_10.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "A",
+   "officialKey": [
+    "A"
+   ],
+   "importableWithCurrentImporter": false
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|7",
+   "file": "batch_02_cs1_q01_10.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "-11",
+   "officialKey": [
+    -11.0,
+    -11.0
+   ],
+   "importableWithCurrentImporter": false
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|8",
+   "file": "batch_02_cs1_q01_10.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "3",
+   "officialKey": [
+    3.0,
+    4.0
+   ],
+   "importableWithCurrentImporter": false
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|9",
+   "file": "batch_02_cs1_q01_10.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "31",
+   "officialKey": [
+    31.0,
+    31.0
+   ],
+   "importableWithCurrentImporter": false
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|10",
+   "file": "batch_02_cs1_q01_10.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "A",
+   "officialKey": [
+    "A"
+   ],
+   "importableWithCurrentImporter": false
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|11",
+   "file": "batch_03_cs1_q11_20.exp.txt",
+   "authoredStatus": "review",
+   "derivedAnswer": "4",
+   "officialKey": [
+    6.0,
+    6.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|12",
+   "file": "batch_03_cs1_q11_20.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "D",
+   "officialKey": [
+    "D"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|13",
+   "file": "batch_03_cs1_q11_20.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "D",
+   "officialKey": [
+    "D"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|14",
+   "file": "batch_03_cs1_q11_20.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "A",
+   "officialKey": [
+    "A"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|15",
+   "file": "batch_03_cs1_q11_20.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "2016",
+   "officialKey": [
+    2016.0,
+    2016.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|16",
+   "file": "batch_03_cs1_q11_20.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "D",
+   "officialKey": [
+    "D"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|17",
+   "file": "batch_03_cs1_q11_20.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "C",
+   "officialKey": [
+    "C"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|18",
+   "file": "batch_03_cs1_q11_20.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "B",
+   "officialKey": [
+    "B"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|19",
+   "file": "batch_03_cs1_q11_20.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "10",
+   "officialKey": [
+    10.0,
+    10.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|20",
+   "file": "batch_03_cs1_q11_20.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "A",
+   "officialKey": [
+    "A"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|21",
+   "file": "batch_04_cs1_q21_30.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "B",
+   "officialKey": [
+    "B"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|22",
+   "file": "batch_04_cs1_q21_30.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "D",
+   "officialKey": [
+    "D"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|23",
+   "file": "batch_04_cs1_q21_30.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "B",
+   "officialKey": [
+    "B"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|24",
+   "file": "batch_04_cs1_q21_30.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "C",
+   "officialKey": [
+    "C"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|25",
+   "file": "batch_04_cs1_q21_30.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "C",
+   "officialKey": [
+    "C"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|26",
+   "file": "batch_04_cs1_q21_30.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "10",
+   "officialKey": [
+    10.0,
+    10.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|27",
+   "file": "batch_04_cs1_q21_30.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "198",
+   "officialKey": [
+    197.9,
+    198.1
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|28",
+   "file": "batch_04_cs1_q21_30.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "2",
+   "officialKey": [
+    2.0,
+    2.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|29",
+   "file": "batch_04_cs1_q21_30.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "0.33",
+   "officialKey": [
+    0.33,
+    0.34
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|30",
+   "file": "batch_04_cs1_q21_30.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "D",
+   "officialKey": [
+    "D"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|31",
+   "file": "batch_05_cs1_q31_40.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "456",
+   "officialKey": [
+    456.0,
+    456.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|32",
+   "file": "batch_05_cs1_q31_40.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "33.33",
+   "officialKey": [
+    33.0,
+    34.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|33",
+   "file": "batch_05_cs1_q31_40.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "B",
+   "officialKey": [
+    "B"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|34",
+   "file": "batch_05_cs1_q31_40.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "D",
+   "officialKey": [
+    "D"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|35",
+   "file": "batch_05_cs1_q31_40.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "A",
+   "officialKey": [
+    "A"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|36",
+   "file": "batch_05_cs1_q31_40.exp.txt",
+   "authoredStatus": "review",
+   "derivedAnswer": "D",
+   "officialKey": [
+    "D"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|37",
+   "file": "batch_05_cs1_q31_40.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "B",
+   "officialKey": [
+    "B"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|38",
+   "file": "batch_05_cs1_q31_40.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "12",
+   "officialKey": [
+    12.0,
+    12.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|39",
+   "file": "batch_05_cs1_q31_40.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "7",
+   "officialKey": [
+    7.0,
+    7.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|40",
+   "file": "batch_05_cs1_q31_40.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "B",
+   "officialKey": [
+    "B"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|41",
+   "file": "batch_06_cs1_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "256",
+   "officialKey": [
+    256.0,
+    256.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|42",
+   "file": "batch_06_cs1_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "D",
+   "officialKey": [
+    "D"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|43",
+   "file": "batch_06_cs1_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "D",
+   "officialKey": [
+    "D"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|44",
+   "file": "batch_06_cs1_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "C",
+   "officialKey": [
+    "C"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|45",
+   "file": "batch_06_cs1_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "9",
+   "officialKey": [
+    9.0,
+    9.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|46",
+   "file": "batch_06_cs1_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "C",
+   "officialKey": [
+    "C"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|47",
+   "file": "batch_06_cs1_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "384",
+   "officialKey": [
+    384.0,
+    384.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|48",
+   "file": "batch_06_cs1_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "346",
+   "officialKey": [
+    346.0,
+    346.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|49",
+   "file": "batch_06_cs1_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "1",
+   "officialKey": [
+    1.0,
+    1.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|50",
+   "file": "batch_06_cs1_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "A",
+   "officialKey": [
+    "A"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|51",
+   "file": "batch_06_cs1_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "A",
+   "officialKey": [
+    "A"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|52",
+   "file": "batch_06_cs1_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "B",
+   "officialKey": [
+    "B"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|53",
+   "file": "batch_06_cs1_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "13",
+   "officialKey": [
+    13.0,
+    13.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|54",
+   "file": "batch_06_cs1_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "1.1",
+   "officialKey": [
+    1.1,
+    1.1
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-1|1|CS-1|55",
+   "file": "batch_06_cs1_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "2500",
+   "officialKey": [
+    2500.0,
+    2500.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|GA|1",
+   "file": "batch_07_cs2_ga.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "B",
+   "officialKey": [
+    "B"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|GA|2",
+   "file": "batch_07_cs2_ga.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "A",
+   "officialKey": [
+    "A"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|GA|3",
+   "file": "batch_07_cs2_ga.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "C",
+   "officialKey": [
+    "C"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|GA|4",
+   "file": "batch_07_cs2_ga.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "D",
+   "officialKey": [
+    "D"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|GA|5",
+   "file": "batch_07_cs2_ga.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "B",
+   "officialKey": [
+    "B"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|GA|6",
+   "file": "batch_07_cs2_ga.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "A",
+   "officialKey": [
+    "A"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|GA|7",
+   "file": "batch_07_cs2_ga.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "D",
+   "officialKey": [
+    "D"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|GA|8",
+   "file": "batch_07_cs2_ga.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "D",
+   "officialKey": [
+    "D"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|GA|9",
+   "file": "batch_07_cs2_ga.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "C",
+   "officialKey": [
+    "C"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|GA|10",
+   "file": "batch_07_cs2_ga.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "C",
+   "officialKey": [
+    "C"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|1",
+   "file": "batch_08_cs2_q01_10.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "4",
+   "officialKey": [
+    4.0,
+    4.0
+   ],
+   "importableWithCurrentImporter": false
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|2",
+   "file": "batch_08_cs2_q01_10.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "9",
+   "officialKey": [
+    9.0,
+    9.0
+   ],
+   "importableWithCurrentImporter": false
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|3",
+   "file": "batch_08_cs2_q01_10.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "4",
+   "officialKey": [
+    4.0,
+    4.0
+   ],
+   "importableWithCurrentImporter": false
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|4",
+   "file": "batch_08_cs2_q01_10.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "C",
+   "officialKey": [
+    "C"
+   ],
+   "importableWithCurrentImporter": false
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|5",
+   "file": "batch_08_cs2_q01_10.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "0.55",
+   "officialKey": [
+    0.55,
+    0.55
+   ],
+   "importableWithCurrentImporter": false
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|6",
+   "file": "batch_08_cs2_q01_10.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "0.125",
+   "officialKey": [
+    0.124,
+    0.126
+   ],
+   "importableWithCurrentImporter": false
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|7",
+   "file": "batch_08_cs2_q01_10.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "-1",
+   "officialKey": [
+    -1.0,
+    -1.0
+   ],
+   "importableWithCurrentImporter": false
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|8",
+   "file": "batch_08_cs2_q01_10.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "C",
+   "officialKey": [
+    "C"
+   ],
+   "importableWithCurrentImporter": false
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|9",
+   "file": "batch_08_cs2_q01_10.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "1",
+   "officialKey": [
+    1.0,
+    1.0
+   ],
+   "importableWithCurrentImporter": false
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|10",
+   "file": "batch_08_cs2_q01_10.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "16",
+   "officialKey": [
+    16.0,
+    16.0
+   ],
+   "importableWithCurrentImporter": false
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|11",
+   "file": "batch_09_cs2_q11_20.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "31",
+   "officialKey": [
+    31.0,
+    31.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|12",
+   "file": "batch_09_cs2_q11_20.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "30",
+   "officialKey": [
+    30.0,
+    30.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|13",
+   "file": "batch_09_cs2_q11_20.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "D",
+   "officialKey": [
+    "D"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|14",
+   "file": "batch_09_cs2_q11_20.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "C",
+   "officialKey": [
+    "C"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|15",
+   "file": "batch_09_cs2_q11_20.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "C",
+   "officialKey": [
+    "C"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|16",
+   "file": "batch_09_cs2_q11_20.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "2",
+   "officialKey": [
+    2.0,
+    2.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|17",
+   "file": "batch_09_cs2_q11_20.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "C",
+   "officialKey": [
+    "C"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|18",
+   "file": "batch_09_cs2_q11_20.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "D",
+   "officialKey": [
+    "D"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|19",
+   "file": "batch_09_cs2_q11_20.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "B",
+   "officialKey": [
+    "B"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|20",
+   "file": "batch_09_cs2_q11_20.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "D",
+   "officialKey": [
+    "D"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|21",
+   "file": "batch_10_cs2_q21_30.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "A",
+   "officialKey": [
+    "A"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|22",
+   "file": "batch_10_cs2_q21_30.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "A",
+   "officialKey": [
+    "A"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|23",
+   "file": "batch_10_cs2_q21_30.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "A",
+   "officialKey": [
+    "A"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|24",
+   "file": "batch_10_cs2_q21_30.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "D",
+   "officialKey": [
+    "D"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|25",
+   "file": "batch_10_cs2_q21_30.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "C",
+   "officialKey": [
+    "C"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|26",
+   "file": "batch_10_cs2_q21_30.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "B",
+   "officialKey": [
+    "B"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|27",
+   "file": "batch_10_cs2_q21_30.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "D",
+   "officialKey": [
+    "D"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|28",
+   "file": "batch_10_cs2_q21_30.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "B",
+   "officialKey": [
+    "B"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|29",
+   "file": "batch_10_cs2_q21_30.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "4",
+   "officialKey": [
+    4.0,
+    4.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|30",
+   "file": "batch_10_cs2_q21_30.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "28",
+   "officialKey": [
+    28.0,
+    28.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|31",
+   "file": "batch_11_cs2_q31_40.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "500",
+   "officialKey": [
+    500.0,
+    500.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|32",
+   "file": "batch_11_cs2_q31_40.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "24",
+   "officialKey": [
+    24.0,
+    24.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|33",
+   "file": "batch_11_cs2_q31_40.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "4",
+   "officialKey": [
+    3.9,
+    4.1
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|34",
+   "file": "batch_11_cs2_q31_40.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "8",
+   "officialKey": [
+    8.0,
+    8.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|35",
+   "file": "batch_11_cs2_q31_40.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "C",
+   "officialKey": [
+    "C"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|36",
+   "file": "batch_11_cs2_q31_40.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "C",
+   "officialKey": [
+    "C"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|37",
+   "file": "batch_11_cs2_q31_40.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "3",
+   "officialKey": [
+    3.0,
+    3.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|38",
+   "file": "batch_11_cs2_q31_40.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "1500",
+   "officialKey": [
+    1500.0,
+    1500.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|39",
+   "file": "batch_11_cs2_q31_40.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "2.32",
+   "officialKey": [
+    2.2,
+    2.4
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|40",
+   "file": "batch_11_cs2_q31_40.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "64",
+   "officialKey": [
+    64.0,
+    64.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|41",
+   "file": "batch_12_cs2_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "B",
+   "officialKey": [
+    "B"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|42",
+   "file": "batch_12_cs2_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "B",
+   "officialKey": [
+    "B"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|43",
+   "file": "batch_12_cs2_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "B",
+   "officialKey": [
+    "B"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|44",
+   "file": "batch_12_cs2_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "C",
+   "officialKey": [
+    "C"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|45",
+   "file": "batch_12_cs2_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "B",
+   "officialKey": [
+    "B"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|46",
+   "file": "batch_12_cs2_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "A",
+   "officialKey": [
+    "A"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|47",
+   "file": "batch_12_cs2_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "8.25",
+   "officialKey": [
+    8.2,
+    8.3
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|48",
+   "file": "batch_12_cs2_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "C",
+   "officialKey": [
+    "C"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|49",
+   "file": "batch_12_cs2_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "7",
+   "officialKey": [
+    7.0,
+    7.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|50",
+   "file": "batch_12_cs2_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "30",
+   "officialKey": [
+    30.0,
+    30.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|51",
+   "file": "batch_12_cs2_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "C",
+   "officialKey": [
+    "C"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|52",
+   "file": "batch_12_cs2_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "2",
+   "officialKey": [
+    2.0,
+    2.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|53",
+   "file": "batch_12_cs2_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "200",
+   "officialKey": [
+    200.0,
+    200.0
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|54",
+   "file": "batch_12_cs2_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "B",
+   "officialKey": [
+    "B"
+   ],
+   "importableWithCurrentImporter": true
+  },
+  {
+   "question": "2016|CS-2|2|CS-2|55",
+   "file": "batch_12_cs2_q41_55.exp.txt",
+   "authoredStatus": "verified",
+   "derivedAnswer": "4",
+   "officialKey": [
+    4.0,
+    4.0
+   ],
+   "importableWithCurrentImporter": true
+  }
+ ]
+}

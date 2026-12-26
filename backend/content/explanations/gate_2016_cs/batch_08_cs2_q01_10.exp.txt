@@ -1,0 +1,222 @@
+# GATE 2016, paper CS-2 (session 2) - Computer Science Q1-10.
+
+=== 2016 | CS-2 | 2 | CS-2 | 1
+status: verified
+derived: 4
+@@ concept | Concept: logical implication (entailment)
+A formula $\varphi$ is **logically implied** by a premise $\Pi$ when $\varphi$ is true in **every** assignment that makes $\Pi$ true ($\Pi \models \varphi$). Simplify the premise first, then test each candidate.
+Useful: $P \land (P \Rightarrow Q) \equiv P \land Q$ (this is modus ponens).
+@@ understanding | Understanding the question
+Premise: $P \land (P \Rightarrow Q)$. Candidates: (i) false, (ii) $Q$, (iii) true, (iv) $P \lor Q$, (v) $\lnot Q \lor P$. Count how many are implied.
+@@ solution | Step-by-step solution
+1. $P \land (P \Rightarrow Q) \equiv P \land (\lnot P \lor Q) \equiv (P \land \lnot P) \lor (P \land Q) \equiv P \land Q$.
+2. The premise is true only when $P = 1$ and $Q = 1$. Evaluate each candidate there:
+
+| Candidate | Value at $P=Q=1$ | Implied? |
+|---|---|---|
+| (i) false | 0 | no |
+| (ii) $Q$ | 1 | yes |
+| (iii) true | 1 | yes |
+| (iv) $P \lor Q$ | 1 | yes |
+| (v) $\lnot Q \lor P$ | $0 \lor 1 = 1$ | yes |
+
+3. Four candidates are implied.
+@@ final | Final answer
+**4.**
+@@ mistakes | Common mistakes
+Counting *false* (it can never be implied by a satisfiable premise), or using the premise's other rows (the premise is true in exactly one row).
+@@ takeaways | GATE takeaway
+Entailment from a premise: check the candidate only in the rows where the premise is true.
+
+=== 2016 | CS-2 | 2 | CS-2 | 2
+status: verified
+derived: 9
+@@ concept | Concept: even and odd parts of a polynomial
+For a polynomial $f$, $f(x) + f(-x) = 2\,E(x)$, where $E$ is the **even part** (terms with even powers) and $f(x) - f(-x) = 2\,O(x)$ for the **odd part**. Differentiation lowers every degree by one and turns even terms into odd terms and vice versa: $\dfrac{d}{dx}x^k = kx^{k-1}$.
+@@ understanding | Understanding the question
+$\deg\big(f(x) + f(-x)\big) = 10$ means the highest even power in $f$ is $x^{10}$. We need $\deg\big(g(x) - g(-x)\big)$ with $g = f'$, i.e. the highest *odd* power in $g$.
+@@ solution | Step-by-step solution
+1. The even terms of $f$ have powers $0, 2, \dots, 10$ (highest is 10).
+2. Differentiating the even terms gives **odd** powers in $g$: $x^{10} \to 10x^9$, the highest odd power in $g$ coming from the even part is $x^9$.
+3. The odd terms of $f$ produce even terms in $g$, which cancel in $g(x) - g(-x)$.
+4. So $g(x) - g(-x) = 2 \times (\text{odd part of } g)$, whose highest power is $x^9$: degree $= 9$.
+@@ final | Final answer
+**9.**
+@@ takeaways | GATE takeaway
+$f(x)+f(-x)$ keeps even powers; $g(x) - g(-x)$ keeps odd powers. Differentiation shifts parity.
+
+=== 2016 | CS-2 | 2 | CS-2 | 3
+status: verified
+derived: 4
+@@ concept | Concept: Four Colour Theorem
+Every **planar graph** (drawable in the plane without crossing edges) can have its vertices coloured with **at most 4 colours** so that adjacent vertices get different colours (Appel and Haken, 1976). Four is also necessary in general, because $K_4$ is planar and needs 4 colours.
+@@ understanding | Understanding the question
+Find the minimum number of colours that is *sufficient* for **any** planar graph.
+@@ solution | Step-by-step solution
+1. Upper bound: the Four Colour Theorem guarantees that 4 colours always suffice.
+2. Lower bound for the worst case: $K_4$ (four mutually adjacent vertices) is planar and needs 4 different colours, so 3 colours are not enough for every planar graph.
+3. Therefore the smallest number that works for all planar graphs is 4.
+@@ final | Final answer
+**4.**
+@@ mistakes | Common mistakes
+Answering 5 (the easier Heawood bound that every planar graph is 5-colourable) or 3 (true only for special classes such as bipartite-like or odd-cycle-free graphs).
+@@ takeaways | GATE takeaway
+Planar $\Rightarrow$ 4-colourable; bipartite $\Rightarrow$ 2-colourable; $\chi(K_n) = n$.
+
+=== 2016 | CS-2 | 2 | CS-2 | 4
+status: verified
+derived: C
+@@ concept | Concept: consistency of linear systems
+A system $Ax = b$ with $m$ equations and $n$ unknowns is **consistent** iff $\operatorname{rank}(A) = \operatorname{rank}([A\,|\,b])$. The numbers $m$ and $n$ alone do *not* decide consistency; the actual equations do. "All such systems" claims are refuted by a single counter-example; "there exists" claims are proved by a single example.
+@@ understanding | Understanding the question
+I: if $m < n$ every system has a solution. II: if $m > n$ no system has a solution. III: if $m = n$ some system has a solution.
+@@ solution | Step-by-step solution
+1. **I is false.** Take $m = 2 < n = 3$ with the equations $x + y + z = 1$ and $x + y + z = 2$. They contradict each other, so this under-determined system has no solution.
+2. **II is false.** Take $m = 3 > n = 2$: $x = 1,\ y = 1,\ x + y = 2$. All three hold at $(1, 1)$, so this over-determined system has a solution.
+3. **III is true.** Take $m = n = 1$: $x = 5$ has a solution (or the identity system $Ix = b$).
+4. Only III is true.
+@@ final | Final answer
+**Option C - only III is true.**
+@@ option A | incorrect
+I and II are both refuted by the counter-examples above.
+@@ option B | incorrect
+II fails: the over-determined system $x=1,\ y=1,\ x+y=2$ is consistent.
+@@ option C | correct
+Only III holds, and a single consistent square system proves it.
+@@ option D | incorrect
+III is true: for instance $x = 5$ (one equation, one unknown) is solvable.
+@@ takeaways | GATE takeaway
+Never judge solvability from $m$ vs $n$ alone: use rank. Under-determined systems have either no solution or infinitely many; over-determined systems can still be consistent.
+
+=== 2016 | CS-2 | 2 | CS-2 | 5
+status: verified
+derived: 0.55
+@@ concept | Concept: law of total probability
+If events $B_1, B_2, \dots$ partition the sample space, then $P(A) = \sum_i P(A \mid B_i)\,P(B_i)$.
+@@ understanding | Understanding the question
+Equal numbers of Type 1 and Type 2 bulbs, so $P(T_1) = P(T_2) = 0.5$. $P(L \mid T_1) = 0.7$ and $P(L \mid T_2) = 0.4$, where $L$ = "lasts more than 100 hours". Find $P(L)$ for a bulb chosen uniformly at random.
+@@ solution | Step-by-step solution
+1. $P(L) = P(L \mid T_1)P(T_1) + P(L \mid T_2)P(T_2)$.
+2. $= 0.7 \times 0.5 + 0.4 \times 0.5 = 0.35 + 0.20 = 0.55$.
+
+Because the two types are equally likely, this is simply the average of 0.7 and 0.4.
+@@ final | Final answer
+**0.55.**
+@@ takeaways | GATE takeaway
+Weighted average of conditional probabilities, weighted by the prior probabilities of each group.
+
+=== 2016 | CS-2 | 2 | CS-2 | 6
+status: verified
+derived: 0.125
+@@ concept | Concept: determinant, inverse and transpose
+- $\det(A^{-1}) = 1 / \det(A)$.
+- $\det(A^T) = \det(A)$.
+- $\det(A) = \prod \lambda_i$ (product of eigenvalues).
+@@ understanding | Understanding the question
+Eigenvalues of $A$ are $1, 2, 4$. Find $\det\big((A^{-1})^{T}\big)$.
+@@ solution | Step-by-step solution
+1. $\det A = 1 \times 2 \times 4 = 8$.
+2. $\det(A^{-1}) = 1/8$.
+3. Transpose does not change the determinant: $\det\big((A^{-1})^T\big) = 1/8 = 0.125$.
+
+Alternatively, the eigenvalues of $(A^{-1})^T$ are $1, \tfrac12, \tfrac14$ (the inverse reciprocates eigenvalues; transposing keeps them), and their product is $\tfrac18$.
+@@ final | Final answer
+**0.125** (accepted range 0.124 to 0.126).
+@@ takeaways | GATE takeaway
+$\det(A^{-1}) = 1/\det A$, $\det A^T = \det A$, eigenvalues of $A^{-1}$ are $1/\lambda_i$.
+
+=== 2016 | CS-2 | 2 | CS-2 | 7
+status: verified
+derived: -1
+@@ concept | Concept: carry propagation in a ripple-carry adder
+In an $n$-bit **ripple-carry adder** each full adder waits for the carry from the previous stage. The total latency is longest when a carry generated at bit 0 has to **travel through all stages** (each higher stage must have propagate $= a_i \oplus b_i = 1$).
+@@ understanding | Understanding the question
+$A = 1 = 0000\ 0001$ (8-bit 2's complement). Which $B$ makes the carry from bit 0 ripple through all 8 stages?
+@@ solution | Step-by-step solution
+1. At bit 0: $a_0 = 1$. For a carry to be *generated* here, $b_0 = 1$ (since $1 + 1$ produces carry 1).
+2. At bits 1 to 7: $a_i = 0$. A carry coming in is **propagated** if $b_i = 1$ (because $0 + 1 + \text{carry} = 0$ with carry out 1).
+3. So every bit of $B$ must be 1: $B = 1111\ 1111$.
+4. In 2's complement, $1111\ 1111 = -1$.
+
+Check: $1 + (-1) = 0$; the carry ripples through every stage and the sum bits finally settle to 0 (carry out ignored).
+
+| Bit | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+|---|---|---|---|---|---|---|---|---|
+| A | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| B | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| carry | 1 | 1 | 1 | 1 | 1 | 1 | 1 | generated |
+@@ final | Final answer
+**-1.**
+@@ takeaways | GATE takeaway
+Worst-case ripple-carry latency: a carry generated at the least significant bit and propagated by every other bit. For $A=1$ that means $B = -1$.
+
+=== 2016 | CS-2 | 2 | CS-2 | 8
+status: verified
+derived: C
+@@ concept | Concept: properties of XOR
+- XOR is commutative and associative; $a \oplus a = 0$, $a \oplus 0 = a$.
+- If $a \oplus b = 0$ then $a = b$; equivalently $a \oplus b = c \oplus d$ whenever $a \oplus b \oplus c \oplus d = 0$.
+- $\bar a \oplus \bar b = a \oplus b$ (complementing **both** inputs does not change XOR).
+@@ understanding | Understanding the question
+Given $x_1 \oplus x_2 \oplus x_3 \oplus x_4 = 0$, find the statement that **must** be true.
+@@ solution | Step-by-step solution
+1. From the constraint: $x_1 \oplus x_3 = x_2 \oplus x_4$ (move $x_2 \oplus x_4$ to the other side; XOR is its own inverse).
+2. Complementing both operands of each XOR leaves it unchanged: $x_1' \oplus x_3' = x_1 \oplus x_3$ and $x_2' \oplus x_4' = x_2 \oplus x_4$.
+3. Hence $x_1' \oplus x_3' = x_2' \oplus x_4'$, which is option C.
+4. Counter-examples for the others:
+   - A: $x_1=x_2=x_3=x_4=1$ gives XOR $=0$ but $x_1x_2x_3x_4 = 1$.
+   - B: $x_1=x_2=1,\ x_3=x_4=0$ gives XOR $=0$ but $x_1x_3 + x_2 = 1$.
+   - D: the same assignment gives $x_1+x_2+x_3+x_4 = 1 \ne 0$.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+Take all four variables $=1$: their XOR is $0$, yet $x_1x_2x_3x_4 = 1$. So A is not always true.
+@@ option B | incorrect
+With $x_1 = x_2 = 1$, $x_3 = x_4 = 0$ the XOR is $0$, but $x_1x_3 + x_2 = 0 + 1 = 1$.
+@@ option C | correct
+It follows from $x_1\oplus x_3 = x_2 \oplus x_4$ and the fact that complementing both operands leaves XOR unchanged.
+@@ option D | incorrect
+OR of the variables is $0$ only if all are $0$; but the XOR constraint is also satisfied by assignments with some 1s (for example two 1s).
+@@ takeaways | GATE takeaway
+Even number of 1s $\Leftrightarrow$ XOR $= 0$. Complement both sides of an XOR and it is unchanged.
+
+=== 2016 | CS-2 | 2 | CS-2 | 9
+status: verified
+derived: 1
+@@ concept | Concept: integer representations and the number of distinct values
+- **2's complement ($n$ bits):** each of the $2^n$ patterns is a different integer, range $-2^{n-1}$ to $2^{n-1}-1$: **$2^n$ distinct values**.
+- **Sign-magnitude ($n$ bits):** one sign bit and $n-1$ magnitude bits; both $+0$ (0...0) and $-0$ (10...0) exist, giving the same integer 0 twice, so only **$2^n - 1$ distinct integers**.
+@@ understanding | Understanding the question
+$X$ = number of distinct integers in 16-bit 2's complement, $Y$ = number in 16-bit sign magnitude. Find $X - Y$.
+@@ solution | Step-by-step solution
+1. $X = 2^{16} = 65{,}536$ (range $-32768$ to $32767$).
+2. Sign magnitude range is $-(2^{15}-1)$ to $2^{15}-1$, i.e. $-32767$ to $32767$ $= 65{,}535$ distinct integers (two patterns for zero).
+3. $X - Y = 65{,}536 - 65{,}535 = 1$.
+@@ final | Final answer
+**1.**
+@@ takeaways | GATE takeaway
+Sign-magnitude wastes one code on $-0$; 2's complement has a single zero and one extra negative number.
+
+=== 2016 | CS-2 | 2 | CS-2 | 10
+status: verified
+derived: 16
+@@ concept | Concept: instruction format field sizes
+Field widths: an opcode selecting among $N$ instructions needs $\lceil\log_2 N\rceil$ bits; a register specifier selecting among $R$ registers needs $\lceil\log_2 R\rceil$ bits. The remaining bits of the instruction word hold the immediate.
+@@ understanding | Understanding the question
+Instruction word: 32 bits $=$ opcode + 2 register fields + immediate. 40 instructions, 24 general-purpose registers.
+@@ solution | Step-by-step solution
+1. Opcode bits $= \lceil\log_2 40\rceil = 6$ (since $2^5 = 32 < 40 \le 64 = 2^6$).
+2. Register bits $= \lceil\log_2 24\rceil = 5$ (since $16 < 24 \le 32$). Two registers: $2 \times 5 = 10$ bits.
+3. Immediate bits $= 32 - 6 - 10 = 16$.
+
+| Field | Bits |
+|---|---|
+| opcode | 6 |
+| register 1 | 5 |
+| register 2 | 5 |
+| immediate | 16 |
+| **total** | **32** |
+@@ final | Final answer
+**16 bits.**
+@@ takeaways | GATE takeaway
+Always use ceilings: $\lceil\log_2\rceil$ of the *count* of choices, not the largest value.

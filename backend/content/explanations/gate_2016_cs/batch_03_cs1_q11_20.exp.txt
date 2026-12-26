@@ -1,0 +1,335 @@
+# GATE 2016, paper CS-1 (session 1) - Computer Science Q11-20.
+
+=== 2016 | CS-1 | 1 | CS-1 | 11
+status: review
+derived: 4
+note: With the edges exactly as written in the dataset (a->b, a->c, b->d, c->d, d->e, d->f) a brute-force count of all 720 permutations gives 4 topological orders, but the official key is 6. The original figure is not part of the dataset (only a text description that itself says "or parallel branches"), so the figure in the paper must differ from the description. The key is left untouched; please compare with the printed figure.
+@@ concept | Concept: topological ordering
+A **topological ordering** of a directed acyclic graph (DAG) lists every vertex so that for every edge $u \to v$, $u$ appears before $v$. Different valid orders arise whenever two vertices are **not forced into a sequence** by the edges.
+
+Counting method: repeatedly look at the vertices that currently have no remaining predecessors (in-degree 0). Any of them may come next. When a group of $k$ vertices is mutually independent and all lie between the same two "barrier" vertices, they can appear in any of $k!$ orders, and independent stages **multiply**.
+@@ understanding | Understanding the question
+The question asks for the number of different topological orders of a 6-vertex DAG $\{a,b,c,d,e,f\}$. The text gives the edges $a\to b,\ a\to c,\ b\to d,\ c\to d,\ d\to e,\ d \to f$, i.e. $a$ first, then $b, c$ (independent), then $d$, then $e, f$ (independent).
+@@ solution | Step-by-step solution
+1. $a$ has no incoming edge, so $a$ must be first.
+2. After removing $a$, the vertices with in-degree 0 are $b$ and $c$; they can be placed in either order: $2! = 2$ ways. Both must precede $d$ (edges $b\to d$ and $c\to d$).
+3. $d$ comes next (it needs both $b$ and $c$).
+4. Finally $e$ and $f$ both depend only on $d$, so they can follow in either order: $2! = 2$ ways.
+5. Total for the edges as written $= 1 \times 2 \times 1 \times 2 = 4$.
+
+| Stage | Choices | Count |
+|---|---|---|
+| a | forced | 1 |
+| b, c | any order | 2 |
+| d | forced | 1 |
+| e, f | any order | 2 |
+| **Product** | | **4** |
+
+**Important note on the key:** the official GATE key for this question is **6**, which cannot be produced by the graph exactly as described above (a brute-force check of all permutations confirms 4). The printed figure therefore contains edges that differ from the text description. This question is marked *under review*; the official answer is not altered.
+@@ visual | Visual explanation: the DAG as described in the text
+The graph exactly as listed in the dataset text; $a$ is forced first, then $\{b,c\}$ in either order, then $d$, then $\{e,f\}$ in either order.
+
+```svg
+<svg viewBox="0 0 330 170" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13" text-anchor="middle">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<g stroke="#475569" stroke-width="1.5" marker-end="url(#ar)" fill="none">
+<line x1="44" y1="78" x2="96" y2="40"/><line x1="44" y1="92" x2="96" y2="130"/>
+<line x1="126" y1="38" x2="176" y2="72"/><line x1="126" y1="132" x2="176" y2="98"/>
+<line x1="206" y1="74" x2="256" y2="40"/><line x1="206" y1="96" x2="256" y2="130"/>
+</g>
+<g fill="#dbeafe" stroke="#1e3a8a"><circle cx="30" cy="85" r="15"/><circle cx="110" cy="32" r="15"/><circle cx="110" cy="138" r="15"/><circle cx="190" cy="85" r="15"/><circle cx="270" cy="32" r="15"/><circle cx="270" cy="138" r="15"/></g>
+<g fill="#0f172a"><text x="30" y="90">a</text><text x="110" y="37">b</text><text x="110" y="143">c</text><text x="190" y="90">d</text><text x="270" y="37">e</text><text x="270" y="143">f</text></g>
+</svg>
+```
+Orders: a b c d e f, a b c d f e, a c b d e f, a c b d f e = 4 orders for this drawing.
+@@ final | Final answer
+For the edges stated in the text the count is $4$; the **official key is 6** (taken from the figure in the original paper, which is not available here). Treat the key as authoritative and compare with the figure.
+@@ mistakes | Common mistakes
+Counting all $6!$ permutations (720), or forgetting that independent stages multiply.
+@@ takeaways | GATE takeaway
+Process the DAG in layers of in-degree-0 vertices; the number of orders is the product of the factorials of the sizes of independent groups (valid only when groups are separated by common barrier vertices). For irregular DAGs use the recurrence $T(G) = \sum_{v:\ indeg(v)=0} T(G - v)$.
+
+=== 2016 | CS-1 | 1 | CS-1 | 12
+status: verified
+derived: D
+@@ concept | Concept: type checking of function calls and pointer dereference
+C checks a call against the function prototype: the **number**, **types** (after implicit conversions) and the **use of the result** must be valid. Key facts:
+- `*p` is allowed only when `p` is a **pointer**; it yields the pointed-to type.
+- A `void` function returns no value; its result cannot be assigned.
+- An `int` argument may be passed where a `short` parameter is expected (implicit conversion), and vice versa.
+@@ understanding | Understanding the question
+Prototype: `void f(int, short);`. Variables: `int i`, `short s`, `short *p = &s`. We need the call that compiles without a type error.
+@@ solution | Step-by-step solution
+1. Option A `f(s, *s)`: `s` is a `short`, **not a pointer**, so `*s` is illegal - a type error.
+2. Option B `i = f(i, s)`: `f` returns `void`, so assigning its result to `i` is illegal.
+3. Option C `f(i, *s)`: again `*s` dereferences a non-pointer.
+4. Option D `f(i, *p)`: `i` is an `int` (first parameter OK), `*p` is the `short` that `p` points to (second parameter OK). Valid.
+
+| Option | Problem |
+|---|---|
+| A | `*s` - `s` is not a pointer |
+| B | assigns a `void` result |
+| C | `*s` - `s` is not a pointer |
+| D | none |
+@@ final | Final answer
+**Option D** - `f(i, *p)`.
+@@ option A | incorrect
+`s` has type `short`, so `*s` attempts to dereference a non-pointer, which is a constraint violation (invalid type argument of unary `*`).
+@@ option B | incorrect
+`f` is declared `void`, so `f(i, s)` has no value. Writing `i = f(i, s)` assigns a void expression to an int, a type error.
+@@ option C | incorrect
+`*s` is invalid for the same reason as A: `s` is a plain short, not a pointer.
+@@ option D | correct
+`i` matches the `int` parameter and `*p` is a `short` (the value of `s`), matching the second parameter exactly. The result is a void expression statement, which is fine.
+@@ takeaways | GATE takeaway
+Dereference only pointers; never use the value of a `void` function. Implicit int/short conversions are legal in calls.
+
+=== 2016 | CS-1 | 1 | CS-1 | 13
+status: verified
+derived: D
+@@ concept | Concept: worst-case complexity of sorting algorithms
+| Algorithm | Best | Average | Worst | Reason for worst case |
+|---|---|---|---|---|
+| Insertion sort | $\Theta(n)$ | $\Theta(n^2)$ | $\Theta(n^2)$ | reverse-sorted input shifts every element |
+| Merge sort | $\Theta(n\log n)$ | $\Theta(n\log n)$ | $\Theta(n\log n)$ | always splits in halves |
+| Quick sort | $\Theta(n\log n)$ | $\Theta(n\log n)$ | $\Theta(n^2)$ | unbalanced partitions (e.g. sorted input with last/first pivot) |
+@@ understanding | Understanding the question
+We need the worst-case $\Theta$ bounds, in order, for insertion sort, merge sort and quicksort.
+@@ solution | Step-by-step solution
+1. **Insertion sort:** for a reverse-sorted array the $i$-th element is compared/moved $i$ times: $1 + 2 + \dots + (n-1) = n(n-1)/2 = \Theta(n^2)$.
+2. **Merge sort:** recurrence $T(n) = 2T(n/2) + \Theta(n)$ holds for every input, so $T(n) = \Theta(n\log n)$.
+3. **Quick sort:** with the worst pivot the partition sizes are $0$ and $n-1$: $T(n) = T(n-1) + \Theta(n) = \Theta(n^2)$.
+4. The triple $(\Theta(n^2), \Theta(n\log n), \Theta(n^2))$ is option D.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+It gives insertion sort $\Theta(n\log n)$ as the worst case, but its worst case (reverse order) is quadratic.
+@@ option B | incorrect
+It claims merge sort is $\Theta(n^2)$ and quicksort $\Theta(n \log n)$ - exactly reversed: merge sort never degrades, while quicksort can.
+@@ option C | incorrect
+It gives quicksort a worst case of $\Theta(n\log n)$. That is its *average* case; a bad pivot sequence gives $\Theta(n^2)$.
+@@ option D | correct
+Insertion $\Theta(n^2)$, merge $\Theta(n\log n)$, quick $\Theta(n^2)$.
+@@ takeaways | GATE takeaway
+Memorise the table above: only quicksort and insertion/bubble/selection sort have quadratic worst cases; merge sort and heap sort are $\Theta(n \log n)$ always.
+
+=== 2016 | CS-1 | 1 | CS-1 | 14
+status: verified
+derived: A
+@@ concept | Concept: effect of a uniform weight shift on MST and shortest paths
+- Every spanning tree of an $n$-vertex connected graph has exactly $n-1$ edges.
+- A path between two vertices may use any number of edges.
+Adding a constant $c$ to every edge weight therefore changes a spanning tree's total weight by $(n-1)c$ for **every** tree, but changes a path's weight by $c \times (\text{number of edges in the path})$, which differs from path to path.
+@@ understanding | Understanding the question
+Statement P: the MST stays the same. Statement Q: shortest paths between every pair stay the same. Which is true when every edge weight is increased by the same positive amount?
+@@ solution | Step-by-step solution
+1. **P:** all spanning trees shift by the same amount $(n-1)c$, so the *ordering* of spanning trees by weight is preserved and the same tree remains minimal. (Distinct weights also make the MST unique.) **P is true.**
+2. **Q:** a path with more edges is penalised more. Counter-example (triangle A, B, C) with $AB=2,\ BC=3,\ AC=6$: shortest $A\to C$ is $A\to B\to C$ with weight $5 < 6$. Add $3$ to each edge: $AB=5,\ BC=6,\ AC=9$. Now $A\to B\to C = 11$ but $A\to C = 9$, so the shortest path changes. **Q is false.**
+3. Only P is true.
+
+| Edge | Before | After (+3) |
+|---|---|---|
+| AB | 2 | 5 |
+| BC | 3 | 6 |
+| AC | 6 | 9 |
+| Path A-B-C | 5 | 11 |
+| Path A-C | 6 | **9 (now shortest)** |
+@@ visual | Visual explanation: a shortest path that changes
+```svg
+<svg viewBox="0 0 440 150" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12" text-anchor="middle">
+<g stroke="#475569" stroke-width="1.5"><line x1="40" y1="100" x2="100" y2="40"/><line x1="100" y1="40" x2="160" y2="100"/><line x1="40" y1="100" x2="160" y2="100" stroke="#dc2626"/>
+<line x1="280" y1="100" x2="340" y2="40"/><line x1="340" y1="40" x2="400" y2="100"/><line x1="280" y1="100" x2="400" y2="100" stroke="#15803d" stroke-width="3"/></g>
+<g fill="#dbeafe" stroke="#1e3a8a"><circle cx="40" cy="100" r="12"/><circle cx="100" cy="40" r="12"/><circle cx="160" cy="100" r="12"/><circle cx="280" cy="100" r="12"/><circle cx="340" cy="40" r="12"/><circle cx="400" cy="100" r="12"/></g>
+<g fill="#0f172a"><text x="40" y="104">A</text><text x="100" y="44">B</text><text x="160" y="104">C</text><text x="280" y="104">A</text><text x="340" y="44">B</text><text x="400" y="104">C</text>
+<text x="58" y="62">2</text><text x="142" y="62">3</text><text x="100" y="120" fill="#dc2626">6</text><text x="100" y="140">Before: A-B-C = 5 beats A-C = 6</text>
+<text x="298" y="62">5</text><text x="382" y="62">6</text><text x="340" y="120" fill="#15803d">9</text><text x="340" y="140">After +3: A-C = 9 beats A-B-C = 11</text></g>
+</svg>
+```
+@@ final | Final answer
+**Option A - P only.**
+@@ option A | correct
+The MST is preserved because every spanning tree has the same number of edges, while the shortest path is not, as the triangle example shows.
+@@ option B | incorrect
+Q is false: shortest paths depend on the number of edges used, so a uniform increase can change which path is shortest (see the triangle).
+@@ option C | incorrect
+It says P is false too, but P is true: every spanning tree gains exactly $(n-1)c$, so the relative order of all spanning trees (and hence the minimum one) is unchanged. Since Q is also false, "neither P nor Q" is wrong on both counts.
+@@ option D | incorrect
+It accepts Q, but the triangle example above shows a shortest path changing after a uniform increase (A-B-C beats A-C before the shift, A-C beats A-B-C after it), so Q is false and "both" cannot hold.
+@@ takeaways | GATE takeaway
+Uniform shift: **MST invariant, shortest paths not**. Uniform scaling (multiplying by a positive constant) preserves both.
+
+=== 2016 | CS-1 | 1 | CS-1 | 15
+status: verified
+derived: 2016
+@@ concept | Concept: pass-by-value of pointers in C
+C passes **every argument by value**, including pointers. A function receives a *copy* of the pointer; reassigning the copy inside the function changes only the local variable. Only writing **through** the pointer (`*ptr = ...`) changes the caller's data.
+@@ understanding | Understanding the question
+`mystery(int *ptra, int *ptrb)` swaps the two **pointer variables** `ptra` and `ptrb`; it never writes `*ptra` or `*ptrb`. We must find what `a` holds after three calls.
+@@ solution | Step-by-step solution
+1. Initially $a = 2016,\ b = 0,\ c = 4,\ d = 42$.
+2. `mystery(&a, &b)`: the local copies swap what they point to; no value is stored, so $a, b$ unchanged.
+3. `if (a < c)`: $2016 < 4$ is false, so the second call is skipped (and would also have no effect).
+4. `mystery(&a, &d)`: again only local pointer copies are swapped.
+5. `printf("%d\n", a)` prints the unchanged **2016**.
+
+Trace of one call:
+
+| Step | ptra | ptrb | temp |
+|---|---|---|---|
+| entry | &a | &b | - |
+| temp = ptrb | &a | &b | &b |
+| ptrb = ptra | &a | &a | &b |
+| ptra = temp | &b | &a | &b |
+
+After returning, `a` and `b` in `main` are untouched.
+@@ final | Final answer
+**2016.**
+@@ mistakes | Common mistakes
+Believing the function swaps `a` and `b`. To swap the values the function would need `int t = *ptra; *ptra = *ptrb; *ptrb = t;` or take `int **` parameters.
+@@ takeaways | GATE takeaway
+Changing a pointer parameter's own value never affects the caller; only dereferenced writes do.
+
+=== 2016 | CS-1 | 1 | CS-1 | 16
+status: verified
+derived: D
+@@ concept | Concept: language generated by a grammar
+A context-free (here regular) grammar generates every string obtainable by repeatedly applying productions starting from the start symbol until only terminals remain. For a right-recursive rule $S \to aS \mid bS \mid \varepsilon$, each application emits one terminal and recurses.
+@@ understanding | Understanding the question
+Grammar: $S \to aS \mid bS \mid \varepsilon$. Which language does it generate?
+@@ solution | Step-by-step solution
+1. Each step chooses $a$ or $b$ and continues with $S$ again, or stops with $\varepsilon$.
+2. After $k$ steps we have produced any sequence of $k$ symbols from $\{a, b\}$, and can then stop. Example: $S \Rightarrow aS \Rightarrow abS \Rightarrow abbS \Rightarrow abb$.
+3. There is no restriction on the order or counts, so *every* string over $\{a,b\}$, including the empty string, is generated.
+4. The language is $\{a, b\}^*$.
+@@ final | Final answer
+**Option D** - $\{a,b\}^*$.
+@@ option A | incorrect
+$\{a^n b^m\}$ forces all $a$'s before all $b$'s. This grammar can derive "ba", which is not in that language.
+@@ option B | incorrect
+Equal numbers of $a$ and $b$ would require a counting mechanism. This grammar can derive "a" alone, which has one $a$ and no $b$.
+@@ option C | incorrect
+$\{a^n\} \cup \{b^n\} \cup \{a^nb^n\}$ is a much smaller language; the grammar can derive "ab" followed by "a" i.e. "aba", which is not in it.
+@@ option D | correct
+Every string over $\{a,b\}$ can be derived and nothing else is generated, so $L = \{a,b\}^*$.
+@@ takeaways | GATE takeaway
+$S \to aS \mid bS \mid \varepsilon$ is the grammar of $(a+b)^*$, the universal language over $\{a,b\}$.
+
+=== 2016 | CS-1 | 1 | CS-1 | 17
+status: verified
+derived: C
+@@ concept | Concept: decidability results for automata and grammars
+| Problem | Decidable? | Why |
+|---|---|---|
+| Emptiness of intersection of two DFA/NFA languages | **Yes** | build the product automaton, test reachability of a final state |
+| Membership $x \in L(G)$ for a CFG $G$ | **Yes** | CYK algorithm, $O(n^3)$ |
+| Equivalence of two CFGs | **No** | undecidable (reduces from Post's correspondence problem) |
+| Emptiness $L(M) = \emptyset$ for a Turing machine $M$ | **No** | by Rice's theorem (a non-trivial property of $L(M)$) |
+@@ understanding | Understanding the question
+Pick the pair of undecidable problems among I (NFA intersection empty?), II (CFG membership), III (CFG equivalence), IV (TM emptiness).
+@@ solution | Step-by-step solution
+1. **I** is decidable: regular languages are closed under intersection; checking emptiness is graph reachability.
+2. **II** is decidable: convert $G$ to Chomsky normal form and run CYK on $x$.
+3. **III** is undecidable: there is no algorithm to decide whether two CFGs generate the same language.
+4. **IV** is undecidable: "does the TM accept nothing" is a non-trivial semantic property of $L(M)$, so Rice's theorem applies.
+5. Undecidable set $= \{III, IV\}$.
+@@ final | Final answer
+**Option C** - III and IV only.
+@@ option A | incorrect
+It lists I, which is decidable (product construction plus reachability).
+@@ option B | incorrect
+It lists II, which is decidable by CYK, and omits IV.
+@@ option C | correct
+CFG equivalence and TM emptiness are both undecidable.
+@@ option D | incorrect
+It lists II (decidable) in place of III (undecidable).
+@@ mistakes | Common mistakes
+Believing that "CFG membership" is hard because CFGs are powerful: membership is polynomial. It is *equivalence*, *universality* and *ambiguity* of CFGs that are undecidable.
+@@ takeaways | GATE takeaway
+For regular languages almost everything is decidable. For CFGs: emptiness, finiteness and membership are decidable; equivalence, universality and ambiguity are not. For TMs: almost every semantic question is undecidable.
+
+=== 2016 | CS-1 | 1 | CS-1 | 18
+status: verified
+derived: B
+@@ concept | Concept: regular expressions for "contains both substrings"
+A string "contains 00" iff it factors as $u\,00\,v$ with $u,v \in \{0,1\}^*$. A string contains **both** 00 and 11 iff one of the two patterns occurs **before** the other (the occurrences may overlap only in ways that still show both patterns, such as in 0011).
+@@ understanding | Understanding the question
+We need the expression for all binary strings having two consecutive 0s **and** two consecutive 1s (anywhere, in either order).
+@@ solution | Step-by-step solution
+1. Case 1: a "00" appears before a "11": $(0+1)^*\,00\,(0+1)^*\,11\,(0+1)^*$.
+2. Case 2: a "11" appears before a "00": $(0+1)^*\,11\,(0+1)^*\,00\,(0+1)^*$.
+3. Union of the cases and factor the common prefix and suffix:
+$(0+1)^*\big(00(0+1)^*11 + 11(0+1)^*00\big)(0+1)^*$ - option B.
+
+Test strings: "1100" (case 2), "00111" (case 1), "0110011" (case 1). A string such as "0010" (no 11) must be rejected by B; it is.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+It only matches strings containing the *adjacent* substring 0011 or 1100. A string like "00 1 11" ("00111" contains 0011) is fine, but "001011" (00 and 11 separated by "10") is valid yet not matched.
+@@ option B | correct
+It requires 00 and 11 in either order with anything in between, then any prefix/suffix.
+@@ option C | incorrect
+It is a **union**: strings with 00 **or** 11 (e.g. "00" alone is accepted), whereas the language needs both.
+@@ option D | incorrect
+It forces the string to *start* with 00 or 11 and end with 11 or 00, so "1000110" (valid) is rejected.
+@@ takeaways | GATE takeaway
+"Contains both patterns" = pattern1 ... pattern2 **or** pattern2 ... pattern1. "Contains either" would be a plain union.
+
+=== 2016 | CS-1 | 1 | CS-1 | 19
+status: verified
+derived: 10
+@@ concept | Concept: Static Single Assignment (SSA) form
+In SSA form **each variable is assigned exactly once**. Every assignment in the original code creates a *new version* of the variable (x1, x2, ...), and every later use refers to the latest version. Variables that are only read (never assigned) keep their original name.
+@@ understanding | Understanding the question
+Count the total number of distinct variables needed after converting the given straight-line code to SSA form (straight-line code needs no $\phi$-functions).
+@@ solution | Step-by-step solution
+1. Variables only read (inputs): $u, t, v, w, z$ - **5** variables.
+2. Rename each assignment:
+   - `x1 = u - t`
+   - `y1 = x1 * v`
+   - `x2 = y1 + w`
+   - `y2 = t - z`
+   - `y3 = x2 * y2`
+3. Five assignments create five new variable names: $x_1, y_1, x_2, y_2, y_3$.
+4. Total $= 5 + 5 = 10$.
+
+| Original | SSA |
+|---|---|
+| x = u - t | x1 = u - t |
+| y = x * v | y1 = x1 * v |
+| x = y + w | x2 = y1 + w |
+| y = t - z | y2 = t - z |
+| y = x * y | y3 = x2 * y2 |
+@@ final | Final answer
+**10.**
+@@ mistakes | Common mistakes
+Counting only the new names (5) or only the original names (7: u, t, v, w, z, x, y). The total includes the read-only inputs as well as every new version.
+@@ takeaways | GATE takeaway
+SSA variables = (variables never assigned) + (number of assignments). Add $\phi$-functions only at join points.
+
+=== 2016 | CS-1 | 1 | CS-1 | 20
+status: verified
+derived: A
+@@ concept | Concept: scheduling algorithm that minimises average waiting time
+Among all non-pre-emptive and pre-emptive policies, **Shortest Job First (SJF)** and its pre-emptive form **Shortest Remaining Time First (SRTF)** give the **minimum average waiting time**. Intuition: every job's burst time delays everyone behind it, so shorter jobs should go first.
+@@ understanding | Understanding the question
+All processes arrive at the same time and are CPU-bound with different bursts. Which algorithm minimises the average waiting time?
+@@ solution | Step-by-step solution
+1. With simultaneous arrival, SRTF never needs to pre-empt: it runs the shortest burst first, then the next shortest - the same as SJF.
+2. Example with bursts 2, 4, 6:
+   - Shortest first (2, 4, 6): waiting times 0, 2, 6, average $8/3 = 2.67$.
+   - Longest first (6, 4, 2): waiting times 0, 6, 10, average $16/3 = 5.33$.
+3. Round-robin with a quantum smaller than the shortest burst interleaves all jobs, so every job finishes late and the average waiting time rises.
+4. Uniform random order gives, on average, a value between best and worst; it cannot beat SJF.
+5. "Priority proportional to CPU burst length" gives the **longest** job the highest priority - the worst order.
+@@ final | Final answer
+**Option A** - Shortest Remaining Time First.
+@@ option A | correct
+SRTF (equal to SJF when all jobs arrive together) is provably optimal for average waiting time.
+@@ option B | incorrect
+A very small quantum makes all jobs progress together (processor sharing), so each finishes near the end and waiting time is large.
+@@ option C | incorrect
+A random order is optimal only by luck; on average it is worse than shortest-first.
+@@ option D | incorrect
+It schedules the *longest* burst first, which is the **worst** policy for average waiting time (5.33 vs 2.67 in the example).
+@@ takeaways | GATE takeaway
+SJF/SRTF = minimum average waiting time (but can starve long jobs and needs burst-time prediction).

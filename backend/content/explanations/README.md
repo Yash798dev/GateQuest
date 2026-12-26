@@ -1,0 +1,38 @@
+# GateQuest solution book (hand-written explanations)
+
+These files are the **authoring source** for the explanations stored in the `question_explanations` table.
+They were written by hand, question by question - nothing here is generated at runtime and the application
+never calls an AI service to explain a question. The database is the store that students read from.
+
+## Layout
+`gate_<year>_<paper>/batch_NN_*.exp.txt` - one folder per dataset file in `Data/`, in batches of about 10-15 questions.
+
+## Format (plain text, so LaTeX needs no escaping)
+```
+=== 2016 | CS-1 | 1 | CS-1 | 12        year | paper | session | section | question number (as in the dataset)
+status: verified                        verified | review | prepared
+derived: D                              my independently derived answer (letters for MCQ/MSQ, a number for NAT)
+note: ...                               required when status is review
+@@ concept | Concept: ...               sections: concept theory formulas understanding solution derivation
+@@ understanding | ...                            visual final mistakes takeaways related
+@@ solution | ...
+@@ option A | incorrect                 one block per option: correct | incorrect
+Markdown body: **bold**, `code`, lists, tables, ``` code fences, ```svg diagrams, $inline$ and $$block$$ math
+```
+`status: verified` means my independently derived answer equals the official key (and is only accepted by the
+validator when it does). A conflict is never "fixed" - it is stored as `NEEDS_REVIEW` and the official key is untouched.
+
+## Commands (run from `backend/`)
+```
+npm run explanations:validate -- --dataset ../Data/gate_2016_cs_dataset.json --dir content/explanations/gate_2016_cs
+npm run explanations:import   -- --dataset ../Data/gate_2016_cs_dataset.json --dir content/explanations/gate_2016_cs   # writes to DATABASE_URL
+npm run explanations:progress -- --dataset ../Data/gate_2016_cs_dataset.json --dir content/explanations/gate_2016_cs
+```
+`import` refuses to run if validation fails, matches each explanation to its question by
+(year, paper, session, section, number) **and** checks that the stored statement equals the dataset statement,
+upserts one row per question (re-running is safe), and lists any question that is not in the database.
+
+## Adding the next paper
+1. Create `content/explanations/gate_<year>_<paper>/`.
+2. Write batches in the format above (read the question, solve it yourself, compare with the key).
+3. `explanations:validate` until it reports `problems=0`, then `explanations:import`.

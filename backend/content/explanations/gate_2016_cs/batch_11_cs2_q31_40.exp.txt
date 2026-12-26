@@ -1,0 +1,293 @@
+# GATE 2016, paper CS-2 (session 2) - Computer Science Q31-40.
+
+=== 2016 | CS-2 | 2 | CS-2 | 31
+status: verified
+derived: 500
+@@ concept | Concept: instruction word size and byte alignment
+An instruction word is the sum of its fields: opcode ($\lceil \log_2 \#\text{instructions} \rceil$ bits), each register specifier ($\lceil\log_2 \#\text{registers}\rceil$ bits) and the immediate. If instructions must be **byte aligned**, the stored size is rounded **up** to a whole number of bytes.
+@@ understanding | Understanding the question
+Twelve instructions, 64 registers, fields: opcode, 2 source registers, 1 destination register and a 12-bit immediate. Find the memory used by 100 byte-aligned instructions.
+@@ solution | Step-by-step solution
+1. Opcode: $\lceil \log_2 12 \rceil = 4$ bits.
+2. Registers: $\log_2 64 = 6$ bits each, three register fields: $3 \times 6 = 18$ bits.
+3. Immediate: 12 bits.
+4. Instruction size $= 4 + 18 + 12 = 34$ bits.
+5. Byte aligned: $\lceil 34/8 \rceil = 5$ bytes (40 bits).
+6. Program size $= 100 \times 5 = 500$ bytes.
+
+| Field | Bits |
+|---|---|
+| opcode | 4 |
+| source 1 | 6 |
+| source 2 | 6 |
+| destination | 6 |
+| immediate | 12 |
+| total | 34 $\rightarrow$ 5 bytes |
+@@ final | Final answer
+**500 bytes.**
+@@ mistakes | Common mistakes
+Forgetting the destination register (using 28 bits = 4 bytes, giving 400), or not rounding 34 bits up to 5 bytes.
+@@ takeaways | GATE takeaway
+Sum the fields, then round up to the alignment unit, then multiply by the instruction count.
+
+=== 2016 | CS-2 | 2 | CS-2 | 32
+status: verified
+derived: 24
+@@ concept | Concept: cache address breakdown
+A physical address splits into **tag | set index | block offset**:
+- block offset $= \log_2(\text{block size})$;
+- set index $= \log_2(\text{number of sets})$, with $\text{sets} = \dfrac{\text{cache size}}{\text{block size} \times \text{associativity}}$;
+- tag $=$ address bits $-$ index $-$ offset.
+@@ understanding | Understanding the question
+Physical address 40 bits, cache 512 KB, 8-way set associative. The block size is not given, but we shall see it does not matter.
+@@ solution | Step-by-step solution
+1. Let block size be $B$ bytes. Sets $= \dfrac{2^{19}}{B \cdot 2^3} = \dfrac{2^{16}}{B}$.
+2. Index bits $+$ offset bits $= \log_2\!\left(\dfrac{2^{16}}{B}\right) + \log_2 B = 16$, regardless of $B$.
+3. Tag bits $= 40 - 16 = 24$.
+
+Example with $B = 64$ bytes: offset 6, sets $= 2^{16}/2^6 = 2^{10}$ so index 10, tag $= 40 - 10 - 6 = 24$. ✔
+@@ final | Final answer
+**24 bits.**
+@@ takeaways | GATE takeaway
+Tag bits $= \text{address bits} - \log_2(\text{cache size} / \text{associativity})$; the block size cancels out.
+
+=== 2016 | CS-2 | 2 | CS-2 | 33
+status: verified
+derived: 4
+@@ concept | Concept: pipeline clock frequency
+The clock period equals the **longest stage latency**, and frequency $f = 1/T$. Splitting the longest stage into two equal halves can shorten the clock period, but only until another stage becomes the longest.
+@@ understanding | Understanding the question
+A 3 GHz processor has stages $\tau_1,\tau_2,\tau_3$ with $\tau_1 = \tfrac34\tau_2 = 2\tau_3$. We split the longest stage into two equal stages and find the new frequency.
+@@ solution | Step-by-step solution
+1. Let $\tau_1 = 6k$. Then $\tfrac34\tau_2 = 6k \Rightarrow \tau_2 = 8k$, and $2\tau_3 = 6k \Rightarrow \tau_3 = 3k$.
+2. The longest stage is $\tau_2 = 8k$, so the current period is $8k$ and $f = 3$ GHz. Hence $8k = 1/3$ ns.
+3. Split $\tau_2$ into $4k + 4k$. The stages become $6k, 4k, 4k, 3k$; the longest is now $\tau_1 = 6k$.
+4. New frequency $= \dfrac{8k}{6k} \times 3\ \text{GHz} = \dfrac{4}{3}\times 3 = 4$ GHz.
+
+| Stage | Before | After |
+|---|---|---|
+| $\tau_1$ | 6k | 6k |
+| $\tau_2$ | 8k | 4k + 4k |
+| $\tau_3$ | 3k | 3k |
+| longest | 8k | 6k |
+| frequency | 3 GHz | 4 GHz |
+@@ final | Final answer
+**4 GHz** (accepted range 3.9 to 4.1).
+@@ mistakes | Common mistakes
+Assuming the frequency doubles because the longest stage is halved: $\tau_1$ then becomes the bottleneck.
+@@ takeaways | GATE takeaway
+After splitting, recompute the maximum; new frequency $= $ old frequency $\times$ (old longest) / (new longest).
+
+=== 2016 | CS-2 | 2 | CS-2 | 34
+status: verified
+derived: 8
+@@ concept | Concept: heap property and depth
+In a **min-heap** every node is smaller than its descendants, so every **ancestor of a node holds a smaller value** than the node. A complete binary tree with $n = 1023 = 2^{10}-1$ nodes is *perfect*: levels (depths) $0, 1, \dots, 9$.
+@@ understanding | Understanding the question
+Integers $1, 2, \dots, 1023$ are placed once each in a complete binary min-heap. What is the **greatest depth** at which the integer 9 can appear?
+@@ solution | Step-by-step solution
+1. All ancestors of the node containing 9 must hold values **smaller than 9**: only $1, 2, \dots, 8$ are available, so there are at most **8 ancestors**.
+2. A node with $k$ ancestors is at depth $k$, so the depth of 9 is at most 8.
+3. This is achievable: put $1, 2, \dots, 8$ along one root-to-leaf path (depths 0 to 7), put 9 at depth 8, and fill the remaining positions with the larger values, arranged to keep every parent smaller than its children. The tree has depth up to 9, so depth 8 exists.
+@@ final | Final answer
+**8.**
+@@ takeaways | GATE takeaway
+In a min-heap, a value $v$ can have at most $v-1$ ancestors, so its maximum depth is $v - 1$ (if the tree is deep enough).
+
+=== 2016 | CS-2 | 2 | CS-2 | 35
+status: verified
+derived: C
+@@ concept | Concept: loop invariants for exponentiation by squaring
+A **loop invariant** is a condition true before every iteration and after the last. For fast exponentiation, the invariant is "what remains to be multiplied, together with the accumulated result, still equals the original power".
+@@ understanding | Understanding the question
+`res = 1, a = X, b = Y`; if `b` is even: `a = a*a, b = b/2`; else `res = res*a, b = b-1`. Which condition holds before every iteration?
+@@ solution | Step-by-step solution
+Guess the invariant $X^Y = \text{res} \cdot a^{b}$ and verify it.
+1. **Initially:** $\text{res}\cdot a^b = 1 \cdot X^Y$ ✔.
+2. **Odd $b$:** new $\text{res}' = \text{res}\cdot a$, $b' = b-1$, $a' = a$: $\text{res}'\,a'^{b'} = \text{res}\cdot a \cdot a^{b-1} = \text{res}\cdot a^b$ ✔.
+3. **Even $b$:** $a' = a^2$, $b' = b/2$: $\text{res}\cdot (a^2)^{b/2} = \text{res}\cdot a^b$ ✔.
+4. When $b = 0$, $\text{res}\cdot a^0 = \text{res} = X^Y$: the function returns the correct value.
+
+Numeric check with $X = 2,\ Y = 5$:
+
+| State | res | a | b | res $\cdot a^b$ |
+|---|---|---|---|---|
+| start | 1 | 2 | 5 | 32 |
+| b odd | 2 | 2 | 4 | 32 |
+| b even | 2 | 4 | 2 | 32 |
+| b even | 2 | 16 | 1 | 32 |
+| b odd | 32 | 16 | 0 | 32 |
+
+Eliminating the other options: B and D fail after the first step (see below).
+@@ final | Final answer
+**Option C** - $X^Y = \text{res} \cdot a^{b}$.
+@@ option A | incorrect
+$X^Y = a^b$ holds only at the start (when $\text{res} = 1$). After the first odd step ($X=2, Y=5$): $a^b = 2^4 = 16 \ne 32$.
+@@ option B | incorrect
+$(\text{res}\cdot a)^Y = (\text{res}\cdot X)^b$ is true at the start but false after the first step: with $X=2,Y=5$, $(2\cdot2)^5 = 1024$ while $(2\cdot 2)^4 = 256$.
+@@ option C | correct
+It holds initially, is preserved by both branches, and at $b=0$ gives $\text{res} = X^Y$.
+@@ option D | incorrect
+$X^Y = (\text{res}\cdot a)^b$ holds at the start but fails after the first step: $(2 \cdot 2)^4 = 256 \ne 32$.
+@@ takeaways | GATE takeaway
+Split the quantity to be computed as (accumulated part) $\times$ (remaining part); the invariant states that their product never changes.
+
+=== 2016 | CS-2 | 2 | CS-2 | 36
+status: verified
+derived: C
+@@ concept | Concept: expression trees and traversals
+A **postfix (reverse Polish)** expression is evaluated with a stack and corresponds to a unique expression tree: operators become internal nodes whose children are the two operands popped from the stack (**right operand popped first**). A traversal lists nodes in a fixed order; the "New-order" here is **root, right subtree, left subtree**, i.e. a mirrored pre-order.
+@@ understanding | Understanding the question
+Postfix: `3 4 * 5 - 2 ^ 6 7 * 1 + -`. Build the tree, then list nodes with New-order.
+@@ solution | Step-by-step solution
+1. Scan the postfix string with a stack:
+   - `3 4 *` $\rightarrow$ node $*(3,4)$.
+   - `5 -` $\rightarrow$ $-(*(3,4), 5)$.
+   - `2 ^` $\rightarrow$ $\wedge(-(*(3,4),5),\ 2)$.
+   - `6 7 *` $\rightarrow$ $*(6,7)$; `1 +` $\rightarrow$ $+(*(6,7), 1)$.
+   - final `-` $\rightarrow$ $-\big(\wedge(\dots),\ +(\dots)\big)$.
+2. New-order: visit root, then the **right** subtree, then the left subtree.
+   - Root: `-`.
+   - Right subtree $+(*(6,7),1)$: visit `+`, then right child `1`, then left subtree $*(6,7)$: `*`, right `7`, left `6`. So: `+ 1 * 7 6`.
+   - Left subtree $\wedge(-(*(3,4),5),2)$: `^`, right child `2`, left subtree $-(*(3,4),5)$: `-`, right `5`, left $*(3,4)$: `*`, right `4`, left `3`. So: `^ 2 - 5 * 4 3`.
+3. Concatenate: `- + 1 * 7 6 ^ 2 - 5 * 4 3`.
+
+```svg
+<svg viewBox="0 0 440 240" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="14" text-anchor="middle">
+  <g stroke="#475569" stroke-width="1.5">
+    <line x1="250" y1="26" x2="130" y2="70"/><line x1="250" y1="26" x2="370" y2="70"/>
+    <line x1="130" y1="76" x2="70" y2="120"/><line x1="130" y1="76" x2="190" y2="120"/>
+    <line x1="70" y1="126" x2="30" y2="170"/><line x1="70" y1="126" x2="110" y2="170"/>
+    <line x1="30" y1="176" x2="10" y2="220"/><line x1="30" y1="176" x2="50" y2="220"/>
+    <line x1="370" y1="76" x2="320" y2="120"/><line x1="370" y1="76" x2="420" y2="120"/>
+    <line x1="320" y1="126" x2="290" y2="170"/><line x1="320" y1="126" x2="350" y2="170"/>
+  </g>
+  <g fill="#dbeafe" stroke="#1e3a8a">
+    <circle cx="250" cy="20" r="14"/><circle cx="130" cy="70" r="14"/><circle cx="370" cy="70" r="14"/>
+    <circle cx="70" cy="120" r="14"/><circle cx="190" cy="120" r="14"/><circle cx="30" cy="170" r="14"/>
+    <circle cx="110" cy="170" r="14"/><circle cx="10" cy="220" r="12"/><circle cx="50" cy="220" r="12"/>
+    <circle cx="320" cy="120" r="14"/><circle cx="420" cy="120" r="14"/><circle cx="290" cy="170" r="12"/><circle cx="350" cy="170" r="12"/>
+  </g>
+  <g fill="#0f172a">
+    <text x="250" y="25">-</text><text x="130" y="75">^</text><text x="370" y="75">+</text>
+    <text x="70" y="125">-</text><text x="190" y="125">2</text><text x="30" y="175">*</text><text x="110" y="175">5</text>
+    <text x="10" y="225">3</text><text x="50" y="225">4</text><text x="320" y="125">*</text><text x="420" y="125">1</text>
+    <text x="290" y="175">6</text><text x="350" y="175">7</text>
+  </g>
+</svg>
+```
+@@ final | Final answer
+**Option C** - `- + 1 * 7 6 ^ 2 - 5 * 4 3`.
+@@ option A | incorrect
+`+ - 1 6 7 * 2 ^ 5 - 3 4 *` does not start with the root `-` and has operators in positions inconsistent with any root-first traversal (the root `-` must come first).
+@@ option B | incorrect
+`- + 1 * 6 7 ^ 2 - 5 * 3 4` has the right shape but lists the operands of each `*` in left-then-right order (6 7 and 3 4). The New-order visits the **right** child first: `7 6` and `4 3`.
+@@ option C | correct
+Root first, then right subtree and left subtree at every level: `- + 1 * 7 6 ^ 2 - 5 * 4 3`.
+@@ option D | incorrect
+`1 7 6 * + 2 5 4 3 * - ^ -` is the **reverse** of the correct sequence, i.e. a post-order of the mirrored tree (right, left, root). The question asks for root, right, left.
+@@ takeaways | GATE takeaway
+New-order (root-right-left) is the mirror image of pre-order; it is also the **reverse of the post-order** (left-right-root).
+
+=== 2016 | CS-2 | 2 | CS-2 | 37
+status: verified
+derived: 3
+@@ concept | Concept: tracing a recursive function on an array
+For recursion, evaluate from the base case up. The pointer `p + 1` shifts the start of the array; `p[0]` and `p[1]` are the first two elements of the *current* sub-array.
+@@ understanding | Understanding the question
+`f(p, n)` returns 0 if $n \le 1$, otherwise $\max\big(f(p+1, n-1),\ p[0] - p[1]\big)$. Array $a = \{3, 5, 2, 6, 4\}$. This returns the maximum of $a[i] - a[i+1]$ over consecutive pairs (and 0).
+@@ solution | Step-by-step solution
+Adjacent differences $a[i]-a[i+1]$: $3-5=-2$, $5-2=3$, $2-6=-4$, $6-4=2$.
+
+Unwind from the base case:
+
+| Call | $p[0]-p[1]$ | recursive part | result |
+|---|---|---|---|
+| f(a+4, 1) | - | base case | 0 |
+| f(a+3, 2) | $6-4 = 2$ | 0 | $\max(0,2)=2$ |
+| f(a+2, 3) | $2-6 = -4$ | 2 | $\max(2,-4)=2$ |
+| f(a+1, 4) | $5-2 = 3$ | 2 | $\max(2,3)=3$ |
+| f(a, 5) | $3-5=-2$ | 3 | $\max(3,-2)=3$ |
+@@ final | Final answer
+**3.**
+@@ takeaways | GATE takeaway
+Unfold a recursion bottom-up in a table of (call, local value, recursive result).
+
+=== 2016 | CS-2 | 2 | CS-2 | 38
+status: verified
+derived: 1500
+@@ concept | Concept: matrix chain multiplication by dynamic programming
+Multiplying a $p \times q$ matrix by a $q \times r$ matrix takes $pqr$ scalar multiplications. Different parenthesisations cost different amounts. With dimensions array $d_0, d_1, \dots, d_n$ (matrix $A_i$ is $d_{i-1}\times d_i$):
+$$m[i,j] = \min_{i \le k < j}\big(m[i,k] + m[k+1,j] + d_{i-1}\,d_k\,d_j\big).$$
+@@ understanding | Understanding the question
+$A_1: 10\times5,\ A_2: 5\times20,\ A_3: 20\times10,\ A_4: 10\times5$, so $d = (10, 5, 20, 10, 5)$. Find the cheapest order.
+@@ solution | Step-by-step solution
+Length-2 chains:
+- $m[1,2] = 10\cdot5\cdot20 = 1000$; $m[2,3] = 5\cdot20\cdot10 = 1000$; $m[3,4] = 20\cdot10\cdot5 = 1000$.
+
+Length-3 chains:
+- $m[1,3] = \min\big(m[2,3] + 10\cdot5\cdot10,\ m[1,2] + 10\cdot20\cdot10\big) = \min(1000+500,\ 1000+2000) = 1500$.
+- $m[2,4] = \min\big(m[3,4] + 5\cdot10\cdot5,\ m[2,3] + 5\cdot20\cdot5\big) = \min(1000+250,\ 1000+500) = 1250$.
+
+Length-4:
+- $m[1,4] = \min$ over the split:
+  - $k=1$: $m[2,4] + 10\cdot5\cdot5 = 1250 + 250 = 1500$;
+  - $k=2$: $m[1,2] + m[3,4] + 10\cdot20\cdot5 = 1000 + 1000 + 1000 = 3000$;
+  - $k=3$: $m[1,3] + 10\cdot10\cdot5 = 1500 + 500 = 2000$.
+- Minimum $= 1500$ (split $k=1$), i.e. the order $A_1 \times \big((A_2 \times A_3) \times A_4\big)$:
+  - $A_2A_3$: $5\cdot20\cdot10 = 1000$, giving a $5\times10$ matrix;
+  - times $A_4$ ($10\times5$): $5\cdot10\cdot5 = 250$, giving a $5\times5$ matrix;
+  - $A_1$ ($10\times5$) times that: $10\cdot5\cdot5 = 250$.
+  - Total $1000 + 250 + 250 = 1500$.
+@@ final | Final answer
+**1500.**
+@@ takeaways | GATE takeaway
+Build the DP table by chain length; check every split point $k$. Cost of a split is the two sub-costs plus $d_{i-1}d_kd_j$.
+
+=== 2016 | CS-2 | 2 | CS-2 | 39
+status: verified
+derived: 2.32
+@@ concept | Concept: divide-and-conquer recurrences and the Master theorem
+For $T(n) = aT(n/b) + f(n)$ with $f(n) = O(1)$ and $a > 1$, the leaves dominate and $T(n) = \Theta\big(n^{\log_b a}\big)$.
+@@ understanding | Understanding the question
+Along the longest execution path, $A(n)$ makes **5 recursive calls on $n/2$**; everything else is $O(1)$. If the worst-case time is $O(n^\alpha)$, find the least possible $\alpha$ (to two decimals).
+@@ solution | Step-by-step solution
+1. The worst-case recurrence is $T(n) = 5\,T(n/2) + O(1)$, with $a = 5,\ b = 2$.
+2. Here $f(n) = O(1) = O(n^{\log_2 5 - \varepsilon})$, so case 1 of the Master theorem applies: $T(n) = \Theta(n^{\log_2 5})$.
+3. $\log_2 5 = \dfrac{\ln 5}{\ln 2} = \dfrac{1.6094}{0.6931} \approx 2.3219$.
+4. So $\alpha = 2.32$ (the smallest exponent that works is exactly $\log_2 5$).
+
+Check by the recursion tree: level $i$ has $5^i$ calls, depth $\log_2 n$; total $\approx 5^{\log_2 n} = n^{\log_2 5}$.
+@@ final | Final answer
+**2.32** (accepted range 2.2 to 2.4).
+@@ takeaways | GATE takeaway
+$a$ calls on $n/b$ with constant extra work $\Rightarrow n^{\log_b a}$. Here $\log_2 5 \approx 2.32$ (and $\log_2 3 \approx 1.58$, $\log_2 7 \approx 2.81$ for reference).
+
+=== 2016 | CS-2 | 2 | CS-2 | 40
+status: verified
+derived: 64
+@@ concept | Concept: binary search trees and insertion order
+Inserting keys into an empty BST (no rebalancing) builds a tree whose shape depends on the **insertion order**. A BST on $n$ keys has height $n-1$ exactly when it is a **chain** (skewed): every node has at most one child.
+@@ understanding | Understanding the question
+Count the insertion orders of $1,2,\dots,7$ that produce a BST of height 6 (a chain of 7 nodes).
+@@ solution | Step-by-step solution
+1. In a chain, every node has only one child. The **root** (the first key inserted) therefore cannot have keys on both sides, so it must be an extreme value of the whole range: **1 or 7**.
+2. The same argument applies to the remaining keys: the first key inserted *among those still missing* must again be the smallest or the largest of what is left (otherwise the tree would branch). So at every step the next key is the **current minimum or maximum of the remaining keys**.
+3. For each of the first 6 insertions we have **2 choices** (smallest or largest remaining key). The 7th key is forced.
+4. Total $= 2^6 = 64$.
+
+Verification: a brute-force enumeration of all $7! = 5040$ insertion orders finds exactly 64 whose BST has height 6.
+
+| Position in the order | Choices |
+|---|---|
+| 1st | 2 (1 or 7) |
+| 2nd | 2 |
+| ... | 2 |
+| 6th | 2 |
+| 7th | 1 (forced) |
+@@ final | Final answer
+**64.**
+@@ mistakes | Common mistakes
+Counting BST *shapes* (Catalan numbers) instead of insertion *orders*, or allowing only one end-choice (answering 2 instead of $2^6$). The choice between minimum and maximum is made independently at each of the first six insertions.
+@@ takeaways | GATE takeaway
+Number of insertion orders giving a skewed BST on $n$ keys $= 2^{n-1}$.
