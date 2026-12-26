@@ -1,6 +1,8 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { api, setAuthToken } from '../lib/api';
+import { api, fetchDeviceChallenge, setAuthToken } from '../lib/api';
+import { buildDeviceProof } from '../lib/deviceKey';
+import { useAccessStore } from './accessStore';
 import type { AuthResponse, User } from '../lib/types';
 
 interface AuthState {
@@ -8,6 +10,9 @@ interface AuthState {
   user: User | null;
   hydrated: boolean;
   loadingUser: boolean;
+  /** Why the user was signed out (shown on the login page). Not persisted. */
+  notice: string | null;
+  clearNotice: () => void;
   login: (email: string, password: string) => Promise<User>;
   register: (payload: {
     email: string;
@@ -16,7 +21,7 @@ interface AuthState {
     targetExamYear?: number;
     targetDepartment?: string;
   }) => Promise<User>;
-  logout: () => void;
+  logout: (options?: { server?: boolean; notice?: string }) => void;
   fetchMe: () => Promise<User | null>;
   setUser: (user: User) => void;
   syncOnLoad: () => void;
@@ -29,24 +34,33 @@ export const useAuthStore = create<AuthState>()(
       user: null,
       hydrated: false,
       loadingUser: false,
+      notice: null,
+      clearNotice: () => set({ notice: null }),
 
       login: async (email, password) => {
-        const data = await api.post<AuthResponse>('/auth/login', { email, password }, { auth: false });
+        const device = await buildDeviceProof(email, 'login', fetchDeviceChallenge);
+        const data = await api.post<AuthResponse>('/auth/login', { email, password, device }, { auth: false });
         setAuthToken(data.token);
-        set({ token: data.token, user: data.user });
+        set({ token: data.token, user: data.user, notice: null });
         return data.user;
       },
 
       register: async (payload) => {
-        const data = await api.post<AuthResponse>('/auth/register', payload, { auth: false });
+        const device = await buildDeviceProof(payload.email, 'register', fetchDeviceChallenge);
+        const data = await api.post<AuthResponse>('/auth/register', { ...payload, device }, { auth: false });
         setAuthToken(data.token);
-        set({ token: data.token, user: data.user });
+        set({ token: data.token, user: data.user, notice: null });
         return data.user;
       },
 
-      logout: () => {
+      logout: (options) => {
+        // Ask the server to revoke the session first (best effort); the device slot stays registered.
+        if (options?.server !== false && get().token) {
+          void api.post('/auth/logout').catch(() => undefined);
+        }
         setAuthToken(null);
-        set({ token: null, user: null });
+        useAccessStore.getState().reset();
+        set({ token: null, user: null, notice: options?.notice ?? null });
       },
 
       fetchMe: async () => {

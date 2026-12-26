@@ -19,7 +19,9 @@ import {
   Trophy,
   XCircle
 } from 'lucide-react';
-import { api, getErrorMessage } from '../lib/api';
+import { api, getErrorMessage, isPremiumRequired } from '../lib/api';
+import { PremiumLock } from '../components/premium/PremiumUI';
+import { useAccessStore } from '../store/accessStore';
 import type { Catalog, FiltersResponse, MockSummary, MockTestDetail } from '../lib/types';
 import { formatMinutes, formatNumber, formatPercent, relativeTime } from '../lib/format';
 import { useAuthStore } from '../store/authStore';
@@ -99,6 +101,9 @@ export default function MockTests() {
 
   const [pendingStart, setPendingStart] = useState<PendingStart | null>(null);
   const [creating, setCreating] = useState(false);
+  const [refused, setRefused] = useState(false);
+  const canStartMock = useAccessStore((st) => st.can('mock_test.start'));
+  const refreshAccess = useAccessStore((st) => st.refresh);
 
   const loadTests = useCallback(async () => {
     setError(null);
@@ -247,7 +252,12 @@ export default function MockTests() {
       navigate(`/app/mock-tests/${detail.id}/run`, { state: { examStarted: true } });
     } catch (err) {
       exitExamFullscreen();
-      toast.error('Could not start the mock test', getErrorMessage(err));
+      if (isPremiumRequired(err)) {
+        setRefused(true);
+        void refreshAccess();
+      } else {
+        toast.error('Could not start the mock test', getErrorMessage(err));
+      }
       setPendingStart(null);
     } finally {
       setCreating(false);
@@ -273,6 +283,12 @@ export default function MockTests() {
 
   return (
     <div className="space-y-5">
+      {!canStartMock || refused ? (
+        <PremiumLock
+          title="Starting new mock exams is a Premium feature"
+          description="Your free trial has ended. Upgrade to GateQuest Premium to start full-length mock tests. Mock tests you already started can still be finished, and your past results stay available."
+        />
+      ) : null}
       <PageHeader
         eyebrow={<><Timer className="h-3.5 w-3.5" /> Exam simulation</>}
         title="Mock Tests"

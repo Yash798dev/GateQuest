@@ -13,14 +13,46 @@ let adminId = '';
 let user2Id = '';
 const stamp = Date.now();
 
+// ---- Device identity: every account signs in from its own simulated registered device ----
+import crypto from 'node:crypto';
+const devicesByEmail = new Map();
+const deviceByToken = new Map();
+function deviceFor(email) {
+  const key = email.toLowerCase();
+  if (!devicesByEmail.has(key)) {
+    const { publicKey, privateKey } = crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' });
+    const j = publicKey.export({ format: 'jwk' });
+    devicesByEmail.set(key, { privateKey, jwk: { kty: 'EC', crv: 'P-256', x: j.x, y: j.y } });
+  }
+  return devicesByEmail.get(key);
+}
+const sign = (priv, msg) => crypto.sign('sha256', Buffer.from(msg), { key: priv, dsaEncoding: 'ieee-p1363' }).toString('base64url');
+async function deviceProof(email, purpose) {
+  const d = deviceFor(email);
+  const { challenge } = await (await fetch(BASE + '/api/auth/device/challenge')).json();
+  return { publicKey: d.jwk, challenge, signature: sign(d.privateKey, `gq-device-v1|${challenge}|${purpose}|${email.trim().toLowerCase()}`), name: 'Smoke laptop', type: 'laptop', platform: 'Windows', browser: 'Chrome' };
+}
+
 async function req(method, path, { token, body, raw } = {}) {
   const headers = {};
-  if (token) headers.Authorization = `Bearer ${token}`;
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+    const dev = deviceByToken.get(token);
+    if (dev) {
+      const sid = JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString()).sid;
+      const ts = Date.now();
+      headers['X-Device-Proof'] = `${ts}.${sign(dev.privateKey, `gq-req-v1|${sid}|${ts}|${method}`)}`;
+    }
+  }
+  if (body !== undefined && (path === '/api/auth/register' || path === '/api/auth/login') && body.email && !body.device) {
+    body = { ...body, device: await deviceProof(body.email, path.endsWith('register') ? 'register' : 'login') };
+  }
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   const res = await fetch(BASE + path, { method, headers, body: raw !== undefined ? raw : body !== undefined ? JSON.stringify(body) : undefined });
   let data = null;
   const text = await res.text();
   try { data = text ? JSON.parse(text) : null; } catch { data = text; }
+  if (data?.token && body?.email) deviceByToken.set(data.token, deviceFor(body.email));
   return { status: res.status, data };
 }
 

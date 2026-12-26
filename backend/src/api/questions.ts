@@ -1,6 +1,8 @@
 import { Response } from 'express';
 import prisma from '../config/database';
 import { AuthRequest } from '../middleware/auth';
+import { canUse } from '../middleware/access';
+import { FEATURE_KEYS } from '../services/access/featureRegistry';
 import { acceptedAnswerList, evaluateAnswer } from '../services/evaluation';
 import {
   buildQuestionFilters,
@@ -227,6 +229,11 @@ export const submitAnswer = async (req: AuthRequest, res: Response) => {
       verificationStatus: keys.verificationStatus
     });
 
+    const [canExplain, canSeeWrongOptions] = await Promise.all([
+      canUse(req, FEATURE_KEYS.EXPLANATION_VIEW),
+      canUse(req, FEATURE_KEYS.INCORRECT_OPTIONS_VIEW)
+    ]);
+
     return res.json({
       isCorrect: result.isCorrect,
       status: result.status,
@@ -237,11 +244,17 @@ export const submitAnswer = async (req: AuthRequest, res: Response) => {
       verificationStatus: keys.statuses,
       verificationNote: result.verificationNote,
       saved: false,
-      explanation: question.explanation?.explanationText ?? null,
-      whyOthersAreWrong: question.optionExplanations.reduce((acc: Record<string, string>, oe) => {
-        acc[oe.optionLabel] = oe.explanationText;
-        return acc;
-      }, {})
+      explanation: canExplain ? question.explanation?.explanationText ?? null : null,
+      whyOthersAreWrong: canSeeWrongOptions
+        ? question.optionExplanations.reduce((acc: Record<string, string>, oe) => {
+            acc[oe.optionLabel] = oe.explanationText;
+            return acc;
+          }, {})
+        : {},
+      locked: {
+        explanation: !canExplain && Boolean(question.explanation),
+        incorrectOptions: !canSeeWrongOptions && question.optionExplanations.length > 0
+      }
     });
   } catch (error) {
     console.error('Error submitting answer:', error);

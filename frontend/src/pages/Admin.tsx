@@ -48,8 +48,10 @@ import { EmptyState, ErrorState, InlineNotice, PageSkeleton } from '../component
 import { toast } from '../store/toastStore';
 import { useAuthStore } from '../store/authStore';
 import { cn } from '../utils/cn';
+import { SecurityPanel } from './admin/SecurityPanel';
+import { BillingPanel } from './admin/BillingPanel';
 
-type AdminTab = 'overview' | 'users' | 'quality' | 'dataset' | 'system';
+type AdminTab = 'overview' | 'users' | 'security' | 'billing' | 'quality' | 'dataset' | 'system';
 
 const QUALITY_FLAGS = [
   { value: 'all_flagged', label: 'All flagged' },
@@ -317,6 +319,8 @@ export default function Admin() {
         tabs={[
           { value: 'overview', label: 'Overview', icon: <Gauge className="h-3.5 w-3.5" /> },
           { value: 'users', label: 'Users', count: usersTotal, icon: <Users className="h-3.5 w-3.5" /> },
+          { value: 'security', label: 'Security alerts', icon: <ShieldAlert className="h-3.5 w-3.5" /> },
+          { value: 'billing', label: 'Subscriptions & payments', icon: <Zap className="h-3.5 w-3.5" /> },
           { value: 'quality', label: 'Content quality', count: dashboard.contentQuality.flaggedQuestions, icon: <ShieldAlert className="h-3.5 w-3.5" /> },
           { value: 'dataset', label: 'Dataset validator', icon: <FileJson className="h-3.5 w-3.5" /> },
           { value: 'system', label: 'System', icon: <Server className="h-3.5 w-3.5" /> }
@@ -505,6 +509,9 @@ export default function Admin() {
           </CardBody>
         </Card>
       ) : null}
+
+      {tab === 'security' ? <SecurityPanel /> : null}
+      {tab === 'billing' ? <BillingPanel /> : null}
 
       {tab === 'quality' ? (
         <Card>

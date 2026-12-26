@@ -262,6 +262,7 @@ model User {
   isVerified       Boolean               @default(false) @map("is_verified")
   isActive         Boolean               @default(true) @map("is_active")
   isAdmin          Boolean               @default(false) @map("is_admin")
+  canonicalEmail   String?               @map("canonical_email")
   createdAt        DateTime              @default(now()) @map("created_at")
   updatedAt        DateTime              @updatedAt @map("updated_at")
   lastLoginAt      DateTime?             @map("last_login_at")
@@ -276,8 +277,16 @@ model User {
   studyTasks       StudyTask[]
   mistakes         UserMistake[]
   passwordResets   PasswordResetToken[]
+  subscription     UserSubscription?
+  trialGrant       TrialGrant?
+  payments         Payment[]
+  devices          DeviceRegistration[]
+  sessions         UserSession[]
+  replacementRequests DeviceReplacementRequest[]
+  notifications    Notification[]
 
   @@index([email])
+  @@index([canonicalEmail])
   @@index([displayName])
   @@map("users")
 }
@@ -548,4 +557,314 @@ enum MockTestStatus {
   in_progress
   submitted
   abandoned
+}
+
+// ============================================
+// MONETIZATION, DEVICES AND SECURITY
+// ============================================
+
+enum TrialStatus {
+  NOT_STARTED
+  ACTIVE
+  EXPIRED
+}
+
+enum DeviceStatus {
+  ACTIVE
+  REVOKED
+}
+
+enum SessionStatus {
+  ACTIVE
+  REVOKED
+  EXPIRED
+}
+
+enum PaymentStatus {
+  CREATED
+  PENDING_VERIFICATION
+  PAID
+  FAILED
+  EXPIRED
+  REFUNDED
+}
+
+enum WebhookProcessingStatus {
+  RECEIVED
+  PROCESSED
+  IGNORED
+  FAILED
+}
+
+enum ReplacementStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+enum FeatureAccessType {
+  FREE
+  PREMIUM
+}
+
+enum SecurityEventStatus {
+  OPEN
+  REVIEWED
+  DISMISSED
+  ACTIONED
+}
+
+enum NotificationAudience {
+  ADMIN
+  USER
+}
+
+model SubscriptionPlan {
+  id           String             @id @default(uuid())
+  code         String             @unique
+  name         String
+  pricePaise   Int                @map("price_paise")
+  currency     String             @default("INR")
+  durationDays Int                @map("duration_days")
+  isActive     Boolean            @default(true) @map("is_active")
+  createdAt    DateTime           @default(now()) @map("created_at")
+  updatedAt    DateTime           @updatedAt @map("updated_at")
+  subscriptions UserSubscription[]
+  payments     Payment[]
+
+  @@map("subscription_plans")
+}
+
+model UserSubscription {
+  id               String            @id @default(uuid())
+  userId           String            @unique @map("user_id")
+  user             User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  planId           String?           @map("plan_id")
+  plan             SubscriptionPlan? @relation(fields: [planId], references: [id])
+  trialStatus      TrialStatus       @default(NOT_STARTED) @map("trial_status")
+  trialGrantedAt   DateTime?         @map("trial_granted_at")
+  trialStartedAt   DateTime?         @map("trial_started_at")
+  trialEndsAt      DateTime?         @map("trial_ends_at")
+  trialDeniedReason String?          @map("trial_denied_reason")
+  premiumStartedAt DateTime?         @map("premium_started_at")
+  premiumExpiresAt DateTime?         @map("premium_expires_at")
+  createdAt        DateTime          @default(now()) @map("created_at")
+  updatedAt        DateTime          @updatedAt @map("updated_at")
+  payments         Payment[]
+
+  @@index([premiumExpiresAt])
+  @@index([trialEndsAt])
+  @@map("user_subscriptions")
+}
+
+/// Permanent ledger of trials. Rows are never deleted or updated, so neither a new
+/// Gmail alias nor a re-registered device can obtain a second trial.
+model TrialGrant {
+  id                 String   @id @default(uuid())
+  userId             String   @unique @map("user_id")
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  canonicalEmailHash String   @unique @map("canonical_email_hash")
+  deviceKeyHash      String   @unique @map("device_key_hash")
+  ipHash             String?  @map("ip_hash")
+  grantedAt          DateTime @default(now()) @map("granted_at")
+
+  @@index([ipHash, grantedAt])
+  @@map("trial_grants")
+}
+
+model Payment {
+  id                String           @id @default(uuid())
+  userId            String           @map("user_id")
+  user              User             @relation(fields: [userId], references: [id])
+  subscriptionId    String?          @map("subscription_id")
+  subscription      UserSubscription? @relation(fields: [subscriptionId], references: [id])
+  planId            String           @map("plan_id")
+  plan              SubscriptionPlan @relation(fields: [planId], references: [id])
+  receipt           String           @unique
+  razorpayOrderId   String           @unique @map("razorpay_order_id")
+  razorpayPaymentId String?          @unique @map("razorpay_payment_id")
+  amountPaise       Int              @map("amount_paise")
+  currency          String
+  durationDays      Int              @map("duration_days")
+  status            PaymentStatus    @default(CREATED)
+  method            String?
+  failureReason     String?          @map("failure_reason")
+  verifiedAt        DateTime?        @map("verified_at")
+  activatedAt       DateTime?        @map("activated_at")
+  premiumFrom       DateTime?        @map("premium_from")
+  premiumUntil      DateTime?        @map("premium_until")
+  createdAt         DateTime         @default(now()) @map("created_at")
+  updatedAt         DateTime         @updatedAt @map("updated_at")
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+  @@map("payments")
+}
+
+model WebhookEvent {
+  id              String                  @id @default(uuid())
+  razorpayEventId String                  @unique @map("razorpay_event_id")
+  eventType       String                  @map("event_type")
+  processingStatus WebhookProcessingStatus @default(RECEIVED) @map("processing_status")
+  error           String?
+  receivedAt      DateTime                @default(now()) @map("received_at")
+  processedAt     DateTime?               @map("processed_at")
+
+  @@index([eventType])
+  @@map("webhook_events")
+}
+
+model DeviceRegistration {
+  id                   String        @id @default(uuid())
+  userId               String        @map("user_id")
+  user                 User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  deviceIdentifierHash String        @map("device_identifier_hash")
+  publicKeyJwk         Json          @map("public_key_reference")
+  deviceName           String        @map("device_name")
+  deviceType           String        @map("device_type")
+  platform             String
+  browser              String
+  status               DeviceStatus  @default(ACTIVE) @map("registration_status")
+  registeredAt         DateTime      @default(now()) @map("registered_at")
+  lastSeenAt           DateTime?     @map("last_seen_at")
+  revokedAt            DateTime?     @map("revoked_at")
+  revokedReason        String?       @map("revoked_reason")
+  sessions             UserSession[]
+
+  @@unique([userId, deviceIdentifierHash])
+  @@index([deviceIdentifierHash])
+  @@index([userId, status])
+  @@map("device_registrations")
+}
+
+model UserSession {
+  id                   String             @id @default(uuid())
+  userId               String             @map("user_id")
+  user                 User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  deviceRegistrationId String             @map("device_registration_id")
+  device               DeviceRegistration @relation(fields: [deviceRegistrationId], references: [id])
+  sessionTokenHash     String             @map("session_token_hash")
+  status               SessionStatus      @default(ACTIVE)
+  createdAt            DateTime           @default(now()) @map("created_at")
+  lastActivityAt       DateTime           @default(now()) @map("last_activity_at")
+  expiresAt            DateTime           @map("expires_at")
+  revokedAt            DateTime?          @map("revoked_at")
+  revokedReason        String?            @map("revoked_reason")
+
+  @@index([userId, status])
+  @@index([deviceRegistrationId])
+  @@map("user_sessions")
+}
+
+model SecurityEvent {
+  id                  String              @id @default(uuid())
+  userId              String?             @map("user_id")
+  eventType           String              @map("event_type")
+  severity            String              @default("medium")
+  accountEmail        String?             @map("account_email")
+  attemptedDevice     Json?               @map("attempted_device")
+  existingDevices     Json?               @map("existing_devices")
+  eventMetadata       Json?               @map("event_metadata")
+  ipAddress           String?             @map("ip_address")
+  userAgent           String?             @map("user_agent")
+  dedupeKey           String?             @map("dedupe_key")
+  occurrenceCount     Int                 @default(1) @map("occurrence_count")
+  reviewStatus        SecurityEventStatus @default(OPEN) @map("review_status")
+  reviewedById        String?             @map("reviewed_by_id")
+  reviewedAt          DateTime?           @map("reviewed_at")
+  reviewNote          String?             @map("review_note")
+  notificationStatus  String              @default("PENDING") @map("notification_status")
+  createdAt           DateTime            @default(now()) @map("created_at")
+  lastOccurredAt      DateTime            @default(now()) @map("last_occurred_at")
+
+  @@index([eventType, createdAt])
+  @@index([userId, createdAt])
+  @@index([dedupeKey, lastOccurredAt])
+  @@index([reviewStatus])
+  @@map("security_events")
+}
+
+model Notification {
+  id        String               @id @default(uuid())
+  audience  NotificationAudience
+  userId    String?              @map("user_id")
+  user      User?                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String
+  title     String
+  body      String
+  data      Json?
+  readAt    DateTime?            @map("read_at")
+  createdAt DateTime             @default(now()) @map("created_at")
+
+  @@index([audience, readAt, createdAt])
+  @@index([userId, readAt])
+  @@map("notifications")
+}
+
+model FeatureConfiguration {
+  id             String            @id @default(uuid())
+  featureKey     String            @unique @map("feature_key")
+  displayName    String            @map("display_name")
+  description    String
+  accessType     FeatureAccessType @map("access_type")
+  trialEnabled   Boolean           @default(true) @map("trial_enabled")
+  premiumEnabled Boolean           @default(true) @map("premium_enabled")
+  isEnabled      Boolean           @default(true) @map("is_enabled")
+  updatedAt      DateTime          @updatedAt @map("updated_at")
+
+  @@map("feature_configurations")
+}
+
+model SystemSetting {
+  key         String   @id
+  value       Json
+  updatedById String?  @map("updated_by_id")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("system_settings")
+}
+
+model AuditLog {
+  id           String   @id @default(uuid())
+  actorUserId  String?  @map("actor_user_id")
+  targetUserId String?  @map("target_user_id")
+  action       String
+  resourceType String   @map("resource_type")
+  resourceId   String?  @map("resource_id")
+  metadata     Json?
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@index([targetUserId, createdAt])
+  @@index([actorUserId, createdAt])
+  @@index([action])
+  @@map("audit_logs")
+}
+
+model DeviceReplacementRequest {
+  id                      String            @id @default(uuid())
+  userId                  String            @map("user_id")
+  user                    User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  oldDeviceId             String            @map("old_device_id")
+  newDeviceIdentifierHash String            @map("new_device_identifier_hash")
+  newPublicKeyJwk         Json              @map("new_public_key")
+  newDeviceName           String            @map("new_device_name")
+  newDeviceType           String            @map("new_device_type")
+  newPlatform             String            @map("new_platform")
+  newBrowser              String            @map("new_browser")
+  reason                  String
+  contactNote             String?           @map("contact_note")
+  status                  ReplacementStatus @default(PENDING)
+  requestedIp             String?           @map("requested_ip")
+  requestedAt             DateTime          @default(now()) @map("requested_at")
+  reviewedById            String?           @map("reviewed_by_id")
+  reviewedAt              DateTime?         @map("reviewed_at")
+  verificationMethod      String?           @map("verification_method")
+  verificationNote        String?           @map("verification_note")
+  decisionNote            String?           @map("decision_note")
+
+  @@index([userId, requestedAt])
+  @@index([status, requestedAt])
+  @@map("device_replacement_requests")
 }

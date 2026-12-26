@@ -2,12 +2,11 @@ import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, UserPlus } from 'lucide-react';
 import { useAuthStore } from '../../store/authStore';
-import { getErrorMessage } from '../../lib/api';
 import { toast } from '../../store/toastStore';
 import { AuthLayout, PasswordStrength } from './AuthLayout';
 import { Button } from '../../components/ui/Button';
 import { Field, Input, Select } from '../../components/ui/Input';
-import { InlineNotice } from '../../components/ui/Feedback';
+import { AuthErrorNotice } from './AuthErrors';
 
 const YEARS = [2027, 2028, 2029, 2030];
 
@@ -21,7 +20,7 @@ export default function Register() {
   const [targetYear, setTargetYear] = useState('2027');
   const [department, setDepartment] = useState('CS');
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<unknown>(null);
   const [loading, setLoading] = useState(false);
 
   const onSubmit = async (event: FormEvent) => {
@@ -29,11 +28,11 @@ export default function Register() {
     if (loading) return;
     setError(null);
     if (password.length < 8) {
-      setError('Password must be at least 8 characters long.');
+      setError(new Error('Password must be at least 8 characters long.'));
       return;
     }
     if (password !== confirm) {
-      setError('The two passwords do not match.');
+      setError(new Error('The two passwords do not match.'));
       return;
     }
     setLoading(true);
@@ -48,7 +47,7 @@ export default function Register() {
       toast.success(`Welcome, ${user.displayName.split(' ')[0]}`, 'Your first daily quests are live.');
       navigate('/app', { replace: true });
     } catch (err) {
-      setError(getErrorMessage(err, 'Could not create your account.'));
+      setError(err);
     } finally {
       setLoading(false);
     }
@@ -68,7 +67,7 @@ export default function Register() {
       }
     >
       <form onSubmit={onSubmit} className="space-y-4">
-        {error ? <InlineNotice tone="danger" title="Could not register">{error}</InlineNotice> : null}
+        {error ? <AuthErrorNotice error={error} fallback="Could not create your account." title="Could not register" /> : null}
 
         <Field label="Full name" htmlFor="fullName" required>
           <Input

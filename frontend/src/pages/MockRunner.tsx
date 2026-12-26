@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useSessionHeartbeat } from '../hooks/useSessionHeartbeat';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -61,6 +62,7 @@ type SubmitReason = 'manual' | 'time' | 'proctor';
 type PendingAnswer = { answer: AnswerValue; marked: boolean };
 
 export default function MockRunner() {
+  useSessionHeartbeat();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const location = useLocation();

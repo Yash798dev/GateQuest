@@ -2,6 +2,8 @@ import { Response } from 'express';
 import { randomUUID } from 'crypto';
 import prisma from '../config/database';
 import { AuthRequest } from '../middleware/auth';
+import { canUse } from '../middleware/access';
+import { FEATURE_KEYS } from '../services/access/featureRegistry';
 import { acceptedAnswerList, evaluateAnswer, isEmptyAnswer } from '../services/evaluation';
 import { calculateXP, getLevelForXP, getLevelProgress } from '../services/gamification';
 import {
@@ -381,10 +383,18 @@ export const submitPracticeAnswer = async (req: AuthRequest, res: Response) => {
         ? { from: levelBefore, to: levelAfter.level, name: levelAfter.name }
         : null;
 
-    const whyOthersAreWrong = question.optionExplanations.reduce((acc: Record<string, string>, oe) => {
-      acc[oe.optionLabel] = oe.explanationText;
-      return acc;
-    }, {});
+    // Premium content is removed on the server: the answer is graded and saved for everyone,
+    // but explanations are only returned when entitlement allows it.
+    const [canExplain, canSeeWrongOptions] = await Promise.all([
+      canUse(req, FEATURE_KEYS.EXPLANATION_VIEW),
+      canUse(req, FEATURE_KEYS.INCORRECT_OPTIONS_VIEW)
+    ]);
+    const whyOthersAreWrong = canSeeWrongOptions
+      ? question.optionExplanations.reduce((acc: Record<string, string>, oe) => {
+          acc[oe.optionLabel] = oe.explanationText;
+          return acc;
+        }, {})
+      : {};
 
     return res.json({
       questionId: question.id,
@@ -403,12 +413,15 @@ export const submitPracticeAnswer = async (req: AuthRequest, res: Response) => {
       mta: result.mta,
       verificationStatus: keys.statuses,
       verificationNote: result.verificationNote,
-      explanation: question.explanation?.explanationText ?? null,
+      explanation: canExplain ? question.explanation?.explanationText ?? null : null,
       whyOthersAreWrong,
-      optionExplanations: question.optionExplanations.map(oe => ({
-        optionLabel: oe.optionLabel,
-        explanationText: oe.explanationText
-      })),
+      optionExplanations: canSeeWrongOptions
+        ? question.optionExplanations.map(oe => ({ optionLabel: oe.optionLabel, explanationText: oe.explanationText }))
+        : [],
+      locked: {
+        explanation: !canExplain && Boolean(question.explanation),
+        incorrectOptions: !canSeeWrongOptions && question.optionExplanations.length > 0
+      },
       mistakeRevised: Boolean(result.isCorrect && mistakeWasUnrevised),
       newlyUnlocked,
       dailyXpAwarded: questResult.xpAwarded,

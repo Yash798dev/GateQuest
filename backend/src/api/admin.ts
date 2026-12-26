@@ -1,5 +1,6 @@
 import { Response } from 'express';
 import prisma from '../config/database';
+import { writeAudit } from '../services/security/events';
 import config from '../config/env';
 import { AuthRequest } from '../middleware/auth';
 import { getLevelProgress, LEVEL_NAMES } from '../services/gamification';
@@ -389,6 +390,14 @@ export const updateUser = async (req: AuthRequest, res: Response) => {
     }
 
     const updated = await prisma.user.update({ where: { id: userId }, data, include: { progress: true } });
+    await writeAudit({
+      actorUserId: req.userId!,
+      targetUserId: userId,
+      action: 'ADMIN_USER_UPDATED',
+      resourceType: 'user',
+      resourceId: userId,
+      metadata: { before: { isAdmin: existing.isAdmin, isActive: existing.isActive }, changes: data }
+    });
     return res.json({ user: safeUser(updated) });
   } catch (error) {
     console.error('Error updating user:', error);

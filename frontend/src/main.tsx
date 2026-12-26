@@ -9,8 +9,9 @@ import { applyTheme, useThemeStore } from './store/themeStore';
 
 // Hydrate runtime singletons before first render.
 setAuthToken(useAuthStore.getState().token);
-setUnauthorizedHandler(() => {
-  useAuthStore.getState().logout();
+setUnauthorizedHandler(({ code, message }) => {
+  // The server already ended this session: clear local state without another API call, and say why.
+  useAuthStore.getState().logout({ server: false, notice: code === 'AUTH_REQUIRED' ? undefined : message });
 });
 useAuthStore.getState().syncOnLoad?.();
 applyTheme(useThemeStore.getState().theme);

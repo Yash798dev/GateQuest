@@ -174,3 +174,10 @@ npm run smoke        # 81 checks; creates and removes its own throwaway smoke_* 
 ## Data immutability
 
 The raw files under `Data/` are treated as read-only source material. The importer and the admin dry-run validator must never rewrite original wording, options, types, marks, question numbers, answer keys or session grouping.
+
+
+## Premium, trial and device security
+
+GateQuest has a 7-day full-access trial, a ₹200 / 30-day Premium plan (Razorpay), a two-device limit with a single active
+session, and an admin security console. Setup, API reference, Razorpay configuration, limitations and troubleshooting are in
+[GATEQUEST_MONETIZATION_AND_SECURITY.md](GATEQUEST_MONETIZATION_AND_SECURITY.md).

@@ -421,6 +421,7 @@ export function PracticeSession({
               explanation={result.explanation}
               whyOthersAreWrong={result.whyOthersAreWrong}
               optionExplanations={result.optionExplanations}
+              locked={result.locked}
               isCorrect={result.isCorrect}
               marksObtained={result.marksObtained}
             />
@@ -512,6 +513,7 @@ export function PracticeSession({
                   explanation={(currentResult as PracticeAnswerResponse)?.explanation}
                   whyOthersAreWrong={(currentResult as PracticeAnswerResponse)?.whyOthersAreWrong}
                   optionExplanations={(currentResult as PracticeAnswerResponse)?.optionExplanations}
+                  locked={(currentResult as PracticeAnswerResponse)?.locked}
                   userAnswer={normalizeAnswer(currentAnswer)}
                   isCorrect={(currentResult as PracticeAnswerResponse)?.isCorrect}
                   marksObtained={(currentResult as PracticeAnswerResponse)?.marksObtained}

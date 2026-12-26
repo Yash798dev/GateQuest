@@ -33,6 +33,25 @@ services:
         value: admin@gatequest.local
       - key: OPENAI_API_KEY
         sync: false
+      # --- Monetization: enter these in the Render dashboard (never commit them) ---
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+      - key: PREMIUM_PRICE_PAISE
+        value: "20000"
+      - key: PREMIUM_DURATION_DAYS
+        value: "30"
+      - key: FREE_TRIAL_DAYS
+        value: "7"
+      - key: DEVICE_LIMIT
+        value: "2"
+      - key: SESSION_IDLE_TIMEOUT_MINUTES
+        value: "30"
+      - key: ADMIN_ALERT_WEBHOOK_URL
+        sync: false
 
   - type: web
     name: gate-quest-frontend

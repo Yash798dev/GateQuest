@@ -25,6 +25,9 @@ import Library from './pages/Library';
 import Tutor from './pages/Tutor';
 import Profile from './pages/Profile';
 import Admin from './pages/Admin';
+import Premium from './pages/Premium';
+import Devices from './pages/Devices';
+import DeviceReplacement from './pages/auth/DeviceReplacement';
 import NotFound from './pages/NotFound';
 
 function ScrollToTop() {
@@ -89,6 +92,7 @@ export default function App() {
         <Route path="/register" element={<PublicOnly><Register /></PublicOnly>} />
         <Route path="/forgot-password" element={<PublicOnly><ForgotPassword /></PublicOnly>} />
         <Route path="/reset-password" element={<PublicOnly><ResetPassword /></PublicOnly>} />
+        <Route path="/device-replacement" element={<DeviceReplacement />} />
 
         <Route
           path="/app"
@@ -112,6 +116,8 @@ export default function App() {
           <Route path="library" element={<Library />} />
           <Route path="tutor" element={<Tutor />} />
           <Route path="profile" element={<Profile />} />
+          <Route path="premium" element={<Premium />} />
+          <Route path="devices" element={<Devices />} />
           <Route
             path="admin"
             element={

@@ -2,12 +2,12 @@ import { useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, LogIn } from 'lucide-react';
 import { useAuthStore } from '../../store/authStore';
-import { getErrorMessage } from '../../lib/api';
 import { toast } from '../../store/toastStore';
 import { AuthLayout } from './AuthLayout';
 import { Button } from '../../components/ui/Button';
 import { Field, Input } from '../../components/ui/Input';
 import { InlineNotice } from '../../components/ui/Feedback';
+import { AuthErrorNotice } from './AuthErrors';
 
 export default function Login() {
   const login = useAuthStore((s) => s.login);
@@ -16,7 +16,9 @@ export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const notice = useAuthStore((s) => s.notice);
+  const clearNotice = useAuthStore((s) => s.clearNotice);
+  const [error, setError] = useState<unknown>(null);
   const [loading, setLoading] = useState(false);
 
   const redirectTo = (location.state as { from?: string } | null)?.from ?? '/app';
@@ -25,13 +27,14 @@ export default function Login() {
     event.preventDefault();
     if (loading) return;
     setError(null);
+    clearNotice();
     setLoading(true);
     try {
       const user = await login(email.trim(), password);
       toast.success(`Welcome back, ${user.displayName.split(' ')[0]}`, 'Your dashboard is ready.');
       navigate(redirectTo, { replace: true });
     } catch (err) {
-      setError(getErrorMessage(err, 'Could not sign you in.'));
+      setError(err);
     } finally {
       setLoading(false);
     }
@@ -51,7 +54,8 @@ export default function Login() {
       }
     >
       <form onSubmit={onSubmit} className="space-y-4">
-        {error ? <InlineNotice tone="danger" title="Sign-in failed">{error}</InlineNotice> : null}
+        {notice && !error ? <InlineNotice tone="warning" title="You were signed out">{notice}</InlineNotice> : null}
+        {error ? <AuthErrorNotice error={error} fallback="Could not sign you in." title="Sign-in failed" /> : null}
 
         <Field label="Email address" htmlFor="email" required>
           <Input

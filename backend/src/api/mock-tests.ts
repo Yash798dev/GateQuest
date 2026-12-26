@@ -1,6 +1,8 @@
 import { Response } from 'express';
 import prisma from '../config/database';
 import { AuthRequest } from '../middleware/auth';
+import { canUse } from '../middleware/access';
+import { FEATURE_KEYS } from '../services/access/featureRegistry';
 import { acceptedAnswerList, evaluateAnswer } from '../services/evaluation';
 import { calculateXP, getLevelForXP, getLevelProgress } from '../services/gamification';
 import { awardDailyQuests, computeAchievementStats, syncAchievements } from '../services/userStats';
@@ -551,6 +553,12 @@ export const getMockResult = async (req: AuthRequest, res: Response) => {
     let unattemptedCount = 0;
     const subjectMap = new Map<string, { subject: string; total: number; correct: number; incorrect: number; unattempted: number; marks: number }>();
 
+    // Already-submitted attempts stay viewable after trial expiry; only premium solution content is withheld.
+    const [canExplain, canSeeWrongOptions] = await Promise.all([
+      canUse(req, FEATURE_KEYS.EXPLANATION_VIEW),
+      canUse(req, FEATURE_KEYS.INCORRECT_OPTIONS_VIEW)
+    ]);
+
     const questions = test.answers.map(row => {
       const q: any = row.question;
       const keys = extractKeys(q.answerKeys);
@@ -610,15 +618,20 @@ export const getMockResult = async (req: AuthRequest, res: Response) => {
           mta,
           verificationStatus: keys.statuses,
           verificationNote,
-          explanation: q.explanation?.explanationText ?? null,
-          whyOthersAreWrong: q.optionExplanations.reduce((acc: Record<string, string>, oe: any) => {
-            acc[oe.optionLabel] = oe.explanationText;
-            return acc;
-          }, {}),
-          optionExplanations: q.optionExplanations.map((oe: any) => ({
-            optionLabel: oe.optionLabel,
-            explanationText: oe.explanationText
-          }))
+          explanation: canExplain ? q.explanation?.explanationText ?? null : null,
+          whyOthersAreWrong: canSeeWrongOptions
+            ? q.optionExplanations.reduce((acc: Record<string, string>, oe: any) => {
+                acc[oe.optionLabel] = oe.explanationText;
+                return acc;
+              }, {})
+            : {},
+          optionExplanations: canSeeWrongOptions
+            ? q.optionExplanations.map((oe: any) => ({ optionLabel: oe.optionLabel, explanationText: oe.explanationText }))
+            : [],
+          locked: {
+            explanation: !canExplain && Boolean(q.explanation),
+            incorrectOptions: !canSeeWrongOptions && q.optionExplanations.length > 0
+          }
         }
       };
     });

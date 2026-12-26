@@ -11,7 +11,9 @@ import {
   GraduationCap,
   HelpCircle,
   Home,
+  Crown,
   Layers,
+  MonitorSmartphone,
   LogOut,
   Menu,
   Moon,
@@ -30,6 +32,8 @@ import { useThemeStore } from '../store/themeStore';
 import { getInitials, formatNumber } from '../lib/format';
 import { cn } from '../utils/cn';
 import { HelpGuide } from '../components/HelpGuide';
+import { PlanChip, PlanStatusCard } from '../components/premium/PremiumUI';
+import { useAccessStore } from '../store/accessStore';
 
 interface NavItem {
   to: string;
@@ -60,6 +64,13 @@ const SECTIONS: Array<{ title: string; items: NavItem[] }> = [
       { to: '/app/analytics', label: 'Analytics', icon: BarChart3 },
       { to: '/app/library', label: 'Notes & mistakes', icon: StickyNote },
       { to: '/app/planner', label: 'Study planner', icon: CalendarDays }
+    ]
+  },
+  {
+    title: 'Account',
+    items: [
+      { to: '/app/premium', label: 'Premium', icon: Crown },
+      { to: '/app/devices', label: 'My devices', icon: MonitorSmartphone }
     ]
   },
   {
@@ -223,6 +234,7 @@ function Topbar({ onMenu, onHelp }: { onMenu: () => void; onHelp: () => void }) 
       <h2 className="hidden truncate font-display text-sm font-semibold text-muted-foreground lg:block">{pageTitle}</h2>
 
       <div className="ml-auto flex min-w-0 items-center gap-1 sm:gap-2">
+        <PlanChip />
         {progress ? (
           <Link
             to="/app/achievements"
@@ -412,6 +424,24 @@ export function AppShell() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const location = useLocation();
+  const refreshAccess = useAccessStore((s) => s.refresh);
+
+  // Load the plan/entitlement once, then every 4 minutes while the tab is visible. The same authenticated
+  // call doubles as the session heartbeat, so an open tab is never mistaken for an abandoned device.
+  useEffect(() => {
+    void refreshAccess();
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') void refreshAccess();
+    }, 4 * 60 * 1000);
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') void refreshAccess();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [refreshAccess]);
 
   useEffect(() => {
     setDrawerOpen(false);
@@ -474,7 +504,7 @@ export function AppShell() {
       <div className="lg:pl-[248px]">
         <Topbar onMenu={() => setDrawerOpen(true)} onHelp={() => setHelpOpen(true)} />
         <main id="main" className="mx-auto w-full max-w-[1360px] px-3 pb-24 pt-5 sm:px-5 sm:pb-10 lg:px-7 lg:pt-6">
-          {location.pathname === '/app' ? <WelcomeTour /> : null}
+          {location.pathname === '/app' ? <><WelcomeTour /><PlanStatusCard /></> : null}
           <Outlet />
         </main>
       </div>

@@ -57,6 +57,9 @@ export interface User {
 export interface AuthResponse {
   token: string;
   user: User;
+  entitlement?: Entitlement;
+  device?: { id: string; isNew: boolean; slotsUsed: number; slotLimit: number };
+  trialOutcome?: 'GRANTED' | 'EXISTING' | 'DENIED' | 'DISABLED';
 }
 
 // ---------------- Catalog ----------------
@@ -218,6 +221,7 @@ export interface StatelessAnswerResponse {
   saved: false;
   explanation: string | null;
   whyOthersAreWrong: Record<string, string>;
+  locked?: { explanation: boolean; incorrectOptions: boolean };
 }
 
 // ---------------- Practice ----------------
@@ -278,6 +282,7 @@ export interface PracticeAnswerResponse {
   explanation?: string | null;
   whyOthersAreWrong?: Record<string, string>;
   optionExplanations?: Array<{ optionLabel: string; explanationText: string }>;
+  locked?: { explanation: boolean; incorrectOptions: boolean };
   mistakeRevised?: boolean;
   newlyUnlocked?: UnlockedAchievement[];
   dailyXpAwarded?: number;
@@ -633,6 +638,7 @@ export interface MockResultQuestion {
     explanation: string | null;
     whyOthersAreWrong: Record<string, string>;
     optionExplanations: Array<{ optionLabel: string; explanationText: string }>;
+    locked?: { explanation: boolean; incorrectOptions: boolean };
   };
 }
 
@@ -929,4 +935,128 @@ export interface DatasetValidationResult {
   warnings: Array<{ index: number; questionNumber: number | string | null; field: string; message: string; severity: string }>;
   truncated: boolean;
   note: string;
+}
+
+// ---------------- Subscription, devices, security ----------------
+
+export type AccessTier = 'ADMIN' | 'PREMIUM' | 'TRIAL' | 'FREE';
+
+export interface Entitlement {
+  tier: AccessTier;
+  trial: { status: 'NOT_STARTED' | 'ACTIVE' | 'EXPIRED'; startedAt: string | null; endsAt: string | null; secondsRemaining: number; deniedReason: string | null };
+  premium: { active: boolean; startedAt: string | null; expiresAt: string | null; secondsRemaining: number };
+}
+
+export interface FeatureAccess {
+  key: string;
+  displayName: string;
+  description: string;
+  accessType: 'FREE' | 'PREMIUM';
+  allowed: boolean;
+  enabled: boolean;
+}
+
+export interface PlanInfo {
+  code: string;
+  name: string;
+  pricePaise: number;
+  currency: string;
+  durationDays: number;
+  isActive: boolean;
+}
+
+export interface PaymentRecord {
+  id: string;
+  orderId: string;
+  paymentId: string | null;
+  amountPaise: number;
+  currency: string;
+  durationDays: number;
+  status: 'CREATED' | 'PENDING_VERIFICATION' | 'PAID' | 'FAILED' | 'EXPIRED' | 'REFUNDED';
+  method: string | null;
+  failureReason: string | null;
+  createdAt: string;
+  verifiedAt: string | null;
+  premiumFrom: string | null;
+  premiumUntil: string | null;
+}
+
+export interface BillingStatus {
+  entitlement: Entitlement;
+  features: FeatureAccess[];
+  plan: PlanInfo;
+  trialDays: number;
+  paymentsEnabled: boolean;
+  renewalWindowDays: number;
+  devices: { used: number; limit: number };
+  latestPayment: PaymentRecord | null;
+  serverTime: string;
+}
+
+export interface DeviceInfo {
+  id: string;
+  name: string;
+  type: string;
+  platform: string;
+  browser: string;
+  identifier: string | null;
+  registeredAt: string;
+  lastSeenAt: string | null;
+  hasActiveSession?: boolean;
+  lastActivityAt?: string | null;
+}
+
+export interface MyDevicesResponse {
+  limit: number;
+  used: number;
+  currentDeviceId: string;
+  devices: DeviceInfo[];
+  replacementRequests: Array<{ id: string; status: string; requestedAt: string; reviewedAt: string | null; newDeviceName: string; decisionNote: string | null }>;
+}
+
+export interface AppNotification {
+  id: string;
+  type: string;
+  title: string;
+  body: string;
+  readAt: string | null;
+  createdAt: string;
+}
+
+export interface SecurityEventRow {
+  id: string;
+  type: string;
+  severity: string;
+  userId: string | null;
+  accountEmail: string | null;
+  attemptedDevice: Record<string, string> | null;
+  existingDevices: Array<Record<string, string>> | null;
+  metadata: Record<string, unknown> | null;
+  ipAddress: string | null;
+  userAgent: string | null;
+  occurrenceCount: number;
+  reviewStatus: 'OPEN' | 'REVIEWED' | 'DISMISSED' | 'ACTIONED';
+  reviewedAt: string | null;
+  reviewNote: string | null;
+  notificationStatus: string;
+  createdAt: string;
+  lastOccurredAt: string;
+}
+
+export interface ReplacementRequestRow {
+  id: string;
+  status: 'PENDING' | 'APPROVED' | 'REJECTED' | 'CANCELLED';
+  userId: string;
+  accountEmail: string;
+  accountName: string;
+  reason: string;
+  contactNote: string | null;
+  requestedAt: string;
+  requestedIp: string | null;
+  oldDevice: (DeviceInfo & { status: string }) | null;
+  newDevice: { name: string; type: string; platform: string; browser: string };
+  reviewedAt: string | null;
+  verificationMethod: string | null;
+  verificationNote: string | null;
+  decisionNote: string | null;
 }

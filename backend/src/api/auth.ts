@@ -1,15 +1,39 @@
 import { Request, Response } from 'express';
 import bcrypt from 'bcrypt';
-import crypto from 'crypto';
-import jwt from 'jsonwebtoken';
+import crypto, { randomUUID } from 'crypto';
 import prisma from '../config/database';
 import config from '../config/env';
-import { AuthRequest } from '../middleware/auth';
+import { AuthRequest, resolveAuth } from '../middleware/auth';
 import { getLevelProgress } from '../services/gamification';
+import { canonicalizeEmail } from '../utils/email';
+import { DeviceProofError, issueChallenge, verifyDeviceProof } from '../services/security/deviceCrypto';
+import { DomainError, RequestMeta, listDevices, revokeAllSessionsForUser, revokeSession, runEstablish } from '../services/security/deviceAuth';
+import { recordSecurityEvent } from '../services/security/events';
+import { loadEntitlement } from '../services/access/entitlement';
 
-function signToken(userId: string): string {
-  return jwt.sign({ userId }, config.jwtSecret, { expiresIn: config.jwtExpiresIn } as jwt.SignOptions);
+const requestMeta = (req: Request): RequestMeta => ({ ip: req.ip, userAgent: req.get('user-agent') || undefined });
+
+function sendDomainError(res: Response, error: DomainError) {
+  return res.status(error.status).json({ error: error.message, code: error.code, ...(error.publicExtra ?? {}) });
 }
+
+async function sessionPayload(user: any, established: { token: string; deviceId: string; deviceIsNew: boolean; trial: string }) {
+  const entitlement = await loadEntitlement(user.id, user.isAdmin);
+  const devices = await listDevices(user.id);
+  return {
+    token: established.token,
+    user: publicUser(user),
+    entitlement,
+    device: { id: established.deviceId, isNew: established.deviceIsNew, slotsUsed: devices.used, slotLimit: devices.limit },
+    trialOutcome: established.trial
+  };
+}
+
+/** Issues a short-lived challenge the browser signs with its device key. */
+export const deviceChallenge = (_req: Request, res: Response) => {
+  res.setHeader('Cache-Control', 'no-store');
+  return res.json(issueChallenge());
+};
 
 function publicUser(user: any) {
   return {
@@ -58,31 +82,57 @@ export const register = async (req: Request, res: Response) => {
     }
 
     const normalizedEmail = String(email).trim().toLowerCase();
-    const existing = await prisma.user.findUnique({ where: { email: normalizedEmail } });
+    const canonical = canonicalizeEmail(normalizedEmail);
+    const existing = await prisma.user.findFirst({
+      where: { OR: [{ email: normalizedEmail }, { canonicalEmail: canonical }] },
+      select: { id: true }
+    });
     if (existing) {
-      return res.status(409).json({ error: 'An account with this email already exists' });
+      return res.status(409).json({ error: 'An account with this email already exists', code: 'EMAIL_EXISTS' });
+    }
+
+    let device;
+    try {
+      device = verifyDeviceProof(req.body.device, 'register', normalizedEmail);
+    } catch (error) {
+      if (error instanceof DeviceProofError) return res.status(400).json({ error: error.message, code: 'INVALID_DEVICE_PROOF' });
+      throw error;
     }
 
     const passwordHash = await bcrypt.hash(String(password), 10);
     const adminEmail = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
     const isAdmin = adminEmail !== '' && normalizedEmail === adminEmail;
+    const userId = randomUUID();
 
-    const user = await prisma.user.create({
-      data: {
-        email: normalizedEmail,
-        passwordHash,
-        fullName: String(fullName).trim(),
-        displayName: (displayName && String(displayName).trim()) || String(fullName).trim(),
-        targetExamYear: targetExamYear ? Number(targetExamYear) : null,
-        targetDepartment: targetDepartment ? String(targetDepartment) : null,
-        isAdmin,
-        progress: { create: {} }
-      },
-      include: { progress: true }
-    });
+    // One transaction: create the account, register the device, open the session, start the trial.
+    // If the device is refused (e.g. already linked to another account) the account is NOT created.
+    const established = await runEstablish(
+      { userId, email: normalizedEmail, isAdmin, device, meta: requestMeta(req) },
+      async tx => {
+        await tx.user.create({
+          data: {
+            id: userId,
+            email: normalizedEmail,
+            canonicalEmail: canonical,
+            passwordHash,
+            fullName: String(fullName).trim(),
+            displayName: (displayName && String(displayName).trim()) || String(fullName).trim(),
+            targetExamYear: targetExamYear ? Number(targetExamYear) : null,
+            targetDepartment: targetDepartment ? String(targetDepartment) : null,
+            isAdmin,
+            progress: { create: {} }
+          }
+        });
+      }
+    );
 
-    return res.status(201).json({ token: signToken(user.id), user: publicUser(user) });
+    const user = await prisma.user.findUniqueOrThrow({ where: { id: userId }, include: { progress: true } });
+    return res.status(201).json(await sessionPayload(user, established));
   } catch (error) {
+    if (error instanceof DomainError) return sendDomainError(res, error);
+    if ((error as { code?: string }).code === 'P2002') {
+      return res.status(409).json({ error: 'An account with this email already exists', code: 'EMAIL_EXISTS' });
+    }
     console.error('Error registering user:', error);
     return res.status(500).json({ error: 'Failed to create account' });
   }
@@ -94,9 +144,10 @@ export const login = async (req: Request, res: Response) => {
     if (!email || !password) {
       return res.status(400).json({ error: 'Email and password are required' });
     }
+    const normalizedEmail = String(email).trim().toLowerCase();
 
     const user = await prisma.user.findUnique({
-      where: { email: String(email).trim().toLowerCase() },
+      where: { email: normalizedEmail },
       include: { progress: true }
     });
 
@@ -109,13 +160,29 @@ export const login = async (req: Request, res: Response) => {
       return res.status(401).json({ error: 'Invalid email or password' });
     }
 
-    await prisma.user.update({
-      where: { id: user.id },
-      data: { lastLoginAt: new Date() }
-    });
+    // Password is correct; now the device must prove it holds its registered key.
+    let device;
+    try {
+      device = verifyDeviceProof(req.body.device, 'login', normalizedEmail);
+    } catch (error) {
+      if (error instanceof DeviceProofError) {
+        await recordSecurityEvent({
+          type: 'INVALID_DEVICE_PROOF',
+          userId: user.id,
+          accountEmail: user.email,
+          ip: req.ip,
+          userAgent: req.get('user-agent'),
+          metadata: { reason: error.message }
+        });
+        return res.status(400).json({ error: error.message, code: 'INVALID_DEVICE_PROOF' });
+      }
+      throw error;
+    }
 
-    return res.json({ token: signToken(user.id), user: publicUser(user) });
+    const established = await runEstablish({ userId: user.id, email: user.email, isAdmin: user.isAdmin, device, meta: requestMeta(req) });
+    return res.json(await sessionPayload(user, established));
   } catch (error) {
+    if (error instanceof DomainError) return sendDomainError(res, error);
     console.error('Error logging in:', error);
     return res.status(500).json({ error: 'Failed to log in' });
   }
@@ -128,7 +195,7 @@ export const getMe = async (req: AuthRequest, res: Response) => {
       include: { progress: true }
     });
     if (!user) return res.status(404).json({ error: 'User not found' });
-    return res.json(publicUser(user));
+    return res.json({ ...publicUser(user), entitlement: await loadEntitlement(user.id, user.isAdmin) });
   } catch (error) {
     console.error('Error fetching profile:', error);
     return res.status(500).json({ error: 'Failed to fetch profile' });
@@ -254,6 +321,7 @@ export const resetPassword = async (req: Request, res: Response) => {
         data: { usedAt: new Date() }
       })
     ]);
+    await revokeAllSessionsForUser(record.userId, 'PASSWORD_RESET');
 
     return res.json({ success: true, message: 'Password updated. You can now sign in.' });
   } catch (error) {
@@ -262,6 +330,13 @@ export const resetPassword = async (req: Request, res: Response) => {
   }
 };
 
-export const logout = async (_req: Request, res: Response) => {
+/** Revokes the server-side session so the token (and any stolen copy) stops working immediately. Always succeeds. */
+export const logout = async (req: AuthRequest, res: Response) => {
+  try {
+    const resolved = await resolveAuth(req);
+    await revokeSession(resolved.sessionId, 'USER_LOGOUT');
+  } catch {
+    // Already invalid or missing token: nothing to revoke.
+  }
   return res.json({ success: true });
 };

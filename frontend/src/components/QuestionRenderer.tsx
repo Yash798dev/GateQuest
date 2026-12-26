@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { PremiumLock } from './premium/PremiumUI';
 import { CheckCircle2, FileImage, Info, Lightbulb, ShieldAlert, ShieldCheck, XCircle } from 'lucide-react';
 import type { Question } from '../lib/types';
 import { DIFFICULTY_TONE, formatMarks, verificationLabel } from '../lib/format';
@@ -168,8 +169,11 @@ export function SolutionPanel({
   userAnswer,
   isCorrect,
   marksObtained,
+  locked,
   className
 }: {
+  /** Set by the server when premium solution content was withheld. */
+  locked?: { explanation?: boolean; incorrectOptions?: boolean } | null;
   correctAnswers?: string[];
   acceptedAnswers?: string[];
   mta?: boolean;
@@ -237,12 +241,19 @@ export function SolutionPanel({
         </p>
       ) : null}
 
+      {locked?.explanation || locked?.incorrectOptions ? (
+        <PremiumLock
+          compact
+          title={locked.explanation ? 'Detailed explanation is a Premium feature' : 'Why the other options are wrong is a Premium feature'}
+        />
+      ) : null}
+
       {explanation ? (
         <div>
           <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Explanation</p>
           <RichText text={explanation} className="text-[13.5px] leading-6" />
         </div>
-      ) : (
+      ) : locked?.explanation ? null : (
         <p className="text-[13px] italic text-muted-foreground">
           No explanation was included in the source dataset for this question.
         </p>

@@ -28,7 +28,8 @@ import {
   Trophy,
   XCircle
 } from 'lucide-react';
-import { api, getErrorMessage } from '../lib/api';
+import { api, getErrorMessage, isPremiumRequired } from '../lib/api';
+import { PremiumLock } from '../components/premium/PremiumUI';
 import type { AnalyticsResponse, BreakdownStat, TopicStat } from '../lib/types';
 import { dayLabel, formatDuration, formatMinutes, formatNumber, formatPercent, relativeTime } from '../lib/format';
 import { PageHeader } from '../components/ui/PageHeader';
@@ -118,6 +119,7 @@ export default function Analytics() {
   const [tab, setTab] = useState<'overview' | 'breakdown' | 'history'>('overview');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [locked, setLocked] = useState(false);
   const [range, setRange] = useState<30 | 60 | 91>(30);
 
   const load = useCallback(async () => {
@@ -127,7 +129,8 @@ export default function Analytics() {
       const result = await api.get<AnalyticsResponse>('/analytics/me');
       setData(result);
     } catch (err) {
-      setError(getErrorMessage(err, 'Could not load your analytics.'));
+      if (isPremiumRequired(err)) setLocked(true);
+      else setError(getErrorMessage(err, 'Could not load your analytics.'));
     } finally {
       setLoading(false);
     }
@@ -182,6 +185,18 @@ export default function Analytics() {
   const strongTopics = useMemo(() => (data?.topicStats ?? []).filter((t) => t.status === 'strong').slice(0, 6), [data]);
 
   if (loading) return <PageSkeleton />;
+
+  if (locked) {
+    return (
+      <div className="space-y-5">
+        <PageHeader eyebrow={<><BarChart3 className="h-3.5 w-3.5" /> Performance</>} title="Analytics" description="Your basic progress (XP, streak, accuracy) stays free on the dashboard." />
+        <PremiumLock
+          title="Advanced performance analytics is a Premium feature"
+          benefits={['Topic-level accuracy and weak-area detection', 'Time-per-question analysis', 'Activity heatmap and score trends', 'Subject-wise mastery']}
+        />
+      </div>
+    );
+  }
 
   if (error || !data) {
     return (

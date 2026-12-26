@@ -365,6 +365,7 @@ export default function MockResult() {
                           explanation={row.solution.explanation}
                           whyOthersAreWrong={row.solution.whyOthersAreWrong}
                           optionExplanations={row.solution.optionExplanations}
+                          locked={row.solution.locked}
                           userAnswer={row.userAnswer}
                           isCorrect={row.isCorrect}
                           marksObtained={row.marksObtained}

@@ -1,16 +1,31 @@
 // Thin fetch wrapper around the Express API.
+import { signRequest } from './deviceKey';
 
 const API_BASE = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '');
 
 let authToken: string | null = null;
-let unauthorizedHandler: (() => void) | null = null;
+let unauthorizedHandler: ((info: { code?: string; message: string }) => void) | null = null;
+/** serverClock - deviceClock. Requests are signed with the SERVER's time, so a wrong device date cannot lock anyone out. */
+let serverOffsetMs = 0;
 
 export function setAuthToken(token: string | null) {
   authToken = token;
 }
 
-export function setUnauthorizedHandler(handler: () => void) {
+export function setUnauthorizedHandler(handler: (info: { code?: string; message: string }) => void) {
   unauthorizedHandler = handler;
+}
+
+export function errorCode(error: unknown): string | undefined {
+  return error instanceof ApiError && error.data && typeof error.data === 'object' ? (error.data as { code?: string }).code : undefined;
+}
+
+export const isPremiumRequired = (error: unknown): boolean => errorCode(error) === 'PREMIUM_REQUIRED';
+
+/** One-time challenge the browser signs with its device key. */
+export async function fetchDeviceChallenge(): Promise<string> {
+  const data = await request<{ challenge: string }>('/auth/device/challenge', { auth: false });
+  return data.challenge;
 }
 
 export class ApiError extends Error {
@@ -52,9 +67,14 @@ interface RequestOptions {
 
 export async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const { method = 'GET', body, signal, auth = true } = options;
+  const token = authToken;
   const headers: Record<string, string> = { Accept: 'application/json' };
   if (body !== undefined) headers['Content-Type'] = 'application/json';
-  if (auth && authToken) headers.Authorization = `Bearer ${authToken}`;
+  if (auth && token) {
+    headers.Authorization = `Bearer ${token}`;
+    const proof = await signRequest(token, method, serverOffsetMs);
+    if (proof) headers['X-Device-Proof'] = proof;
+  }
 
   let response: Response;
   try {
@@ -68,6 +88,9 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
     if (error?.name === 'AbortError') throw error;
     throw new ApiError('Unable to reach the server. Check your connection and try again.', 0);
   }
+
+  const serverTime = Number(response.headers.get('X-Server-Time'));
+  if (Number.isFinite(serverTime) && serverTime > 0) serverOffsetMs = serverTime - Date.now();
 
   const text = await response.text();
   let data: any = null;
@@ -86,10 +109,10 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
         ? 'Too many requests. Please wait a moment and try again.'
         : `Request failed (${response.status})`);
     if (response.status === 401 && auth) {
-      const hadToken = Boolean(authToken);
-      if (hadToken) {
+      // Only react if this request used the CURRENT token (a late reply from an old session must not log out a new one).
+      if (token && token === authToken) {
         authToken = null;
-        unauthorizedHandler?.();
+        unauthorizedHandler?.({ code: data?.code, message: typeof message === 'string' ? message : 'Please sign in again.' });
       }
     }
     throw new ApiError(typeof message === 'string' ? message : 'Request failed', response.status, data);

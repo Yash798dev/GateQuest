@@ -215,3 +215,26 @@ export function dayLabel(iso: string): string {
   const date = new Date(`${iso}T00:00:00`);
   return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
 }
+
+/** Money is handled as integer paise everywhere; only formatted here for display. */
+export function formatPrice(paise: number | null | undefined, currency = 'INR'): string {
+  if (paise === null || paise === undefined) return '—';
+  const major = paise / 100;
+  return new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency,
+    minimumFractionDigits: Number.isInteger(major) ? 0 : 2,
+    maximumFractionDigits: 2
+  }).format(major);
+}
+
+/** "4 days", "6 hours", "12 minutes" for a remaining-time label. */
+export function formatRemaining(seconds: number | null | undefined): string {
+  const s = Math.max(0, Math.floor(seconds ?? 0));
+  const days = Math.floor(s / 86400);
+  if (days >= 1) return `${days} day${days === 1 ? '' : 's'}`;
+  const hours = Math.floor(s / 3600);
+  if (hours >= 1) return `${hours} hour${hours === 1 ? '' : 's'}`;
+  const minutes = Math.max(1, Math.floor(s / 60));
+  return `${minutes} minute${minutes === 1 ? '' : 's'}`;
+}

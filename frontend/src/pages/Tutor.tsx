@@ -14,7 +14,9 @@ import {
   Sparkles,
   User
 } from 'lucide-react';
-import { api, getErrorMessage } from '../lib/api';
+import { api, getErrorMessage, isPremiumRequired } from '../lib/api';
+import { PremiumLock } from '../components/premium/PremiumUI';
+import { useAccessStore } from '../store/accessStore';
 import type { QuestionDetailResponse, TutorResponse, TutorSource } from '../lib/types';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Card, CardBody, CardHeader } from '../components/ui/Card';
@@ -154,6 +156,8 @@ export default function Tutor() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
+  const [tutorLocked, setTutorLocked] = useState(false);
+  const canUseTutor = useAccessStore((st) => st.can('ai_tutor.use'));
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
@@ -222,6 +226,11 @@ export default function Tutor() {
           }
         ]);
       } catch (err) {
+        if (isPremiumRequired(err)) {
+          setTutorLocked(true);
+          setMessages((prev) => prev.slice(0, -1)); // drop the question that was refused
+          return;
+        }
         setMessages((prev) => [
           ...prev,
           {
@@ -245,6 +254,18 @@ export default function Tutor() {
       void ask(input);
     }
   };
+
+  if (tutorLocked || !canUseTutor) {
+    return (
+      <div className="space-y-5">
+        <PageHeader eyebrow={<><Bot className="h-3.5 w-3.5" /> Grounded study assistant</>} title="AI Tutor" description="Ask about any concept or question." />
+        <PremiumLock
+          title="AI Tutor is a Premium feature"
+          benefits={['Ask about any GATE concept or question', 'Answers grounded in verified PYQs and official keys', 'Source-linked explanations', 'Works alongside detailed explanations']}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-5">

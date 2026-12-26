@@ -32,6 +32,7 @@ type Reveal = {
   explanation?: string | null;
   whyOthersAreWrong?: Record<string, string>;
   optionExplanations?: Array<{ optionLabel: string; explanationText: string }>;
+  locked?: { explanation: boolean; incorrectOptions: boolean };
   isCorrect?: boolean;
   marksObtained?: number;
   graded: boolean;
@@ -377,6 +378,7 @@ export function PyqQuestion({ questionId }: { questionId: string }) {
                 explanation={reveal.explanation}
                 whyOthersAreWrong={reveal.whyOthersAreWrong}
                 optionExplanations={reveal.optionExplanations}
+                locked={reveal.locked}
                 userAnswer={reveal.graded ? normalizeAnswer(answer) : undefined}
                 isCorrect={reveal.graded ? reveal.isCorrect : undefined}
                 marksObtained={reveal.graded ? reveal.marksObtained : undefined}
