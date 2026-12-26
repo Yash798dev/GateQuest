@@ -202,7 +202,7 @@ async function importDataset(normalizedQuestions: NormalizedQuestion[]): Promise
         });
       }
     }
-  });
+  }, { maxWait: 30000, timeout: 600000 });
 
   return result;
 }
