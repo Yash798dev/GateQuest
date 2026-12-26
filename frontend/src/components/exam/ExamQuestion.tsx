@@ -37,7 +37,8 @@ export function ExamQuestion({
   correctAnswers,
   revealResult,
   headerRight,
-  footer
+  footer,
+  hideHeader
 }: {
   question: Question | MockQuestion;
   index: number;
@@ -50,6 +51,8 @@ export function ExamQuestion({
   revealResult?: boolean;
   headerRight?: ReactNode;
   footer?: ReactNode;
+  /** Hide the paper-strip header (the page supplies its own title row). */
+  hideHeader?: boolean;
 }) {
   const idPrefix = useId();
   const selected = normalizeAnswer(value);
@@ -86,6 +89,7 @@ export function ExamQuestion({
   return (
     <div className="space-y-4">
       {/* Question header, like the GATE exam paper strip */}
+      {!hideHeader ? (
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 border-b border-border pb-3">
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="font-display text-[16px] font-bold text-foreground">Question No. {index}</h2>
@@ -111,8 +115,9 @@ export function ExamQuestion({
           {headerRight}
         </div>
       </div>
+      ) : null}
 
-      {practice ? (
+      {practice && !hideHeader ? (
         <div className="flex flex-wrap items-center gap-1.5">
           {year ? (
             <Badge tone="brand">
@@ -127,7 +132,7 @@ export function ExamQuestion({
         </div>
       ) : null}
 
-      <p className="text-[11.5px] font-medium text-muted-foreground">{TYPE_HINT[question.type]}</p>
+      {!hideHeader ? <p className="text-[11.5px] font-medium text-muted-foreground">{TYPE_HINT[question.type]}</p> : null}
 
       {/* Original question wording and diagram */}
       <div className="space-y-3">

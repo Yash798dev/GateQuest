@@ -20,12 +20,13 @@ import {
   getQuestionById,
   getRandomQuestion,
   submitAnswer,
-  getFilters
+  getFilters,
+  getPaperProgress
 } from './api/questions';
 import { startPracticeSession, submitPracticeAnswer } from './api/practice';
 import { getCatalog } from './api/catalog';
 import { getBookmarks, addBookmark, updateBookmark, removeBookmark } from './api/bookmarks';
-import { getMistakes, reviseMistake } from './api/mistakes';
+import { getMistakes, reviseMistake, addMistake, removeMistake } from './api/mistakes';
 import { getNotes, createNote, updateNote, deleteNote } from './api/notes';
 import {
   getPlanner,
@@ -101,6 +102,7 @@ app.post('/api/auth/change-password', authenticate, changePassword);
 // ---------------- Catalog & Questions ----------------
 app.get('/api/catalog', getCatalog);
 app.get('/api/questions/filters', getFilters);
+app.get('/api/questions/paper-progress', authenticate, getPaperProgress);
 app.get('/api/questions/random', optionalAuth, getRandomQuestion);
 app.get('/api/questions', optionalAuth, getQuestions);
 app.get('/api/questions/:id', optionalAuth, getQuestionById);
@@ -118,6 +120,8 @@ app.delete('/api/bookmarks/:questionId', authenticate, removeBookmark);
 
 app.get('/api/mistakes', authenticate, getMistakes);
 app.patch('/api/mistakes/:questionId', authenticate, reviseMistake);
+app.post('/api/mistakes', authenticate, addMistake);
+app.delete('/api/mistakes/:questionId', authenticate, removeMistake);
 
 app.get('/api/notes', authenticate, getNotes);
 app.post('/api/notes', authenticate, createNote);

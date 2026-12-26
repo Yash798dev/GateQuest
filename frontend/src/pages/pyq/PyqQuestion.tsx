@@ -1,0 +1,413 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, Eye, Flag, ListChecks, MessageCircleQuestion, RotateCcw, Send } from 'lucide-react';
+import { api, buildQuery, getErrorMessage } from '../../lib/api';
+import type {
+  PracticeAnswerResponse,
+  Question,
+  QuestionDetailResponse,
+  QuestionListResponse,
+  QuestionUserState,
+  StatelessAnswerResponse
+} from '../../lib/types';
+import { toast } from '../../store/toastStore';
+import { useAuthStore } from '../../store/authStore';
+import { Button } from '../../components/ui/Button';
+import { ErrorState, Skeleton } from '../../components/ui/Feedback';
+import { Card } from '../../components/ui/Card';
+import { ExamQuestion } from '../../components/exam/ExamQuestion';
+import { SolutionPanel } from '../../components/QuestionRenderer';
+import { isAnswerEmpty, normalizeAnswer, type AnswerValue } from '../../components/AnswerInput';
+import { cn } from '../../utils/cn';
+import { aimSeconds, countStatuses, mmss, negativeLabel, questionStatus, sortQuestions, STATUS_STYLE } from './shared';
+
+type Reveal = {
+  correctAnswers: string[];
+  acceptedAnswers?: string[];
+  mta?: boolean;
+  verificationStatus?: string[] | string | null;
+  verificationNote?: string | null;
+  explanation?: string | null;
+  whyOthersAreWrong?: Record<string, string>;
+  optionExplanations?: Array<{ optionLabel: string; explanationText: string }>;
+  isCorrect?: boolean;
+  marksObtained?: number;
+  graded: boolean;
+};
+
+const EMPTY_STATE: QuestionUserState = {
+  attempted: false, attempts: 0, correctAttempts: 0, lastIsCorrect: null, lastAttemptAt: null,
+  bookmarked: false, bookmarkCollection: null, bookmarkedAt: null, bookmarkNote: null,
+  inMistakeBook: false, mistakeWrongCount: null, mistakeRevisedAt: null, lastSkipped: false
+};
+
+export function PyqQuestion({ questionId }: { questionId: string }) {
+  const navigate = useNavigate();
+  const fetchMe = useAuthStore((s) => s.fetchMe);
+  const [detail, setDetail] = useState<QuestionDetailResponse | null>(null);
+  const [list, setList] = useState<Question[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  const [answer, setAnswer] = useState<AnswerValue>(null);
+  const [reveal, setReveal] = useState<Reveal | null>(null);
+  const [busy, setBusy] = useState<null | 'check' | 'show' | 'bookmark' | 'mistake'>(null);
+  const [seconds, setSeconds] = useState(0);
+  const started = useRef(Date.now());
+
+  const patchState = useCallback((id: string, patch: Partial<QuestionUserState>) => {
+    setList((prev) => prev.map((q) => (q.id === id ? { ...q, userState: { ...(q.userState ?? EMPTY_STATE), ...patch } } : q)));
+    setDetail((prev) => (prev && prev.id === id ? { ...prev, userState: { ...(prev.userState ?? EMPTY_STATE), ...patch } } : prev));
+  }, []);
+
+  // Load question detail
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    setError(null);
+    setAnswer(null);
+    setReveal(null);
+    started.current = Date.now();
+    setSeconds(0);
+    api
+      .get<QuestionDetailResponse>(`/questions/${questionId}`)
+      .then((d) => !cancelled && setDetail(d))
+      .catch((e) => !cancelled && setError(getErrorMessage(e, 'Could not load this question.')))
+      .finally(() => !cancelled && setLoading(false));
+    return () => {
+      cancelled = true;
+    };
+  }, [questionId]);
+
+  // Load the rest of the paper for the palette (once per paper)
+  const paperKey = detail
+    ? `${detail.session?.paper?.exam?.year}|${detail.session?.paper?.paperCode}|${detail.session?.sessionNumber}`
+    : '';
+  useEffect(() => {
+    if (!detail) return;
+    const year = detail.session?.paper?.exam?.year;
+    if (!year) return;
+    let cancelled = false;
+    api
+      .get<QuestionListResponse>(
+        `/questions${buildQuery({
+          year,
+          paper: detail.session?.paper?.paperCode,
+          session: detail.session?.sessionNumber,
+          limit: 100,
+          offset: 0
+        })}`
+      )
+      .then((d) => !cancelled && setList(sortQuestions(d.questions)))
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [paperKey]);
+
+  useEffect(() => {
+    const t = window.setInterval(() => setSeconds(Math.floor((Date.now() - started.current) / 1000)), 1000);
+    return () => window.clearInterval(t);
+  }, []);
+
+  const year = detail?.session?.paper?.exam?.year;
+  const index = list.findIndex((q) => q.id === questionId);
+  const prev = index > 0 ? list[index - 1] : null;
+  const next = index >= 0 && index < list.length - 1 ? list[index + 1] : null;
+  const counts = useMemo(() => countStatuses(list), [list]);
+  const state = detail?.userState ?? EMPTY_STATE;
+  const locked = Boolean(reveal);
+
+  const go = (q: Question | null) => q && navigate(`/app/pyq?questionId=${q.id}`);
+
+  const checkAnswer = async () => {
+    if (!detail || busy) return;
+    if (isAnswerEmpty(answer)) {
+      toast.info('Pick an answer first', 'Select an option or type a value, then check.');
+      return;
+    }
+    setBusy('check');
+    try {
+      const r = await api.post<PracticeAnswerResponse>('/practice/answer', {
+        questionId: detail.id,
+        answer,
+        timeTakenSeconds: Math.max(1, seconds),
+        practiceMode: 'pyq'
+      });
+      setReveal({ ...r, correctAnswers: r.correctAnswers ?? [], graded: true });
+      patchState(detail.id, {
+        attempted: true,
+        attempts: state.attempts + 1,
+        correctAttempts: state.correctAttempts + (r.isCorrect ? 1 : 0),
+        lastIsCorrect: Boolean(r.isCorrect),
+        lastAttemptAt: new Date().toISOString(),
+        lastSkipped: false,
+        ...(r.isCorrect ? {} : { inMistakeBook: true, mistakeRevisedAt: null })
+      });
+      if (r.xpEarned && r.xpEarned > 0) toast.xp(`+${r.xpEarned} XP`, r.firstSolve ? 'First correct solve.' : undefined);
+      void fetchMe();
+    } catch (e) {
+      toast.error('Could not check your answer', getErrorMessage(e));
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const showAnswer = async () => {
+    if (!detail || busy) return;
+    setBusy('show');
+    try {
+      const r = await api.post<StatelessAnswerResponse>(`/questions/${detail.id}/answer`, { answer: null });
+      setReveal({ ...r, isCorrect: undefined, marksObtained: undefined, graded: false });
+    } catch (e) {
+      toast.error('Could not load the answer', getErrorMessage(e));
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const toggleBookmark = async () => {
+    if (!detail || busy) return;
+    setBusy('bookmark');
+    const on = !state.bookmarked;
+    try {
+      if (on) await api.post('/bookmarks', { questionId: detail.id, collection: 'Saved' });
+      else await api.del(`/bookmarks/${detail.id}`);
+      patchState(detail.id, { bookmarked: on });
+      toast.success(on ? 'Bookmarked' : 'Bookmark removed');
+    } catch (e) {
+      toast.error('Could not update bookmark', getErrorMessage(e));
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const toggleMistake = async () => {
+    if (!detail || busy) return;
+    setBusy('mistake');
+    const on = !state.inMistakeBook;
+    try {
+      if (on) await api.post('/mistakes', { questionId: detail.id });
+      else await api.del(`/mistakes/${detail.id}`);
+      patchState(detail.id, { inMistakeBook: on, mistakeRevisedAt: null });
+      toast.success(on ? 'Added to mistake book' : 'Removed from mistake book', on ? 'Revise it from Notes & Bookmarks.' : undefined);
+    } catch (e) {
+      toast.error('Could not update mistake book', getErrorMessage(e));
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const tryAgain = () => {
+    setReveal(null);
+    setAnswer(null);
+    started.current = Date.now();
+    setSeconds(0);
+  };
+
+  if (error) {
+    return (
+      <Card>
+        <ErrorState message={error} onRetry={() => navigate(0)} />
+      </Card>
+    );
+  }
+
+  const q = detail;
+  const total = list.length || undefined;
+  const aim = q ? aimSeconds(q.marks) : 90;
+  const backHref = year
+    ? `/app/pyq?year=${year}&paper=${encodeURIComponent(q?.session?.paper?.paperCode ?? '')}&session=${q?.session?.sessionNumber ?? ''}`
+    : '/app/pyq';
+
+  return (
+    <div className="space-y-4">
+      <nav className="text-[13px] text-muted-foreground" aria-label="Breadcrumb">
+        <Link to="/app/pyq" className="underline-offset-2 hover:text-foreground hover:underline">Papers</Link>
+        <span className="mx-1.5">›</span>
+        <Link to={backHref} className="underline-offset-2 hover:text-foreground hover:underline">GATE {year ?? '…'}</Link>
+        <span className="mx-1.5">›</span>
+        <span className="text-foreground">Q.{q?.questionNumber ?? '…'}</span>
+      </nav>
+
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="min-w-0 space-y-4">
+          {/* Title row */}
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+                Q.{q?.questionNumber ?? '…'}
+                <span className="ml-2 text-xl font-semibold text-muted-foreground sm:text-2xl">
+                  of {total ?? '…'} · GATE {year ?? ''}
+                </span>
+              </h1>
+              <p className="mt-2 text-[13px] text-muted-foreground">
+                Time on this question <span className="font-mono font-semibold text-foreground">{mmss(seconds)}</span> · aim for about {mmss(aim)}
+              </p>
+            </div>
+            {q ? (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <Chip>{q.marks} mark{q.marks === 1 ? '' : 's'}</Chip>
+                <Chip>{negativeLabel(q)}</Chip>
+                {q.topic?.topicName ? <Chip>{q.topic.topicName}</Chip> : null}
+                <Chip>{q.difficulty}</Chip>
+                <Chip>{q.type}</Chip>
+              </div>
+            ) : null}
+          </div>
+
+          {/* Exam card */}
+          <div className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7">
+            {loading || !q ? (
+              <div className="space-y-3">
+                <Skeleton className="h-5 w-3/4" />
+                <Skeleton className="h-5 w-1/2" />
+                {[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-14 w-full" />)}
+              </div>
+            ) : (
+              <ExamQuestion
+                practice
+                hideHeader
+                question={q}
+                index={q.questionNumber}
+                value={answer}
+                onChange={setAnswer}
+                readOnly={locked}
+                correctAnswers={reveal?.correctAnswers}
+                revealResult={locked}
+              />
+            )}
+          </div>
+
+          <p className="text-[12.5px] text-muted-foreground">
+            Source: GATE {year}{q?.session?.paper?.exam?.departmentName ? `, ${q.session.paper.exam.departmentName}` : ''}. Solution and explanation from the official key dataset.
+          </p>
+
+          {/* Action buttons */}
+          {q ? (
+            <div className="flex flex-wrap items-center gap-2.5">
+              {locked ? (
+                <Button size="lg" variant="outline" onClick={tryAgain} leftIcon={<RotateCcw className="h-4 w-4" />}>Try again</Button>
+              ) : (
+                <Button size="lg" onClick={() => void checkAnswer()} loading={busy === 'check'} leftIcon={<Send className="h-4 w-4" />} data-testid="check-answer">
+                  Check answer
+                </Button>
+              )}
+              <Button size="lg" variant="outline" onClick={() => void showAnswer()} loading={busy === 'show'} disabled={locked} leftIcon={<Eye className="h-4 w-4" />} data-testid="show-answer">
+                Show the answer
+              </Button>
+              <Button
+                size="lg"
+                variant={state.bookmarked ? 'subtle' : 'outline'}
+                onClick={() => void toggleBookmark()}
+                loading={busy === 'bookmark'}
+                leftIcon={state.bookmarked ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
+                aria-pressed={state.bookmarked}
+              >
+                {state.bookmarked ? 'Bookmarked' : 'Bookmark'}
+              </Button>
+              <Button
+                size="lg"
+                variant={state.inMistakeBook ? 'subtle' : 'ghost'}
+                onClick={() => void toggleMistake()}
+                loading={busy === 'mistake'}
+                leftIcon={<Flag className="h-4 w-4" />}
+                aria-pressed={state.inMistakeBook}
+              >
+                {state.inMistakeBook ? 'In mistake book' : 'Add to mistake book'}
+              </Button>
+              <Link to={`/app/tutor?questionId=${q.id}`}>
+                <Button size="lg" variant="ghost" leftIcon={<MessageCircleQuestion className="h-4 w-4" />}>Ask tutor</Button>
+              </Link>
+            </div>
+          ) : null}
+
+          {/* Solution */}
+          {reveal ? (
+            <div className="space-y-2">
+              {reveal.graded ? (
+                <div
+                  className={cn(
+                    'flex items-center gap-2 rounded-xl border px-4 py-3 text-[14px] font-semibold',
+                    reveal.mta || reveal.isCorrect ? 'border-success/40 bg-success/10 text-success' : 'border-destructive/40 bg-destructive/10 text-destructive'
+                  )}
+                >
+                  {reveal.mta ? 'Marks to all — full credit.' : reveal.isCorrect ? 'Correct! Well done.' : 'Not quite — it has been added to your mistake book.'}
+                </div>
+              ) : (
+                <p className="text-[12px] text-muted-foreground">Answer revealed · not counted in your progress.</p>
+              )}
+              <SolutionPanel
+                correctAnswers={reveal.correctAnswers}
+                acceptedAnswers={reveal.acceptedAnswers}
+                mta={reveal.mta}
+                verificationStatus={reveal.verificationStatus}
+                verificationNote={reveal.verificationNote}
+                explanation={reveal.explanation}
+                whyOthersAreWrong={reveal.whyOthersAreWrong}
+                optionExplanations={reveal.optionExplanations}
+                userAnswer={reveal.graded ? normalizeAnswer(answer) : undefined}
+                isCorrect={reveal.graded ? reveal.isCorrect : undefined}
+                marksObtained={reveal.graded ? reveal.marksObtained : undefined}
+              />
+            </div>
+          ) : null}
+
+          {/* Prev / Next */}
+          <div className="flex items-center justify-between border-t border-border pt-4">
+            <Button variant="outline" disabled={!prev} onClick={() => go(prev)} leftIcon={<ArrowLeft className="h-4 w-4" />}>
+              {prev ? `Q.${prev.questionNumber}` : 'Previous'}
+            </Button>
+            <Link to={backHref} className="text-[13px] font-medium text-muted-foreground hover:text-foreground">
+              <ListChecks className="mr-1.5 inline h-4 w-4" /> All questions
+            </Link>
+            <Button variant="outline" disabled={!next} onClick={() => go(next)} rightIcon={<ArrowRight className="h-4 w-4" />}>
+              {next ? `Q.${next.questionNumber}` : 'Next'}
+            </Button>
+          </div>
+        </div>
+
+        {/* Palette */}
+        <aside className="lg:sticky lg:top-20 lg:self-start">
+          <div className="rounded-2xl border border-border bg-card p-5">
+            <h2 className="font-display text-lg font-bold">GATE {year ?? ''}</h2>
+            <p className="mb-4 text-[13px] text-muted-foreground">
+              {counts.right + counts.wrong} of {list.length || '…'} tried · {counts.right} right
+            </p>
+            <div className="grid grid-cols-6 gap-2">
+              {list.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => go(item)}
+                  aria-label={`Go to question ${item.questionNumber}`}
+                  aria-current={item.id === questionId ? 'true' : undefined}
+                  className={cn(
+                    'flex h-10 items-center justify-center rounded-lg border text-[13px] font-bold tabular-nums transition-all',
+                    STATUS_STYLE[questionStatus(item)],
+                    item.id === questionId && 'ring-2 ring-primary ring-offset-2 ring-offset-card'
+                  )}
+                >
+                  {item.questionNumber}
+                </button>
+              ))}
+              {list.length === 0 ? Array.from({ length: 12 }).map((_, i) => <Skeleton key={i} className="h-10 w-full" />) : null}
+            </div>
+            <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-muted-foreground">
+              <li className="flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-sm bg-success" /> Right</li>
+              <li className="flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-sm bg-destructive" /> Wrong</li>
+              <li className="flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-sm bg-secondary ring-1 ring-border" /> Not tried</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}
+
+function Chip({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="rounded-full border border-border bg-secondary/70 px-3 py-1 text-[12px] font-semibold text-foreground">{children}</span>
+  );
+}
+

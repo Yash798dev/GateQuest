@@ -72,3 +72,34 @@ export const reviseMistake = async (req: AuthRequest, res: Response) => {
     return res.status(500).json({ error: 'Failed to update mistake book' });
   }
 };
+
+export const addMistake = async (req: AuthRequest, res: Response) => {
+  try {
+    const userId = req.userId!;
+    const questionId = String(req.body?.questionId ?? '');
+    if (!questionId) return res.status(400).json({ error: 'questionId is required' });
+    const question = await prisma.question.findUnique({ where: { id: questionId }, select: { id: true } });
+    if (!question) return res.status(404).json({ error: 'Question not found' });
+
+    const mistake = await prisma.userMistake.upsert({
+      where: { userId_questionId: { userId, questionId } },
+      update: { revisedAt: null },
+      create: { userId, questionId }
+    });
+    return res.status(201).json({ questionId, wrongCount: mistake.wrongCount, needsRevision: true });
+  } catch (error) {
+    console.error('Error adding mistake:', error);
+    return res.status(500).json({ error: 'Failed to add to mistake book' });
+  }
+};
+
+export const removeMistake = async (req: AuthRequest, res: Response) => {
+  try {
+    const userId = req.userId!;
+    await prisma.userMistake.deleteMany({ where: { userId, questionId: req.params.questionId } });
+    return res.json({ questionId: req.params.questionId, removed: true });
+  } catch (error) {
+    console.error('Error removing mistake:', error);
+    return res.status(500).json({ error: 'Failed to remove from mistake book' });
+  }
+};

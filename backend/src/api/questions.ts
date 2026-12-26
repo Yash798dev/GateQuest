@@ -296,3 +296,32 @@ export const getFilters = async (_req: AuthRequest, res: Response) => {
     return res.status(500).json({ error: 'Failed to fetch filters' });
   }
 };
+
+/** Per-year progress (tried / right / wrong) from the signed-in user's latest attempts. */
+export const getPaperProgress = async (req: AuthRequest, res: Response) => {
+  try {
+    const userId = req.userId!;
+    const latest = await getLatestAttemptsByQuestion(userId);
+    const ids = Array.from(latest.keys());
+    const years: Record<string, { tried: number; right: number; wrong: number }> = {};
+    if (ids.length > 0) {
+      const rows = await prisma.question.findMany({
+        where: { id: { in: ids } },
+        select: { id: true, session: { select: { paper: { select: { exam: { select: { year: true } } } } } } }
+      });
+      for (const row of rows) {
+        const year = row.session?.paper?.exam?.year;
+        if (!year) continue;
+        const attempt = latest.get(row.id)!;
+        const bucket = (years[String(year)] ??= { tried: 0, right: 0, wrong: 0 });
+        bucket.tried += 1;
+        if (attempt.isCorrect) bucket.right += 1;
+        else bucket.wrong += 1;
+      }
+    }
+    return res.json({ years });
+  } catch (error) {
+    console.error('Error fetching paper progress:', error);
+    return res.status(500).json({ error: 'Failed to fetch paper progress' });
+  }
+};
