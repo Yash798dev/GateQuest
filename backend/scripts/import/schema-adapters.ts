@@ -36,12 +36,12 @@ interface SchemaAdapter {
   normalize(json: any): NormalizedQuestion;
 }
 
-// Adapter for 2021-2023 datasets (diagram as string or null)
+// Adapter for 2016-2023 datasets (diagram as string or null)
 class SchemaAdapter2021_2023 implements SchemaAdapter {
   version = '2021-2023';
 
   detect(json: any): boolean {
-    return json.year >= 2021 && json.year <= 2023;
+    return json.year <= 2023;
   }
 
   normalize(json: any): NormalizedQuestion {
@@ -71,8 +71,8 @@ class SchemaAdapter2021_2023 implements SchemaAdapter {
   }
 
   private normalizePaperCode(paper: string, year: number): string {
-    // Convert "CS" to "CS-1" for years 2022-2023
-    if (paper === 'CS' && (year === 2022 || year === 2023)) {
+    // Convert "CS" to "CS-1" for single-paper years (2018-2023) to match the existing DB convention
+    if (paper === 'CS' && year >= 2018 && year <= 2023) {
       return 'CS-1';
     }
     return paper;

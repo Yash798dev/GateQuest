@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { NormalizedQuestion } from './schema-adapters';
 
 const questionSchema = z.object({
-  year: z.number().int().min(2021).max(2030),
+  year: z.number().int().min(2000).max(2030),
   department: z.string().length(2),
   paperCode: z.string(),
   session: z.number().int().positive(),
@@ -81,12 +81,7 @@ export function validateAnswers(question: NormalizedQuestion): ValidationResult 
     return { valid: false, error: 'correctAnswers cannot be empty' };
   }
   
-  // For MCQ, should have exactly one answer
-  if (question.type === 'MCQ' && question.correctAnswers.length > 1) {
-    return { valid: false, error: 'MCQ should have exactly one correct answer' };
-  }
-  
-  // Validate answer labels
+  // Validate answer labels (MCQs may carry multiple official keys, e.g. GATE "C or D" keys)
   for (const answer of question.correctAnswers) {
     if (question.type !== 'NAT' && !['A', 'B', 'C', 'D', 'MTA'].includes(answer)) {
       return { valid: false, error: `Invalid answer label: ${answer}` };
