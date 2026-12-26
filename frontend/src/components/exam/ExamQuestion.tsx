@@ -1,7 +1,9 @@
-import { useId } from 'react';
-import { Delete } from 'lucide-react';
-import type { MockQuestion } from '../../lib/types';
+import { useId, type ReactNode } from 'react';
+import { Check, Delete, X } from 'lucide-react';
+import type { MockQuestion, Question } from '../../lib/types';
+import { DIFFICULTY_TONE } from '../../lib/format';
 import { cn } from '../../utils/cn';
+import { Badge } from '../ui/Badge';
 import { MathText, RichText } from '../MathText';
 import { DiagramCard } from '../QuestionRenderer';
 import { normalizeAnswer, type AnswerValue } from '../AnswerInput';
@@ -12,7 +14,7 @@ const TYPE_HINT: Record<string, string> = {
   NAT: 'Enter your numerical answer. No negative marking.'
 };
 
-function negativeMarksLabel(question: MockQuestion): string {
+function negativeMarksLabel(question: Pick<Question, 'type' | 'marks'>): string {
   if (question.type !== 'MCQ') return 'NIL';
   const value = Math.floor((question.marks / 3) * 100) / 100;
   return value.toFixed(2);
@@ -29,19 +31,37 @@ export function ExamQuestion({
   question,
   index,
   value,
-  onChange
+  onChange,
+  practice,
+  readOnly,
+  correctAnswers,
+  revealResult,
+  headerRight,
+  footer
 }: {
-  question: MockQuestion;
+  question: Question | MockQuestion;
   index: number;
   value: AnswerValue;
   onChange: (value: AnswerValue) => void;
+  /** Practice mode: adds source (year/paper/topic/difficulty) chips and result colouring. */
+  practice?: boolean;
+  readOnly?: boolean;
+  correctAnswers?: string[];
+  revealResult?: boolean;
+  headerRight?: ReactNode;
+  footer?: ReactNode;
 }) {
   const idPrefix = useId();
   const selected = normalizeAnswer(value);
   const options = question.options ?? [];
   const negative = negativeMarksLabel(question);
+  const correct = new Set((correctAnswers ?? []).map((a) => a.trim().toUpperCase()));
+  const year = question.session?.paper?.exam?.year;
+  const paperCode = question.session?.paper?.paperCode;
+  const sessionNumber = question.session?.sessionNumber;
 
   const onNatKey = (key: (typeof KEYPAD_KEYS)[number]) => {
+    if (readOnly) return;
     const current = selected[0] ?? '';
     if (key === 'back') {
       onChange(current.slice(0, -1));
@@ -88,8 +108,24 @@ export function ExamQuestion({
               {negative === 'NIL' ? 'NIL' : `−${negative}`}
             </strong>
           </span>
+          {headerRight}
         </div>
       </div>
+
+      {practice ? (
+        <div className="flex flex-wrap items-center gap-1.5">
+          {year ? (
+            <Badge tone="brand">
+              GATE {year}
+              {paperCode ? ` · ${paperCode}` : ''}
+              {sessionNumber ? ` · Session ${sessionNumber}` : ''}
+            </Badge>
+          ) : null}
+          {question.subject?.subjectName ? <Badge tone="info">{question.subject.subjectName}</Badge> : null}
+          {question.topic?.topicName ? <Badge tone="neutral">{question.topic.topicName}</Badge> : null}
+          <Badge tone={DIFFICULTY_TONE[question.difficulty] ?? 'neutral'}>{question.difficulty}</Badge>
+        </div>
+      ) : null}
 
       <p className="text-[11.5px] font-medium text-muted-foreground">{TYPE_HINT[question.type]}</p>
 
@@ -113,11 +149,19 @@ export function ExamQuestion({
             spellCheck={false}
             value={selected[0] ?? ''}
             onChange={(e) => onChange(e.target.value)}
+            disabled={readOnly}
             placeholder="Enter a number, e.g. 11 or -7.75"
-            className="input-base font-mono text-lg font-semibold"
+            className={cn(
+              'input-base font-mono text-lg font-semibold',
+              revealResult && correct.size > 0
+                ? correct.has((selected[0] ?? '').trim().toUpperCase())
+                  ? 'border-success/60'
+                  : 'border-destructive/60'
+                : ''
+            )}
             data-testid="nat-input"
           />
-          <div className="grid w-[210px] grid-cols-3 gap-1.5" role="group" aria-label="Numeric keypad">
+          <div className={cn('grid w-[210px] grid-cols-3 gap-1.5', readOnly && 'pointer-events-none opacity-50')} role="group" aria-label="Numeric keypad">
             {KEYPAD_KEYS.map((key) => (
               <button
                 key={key}
@@ -152,13 +196,18 @@ export function ExamQuestion({
           {options.map((option) => {
             const label = option.optionLabel;
             const active = selected.includes(label);
+            const isCorrect = correct.has(label.toUpperCase());
+            const showCorrect = Boolean(revealResult && isCorrect);
+            const showWrong = Boolean(revealResult && active && !isCorrect);
             return (
               <button
                 key={label}
                 type="button"
                 role={question.type === 'MCQ' ? 'radio' : 'checkbox'}
                 aria-checked={active}
+                disabled={readOnly}
                 onClick={() => {
+                  if (readOnly) return;
                   if (question.type === 'MCQ') {
                     onChange(label);
                     return;
@@ -170,7 +219,10 @@ export function ExamQuestion({
                   'flex w-full items-start gap-3 rounded-xl border-2 px-3.5 py-3 text-left transition-colors',
                   active
                     ? 'border-primary bg-primary/10'
-                    : 'border-border bg-card hover:border-primary/50 hover:bg-secondary/40'
+                    : 'border-border bg-card hover:border-primary/50 hover:bg-secondary/40',
+                  showCorrect && 'border-success/70 bg-success/10',
+                  showWrong && 'border-destructive/70 bg-destructive/10',
+                  readOnly && 'cursor-default hover:border-border hover:bg-card'
                 )}
               >
                 <span
@@ -179,7 +231,9 @@ export function ExamQuestion({
                     question.type === 'MCQ' ? 'rounded-full' : 'rounded-md',
                     active
                       ? 'border-primary bg-primary text-primary-foreground'
-                      : 'border-border bg-card text-muted-foreground'
+                      : 'border-border bg-card text-muted-foreground',
+                    showCorrect && 'border-success bg-success text-white',
+                    showWrong && 'border-destructive bg-destructive text-white'
                   )}
                 >
                   {label}
@@ -187,11 +241,18 @@ export function ExamQuestion({
                 <span className="min-w-0 flex-1 whitespace-pre-wrap break-words pt-0.5 text-[15px] leading-7 text-foreground">
                   <MathText text={option.optionText} />
                 </span>
+                {showCorrect ? (
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-success" aria-label="Correct option" />
+                ) : showWrong ? (
+                  <X className="mt-1 h-4 w-4 shrink-0 text-destructive" aria-label="Incorrect option" />
+                ) : null}
               </button>
             );
           })}
         </div>
       )}
+
+      {footer}
     </div>
   );
 }

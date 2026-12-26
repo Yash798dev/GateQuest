@@ -27,7 +27,9 @@ import { Badge } from '../../components/ui/Badge';
 import { Modal } from '../../components/ui/Modal';
 import { Field, Input, Textarea } from '../../components/ui/Input';
 import { ProgressBar } from '../../components/ui/Progress';
-import { QuestionRenderer, SolutionPanel } from '../../components/QuestionRenderer';
+import { SolutionPanel } from '../../components/QuestionRenderer';
+import { ExamQuestion } from '../../components/exam/ExamQuestion';
+import { BookmarkButton } from '../../components/BookmarkButton';
 import { AchievementModal, LevelUpModal } from '../../components/Celebrations';
 import { EmptyState } from '../../components/ui/Feedback';
 import { isAnswerEmpty, normalizeAnswer, type AnswerValue } from '../../components/AnswerInput';
@@ -37,6 +39,74 @@ type ResultMap = Record<string, PracticeAnswerResponse | { skipped: true; questi
 
 function isSkipped(result: PracticeAnswerResponse | { skipped: true } | undefined): boolean {
   return Boolean(result && 'skipped' in result && result.skipped);
+}
+
+function PracticePalette({
+  questions,
+  results,
+  currentId,
+  onSelect
+}: {
+  questions: Question[];
+  results: ResultMap;
+  currentId: string;
+  onSelect: (index: number) => void;
+}) {
+  const status = (q: Question): 'right' | 'wrong' | 'skipped' | 'new' => {
+    const r = results[q.id];
+    if (!r) return 'new';
+    if (isSkipped(r)) return 'skipped';
+    return (r as PracticeAnswerResponse).isCorrect ? 'right' : 'wrong';
+  };
+  const counts = { right: 0, wrong: 0, skipped: 0, new: 0 };
+  questions.forEach((q) => {
+    counts[status(q)] += 1;
+  });
+  const STYLE = {
+    right: 'border-success/60 bg-success/15 text-success',
+    wrong: 'border-destructive/60 bg-destructive/15 text-destructive',
+    skipped: 'border-warning/50 bg-warning/15 text-warning',
+    new: 'border-border bg-secondary text-muted-foreground'
+  } as const;
+  const LEGEND: Array<[keyof typeof STYLE, string]> = [
+    ['right', 'Right'],
+    ['wrong', 'Wrong'],
+    ['skipped', 'Skipped'],
+    ['new', 'Not tried']
+  ];
+  return (
+    <div className="card p-4">
+      <p className="text-[13px] font-bold text-foreground">Question palette</p>
+      <p className="mb-3 text-[11.5px] text-muted-foreground">
+        {questions.length - counts.new} of {questions.length} tried · {counts.right} right
+      </p>
+      <div className="grid max-h-[50vh] grid-cols-6 gap-1.5 overflow-y-auto pr-1">
+        {questions.map((q, i) => (
+          <button
+            key={q.id}
+            type="button"
+            onClick={() => onSelect(i)}
+            aria-label={`Go to question ${i + 1}`}
+            aria-current={q.id === currentId ? 'true' : undefined}
+            className={cn(
+              'flex h-9 items-center justify-center rounded-lg border text-[12px] font-bold tabular-nums transition-all hover:brightness-110',
+              STYLE[status(q)],
+              q.id === currentId && 'ring-2 ring-primary ring-offset-2 ring-offset-card'
+            )}
+          >
+            {i + 1}
+          </button>
+        ))}
+      </div>
+      <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
+        {LEGEND.map(([key, label]) => (
+          <li key={key} className="flex items-center gap-1.5">
+            <span className={cn('h-2.5 w-2.5 rounded-sm border', STYLE[key])} /> {label} {counts[key]}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
 export function PracticeSession({
@@ -69,6 +139,7 @@ export function PracticeSession({
   const [unlocked, setUnlocked] = useState<UnlockedAchievement | null>(null);
   const [xpTotal, setXpTotal] = useState(0);
   const [sessionSeconds, setSessionSeconds] = useState(0);
+  const [questionSeconds, setQuestionSeconds] = useState(0);
 
   const questionStart = useRef<number>(Date.now());
   const sessionStart = useRef<number>(Date.now());
@@ -83,11 +154,13 @@ export function PracticeSession({
 
   useEffect(() => {
     questionStart.current = Date.now();
+    setQuestionSeconds(0);
   }, [index]);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
       setSessionSeconds(Math.floor((Date.now() - sessionStart.current) / 1000));
+      setQuestionSeconds(Math.floor((Date.now() - questionStart.current) / 1000));
     }, 1000);
     return () => window.clearInterval(timer);
   }, []);
@@ -327,7 +400,16 @@ export function PracticeSession({
           </Badge>
         </div>
         <div className="card p-4 sm:p-5">
-          <QuestionRenderer question={reviewQuestion} index={reviewIndex! + 1} readOnly />
+          <ExamQuestion
+            practice
+            readOnly
+            question={reviewQuestion}
+            index={reviewIndex! + 1}
+            value={answers[reviewQuestion.id] ?? null}
+            onChange={() => undefined}
+            correctAnswers={result && !isSkipped(result) ? result.correctAnswers : undefined}
+            revealResult={Boolean(result && !isSkipped(result))}
+          />
           {result && !isSkipped(result) ? (
             <SolutionPanel
               className="mt-4"
@@ -371,7 +453,8 @@ export function PracticeSession({
   const progressPercent = (completedCount / questions.length) * 100;
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-4">
+    <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_290px]">
+     <div className="min-w-0 space-y-4">
       {/* Session header */}
       <div className="card sticky top-[68px] z-20 p-3.5 backdrop-blur">
         <div className="flex items-center justify-between gap-3">
@@ -403,17 +486,22 @@ export function PracticeSession({
       </div>
 
       <div className="card p-4 sm:p-5">
-        <QuestionRenderer
+        <p className="mb-3 text-[11.5px] text-muted-foreground">
+          Time on this question <span className="font-mono font-semibold text-foreground">{formatClock(questionSeconds)}</span> · aim for about{' '}
+          {formatClock(question.marks >= 2 ? 180 : 90)}
+        </p>
+        <ExamQuestion
+          practice
           question={question}
           index={index + 1}
           value={currentAnswer}
           onChange={(value) => setAnswers((prev) => ({ ...prev, [question.id]: value }))}
           readOnly={answered}
           correctAnswers={currentResult && !isSkipped(currentResult) ? (currentResult as PracticeAnswerResponse).correctAnswers : undefined}
-          revealResult={answered}
-          showBookmark
+          revealResult={answered && !isSkipped(currentResult)}
+          headerRight={<BookmarkButton questionId={question.id} initialState={question.userState} size="sm" />}
           footer={
-            answered ? (
+            answered && !isSkipped(currentResult) ? (
               <div className="mt-4 space-y-3">
                 <SolutionPanel
                   correctAnswers={(currentResult as PracticeAnswerResponse)?.correctAnswers}
@@ -476,6 +564,16 @@ export function PracticeSession({
         <span className="inline-flex items-center gap-1.5"><Lightbulb className="h-3.5 w-3.5" /> Answers are graded on the server with the official key.</span>
         <span className="inline-flex items-center gap-1.5"><Target className="h-3.5 w-3.5" /> {formatPercent((completedCount / questions.length) * 100)} complete</span>
       </div>
+
+     </div>
+     <aside className="lg:sticky lg:top-[68px] lg:self-start">
+       <PracticePalette
+         questions={questions}
+         results={results}
+         currentId={question.id}
+         onSelect={(i) => setIndex(i)}
+       />
+     </aside>
 
       <Modal
         open={exitOpen}
