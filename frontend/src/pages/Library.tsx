@@ -5,7 +5,6 @@ import {
   Bookmark,
   Check,
   CheckCircle2,
-  ChevronDown,
   FolderOpen,
   Loader2,
   PenLine,
@@ -14,7 +13,6 @@ import {
   Plus,
   RotateCcw,
   Search,
-  StickyNote,
   Trash2,
   X
 } from 'lucide-react';
@@ -26,19 +24,19 @@ import type {
   MistakeItem,
   MistakesResponse,
   NoteItem,
+  PracticeStartResponse,
   Question
 } from '../lib/types';
 import { formatDateTime, relativeTime } from '../lib/format';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Card, CardBody, CardHeader } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
-import { Badge } from '../components/ui/Badge';
 import { Field, Input, Select, Textarea } from '../components/ui/Input';
 import { Modal } from '../components/ui/Modal';
 import { Tabs } from '../components/ui/Tabs';
 import { EmptyState, ErrorState, PageSkeleton } from '../components/ui/Feedback';
-import { QuestionRenderer } from '../components/QuestionRenderer';
 import { MathText } from '../components/MathText';
+import { PracticeSession } from './practice/PracticeSession';
 import { toast } from '../store/toastStore';
 import { cn } from '../utils/cn';
 
@@ -50,11 +48,94 @@ function excerpt(text: string, max = 170): string {
   return clean.length > max ? `${clean.slice(0, max)}…` : clean;
 }
 
-function questionContext(question: Question): string {
-  const year = question.session?.paper?.exam?.year;
-  const paper = question.session?.paper?.paperCode;
-  const parts = [year ? String(year) : null, paper ?? null, `Q${question.questionNumber}`, question.type, `${question.marks} mark${question.marks === 1 ? '' : 's'}`];
-  return parts.filter(Boolean).join(' · ');
+interface TileItem {
+  id: string;
+  question: Question;
+  note?: string | null;
+  wrongCount?: number;
+  revised?: boolean;
+}
+
+/** MetPYQ-style grid of "2004 Q.31" tiles; each opens the exam-style question page. */
+function TilePanel({
+  title,
+  subtitle,
+  items,
+  emptyTitle,
+  emptyText,
+  onPractise,
+  practising,
+  filters
+}: {
+  title: string;
+  subtitle: string;
+  items: TileItem[];
+  emptyTitle: string;
+  emptyText: string;
+  onPractise: () => void;
+  practising: boolean;
+  filters?: React.ReactNode;
+}) {
+  const sorted = [...items].sort(
+    (a, b) =>
+      (a.question.session?.paper?.exam?.year ?? 0) - (b.question.session?.paper?.exam?.year ?? 0) ||
+      a.question.questionNumber - b.question.questionNumber
+  );
+  return (
+    <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+      <h2 className="font-display text-xl font-bold">{title}</h2>
+      <p className="mt-1 text-[13px] text-muted-foreground">{subtitle}</p>
+      {filters ? <div className="mt-3">{filters}</div> : null}
+
+      {sorted.length === 0 ? (
+        <EmptyState
+          icon={<Bookmark className="h-6 w-6" />}
+          title={emptyTitle}
+          description={emptyText}
+          action={<Link to="/app/pyq"><Button size="sm">Browse previous-year questions</Button></Link>}
+        />
+      ) : (
+        <>
+          <div className="mt-4 grid grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8">
+            {sorted.map((item) => {
+              const q = item.question;
+              const year = q.session?.paper?.exam?.year;
+              return (
+                <Link
+                  key={item.id}
+                  to={`/app/pyq?questionId=${item.id}`}
+                  title={[q.subject?.subjectName, q.topic?.topicName, item.note].filter(Boolean).join(' · ')}
+                  className={cn(
+                    'relative rounded-xl border bg-surface/50 px-3 py-2.5 transition-all hover:-translate-y-0.5 hover:border-primary/60 hover:bg-secondary/60',
+                    item.revised ? 'border-success/40' : 'border-border'
+                  )}
+                >
+                  <span className="block font-display text-[15px] font-bold leading-tight text-foreground">{year ?? '—'}</span>
+                  <span className="mt-0.5 flex items-center gap-1.5 text-[14px] font-bold leading-tight text-foreground">
+                    Q.{q.questionNumber}
+                    {q.type !== 'MCQ' ? (
+                      <span className="rounded bg-secondary px-1 py-px text-[8.5px] font-bold uppercase text-muted-foreground">{q.type}</span>
+                    ) : null}
+                  </span>
+                  {item.wrongCount && item.wrongCount > 1 ? (
+                    <span className="absolute right-1.5 top-1.5 rounded-full bg-destructive/15 px-1.5 text-[9px] font-bold text-destructive">
+                      ×{item.wrongCount}
+                    </span>
+                  ) : null}
+                  {item.revised ? <Check className="absolute right-1.5 top-1.5 h-3 w-3 text-success" /> : null}
+                </Link>
+              );
+            })}
+          </div>
+          <div className="mt-5">
+            <Button variant="outline" size="lg" loading={practising} onClick={onPractise} leftIcon={<Play className="h-4 w-4" />}>
+              Practise these
+            </Button>
+          </div>
+        </>
+      )}
+    </div>
+  );
 }
 
 interface NoteDraft {
@@ -63,12 +144,6 @@ interface NoteDraft {
   content: string;
   subjectCode: string;
   questionId: string | null;
-}
-
-interface BookmarkDraft {
-  questionId: string;
-  notes: string;
-  collection: string;
 }
 
 export default function Library() {
@@ -88,20 +163,36 @@ export default function Library() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const [expanded, setExpanded] = useState<string | null>(null);
   const [collectionFilter, setCollectionFilter] = useState('all');
   const [mistakeFilter, setMistakeFilter] = useState<MistakeFilter>('all');
 
-  const [bookmarkDraft, setBookmarkDraft] = useState<BookmarkDraft | null>(null);
-  const [savingBookmark, setSavingBookmark] = useState(false);
-  const [busyBookmarkId, setBusyBookmarkId] = useState<string | null>(null);
 
   const [noteDraft, setNoteDraft] = useState<NoteDraft | null>(null);
   const [savingNote, setSavingNote] = useState(false);
   const [busyNoteId, setBusyNoteId] = useState<string | null>(null);
   const [noteToDelete, setNoteToDelete] = useState<NoteItem | null>(null);
 
-  const [busyMistakeId, setBusyMistakeId] = useState<string | null>(null);
+  const [starting, setStarting] = useState<string | null>(null);
+  const [session, setSession] = useState<PracticeStartResponse | null>(null);
+
+  const practise = async (revisionType: 'incorrect' | 'bookmarked') => {
+    setStarting(revisionType);
+    try {
+      const data = await api.post<PracticeStartResponse>('/practice/start', {
+        mode: 'revision',
+        filters: { revisionType, count: 65 }
+      });
+      if (data.questions.length === 0) {
+        toast.info('Nothing to practise yet', data.reason ?? undefined);
+        return;
+      }
+      setSession(data);
+    } catch (err) {
+      toast.error('Could not start practice', getErrorMessage(err));
+    } finally {
+      setStarting(null);
+    }
+  };
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -217,51 +308,6 @@ export default function Library() {
     return (catalog?.subjects ?? []).map((s) => ({ code: s.subjectCode, name: s.subjectName })).sort((a, b) => a.name.localeCompare(b.name));
   }, [bookmarks, catalog, mistakes, tab]);
 
-  const openBookmarkEdit = (item: BookmarkItem) => {
-    setBookmarkDraft({ questionId: item.questionId, notes: item.notes ?? '', collection: item.collection });
-  };
-
-  const saveBookmark = async () => {
-    if (!bookmarkDraft) return;
-    setSavingBookmark(true);
-    try {
-      await api.put(`/bookmarks/${bookmarkDraft.questionId}`, {
-        notes: bookmarkDraft.notes.trim() || null,
-        collection: bookmarkDraft.collection.trim() || 'Saved'
-      });
-      setBookmarks((prev) =>
-        prev.map((item) =>
-          item.questionId === bookmarkDraft.questionId
-            ? { ...item, notes: bookmarkDraft.notes.trim() || null, collection: bookmarkDraft.collection.trim() || 'Saved' }
-            : item
-        )
-      );
-      const nextCollections = Array.from(
-        new Set(bookmarks.map((b) => (b.questionId === bookmarkDraft.questionId ? bookmarkDraft.collection.trim() || 'Saved' : b.collection)))
-      ).sort((a, b) => a.localeCompare(b));
-      setCollections(nextCollections.includes('Saved') ? nextCollections : ['Saved', ...nextCollections]);
-      setBookmarkDraft(null);
-      toast.success('Bookmark updated');
-    } catch (err) {
-      toast.error('Could not update the bookmark', getErrorMessage(err));
-    } finally {
-      setSavingBookmark(false);
-    }
-  };
-
-  const removeBookmark = async (item: BookmarkItem) => {
-    setBusyBookmarkId(item.id);
-    try {
-      await api.del(`/bookmarks/${item.questionId}`);
-      setBookmarks((prev) => prev.filter((b) => b.id !== item.id));
-      toast.success('Bookmark removed', 'The question stays in your attempt history.');
-    } catch (err) {
-      toast.error('Could not remove the bookmark', getErrorMessage(err));
-    } finally {
-      setBusyBookmarkId(null);
-    }
-  };
-
   const openNewNote = () => {
     setNoteDraft({
       id: null,
@@ -332,31 +378,23 @@ export default function Library() {
     }
   };
 
-  const toggleMistake = async (item: MistakeItem) => {
-    setBusyMistakeId(item.questionId);
-    try {
-      const result = await api.patch<{ questionId: string; revisedAt: string | null; needsRevision: boolean }>(
-        `/mistakes/${item.questionId}`,
-        { revised: item.needsRevision }
-      );
-      setMistakes((prev) =>
-        prev.map((m) =>
-          m.questionId === item.questionId
-            ? { ...m, revisedAt: result.revisedAt, needsRevision: result.needsRevision }
-            : m
-        )
-      );
-      setMistakeCounts((prev) => {
-        const delta = item.needsRevision ? -1 : 1;
-        return { ...prev, needsRevision: Math.max(0, prev.needsRevision + delta), revised: Math.max(0, prev.revised - delta) };
-      });
-      toast.success(result.needsRevision ? 'Marked as needing revision' : 'Marked as revised');
-    } catch (err) {
-      toast.error('Could not update the mistake book', getErrorMessage(err));
-    } finally {
-      setBusyMistakeId(null);
-    }
-  };
+  if (session) {
+    return (
+      <PracticeSession
+        questions={session.questions}
+        sessionId={session.sessionId}
+        mode={session.mode}
+        onExit={() => {
+          setSession(null);
+          void load();
+        }}
+        onRestart={() => {
+          setSession(null);
+          void load();
+        }}
+      />
+    );
+  }
 
   if (loading) return <PageSkeleton />;
 
@@ -393,7 +431,6 @@ export default function Library() {
           value={tab}
           onChange={(value) => {
             setTab(value);
-            setExpanded(null);
             setQuery('');
           }}
           tabs={[
@@ -446,104 +483,19 @@ export default function Library() {
       </div>
 
       {tab === 'bookmarks' ? (
-        <Card>
-          <CardHeader
-            title="Saved questions"
-            description={`${filteredBookmarks.length} of ${bookmarks.length} shown`}
-            icon={<Bookmark className="h-4 w-4" />}
-          />
-          <CardBody className="pt-2">
-            {filteredBookmarks.length === 0 ? (
-              <EmptyState
-                icon={<Bookmark className="h-6 w-6" />}
-                title={bookmarks.length === 0 ? 'No bookmarks yet' : 'No bookmarks match this filter'}
-                description={
-                  bookmarks.length === 0
-                    ? 'Use the bookmark button on any question to keep it here, with an optional note and collection.'
-                    : 'Try another collection, subject or search term.'
-                }
-                action={
-                  bookmarks.length === 0 ? (
-                    <Link to="/app/pyq"><Button size="sm">Browse PYQs</Button></Link>
-                  ) : (
-                    <Button size="sm" variant="outline" onClick={() => { setCollectionFilter('all'); setSubjectFilter(''); setQuery(''); }}>Clear filters</Button>
-                  )
-                }
-              />
-            ) : (
-              <ul className="divide-y divide-border">
-                {filteredBookmarks.map((item) => {
-                  const isOpen = expanded === item.id;
-                  return (
-                    <li key={item.id} className="py-3">
-                      <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <Badge tone="brand">{item.collection}</Badge>
-                            <span className="text-[10.5px] text-muted-foreground">{questionContext(item.question)}</span>
-                            <span className="text-[10px] text-muted-foreground/70">saved {relativeTime(item.bookmarkedAt)}</span>
-                          </div>
-                          <button
-                            onClick={() => setExpanded(isOpen ? null : item.id)}
-                            className="mt-1 block w-full text-left"
-                          >
-                            <p className="line-clamp-2 text-[12.5px] leading-5 text-foreground">
-                              <span className="font-semibold">Q{item.question.questionNumber}.</span>{' '}
-                              {excerpt(item.question.questionText, 220)}
-                            </p>
-                            {item.notes ? (
-                              <p className="mt-1 flex items-start gap-1.5 rounded-lg border border-border bg-surface/50 px-2 py-1.5 text-[11px] leading-4 text-muted-foreground">
-                                <StickyNote className="mt-0.5 h-3 w-3 shrink-0" /> {item.notes}
-                              </p>
-                            ) : null}
-                            <p className="mt-1 text-[10px] text-muted-foreground">
-                              {item.question.subject?.subjectName ?? 'Unclassified'}
-                              {item.question.topic ? ` · ${item.question.topic.topicName}` : ''} · click to {isOpen ? 'collapse' : 'open'}
-                            </p>
-                          </button>
-                        </div>
-                        <div className="flex shrink-0 flex-wrap items-center gap-1.5">
-                          <Button size="sm" variant="ghost" onClick={() => openBookmarkEdit(item)} leftIcon={<Pencil className="h-3.5 w-3.5" />}>
-                            Edit
-                          </Button>
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            loading={busyBookmarkId === item.id}
-                            onClick={() => void removeBookmark(item)}
-                            leftIcon={<Trash2 className="h-3.5 w-3.5" />}
-                          >
-                            Remove
-                          </Button>
-                          <ChevronDown className={cn('h-4 w-4 text-muted-foreground transition-transform', isOpen && 'rotate-180')} />
-                        </div>
-                      </div>
-
-                      {isOpen ? (
-                        <div className="mt-3 space-y-3 rounded-xl border border-border bg-card p-3.5">
-                          <QuestionRenderer question={item.question} readOnly showBookmark={false} />
-                          <div className="flex flex-wrap gap-2 border-t border-border pt-3">
-                            <Link to={`/app/pyq?questionId=${item.questionId}`}>
-                              <Button size="sm" variant="outline" rightIcon={<ArrowRight className="h-3.5 w-3.5" />}>Open in PYQ Explorer</Button>
-                            </Link>
-                            {item.question.topic ? (
-                              <Link to={`/app/practice?mode=topic&topic=${encodeURIComponent(item.question.topic.topicCode)}`}>
-                                <Button size="sm" variant="ghost" leftIcon={<Play className="h-3.5 w-3.5" />}>Practise this topic</Button>
-                              </Link>
-                            ) : null}
-                            <Link to={`/app/tutor?questionId=${item.questionId}`}>
-                              <Button size="sm" variant="ghost">Ask the tutor</Button>
-                            </Link>
-                          </div>
-                        </div>
-                      ) : null}
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </CardBody>
-        </Card>
+        <TilePanel
+          title="Bookmarked"
+          subtitle={`${filteredBookmarks.length} of ${bookmarks.length} saved question${bookmarks.length === 1 ? '' : 's'}`}
+          items={filteredBookmarks.map((item) => ({ id: item.questionId, question: item.question, note: item.notes }))}
+          emptyTitle={bookmarks.length === 0 ? 'No bookmarks yet' : 'No bookmarks match this filter'}
+          emptyText={
+            bookmarks.length === 0
+              ? 'Tap Bookmark on any previous-year question to keep it here.'
+              : 'Try another collection, subject or search term.'
+          }
+          onPractise={() => void practise('bookmarked')}
+          practising={starting === 'bookmarked'}
+        />
       ) : null}
 
       {tab === 'notes' ? (
@@ -608,114 +560,48 @@ export default function Library() {
       ) : null}
 
       {tab === 'mistakes' ? (
-        <Card>
-          <CardHeader
-            title="Mistake book"
-            description="Every question you answered incorrectly, ordered by revision status"
-            icon={<RotateCcw className="h-4 w-4" />}
-            action={
-              <div className="flex items-center gap-1">
-                {(
-                  [
-                    { value: 'all' as MistakeFilter, label: 'All', count: mistakes.length },
-                    { value: 'needs' as MistakeFilter, label: 'Needs revision', count: mistakeCounts.needsRevision },
-                    { value: 'revised' as MistakeFilter, label: 'Revised', count: mistakeCounts.revised }
-                  ]
-                ).map((option) => (
-                  <button
-                    key={option.value}
-                    onClick={() => setMistakeFilter(option.value)}
-                    className={cn(
-                      'rounded-lg border px-2 py-1 text-[10.5px] font-medium transition-colors',
-                      mistakeFilter === option.value
-                        ? 'border-primary/50 bg-primary/10 text-brand dark:text-primary'
-                        : 'border-border text-muted-foreground hover:text-foreground'
-                    )}
-                  >
-                    {option.label} ({option.count})
-                  </button>
-                ))}
-              </div>
-            }
-          />
-          <CardBody className="pt-2">
-            {filteredMistakes.length === 0 ? (
-              <EmptyState
-                icon={<RotateCcw className="h-6 w-6" />}
-                title={mistakes.length === 0 ? 'Your mistake book is empty' : 'No mistakes match this filter'}
-                description={
-                  mistakes.length === 0
-                    ? 'Questions you answer incorrectly are added here automatically, so you can revisit them deliberately.'
-                    : 'Try another status, subject or search term.'
-                }
-                action={mistakes.length === 0 ? <Link to="/app/practice"><Button size="sm">Start practising</Button></Link> : undefined}
-              />
-            ) : (
-              <ul className="divide-y divide-border">
-                {filteredMistakes.map((item) => {
-                  const isOpen = expanded === item.questionId;
-                  return (
-                    <li key={item.questionId} className="py-3">
-                      <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <Badge tone={item.needsRevision ? 'warning' : 'success'}>
-                              {item.needsRevision ? 'Needs revision' : 'Revised'}
-                            </Badge>
-                            <Badge tone="danger">{item.wrongCount}× wrong</Badge>
-                            <span className="text-[10.5px] text-muted-foreground">{questionContext(item.question)}</span>
-                          </div>
-                          <button onClick={() => setExpanded(isOpen ? null : item.questionId)} className="mt-1 block w-full text-left">
-                            <p className="line-clamp-2 text-[12.5px] leading-5 text-foreground">
-                              <span className="font-semibold">Q{item.question.questionNumber}.</span>{' '}
-                              {excerpt(item.question.questionText, 220)}
-                            </p>
-                            <p className="mt-1 text-[10px] text-muted-foreground">
-                              {item.question.subject?.subjectName ?? 'Unclassified'}
-                              {item.question.topic ? ` · ${item.question.topic.topicName}` : ''} · last wrong {relativeTime(item.lastWrongAt)}
-                              {item.revisedAt ? ` · revised ${relativeTime(item.revisedAt)}` : ''}
-                            </p>
-                          </button>
-                        </div>
-                        <div className="flex shrink-0 flex-wrap items-center gap-1.5">
-                          <Button
-                            size="sm"
-                            variant={item.needsRevision ? 'success' : 'outline'}
-                            loading={busyMistakeId === item.questionId}
-                            onClick={() => void toggleMistake(item)}
-                            leftIcon={item.needsRevision ? <Check className="h-3.5 w-3.5" /> : <RotateCcw className="h-3.5 w-3.5" />}
-                          >
-                            {item.needsRevision ? 'Mark revised' : 'Reopen'}
-                          </Button>
-                          <ChevronDown className={cn('h-4 w-4 text-muted-foreground transition-transform', isOpen && 'rotate-180')} />
-                        </div>
-                      </div>
-
-                      {isOpen ? (
-                        <div className="mt-3 space-y-3 rounded-xl border border-border bg-card p-3.5">
-                          <QuestionRenderer question={item.question} readOnly showBookmark={false} />
-                          <div className="flex flex-wrap gap-2 border-t border-border pt-3">
-                            <Link to={`/app/pyq?questionId=${item.questionId}`}>
-                              <Button size="sm" variant="outline" rightIcon={<ArrowRight className="h-3.5 w-3.5" />}>See official key</Button>
-                            </Link>
-                            {item.question.topic ? (
-                              <Link to={`/app/practice?mode=topic&topic=${encodeURIComponent(item.question.topic.topicCode)}`}>
-                                <Button size="sm" variant="ghost" leftIcon={<Play className="h-3.5 w-3.5" />}>Practise this topic</Button>
-                              </Link>
-                            ) : null}
-                            <Link to={`/app/tutor?questionId=${item.questionId}`}>
-                              <Button size="sm" variant="ghost">Ask the tutor</Button>
-                            </Link>
-                          </div>
-                        </div>
-                      ) : null}
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </CardBody>
-        </Card>
+        <TilePanel
+          title="Got wrong"
+          subtitle={`${filteredMistakes.length} question${filteredMistakes.length === 1 ? '' : 's'} to revisit`}
+          items={filteredMistakes.map((item) => ({
+            id: item.questionId,
+            question: item.question,
+            wrongCount: item.wrongCount,
+            revised: !item.needsRevision
+          }))}
+          emptyTitle={mistakes.length === 0 ? 'Your mistake book is empty' : 'No mistakes match this filter'}
+          emptyText={
+            mistakes.length === 0
+              ? 'Questions you answer wrongly are added here automatically. You can also tap “Add to mistake book” on any question.'
+              : 'Try another status, subject or search term.'
+          }
+          onPractise={() => void practise('incorrect')}
+          practising={starting === 'incorrect'}
+          filters={
+            <div className="flex flex-wrap gap-1.5">
+              {(
+                [
+                  { value: 'all' as MistakeFilter, label: 'All', count: mistakes.length },
+                  { value: 'needs' as MistakeFilter, label: 'Needs revision', count: mistakeCounts.needsRevision },
+                  { value: 'revised' as MistakeFilter, label: 'Revised', count: mistakeCounts.revised }
+                ]
+              ).map((option) => (
+                <button
+                  key={option.value}
+                  onClick={() => setMistakeFilter(option.value)}
+                  className={cn(
+                    'rounded-full border px-3 py-1 text-[12px] font-medium transition-colors',
+                    mistakeFilter === option.value
+                      ? 'border-primary bg-primary text-primary-foreground'
+                      : 'border-border text-muted-foreground hover:text-foreground'
+                  )}
+                >
+                  {option.label} ({option.count})
+                </button>
+              ))}
+            </div>
+          }
+        />
       ) : null}
 
       <div className="card flex items-start gap-2.5 p-4">
@@ -725,52 +611,6 @@ export default function Library() {
           a graded attempt is incorrect — nothing here is seeded or simulated.
         </p>
       </div>
-
-      {/* Bookmark edit modal */}
-      <Modal
-        open={Boolean(bookmarkDraft)}
-        onClose={() => setBookmarkDraft(null)}
-        title="Edit bookmark"
-        description="Change the collection or add a short note for yourself."
-        footer={
-          <div className="flex justify-end gap-2">
-            <Button variant="outline" onClick={() => setBookmarkDraft(null)}>Cancel</Button>
-            <Button loading={savingBookmark} onClick={() => void saveBookmark()} leftIcon={<Check className="h-4 w-4" />}>Save bookmark</Button>
-          </div>
-        }
-      >
-        {bookmarkDraft ? (
-          <div className="space-y-3">
-            <Field label="Collection">
-              <Input
-                value={bookmarkDraft.collection}
-                onChange={(e) => setBookmarkDraft((d) => (d ? { ...d, collection: e.target.value } : d))}
-                placeholder="e.g. Revision, Tricky, Formulas"
-                maxLength={40}
-              />
-            </Field>
-            <Field label="Note" hint="Optional. Shown with the saved question.">
-              <Textarea
-                value={bookmarkDraft.notes}
-                onChange={(e) => setBookmarkDraft((d) => (d ? { ...d, notes: e.target.value } : d))}
-                placeholder="Why did you save this question?"
-                maxLength={5000}
-              />
-            </Field>
-            <div className="flex flex-wrap gap-1.5">
-              {collections.slice(0, 8).map((collection) => (
-                <button
-                  key={collection}
-                  onClick={() => setBookmarkDraft((d) => (d ? { ...d, collection } : d))}
-                  className="rounded-full border border-border px-2 py-0.5 text-[10.5px] text-muted-foreground hover:border-primary/40 hover:text-foreground"
-                >
-                  {collection}
-                </button>
-              ))}
-            </div>
-          </div>
-        ) : null}
-      </Modal>
 
       {/* Note editor modal */}
       <Modal
