@@ -19,6 +19,8 @@ import { ExamQuestion } from '../../components/exam/ExamQuestion';
 import { SolutionPanel } from '../../components/QuestionRenderer';
 import { isAnswerEmpty, normalizeAnswer, type AnswerValue } from '../../components/AnswerInput';
 import { cn } from '../../utils/cn';
+import { motion } from 'framer-motion';
+import { pickQuote, RIGHT_QUOTES, WRONG_QUOTES } from './quotes';
 import { aimSeconds, countStatuses, mmss, negativeLabel, questionStatus, sortQuestions, STATUS_STYLE } from './shared';
 
 type Reveal = {
@@ -327,14 +329,42 @@ export function PyqQuestion({ questionId }: { questionId: string }) {
           {reveal ? (
             <div className="space-y-2">
               {reveal.graded ? (
-                <div
-                  className={cn(
-                    'flex items-center gap-2 rounded-xl border px-4 py-3 text-[14px] font-semibold',
-                    reveal.mta || reveal.isCorrect ? 'border-success/40 bg-success/10 text-success' : 'border-destructive/40 bg-destructive/10 text-destructive'
-                  )}
-                >
-                  {reveal.mta ? 'Marks to all — full credit.' : reveal.isCorrect ? 'Correct! Well done.' : 'Not quite — it has been added to your mistake book.'}
-                </div>
+                (() => {
+                  const win = Boolean(reveal.mta || reveal.isCorrect);
+                  const quote = pickQuote(win ? RIGHT_QUOTES : WRONG_QUOTES, `${questionId}${state.attempts}`);
+                  return (
+                    <motion.div
+                      key={`${questionId}-${state.attempts}`}
+                      initial={win ? { opacity: 0, scale: 0.92, y: 12 } : { opacity: 0, x: 0, y: 12 }}
+                      animate={win ? { opacity: 1, scale: 1, y: 0 } : { opacity: 1, y: 0, x: [0, -8, 7, -5, 3, 0] }}
+                      transition={win ? { type: 'spring', stiffness: 320, damping: 18 } : { duration: 0.55 }}
+                      className={cn(
+                        'relative overflow-hidden rounded-xl border px-4 py-3',
+                        win ? 'border-success/40 bg-success/10' : 'border-destructive/40 bg-destructive/10'
+                      )}
+                    >
+                      {win ? <Confetti /> : null}
+                      <motion.p
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 0.25, duration: 0.5 }}
+                        className={cn('text-[15px] font-semibold italic', win ? 'text-success' : 'text-destructive')}
+                      >
+                        {win ? '✓ ' : '✗ '}“{quote.text}”
+                      </motion.p>
+                      {!win ? (
+                        <motion.p
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          transition={{ delay: 0.5 }}
+                          className="mt-0.5 text-[11.5px] text-muted-foreground"
+                        >
+                          Added to your mistake book
+                        </motion.p>
+                      ) : null}
+                    </motion.div>
+                  );
+                })()
               ) : (
                 <p className="text-[12px] text-muted-foreground">Answer revealed · not counted in your progress.</p>
               )}
@@ -401,6 +431,31 @@ export function PyqQuestion({ questionId }: { questionId: string }) {
           </div>
         </aside>
       </div>
+    </div>
+  );
+}
+
+const CONFETTI = ['#22c55e', '#4ade80', '#facc15', '#ffffff', '#86efac'];
+
+/** Small burst of particles rising from the banner on a correct answer. */
+function Confetti() {
+  const pieces = Array.from({ length: 22 }, (_, i) => i);
+  return (
+    <div className="pointer-events-none absolute inset-0" aria-hidden>
+      {pieces.map((i) => {
+        const angle = (i / pieces.length) * Math.PI * 2;
+        const dist = 60 + (i % 5) * 18;
+        return (
+          <motion.span
+            key={i}
+            className="absolute left-6 top-1/2 h-2 w-1.5 rounded-sm"
+            style={{ backgroundColor: CONFETTI[i % CONFETTI.length] }}
+            initial={{ x: 0, y: 0, opacity: 1, rotate: 0, scale: 1 }}
+            animate={{ x: Math.cos(angle) * dist * 2.2, y: Math.sin(angle) * dist - 20, opacity: 0, rotate: 360 + i * 20, scale: 0.6 }}
+            transition={{ duration: 0.9 + (i % 4) * 0.12, ease: 'easeOut' }}
+          />
+        );
+      })}
     </div>
   );
 }

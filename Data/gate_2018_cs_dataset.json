@@ -1,0 +1,1842 @@
+[
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 1,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "\"From where are they bringing their books? _____ bringing _____ books from _____.\"\nThe words that best fill the blanks in the above sentence are",
+    "options": {
+      "A": "Their, they're, there",
+      "B": "They're, their, there",
+      "C": "There, their, they're",
+      "D": "They're, there, there"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Verbal Aptitude - Homophones and Grammar",
+    "explanation": "'They're' (contraction of 'they are') fills the first blank before 'bringing', 'their' (possessive determiner) modifies 'books', and 'there' (adverb of place) completes 'from there'.",
+    "why_others_are_wrong": {
+      "A": "Swaps the possessive 'their' and the contraction 'they're'.",
+      "C": "Uses 'there' as a subject and 'they're' as a location.",
+      "D": "Uses the adverb 'there' instead of the possessive 'their' before 'books'."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 1,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 2,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "\"A _____ investigation can sometimes yield new facts, but typically organized ones are more successful.\"\nThe word that best fills the blank in the above sentence is",
+    "options": {
+      "A": "meandering",
+      "B": "timely",
+      "C": "consistent",
+      "D": "systematic"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Verbal Aptitude - Vocabulary and Sentence Completion",
+    "explanation": "The conjunction 'but' contrasts the blank with 'organized ones'. 'Meandering' (wandering without a fixed course or organization) provides the exact contrast required.",
+    "why_others_are_wrong": {
+      "B": "'Timely' refers to occurring at the right time and does not contrast with 'organized'.",
+      "C": "'Consistent' aligns with rather than contrasts with 'organized'.",
+      "D": "'Systematic' is a synonym of 'organized', contradicting the contrast signaled by 'but'."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 1,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 3,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "The area of a square is d. What is the area of the circle which has the diagonal of the square as its diameter?",
+    "options": {
+      "A": "pi * d",
+      "B": "pi * d^2",
+      "C": "(1/4) * pi * d^2",
+      "D": "(1/2) * pi * d"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Quantitative Aptitude - Geometry and Mensuration",
+    "explanation": "A square of area d has side sqrt(d) and diagonal sqrt(2d). The circle has diameter sqrt(2d), so its radius is r = sqrt(2d)/2. Its area is pi * r^2 = pi * (2d / 4) = (1/2) * pi * d.",
+    "why_others_are_wrong": {
+      "A": "Off by a factor of 2 (uses r^2 = d instead of d/2).",
+      "B": "Dimensionally incorrect (squares the area d).",
+      "C": "Dimensionally incorrect (squares the area d)."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 1,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 4,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "What would be the smallest natural number which when divided either by 20 or by 42 or by 76 leaves a remainder of 7 in each case?",
+    "options": {
+      "A": "3047",
+      "B": "6047",
+      "C": "7987",
+      "D": "63847"
+    },
+    "correct_answer": [
+      "C"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Quantitative Aptitude - Number System and LCM",
+    "explanation": "The smallest such number is LCM(20, 42, 76) + 7. Prime factorizations: 20 = 2^2 * 5, 42 = 2 * 3 * 7, 76 = 2^2 * 19. Thus LCM = 2^2 * 3 * 5 * 7 * 19 = 7980. Adding 7 gives 7987.",
+    "why_others_are_wrong": {
+      "A": "3040 is not divisible by 42.",
+      "B": "6040 is not divisible by 42 or 76.",
+      "D": "63840 = 20 * 42 * 76 is a common multiple, not the least common multiple."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 1,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 5,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "What is the missing number in the following sequence? 2, 12, 60, 240, 720, 1440, _____, 0",
+    "options": {
+      "A": "2880",
+      "B": "1440",
+      "C": "720",
+      "D": "0"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Quantitative Aptitude - Number Series",
+    "explanation": "Each term is obtained by multiplying the previous term by decreasing integers 6, 5, 4, 3, 2, 1, 0: 2*6=12, 12*5=60, 60*4=240, 240*3=720, 720*2=1440, 1440*1=1440, 1440*0=0.",
+    "why_others_are_wrong": {
+      "A": "Multiplies by 2 again instead of 1.",
+      "C": "Divides by 2 instead of multiplying by 1.",
+      "D": "Skips multiplication by 1 and jumps directly to 0."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 1,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 6,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "In appreciation of the social improvements completed in a town, a wealthy philanthropist decided to gift Rs 750 to each male senior citizen in the town and Rs 1000 to each female senior citizen. Altogether, there were 300 senior citizens eligible for this gift. However, only 8/9th of the eligible men and 2/3rd of the eligible women claimed the gift. How much money (in Rupees) did the philanthropist give away in total?",
+    "options": {
+      "A": "1,50,000",
+      "B": "2,00,000",
+      "C": "1,75,000",
+      "D": "1,51,000"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Quantitative Aptitude - Linear Equations",
+    "explanation": "Let M and F be the number of eligible male and female senior citizens, with M + F = 300. Total money gifted = (8/9)*M*750 + (2/3)*F*1000 = (2000/3)*M + (2000/3)*F = (2000/3)*(M + F) = (2000/3)*300 = Rs. 2,00,000.",
+    "why_others_are_wrong": {
+      "A": "Underestimates the exact sum (2000/3)*300 = 2,00,000.",
+      "C": "Does not equal (2000/3)*300.",
+      "D": "Does not equal (2000/3)*300."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 2,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 7,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "If pqr != 0 and p^(-x) = 1/q, q^(-y) = 1/r, r^(-z) = 1/p, what is the value of the product xyz?",
+    "options": {
+      "A": "-1",
+      "B": "1 / (pqr)",
+      "C": "1",
+      "D": "pqr"
+    },
+    "correct_answer": [
+      "C"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Quantitative Aptitude - Exponents and Logarithms",
+    "explanation": "Rewriting the equations: p^x = q, q^y = r, and r^z = p. Substituting sequentially gives p^(xyz) = (p^x)^(yz) = q^(yz) = (q^y)^z = r^z = p = p^1. Assuming p != +-1, xyz = 1.",
+    "why_others_are_wrong": {
+      "A": "Sign error from mishandling the negative exponents p^(-x) = q^(-1) <=> p^x = q.",
+      "B": "Incorrectly expresses xyz in terms of p, q, r.",
+      "D": "Incorrectly expresses xyz in terms of p, q, r."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 2,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 8,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "In a party, 60% of the invited guests are male and 40% are female. If 80% of the invited guests attended the party and if all the invited female guests attended, what would be the ratio of males to females among the attendees in the party?",
+    "options": {
+      "A": "2:3",
+      "B": "1:1",
+      "C": "3:2",
+      "D": "2:1"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Quantitative Aptitude - Percentages and Ratios",
+    "explanation": "Assume 100 guests were invited: 60 male and 40 female. Total attendees = 80. Since all 40 females attended, the number of male attendees = 80 - 40 = 40. Ratio of males to females among attendees = 40 : 40 = 1 : 1.",
+    "why_others_are_wrong": {
+      "A": "Does not match 40 : 40.",
+      "C": "3:2 is the ratio among invited guests, not attendees.",
+      "D": "Does not match 40 : 40."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 2,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 9,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "In the figure below, angle DEC + angle BFC is equal to _____.",
+    "options": {
+      "A": "angle BCD - angle BAD",
+      "B": "angle BAD + angle BCF",
+      "C": "angle BAD + angle BCD",
+      "D": "angle CBA + angle ADC"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Quantitative Aptitude - Euclidean Geometry",
+    "explanation": "In triangle ABE, exterior angle EBC = angle BAD + angle DEC, and in triangle ADF, exterior angle FDC = angle BAD + angle BFC. Better yet, in triangle ABE, angle ABC = 180 - angle BAD - angle DEC; in triangle ADF, angle ADC = 180 - angle BAD - angle BFC. In quadrilateral ABCD, angle BAD + angle ABC + angle BCD + angle ADC = 360. Substituting gives angle BAD + (180 - angle BAD - angle DEC) + angle BCD + (180 - angle BAD - angle BFC) = 360 => angle DEC + angle BFC = angle BCD - angle BAD.",
+    "why_others_are_wrong": {
+      "B": "Does not satisfy the triangle and quadrilateral angle sum identities.",
+      "C": "Adds angle BAD instead of subtracting it.",
+      "D": "Does not equal angle BCD - angle BAD."
+    },
+    "difficulty": "Medium",
+    "diagram": "Quadrilateral ABCD with sides AD and BC extended to meet at E, and sides AB and DC extended to meet at F (source page 2)",
+    "source_page": 2,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 10,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "A six sided unbiased die with four green faces and two red faces is rolled seven times. Which of the following combinations is the most likely outcome of the experiment?",
+    "options": {
+      "A": "Three green faces and four red faces.",
+      "B": "Four green faces and three red faces.",
+      "C": "Five green faces and two red faces.",
+      "D": "Six green faces and one red face."
+    },
+    "correct_answer": [
+      "C"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Quantitative Aptitude - Binomial Distribution",
+    "explanation": "The number of green faces X follows Binomial(n=7, p=4/6=2/3). The mode of Binomial(n, p) is floor((n + 1)*p) = floor(8 * 2/3) = floor(5.33) = 5. Hence 5 green faces and 2 red faces is the most likely outcome.",
+    "why_others_are_wrong": {
+      "A": "P(X=3) = C(7,3)*(2/3)^3*(1/3)^4 = 280/2187, smaller than P(X=5).",
+      "B": "P(X=4) = C(7,4)*(2/3)^4*(1/3)^3 = 560/2187, smaller than P(X=5) = 672/2187.",
+      "D": "P(X=6) = C(7,6)*(2/3)^6*(1/3)^1 = 448/2187, smaller than P(X=5) = 672/2187."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 3,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 1,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Which one of the following is a closed form expression for the generating function of the sequence {a_n}, where a_n = 2n + 3 for all n = 0, 1, 2, ...?",
+    "options": {
+      "A": "3 / (1 - x)^2",
+      "B": "3x / (1 - x)^2",
+      "C": "(2 - x) / (1 - x)^2",
+      "D": "(3 - x) / (1 - x)^2"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "Discrete Mathematics",
+    "topic": "Combinatorics - Generating Functions",
+    "explanation": "G(x) = sum_{n=0}^inf (2n + 3)x^n = 2 * sum_{n=0}^inf n*x^n + 3 * sum_{n=0}^inf x^n = 2x / (1 - x)^2 + 3 / (1 - x) = (2x + 3(1 - x)) / (1 - x)^2 = (3 - x) / (1 - x)^2.",
+    "why_others_are_wrong": {
+      "A": "Generates a_n = 3(n + 1) = 3n + 3.",
+      "B": "Generates a_n = 3n.",
+      "C": "Generates a_n = n + 2."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 4,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 2,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Consider the following C program:\n#include<stdio.h>\nstruct Ournode {\n    char x, y, z;\n};\nint main() {\n    struct Ournode p = {'1', '0', 'a'+2};\n    struct Ournode *q = &p;\n    printf(\"%c, %c\", *((char*)q+1), *((char*)q+2));\n    return 0;\n}\nThe output of this program is:",
+    "options": {
+      "A": "0, c",
+      "B": "0, a+2",
+      "C": "'0', 'a+2'",
+      "D": "'0', 'c'"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Programming and Data Structures",
+    "topic": "C Programming - Structures and Pointer Casting",
+    "explanation": "The struct contains three contiguous char fields: p.x = '1', p.y = '0', and p.z = 'a' + 2 = 'c'. Casting q to char* and adding 1 and 2 accesses p.y and p.z. The %c specifier prints characters without quotes: 0, c.",
+    "why_others_are_wrong": {
+      "B": "'a'+2 evaluates at compile time to ASCII 'c', not the string 'a+2'.",
+      "C": "printf with %c does not print single quotes, and 'a'+2 evaluates to 'c'.",
+      "D": "printf with %c does not print single quotes around characters."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 4,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 3,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "A queue is implemented using a non-circular singly linked list. The queue has a head pointer and a tail pointer, as shown in the figure. Let n denote the number of nodes in the queue. Let enqueue be implemented by inserting a new node at the head, and dequeue be implemented by deletion of a node from the tail. Which one of the following is the time complexity of the most time-efficient implementation of enqueue and dequeue, respectively, for this data structure?",
+    "options": {
+      "A": "Theta(1), Theta(1)",
+      "B": "Theta(1), Theta(n)",
+      "C": "Theta(n), Theta(1)",
+      "D": "Theta(n), Theta(n)"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "Programming and Data Structures",
+    "topic": "Queues and Linked Lists - Time Complexity",
+    "explanation": "Inserting at the head of a singly linked list takes Theta(1) time. Deleting from the tail requires updating the tail pointer to the second-to-last node, which cannot be reached in O(1) without traversing from head, taking Theta(n) time.",
+    "why_others_are_wrong": {
+      "A": "Tail deletion in a singly linked list cannot be done in Theta(1) because there are no backward pointers.",
+      "C": "Reverses the complexities of head insertion and tail deletion.",
+      "D": "Head insertion only takes Theta(1), not Theta(n)."
+    },
+    "difficulty": "Easy",
+    "diagram": "Non-circular singly linked list with head pointing to first node and tail pointing to last node",
+    "source_page": 4,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 4,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Let XOR (+) and XNOR (.) denote the Exclusive OR and Exclusive NOR operations, respectively. Which one of the following is NOT CORRECT?",
+    "options": {
+      "A": "NOT(P XOR Q) = P XNOR Q",
+      "B": "P' XOR Q = P XNOR Q",
+      "C": "P' XOR Q' = P XOR Q",
+      "D": "(P XOR P') XOR Q = (P XNOR P') XNOR Q'"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "Digital Logic",
+    "topic": "Boolean Algebra - XOR and XNOR Identities",
+    "explanation": "In option D, P XOR P' = 1, so LHS = 1 XOR Q = Q'. On the RHS, P XNOR P' = 0, so RHS = 0 XNOR Q' = (Q')' = Q. Since Q' != Q, option D is not correct.",
+    "why_others_are_wrong": {
+      "A": "Correct by definition of XNOR.",
+      "B": "Correct: P' XOR Q = P'Q' + PQ = P XNOR Q.",
+      "C": "Correct: P' XOR Q' = P'Q + PQ' = P XOR Q."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 5,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 5,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Consider the following processor design characteristics: I. Register-to-register arithmetic operations only. II. Fixed-length instruction format. III. Hardwired control unit. Which of the characteristics above are used in the design of a RISC processor?",
+    "options": {
+      "A": "I and II only",
+      "B": "II and III only",
+      "C": "I and III only",
+      "D": "I, II and III"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Processor Architecture - RISC vs CISC",
+    "explanation": "RISC processors use load-store architecture (register-to-register ALU operations only), fixed-length instruction formats for simple decoding and pipelining, and hardwired control units for fast single-cycle control signal generation. All three characteristics apply.",
+    "why_others_are_wrong": {
+      "A": "Omits III (hardwired control unit).",
+      "B": "Omits I (register-to-register arithmetic).",
+      "C": "Omits II (fixed-length instruction format)."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 5,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 6,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Let N be an NFA with n states. Let k be the number of states of a minimal DFA which is equivalent to N. Which one of the following is necessarily true?",
+    "options": {
+      "A": "k >= 2^n",
+      "B": "k >= n",
+      "C": "k <= n^2",
+      "D": "k <= 2^n"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Finite Automata - NFA to DFA Subset Construction",
+    "explanation": "By the subset construction, an equivalent DFA for an n-state NFA has at most 2^n states (one for each subset of NFA states). Minimizing this DFA can only maintain or reduce the number of states, so k <= 2^n is always true.",
+    "why_others_are_wrong": {
+      "A": "k is bounded above by 2^n, not below.",
+      "B": "A minimal DFA can have fewer states than a redundant NFA (e.g., an NFA accepting Sigma* with 5 states has a 1-state minimal DFA).",
+      "C": "There exist n-state NFAs whose minimal equivalent DFA requires 2^n states, which exceeds n^2 for n >= 5."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 5,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 7,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "The set of all recursively enumerable languages is",
+    "options": {
+      "A": "closed under complementation.",
+      "B": "closed under intersection.",
+      "C": "a subset of the set of all recursive languages.",
+      "D": "an uncountable set."
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Computability - Recursively Enumerable Languages",
+    "explanation": "Recursively enumerable (RE) languages are closed under intersection: given TMs M1 and M2 accepting L1 and L2, a TM can simulate both on input w and accept iff both accept.",
+    "why_others_are_wrong": {
+      "A": "RE languages are NOT closed under complementation (a language is recursive iff both it and its complement are RE).",
+      "C": "Recursive languages are a proper subset of RE languages, not vice versa.",
+      "D": "The set of all Turing machines (and hence RE languages) is countably infinite."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 5,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 8,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Which one of the following statements is FALSE?",
+    "options": {
+      "A": "Context-free grammar can be used to specify both lexical and syntax rules.",
+      "B": "Type checking is done before parsing.",
+      "C": "High-level language programs can be translated to different Intermediate Representations.",
+      "D": "Arguments to a function can be passed using the program stack."
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "Compiler Design",
+    "topic": "Phases of Compiler",
+    "explanation": "Type checking is part of semantic analysis, which takes place AFTER (or during, via syntax-directed translation) parsing once the parse tree / AST structure is available, never before parsing.",
+    "why_others_are_wrong": {
+      "A": "True: every regular language is context-free, so CFGs can specify lexical rules as well as syntax rules.",
+      "C": "True: compilers use various IRs such as three-address code, ASTs, SSA, or bytecode.",
+      "D": "True: activation records on the runtime stack are commonly used to pass function arguments."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 5,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 9,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "The following are some events that occur after a device controller issues an interrupt while process L is under execution: (P) The processor pushes the process status of L onto the control stack. (Q) The processor finishes the execution of the current instruction. (R) The processor executes the interrupt service routine. (S) The processor pops the process status of L from the control stack. (T) The processor loads the new PC value based on the interrupt. Which one of the following is the correct order in which the events above occur?",
+    "options": {
+      "A": "QPTRS",
+      "B": "PTRSQ",
+      "C": "TRPQS",
+      "D": "QTPRS"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "I/O Interface - Interrupt Handling Cycle",
+    "explanation": "When an interrupt arrives, the CPU first finishes the current instruction (Q), saves the current process status/PC onto the control stack (P), loads the ISR address into PC (T), executes the ISR (R), and finally restores the saved process status from the stack (S): Q -> P -> T -> R -> S.",
+    "why_others_are_wrong": {
+      "B": "Puts finishing the current instruction at the very end.",
+      "C": "Loads the new PC before saving the current process status or finishing the instruction.",
+      "D": "Overwrites PC (T) before saving L's status/PC (P)."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 6,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 10,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Consider a process executing on an operating system that uses demand paging. The average time for a memory access in the system is M units if the corresponding memory page is available in memory, and D units if the memory access causes a page fault. It has been experimentally measured that the average time taken for a memory access in the process is X units. Which one of the following is the correct expression for the page fault rate experienced by the process?",
+    "options": {
+      "A": "(D - M) / (X - M)",
+      "B": "(X - M) / (D - M)",
+      "C": "(D - X) / (D - M)",
+      "D": "(X - M) / (D - X)"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "Operating System",
+    "topic": "Virtual Memory - Demand Paging and Effective Access Time",
+    "explanation": "Let p be the page fault rate. Then X = (1 - p)*M + p*D = M + p*(D - M). Solving for p gives p = (X - M) / (D - M).",
+    "why_others_are_wrong": {
+      "A": "Reciprocal of the page fault rate (would be >= 1).",
+      "C": "Equals (1 - p), the page hit rate, rather than the page fault rate.",
+      "D": "Equals p / (1 - p), the odds ratio, not the probability p."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 6,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 11,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "In an Entity-Relationship (ER) model, suppose R is a many-to-one relationship from entity set E1 to entity set E2. Assume that E1 and E2 participate totally in R and that the cardinality of E1 is greater than the cardinality of E2. Which one of the following is true about R?",
+    "options": {
+      "A": "Every entity in E1 is associated with exactly one entity in E2.",
+      "B": "Some entity in E1 is associated with more than one entity in E2.",
+      "C": "Every entity in E2 is associated with exactly one entity in E1.",
+      "D": "Every entity in E2 is associated with at most one entity in E1."
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Databases",
+    "topic": "ER Model - Cardinality and Participation Constraints",
+    "explanation": "Because R is many-to-one from E1 to E2, each entity in E1 is associated with at most one entity in E2. Because E1 participates totally in R, each entity in E1 is associated with at least one entity in E2. Combining both means every entity in E1 is associated with exactly one entity in E2.",
+    "why_others_are_wrong": {
+      "B": "Violates the many-to-one constraint from E1 to E2.",
+      "C": "Since |E1| > |E2| and every E1 maps to an E2, by pigeonhole principle at least one entity in E2 must be associated with multiple entities in E1.",
+      "D": "Contradicts |E1| > |E2| with total participation of E1."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 6,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 12,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Consider the tables Book(isbn, bname) and Stock(isbn, copies) and four SQL queries selecting B.isbn, S.copies using: Query 1 (INNER JOIN), Query 2 (LEFT OUTER JOIN), Query 3 (RIGHT OUTER JOIN), Query 4 (FULL OUTER JOIN) on B.isbn = S.isbn. Which one of the queries above is certain to have an output that is a superset of the outputs of the other three queries?",
+    "options": {
+      "A": "Query 1",
+      "B": "Query 2",
+      "C": "Query 3",
+      "D": "Query 4"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "Databases",
+    "topic": "SQL - Inner and Outer Joins",
+    "explanation": "FULL OUTER JOIN retains all matched rows (INNER JOIN), all unmatched rows from the left table (LEFT OUTER JOIN), and all unmatched rows from the right table (RIGHT OUTER JOIN). Thus Query 4's output is always a superset of Queries 1, 2, and 3.",
+    "why_others_are_wrong": {
+      "A": "INNER JOIN is a subset of all outer joins.",
+      "B": "LEFT OUTER JOIN misses unmatched rows from Stock.",
+      "C": "RIGHT OUTER JOIN misses unmatched rows from Book."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 7,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 13,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Match the following fields with their lengths in bits: P. UDP Header's Port Number, Q. Ethernet MAC Address, R. IPv6 Next Header, S. TCP Header's Sequence Number. Lengths: I. 48, II. 8, III. 32, IV. 16.",
+    "options": {
+      "A": "P-III, Q-IV, R-II, S-I",
+      "B": "P-II, Q-I, R-IV, S-III",
+      "C": "P-IV, Q-I, R-II, S-III",
+      "D": "P-IV, Q-I, R-III, S-II"
+    },
+    "correct_answer": [
+      "C"
+    ],
+    "subject": "Computer Networks",
+    "topic": "Protocol Headers - UDP, Ethernet, IPv6, and TCP",
+    "explanation": "UDP Port Number = 16 bits (P-IV), Ethernet MAC Address = 48 bits (Q-I), IPv6 Next Header = 8 bits (R-II), and TCP Sequence Number = 32 bits (S-III).",
+    "why_others_are_wrong": {
+      "A": "Incorrectly matches UDP port (32), MAC (16), and TCP seq (48).",
+      "B": "Swaps UDP port (8) and IPv6 Next Header (16).",
+      "D": "Swaps IPv6 Next Header (32) and TCP Sequence Number (8)."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 7,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 14,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Consider the following statements regarding the slow start phase of the TCP congestion control algorithm. Note that cwnd stands for the TCP congestion window and MSS denotes the Maximum Segment Size: (i) The cwnd increases by 2 MSS on every successful acknowledgment. (ii) The cwnd approximately doubles on every successful acknowledgement. (iii) The cwnd increases by 1 MSS every round trip time. (iv) The cwnd approximately doubles every round trip time. Which one of the following is correct?",
+    "options": {
+      "A": "Only (ii) and (iii) are true",
+      "B": "Only (i) and (iii) are true",
+      "C": "Only (iv) is true",
+      "D": "Only (i) and (iv) are true"
+    },
+    "correct_answer": [
+      "C"
+    ],
+    "subject": "Computer Networks",
+    "topic": "Transport Layer - TCP Congestion Control (Slow Start)",
+    "explanation": "During TCP slow start, cwnd increases by 1 MSS for every new ACK received, which causes cwnd to approximately double every Round Trip Time (RTT). Therefore only (iv) is true.",
+    "why_others_are_wrong": {
+      "A": "(ii) is false (doubles per RTT, not per ACK) and (iii) describes congestion avoidance, not slow start.",
+      "B": "(i) is false (increases by 1 MSS per ACK, not 2 MSS) and (iii) describes congestion avoidance.",
+      "D": "(i) is false."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 8,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 15,
+    "section": "CS",
+    "type": "NAT",
+    "marks": 1,
+    "question": "Two people, P and Q, decide to independently roll two identical dice, each with 6 faces, numbered 1 to 6. The person with the lower number wins. In case of a tie, they roll the dice repeatedly until there is no tie. Define a trial as a throw of the dice by P and Q. Assume that all 6 numbers on each dice are equi-probable and that all trials are independent. The probability (rounded to 3 decimal places) that one of them wins on the third trial is _____.",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 0.021,
+    "accepted_max": 0.024,
+    "subject": "Engineering Mathematics",
+    "topic": "Probability - Geometric Distribution",
+    "explanation": "In a single trial, P(tie) = 6/36 = 1/6, and P(win) = 1 - 1/6 = 5/6. Winning on the 3rd trial requires two ties followed by a non-tie: (1/6)^2 * (5/6) = 5 / 216 ≈ 0.0231 -> 0.023.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 8,
+    "verification": "official_range_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 16,
+    "section": "CS",
+    "type": "NAT",
+    "marks": 1,
+    "question": "The value of integral from 0 to pi/4 of x * cos(x^2) dx correct to three decimal places (assuming that pi = 3.14) is _____.",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 0.27,
+    "accepted_max": 0.3,
+    "subject": "Engineering Mathematics",
+    "topic": "Calculus - Definite Integration by Substitution",
+    "explanation": "Substitute u = x^2, du = 2x dx => x dx = du/2. Limits go from 0 to (pi/4)^2 = (0.785)^2 = 0.616225. Integral = (1/2) * [sin(u)]_0^{0.616225} = (1/2) * sin(0.616225 rad) ≈ (1/2) * 0.57796 ≈ 0.289.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 8,
+    "verification": "official_range_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 17,
+    "section": "CS",
+    "type": "NAT",
+    "marks": 1,
+    "question": "Consider a matrix A = u * v^T where u = [1, 2]^T and v = [1, 1]^T. Note that v^T denotes the transpose of v. The largest eigenvalue of A is _____.",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 3,
+    "accepted_max": 3,
+    "subject": "Engineering Mathematics",
+    "topic": "Linear Algebra - Rank-1 Matrices and Eigenvalues",
+    "explanation": "A = [[1, 1], [2, 2]] is a rank-1 matrix, so one eigenvalue is 0 and the other equals trace(A) = v^T * u = 1*1 + 1*2 = 3. Hence the largest eigenvalue is 3.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 8,
+    "verification": "official_range_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 18,
+    "section": "CS",
+    "type": "NAT",
+    "marks": 1,
+    "question": "The chromatic number of the given 6-vertex graph with vertices {a, b, c, d, e, f} and edges {(a,b), (a,c), (a,e), (b,c), (b,d), (b,f), (c,d), (c,e), (d,f), (e,f)} is _____.",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 3,
+    "accepted_max": 3,
+    "subject": "Discrete Mathematics",
+    "topic": "Graph Theory - Vertex Coloring and Chromatic Number",
+    "explanation": "The graph contains triangles such as (a, b, c) and (b, c, d), so the chromatic number is at least 3. A valid 3-coloring is: color 1 = {a, d}, color 2 = {b, e}, color 3 = {c, f} (no two vertices in the same color class share an edge). Thus the chromatic number is 3.",
+    "difficulty": "Easy",
+    "diagram": "Undirected graph on 6 vertices a, b, c, d, e, f with 10 edges (source page 8)",
+    "source_page": 8,
+    "verification": "official_range_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 19,
+    "section": "CS",
+    "type": "NAT",
+    "marks": 1,
+    "question": "Let G be a finite group on 84 elements. The size of a largest possible proper subgroup of G is _____.",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 42,
+    "accepted_max": 42,
+    "subject": "Discrete Mathematics",
+    "topic": "Group Theory - Lagrange's Theorem",
+    "explanation": "By Lagrange's theorem, the order of any proper subgroup divides 84 and is strictly less than 84. The largest proper divisor of 84 is 84 / 2 = 42, which is achievable (e.g., in cyclic group Z_84, the subgroup generated by 2 has order 42).",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 9,
+    "verification": "official_range_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 20,
+    "section": "CS",
+    "type": "NAT",
+    "marks": 1,
+    "question": "The postorder traversal of a binary tree is 8, 9, 6, 7, 4, 5, 2, 3, 1. The inorder traversal of the same tree is 8, 6, 9, 4, 7, 2, 5, 1, 3. The height of a tree is the length of the longest path from the root to any leaf. The height of the binary tree above is _____.",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 4,
+    "accepted_max": 4,
+    "subject": "Programming and Data Structures",
+    "topic": "Trees - Tree Reconstruction and Height",
+    "explanation": "Root is 1 (last in postorder). Left of 1 is {8,6,9,4,7,2,5} (root 2); right of 1 is {3}. Under 2: left is {8,6,9,4,7} (root 4), right is {5}. Under 4: left is {8,6,9} (root 6), right is {7}. Under 6: left is {8}, right is {9}. Longest root-to-leaf path is 1 -> 2 -> 4 -> 6 -> 8 (or 9), which has 4 edges. Thus height = 4.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 9,
+    "verification": "official_range_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 21,
+    "section": "CS",
+    "type": "NAT",
+    "marks": 1,
+    "question": "Consider the following C program:\n#include <stdio.h>\nint counter = 0;\nint calc(int a, int b) {\n    int c;\n    counter++;\n    if (b == 3) return (a * a * a);\n    else {\n        c = calc(a, b / 3);\n        return (c * c * c);\n    }\n}\nint main() {\n    calc(4, 81);\n    printf(\"%d\", counter);\n}\nThe output of this program is _____.",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 4,
+    "accepted_max": 4,
+    "subject": "Programming and Data Structures",
+    "topic": "C Programming - Recursion",
+    "explanation": "The recursive calls are calc(4, 81) -> calc(4, 27) -> calc(4, 9) -> calc(4, 3) (base case). That is 4 calls in total, so counter is incremented 4 times and prints 4.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 9,
+    "verification": "official_range_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 22,
+    "section": "CS",
+    "type": "NAT",
+    "marks": 1,
+    "question": "Consider the sequential circuit shown in the figure, where both flip-flops used are positive edge-triggered D flip-flops connected as a 2-bit shift register (in -> D1, Q1 -> D2, Q2 -> out). The number of states in the state transition diagram of this circuit that have a transition back to the same state on some value of 'in' is _____.",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 2,
+    "accepted_max": 2,
+    "subject": "Digital Logic",
+    "topic": "Sequential Circuits - Flip-Flops and State Diagrams",
+    "explanation": "The state is (Q1, Q2) and the next state is (in, Q1). A self-loop requires (in, Q1) = (Q1, Q2), which implies Q1 = Q2 and in = Q1. This holds for exactly 2 states: (0, 0) on in = 0, and (1, 1) on in = 1.",
+    "difficulty": "Easy",
+    "diagram": "Two positive edge-triggered D flip-flops in series: input 'in' feeds D of FF1, Q of FF1 feeds D of FF2, Q of FF2 is 'out', shared clock",
+    "source_page": 9,
+    "verification": "official_range_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 23,
+    "section": "CS",
+    "type": "NAT",
+    "marks": 1,
+    "question": "A 32-bit wide main memory unit with a capacity of 1 GB is built using 256M x 4-bit DRAM chips. The number of rows of memory cells in the DRAM chip is 2^14. The time taken to perform one refresh operation is 50 nanoseconds. The refresh period is 2 milliseconds. The percentage (rounded to the closest integer) of the time available for performing the memory read/write operations in the main memory unit is _____.",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 59.0,
+    "accepted_max": 60.0,
+    "subject": "Computer Organization and Architecture",
+    "topic": "Memory Organization - DRAM Refresh Overhead",
+    "explanation": "All 8 chips (forming 256M x 32-bit = 1 GB) are refreshed in parallel. Total refresh time per 2 ms period = 2^14 * 50 ns = 16384 * 50 ns = 819,200 ns = 0.8192 ms. Refresh overhead = 0.8192 / 2 = 40.96%. Time available for read/write = 100% - 40.96% = 59.04% -> 59%.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 10,
+    "verification": "official_range_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 24,
+    "section": "CS",
+    "type": "NAT",
+    "marks": 1,
+    "question": "Consider a system with 3 processes that share 4 instances of the same resource type. Each process can request a maximum of K instances. Resource instances can be requested and released only one at a time. The largest value of K that will always avoid deadlock is _____.",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 2,
+    "accepted_max": 2,
+    "subject": "Operating System",
+    "topic": "Deadlocks - Deadlock-Free Resource Allocation",
+    "explanation": "To always avoid deadlock with n = 3 processes and R = 4 instances, we require n*(K - 1) + 1 <= R => 3*(K - 1) + 1 <= 4 => 3*(K - 1) <= 3 => K - 1 <= 1 => K <= 2. Thus the largest deadlock-free K is 2.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 10,
+    "verification": "official_range_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 25,
+    "section": "CS",
+    "type": "NAT",
+    "marks": 1,
+    "question": "Consider a long-lived TCP session with an end-to-end bandwidth of 1 Gbps (= 10^9 bits-per-second). The session starts with a sequence number of 1234. The minimum time (in seconds, rounded to the closest integer) before this sequence number can be used again is _____.",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 34,
+    "accepted_max": 35,
+    "subject": "Computer Networks",
+    "topic": "Transport Layer - TCP Sequence Number Wrap-Around",
+    "explanation": "TCP uses a 32-bit sequence number, numbering 2^32 bytes = 4,294,967,296 bytes = 2^35 bits ≈ 34.36 * 10^9 bits. At 10^9 bits/second, the minimum wrap-around time is 2^35 / 10^9 = 34.36 seconds -> 34 seconds.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 10,
+    "verification": "official_range_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 26,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Consider a matrix P whose only eigenvectors are the multiples of [1, 4]^T. Consider the following statements: (I) P does not have an inverse. (II) P has a repeated eigenvalue. (III) P cannot be diagonalized. Which one of the following options is correct?",
+    "options": {
+      "A": "Only I and III are necessarily true",
+      "B": "Only II is necessarily true",
+      "C": "Only I and II are necessarily true",
+      "D": "Only II and III are necessarily true"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Linear Algebra - Eigenvalues, Eigenvectors, and Diagonalizability",
+    "explanation": "Since P is a 2x2 matrix with only one linearly independent eigenvector (spanning a 1D eigenspace), it cannot have two distinct eigenvalues (which would yield two linearly independent eigenvectors); hence P must have a repeated eigenvalue (II is true) and cannot be diagonalized (III is true). Statement I is not necessarily true because the repeated eigenvalue could be non-zero (e.g., lambda = 1, making det(P) = 1 != 0 and P invertible).",
+    "why_others_are_wrong": {
+      "A": "Statement I is not necessarily true and Statement II is omitted.",
+      "B": "Omits Statement III, which is also necessarily true.",
+      "C": "Statement I is not necessarily true and Statement III is omitted."
+    },
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 10,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 27,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Let N be the set of natural numbers. Consider the following sets: P: Set of Rational numbers (positive and negative). Q: Set of functions from {0, 1} to N. R: Set of functions from N to {0, 1}. S: Set of finite subsets of N. Which of the sets above are countable?",
+    "options": {
+      "A": "Q and S only",
+      "B": "P and S only",
+      "C": "P and R only",
+      "D": "P, Q and S only"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "Discrete Mathematics",
+    "topic": "Set Theory - Countable and Uncountable Sets",
+    "explanation": "P (rationals Q) is countable. Q (functions {0,1} -> N) is isomorphic to N x N, which is countable. S (finite subsets of N) is a countable union of countable sets, hence countable. R (functions N -> {0,1}) is isomorphic to P(N), which is uncountable by Cantor's diagonal argument.",
+    "why_others_are_wrong": {
+      "A": "Omits P, which is countable.",
+      "B": "Omits Q, which is countable.",
+      "C": "Includes uncountable set R and omits Q and S."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 11,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 28,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Consider the first-order logic sentence phi == exists s exists t exists u forall v forall w forall x forall y psi(s, t, u, v, w, x, y), where psi(s, t, u, v, w, x, y) is a quantifier-free first-order logic formula using only predicate symbols, and possibly equality, but no function symbols. Suppose phi has a model with a universe containing 7 elements. Which one of the following statements is necessarily true?",
+    "options": {
+      "A": "There exists at least one model of phi with universe of size less than or equal to 3.",
+      "B": "There exists no model of phi with universe of size less than or equal to 3.",
+      "C": "There exists no model of phi with universe of size greater than 7.",
+      "D": "Every model of phi has a universe of size equal to 7."
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Discrete Mathematics",
+    "topic": "First-Order Logic - Bernays-Schonfinkel Class and Finite Models",
+    "explanation": "Since phi holds in a 7-element model M, there exist witnesses s0, t0, u0 in M such that psi(s0, t0, u0, v, w, x, y) holds for all v, w, x, y in M. Restricting M to the sub-universe {s0, t0, u0} (size <= 3, since there are no function symbols to generate new elements) preserves all universal statements and retains the existential witnesses, forming a valid model of size <= 3.",
+    "why_others_are_wrong": {
+      "B": "Directly contradicts the induced substructure argument showing a model of size <= 3 always exists.",
+      "C": "A purely universal-after-existential formula with no upper-bound constraints can have arbitrarily large models.",
+      "D": "Models of size <= 3 always exist, so not every model has size 7."
+    },
+    "difficulty": "Hard",
+    "diagram": null,
+    "source_page": 11,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 29,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Consider the following C program:\n#include<stdio.h>\nvoid fun1(char *s1, char *s2) {\n    char *tmp;\n    tmp = s1;\n    s1 = s2;\n    s2 = tmp;\n}\nvoid fun2(char **s1, char **s2) {\n    char *tmp;\n    tmp = *s1;\n    *s1 = *s2;\n    *s2 = tmp;\n}\nint main() {\n    char *str1 = \"Hi\", *str2 = \"Bye\";\n    fun1(str1, str2);\n    printf(\"%s %s \", str1, str2);\n    fun2(&str1, &str2);\n    printf(\"%s %s\", str1, str2);\n    return 0;\n}\nThe output of the program above is",
+    "options": {
+      "A": "Hi Bye Bye Hi",
+      "B": "Hi Bye Hi Bye",
+      "C": "Bye Hi Hi Bye",
+      "D": "Bye Hi Bye Hi"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Programming and Data Structures",
+    "topic": "C Programming - Pass by Value and Double Pointers",
+    "explanation": "fun1 receives copies of pointers str1 and str2 (call by value), so swapping s1 and s2 has no effect in main; the first printf prints 'Hi Bye '. fun2 receives addresses of str1 and str2 (char**), dereferences them to swap the actual pointers in main, so the second printf prints 'Bye Hi'.",
+    "why_others_are_wrong": {
+      "B": "Ignores that fun2 successfully swaps str1 and str2 via double pointers.",
+      "C": "Incorrectly assumes fun1 swaps str1 and str2.",
+      "D": "Incorrectly assumes fun1 swaps and fun2 does not."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 12,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 30,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Let G be a simple undirected graph. Let T_D be a depth first search tree of G. Let T_B be a breadth first search tree of G. Consider the following statements: (I) No edge of G is a cross edge with respect to T_D. (A cross edge in G is between two nodes neither of which is an ancestor of the other in T_D.) (II) For every edge (u, v) of G, if u is at depth i and v is at depth j in T_B, then |i - j| = 1. Which of the statements above must necessarily be true?",
+    "options": {
+      "A": "I only",
+      "B": "II only",
+      "C": "Both I and II",
+      "D": "Neither I nor II"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Algorithms",
+    "topic": "Graph Algorithms - DFS and BFS Trees",
+    "explanation": "Statement I is true: in an undirected graph, every edge in DFS is either a tree edge or a back edge (never a cross edge). Statement II is false: in a BFS tree of an undirected graph, |i - j| <= 1, so |i - j| can be 0 when an edge connects two vertices at the same depth (e.g., an odd cycle like a triangle K_3).",
+    "why_others_are_wrong": {
+      "B": "Statement II is false (|i - j| can be 0) and Statement I is true.",
+      "C": "Statement II is false.",
+      "D": "Statement I is true."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 12,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 31,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Assume that multiplying a matrix G1 of dimension p x q with another matrix G2 of dimension q x r requires pqr scalar multiplications. Define G_i G_{i+1} as an explicitly computed pair for a given parenthesization if they are directly multiplied. Consider a matrix multiplication chain F1 F2 F3 F4 F5, where matrices F1, F2, F3, F4 and F5 are of dimensions 2 x 25, 25 x 3, 3 x 16, 16 x 1 and 1 x 1000, respectively. In the parenthesization of F1 F2 F3 F4 F5 that minimizes the total number of scalar multiplications, the explicitly computed pairs is/are",
+    "options": {
+      "A": "F1 F2 and F3 F4 only",
+      "B": "F2 F3 only",
+      "C": "F3 F4 only",
+      "D": "F1 F2 and F4 F5 only"
+    },
+    "correct_answer": [
+      "C"
+    ],
+    "subject": "Algorithms",
+    "topic": "Dynamic Programming - Matrix Chain Multiplication",
+    "explanation": "Dimensions p = [2, 25, 3, 16, 1, 1000]. Computing optimal costs: m[3,4] = 3*16*1 = 48 (F3 F4); m[2,4] = min(F2(F3F4): 48 + 25*3*1 = 123, (F2F3)F4: 25*3*16 + 25*16*1 = 1600) = 123; m[1,4] = min(F1(F2(F3F4)): 123 + 2*25*1 = 173, (F1F2)(F3F4): 2*25*3 + 48 + 2*3*1 = 204) = 173; m[1,5] = m[1,4] + 2*1*1000 = 2173. Optimal parenthesization is (F1(F2(F3F4)))F5, in which the only explicitly computed adjacent pair is F3 F4.",
+    "why_others_are_wrong": {
+      "A": "((F1 F2)(F3 F4))F5 costs 2204 > 2173.",
+      "B": "Multiplying F2 F3 first costs 1200 alone, far from optimal.",
+      "D": "Multiplying F4 F5 early introduces the 1000 factor into intermediate multiplications."
+    },
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 13,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 32,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Consider the following C code. Assume that unsigned long int type length is 64 bits:\nunsigned long int fun(unsigned long int n) {\n    unsigned long int i, j = 0, sum = 0;\n    for (i = n; i > 1; i = i / 2) j++;\n    for (; j > 1; j = j / 2) sum++;\n    return (sum);\n}\nThe value returned when we call fun with the input 2^40 is",
+    "options": {
+      "A": "4",
+      "B": "5",
+      "C": "6",
+      "D": "40"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "Programming and Data Structures",
+    "topic": "C Programming - Loop Analysis and Logarithms",
+    "explanation": "The first loop halves i = 2^40 until i == 1, executing 40 times, so j = 40. The second loop halves j while j > 1: j = 40 -> 20 (sum=1) -> 10 (sum=2) -> 5 (sum=3) -> 2 (sum=4) -> 1 (sum=5, loop terminates). Thus fun returns 5 (= floor(log2(40))).",
+    "why_others_are_wrong": {
+      "A": "Off-by-one error (2^4 = 16 < 40).",
+      "C": "Computes ceil(log2(40)) instead of floor(log2(40)).",
+      "D": "40 is the value of j after the first loop, not sum."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 13,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 33,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Consider the unsigned 8-bit fixed point binary number representation b7 b6 b5 b4 b3 . b2 b1 b0 where the position of the binary point is between b3 and b2. Assume b7 is the most significant bit. Some of the decimal numbers listed below cannot be represented exactly in the above representation: (i) 31.500 (ii) 0.875 (iii) 12.100 (iv) 3.001. Which one of the following statements is true?",
+    "options": {
+      "A": "None of (i), (ii), (iii), (iv) can be exactly represented",
+      "B": "Only (ii) cannot be exactly represented",
+      "C": "Only (iii) and (iv) cannot be exactly represented",
+      "D": "Only (i) and (ii) cannot be exactly represented"
+    },
+    "correct_answer": [
+      "C"
+    ],
+    "subject": "Digital Logic",
+    "topic": "Number Representations - Fixed-Point Binary",
+    "explanation": "There are 5 integer bits (b7..b3, range 0 to 31) and 3 fractional bits (b2..b0, multiples of 1/8 = 0.125). (i) 31.500 = 11111.100 (exact). (ii) 0.875 = 7/8 = 00000.111 (exact). (iii) 12.100: 0.1 has a repeating binary expansion (not a multiple of 0.125), so cannot be exact. (iv) 3.001: 0.001 is not a multiple of 0.125, so cannot be exact. Thus only (iii) and (iv) cannot be exactly represented.",
+    "why_others_are_wrong": {
+      "A": "(i) and (ii) can be represented exactly.",
+      "B": "(ii) can be represented as 00000.111, whereas (iii) and (iv) cannot.",
+      "D": "Reverses which numbers can and cannot be represented."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 13,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 34,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "The size of the physical address space of a processor is 2^P bytes. The word length is 2^W bytes. The capacity of cache memory is 2^N bytes. The size of each cache block is 2^M words. For a K-way set-associative cache memory, the length (in number of bits) of the tag field is",
+    "options": {
+      "A": "P - N - log2(K)",
+      "B": "P - N + log2(K)",
+      "C": "P - N - M - W - log2(K)",
+      "D": "P - N - M - W + log2(K)"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Cache Memory - Set-Associative Tag Calculation",
+    "explanation": "Physical address = P bits. Block size = 2^M words * 2^W bytes/word = 2^(M+W) bytes => Block offset = M + W bits. Number of blocks = 2^N / 2^(M+W) = 2^(N-M-W). Number of sets = 2^(N-M-W) / K => Set index = N - M - W - log2(K) bits. Tag = P - (M + W) - (N - M - W - log2(K)) = P - N + log2(K).",
+    "why_others_are_wrong": {
+      "A": "Subtracts log2(K) instead of adding it (higher associativity reduces set index bits, increasing tag bits).",
+      "C": "Fails to cancel M + W between offset and index.",
+      "D": "Fails to cancel M + W between offset and index."
+    },
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 14,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 35,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Consider the following languages: I. {a^m b^n c^p d^q | m + p = n + q, where m, n, p, q >= 0}. II. {a^m b^n c^p d^q | m = n and p = q, where m, n, p, q >= 0}. III. {a^m b^n c^p d^q | m = n = p and p != q, where m, n, p, q >= 0}. IV. {a^m b^n c^p d^q | mn = p + q, where m, n, p, q >= 0}. Which of the languages above are context-free?",
+    "options": {
+      "A": "I and IV only",
+      "B": "I and II only",
+      "C": "II and III only",
+      "D": "II and IV only"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Context-Free Languages - Pushdown Automata and Closure",
+    "explanation": "I is CFL: m + p = n + q <=> m - n = q - p; a PDA pushes a's, pops on b's (or pushes b's if n > m), handles c's accordingly, and matches with d's. II is CFL: concatenation of two CFLs {a^m b^m} and {c^p d^p}. III is not CFL because it requires matching three counts m = n = p. IV is not CFL because a PDA cannot multiply m and n (e.g., {a^m b^n c^(mn)}).",
+    "why_others_are_wrong": {
+      "A": "IV is not context-free and II is omitted.",
+      "C": "III is not context-free and I is omitted.",
+      "D": "IV is not context-free and I is omitted."
+    },
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 14,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 36,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Consider the following problems. L(G) denotes the language generated by a grammar G. L(M) denotes the language accepted by a machine M: (I) For an unrestricted grammar G and a string w, whether w in L(G). (II) Given a Turing machine M, whether L(M) is regular. (III) Given two grammars G1 and G2, whether L(G1) = L(G2). (IV) Given an NFA N, whether there is a deterministic PDA P such that N and P accept the same language. Which one of the following statements is correct?",
+    "options": {
+      "A": "Only I and II are undecidable",
+      "B": "Only III is undecidable",
+      "C": "Only II and IV are undecidable",
+      "D": "Only I, II and III are undecidable"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Undecidability - Turing Machines and Grammars",
+    "explanation": "(I) Membership for unrestricted grammars is equivalent to the TM acceptance problem A_TM, which is undecidable. (II) Regularity of L(M) is a non-trivial semantic property of RE languages, undecidable by Rice's theorem. (III) Equivalence of two grammars (even CFGs) is undecidable. (IV) Every NFA accepts a regular language, and every regular language is accepted by a DPDA (which simply ignores its stack), so the answer is always YES — trivially decidable.",
+    "why_others_are_wrong": {
+      "A": "Omits III, which is undecidable.",
+      "B": "Omits I and II, which are undecidable.",
+      "C": "IV is trivially decidable (always true) and I and III are omitted."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 14,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 37,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "A lexical analyzer uses the following patterns to recognize three tokens T1, T2, and T3 over the alphabet {a, b, c}: T1: a?(b|c)*a, T2: b?(a|c)*b, T3: c?(b|a)*c. Note that 'x?' means 0 or 1 occurrence of the symbol x. Note also that the analyzer outputs the token that matches the longest possible prefix. If the string bbaacabc is processed by the analyzer, which one of the following is the sequence of tokens it outputs?",
+    "options": {
+      "A": "T1 T2 T3",
+      "B": "T1 T1 T3",
+      "C": "T2 T1 T3",
+      "D": "T3 T3"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "Compiler Design",
+    "topic": "Lexical Analysis - Longest Prefix Match",
+    "explanation": "Input: 'bbaacabc'. Check longest prefix from index 0: T1 matches 'bba' (len 3); T2 matches 'bb' (len 2, since 'b' cannot appear in (a|c)*); T3 matches 'bbaac' (len 5, with c? = epsilon, (b|a)* = bbaa, c = c). Thus first token is T3 ('bbaac'). Remaining string: 'abc'. Check longest prefix: T1 matches 'a' (len 1); T2 matches 'ab' (len 2); T3 matches 'abc' (len 3). Thus second token is T3 ('abc'). Output: T3 T3.",
+    "why_others_are_wrong": {
+      "A": "Fails to find the longer prefix 'bbaac' matched by T3.",
+      "B": "Fails to match 'bbaac' with T3.",
+      "C": "Matches only 'bb' (len 2) instead of 'bbaac' (len 5)."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 15,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 38,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Consider the parse tree for the expression a # b $ c $ d # e # f, involving two binary operators $ and #, structured as a # (((b $ c) $ d) # (e # f)). Which one of the following is correct for the given parse tree?",
+    "options": {
+      "A": "$ has higher precedence and is left associative; # is right associative",
+      "B": "# has higher precedence and is left associative; $ is right associative",
+      "C": "$ has higher precedence and is left associative; # is left associative",
+      "D": "# has higher precedence and is right associative; $ is left associative"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Compiler Design",
+    "topic": "Parsing - Operator Precedence and Associativity",
+    "explanation": "Operators evaluated deeper in the parse tree have higher precedence: $ is evaluated before #, so $ has higher precedence. The subtree ((b $ c) $ d) grows to the left, so $ is left associative. The tree a # ( (...) # (e # f) ) grows to the right, so # is right associative.",
+    "why_others_are_wrong": {
+      "B": "Incorrectly reverses both precedence and associativity.",
+      "C": "# grows to the right, so # is right associative, not left associative.",
+      "D": "$ is deeper than #, so $ has higher precedence, not #."
+    },
+    "difficulty": "Easy",
+    "diagram": "Parse tree for a # b $ c $ d # e # f showing parenthesization a # (((b $ c) $ d) # (e # f))",
+    "source_page": 15,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 39,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "In a system with three resource types E, F, G and four processes P0, P1, P2, P3: Allocation = [P0:(1,0,1), P1:(1,1,2), P2:(1,0,3), P3:(2,0,0)] and Max = [P0:(4,3,1), P1:(2,1,4), P2:(1,3,3), P3:(5,4,1)]. Available = (3, 3, 0). From the perspective of deadlock avoidance, which one of the following is true?",
+    "options": {
+      "A": "The system is in safe state.",
+      "B": "The system is not in safe state, but would be safe if one more instance of E were available",
+      "C": "The system is not in safe state, but would be safe if one more instance of F were available",
+      "D": "The system is not in safe state, but would be safe if one more instance of G were available"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Operating System",
+    "topic": "Deadlocks - Banker's Algorithm",
+    "explanation": "Need = Max - Allocation: P0=(3,3,0), P1=(1,0,2), P2=(0,3,0), P3=(3,4,1). Available = (3,3,0). Run P0 (Need <= (3,3,0)) -> Work = (4,3,1). Run P2 (Need (0,3,0) <= (4,3,1)) -> Work = (5,3,4). Run P1 (Need (1,0,2) <= (5,3,4)) -> Work = (6,4,6). Run P3 (Need (3,4,1) <= (6,4,6)) -> Work = (8,4,6). Safe sequence <P0, P2, P1, P3> exists, so the system is in a safe state.",
+    "why_others_are_wrong": {
+      "B": "The system is already in a safe state without extra instances of E.",
+      "C": "The system is already in a safe state without extra instances of F.",
+      "D": "The system is already in a safe state without extra instances of G."
+    },
+    "difficulty": "Easy",
+    "diagram": "Allocation and Max matrices for processes P0-P3 and resources E, F, G (source page 16)",
+    "source_page": 16,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 40,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Consider the following solution to the producer-consumer synchronization problem. The shared buffer size is N. Three semaphores empty, full and mutex are defined with respective initial values of 0, N and 1. Semaphore empty denotes the number of available slots in the buffer, for the consumer to read from. Semaphore full denotes the number of available slots in the buffer, for the producer to write to. Producer executes wait(P); wait(mutex); //Add; signal(mutex); signal(Q); Consumer executes wait(R); wait(mutex); //Consume; signal(mutex); signal(S); Which one of the following assignments to P, Q, R and S will yield the correct solution?",
+    "options": {
+      "A": "P: full, Q: full, R: empty, S: empty",
+      "B": "P: empty, Q: empty, R: full, S: full",
+      "C": "P: full, Q: empty, R: empty, S: full",
+      "D": "P: empty, Q: full, R: full, S: empty"
+    },
+    "correct_answer": [
+      "C"
+    ],
+    "subject": "Operating System",
+    "topic": "Process Synchronization - Producer-Consumer Problem",
+    "explanation": "Note the swapped naming convention in the problem: 'full' (initialized to N) counts empty slots available for the producer to write to, and 'empty' (initialized to 0) counts filled slots available for the consumer to read from. Therefore, Producer must wait(full) and signal(empty) (P: full, Q: empty), while Consumer must wait(empty) and signal(full) (R: empty, S: full).",
+    "why_others_are_wrong": {
+      "A": "Producer signals 'full' instead of 'empty', so the consumer remains blocked forever.",
+      "B": "Producer waits on 'empty' (initially 0) and deadlocks immediately.",
+      "D": "Assumes standard textbook naming without noticing the problem swapped the definitions of 'empty' and 'full'."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 17,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 41,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Consider the relations r(A, B) and s(B, C), where s.B is a primary key and r.B is a foreign key referencing s.B. Consider the query Q: r NATURAL JOIN (sigma_{B<5}(s)). Let LOJ denote the natural left outer-join operation. Assume that r and s contain no null values. Which one of the following queries is NOT equivalent to Q?",
+    "options": {
+      "A": "sigma_{B<5}(r NATURAL JOIN s)",
+      "B": "sigma_{B<5}(r LOJ s)",
+      "C": "r LOJ (sigma_{B<5}(s))",
+      "D": "sigma_{B<5}(r) LOJ s"
+    },
+    "correct_answer": [
+      "C"
+    ],
+    "subject": "Databases",
+    "topic": "Relational Algebra - Outer Joins and Query Equivalence",
+    "explanation": "Since r.B is a non-null foreign key referencing primary key s.B, every tuple in r matches a unique tuple in s. Query Q returns only joined tuples with B < 5. However, Option C (r LOJ sigma_{B<5}(s)) retains tuples of r with B >= 5 padded with NULL for C, so it is NOT equivalent to Q.",
+    "why_others_are_wrong": {
+      "A": "Equivalent: pushing selection on join attribute B inside natural join produces the exact same tuples.",
+      "B": "Equivalent: because of the foreign key constraint, r LOJ s equals r NATURAL JOIN s, and selecting B < 5 gives Q.",
+      "D": "Equivalent: selecting B < 5 on r first still guarantees every selected tuple matches a tuple in s, so LOJ behaves identically to natural join."
+    },
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 17,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 42,
+    "section": "CS",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Consider the following four relational schemas (underlined attributes are primary keys): Schema I: Registration(rollno, courses) where courses is set-valued, FD: rollno -> courses. Schema II: Registration(rollno, courseid, email), FDs: {rollno, courseid} -> email, email -> rollno. Schema III: Registration(rollno, courseid, marks, grade), FDs: {rollno, courseid} -> {marks, grade}, marks -> grade. Schema IV: Registration(rollno, courseid, credit), FDs: {rollno, courseid} -> credit, courseid -> credit. Which one of the relational schemas above is in 3NF but not in BCNF?",
+    "options": {
+      "A": "Schema I",
+      "B": "Schema II",
+      "C": "Schema III",
+      "D": "Schema IV"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "Databases",
+    "topic": "Normalization - 1NF, 2NF, 3NF, and BCNF",
+    "explanation": "In Schema II, candidate keys are {rollno, courseid} and {email, courseid}, so all attributes are prime. In email -> rollno, email is not a superkey (violating BCNF), but rollno is a prime attribute (satisfying 3NF). Thus Schema II is in 3NF but not in BCNF.",
+    "why_others_are_wrong": {
+      "A": "Schema I is not even in 1NF because 'courses' is a set-valued (non-atomic) attribute.",
+      "C": "Schema III violates 3NF because marks -> grade is a transitive dependency onto non-prime attribute grade.",
+      "D": "Schema IV violates 2NF (and 3NF) because courseid -> credit is a partial dependency onto non-prime attribute credit."
+    },
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 18,
+    "verification": "official_key_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 43,
+    "section": "CS",
+    "type": "NAT",
+    "marks": 2,
+    "question": "Let G be a graph with 100! vertices, with each vertex labelled by a distinct permutation of the numbers 1, 2, ..., 100. There is an edge between vertices u and v if and only if the label of u can be obtained by swapping two adjacent numbers in the label of v. Let y denote the degree of a vertex in G, and z denote the number of connected components in G. Then, y + 10z = _____.",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 109,
+    "accepted_max": 109,
+    "subject": "Discrete Mathematics",
+    "topic": "Graph Theory - Permutahedron and Connected Components",
+    "explanation": "In a permutation of 100 numbers, there are 99 adjacent pairs that can be swapped, so every vertex has degree y = 99. Any permutation can be transformed into any other via adjacent transpositions (as in Bubble Sort), so the graph is connected and z = 1. Hence y + 10z = 99 + 10(1) = 109.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 18,
+    "verification": "official_range_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 44,
+    "section": "CS",
+    "type": "NAT",
+    "marks": 2,
+    "question": "Consider Guwahati (G) and Delhi (D) whose temperatures can be classified as high (H), medium (M) and low (L). Conditional probabilities: P(H_D|H_G)=0.40, P(M_D|H_G)=0.48, P(L_D|H_G)=0.12; P(H_D|M_G)=0.10, P(M_D|M_G)=0.65, P(L_D|M_G)=0.25; P(H_D|L_G)=0.01, P(M_D|L_G)=0.50, P(L_D|L_G)=0.49. If P(H_G) = 0.2, P(M_G) = 0.5, and P(L_G) = 0.3, then the probability (correct to two decimal places) that Guwahati has high temperature given that Delhi has high temperature is _____.",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 0.6,
+    "accepted_max": 0.62,
+    "subject": "Engineering Mathematics",
+    "topic": "Probability - Bayes' Theorem",
+    "explanation": "By the law of total probability, P(H_D) = P(H_D|H_G)P(H_G) + P(H_D|M_G)P(M_G) + P(H_D|L_G)P(L_G) = (0.40)(0.2) + (0.10)(0.5) + (0.01)(0.3) = 0.08 + 0.05 + 0.003 = 0.133. By Bayes' theorem, P(H_G|H_D) = 0.08 / 0.133 ≈ 0.6015 -> 0.60.",
+    "difficulty": "Easy",
+    "diagram": "3x3 conditional probability table for Delhi's temperature given Guwahati's temperature (source page 19)",
+    "source_page": 19,
+    "verification": "official_range_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 45,
+    "section": "CS",
+    "type": "NAT",
+    "marks": 2,
+    "question": "Consider the following program written in pseudo-code. Assume that x and y are integers:\nCount(x, y) {\n    if (y != 1) {\n        if (x != 1) {\n            print(\"*\");\n            Count(x / 2, y);\n        }\n        else {\n            y = y - 1;\n            Count(1024, y);\n        }\n    }\n}\nThe number of times that the print statement is executed by the call Count(1024, 1024) is _____.",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 10230,
+    "accepted_max": 10230,
+    "subject": "Programming and Data Structures",
+    "topic": "Recursion - Tracing Recursive Calls",
+    "explanation": "For each value of y from 1024 down to 2 (that is, 1023 values of y), x starts at 1024 = 2^10 and is halved until x == 1, printing '*' 10 times per value of y. When y becomes 1, execution stops. Total prints = 1023 * 10 = 10230.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 19,
+    "verification": "official_range_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 46,
+    "section": "CS",
+    "type": "NAT",
+    "marks": 2,
+    "question": "The number of possible min-heaps containing each value from {1, 2, 3, 4, 5, 6, 7} exactly once is _____.",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 80,
+    "accepted_max": 80,
+    "subject": "Programming and Data Structures",
+    "topic": "Heaps - Counting Binary Min-Heaps",
+    "explanation": "A 7-element binary min-heap is a full binary tree of height 2 with 3 nodes in the left subtree and 3 in the right subtree. The root must be 1. Choose 3 of the remaining 6 elements for the left subtree in C(6, 3) = 20 ways. In each 3-node subtree, its minimum must be its root and the other 2 elements can be ordered in 2! = 2 ways. Total min-heaps = 20 * 2 * 2 = 80.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 19,
+    "verification": "official_range_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 47,
+    "section": "CS",
+    "type": "NAT",
+    "marks": 2,
+    "question": "Consider the undirected weighted graph G on 5 vertices (pentagon with two internal chords from the top vertex to the two bottom vertices) with edge weights: top-left = 4, left-bottomLeft = 4, top-bottomLeft = 1, bottomLeft-bottomRight = 4, top-bottomRight = 3, top-right = x, right-bottomRight = 5. Choose a value for x that will maximize the number of minimum weight spanning trees (MWSTs) of G. The number of MWSTs of G for this value of x is _____.",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 4,
+    "accepted_max": 4,
+    "subject": "Algorithms",
+    "topic": "Graph Algorithms - Counting Minimum Spanning Trees",
+    "explanation": "Edges of weight 1 (top-bottomLeft) and 3 (top-bottomRight) are always included in every MWST, connecting {top, bottomLeft, bottomRight}. To connect the left vertex, there are 2 edges of minimum weight 4 (top-left and left-bottomLeft), giving 2 choices. To connect the right vertex, we have edges of weight x and 5; choosing x = 5 gives 2 equal-weight choices. Thus the maximum number of MWSTs is 2 * 2 = 4.",
+    "difficulty": "Medium",
+    "diagram": "5-vertex weighted undirected graph with edge weights 4, 4, 1, 4, 3, x, 5 (source page 20)",
+    "source_page": 20,
+    "verification": "official_range_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 48,
+    "section": "CS",
+    "type": "NAT",
+    "marks": 2,
+    "question": "Consider 4 items with (weight in Kgs, value in Rupees): Item 1 (10, 60), Item 2 (7, 28), Item 3 (4, 20), Item 4 (2, 24). Pick a subset with total weight <= 11 Kgs to maximize total value (0/1 Knapsack, no splitting). Let V_opt be the optimal value and V_greedy be the value obtained by greedily packing items sorted by value-to-weight ratio descending. The value of V_opt - V_greedy is _____.",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 16,
+    "accepted_max": 16,
+    "subject": "Algorithms",
+    "topic": "Greedy vs Dynamic Programming - 0/1 Knapsack",
+    "explanation": "Value/weight ratios: Item 4 = 12, Item 1 = 6, Item 3 = 5, Item 2 = 4. Greedy picks Item 4 (w=2, v=24, rem=9), skips Item 1 (w=10>9), picks Item 3 (w=4, v=20, rem=5), skips Item 2 (w=7>5) => V_greedy = 44. Optimal subset is {Item 1} (w=10, v=60) => V_opt = 60. Thus V_opt - V_greedy = 60 - 44 = 16.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 20,
+    "verification": "official_range_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 49,
+    "section": "CS",
+    "type": "NAT",
+    "marks": 2,
+    "question": "Consider the minterm list form of a Boolean function F given below: F(P, Q, R, S) = sum m(0, 2, 5, 7, 9, 11) + d(3, 8, 10, 12, 14). Here, m denotes a minterm and d denotes a don't care term. The number of essential prime implicants of the function F is _____.",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 3,
+    "accepted_max": 3,
+    "subject": "Digital Logic",
+    "topic": "Boolean Minimization - K-Map and Essential Prime Implicants",
+    "explanation": "Constructing the 4-variable K-map: (1) S' covers {0, 2, 8, 10, 12, 14} — wait: 4 and 6 are 0, so Q'S' covers {0, 2, 8, 10} (only prime implicant covering m0). (2) QS covers {5, 7} (Wait: 13, 15 are 0, so P'QS covers {5, 7} and is the only prime implicant covering m5). (3) PQ'S covers {9, 11} (only prime implicant covering m9). Also check m2, m7, m11: Q'S' covers m0, m2; P'QS covers m5, m7; PQ'S covers m9, m11. All three prime implicants (Q'S', P'QS, PQ'S) uniquely cover m0, m5, and m9 respectively, so there are 3 essential prime implicants.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 20,
+    "verification": "official_range_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 50,
+    "section": "CS",
+    "type": "NAT",
+    "marks": 2,
+    "question": "The instruction pipeline of a RISC processor has the following stages: Instruction Fetch (IF), Instruction Decode (ID), Operand Fetch (OF), Perform Operation (PO) and Writeback (WB). The IF, ID, OF and WB stages take 1 clock cycle each for every instruction. Consider a sequence of 100 instructions. In the PO stage, 40 instructions take 3 clock cycles each, 35 instructions take 2 clock cycles each, and the remaining 25 instructions take 1 clock cycle each. Assume that there are no data hazards and no control hazards. The number of clock cycles required for completion of execution of the sequence of instructions is _____.",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 219,
+    "accepted_max": 219,
+    "subject": "Computer Organization and Architecture",
+    "topic": "Pipelining - Variable-Latency Execution Stage",
+    "explanation": "The PO stage is the bottleneck and processes instructions back-to-back for a total of 40*3 + 35*2 + 25*1 = 120 + 70 + 25 = 215 cycles. Adding the 3 cycles before the first instruction enters PO (IF, ID, OF) and the 1 cycle after the last instruction exits PO (WB) gives 3 + 215 + 1 = 219 clock cycles.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 21,
+    "verification": "official_range_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 51,
+    "section": "CS",
+    "type": "NAT",
+    "marks": 2,
+    "question": "A processor has 16 integer registers (R0, R1, ..., R15) and 64 floating point registers (F0, F1, ..., F63). It uses a 2-byte instruction format. There are four categories of instructions: Type-1 consists of 4 instructions, each with 3 integer register operands (3Rs). Type-2 consists of 8 instructions, each with 2 floating point register operands (2Fs). Type-3 consists of 14 instructions, each with 1 integer register operand and 1 floating point register operand (1R+1F). Type-4 consists of N instructions, each with 1 floating point register operand (1F). The maximum value of N is _____.",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 32,
+    "accepted_max": 32,
+    "subject": "Computer Organization and Architecture",
+    "topic": "Instruction Set Architecture - Expanding Opcodes",
+    "explanation": "Instruction length = 16 bits (2^16 = 65536 encodings). Each R uses 4 bits and each F uses 6 bits. Encodings consumed: Type-1 = 4 * 2^12 = 16384; Type-2 = 8 * 2^12 = 32768; Type-3 = 14 * 2^10 = 14336. Total used = 63488. Remaining = 65536 - 63488 = 2048. Each Type-4 instruction uses 2^6 = 64 encodings, so max N = 2048 / 64 = 32.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 21,
+    "verification": "official_range_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 52,
+    "section": "CS",
+    "type": "NAT",
+    "marks": 2,
+    "question": "Given a language L, define L^0 = {epsilon} and L^i = L^{i-1} . L for all i > 0. The order of a language L is defined as the smallest k such that L^k = L^{k+1}. Consider the language L1 (over alphabet {0}) accepted by the given 3-state cyclic DFA (accepting lengths 0 mod 3 and 2 mod 3). The order of L1 is _____.",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 2,
+    "accepted_max": 2,
+    "subject": "Theory of Computation",
+    "topic": "Regular Languages - Language Powers and Closure",
+    "explanation": "From the 3-state cyclic automaton, L1 = {0^n | n mod 3 in {0, 2}} = {epsilon, 00, 000, 00000, 000000, ...}. Computing powers: L1^1 omits lengths 1, 4, 7, ...; L1^2 includes 00 . 00 = 0^4 (and all lengths >= 2, plus epsilon), so L1^2 = {0^n | n != 1}. Multiplying by L1 again cannot produce 0^1, so L1^3 = {0^n | n != 1} = L1^2. Hence the smallest k with L1^k = L1^{k+1} is k = 2.",
+    "difficulty": "Medium",
+    "diagram": "3-state cyclic DFA over alphabet {0} with start state (accepting) -> non-accepting state -> accepting state -> start state (source page 21)",
+    "source_page": 21,
+    "verification": "official_range_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 53,
+    "section": "CS",
+    "type": "NAT",
+    "marks": 2,
+    "question": "Consider a storage disk with 4 platters, 200 cylinders (0 to 199), and 256 sectors per track. The following 6 disk requests [sector, cylinder, platter] are received at the same time: [120, 72, 2], [180, 134, 1], [60, 20, 0], [212, 86, 3], [56, 116, 2], [118, 16, 1]. Currently the head is at sector 100 of cylinder 80, moving towards higher cylinder numbers. Average power dissipation in moving the head over 100 cylinders is 20 milliwatts and for reversing direction once is 15 milliwatts. Rotational latency and platter switching power are negligible. The total power consumption in milliwatts using SSTF disk scheduling is _____.",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 85,
+    "accepted_max": 85,
+    "subject": "Operating System",
+    "topic": "Disk Scheduling - SSTF",
+    "explanation": "Starting at cylinder 80 (moving up), SSTF visits: 80 -> 86 (up, 6 cyl) -> 72 (reverse #1, 14 cyl) -> 116 (reverse #2, 44 cyl) -> 134 (up, 18 cyl) -> 20 (reverse #3, 114 cyl) -> 16 (down, 4 cyl). Total cylinder movement = 6 + 14 + 44 + 18 + 114 + 4 = 200 cylinders, consuming (200/100)*20 = 40 mW. Three direction reversals consume 3*15 = 45 mW. Total power = 40 + 45 = 85 mW.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 22,
+    "verification": "official_range_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 54,
+    "section": "CS",
+    "type": "NAT",
+    "marks": 2,
+    "question": "Consider an IP packet with a length of 4,500 bytes that includes a 20-byte IPv4 header and a 40-byte TCP header. The packet is forwarded to an IPv4 router that supports a Maximum Transmission Unit (MTU) of 600 bytes. Assume that the length of the IP header in all the outgoing fragments of this packet is 20 bytes. Assume that the fragmentation offset value stored in the first fragment is 0. The fragmentation offset value stored in the third fragment is _____.",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 144,
+    "accepted_max": 144,
+    "subject": "Computer Networks",
+    "topic": "Network Layer - IPv4 Fragmentation",
+    "explanation": "Available payload per fragment = MTU - IP header = 600 - 20 = 580 bytes. Since fragment payload must be a multiple of 8 bytes, each non-last fragment carries floor(580 / 8) * 8 = 576 bytes. Fragment 1 carries bytes 0..575 (offset 0), Fragment 2 carries bytes 576..1151 (offset 576/8 = 72), and Fragment 3 starts at byte 1152, so its fragmentation offset is 1152 / 8 = 144.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 22,
+    "verification": "official_range_matched_independently_calculated"
+  },
+  {
+    "year": 2018,
+    "department": "CS",
+    "paper": "CS",
+    "session": 1,
+    "question_number": 55,
+    "section": "CS",
+    "type": "NAT",
+    "marks": 2,
+    "question": "Consider a simple communication system where nodes use a carrier-sense based medium access protocol. A node with a packet carrier-senses for 5 units of time; if idle, it starts transmitting in the next time unit (transmissions last 20 units, signal speed = 10 meters/unit time). Two nodes P and Q are at distance d meters. P starts transmitting at t = 0 after completing carrier-sense. Q receives a packet at t = 0 and begins carrier-sensing. The maximum distance d (in meters, rounded to the closest integer) that allows Q to successfully avoid a collision between its proposed transmission and P's ongoing transmission is _____.",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 50,
+    "accepted_max": 50,
+    "subject": "Computer Networks",
+    "topic": "Data Link Layer - CSMA and Propagation Delay",
+    "explanation": "Q carrier-senses from t = 0 to t = 5. To detect P's transmission (started at t = 0) and avoid colliding, the leading edge of P's signal must reach Q within 5 units of time: d / 10 <= 5 => d <= 50 meters.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 23,
+    "verification": "official_range_matched_independently_calculated"
+  }
+]

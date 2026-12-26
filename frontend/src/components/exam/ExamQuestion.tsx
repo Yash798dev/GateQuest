@@ -225,8 +225,8 @@ export function ExamQuestion({
                   active
                     ? 'border-primary bg-primary/10'
                     : 'border-border bg-card hover:border-primary/50 hover:bg-secondary/40',
-                  showCorrect && 'border-success/70 bg-success/10',
-                  showWrong && 'border-destructive/70 bg-destructive/10',
+                  showCorrect && 'anim-right border-success/70 bg-success/10',
+                  showWrong && 'anim-wrong border-destructive/70 bg-destructive/10',
                   readOnly && 'cursor-default hover:border-border hover:bg-card'
                 )}
               >

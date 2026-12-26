@@ -22,7 +22,7 @@
     --accent-foreground: 0 0% 10%;
     --destructive: 0 70% 45%;
     --destructive-foreground: 0 0% 100%;
-    --success: 0 0% 9%;
+    --success: 142 71% 29%;
     --success-foreground: 0 0% 100%;
     --warning: 36 90% 33%;
     --warning-foreground: 0 0% 100%;
@@ -58,8 +58,8 @@
     --accent-foreground: 0 0% 96%;
     --destructive: 0 74% 62%;
     --destructive-foreground: 0 0% 100%;
-    --success: 0 0% 96%;
-    --success-foreground: 0 0% 6%;
+    --success: 142 69% 48%;
+    --success-foreground: 0 0% 100%;
     --warning: 46 100% 72%;
     --warning-foreground: 0 0% 5%;
     --info: 0 0% 72%;
@@ -310,4 +310,32 @@ html.exam-secure img {
   html.exam-secure body * {
     visibility: hidden !important;
   }
+}
+
+/* ---- Answer feedback animations (right / wrong) ---- */
+@keyframes answer-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.025); }
+  100% { transform: scale(1); }
+}
+@keyframes answer-shake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-7px); }
+  30% { transform: translateX(6px); }
+  45% { transform: translateX(-5px); }
+  60% { transform: translateX(4px); }
+  75% { transform: translateX(-2px); }
+}
+@keyframes glow-success {
+  0% { box-shadow: 0 0 0 0 hsl(var(--success) / 0.55); }
+  100% { box-shadow: 0 0 0 16px hsl(var(--success) / 0); }
+}
+@keyframes glow-error {
+  0% { box-shadow: 0 0 0 0 hsl(var(--destructive) / 0.5); }
+  100% { box-shadow: 0 0 0 14px hsl(var(--destructive) / 0); }
+}
+.anim-right { animation: answer-pop 0.5s ease-out, glow-success 0.9s ease-out; }
+.anim-wrong { animation: answer-shake 0.5s ease-in-out, glow-error 0.8s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .anim-right, .anim-wrong { animation: none; }
 }
