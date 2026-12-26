@@ -79,7 +79,7 @@ const config: Config = {
   logFile: process.env.LOG_FILE || 'logs/app.log',
 
   premiumPricePaise: int('PREMIUM_PRICE_PAISE', 19900, 100),
-  premiumDurationDays: int('PREMIUM_DURATION_DAYS', 30, 1, 3650),
+  premiumDurationDays: int('PREMIUM_DURATION_DAYS', 90, 1, 3650),
   freeTrialDays: int('FREE_TRIAL_DAYS', 3, 0, 365),
   renewalWindowDays: int('RENEWAL_WINDOW_DAYS', 7, 0, 365),
 

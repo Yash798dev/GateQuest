@@ -189,7 +189,7 @@ describeDb('device replacement and admin security console', () => {
     await newStudent('s1@example.com');
     const admin = await makeAdmin();
     const overview = await admin.device.get('/api/admin/billing/overview');
-    expect(overview.body).toMatchObject({ trialActive: 2, premiumActive: 0, plan: { pricePaise: 19900, durationDays: 30 }, trialDays: 3 });
+    expect(overview.body).toMatchObject({ trialActive: 2, premiumActive: 0, plan: { pricePaise: 19900, durationDays: 90 }, trialDays: 3 });
 
     const subs = await admin.device.get('/api/admin/billing/subscriptions?filter=trial&search=s1@');
     expect(subs.body.subscriptions).toHaveLength(1);

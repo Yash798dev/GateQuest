@@ -178,6 +178,6 @@ The raw files under `Data/` are treated as read-only source material. The import
 
 ## Premium, trial and device security
 
-GateQuest has a 3-day full-access trial, a ₹199 / 30-day Premium plan (Razorpay), a two-device limit with a single active
+GateQuest has a 3-day full-access trial, a ₹199 / 90-day Premium plan (Razorpay), a two-device limit with a single active
 session, and an admin security console. Setup, API reference, Razorpay configuration, limitations and troubleshooting are in
 [GATEQUEST_MONETIZATION_AND_SECURITY.md](GATEQUEST_MONETIZATION_AND_SECURITY.md).

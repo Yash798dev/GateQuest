@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
-import { X } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { GripHorizontal, X } from 'lucide-react';
 import { CalcError, deleteLastToken, evaluateExpression, formatCalcNumber, type AngleMode } from '../../utils/calc';
 import { cn } from '../../utils/cn';
 
@@ -85,6 +85,52 @@ export function ScientificCalculator({ open, onClose }: { open: boolean; onClose
   const [mode, setMode] = useState<AngleMode>('DEG');
   const [memory, setMemory] = useState(0);
   const [justEvaluated, setJustEvaluated] = useState(false);
+
+  // ---- Dragging: the header is the handle. `pos === null` means the default bottom-right dock. ----
+  const panelRef = useRef<HTMLDivElement>(null);
+  const dragOffset = useRef<{ dx: number; dy: number } | null>(null);
+  const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
+  const [dragging, setDragging] = useState(false);
+
+  /** Keeps the whole panel inside the visible window. */
+  const clampToViewport = useCallback((x: number, y: number) => {
+    const el = panelRef.current;
+    const width = el?.offsetWidth ?? 340;
+    const height = el?.offsetHeight ?? 480;
+    return {
+      x: Math.min(Math.max(0, x), Math.max(0, window.innerWidth - width)),
+      y: Math.min(Math.max(0, y), Math.max(0, window.innerHeight - height))
+    };
+  }, []);
+
+  const onDragStart = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if ((event.target as HTMLElement).closest('button')) return; // mode / close buttons keep working
+    const rect = panelRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    dragOffset.current = { dx: event.clientX - rect.left, dy: event.clientY - rect.top };
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setPos({ x: rect.left, y: rect.top });
+    setDragging(true);
+  };
+  const onDragMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const offset = dragOffset.current;
+    if (!offset) return;
+    setPos(clampToViewport(event.clientX - offset.dx, event.clientY - offset.dy));
+  };
+  const onDragEnd = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!dragOffset.current) return;
+    dragOffset.current = null;
+    setDragging(false);
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+  };
+
+  // Keep it on screen when the window is resized or the phone is rotated.
+  useEffect(() => {
+    if (!pos) return;
+    const onResize = () => setPos((current) => (current ? clampToViewport(current.x, current.y) : current));
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [pos, clampToViewport]);
 
   // Fresh calculator each time it is opened.
   useEffect(() => {
@@ -293,14 +339,32 @@ export function ScientificCalculator({ open, onClose }: { open: boolean; onClose
 
   return (
     <div
-      className="fixed bottom-4 right-4 z-[75] w-[min(94vw,340px)] select-none overflow-hidden rounded-2xl border border-neutral-700 bg-neutral-950 text-neutral-100 shadow-2xl shadow-black/70 sm:bottom-20"
+      ref={panelRef}
+      style={pos ? { left: pos.x, top: pos.y, right: 'auto', bottom: 'auto' } : undefined}
+      className={cn(
+        'fixed bottom-4 right-4 z-[75] w-[min(94vw,340px)] select-none overflow-hidden rounded-2xl border border-neutral-700 bg-neutral-950 text-neutral-100 shadow-2xl shadow-black/70 sm:bottom-20',
+        dragging && 'ring-2 ring-[#FFE45C]/60'
+      )}
       role="dialog"
       aria-label="Scientific calculator"
       data-testid="scientific-calculator"
     >
-      {/* Header strip */}
-      <div className="flex items-center justify-between border-b border-neutral-800 bg-neutral-900 px-3 py-2">
+      {/* Header strip: drag here to move the calculator, double-click to put it back */}
+      <div
+        className={cn(
+          'flex touch-none items-center justify-between border-b border-neutral-800 bg-neutral-900 px-3 py-2',
+          dragging ? 'cursor-grabbing' : 'cursor-grab'
+        )}
+        onPointerDown={onDragStart}
+        onPointerMove={onDragMove}
+        onPointerUp={onDragEnd}
+        onPointerCancel={onDragEnd}
+        onDoubleClick={() => setPos(null)}
+        title="Drag to move · double-click to reset position"
+        data-testid="calculator-drag-handle"
+      >
         <div className="flex items-center gap-2">
+          <GripHorizontal className="h-4 w-4 text-neutral-500" aria-hidden="true" />
           <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#FFE45C]">Scientific Calculator</span>
         </div>
         <div className="flex items-center gap-1.5">

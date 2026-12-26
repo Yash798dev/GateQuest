@@ -44,7 +44,7 @@ Key files
 | | Value (configurable) |
 |---|---|
 | Trial | 3 days, full access, once per person |
-| Premium | ₹199 (`19900` paise), INR, 30 days, one-time payment, no auto-renewal |
+| Premium | ₹199 (`19900` paise), INR, 90 days, one-time payment, no auto-renewal |
 | Gateway | Razorpay (Standard Checkout + server-side verification + webhooks) |
 
 Price, duration, currency and availability live in `subscription_plans`; trial length lives in `system_settings`
@@ -197,15 +197,15 @@ Refusals:
 403 { "error": "Your free trial has ended. Upgrade to GateQuest Premium to continue using this feature.",
       "code": "PREMIUM_REQUIRED", "trialEnded": true,
       "feature": { "key": "mock_test.start", "displayName": "Full-length mock tests", "description": "…" },
-      "upsell": { "planName": "GateQuest Premium", "pricePaise": 19900, "currency": "INR", "durationDays": 30 } }
+      "upsell": { "planName": "GateQuest Premium", "pricePaise": 19900, "currency": "INR", "durationDays": 90 } }
 ```
 
 ### Example – payment
 
 ```http
 POST /api/billing/orders            (body ignored; amount/currency/duration/user come from the server)
-→ 201 { "orderId": "order_Nx…", "amountPaise": 19900, "currency": "INR", "durationDays": 30,
-        "keyId": "rzp_live_…", "name": "GateQuest", "description": "GateQuest Premium · 30 days",
+→ 201 { "orderId": "order_Nx…", "amountPaise": 19900, "currency": "INR", "durationDays": 90,
+        "keyId": "rzp_live_…", "name": "GateQuest", "description": "GateQuest Premium · 90 days",
         "prefill": { "name": "…", "email": "…" }, "reused": false }
 
 POST /api/billing/verify
@@ -293,7 +293,7 @@ destructive/config changes need `confirm: true`; the secret keys are never retur
 
 ## 16. Environment variables
 
-See `backend/.env.example`. Core: `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`, `PREMIUM_PRICE_PAISE=19900`, `PREMIUM_DURATION_DAYS=30`,
+See `backend/.env.example`. Core: `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`, `PREMIUM_PRICE_PAISE=19900`, `PREMIUM_DURATION_DAYS=90`,
 `FREE_TRIAL_DAYS=3`, `DEVICE_LIMIT=2` (1–2; the DB trigger hard-caps at 2), `SESSION_IDLE_TIMEOUT_MINUTES=30`, `REQUIRE_REQUEST_PROOF=true`, `RENEWAL_WINDOW_DAYS=7`,
 `DEVICE_REPLACEMENT_MAX_PER_DAY=3`, `TRIAL_IP_ALERT_THRESHOLD=5`, `ADMIN_ALERT_WEBHOOK_URL`, `AI_TUTOR_MAX_PER_HOUR=40`, `AI_TUTOR_MAX_CONCURRENT=2`.
 `MAX_ACTIVE_SESSIONS` is fixed at 1 by a database index (not configurable). No secret is ever sent to the frontend; the frontend only receives the public key id inside the order response.

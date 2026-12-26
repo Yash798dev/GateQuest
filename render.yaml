@@ -43,7 +43,7 @@ services:
       - key: PREMIUM_PRICE_PAISE
         value: "19900"
       - key: PREMIUM_DURATION_DAYS
-        value: "30"
+        value: "90"
       - key: FREE_TRIAL_DAYS
         value: "3"
       - key: DEVICE_LIMIT

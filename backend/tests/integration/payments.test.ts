@@ -33,9 +33,9 @@ describeDb('Razorpay payments and premium lifecycle', () => {
   it('creates an order from server-side price only; client-supplied amount/currency/duration/user are ignored', async () => {
     const { device } = await student();
     const o = await order(device, { amountPaise: 1, amount: 1, currency: 'USD', durationDays: 9999, userId: 'someone-else', planId: 'x' });
-    expect(o).toMatchObject({ amountPaise: 19900, currency: 'INR', durationDays: 30 });
+    expect(o).toMatchObject({ amountPaise: 19900, currency: 'INR', durationDays: 90 });
     const row = await prisma.payment.findFirstOrThrow();
-    expect(row).toMatchObject({ amountPaise: 19900, currency: 'INR', durationDays: 30, status: 'CREATED' });
+    expect(row).toMatchObject({ amountPaise: 19900, currency: 'INR', durationDays: 90, status: 'CREATED' });
     expect(gw.orders.get(o.orderId)!.amount).toBe(19900);
   });
 
@@ -55,7 +55,7 @@ describeDb('Razorpay payments and premium lifecycle', () => {
     expect(await prisma.payment.count()).toBe(1);
   });
 
-  it('valid payment: verified server-side, 30 days of premium, trial history untouched', async () => {
+  it('valid payment: verified server-side, 90 days of premium, trial history untouched', async () => {
     const { device, userId } = await student();
     const trialBefore = await prisma.userSubscription.findUniqueOrThrow({ where: { userId } });
     const o = await order(device);
@@ -66,7 +66,7 @@ describeDb('Razorpay payments and premium lifecycle', () => {
     expect(res.body.entitlement.tier).toBe('PREMIUM');
 
     const sub = await prisma.userSubscription.findUniqueOrThrow({ where: { userId } });
-    expect(sub.premiumExpiresAt!.getTime() - sub.premiumStartedAt!.getTime()).toBe(30 * DAY);
+    expect(sub.premiumExpiresAt!.getTime() - sub.premiumStartedAt!.getTime()).toBe(90 * DAY);
     expect(sub.trialStartedAt).toEqual(trialBefore.trialStartedAt);
     expect(sub.trialEndsAt).toEqual(trialBefore.trialEndsAt);
     const pay = await prisma.payment.findFirstOrThrow();
@@ -149,7 +149,7 @@ describeDb('Razorpay payments and premium lifecycle', () => {
     const results = await Promise.all(calls);
     expect(results.every(r => r.status === 200)).toBe(true);
     const sub = await prisma.userSubscription.findUniqueOrThrow({ where: { userId } });
-    expect(sub.premiumExpiresAt!.getTime() - sub.premiumStartedAt!.getTime()).toBe(30 * DAY);
+    expect(sub.premiumExpiresAt!.getTime() - sub.premiumStartedAt!.getTime()).toBe(90 * DAY);
     expect(await prisma.auditLog.count({ where: { action: 'PAYMENT_ACTIVATED_PREMIUM' } })).toBe(1);
   });
 
@@ -286,7 +286,7 @@ describeDb('Razorpay payments and premium lifecycle', () => {
     const { device } = await student();
     const o = await order(device);
     await verify(device, o.orderId, gw.pay(o.orderId).id);
-    __testClock.advance(29 * DAY);
+    __testClock.advance(89 * DAY);
     await relogin(device);
     expect(await tier(device)).toBe('PREMIUM');
     __testClock.advance(2 * DAY);
@@ -303,18 +303,18 @@ describeDb('Razorpay payments and premium lifecycle', () => {
     await verify(device, first.orderId, gw.pay(first.orderId).id);
     const sub1 = await prisma.userSubscription.findUniqueOrThrow({ where: { userId } });
 
-    __testClock.advance(5 * DAY); // 25 days left > 7-day window
+    __testClock.advance(5 * DAY); // 85 days left > 7-day window
     await relogin(device);
     const early = await device.post('/api/billing/orders');
     expect(early.status).toBe(409);
     expect(early.body.code).toBe('ALREADY_PREMIUM');
 
-    __testClock.advance(20 * DAY); // 5 days left
+    __testClock.advance(80 * DAY); // 5 days left
     await relogin(device);
     const second = await order(device);
     await verify(device, second.orderId, gw.pay(second.orderId).id);
     const sub2 = await prisma.userSubscription.findUniqueOrThrow({ where: { userId } });
-    expect(sub2.premiumExpiresAt!.getTime()).toBe(sub1.premiumExpiresAt!.getTime() + 30 * DAY);
+    expect(sub2.premiumExpiresAt!.getTime()).toBe(sub1.premiumExpiresAt!.getTime() + 90 * DAY);
     expect(sub2.premiumStartedAt).toEqual(sub1.premiumStartedAt);
   });
 
@@ -346,7 +346,7 @@ describeDb('Razorpay payments and premium lifecycle', () => {
     const p = gw.pay(a.orderId);
     await verify(device, a.orderId, p.id);
     await prisma.payment.updateMany({ data: { createdAt: new Date(Date.now() - 3600_000) } });
-    __testClock.advance(24 * DAY);
+    __testClock.advance(84 * DAY);
     await relogin(device);
     const b = await order(device);
     gw.payments.set(p.id, { ...p, order_id: b.orderId }); // hostile gateway data: same payment id re-used for order B
