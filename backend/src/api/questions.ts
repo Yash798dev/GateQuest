@@ -325,3 +325,37 @@ export const getPaperProgress = async (req: AuthRequest, res: Response) => {
     return res.status(500).json({ error: 'Failed to fetch paper progress' });
   }
 };
+
+/** Right/wrong totals per subject and per question type from the user's latest attempts. */
+export const getSubjectProgress = async (req: AuthRequest, res: Response) => {
+  try {
+    const userId = req.userId!;
+    const latest = await getLatestAttemptsByQuestion(userId);
+    const ids = Array.from(latest.keys());
+    const subjects: Record<string, { tried: number; right: number; wrong: number }> = {};
+    const types: Record<string, { tried: number; right: number }> = {};
+    if (ids.length > 0) {
+      const rows = await prisma.question.findMany({
+        where: { id: { in: ids } },
+        select: { id: true, type: true, subject: { select: { subjectCode: true } } }
+      });
+      for (const row of rows) {
+        const attempt = latest.get(row.id)!;
+        const code = row.subject?.subjectCode;
+        if (code) {
+          const b = (subjects[code] ??= { tried: 0, right: 0, wrong: 0 });
+          b.tried += 1;
+          if (attempt.isCorrect) b.right += 1;
+          else b.wrong += 1;
+        }
+        const t = (types[row.type] ??= { tried: 0, right: 0 });
+        t.tried += 1;
+        if (attempt.isCorrect) t.right += 1;
+      }
+    }
+    return res.json({ subjects, types });
+  } catch (error) {
+    console.error('Error fetching subject progress:', error);
+    return res.status(500).json({ error: 'Failed to fetch subject progress' });
+  }
+};

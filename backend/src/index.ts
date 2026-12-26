@@ -21,7 +21,8 @@ import {
   getRandomQuestion,
   submitAnswer,
   getFilters,
-  getPaperProgress
+  getPaperProgress,
+  getSubjectProgress
 } from './api/questions';
 import { startPracticeSession, submitPracticeAnswer } from './api/practice';
 import { getCatalog } from './api/catalog';
@@ -103,6 +104,7 @@ app.post('/api/auth/change-password', authenticate, changePassword);
 app.get('/api/catalog', getCatalog);
 app.get('/api/questions/filters', getFilters);
 app.get('/api/questions/paper-progress', authenticate, getPaperProgress);
+app.get('/api/questions/subject-progress', authenticate, getSubjectProgress);
 app.get('/api/questions/random', optionalAuth, getRandomQuestion);
 app.get('/api/questions', optionalAuth, getQuestions);
 app.get('/api/questions/:id', optionalAuth, getQuestionById);
