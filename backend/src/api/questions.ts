@@ -1,0 +1,298 @@
+import { Response } from 'express';
+import prisma from '../config/database';
+import { AuthRequest } from '../middleware/auth';
+import { acceptedAnswerList, evaluateAnswer } from '../services/evaluation';
+import {
+  buildQuestionFilters,
+  extractKeys,
+  getLatestAttemptsByQuestion,
+  getQuestionStates,
+  questionDetailInclude,
+  questionListInclude,
+  sanitizeQuestion
+} from '../services/questionService';
+
+const DIFFICULTY_RANK: Record<string, number> = { Easy: 0, Medium: 1, Hard: 2 };
+
+export const getQuestions = async (req: AuthRequest, res: Response) => {
+  try {
+    const {
+      year,
+      department,
+      subject,
+      topic,
+      type,
+      difficulty,
+      section,
+      marks,
+      paper,
+      session,
+      query,
+      search,
+      attempted,
+      status,
+      bookmarked,
+      sort = 'order',
+      limit = 50,
+      offset = 0
+    } = req.query;
+
+    const userId = req.userId;
+    const where = buildQuestionFilters({
+      year,
+      paper,
+      session,
+      subject,
+      topic,
+      type,
+      difficulty,
+      marks,
+      section,
+      query: query ?? search
+    });
+
+    const and: any[] = where.AND ? [...where.AND] : [];
+    if (department) {
+      and.push({ session: { paper: { exam: { departmentCode: String(department) } } } });
+    }
+
+    // Personal filters (attempted / correct / incorrect / bookmarked / unattempted).
+    const needsUser = Boolean(attempted || status || bookmarked);
+    if (needsUser) {
+      if (!userId) {
+        return res.status(401).json({ error: 'Authentication is required for personal filters' });
+      }
+      const [attempts, bookmarks, latestMap] = await Promise.all([
+        prisma.userQuestionAttempt.findMany({
+          where: { userId, isSkipped: false },
+          select: { questionId: true }
+        }),
+        prisma.userBookmark.findMany({ where: { userId }, select: { questionId: true } }),
+        getLatestAttemptsByQuestion(userId)
+      ]);
+      const attemptedIds = new Set(attempts.map(a => a.questionId));
+      const bookmarkedIds = new Set(bookmarks.map(b => b.questionId));
+
+      if (attempted === 'attempted') and.push({ id: { in: Array.from(attemptedIds) } });
+      if (attempted === 'unattempted') and.push({ id: { notIn: Array.from(attemptedIds) } });
+      if (status === 'correct') {
+        const ids = Array.from(latestMap.values()).filter(a => a.isCorrect).map(a => a.questionId);
+        and.push({ id: { in: ids } });
+      }
+      if (status === 'incorrect') {
+        const ids = Array.from(latestMap.values()).filter(a => !a.isCorrect).map(a => a.questionId);
+        and.push({ id: { in: ids } });
+      }
+      if (bookmarked === 'true' || bookmarked === 'bookmarked') {
+        and.push({ id: { in: Array.from(bookmarkedIds) } });
+      }
+    }
+
+    const finalWhere = and.length > 0 ? { AND: and } : {};
+
+    let orderBy: any[] = [
+      { session: { paper: { exam: { year: 'desc' } } } },
+      { session: { paper: { paperCode: 'asc' } } },
+      { session: { sessionNumber: 'asc' } },
+      { questionNumber: 'asc' }
+    ];
+    if (sort === 'year_asc') {
+      orderBy = [
+        { session: { paper: { exam: { year: 'asc' } } } },
+        { session: { paper: { paperCode: 'asc' } } },
+        { session: { sessionNumber: 'asc' } },
+        { questionNumber: 'asc' }
+      ];
+    } else if (sort === 'recent') {
+      orderBy = [{ createdAt: 'desc' }];
+    }
+
+    const take = Math.min(Math.max(Number(limit) || 25, 1), 100);
+    const skip = Math.max(Number(offset) || 0, 0);
+
+    const [questions, total] = await Promise.all([
+      prisma.question.findMany({
+        where: finalWhere,
+        include: questionListInclude,
+        orderBy,
+        take: sort === 'difficulty' ? Math.max(take + skip, 500) : take,
+        skip: sort === 'difficulty' ? 0 : skip
+      }),
+      prisma.question.count({ where: finalWhere })
+    ]);
+
+    let shaped = questions;
+    if (sort === 'difficulty') {
+      shaped = [...questions]
+        .sort((a, b) => (DIFFICULTY_RANK[a.difficulty] ?? 0) - (DIFFICULTY_RANK[b.difficulty] ?? 0))
+        .slice(skip, skip + take);
+    }
+
+    const states = await getQuestionStates(userId, shaped.map(q => q.id));
+    const items = shaped.map(q => ({
+      ...sanitizeQuestion(q),
+      userState: userId ? states[q.id] ?? null : null
+    }));
+
+    return res.json({ questions: items, total, limit: take, offset: skip });
+  } catch (error) {
+    console.error('Error fetching questions:', error);
+    return res.status(500).json({ error: 'Failed to fetch questions' });
+  }
+};
+
+export const getQuestionById = async (req: AuthRequest, res: Response) => {
+  try {
+    const { id } = req.params;
+    const question = await prisma.question.findUnique({
+      where: { id },
+      include: questionDetailInclude
+    });
+    if (!question) return res.status(404).json({ error: 'Question not found' });
+
+    const [states, related] = await Promise.all([
+      getQuestionStates(req.userId, [id]),
+      prisma.question.findMany({
+        where: { topicId: question.topicId, id: { not: id } },
+        include: questionListInclude,
+        orderBy: [{ session: { paper: { exam: { year: 'desc' } } } }, { questionNumber: 'asc' }],
+        take: 4
+      })
+    ]);
+
+    return res.json({
+      ...sanitizeQuestion(question),
+      userState: req.userId ? states[id] ?? null : null,
+      related: related.map(q => sanitizeQuestion(q))
+    });
+  } catch (error) {
+    console.error('Error fetching question:', error);
+    return res.status(500).json({ error: 'Failed to fetch question' });
+  }
+};
+
+export const getRandomQuestion = async (req: AuthRequest, res: Response) => {
+  try {
+    const { subject, topic, difficulty, type, year } = req.query;
+    const where = buildQuestionFilters({ subject, topic, difficulty, type, year });
+    const count = await prisma.question.count({ where });
+    if (count === 0) return res.status(404).json({ error: 'No questions found' });
+    const randomIndex = Math.floor(Math.random() * count);
+
+    const question = await prisma.question.findFirst({
+      where,
+      include: questionDetailInclude,
+      skip: randomIndex
+    });
+    if (!question) return res.status(404).json({ error: 'No questions found' });
+
+    const states = await getQuestionStates(req.userId, [question.id]);
+    return res.json({
+      ...sanitizeQuestion(question),
+      userState: req.userId ? states[question.id] ?? null : null
+    });
+  } catch (error) {
+    console.error('Error fetching random question:', error);
+    return res.status(500).json({ error: 'Failed to fetch random question' });
+  }
+};
+
+/**
+ * Stateless grading endpoint (does not save an attempt). The stateful practice
+ * workflow uses POST /api/practice/answer so XP and progress are awarded once.
+ */
+export const submitAnswer = async (req: AuthRequest, res: Response) => {
+  try {
+    const { id } = req.params;
+    const { answer } = req.body;
+
+    const question = await prisma.question.findUnique({
+      where: { id },
+      include: {
+        answerKeys: true,
+        options: true,
+        explanation: true,
+        optionExplanations: true
+      }
+    });
+    if (!question) return res.status(404).json({ error: 'Question not found' });
+
+    const keys = extractKeys(question.answerKeys);
+    const result = evaluateAnswer({
+      type: question.type,
+      marks: question.marks,
+      answer,
+      correctAnswers: keys.correctAnswers,
+      alternateAnswers: keys.alternateAnswers,
+      verificationStatus: keys.verificationStatus
+    });
+
+    return res.json({
+      isCorrect: result.isCorrect,
+      status: result.status,
+      marksObtained: result.marksObtained,
+      mta: result.mta,
+      correctAnswers: result.correctAnswers,
+      acceptedAnswers: acceptedAnswerList(keys.correctAnswers, keys.alternateAnswers),
+      verificationStatus: keys.statuses,
+      verificationNote: result.verificationNote,
+      saved: false,
+      explanation: question.explanation?.explanationText ?? null,
+      whyOthersAreWrong: question.optionExplanations.reduce((acc: Record<string, string>, oe) => {
+        acc[oe.optionLabel] = oe.explanationText;
+        return acc;
+      }, {})
+    });
+  } catch (error) {
+    console.error('Error submitting answer:', error);
+    return res.status(500).json({ error: 'Failed to submit answer' });
+  }
+};
+
+export const getFilters = async (_req: AuthRequest, res: Response) => {
+  try {
+    const [years, subjects, topics, typeRows, difficultyRows, markRows, sectionRows, paperRows, totalQuestions] = await Promise.all([
+      prisma.exam.findMany({ select: { year: true }, orderBy: { year: 'desc' } }),
+      prisma.subject.findMany({ select: { subjectCode: true, subjectName: true }, orderBy: { subjectName: 'asc' } }),
+      prisma.topic.findMany({
+        select: { topicCode: true, topicName: true, subject: { select: { subjectCode: true, subjectName: true } } },
+        orderBy: { topicName: 'asc' }
+      }),
+      prisma.question.groupBy({ by: ['type'], _count: { _all: true } }),
+      prisma.question.groupBy({ by: ['difficulty'], _count: { _all: true } }),
+      prisma.question.groupBy({ by: ['marks'], _count: { _all: true } }),
+      prisma.question.groupBy({ by: ['section'], _count: { _all: true } }),
+      prisma.paper.findMany({
+        select: {
+          paperCode: true,
+          paperName: true,
+          exam: { select: { year: true, departmentCode: true } },
+          sessions: { select: { sessionNumber: true, _count: { select: { questions: true } } }, orderBy: { sessionNumber: 'asc' } }
+        },
+        orderBy: [{ exam: { year: 'desc' } }, { paperCode: 'asc' }]
+      }),
+      prisma.question.count()
+    ]);
+
+    return res.json({
+      years: years.map(y => y.year),
+      subjects,
+      topics,
+      types: typeRows.map(r => ({ value: r.type, count: r._count._all })),
+      difficulties: difficultyRows.map(r => ({ value: r.difficulty, count: r._count._all })),
+      marks: markRows.map(r => ({ value: r.marks, count: r._count._all })).sort((a, b) => a.value - b.value),
+      sections: sectionRows.map(r => ({ value: r.section, count: r._count._all })),
+      papers: paperRows.map(p => ({
+        year: p.exam.year,
+        departmentCode: p.exam.departmentCode,
+        paperCode: p.paperCode,
+        paperName: p.paperName,
+        sessions: p.sessions.map(s => ({ sessionNumber: s.sessionNumber, questionCount: s._count.questions }))
+      })),
+      totalQuestions
+    });
+  } catch (error) {
+    console.error('Error fetching filters:', error);
+    return res.status(500).json({ error: 'Failed to fetch filters' });
+  }
+};

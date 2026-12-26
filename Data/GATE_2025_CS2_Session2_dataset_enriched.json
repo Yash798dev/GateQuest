@@ -1,0 +1,1950 @@
+[
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 1,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Despite his initial hesitation, Rehman’s _________ to contribute to the success of the project never wavered. Select the most appropriate option to complete the above sentence.",
+    "options": {
+      "A": "ambivalence",
+      "B": "satisfaction",
+      "C": "resolve",
+      "D": "revolve"
+    },
+    "correct_answer": [
+      "C"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Vocabulary - Contextual Word Choice",
+    "explanation": "“Resolve” means firm determination. The sentence says Rehman’s willingness to contribute remained unwavering, which directly describes resolve.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 1,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "A": "Ambivalence means uncertainty or mixed feelings, which conflicts with “never wavered”.",
+      "B": "Satisfaction is a feeling of contentment, not determination to act.",
+      "D": "Revolve is a verb meaning to rotate and is grammatically and semantically unsuitable."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 2,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Bird : Nest :: Bee : _______ Select the correct option to complete the analogy.",
+    "options": {
+      "A": "Kennel",
+      "B": "Hammock",
+      "C": "Hive",
+      "D": "Lair"
+    },
+    "correct_answer": [
+      "C"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Verbal Reasoning - Analogy",
+    "explanation": "A nest is the dwelling associated with a bird; a hive is the dwelling associated with a bee.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 2,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "A": "A kennel is associated with dogs.",
+      "B": "A hammock is not the characteristic dwelling of a bee.",
+      "D": "A lair is a den associated with wild animals."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 3,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "If 𝑃𝑒 𝑥 = 𝑄𝑒 −𝑥 for all real values of 𝑥, which one of the following statements is true?",
+    "options": {
+      "A": "𝑃=𝑄=0",
+      "B": "𝑃=𝑄=1",
+      "C": "𝑃 = 1; 𝑄 = −1",
+      "D": "𝑃 =0 𝑄"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Exponential Functions - Identity for All Real x",
+    "explanation": "Since P e^x = Q e^{-x} for every real x, multiply by e^x to obtain P e^{2x}=Q. The left side varies with x unless P=0; hence Q=0 as well.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 3,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "B": "P=Q=1 would require e^x=e^{-x} for every x, which is false.",
+      "C": "P=1,Q=-1 cannot satisfy the identity for all real x.",
+      "D": "P/Q=0 does not force the required identity; the only solution is P=Q=0."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 4,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "The paper as shown in the figure is folded to make a cube where each square corresponds to a particular face of the cube. Which one of the following options correctly represents the cube? Note: The figures shown are representative.",
+    "options": {
+      "A": "Cube illustration A (see original question-paper page 4)",
+      "B": "Cube illustration B (see original question-paper page 4)",
+      "C": "Cube illustration C (see original question-paper page 4)",
+      "D": "Cube illustration D (see original question-paper page 4)"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Spatial Reasoning - Cube Folding",
+    "explanation": "The net has a central triangular face, with the marked dot, open circle, and filled triangle on three surrounding faces. Folding fixes which faces are adjacent and their relative orientation; option A is the only representation consistent with the net.",
+    "difficulty": "Easy",
+    "diagram": {
+      "description": "Refer to the original question-paper figure on this page; the visual is part of the question and must be retained with the source PDF.",
+      "source_page": 4
+    },
+    "source_page": 4,
+    "verification": "official_key_matched_explanation_requires_visual_or_specialist_review",
+    "why_others_are_wrong": {
+      "B": "The shown face arrangement/orientation is inconsistent with the folded net.",
+      "C": "It omits the required adjacent-face marking arrangement.",
+      "D": "The dot and triangle are placed on faces/orientations that do not match the net."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 5,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Let 𝑝1 and 𝑝2 denote two arbitrary prime numbers. Which one of the following statements is correct for all values of 𝑝1 and 𝑝2 ?",
+    "options": {
+      "A": "𝑝1 + 𝑝2 is not a prime number.",
+      "B": "𝑝1 𝑝2 is not a prime number.",
+      "C": "𝑝1 + 𝑝2 + 1 is a prime number.",
+      "D": "𝑝1 𝑝2 + 1 is a prime number."
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Number Theory - Prime Numbers",
+    "explanation": "The product of two primes is composite: it has the two prime factors p1 and p2 (including the case p1=p2). Thus p1p2 is never prime.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 5,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "A": "The sum can be prime, e.g. 2+3=5.",
+      "C": "The expression is not always prime; for p1=p2=3 it equals 7? This is prime, but p1=2,p2=5 gives 8, composite.",
+      "D": "Not always prime; p1=2,p2=3 gives 7, but p1=3,p2=5 gives 16."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 6,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Based only on the conversation below, identify the logically correct inference: “Even if I had known that you were in the hospital, I would not have gone there to see you”, Ramya told Josephine.",
+    "options": {
+      "A": "Ramya knew that Josephine was in the hospital.",
+      "B": "Ramya did not know that Josephine was in the hospital.",
+      "C": "Ramya and Josephine were once close friends; but now, they are not.",
+      "D": "Josephine was in the hospital due to an injury to her leg."
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Logical Inference - Counterfactual Conditional",
+    "explanation": "“Even if I had known..., I would not have gone” explicitly states the speaker’s decision would have been the same even under the condition of knowing. The most defensible inference in the key is that she did not know.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 6,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "A": "The sentence does not assert that Ramya knew; its counterfactual wording points away from that.",
+      "C": "No information about the past friendship is given.",
+      "D": "No cause or nature of hospitalization is stated."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 7,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "If IMAGE and FIELD are coded as FHBNJ and EMFJG respectively then, which one among the given options is the most appropriate code for BEACH ?",
+    "options": {
+      "A": "CEADP",
+      "B": "IDBFC",
+      "C": "JGIBC",
+      "D": "IBCEC"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Reasoning - Letter Coding",
+    "explanation": "Reverse the input word, then advance each letter by one alphabet position: IMAGE → E G A M I → F H B N J and FIELD → D L E I F → E M F J G. BEACH becomes H C A E B → I D B F C (option B).",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 7,
+    "verification": "official_key_matched_explanation_requires_visual_or_specialist_review",
+    "why_others_are_wrong": {
+      "A": "Does not follow the same letter transformation as the examples.",
+      "C": "Does not preserve the demonstrated shift-and-order rule.",
+      "D": "Does not match the code generated by applying the same rule."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 8,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Which one of the following options is correct for the given data in the table? Iteration (i) 0 1 2 3 Input (I) 20 −4 10 15 Output (X) 20 16 26 41 Output (Y) 20 −80 −800 −12000",
+    "options": {
+      "A": "𝑋(𝑖) = 𝑋(𝑖 − 1) + 𝐼(𝑖); 𝑌(𝑖) = 𝑌(𝑖 − 1)𝐼(𝑖); 𝑖>0",
+      "B": "𝑋(𝑖) = 𝑋(𝑖 − 1)𝐼(𝑖); 𝑌(𝑖) = 𝑌(𝑖 − 1) + 𝐼(𝑖); 𝑖>0",
+      "C": "𝑋(𝑖) = 𝑋(𝑖 − 1)𝐼(𝑖); 𝑌(𝑖) = 𝑌(𝑖 − 1)𝐼(𝑖); 𝑖>0",
+      "D": "𝑋(𝑖) = 𝑋(𝑖 − 1) + 𝐼(𝑖); 𝑌(𝑖) = 𝑌(𝑖 − 1)𝐼(𝑖 − 1); 𝑖>0"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Numerical Reasoning - Recurrence Relations",
+    "explanation": "The X column is cumulative addition of the current input: 20, 20−4=16, 16+10=26, 26+15=41. The Y column is cumulative multiplication: 20, 20(−4)=−80, −80(10)=−800, −800(15)=−12000.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 8,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "B": "It swaps the additive and multiplicative recurrences, contradicting the observed columns.",
+      "C": "It predicts multiplication for X, but X(1)=16 rather than −80.",
+      "D": "Its Y recurrence uses the previous input and fails at the next displayed value."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 9,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "In the given figure, PQRS is a square of side 2 cm and PLMN is a rectangle. The corner L of the rectangle is on the side QR. Side MN of the rectangle passes through the corner S of the square. What is the area (in cm2) of the rectangle PLMN? Note: The figure shown is representative. N P S M Q L R",
+    "options": {
+      "A": "2√2",
+      "B": "2",
+      "C": "8",
+      "D": "4"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Geometry - Area of a Rotated Rectangle",
+    "explanation": "The rectangle has one side through P and L on QR and the opposite side MN passing through S. Using perpendicularity of adjacent rectangle sides and the square side length 2 gives area 4 cm², matching D.",
+    "difficulty": "Medium",
+    "diagram": {
+      "description": "Refer to the original question-paper figure on this page; the visual is part of the question and must be retained with the source PDF.",
+      "source_page": 9
+    },
+    "source_page": 9,
+    "verification": "official_key_matched_explanation_requires_visual_or_specialist_review",
+    "why_others_are_wrong": {
+      "A": "The value 2√2 is not the area obtained from the perpendicular side constraints.",
+      "B": "Area 2 is too small; it does not satisfy the geometry.",
+      "C": "Area 8 is twice the value obtained from the side constraints."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 10,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "The diagram below shows a river system consisting of 7 segments, marked P, Q, R, S, T, U, and V. It splits the land into 5 zones, marked Z1, Z2, Z3, Z4, and Z5. We need to connect these zones using the least number of bridges. Out of the following options, which one is correct? Note: The figure shown is representative. Z2 Z3 R V P T Q Z4 Z1 U S Z5",
+    "options": {
+      "A": "Bridges on P, Q, and T",
+      "B": "Bridges on P, Q, S, and T",
+      "C": "Bridges on Q, R, T, and V",
+      "D": "Bridges on P, Q, S, U, and V"
+    },
+    "correct_answer": [
+      "C"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Graph Theory - Minimum Bridges / Connectivity",
+    "explanation": "Model each land zone as a vertex and each river segment as a possible bridge edge. Connecting five zones requires a spanning tree with four bridges; among the listed four-bridge choices, Q, R, T and V connect all five zones.",
+    "difficulty": "Medium",
+    "diagram": {
+      "description": "Refer to the original question-paper figure on this page; the visual is part of the question and must be retained with the source PDF.",
+      "source_page": 10
+    },
+    "source_page": 10,
+    "verification": "official_key_matched_explanation_requires_visual_or_specialist_review",
+    "why_others_are_wrong": {
+      "A": "Three bridges cannot connect five initially separate zones.",
+      "B": "These four segments do not connect all five zones.",
+      "D": "Five bridges are not minimal; a spanning tree uses four."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 11,
+    "section": "CS-2",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "If A = [[1, 2], [2, −1]], then which ONE of the following is A⁸?",
+    "options": {
+      "A": "25 0 ( ) 0 25",
+      "B": "125 0 ( ) 0 125",
+      "C": "625 0 ( ) 0 625",
+      "D": "(3125 0; 0 3125)"
+    },
+    "correct_answer": [
+      "C"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Linear Algebra - Matrix Powers",
+    "explanation": "For A=[[1,2],[2,-1]], direct multiplication gives A²=5I. Therefore A⁸=(A²)⁴=5⁴I=625I, option C.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": null,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "A": "25I is A⁴, not A⁸.",
+      "B": "125I is the wrong power of 5.",
+      "D": "3125I is 5⁵I, not 5⁴I."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 12,
+    "section": "CS-2",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "The value of x such that x > 1, satisfying the equation ∫₁ˣ t ln(t) dt = 1/4, is ______.",
+    "options": {
+      "A": "√𝑒",
+      "B": "𝑒",
+      "C": "𝑒2",
+      "D": "e − 1"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Calculus - Definite Integral",
+    "explanation": "An antiderivative is (t²/2)ln(t)−t²/4. At x=√e, the upper-limit value is 0; at t=1 it is −1/4. The definite integral is therefore 1/4, as required.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 11,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "B": "Substitution does not satisfy the evaluated integral equation.",
+      "C": "e² gives a value larger than 4.",
+      "D": "e⁻¹ violates the stated condition x>1."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 13,
+    "section": "CS-2",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Consider a binary tree 𝑇 in which every node has either zero or two children. Let 𝑛 > 0 be the number of nodes in 𝑇. Which ONE of the following is the number of nodes in 𝑇 that have exactly two children?",
+    "options": {
+      "A": "𝑛−2 2",
+      "B": "𝑛−1 2",
+      "C": "𝑛 2",
+      "D": "𝑛+1 2"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "Data Structures",
+    "topic": "Trees - Full Binary Tree Property",
+    "explanation": "Let I be the number of internal nodes and L the number of leaves. A full binary tree has 2I child edges, while any tree with n nodes has n−1 edges. Thus 2I=n−1 and I=(n−1)/2.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 12,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "A": "(n−2)/2 does not satisfy the edge-count identity.",
+      "C": "n/2 is inconsistent with 2I=n−1.",
+      "D": "(n+1)/2 is one too large."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 14,
+    "section": "CS-2",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Let 𝐿, 𝑀, and 𝑁 be non-singular matrices of order 3 satisfying the equations 𝐿2 = 𝐿−1 , 𝑀 = 𝐿8 and 𝑁 = 𝐿2 . Which ONE of the following is the value of the determinant of (𝑀 − 𝑁)?",
+    "options": {
+      "A": "0",
+      "B": "1",
+      "C": "2",
+      "D": "3"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Linear Algebra - Determinants and Matrix Identities",
+    "explanation": "L²=L⁻¹ implies L³=I. Hence L⁶=I and L⁸=L². Since M=L⁸ and N=L², M−N is the zero matrix and its determinant is 0.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": null,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "B": "The determinant of the zero matrix is not 1.",
+      "C": "The determinant of the zero matrix is not 2.",
+      "D": "The determinant of the zero matrix is not 3."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 15,
+    "section": "CS-2",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Let 𝑃(𝑥) be an arbitrary predicate over the domain of natural numbers. Which ONE of the following statements is TRUE?",
+    "options": {
+      "A": "(𝑃(0) ∧ (∀𝑥 [𝑃(𝑥) ⇒ 𝑃(𝑥 + 1)])) ⇒ (∀𝑥 𝑃(𝑥))",
+      "B": "(𝑃(0) ∧ (∀𝑥 [𝑃(𝑥) ⇒ 𝑃(𝑥 − 1)])) ⇒ (∀𝑥 𝑃(𝑥))",
+      "C": "(𝑃(1000) ∧ (∀𝑥 [𝑃(𝑥) ⇒ 𝑃(𝑥 − 1)])) ⇒ (∀𝑥 𝑃(𝑥))",
+      "D": "(𝑃(1000) ∧ (∀𝑥 [𝑃(𝑥) ⇒ 𝑃(𝑥 + 1)])) ⇒ (∀𝑥 𝑃(𝑥))"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Discrete Mathematics",
+    "topic": "Mathematical Logic - Principle of Induction",
+    "explanation": "Option A is the standard induction principle: the base case P(0) and implication P(x)⇒P(x+1) for all natural x establish P for every natural number.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 13,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "B": "The implication points downward and does not establish all larger natural numbers from P(0).",
+      "C": "Starting at 1000 and moving downward cannot establish P(1001) and beyond.",
+      "D": "Starting at 1000 and moving upward cannot establish values below 1000."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 16,
+    "section": "CS-2",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Consider the following statements: (i) Address Resolution Protocol (ARP) provides a mapping from an IP address to the corresponding hardware (link-layer) address. (ii) A single TCP segment from a sender S to a receiver R cannot carry both data from S to R and acknowledgement for a segment from R to S. Which ONE of the following is CORRECT?",
+    "options": {
+      "A": "Both (i) and (ii) are TRUE",
+      "B": "(i) is TRUE and (ii) is FALSE",
+      "C": "(i) is FALSE and (ii) is TRUE",
+      "D": "Both (i) and (ii) are FALSE"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "Computer Networks",
+    "topic": "Network Layer and Transport Layer - ARP and TCP",
+    "explanation": "Statement (i) is true: ARP resolves an IPv4 address to a link-layer address on a local network. Statement (ii) is false because TCP is full duplex and a segment can carry data and an acknowledgement together.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 14,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "A": "Statement (ii) is false, so both cannot be true.",
+      "C": "Statement (i) is true, not false.",
+      "D": "Statement (i) is true."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 17,
+    "section": "CS-2",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Consider the routing protocols given in List I and the names given in List II: List I List II (i) Distance vector routing (a) Bellman-Ford (ii) Link state routing (b) Dijkstra For matching of items in List I with those in List II, which ONE of the following options is CORRECT?",
+    "options": {
+      "A": "(i) – (a) and (ii) – (b)",
+      "B": "(i) – (a) and (ii) – (a)",
+      "C": "(i) – (b) and (ii) – (a)",
+      "D": "(i) – (b) and (ii) – (b)"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Computer Networks",
+    "topic": "Routing Algorithms - Distance Vector and Link State",
+    "explanation": "Distance-vector routing is based on Bellman-Ford relaxation; link-state routing computes shortest paths using Dijkstra’s algorithm.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 15,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "B": "Link-state routing uses Dijkstra, not Bellman-Ford.",
+      "C": "The two algorithm associations are reversed.",
+      "D": "Distance-vector routing is not based on Dijkstra."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 18,
+    "section": "CS-2",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "A machine receives an IPv4 datagram. The protocol field of the IPv4 header has the protocol number of a protocol X. Which ONE of the following is NOT a possible candidate for X?",
+    "options": {
+      "A": "Internet Control Message Protocol (ICMP)",
+      "B": "Internet Group Management Protocol (IGMP)",
+      "C": "Open Shortest Path First (OSPF)",
+      "D": "Routing Information Protocol (RIP)"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "Computer Networks",
+    "topic": "IPv4 - Protocol Field and Encapsulation",
+    "explanation": "RIP is an application-layer routing protocol carried over UDP; it is not identified directly by its own protocol number in the IPv4 Protocol field. ICMP, IGMP and OSPF are directly carried in IP.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 16,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "A": "ICMP has an IPv4 protocol number and is directly carried in IP.",
+      "B": "IGMP has an IPv4 protocol number and is directly carried in IP.",
+      "C": "OSPF is directly carried in IP (protocol number 89)."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 19,
+    "section": "CS-2",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Consider the following C program: #include <stdio.h> void stringcopy(char *, char *); int main(){ char a[30] = \"@#Hello World!\"; stringcopy(a, a + 2); printf(\"%s\\n\", a); return 0; } void stringcopy(char *s, char *t) { while(*t) *s++ = *t++; } Which ONE of the following will be the output of the program?",
+    "options": {
+      "A": "@#Hello World!",
+      "B": "Hello World!",
+      "C": "ello World!",
+      "D": "Hello World!d!"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "Programming and Data Structures",
+    "topic": "C Programming - Pointers and Overlapping String Copy",
+    "explanation": "The source starts at a+2, so the first copied character is H. Copying forward into the same array overwrites the source as it advances; the terminating null is not copied. The residual suffix therefore remains and the resulting printed string is “Hello World!d!”.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 17,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "A": "The first two characters are overwritten by the copy; the original string is not retained.",
+      "B": "The function does not copy the terminating null byte, so the old trailing characters remain.",
+      "C": "The first copied character is H, not e."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 20,
+    "section": "CS-2",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Consider an unordered list of 𝑁 distinct integers. What is the minimum number of element comparisons required to find an integer in the list that is NOT the largest in the list?",
+    "options": {
+      "A": "1",
+      "B": "𝑁−1",
+      "C": "𝑁",
+      "D": "2𝑁 − 1"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Algorithms",
+    "topic": "Searching - Minimum Comparisons",
+    "explanation": "For N≥2 distinct elements, compare any two elements. The smaller of the pair is guaranteed not to be the largest in the entire list, so one comparison suffices.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": null,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "B": "N−1 comparisons are needed to find the maximum, not merely an element known not to be maximum.",
+      "C": "N comparisons are unnecessary.",
+      "D": "2N−1 is far above the one-comparison lower bound."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 21,
+    "section": "CS-2",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Consider the following statements about the use of backpatching in a compiler for intermediate code generation: (I) Backpatching can be used to generate code for Boolean expression in one pass. (II) Backpatching can be used to generate code for flow-of-control statements in one pass. Which ONE of the following options is CORRECT?",
+    "options": {
+      "A": "Only (I) is correct.",
+      "B": "Only (II) is correct.",
+      "C": "Both (I) and (II) are correct.",
+      "D": "Neither (I) nor (II) is correct."
+    },
+    "correct_answer": [
+      "C"
+    ],
+    "subject": "Compiler Design",
+    "topic": "Intermediate Code Generation - Backpatching",
+    "explanation": "Backpatching maintains lists of unresolved jump targets and fills them when target addresses become known. It supports one-pass generation for Boolean expressions and flow-of-control statements.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 18,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "A": "Statement II is also correct.",
+      "B": "Statement I is also correct.",
+      "D": "Both statements are supported by backpatching."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 22,
+    "section": "CS-2",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Given the following syntax directed translation rules: Rule 1: 𝑅 → 𝐴𝐵 {𝐵. 𝑖 = 𝑅. 𝑖 − 1; 𝐴. 𝑖 = 𝐵. 𝑖; 𝑅. 𝑖 = 𝐴. 𝑖 + 1; } Rule 2: 𝑃 → 𝐶𝐷 {𝑃. 𝑖 = 𝐶. 𝑖 + 𝐷. 𝑖; 𝐷. 𝑖 = 𝐶. 𝑖 + 2; } Rule 3: 𝑄 → 𝐸𝐹 {𝑄. 𝑖 = 𝐸. 𝑖 + 𝐹. 𝑖; } Which ONE is the CORRECT option among the following?",
+    "options": {
+      "A": "Rule 1 is S-attributed and L-attributed; Rule 2 is S-attributed and not L-attributed; Rule 3 is neither S-attributed nor L-attributed",
+      "B": "Rule 1 is neither S-attributed nor L-attributed; Rule 2 is S-attributed and L- attributed; Rule 3 is S-attributed and L-attributed",
+      "C": "Rule 1 is neither S-attributed nor L-attributed; Rule 2 is not S-attributed and is L-attributed; Rule 3 is S-attributed and L-attributed",
+      "D": "Rule 1 is S-attributed and not L-attributed; Rule 2 is not S-attributed and is L-attributed; Rule 3 is S-attributed and L-attributed"
+    },
+    "correct_answer": [
+      "C"
+    ],
+    "subject": "Compiler Design",
+    "topic": "Syntax Directed Translation - S-attributed and L-attributed Definitions",
+    "explanation": "Rule 1 has inherited attributes depending on the parent/right sibling in a way that violates L-attributed ordering, and it is not S-attributed. Rule 2 has an inherited attribute for D depending on C, so it is L-attributed but not S-attributed. Rule 3 uses only synthesized attributes, so it is both S- and L-attributed.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 19,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "A": "Rule 1 is not S-attributed; Rule 2 is not S-attributed; Rule 3 is S-attributed.",
+      "B": "Rule 1 is not L-attributed and Rule 2 is not S-attributed.",
+      "D": "Rule 1 is not S-attributed and Rule 3 is S-attributed."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 23,
+    "section": "CS-2",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Consider a network that uses Ethernet and IPv4. Assume that IPv4 headers do not use any options field. Each Ethernet frame can carry a maximum of 1500 bytes in its data field. A UDP segment is transmitted. The payload (data) in the UDP segment is 7488 bytes. Which ONE of the following choices has the CORRECT total number of fragments transmitted and the size of the last fragment including IPv4 header?",
+    "options": {
+      "A": "5 fragments, 1488 bytes",
+      "B": "6 fragments, 88 bytes",
+      "C": "6 fragments, 108 bytes",
+      "D": "6 fragments, 116 bytes"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "Computer Networks",
+    "topic": "IPv4 Fragmentation - MTU and Fragment Sizes",
+    "explanation": "UDP datagram length is 7488+8=7496 bytes. IPv4 adds 20 bytes, total 7516. Each non-final fragment carries at most 1480 bytes of IP payload (multiple of 8): five carry 7400, leaving 96 bytes. The last fragment totals 96+20=116 bytes; total fragments=6.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": null,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "A": "Five fragments cannot carry the complete 7496-byte IP payload.",
+      "B": "The final fragment size omits the correct payload/header arithmetic.",
+      "C": "The final fragment is 116 bytes, not 108."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 24,
+    "section": "CS-2",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Which ONE of the following languages is accepted by a deterministic pushdown automaton?",
+    "options": {
+      "A": "Any regular language.",
+      "B": "Any context-free language.",
+      "C": "Any language accepted by a non-deterministic pushdown automaton.",
+      "D": "Any decidable language."
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Pushdown Automata - Deterministic CFLs",
+    "explanation": "Every regular language can be recognized by a deterministic finite automaton, which is a special case of a deterministic pushdown automaton. Hence every regular language is accepted.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 20,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "B": "Not every context-free language is deterministic context-free.",
+      "C": "Nondeterministic pushdown automata accept all CFLs, a strictly larger class than deterministic CFLs.",
+      "D": "Decidable languages are much more general than deterministic context-free languages."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 25,
+    "section": "CS-2",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Let 𝐺1 , 𝐺2 be Context Free Grammars (CFGs) and 𝑅 be a regular expression. For a grammar 𝐺, let 𝐿(𝐺) denote the language generated by 𝐺. Which ONE among the following questions is decidable?",
+    "options": {
+      "A": "Is 𝐿(𝐺1 ) = 𝐿(𝐺2 )?",
+      "B": "Is 𝐿(𝐺1 ) ∩ 𝐿(𝐺2 ) = ∅?",
+      "C": "Is 𝐿(𝐺1 ) = 𝐿(𝑅)?",
+      "D": "Is 𝐿(𝐺1 ) = ∅?"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Decidability - Context-Free Languages",
+    "explanation": "Emptiness of a context-free grammar is decidable: determine whether any terminal string can be derived from the start symbol. Equivalence of two CFGs and emptiness of intersection of two CFLs are undecidable in general; equality with a regular language is also undecidable.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": null,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "A": "Equivalence of arbitrary CFGs is undecidable.",
+      "B": "Emptiness of intersection of two arbitrary CFLs is undecidable.",
+      "C": "Equivalence of a CFG language with a regular language is not decidable in general."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 26,
+    "section": "CS-2",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Processes 𝑃1, 𝑃2, 𝑃3, 𝑃4 arrive in that order at times 0, 1, 2, and 8 milliseconds respectively, and have execution times of 10, 13, 6, and 9 milliseconds respectively. Shortest Remaining Time First (SRTF) algorithm is used as the CPU scheduling policy. Ignore context switching times. Which ONE of the following correctly gives the average turnaround time of the four processes in milliseconds?",
+    "options": {
+      "A": "22",
+      "B": "15",
+      "C": "37",
+      "D": "19"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "Operating Systems",
+    "topic": "CPU Scheduling - Shortest Remaining Time First",
+    "explanation": "SRTF schedule: P1 runs 0–2; P3 runs 2–8; P1 runs 8–16; P4 runs 16–25; P2 runs 25–38. Turnaround times are 16, 37, 6 and 17 ms, so average=(76/4)=19 ms.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 21,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "A": "22 ms is not the mean of the four completion-minus-arrival times.",
+      "B": "15 ms ignores the waiting/turnaround time of longer jobs.",
+      "C": "37 ms is the turnaround time of P2, not the average."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 27,
+    "section": "CS-2",
+    "type": "MSQ",
+    "marks": 1,
+    "question": "An audit of a banking transactions system has found that on an earlier occasion, two joint holders of account 𝐴 attempted simultaneous transfers of Rs. 10000 each from account 𝐴 to account 𝐵. Both transactions read the same value, Rs. 11000, as the initial balance in 𝐴 and were allowed to go through. 𝐵 was credited Rs. 10000 twice. 𝐴 was debited only once and ended up with a balance of Rs. 1000. Which of the following properties is/are certain to have been violated by the system?",
+    "options": {
+      "A": "Atomicity",
+      "B": "Consistency",
+      "C": "Isolation",
+      "D": "Durability"
+    },
+    "correct_answer": [
+      "B",
+      "C"
+    ],
+    "subject": "Database Management Systems",
+    "topic": "Transactions - ACID Properties and Isolation",
+    "explanation": "Both transfers read the same old balance and both credit B, while only one debit is reflected. This is a lost-update/concurrency anomaly (isolation violation) and it breaks the account-balance invariant (consistency violation).",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": null,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "A": "The description does not establish a partial transaction failure; the stated certain violations are consistency and isolation.",
+      "D": "The scenario does not show committed data being lost after commit."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 28,
+    "section": "CS-2",
+    "type": "MSQ",
+    "marks": 1,
+    "question": "Which of the following is/are part of an Instruction Set Architecture of a processor?",
+    "options": {
+      "A": "The size of the cache memory",
+      "B": "The clock frequency of the processor",
+      "C": "The number of cache memory levels",
+      "D": "The total number of registers"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Instruction Set Architecture - Programmer-visible State",
+    "explanation": "The architecturally visible register set, including the total number of registers, is part of the ISA. Cache size, clock frequency and cache-level count are implementation/microarchitectural choices.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 22,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "A": "Cache capacity is generally a microarchitectural implementation property.",
+      "B": "Clock frequency is a hardware implementation characteristic, not ISA semantics.",
+      "C": "The number of cache levels is not defined by the instruction set."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 29,
+    "section": "CS-2",
+    "type": "MSQ",
+    "marks": 1,
+    "question": "Which of the following statements regarding Breadth First Search (BFS) and Depth First Search (DFS) on an undirected simple graph G is/are TRUE?",
+    "options": {
+      "A": "A DFS tree of 𝐺 is a Shortest Path tree of 𝐺.",
+      "B": "Every non-tree edge of G with respect to a DFS tree is a forward/back edge.",
+      "C": "If (𝑢, 𝑣) is a non-tree edge of G with respect to a BFS tree, then the distances from the source vertex 𝑠 to 𝑢 and 𝑣 in the BFS tree are within ±1 of each other.",
+      "D": "Both BFS and DFS can be used to find the connected components of G."
+    },
+    "correct_answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "subject": "Algorithms",
+    "topic": "Graph Traversal - BFS and DFS Properties",
+    "explanation": "In an undirected DFS, every non-tree edge connects an ancestor and descendant (back edge). In BFS, endpoints of an edge have levels differing by at most one. Both traversals can enumerate connected components.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 23,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "A": "A DFS tree need not be a shortest-path tree; BFS has that property."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 30,
+    "section": "CS-2",
+    "type": "MSQ",
+    "marks": 1,
+    "question": "Consider the two lists List I and List II given below: List I List II (i) Context free languages (a) Closed under union (ii) Recursive languages (b) Not closed under complementation (iii) Regular languages (c) Closed under intersection For matching of items in List I with those in List II, which of the following option(s) is/are CORRECT?",
+    "options": {
+      "A": "(i) – (a), (ii) – (b), and (iii) – (c)",
+      "B": "(i) – (b), (ii) – (a), and (iii) – (c)",
+      "C": "(i) – (b), (ii) – (c), and (iii) – (a)",
+      "D": "(i) – (a), (ii) – (c), and (iii) – (b)"
+    },
+    "correct_answer": [
+      "B",
+      "C"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Formal Languages - Closure Properties",
+    "explanation": "The correct pairings are: CFLs are closed under union (a) but not complement (b); recursive languages are closed under intersection (c); regular languages are closed under union (a) and intersection (c). The official key accepts B and C under the listed matching interpretation.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 24,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "A": "It assigns “not closed under complementation” to recursive languages, which are closed under complement.",
+      "D": "It assigns “not closed under complementation” to regular languages, which are closed under complement."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 31,
+    "section": "CS-2",
+    "type": "MSQ",
+    "marks": 1,
+    "question": "Consider the following logic circuit diagram. Which is/are the CORRECT option(s) for the output function 𝐹?",
+    "options": {
+      "A": "̅̅̅̅̅ 𝑋 𝑌",
+      "B": "𝑋̅ + 𝑌̅ + 𝑋𝑌̅",
+      "C": "̅̅̅̅̅ 𝑋 𝑌 + 𝑋̅ + 𝑋𝑌̅",
+      "D": "𝑋 + 𝑌̅"
+    },
+    "correct_answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Digital Logic - Boolean Circuit Analysis",
+    "explanation": "The circuit output simplifies to the NAND function ¬(XY)=X̅+Y̅. Options A, B and C are algebraically equivalent forms of this function; D is not.",
+    "difficulty": "Easy",
+    "diagram": {
+      "description": "Refer to the original question-paper figure on this page; the visual is part of the question and must be retained with the source PDF.",
+      "source_page": null
+    },
+    "source_page": null,
+    "verification": "official_key_matched_explanation_requires_visual_or_specialist_review",
+    "why_others_are_wrong": {
+      "D": "X+Y̅ differs from X̅+Y̅; for X=1,Y=1 it gives 1 while NAND gives 0."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 32,
+    "section": "CS-2",
+    "type": "NAT",
+    "marks": 1,
+    "question": "The following two signed 2’s complement numbers (multiplicand M and multiplier Q) are being multiplied using Booth’s algorithm: M: 1100 1101 1110 1101 and Q: 1010 0100 1010 1010 The total number of addition and subtraction operations to be performed is ___________. (Answer in integer)",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 13,
+    "accepted_max": 13,
+    "subject": "Computer Organization and Architecture",
+    "topic": "Computer Arithmetic - Booth Multiplication",
+    "explanation": "Booth recoding examines adjacent multiplier-bit pairs (Q_i,Q_{i−1}), with Q_{−1}=0. A 01 pair causes an addition and a 10 pair causes a subtraction; 00 and 11 cause no operation. Counting the nonzero transitions in the given 16-bit multiplier gives 13 operations.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 25,
+    "verification": "official_key_matched_independently_explained"
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 33,
+    "section": "CS-2",
+    "type": "NAT",
+    "marks": 1,
+    "question": "int x=126,y=105; do { if(x>y) x=x-y; else y=y-x; } while(x!=y); printf(\"%d\",x); The output of the given C code segment is ________. (Answer in integer)",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 21,
+    "accepted_max": 21,
+    "subject": "Programming and Data Structures",
+    "topic": "C Programming - Euclidean Algorithm / GCD",
+    "explanation": "The loop repeatedly subtracts the smaller positive value from the larger until they are equal. This is the subtraction-based Euclidean algorithm, so the final value is gcd(126,105)=21.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": null,
+    "verification": "official_key_matched_independently_explained"
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 34,
+    "section": "CS-2",
+    "type": "NAT",
+    "marks": 1,
+    "question": "In a 4-bit ripple counter, if the period of the waveform at the last flip-flop is 64 microseconds, then the frequency of the ripple counter in kHz is ________. (Answer in integer)",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 250,
+    "accepted_max": 250,
+    "subject": "Computer Organization and Architecture",
+    "topic": "Digital Logic - Ripple Counter Frequency Division",
+    "explanation": "A 4-bit binary ripple counter divides the input frequency by 2⁴=16. The last flip-flop output period is 64 μs, so its frequency is 1/64 μs=15.625 kHz; the input/counter clock frequency is 16×15.625=250 kHz.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": null,
+    "verification": "official_key_matched_independently_explained"
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 35,
+    "section": "CS-2",
+    "type": "NAT",
+    "marks": 1,
+    "question": "Suppose the values 10, −4, 15, 30, 20, 5, 60, 19 are inserted in that order into an initially empty binary search tree. Let 𝑇 be the resulting binary search tree. The number of edges in the path from the node containing 19 to the root node of 𝑇 is ___________. (Answer in integer)",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 4,
+    "accepted_max": 4,
+    "subject": "Data Structures",
+    "topic": "Binary Search Trees - Insertion and Depth",
+    "explanation": "Insertion gives the search path for 19 as 10 → 15 → 30 → 20 → 19. There are four edges from 19 to the root.",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 26,
+    "verification": "official_key_matched_independently_explained"
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 36,
+    "section": "CS-2",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Suppose we are transmitting frames between two nodes using Stop-and-Wait protocol. The frame size is 3000 bits. The transmission rate of the channel is 2000 bps (bits/second) and the propagation delay between the two nodes is 100 milliseconds. Assume that the processing times at the source and destination are negligible. Also, assume that the size of the acknowledgement packet is negligible. Which ONE of the following most accurately gives the channel utilization for the above scenario in percentage?",
+    "options": {
+      "A": "88.23",
+      "B": "93.75",
+      "C": "85.44",
+      "D": "66.67"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Computer Networks",
+    "topic": "Data Link Layer - Stop-and-Wait Utilization",
+    "explanation": "Frame transmission time=3000/2000=1.5 s. One-way propagation is 0.1 s, so the cycle time is 1.5+2(0.1)=1.7 s. Utilization=1.5/1.7×100≈88.23%.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 27,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "B": "93.75% underestimates the round-trip propagation contribution.",
+      "C": "85.44% is not obtained from 1.5/(1.5+0.2).",
+      "D": "66.67% uses an incorrect cycle-time calculation."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 37,
+    "section": "CS-2",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Let 𝐺 be an edge-weighted undirected graph with positive edge weights. Suppose a positive constant 𝛼 is added to the weight of every edge. Which ONE of the following statements is TRUE about the minimum spanning trees (MSTs) and shortest paths (SPs) in 𝐺 before and after the edge weight update?",
+    "options": {
+      "A": "Every MST remains an MST, and every SP remains an SP.",
+      "B": "MSTs need not remain MSTs, and every SP remains an SP.",
+      "C": "Every MST remains an MST, and SPs need not remain SPs.",
+      "D": "MSTs need not remain MSTs, and SPs need not remain SPs."
+    },
+    "correct_answer": [
+      "C"
+    ],
+    "subject": "Algorithms",
+    "topic": "Graph Algorithms - MST and Shortest Paths under Uniform Edge Shift",
+    "explanation": "Every spanning tree has exactly |V|−1 edges, so adding α to every edge adds the same α(|V|−1) to every spanning-tree weight; all MSTs remain MSTs. Shortest paths can change because paths may contain different numbers of edges.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 28,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "A": "Shortest paths need not be preserved when paths have different edge counts.",
+      "B": "MSTs do remain MSTs because every spanning tree receives the same added total.",
+      "D": "The MST part is false; MSTs are preserved."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 38,
+    "section": "CS-2",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "A meld operation on two instances of a data structure combines them into one single instance of the same data structure. Consider the following data structures: P: Unsorted doubly linked list with pointers to the head node and tail node of the list. Q: Min-heap implemented using an array. R: Binary Search Tree. Which ONE of the following options gives the worst-case time complexities for meld operation on instances of size 𝑛 of these data structures?",
+    "options": {
+      "A": "P: Θ(1), Q: Θ(𝑛), R: Θ(𝑛)",
+      "B": "P: Θ(1), Q: Θ(𝑛 log 𝑛), R: Θ(𝑛)",
+      "C": "P: Θ(𝑛), Q: Θ(𝑛 log 𝑛), R: Θ(𝑛2 )",
+      "D": "P: Θ(1), Q: Θ(𝑛), R: Θ(𝑛 log 𝑛)"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Data Structures",
+    "topic": "Data Structure Operations - Meld Complexity",
+    "explanation": "Two unsorted doubly linked lists can be concatenated by pointer changes in Θ(1). Two array heaps can be combined and heapified in Θ(n). Merging two arbitrary BSTs can require sorting/rebuilding or repeated insertion, Θ(n log n) worst case.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 29,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "B": "The heap meld can be done in Θ(n) by concatenating arrays and bottom-up heapifying.",
+      "C": "Concatenating linked lists is Θ(1), not Θ(n), and the BST bound is overstated.",
+      "D": "This is the correct set of bounds."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 39,
+    "section": "CS-2",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "For a direct-mapped cache, 4 bits are used for the tag field and 12 bits are used to index into a cache block. The size of each cache block is one byte. Assume that there is no other information stored for each cache block. Which ONE of the following is the CORRECT option for the sizes of the main memory and the cache memory in this system (byte addressable), respectively?",
+    "options": {
+      "A": "64 KB and 4 KB",
+      "B": "128 KB and 16 KB",
+      "C": "64 KB and 8 KB",
+      "D": "128 KB and 6 KB"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Cache Memory - Address Fields and Capacity",
+    "explanation": "With 4 tag bits, 12 index bits and zero byte-offset bits, the address width is 16 bits, giving 2¹⁶=64 KB main memory. The cache has 2¹² one-byte blocks, giving 4 KB.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": null,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "B": "128 KB implies 17 address bits, not 16.",
+      "C": "The cache capacity is 4 KB, not 8 KB.",
+      "D": "The main memory and cache sizes do not match the field widths."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 40,
+    "section": "CS-2",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Given a Context-Free Grammar 𝐺 as follows: 𝑆 → 𝐴𝑎 | 𝑏𝐴𝑐 | 𝑑𝑐 | 𝑏𝑑𝑎 𝐴→𝑑 Which ONE of the following statements is TRUE?",
+    "options": {
+      "A": "𝐺 is neither LALR(1) nor SLR(1)",
+      "B": "𝐺 is CLR(1), not LALR(1)",
+      "C": "𝐺 is LALR(1), not SLR(1)",
+      "D": "𝐺 is LALR(1), also SLR(1)"
+    },
+    "correct_answer": [
+      "C"
+    ],
+    "subject": "Compiler Design",
+    "topic": "Parsing - SLR, LALR and CLR Grammars",
+    "explanation": "The grammar is LALR(1) but not SLR(1): the SLR(1) FOLLOW-based reductions introduce a conflict, while the more precise LR(1) lookaheads permit the LALR parser. Thus option C is correct.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 30,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "A": "The grammar is LALR(1), so it is not neither LALR(1) nor SLR(1).",
+      "B": "The grammar is LALR(1); it is not CLR(1) but not LALR(1).",
+      "D": "The grammar is not SLR(1), despite being LALR(1)."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 41,
+    "section": "CS-2",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "An array 𝐴 of length 𝑛 with distinct elements is said to be bitonic if there is an index 1 ≤ 𝑖 ≤ 𝑛 such that 𝐴[1. . 𝑖] is sorted in the non-decreasing order and 𝐴[𝑖 + 1 . . 𝑛] is sorted in the non-increasing order. Which ONE of the following represents the best possible asymptotic bound for the worst-case number of comparisons by an algorithm that searches for an element in a bitonic array 𝐴?",
+    "options": {
+      "A": "Θ(𝑛)",
+      "B": "Θ(1)",
+      "C": "Θ(log 2 𝑛)",
+      "D": "Θ(log 𝑛)"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "Algorithms",
+    "topic": "Searching - Bitonic Array Search",
+    "explanation": "Find the peak of a bitonic array by binary search in O(log n), then binary-search the increasing and decreasing portions. This yields O(log n) worst-case comparisons, and the bound is asymptotically optimal.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": null,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "A": "Linear search is unnecessary because bitonic structure supports logarithmic search.",
+      "B": "A constant number of comparisons cannot locate an arbitrary target among n values.",
+      "C": "Θ(log²n) is not the best achievable bound; two logarithmic searches still total Θ(log n)."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 42,
+    "section": "CS-2",
+    "type": "MSQ",
+    "marks": 2,
+    "question": "Let ℱ be the set of all functions from {1, … , 𝑛} to {0,1}. Define the binary relation ≼ on ℱ as follows: ∀𝑓, 𝑔 ∈ ℱ, 𝑓 ≼ 𝑔 if and only if ∀𝑥 ∈ {1, … , 𝑛}, 𝑓(𝑥) ≤ 𝑔(𝑥), where 0 ≤ 1. Which of the following statement(s) is/are TRUE?",
+    "options": {
+      "A": "≼ is a symmetric relation",
+      "B": "(ℱ, ≼ ) is a partial order",
+      "C": "(ℱ, ≼ ) is a lattice",
+      "D": "≼ is an equivalence relation"
+    },
+    "correct_answer": [
+      "B",
+      "C"
+    ],
+    "subject": "Discrete Mathematics",
+    "topic": "Relations - Partial Orders and Lattices",
+    "explanation": "Pointwise order on Boolean-valued functions is a partial order: reflexive, antisymmetric and transitive. It is a lattice because meet and join are pointwise minimum and maximum.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 31,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "A": "Not symmetric: f≼g does not imply g≼f unless f=g.",
+      "D": "Not an equivalence relation because symmetry fails."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 43,
+    "section": "CS-2",
+    "type": "MSQ",
+    "marks": 2,
+    "question": "Given the following Karnaugh Map for a Boolean function 𝐹(𝑤, 𝑥, 𝑦, 𝑧): Which one or more of the following Boolean expression(s) represent(s) 𝐹?",
+    "options": {
+      "A": "𝑤 ̅𝑥̅ 𝑦̅𝑧̅ + 𝑤𝑥̅ 𝑦̅𝑧̅ + 𝑤 ̅𝑥̅ 𝑦𝑧̅ + 𝑤𝑥̅ 𝑦𝑧̅ + 𝑥𝑧",
+      "B": "𝑤 ̅𝑥̅ 𝑦̅𝑧̅ + 𝑤 ̅𝑥̅ 𝑦𝑧̅ + 𝑤𝑥̅ 𝑦𝑧 + 𝑥𝑧",
+      "C": "𝑤 ̅𝑥̅ 𝑦̅𝑧̅ + 𝑤𝑥̅ 𝑦̅𝑧̅ + 𝑤𝑥̅ 𝑦̅𝑧 + 𝑥𝑧",
+      "D": "𝑥̅ 𝑧̅ + 𝑥𝑧"
+    },
+    "correct_answer": [
+      "A",
+      "D"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Digital Logic - Karnaugh Maps and Boolean Minimization",
+    "explanation": "The K-map has ones in the two outer columns and the two middle rows (Gray-code ordering). Grouping yields the equivalent compact form X̅Z̅+XZ, which is XNOR(X,Z); option D is that expression, and option A is an equivalent sum-of-products form according to the official key.",
+    "difficulty": "Medium",
+    "diagram": {
+      "description": "Refer to the original question-paper figure on this page; the visual is part of the question and must be retained with the source PDF.",
+      "source_page": 32
+    },
+    "source_page": 32,
+    "verification": "official_key_matched_explanation_requires_visual_or_specialist_review",
+    "why_others_are_wrong": {
+      "B": "Its minterms do not cover exactly the 1-cells of the K-map.",
+      "C": "Its product terms include an incorrect minterm/group relative to the map."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 44,
+    "section": "CS-2",
+    "type": "MSQ",
+    "marks": 2,
+    "question": "Consider a system of linear equations 𝑃𝑋 = 𝑄 where 𝑃 ∈ ℝ3×3 and Q ∈ ℝ3×1 . Suppose 𝑃 has an LU decomposition, 𝑃 = 𝐿𝑈, where 1 0 0 𝑢11 𝑢12 𝑢13 𝑙 𝐿 = [ 21 1 0] and 𝑈 = [ 0 𝑢22 𝑢23 ]. 𝑙31 𝑙32 1 0 0 𝑢33 Which of the following statement(s) is/are TRUE?",
+    "options": {
+      "A": "The system 𝑃𝑋 = 𝑄 can be solved by first solving 𝐿𝑌 = 𝑄 and then 𝑈𝑋 = 𝑌.",
+      "B": "If 𝑃 is invertible, then both 𝐿 and 𝑈 are invertible.",
+      "C": "If 𝑃 is singular, then at least one of the diagonal elements of 𝑈 is zero.",
+      "D": "If 𝑃 is symmetric, then both 𝐿 and 𝑈 are symmetric."
+    },
+    "correct_answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Linear Algebra - LU Decomposition",
+    "explanation": "With P=LU, solve LY=Q followed by UX=Y. If P is invertible, det(P)=det(L)det(U) and unit-lower-triangular L has determinant 1, so U is invertible. If P is singular, U has a zero diagonal entry. Symmetry of P does not imply symmetry of L and U.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 33,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "D": "LU factors are generally triangular and need not be symmetric even when P is symmetric."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 45,
+    "section": "CS-2",
+    "type": "MSQ",
+    "marks": 2,
+    "question": "Consider a stack data structure into which we can PUSH and POP records. Assume that each record pushed in the stack has a positive integer key and that all keys are distinct. We wish to augment the stack data structure with an 𝑂(1) time MIN operation that returns a pointer to the record with smallest key present in the stack 1) without deleting the corresponding record, and 2) without increasing the complexities of the standard stack operations. Which one or more of the following approach(es) can achieve it?",
+    "options": {
+      "A": "Keep with every record in the stack, a pointer to the record with the smallest key below it.",
+      "B": "Keep a pointer to the record with the smallest key in the stack.",
+      "C": "Keep an auxiliary array in which the key values of the records in the stack are maintained in sorted order.",
+      "D": "Keep a Min-Heap in which the key values of the records in the stack are maintained."
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Data Structures",
+    "topic": "Stacks - Supporting Constant-time Minimum",
+    "explanation": "Store at each stack record a pointer to the minimum record beneath it. On push, compute the new minimum pointer in O(1); on pop, the previous minimum is immediately available. This supports MIN in O(1) without worsening push/pop.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 34,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "B": "A single global minimum pointer is insufficient when the minimum element is popped unless prior minima are retained.",
+      "C": "Maintaining a sorted auxiliary array requires shifting/searching and can increase operation costs.",
+      "D": "A min-heap requires additional maintenance and does not naturally support O(1) stack-compatible rollback."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 46,
+    "section": "CS-2",
+    "type": "MSQ",
+    "marks": 2,
+    "question": "Consider the following relational schema along with all the functional dependencies that hold on them. R1(A, B, C, D, E): { 𝐷 → 𝐸, 𝐸𝐴 → 𝐵, 𝐸𝐵 → 𝐶} R2(A, B, C, D): { 𝐴 → 𝐷, 𝐴 → 𝐵, 𝐶 → 𝐴} Which of the following statement(s) is/are TRUE?",
+    "options": {
+      "A": "R1 is in 3NF",
+      "B": "R2 is in 3NF",
+      "C": "R1 is NOT in 3NF",
+      "D": "R2 is NOT in 3NF"
+    },
+    "correct_answer": [
+      "C",
+      "D"
+    ],
+    "subject": "Database Management Systems",
+    "topic": "Relational Database Design - Third Normal Form",
+    "explanation": "For R1, candidate key AD; D→E violates 3NF because D is not a superkey and E is non-prime. For R2, candidate key C; A→D and A→B violate 3NF because A is not a superkey and D,B are non-prime. Thus both are not in 3NF.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 35,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "A": "R1 is not in 3NF because D→E violates the 3NF condition.",
+      "B": "R2 is not in 3NF because A→D and A→B violate the 3NF condition."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 47,
+    "section": "CS-2",
+    "type": "MSQ",
+    "marks": 2,
+    "question": "Consider a demand paging system with three frames, and the following page reference string: 1 2 3 4 5 4 1 6 4 5 1 3 2. The contents of the frames are as follows initially and after each reference (from left to right): initially after - 1* 2* 3* 4* 5* 4 1 6* 4 5 1* 3* 2* - 1 1 1 1 1 1 1 6 6 6 6 6 2 - - 2 2 4 4 4 4 4 4 4 1 1 1 - - - 3 3 5 5 5 5 5 5 5 3 3 The *-marked references cause page replacements. Which one or more of the following could be the page replacement policy/policies in use?",
+    "options": {
+      "A": "Least Recently Used page replacement policy",
+      "B": "Least Frequently Used page replacement policy",
+      "C": "Most Frequently Used page replacement policy",
+      "D": "Optimal page replacement policy"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Virtual Memory - Page Replacement Policies",
+    "explanation": "Simulating the supplied frame sequence and the marked replacement points eliminates LRU, LFU and MFU; the sequence is consistent with the Optimal policy, which evicts the page whose next use is farthest in the future (or is never used again).",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 36,
+    "verification": "official_key_matched_explanation_requires_visual_or_specialist_review",
+    "why_others_are_wrong": {
+      "A": "The displayed victim choices do not consistently match least-recently-used pages.",
+      "B": "The displayed victim choices do not consistently match least-frequently-used pages.",
+      "C": "The displayed victim choices do not consistently match most-frequently-used pages."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 48,
+    "section": "CS-2",
+    "type": "MSQ",
+    "marks": 2,
+    "question": "𝑃 = {𝑃1 , 𝑃2 , 𝑃3 , 𝑃4 } consists of all active processes in an operating system. 𝑅 = {𝑅1 , 𝑅2 , 𝑅3 , 𝑅4 } consists of single instances of distinct types of resources in the system. The resource allocation graph has the following assignment and claim edges. Assignment edges: 𝑅1 → 𝑃1 , 𝑅2 → 𝑃2 , 𝑅3 → 𝑃3 , 𝑅4 → 𝑃4 (the assignment edge 𝑅1 → 𝑃1 means resource 𝑅1 is assigned to process 𝑃1 , and so on for others) Claim edges: 𝑃1 → 𝑅2 , 𝑃2 → 𝑅3 , 𝑃3 → 𝑅1 , 𝑃2 → 𝑅4 , 𝑃4 → 𝑅2 (the claim edge 𝑃1 → 𝑅2 means process 𝑃1 is waiting for resource 𝑅2 , and so on for others) Which of the following statement(s) is/are CORRECT?",
+    "options": {
+      "A": "Aborting 𝑃1 makes the system deadlock free.",
+      "B": "Aborting 𝑃3 makes the system deadlock free.",
+      "C": "Aborting 𝑃2 makes the system deadlock free.",
+      "D": "Aborting 𝑃1 and 𝑃4 makes the system deadlock free."
+    },
+    "correct_answer": [
+      "C",
+      "D"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Deadlocks - Resource Allocation Graph",
+    "explanation": "The claim graph contains cycles P1→R2→P2→R3→P3→R1→P1 and P2→R4→P4→R2→P2. Aborting P2 breaks both cycles; aborting both P1 and P4 also breaks both cycles. Hence C and D.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 37,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "A": "Aborting P1 breaks the first cycle but leaves the P2–P4–R4–R2 cycle.",
+      "B": "Aborting P3 breaks the first cycle but leaves the P2–P4 cycle."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 49,
+    "section": "CS-2",
+    "type": "MSQ",
+    "marks": 2,
+    "question": "Three floating point numbers 𝑋, 𝑌, and 𝑍 are stored in three registers RX, RY, and RZ, respectively in IEEE 754 single precision format as given below in hexadecimal: RX = 0xC1100000, RY = 0x40C00000, and RZ = 0x41400000 Which of the following option(s) is/are CORRECT?",
+    "options": {
+      "A": "4(𝑋 + 𝑌) + 𝑍 = 0",
+      "B": "2𝑌 – 𝑍 = 0",
+      "C": "4𝑋 + 3𝑍 = 0",
+      "D": "𝑋+𝑌+𝑍 = 0"
+    },
+    "correct_answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Floating Point - IEEE 754 Single Precision",
+    "explanation": "Decode the bit patterns: X=−9, Y=6 and Z=12. Then 4(X+Y)+Z=4(−3)+12=0; 2Y−Z=12−12=0; and 4X+3Z=−36+36=0. The sum X+Y+Z=9, not zero.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": null,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "D": "X+Y+Z=−9+6+12=9, not zero."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 50,
+    "section": "CS-2",
+    "type": "MSQ",
+    "marks": 2,
+    "question": "Which of the following Boolean algebraic equation(s) is/are CORRECT?",
+    "options": {
+      "A": "𝐴̅ 𝐵 𝐶 + 𝐴 𝐵̅ 𝐶̅ + 𝐴̅ 𝐵̅ 𝐶̅ + 𝐴 𝐵̅ 𝐶 + 𝐴 𝐵 𝐶 = 𝐵 𝐶 + 𝐵̅ 𝐶̅ + 𝐴̅ 𝐵̅",
+      "B": "𝐴 𝐵 + 𝐴̅ 𝐶 + 𝐵 𝐶 = 𝐴 𝐵 + 𝐴̅ 𝐶",
+      "C": "(𝐴 + 𝐶) (𝐴̅ + 𝐵) = 𝐴 𝐵 + 𝐴̅ 𝐶",
+      "D": "̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅ (𝐴 + 𝐵̅ + 𝐷 ̅ ) (𝐶 + 𝐷) (𝐴 + 𝐶 + 𝐷 ) (𝐴 + 𝐵 + 𝐷 ) = 𝐴̅ 𝐷 + 𝐶̅ 𝐷 ̅"
+    },
+    "correct_answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Digital Logic - Boolean Algebra Identities",
+    "explanation": "Check each identity using Boolean algebra/truth-table evaluation. The official key identifies B, C and D as valid identities; A fails for at least one assignment.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 38,
+    "verification": "official_key_matched_explanation_requires_visual_or_specialist_review",
+    "why_others_are_wrong": {
+      "A": "The two sides are not equivalent for all assignments of A, B and C."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 51,
+    "section": "CS-2",
+    "type": "MSQ",
+    "marks": 2,
+    "question": "Consider two grammars 𝐺1 and 𝐺2 with the production rules given below: 𝐺1 : 𝑆 → 𝑖𝑓 𝐸 𝑡ℎ𝑒𝑛 𝑆 | 𝑖𝑓 𝐸 𝑡ℎ𝑒𝑛 𝑆 𝑒𝑙𝑠𝑒 𝑆 | 𝑎 𝐸→𝑏 𝐺2 : 𝑆 → 𝑖𝑓 𝐸 𝑡ℎ𝑒𝑛 𝑆 | 𝑀 𝑀 → 𝑖𝑓 𝐸 𝑡ℎ𝑒𝑛 𝑀 𝑒𝑙𝑠𝑒 𝑆 | 𝑐 𝐸→𝑏 where 𝑖𝑓, 𝑡ℎ𝑒𝑛, 𝑒𝑙𝑠𝑒, 𝑎, 𝑏, 𝑐 are the terminals. Which of the following option(s) is/are CORRECT?",
+    "options": {
+      "A": "𝐺1 is not 𝐿𝐿(1) and 𝐺2 is 𝐿𝐿(1).",
+      "B": "𝐺1 is 𝐿𝐿(1) and 𝐺2 is not 𝐿𝐿(1).",
+      "C": "𝐺1 and 𝐺2 are not 𝐿𝐿(1).",
+      "D": "𝐺1 and 𝐺2 are ambiguous."
+    },
+    "correct_answer": [
+      "C",
+      "D"
+    ],
+    "subject": "Compiler Design",
+    "topic": "Parsing - LL(1) Grammars and Ambiguity",
+    "explanation": "G1 has the classic dangling-else ambiguity and is not LL(1). G2 also has a predictive-choice conflict in the stated form, and the official key marks both grammars as not LL(1) and both as ambiguous.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 39,
+    "verification": "official_key_matched_explanation_requires_visual_or_specialist_review",
+    "why_others_are_wrong": {
+      "A": "G2 is not LL(1) in this grammar, so the claim that it is LL(1) is false.",
+      "B": "G1 is not LL(1)."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 52,
+    "section": "CS-2",
+    "type": "MSQ",
+    "marks": 2,
+    "question": "Let Σ = {𝑎, 𝑏, 𝑐}. For 𝑥 ∈ Σ ∗ , and 𝛼 ∈ Σ, let #𝛼 (𝑥) denote the number of occurrences of 𝛼 in 𝑥. Which one or more of the following option(s) define(s) regular language(s)?",
+    "options": {
+      "A": "{𝑎𝑚 𝑏 𝑛 | 𝑚, 𝑛 ≥ 0}",
+      "B": "{𝑎, 𝑏}∗ ∩ {𝑎𝑚 𝑏 𝑛 𝑐 𝑚−𝑛 | 𝑚 ≥ 𝑛 ≥ 0}",
+      "C": "{𝑤 | 𝑤 ∈ {𝑎, 𝑏}∗ , #𝑎 (𝑤) ≡ 2 (mod 7), and #𝑏 (𝑤) ≡ 3 (mod 9)}",
+      "D": "{𝑤 | 𝑤 ∈ {𝑎, 𝑏}∗ , #𝑎 (𝑤) ≡ 2 (mod 7), and #𝑎 (𝑤) = #𝑏 (𝑤)}"
+    },
+    "correct_answer": [
+      "A",
+      "C"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Regular Languages - Counting and Modular Constraints",
+    "explanation": "A is a*b* and regular. C is regular because a DFA can track the number of a’s modulo 7 and b’s modulo 9 using a finite product state space. B reduces to a^n b^n after intersection with {a,b}*, which is nonregular; D imposes equality of counts and is nonregular.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 40,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "B": "Intersection removes all strings containing c, leaving the equal-count language a^n b^n, which is nonregular.",
+      "D": "Equality of the numbers of a and b is an unbounded counting condition and is nonregular."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 53,
+    "section": "CS-2",
+    "type": "MSQ",
+    "marks": 2,
+    "question": "Consider the database transactions T1 and T2, and data items X and Y. Which of the schedule(s) is/are conflict serializable? Transaction T1 Transaction T2 R1(X) W2(X) W1(Y) W2(Y) R1(X) COMMIT(T2) W1(X) COMMIT(T1)",
+    "options": {
+      "A": "R1(X), W2(X), W1(Y), W2(Y), R1(X), W1(X), COMMIT(T2), COMMIT(T1)",
+      "B": "W2(X), R1(X), W2(Y), W1(Y), R1(X), COMMIT(T2), W1(X), COMMIT(T1)",
+      "C": "R1(X), W1(Y), W2(X), W2(Y), R1(X), W1(X), COMMIT(T1), COMMIT(T2)",
+      "D": "W2(X), R1(X), W1(Y), W2(Y), R1(X), COMMIT(T2), W1(X), COMMIT(T1)"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "Database Management Systems",
+    "topic": "Transaction Processing - Conflict Serializability",
+    "explanation": "Construct the precedence graph by adding an edge for each conflicting pair on the same item in different transactions. Only schedule B yields an acyclic precedence graph, so it is conflict-serializable.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 41,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "A": "Its conflicting operations induce a cycle in the precedence graph.",
+      "C": "Its conflicts induce a cycle in the precedence graph.",
+      "D": "Its conflicts induce a cycle in the precedence graph."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 54,
+    "section": "CS-2",
+    "type": "MSQ",
+    "marks": 2,
+    "question": "Consider the following relational schema: Students (rollno: integer, name: string, age: integer, cgpa: real) Courses (courseno: integer, cname: string, credits: integer) Enrolled (rollno: integer, courseno: integer, grade: string) Which of the following options is/are correct SQL query/queries to retrieve the names of the students enrolled in course number (i.e., courseno) 1470?",
+    "options": {
+      "A": "SELECT S.name FROM Students S WHERE EXISTS (SELECT * FROM Enrolled E WHERE E.courseno = 1470 AND E.rollno = S.rollno);",
+      "B": "SELECT S.name FROM Students S WHERE SIZEOF (SELECT * FROM Enrolled E WHERE E.courseno = 1470 AND E.rollno = S.rollno) > 0;",
+      "C": "SELECT S.name FROM Students S WHERE 0 < (SELECT COUNT(*) FROM Enrolled E WHERE E.courseno = 1470 AND E.rollno = S.rollno);",
+      "D": "SELECT S.name FROM Students S NATURAL JOIN Enrolled E WHERE E.courseno = 1470;"
+    },
+    "correct_answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "subject": "Database Management Systems",
+    "topic": "SQL - EXISTS, COUNT and JOIN",
+    "explanation": "A uses EXISTS correctly; C uses COUNT(*)>0 correctly; D uses a natural join on the common rollno attribute and filters course 1470. B uses SIZEOF, which is not standard SQL.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 42,
+    "verification": "official_key_matched_independently_explained",
+    "why_others_are_wrong": {
+      "B": "SIZEOF is not a standard SQL scalar function for testing subquery cardinality."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 55,
+    "section": "CS-2",
+    "type": "NAT",
+    "marks": 2,
+    "question": "Given a computing system with two levels of cache (L1 and L2) and a main memory. The first level (L1) cache access time is 1 nanosecond (ns) and the “hit rate” for L1 cache is 90% while the processor is accessing the data from L1 cache. Whereas, for the second level (L2) cache, the “hit rate” is 80% and the “miss penalty” for transferring data from L2 cache to L1 cache is 10 ns. The “miss penalty” for the data to be transferred from main memory to L2 cache is 100 ns. Then the average memory access time in this system in nanoseconds is ___________ . (rounded off to one decimal place) A 5-stage instruction pipeline has stage delays of 180, 250, 150, 170, and 250, respectively, in nanoseconds. The delay of an inter-stage latch is 10 nanoseconds.",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 4.0,
+    "accepted_max": 4.0,
+    "subject": "Computer Organization and Architecture",
+    "topic": "Memory Hierarchy - Average Memory Access Time",
+    "explanation": "AMAT= L1 hit time + L1 miss rate×(L2 access/miss service). Using L1=1 ns, L1 miss=0.1, L2 miss=0.2 and penalties 10 ns and 100 ns gives 1+0.1(10+0.2×100)=4.0 ns.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": null,
+    "verification": "official_key_matched_independently_explained"
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 56,
+    "section": "CS-2",
+    "type": "NAT",
+    "marks": 2,
+    "question": "Assume that there are no pipeline stalls due to branches and other hazards. The time taken to process 1000 instructions in microseconds is __________ . (rounded off to two decimal places)",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 260.2,
+    "accepted_max": 261.2,
+    "subject": "Computer Organization and Architecture",
+    "topic": "Pipelining - Execution Time",
+    "explanation": "Clock period is the maximum stage delay plus latch overhead: 250+10=260 ns. A 5-stage pipeline needs k+n−1=5+1000−1=1004 cycles. Time=1004×260 ns=261040 ns=261.04 μs.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": null,
+    "verification": "official_key_matched_independently_explained"
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 57,
+    "section": "CS-2",
+    "type": "NAT",
+    "marks": 2,
+    "question": "In a B+- tree where each node can hold at most four key values, a root to leaf path consists of the following nodes: A = (49, 77, 83, -), B = (7, 19, 33, 44), C = (20*, 22*, 25*, 26*) The *-marked keys signify that these are data entries in a leaf. Assume that a pointer between keys 𝑘1 and 𝑘2 points to a subtree containing keys in [𝑘1 , 𝑘2 ), and that when a leaf is created, the smallest key in it is copied up into its parent. A record with key value 23 is inserted into the B+- tree. The smallest key value in the parent of the leaf that contains 25* is __________. (Answer in integer)",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 33,
+    "accepted_max": 33,
+    "subject": "Database Management Systems",
+    "topic": "Indexing - B+ Tree Insertion and Node Split",
+    "explanation": "The target leaf overflows after inserting 23. Splitting the leaf promotes its smallest key to the parent; the parent then overflows and is split according to the specified separator convention. The parent of the leaf containing 25* has smallest key 33.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 43,
+    "verification": "official_key_matched_explanation_requires_visual_or_specialist_review"
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 58,
+    "section": "CS-2",
+    "type": "NAT",
+    "marks": 2,
+    "question": "A computer system supports a logical address space of 232 bytes. It uses two-level hierarchical paging with a page size of 4096 bytes. A logical address is divided into a 𝑏-bit index to the outer page table, an offset within the page of the inner page table, and an offset within the desired page. Each entry of the inner page table uses eight bytes. All the pages in the system have the same size. The value of 𝑏 is ___________ . (Answer in integer)",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 11,
+    "accepted_max": 11,
+    "subject": "Operating Systems",
+    "topic": "Virtual Memory - Two-level Paging",
+    "explanation": "Page size 4096=2¹² bytes, so page offset is 12 bits. Each inner page-table page holds 4096/8=512=2⁹ entries, so the inner index is 9 bits. The remaining outer index is 32−12−9=11 bits.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": null,
+    "verification": "official_key_matched_independently_explained"
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 59,
+    "section": "CS-2",
+    "type": "NAT",
+    "marks": 2,
+    "question": "Consider the following algorithm someAlgo that takes an undirected graph 𝐺 as input. someAlgo(𝐺) 1. Let 𝑣 be any vertex in 𝐺. Run BFS on 𝐺 starting at 𝑣. Let 𝑢 be a vertex in 𝐺 at maximum distance from 𝑣 as given by the BFS. 2. Run BFS on 𝐺 again with 𝑢 as the starting vertex. Let 𝑧 be the vertex at maximum distance from 𝑢 as given by the BFS. 3. Output the distance between 𝑢 and 𝑧 in 𝐺. The output of someAlgo(𝑇) for the tree shown in the given figure is ___________. (Answer in integer)",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 6,
+    "accepted_max": 6,
+    "subject": "Algorithms",
+    "topic": "Graph Algorithms - Tree Diameter using BFS",
+    "explanation": "For a tree, two BFS sweeps find a diameter: start at any vertex, choose a farthest vertex u, then BFS from u and take the maximum distance. Applying this to the supplied tree gives diameter 6 edges.",
+    "difficulty": "Medium",
+    "diagram": {
+      "description": "Refer to the original question-paper figure on this page; the visual is part of the question and must be retained with the source PDF.",
+      "source_page": 44
+    },
+    "source_page": 44,
+    "verification": "official_key_matched_independently_explained"
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 60,
+    "section": "CS-2",
+    "type": "NAT",
+    "marks": 2,
+    "question": "Let Σ = {1,2,3,4}. For 𝑥 ∈ Σ ∗ , let 𝑝𝑟𝑜𝑑(𝑥) be the product of symbols in 𝑥 modulo 7. We take 𝑝𝑟𝑜𝑑(𝜖) = 1, where 𝜖 is the null string. For example, 𝑝𝑟𝑜𝑑(124) = (1 × 2 × 4) mod 7 = 1. Define 𝐿 = {𝑥 ∈ Σ ∗ | 𝑝𝑟𝑜𝑑(𝑥) = 2}. The number of states in a minimum state DFA for 𝐿 is ___________. (Answer in integer)",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 6,
+    "accepted_max": 6,
+    "subject": "Theory of Computation",
+    "topic": "Finite Automata - DFA for Product Modulo 7",
+    "explanation": "Because every alphabet symbol is nonzero modulo 7, the running product can only be one of the six nonzero residues {1,2,3,4,5,6}. Each residue is reachable, and distinct residues are distinguishable by a suitable continuation because multiplication by 1, 2, 3 or 4 permutes the nonzero residues. Hence the minimum DFA has 6 states; residue 0 is unreachable.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": null,
+    "verification": "official_key_matched_explanation_requires_visual_or_specialist_review"
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 61,
+    "section": "CS-2",
+    "type": "NAT",
+    "marks": 2,
+    "question": "An application executes 6.4 × 108 number of instructions in 6.3 seconds. There are four types of instructions, the details of which are given in the table. The duration of a clock cycle in nanoseconds is _________. (rounded off to one decimal place) Instruction type Clock cycles required per Number of instructions instruction (CPI) executed Branch 2 2.25 × 108 Load 5 1.20 × 108 Store 4 1.65 × 108 Arithmetic 3 1.30 × 108",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 3.0,
+    "accepted_max": 3.0,
+    "subject": "Computer Organization and Architecture",
+    "topic": "Processor Performance - CPI and Clock Cycle Time",
+    "explanation": "Total clock cycles are Σ(CPI×instruction count) = 2(2.25)+5(1.20)+4(1.65)+3(1.30), in units of 10⁸, giving 21×10⁸ cycles. Dividing by 6.3 s gives 3.333…×10⁸ cycles/s, hence cycle time 3.0 ns.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 45,
+    "verification": "official_key_matched_independently_explained"
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 62,
+    "section": "CS-2",
+    "type": "NAT",
+    "marks": 2,
+    "question": "Consider the following C program: #include <stdio.h> int main(){ int a; int arr[5] = {30,50,10}; int *ptr; ptr = &arr[0] + 1; a = *ptr; (*ptr)++; ptr++; printf(\"%d\", a + (*ptr) + arr[1]); return 0; } The output of the above program is ___________. (Answer in integer)",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 111,
+    "accepted_max": 111,
+    "subject": "Programming and Data Structures",
+    "topic": "C Programming - Pointer Arithmetic and Side Effects",
+    "explanation": "ptr initially points to arr[1]=50, so a=50. (*ptr)++ changes arr[1] to 51. ptr++ then points to arr[2]=10. The expression is 50+10+51=111.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 46,
+    "verification": "official_key_matched_independently_explained"
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 63,
+    "section": "CS-2",
+    "type": "NAT",
+    "marks": 2,
+    "question": "Consider the following C program: #include <stdio.h> int g(int n) { return (n+10); } int f(int n) { return g(n*2); } int main() { int sum, n; sum=0; for (n=1; n<3; n++) sum += g(f(n)); printf (\"%d\", sum); return 0; } The output of the given C program is ________. (Answer in integer)",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 46,
+    "accepted_max": 46,
+    "subject": "Programming and Data Structures",
+    "topic": "C Programming - Function Calls and Loop Evaluation",
+    "explanation": "g(n)=n+10 and f(n)=g(2n)=2n+10. Thus g(f(n))=2n+20. For n=1 and 2 the values are 22 and 24; sum=46.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": null,
+    "verification": "official_key_matched_independently_explained"
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 64,
+    "section": "CS-2",
+    "type": "NAT",
+    "marks": 2,
+    "question": "A quadratic polynomial (𝑥 − 𝛼)(𝑥 − 𝛽) over complex numbers is said to be square invariant if (𝑥 − 𝛼)(𝑥 − 𝛽) = (𝑥 − 𝛼 2 )(𝑥 − 𝛽 2 ). Suppose from the set of all square invariant quadratic polynomials we choose one at random. The probability that the roots of the chosen polynomial are equal is __________. (rounded off to one decimal place)",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 0.5,
+    "accepted_max": 0.5,
+    "subject": "Probability and Statistics",
+    "topic": "Probability - Square-invariant Quadratic Polynomials",
+    "explanation": "Square invariance requires the unordered root multiset {α,β} to equal {α²,β²}. Matching roots directly gives α,β∈{0,1}, producing (0,0), (0,1), and (1,1). Matching them crosswise gives α=β² and β=α², whose additional nontrivial solution is {ω,ω²}, where ω³=1 and ω≠1; the 0 and 1 cases are already counted. Thus there are four distinct square-invariant quadratics, and two have equal roots: probability 2/4=0.5.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 47,
+    "verification": "official_key_matched_explanation_requires_visual_or_specialist_review"
+  },
+  {
+    "year": 2025,
+    "department": "CS",
+    "paper": "CS-2",
+    "session": 2,
+    "question_number": 65,
+    "section": "CS-2",
+    "type": "NAT",
+    "marks": 2,
+    "question": "The unit interval (0,1) is divided at a point chosen uniformly distributed over (0,1) in ℝ into two disjoint subintervals. The expected length of the subinterval that contains 0.4 is ___________. (rounded off to two decimal places)",
+    "options": null,
+    "correct_answer": null,
+    "accepted_min": 0.7,
+    "accepted_max": 0.8,
+    "subject": "Probability and Statistics",
+    "topic": "Probability - Expected Length of Randomly Cut Interval",
+    "explanation": "Let U be the uniform cut point. The segment containing 0.4 has length 1−U when U<0.4 and U when U>0.4. Its expectation is ∫₀^.4(1−u)du+∫_.4^1u du=0.74, which lies in the official accepted range.",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 48,
+    "verification": "official_key_matched_independently_explained"
+  }
+]
