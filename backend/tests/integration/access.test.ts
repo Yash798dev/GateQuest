@@ -62,7 +62,7 @@ describeDb('feature access (free vs premium)', () => {
     const mock = await device.post('/api/mock-tests', { sessionId: q.session.id });
     expect(mock.status).toBe(403);
     expect(mock.body).toMatchObject({ code: 'PREMIUM_REQUIRED', trialEnded: true });
-    expect(mock.body.upsell).toMatchObject({ pricePaise: 20000, currency: 'INR', durationDays: 30 });
+    expect(mock.body.upsell).toMatchObject({ pricePaise: 19900, currency: 'INR', durationDays: 30 });
     expect(mock.body.feature.key).toBe('mock_test.start');
     expect(await prisma.mockTest.count()).toBe(0);
 
@@ -136,7 +136,7 @@ describeDb('feature access (free vs premium)', () => {
     expect(locked).toEqual(expect.arrayContaining(['mock_test.start', 'explanation.view', 'incorrect_options.view', 'ai_tutor.use', 'advanced_analytics.view']));
     const free = s.body.features.filter((f: any) => f.accessType === 'FREE');
     expect(free.every((f: any) => f.allowed)).toBe(true);
-    expect(s.body.plan).toMatchObject({ pricePaise: 20000, durationDays: 30, currency: 'INR' });
+    expect(s.body.plan).toMatchObject({ pricePaise: 19900, durationDays: 30, currency: 'INR' });
   });
 
   it('features that are not built yet (AI answer writing / evaluation) are registered, premium and disabled', async () => {

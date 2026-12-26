@@ -8,7 +8,7 @@ describeDb('trial lifecycle', () => {
   beforeEach(resetData);
   afterAll(() => prisma.$disconnect());
 
-  it('Journey 1: registering starts exactly one 7-day trial with full access', async () => {
+  it('Journey 1: registering starts exactly one 3-day trial with full access', async () => {
     const { device, userId, res } = await newStudent(EMAIL);
     expect(res.body.trialOutcome).toBe('GRANTED');
     expect(res.body.entitlement.tier).toBe('TRIAL');
@@ -16,7 +16,7 @@ describeDb('trial lifecycle', () => {
     expect(res.body.device).toMatchObject({ slotsUsed: 1, slotLimit: 2 });
 
     const sub = await prisma.userSubscription.findUniqueOrThrow({ where: { userId } });
-    expect(sub.trialEndsAt!.getTime() - sub.trialStartedAt!.getTime()).toBe(7 * DAY);
+    expect(sub.trialEndsAt!.getTime() - sub.trialStartedAt!.getTime()).toBe(3 * DAY);
     expect(await prisma.trialGrant.count({ where: { userId } })).toBe(1);
 
     const status = await device.get('/api/billing/status');
@@ -41,7 +41,7 @@ describeDb('trial lifecycle', () => {
 
   it('trial expires on the server clock; the client clock is irrelevant', async () => {
     const { device } = await newStudent(EMAIL);
-    __testClock.advance(7 * DAY - 60_000); // the idle session lapsed meanwhile, so sign in again
+    __testClock.advance(3 * DAY - 60_000); // the idle session lapsed meanwhile, so sign in again
     const near = await device.login(EMAIL);
     expect(near.body.entitlement.tier).toBe('TRIAL');
     __testClock.advance(120_000);
@@ -58,7 +58,7 @@ describeDb('trial lifecycle', () => {
     });
     expect(res.status).toBe(201);
     const sub = await prisma.userSubscription.findFirstOrThrow();
-    expect(sub.trialEndsAt!.getTime() - sub.trialStartedAt!.getTime()).toBe(7 * DAY);
+    expect(sub.trialEndsAt!.getTime() - sub.trialStartedAt!.getTime()).toBe(3 * DAY);
   });
 
   it('concurrent logins create exactly one trial', async () => {

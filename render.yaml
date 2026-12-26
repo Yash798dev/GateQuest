@@ -41,11 +41,11 @@ services:
       - key: RAZORPAY_WEBHOOK_SECRET
         sync: false
       - key: PREMIUM_PRICE_PAISE
-        value: "20000"
+        value: "19900"
       - key: PREMIUM_DURATION_DAYS
         value: "30"
       - key: FREE_TRIAL_DAYS
-        value: "7"
+        value: "3"
       - key: DEVICE_LIMIT
         value: "2"
       - key: SESSION_IDLE_TIMEOUT_MINUTES

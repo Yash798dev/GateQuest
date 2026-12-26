@@ -33,10 +33,10 @@ describeDb('Razorpay payments and premium lifecycle', () => {
   it('creates an order from server-side price only; client-supplied amount/currency/duration/user are ignored', async () => {
     const { device } = await student();
     const o = await order(device, { amountPaise: 1, amount: 1, currency: 'USD', durationDays: 9999, userId: 'someone-else', planId: 'x' });
-    expect(o).toMatchObject({ amountPaise: 20000, currency: 'INR', durationDays: 30 });
+    expect(o).toMatchObject({ amountPaise: 19900, currency: 'INR', durationDays: 30 });
     const row = await prisma.payment.findFirstOrThrow();
-    expect(row).toMatchObject({ amountPaise: 20000, currency: 'INR', durationDays: 30, status: 'CREATED' });
-    expect(gw.orders.get(o.orderId)!.amount).toBe(20000);
+    expect(row).toMatchObject({ amountPaise: 19900, currency: 'INR', durationDays: 30, status: 'CREATED' });
+    expect(gw.orders.get(o.orderId)!.amount).toBe(19900);
   });
 
   it('never exposes the key secret', async () => {
@@ -74,7 +74,7 @@ describeDb('Razorpay payments and premium lifecycle', () => {
     expect(await prisma.notification.count({ where: { userId, type: 'PREMIUM_ACTIVATED' } })).toBe(1);
 
     const history = await device.get('/api/billing/payments');
-    expect(history.body.payments[0]).toMatchObject({ status: 'PAID', amountPaise: 20000 });
+    expect(history.body.payments[0]).toMatchObject({ status: 'PAID', amountPaise: 19900 });
   });
 
   it('rejects an invalid signature and grants nothing', async () => {

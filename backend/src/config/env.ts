@@ -78,9 +78,9 @@ const config: Config = {
   logLevel: process.env.LOG_LEVEL || 'info',
   logFile: process.env.LOG_FILE || 'logs/app.log',
 
-  premiumPricePaise: int('PREMIUM_PRICE_PAISE', 20000, 100),
+  premiumPricePaise: int('PREMIUM_PRICE_PAISE', 19900, 100),
   premiumDurationDays: int('PREMIUM_DURATION_DAYS', 30, 1, 3650),
-  freeTrialDays: int('FREE_TRIAL_DAYS', 7, 0, 365),
+  freeTrialDays: int('FREE_TRIAL_DAYS', 3, 0, 365),
   renewalWindowDays: int('RENEWAL_WINDOW_DAYS', 7, 0, 365),
 
   // The database trigger hard-caps active devices at 2; the env value may only lower it.

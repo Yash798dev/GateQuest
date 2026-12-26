@@ -189,7 +189,7 @@ describeDb('device replacement and admin security console', () => {
     await newStudent('s1@example.com');
     const admin = await makeAdmin();
     const overview = await admin.device.get('/api/admin/billing/overview');
-    expect(overview.body).toMatchObject({ trialActive: 2, premiumActive: 0, plan: { pricePaise: 20000, durationDays: 30 }, trialDays: 7 });
+    expect(overview.body).toMatchObject({ trialActive: 2, premiumActive: 0, plan: { pricePaise: 19900, durationDays: 30 }, trialDays: 3 });
 
     const subs = await admin.device.get('/api/admin/billing/subscriptions?filter=trial&search=s1@');
     expect(subs.body.subscriptions).toHaveLength(1);
@@ -201,13 +201,13 @@ describeDb('device replacement and admin security console', () => {
     expect(status.body.plan).toMatchObject({ pricePaise: 25000, durationDays: 45 });
 
     expect((await admin.device.put('/api/admin/billing/settings', { trialDays: 400, confirm: true })).status).toBe(400);
-    expect((await admin.device.put('/api/admin/billing/settings', { trialDays: 3, confirm: true })).status).toBe(200);
+    expect((await admin.device.put('/api/admin/billing/settings', { trialDays: 10, confirm: true })).status).toBe(200);
     const late = await newStudent('s2@example.com', 'Laptop 2');
     const sub = await prisma.userSubscription.findUniqueOrThrow({ where: { userId: late.userId } });
-    expect(sub.trialEndsAt!.getTime() - sub.trialStartedAt!.getTime()).toBe(3 * DAY);
+    expect(sub.trialEndsAt!.getTime() - sub.trialStartedAt!.getTime()).toBe(10 * DAY);
     // trials already running are never rewritten
     const first = await prisma.userSubscription.findFirstOrThrow({ where: { user: { email: 's1@example.com' } } });
-    expect(first.trialEndsAt!.getTime() - first.trialStartedAt!.getTime()).toBe(7 * DAY);
+    expect(first.trialEndsAt!.getTime() - first.trialStartedAt!.getTime()).toBe(3 * DAY);
     expect(await prisma.auditLog.count({ where: { action: { in: ['PLAN_UPDATED', 'TRIAL_DAYS_UPDATED'] } } })).toBe(2);
     __testClock.reset();
   });
@@ -228,7 +228,7 @@ describeDb('device replacement and admin security console', () => {
       expect([path, user.status]).toEqual([path, 403]);
     }
     const plan = await prisma.subscriptionPlan.findFirst();
-    expect(plan === null || plan.pricePaise === 20000).toBe(true);
+    expect(plan === null || plan.pricePaise === 19900).toBe(true);
   });
 
   it('user notifications: students see their own device and payment notices only', async () => {
