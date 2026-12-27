@@ -462,3 +462,36 @@ html.exam-secure img {
 @media (prefers-reduced-motion: reduce) {
   .anim-right, .anim-wrong { animation: none; }
 }
+
+/* Flash cards of similar questions */
+@layer components {
+  .flash-card {
+    background:
+      radial-gradient(120% 80% at 100% 0%, hsl(var(--primary) / 0.14), transparent 60%),
+      repeating-linear-gradient(135deg, hsl(var(--foreground) / 0.025) 0 1px, transparent 1px 9px),
+      hsl(var(--surface));
+    transition: border-color 0.2s, box-shadow 0.25s;
+    transform-style: preserve-3d;
+    overflow: hidden;
+  }
+  /* A light sweep that passes over each card now and then. */
+  .flash-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 35%, hsl(var(--primary) / 0.16) 50%, transparent 65%);
+    transform: translateX(-120%);
+    animation: flash-sweep 5.5s ease-in-out infinite;
+    animation-delay: var(--flash-delay, 0s);
+    pointer-events: none;
+  }
+}
+
+@keyframes flash-sweep {
+  0%, 62% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flash-card::after { display: none; }
+}

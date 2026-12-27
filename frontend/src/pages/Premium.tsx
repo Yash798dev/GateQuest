@@ -247,7 +247,7 @@ export default function Premium() {
         {/* ---------- Current access + comparison ---------- */}
         <div className="space-y-5 lg:col-span-3">
           <Card>
-            <CardHeader title="Your access" description="Decided by the server, never by this page." />
+            <CardHeader title="Your access" icon={<BadgeCheck className="h-4 w-4" />} description="Decided by the server, never by this page." />
             <CardBody className="grid gap-3 sm:grid-cols-3">
               <Stat label="Current plan" value={entitlement.tier === 'PREMIUM' ? 'Premium' : entitlement.tier === 'TRIAL' ? 'Free trial' : entitlement.tier === 'ADMIN' ? 'Administrator' : 'Free'} />
               <Stat
@@ -269,7 +269,7 @@ export default function Premium() {
           </Card>
 
           <Card>
-            <CardHeader title="Free vs Premium" />
+            <CardHeader title="Free vs Premium" icon={<Crown className="h-4 w-4" />} />
             <CardBody className="overflow-x-auto">
               <table className="w-full min-w-[420px] text-left text-[13px]">
                 <thead>
@@ -299,7 +299,7 @@ export default function Premium() {
 
       {/* ---------- History ---------- */}
       <Card>
-        <CardHeader title="Payment history" action={<Button variant="ghost" size="sm" onClick={() => void loadPayments()} leftIcon={<RefreshCw className="h-4 w-4" />}>Refresh</Button>} />
+        <CardHeader title="Payment history" icon={<CreditCard className="h-4 w-4" />} action={<Button variant="ghost" size="sm" onClick={() => void loadPayments()} leftIcon={<RefreshCw className="h-4 w-4" />}>Refresh</Button>} />
         <CardBody className="overflow-x-auto">
           {payments.length === 0 ? (
             <p className="py-6 text-center text-[13px] text-muted-foreground">No payments yet.</p>

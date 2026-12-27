@@ -314,6 +314,8 @@ export interface TopicBrief {
 
 export interface HomeResponse {
   day: string;
+  /** Last 14 days (IST), oldest first. Absent on an older API. */
+  activity?: Array<{ date: string; attempts: number; correct: number }>;
   progress: ProgressSummary;
   level: LevelInfo;
   quests: QuestsResponse;

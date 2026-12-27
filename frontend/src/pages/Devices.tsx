@@ -57,7 +57,7 @@ export default function Devices() {
 
       <Card>
         <CardHeader
-          title="Device slots"
+          title="Device slots" icon={<MonitorSmartphone className="h-4 w-4" />}
           description={`${data.used}/${data.limit} slots used`}
           action={<Badge tone={data.used >= data.limit ? 'warning' : 'success'}>{data.used}/{data.limit}</Badge>}
         />
@@ -77,7 +77,7 @@ export default function Devices() {
 
       {data.replacementRequests.length > 0 || notes.length > 0 ? (
         <Card>
-          <CardHeader title="Replacement requests" />
+          <CardHeader title="Replacement requests" icon={<RefreshCw className="h-4 w-4" />} />
           <CardBody className="space-y-2">
             {data.replacementRequests.map((r) => (
               <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface/50 px-3.5 py-2.5 text-[13px]">

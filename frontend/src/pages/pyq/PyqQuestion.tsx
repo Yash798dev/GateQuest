@@ -17,6 +17,7 @@ import { ErrorState, Skeleton } from '../../components/ui/Feedback';
 import { Card } from '../../components/ui/Card';
 import { ExamQuestion } from '../../components/exam/ExamQuestion';
 import { SolutionPanel } from '../../components/QuestionRenderer';
+import { SimilarQuestions } from '../../components/SimilarQuestions';
 import { isAnswerEmpty, normalizeAnswer, type AnswerValue } from '../../components/AnswerInput';
 import { cn } from '../../utils/cn';
 import { motion } from 'framer-motion';
@@ -389,6 +390,8 @@ export function PyqQuestion({ questionId, set }: { questionId: string; set?: Que
               />
             </div>
           ) : null}
+
+          {reveal && q && q.id === questionId ? <SimilarQuestions key={q.id} question={q} /> : null}
 
           {/* Prev / Next */}
           <div className="flex items-center justify-between border-t border-border pt-4">

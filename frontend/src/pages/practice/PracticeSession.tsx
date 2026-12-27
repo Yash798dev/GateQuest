@@ -28,6 +28,7 @@ import { Modal } from '../../components/ui/Modal';
 import { Field, Input, Textarea } from '../../components/ui/Input';
 import { ProgressBar } from '../../components/ui/Progress';
 import { SolutionPanel } from '../../components/QuestionRenderer';
+import { SimilarQuestions } from '../../components/SimilarQuestions';
 import { ExamQuestion } from '../../components/exam/ExamQuestion';
 import { BookmarkButton } from '../../components/BookmarkButton';
 import { AchievementModal, LevelUpModal } from '../../components/Celebrations';
@@ -556,6 +557,10 @@ export function PracticeSession({
           </p>
         ) : null}
       </div>
+
+      {answered && !isSkipped(currentResult) ? (
+        <SimilarQuestions key={question.id} question={question} excludeIds={questions.map((q) => q.id)} />
+      ) : null}
 
       <div className="flex items-center justify-between px-1 text-[11px] text-muted-foreground">
         <span className="inline-flex items-center gap-1.5"><Lightbulb className="h-3.5 w-3.5" /> Answers are graded on the server with the official key.</span>

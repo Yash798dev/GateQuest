@@ -5,7 +5,7 @@ import { departmentOf, inDepartment } from '../services/department';
 import { getLevelProgress } from '../services/gamification';
 import { computeDailyQuestStatus, serializeProgress } from '../services/userStats';
 import { getLatestAttemptsByQuestion } from '../services/questionService';
-import { istDayKey } from '../utils/dates';
+import { addDaysToKey, istDayKey } from '../utils/dates';
 
 /** Aggregated dashboard payload for the authenticated Home screen. */
 export const getHomeOverview = async (req: AuthRequest, res: Response) => {
@@ -208,8 +208,19 @@ export const getHomeOverview = async (req: AuthRequest, res: Response) => {
     const uniqueCorrect = Array.from(latest.values()).filter(a => a.isCorrect).length;
     const todayKey = istDayKey();
 
+    // ---- Questions solved on each of the last 14 days (IST), oldest first ----
+    const days = new Map<string, { attempts: number; correct: number }>();
+    for (let i = 13; i >= 0; i--) days.set(addDaysToKey(todayKey, -i), { attempts: 0, correct: 0 });
+    for (const attempt of attempts) {
+      const bucket = days.get(istDayKey(attempt.attemptedAt));
+      if (!bucket) continue;
+      bucket.attempts += 1;
+      if (attempt.isCorrect) bucket.correct += 1;
+    }
+
     return res.json({
       day: todayKey,
+      activity: Array.from(days, ([date, b]) => ({ date, ...b })),
       progress: serializeProgress(progress),
       level: getLevelProgress(progress?.totalXp ?? 0),
       quests,

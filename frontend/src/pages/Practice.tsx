@@ -1,8 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
 import { useSearchParams } from 'react-router-dom';
 import {
   BookOpen,
+  CalendarRange,
+  Check,
+  Clock,
   Filter,
+  Hash,
+  Library,
   Layers,
   Loader2,
   Play,
@@ -11,30 +17,30 @@ import {
   Sparkles,
   Target,
   AlertTriangle,
-  Zap
+  CheckCircle2,
+  Shapes
 } from 'lucide-react';
 import { api, buildQuery, getErrorMessage } from '../lib/api';
 import type { Catalog, FiltersResponse, PracticeStartResponse, QuestionListResponse } from '../lib/types';
 import { formatNumber } from '../lib/format';
-import { PageHeader } from '../components/ui/PageHeader';
+import { subjectIcon } from '../lib/subjectIcon';
 import { Card, CardBody, CardHeader } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { Field, Input, Select, Checkbox } from '../components/ui/Input';
-import { Badge } from '../components/ui/Badge';
 import { ErrorState, InlineNotice, PageSkeleton } from '../components/ui/Feedback';
 import { cn } from '../utils/cn';
 import { PracticeSession } from './practice/PracticeSession';
 
 type Mode = 'subject' | 'topic' | 'custom' | 'random' | 'weak' | 'revision' | 'pyq';
 
-const MODES: Array<{ value: Mode; label: string; description: string; icon: typeof Target }> = [
-  { value: 'subject', label: 'Subject', description: 'One subject, all topics.', icon: Layers },
-  { value: 'topic', label: 'Topic', description: 'One topic at a time.', icon: Target },
-  { value: 'random', label: 'Quick mixed', description: 'Mixed questions from the whole bank.', icon: Shuffle },
-  { value: 'weak', label: 'Weak areas', description: 'Questions from topics you find hard.', icon: AlertTriangle },
-  { value: 'revision', label: 'Revision', description: 'Mistakes, bookmarks and skipped questions.', icon: RotateCcw },
-  { value: 'pyq', label: 'Full paper', description: 'One complete previous-year session in order.', icon: BookOpen },
-  { value: 'custom', label: 'Custom (advanced)', description: 'Combine year, paper, type, marks and more.', icon: Filter }
+const MODES: Array<{ value: Mode; label: string; description: string; icon: typeof Target; tag: string }> = [
+  { value: 'subject', label: 'Subject', description: 'One subject, all topics.', icon: Layers, tag: 'Popular' },
+  { value: 'topic', label: 'Topic', description: 'One topic at a time.', icon: Target, tag: 'Focused' },
+  { value: 'random', label: 'Quick mixed', description: 'Mixed questions from the whole bank.', icon: Shuffle, tag: 'Warm-up' },
+  { value: 'weak', label: 'Weak areas', description: 'Questions from topics you find hard.', icon: AlertTriangle, tag: 'Smart' },
+  { value: 'revision', label: 'Revision', description: 'Mistakes, bookmarks and skipped questions.', icon: RotateCcw, tag: 'Recall' },
+  { value: 'pyq', label: 'Full paper', description: 'One complete previous-year session in order.', icon: BookOpen, tag: 'Exam feel' },
+  { value: 'custom', label: 'Custom', description: 'Combine year, paper, type, marks and more.', icon: Filter, tag: 'Advanced' }
 ];
 
 const COUNTS = [5, 10, 20, 30, 65];
@@ -281,85 +287,144 @@ export default function PracticePage() {
 
   const activeMode = MODES.find((m) => m.value === mode)!;
   const totalBank = filters.totalQuestions;
+  const setSize = preview !== null ? Math.min(preview, count) : count;
+  const subjectName = subjects.find((s) => s.subjectCode === subjectCode)?.subjectName;
+  const topicName = topics.find((t) => t.topicCode === topicCode)?.topicName;
+  const heroStats = [
+    { label: 'Questions', value: formatNumber(totalBank), icon: Library },
+    { label: 'Subjects', value: subjects.length, icon: Shapes },
+    { label: 'Topics', value: catalog.topics.length, icon: Target },
+    { label: 'Years of papers', value: filters.years.length, icon: CalendarRange }
+  ];
+
+  const selectMode = (value: Mode) => {
+    setMode(value);
+    setEmptyReason(null);
+    setStartError(null);
+    if (value === 'pyq' && count !== 65) setCount(65);
+  };
 
   return (
-    <div className="space-y-5">
-      <PageHeader
-        eyebrow={<><Sparkles className="h-3.5 w-3.5" /> Practice arena</>}
-        title="Build a practice set"
-        description="Choose a mode, pick a count, and start. Answers are graded instantly."
-        actions={
-          <Badge tone="brand" icon={<Zap className="h-3 w-3" />}>{formatNumber(totalBank)} questions available</Badge>
-        }
-      />
+    <div className="stagger space-y-5">
+      {/* Arena banner */}
+      <section className="relative overflow-hidden rounded-3xl border border-primary/30 bg-card p-5 shadow-card dark:shadow-card-dark sm:p-7">
+        <div className="glow-orb -right-10 -top-20 h-60 w-60 animate-float bg-primary/25" aria-hidden />
+        <div className="glow-orb -bottom-24 left-1/4 h-52 w-52 bg-primary/10" aria-hidden />
+        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-brand dark:text-primary">
+              <Sparkles className="h-3.5 w-3.5" /> Practice arena
+            </span>
+            <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+              Build a <span className="gradient-text italic">practice set</span>
+            </h1>
+            <p className="mt-1.5 max-w-md text-[13px] leading-6 text-muted-foreground sm:text-sm">
+              Pick how you want to train, choose a size and start. Every answer is graded instantly.
+            </p>
+          </div>
+          <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            {heroStats.map((stat) => (
+              <div key={stat.label} className="rounded-2xl border border-border bg-surface/60 px-4 py-3 backdrop-blur">
+                <stat.icon className="h-4 w-4 text-brand dark:text-primary" />
+                <dd className="mt-2 font-display text-2xl font-bold leading-none text-foreground">{stat.value}</dd>
+                <dt className="mt-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{stat.label}</dt>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
 
       {/* Mode picker */}
-      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4" role="group" aria-label="Practice mode">
-        {MODES.map((item) => {
-          const active = item.value === mode;
-          return (
-            <button
-              key={item.value}
-              type="button"
-              data-mode={item.value}
-              aria-pressed={active}
-              onClick={() => {
-                setMode(item.value);
-                setEmptyReason(null);
-                setStartError(null);
-                if (item.value === 'pyq' && count !== 65) setCount(65);
-              }}
-              className={cn(
-                'flex items-center gap-3 rounded-2xl border-2 px-3.5 py-3 text-left transition-all',
-                active
-                  ? 'border-primary bg-primary/10'
-                  : 'border-border bg-card hover:border-primary/50 hover:bg-surface/60'
-              )}
-            >
-              <span
+      <div>
+        <StepTitle step={1} title="Choose how to train" />
+        <div className="mt-3 grid grid-cols-2 gap-2.5 md:grid-cols-4 xl:grid-cols-7" role="group" aria-label="Practice mode">
+          {MODES.map((item, i) => {
+            const active = item.value === mode;
+            return (
+              <motion.button
+                key={item.value}
+                type="button"
+                data-mode={item.value}
+                aria-pressed={active}
+                onClick={() => selectMode(item.value)}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.04 }}
+                whileHover={{ y: -5 }}
+                whileTap={{ scale: 0.97 }}
                 className={cn(
-                  'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl',
-                  active ? 'bg-primary text-primary-foreground' : 'bg-secondary text-muted-foreground'
+                  'group relative flex flex-col items-start overflow-hidden rounded-2xl border-2 p-3.5 text-left transition-colors',
+                  active ? 'border-primary bg-primary/10 shadow-glow' : 'border-border bg-card hover:border-primary/50'
                 )}
               >
-                <item.icon className="h-4 w-4" />
-              </span>
-              <span className="min-w-0">
-                <span className="block truncate text-[13px] font-semibold text-foreground">{item.label}</span>
-                <span className="mt-0.5 block truncate text-[11px] text-muted-foreground">{item.description}</span>
-              </span>
-            </button>
-          );
-        })}
+                <item.icon
+                  className="pointer-events-none absolute -bottom-3 -right-3 h-16 w-16 text-foreground/[0.04] transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110"
+                  aria-hidden
+                />
+                <span className="flex w-full items-start justify-between">
+                  <span
+                    className={cn(
+                      'flex h-10 w-10 items-center justify-center rounded-xl transition-transform duration-300 group-hover:-rotate-6',
+                      active ? 'bg-primary text-primary-foreground' : 'bg-secondary text-muted-foreground'
+                    )}
+                  >
+                    <item.icon className="h-5 w-5" />
+                  </span>
+                  {active ? <CheckCircle2 className="h-4 w-4 text-brand dark:text-primary" /> : null}
+                </span>
+                <span className="mt-3 text-[9.5px] font-bold uppercase tracking-[0.14em] text-brand dark:text-primary">{item.tag}</span>
+                <span className="text-[13.5px] font-semibold text-foreground">{item.label}</span>
+                <span className="mt-0.5 text-[11px] leading-4 text-muted-foreground">{item.description}</span>
+              </motion.button>
+            );
+          })}
+        </div>
       </div>
 
-      <div className="space-y-4">
+      <div>
+        <StepTitle step={2} title="Set it up and start" />
+        <div className="mt-3 grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
           <Card>
-            <CardHeader
-              title={activeMode.label}
-              description={activeMode.description}
-              icon={<activeMode.icon className="h-4 w-4" />}
-              action={
-                preview !== null ? (
-                  <Badge tone={preview > 0 ? 'success' : 'warning'}>
-                    {previewLoading ? 'Counting…' : `${formatNumber(preview)} match${preview === 1 ? '' : 'es'}`}
-                  </Badge>
-                ) : null
-              }
-            />
+            <CardHeader title={activeMode.label} description={activeMode.description} icon={<activeMode.icon className="h-4 w-4" />} />
             <CardBody className="space-y-4">
               {mode === 'subject' ? (
                 <div className="space-y-3">
-                  <Field label="Subject" htmlFor="subject">
-                    <Select id="subject" value={subjectCode} onChange={(e) => setSubjectCode(e.target.value)}>
-                      <option value="">Choose a subject…</option>
-                      {subjects.map((subject) => (
-                        <option key={subject.subjectCode} value={subject.subjectCode}>
-                          {subject.subjectName} ({subject.questionCount})
-                        </option>
-                      ))}
-                    </Select>
-                  </Field>
+                  <div>
+                    <p className="label">Subject</p>
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3" role="group" aria-label="Subject">
+                      {subjects.map((subject) => {
+                        const Icon = subjectIcon(subject.subjectName);
+                        const active = subject.subjectCode === subjectCode;
+                        return (
+                          <button
+                            key={subject.subjectCode}
+                            type="button"
+                            data-subject={subject.subjectCode}
+                            aria-pressed={active}
+                            onClick={() => setSubjectCode(active ? '' : subject.subjectCode)}
+                            className={cn(
+                              'group flex items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-all hover:-translate-y-0.5',
+                              active ? 'border-primary bg-primary/10' : 'border-border bg-surface/40 hover:border-primary/50'
+                            )}
+                          >
+                            <span
+                              className={cn(
+                                'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-transform group-hover:scale-110',
+                                active ? 'bg-primary text-primary-foreground' : 'bg-primary/10 text-brand dark:text-primary'
+                              )}
+                            >
+                              <Icon className="h-4 w-4" />
+                            </span>
+                            <span className="min-w-0 flex-1">
+                              <span className="block text-[12.5px] font-semibold leading-4 text-foreground">{subject.subjectName}</span>
+                              <span className="block text-[10.5px] text-muted-foreground">{subject.questionCount} questions</span>
+                            </span>
+                            {active ? <Check className="h-4 w-4 shrink-0 text-brand dark:text-primary" /> : null}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
                   <details className="rounded-xl border border-border bg-surface/40 px-3.5 py-3">
                     <summary className="cursor-pointer text-[12.5px] font-medium text-foreground">
                       Optional filters — question type &amp; difficulty
@@ -643,33 +708,81 @@ export default function PracticePage() {
                 </div>
               ) : null}
 
-              {startError ? <InlineNotice tone="danger" title="Could not start">{startError}</InlineNotice> : null}
-              {emptyReason ? <InlineNotice tone="warning" title="Nothing to practise here">{emptyReason}</InlineNotice> : null}
-
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-                <p className="text-[11px] text-muted-foreground">
-                  {preview !== null ? (
-                    <>
-                      <span className="font-semibold text-foreground">{formatNumber(preview)}</span> questions match your
-                      filters · you will get up to <span className="font-semibold text-foreground">{count}</span>.
-                    </>
-                  ) : (
-                    'Pick your options, then start. Your set is built on the server.'
-                  )}
-                </p>
-                <Button
-                  onClick={() => void start()}
-                  loading={starting}
-                  leftIcon={starting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
-                  data-testid="start-practice"
-                >
-                  Start practice
-                </Button>
-              </div>
             </CardBody>
           </Card>
 
+          {/* Your set */}
+          <aside className="card relative overflow-hidden p-5 lg:sticky lg:top-20">
+            <div className="glow-orb -right-12 -top-12 h-36 w-36 bg-primary/20" aria-hidden />
+            <p className="relative text-[10.5px] font-bold uppercase tracking-[0.16em] text-brand dark:text-primary">Your set</p>
+            <div className="relative mt-2 flex items-end gap-2">
+              <motion.span
+                key={setSize}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="font-display text-5xl font-extrabold leading-none text-foreground"
+              >
+                {mode === 'weak' || mode === 'revision' ? count : setSize}
+              </motion.span>
+              <span className="pb-1 text-[12px] text-muted-foreground">
+                {mode === 'weak' || mode === 'revision' ? 'questions at most' : 'questions'}
+              </span>
+            </div>
+            <ul className="relative mt-4 space-y-2.5 border-t border-border pt-4 text-[12.5px] text-muted-foreground">
+              <SummaryRow icon={activeMode.icon} label="Mode" value={activeMode.label} />
+              {(mode === 'subject' || mode === 'topic') && (topicName && mode === 'topic' ? topicName : subjectName) ? (
+                <SummaryRow
+                  icon={BookOpen}
+                  label={mode === 'topic' && topicName ? 'Topic' : 'Subject'}
+                  value={mode === 'topic' && topicName ? topicName : subjectName!}
+                />
+              ) : null}
+              <SummaryRow icon={Clock} label="Time needed" value={`about ${Math.max(1, Math.round((mode === 'weak' || mode === 'revision' ? count : setSize) * 2.5))} min`} />
+              {preview !== null ? (
+                <SummaryRow icon={Hash} label="Matching" value={previewLoading ? 'Counting…' : formatNumber(preview)} />
+              ) : null}
+            </ul>
+
+            <div className="relative mt-4 space-y-3">
+              {startError ? <InlineNotice tone="danger" title="Could not start">{startError}</InlineNotice> : null}
+              {emptyReason ? <InlineNotice tone="warning" title="Nothing to practise here">{emptyReason}</InlineNotice> : null}
+              <Button
+                size="lg"
+                className="w-full"
+                onClick={() => void start()}
+                loading={starting}
+                leftIcon={starting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
+                data-testid="start-practice"
+              >
+                Start practice
+              </Button>
+              <p className="flex items-start gap-1.5 text-[11px] leading-4 text-muted-foreground">
+                <Sparkles className="mt-0.5 h-3 w-3 shrink-0 text-brand dark:text-primary" />
+                Answer a question and similar flash cards appear under it.
+              </p>
+            </div>
+          </aside>
+        </div>
       </div>
     </div>
+  );
+}
+
+function StepTitle({ step, title }: { step: number; title: string }) {
+  return (
+    <h2 className="flex items-center gap-2.5 font-display text-lg font-bold text-foreground">
+      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-[13px] font-bold text-primary-foreground">{step}</span>
+      {title}
+    </h2>
+  );
+}
+
+function SummaryRow({ icon: Icon, label, value }: { icon: typeof Target; label: string; value: string }) {
+  return (
+    <li className="flex items-start gap-2.5">
+      <Icon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand dark:text-primary" />
+      <span className="shrink-0">{label}</span>
+      <span className="ml-auto min-w-0 text-right font-semibold text-foreground">{value}</span>
+    </li>
   );
 }

@@ -149,7 +149,7 @@ function Subscriptions() {
   return (
     <Card>
       <CardHeader
-        title="Subscriptions & trials"
+        title="Subscriptions & trials" icon={<Users className="h-4 w-4" />}
         description="Trial and Premium state is computed from timestamps on the server."
         action={
           <div className="flex flex-wrap items-center gap-2">
@@ -214,7 +214,7 @@ function Payments() {
   return (
     <Card>
       <CardHeader
-        title="Payments"
+        title="Payments" icon={<CreditCard className="h-4 w-4" />}
         description="Only the server activates Premium, after re-checking the payment with Razorpay."
         action={
           <div className="flex flex-wrap items-center gap-2">
@@ -348,7 +348,7 @@ function Features() {
 
   return (
     <Card>
-      <CardHeader title="Feature access" description="Decides which features are free, premium, open during the trial, or switched off. Enforced by the backend." />
+      <CardHeader title="Feature access" icon={<Settings2 className="h-4 w-4" />} description="Decides which features are free, premium, open during the trial, or switched off. Enforced by the backend." />
       <CardBody className="overflow-x-auto">
         <table className="w-full min-w-[760px] text-left text-[13px]">
           <thead><tr className="border-b border-border text-[11px] uppercase tracking-wider text-muted-foreground"><th className="py-2 pr-3 font-semibold">Feature</th><th className="px-3 py-2 font-semibold">Access</th><th className="px-3 py-2 text-center font-semibold">In trial</th><th className="px-3 py-2 text-center font-semibold">Premium</th><th className="px-3 py-2 text-center font-semibold">Enabled</th></tr></thead>
@@ -384,7 +384,7 @@ function Audit() {
   return (
     <Card>
       <CardHeader
-        title="Audit history"
+        title="Audit history" icon={<Search className="h-4 w-4" />}
         description="Every sensitive administrative and payment action."
         action={<div className="flex items-center gap-2"><Select value={action} onChange={(e) => setAction(e.target.value)} aria-label="Action" className="h-9 w-auto text-[13px]">
           <option value="">All actions</option><option value="PAYMENT_ACTIVATED_PREMIUM">Premium activated</option><option value="DEVICE_REPLACEMENT_APPROVED">Replacement approved</option><option value="DEVICE_REPLACEMENT_REJECTED">Replacement rejected</option><option value="PLAN_UPDATED">Plan updated</option><option value="TRIAL_DAYS_UPDATED">Trial length updated</option><option value="FEATURE_CONFIG_UPDATED">Feature config</option><option value="SECURITY_EVENT_REVIEWED">Event reviewed</option><option value="ADMIN_USER_UPDATED">User changed</option>

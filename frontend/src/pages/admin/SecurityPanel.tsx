@@ -151,7 +151,7 @@ function AlertsView({ summary, onChanged }: { summary: Summary; onChanged: () =>
 
       <Card>
         <CardHeader
-          title="Alerts"
+          title="Alerts" icon={<BellRing className="h-4 w-4" />}
           description="Blocked logins and other security events. Repeated identical attempts are grouped into one row."
           action={
             <div className="flex flex-wrap items-center gap-2">
@@ -212,7 +212,7 @@ function AlertsView({ summary, onChanged }: { summary: Summary; onChanged: () =>
 
       {summary.recentBlockedLogins.length > 0 ? (
         <Card>
-          <CardHeader title="Recent blocked logins" />
+          <CardHeader title="Recent blocked logins" icon={<ShieldAlert className="h-4 w-4" />} />
           <CardBody className="space-y-1.5">
             {summary.recentBlockedLogins.map((e) => (
               <div key={e.id} className="flex flex-wrap items-center justify-between gap-2 text-[13px]">
@@ -387,7 +387,7 @@ function ReplacementsView({ onChanged }: { onChanged: () => void }) {
   return (
     <Card>
       <CardHeader
-        title="Device replacement requests"
+        title="Device replacement requests" icon={<Laptop className="h-4 w-4" />}
         description="Verify the account owner's identity outside the app first. Approving revokes the old device, registers the new one and keeps trial and Premium dates unchanged."
         action={
           <div className="flex items-center gap-2">

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   Award,
   Brain,
@@ -7,6 +8,8 @@ import {
   CheckCircle2,
   ClipboardCheck,
   Crosshair,
+  Crown,
+  Gift,
   Flame,
   Footprints,
   GraduationCap,
@@ -20,13 +23,12 @@ import {
   Target,
   Timer,
   Trophy,
-  Zap
+  Zap,
+  type LucideIcon
 } from 'lucide-react';
 import { api, getErrorMessage } from '../lib/api';
 import type { Achievement, AchievementsResponse, QuestsResponse } from '../lib/types';
 import { formatDateTime, formatNumber, formatPercent } from '../lib/format';
-import { PageHeader } from '../components/ui/PageHeader';
-import { StatCard } from '../components/ui/StatCard';
 import { Card, CardBody, CardHeader } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
@@ -61,6 +63,26 @@ const ICONS: Record<string, typeof Trophy> = {
 function AchievementIcon({ icon, className }: { icon: string; className?: string }) {
   const Icon = ICONS[icon] ?? Trophy;
   return <Icon className={className} />;
+}
+
+function Medallion({ icon, unlocked, size = 'md' }: { icon: string; unlocked: boolean; size?: 'md' | 'lg' }) {
+  return (
+    <span
+      className={cn(
+        'flex shrink-0 items-center justify-center rounded-full border-2 transition-transform duration-500 group-hover:rotate-[360deg]',
+        size === 'lg' ? 'h-16 w-16' : 'h-12 w-12',
+        unlocked
+          ? 'border-primary/70 bg-gradient-to-br from-primary to-primary/60 text-primary-foreground shadow-glow'
+          : 'border-dashed border-border bg-secondary text-muted-foreground'
+      )}
+    >
+      {unlocked ? (
+        <AchievementIcon icon={icon} className={size === 'lg' ? 'h-7 w-7' : 'h-5 w-5'} />
+      ) : (
+        <Lock className="h-4 w-4" />
+      )}
+    </span>
+  );
 }
 
 type CategoryTab = 'all' | string;
@@ -147,59 +169,103 @@ export default function Achievements() {
   const claimable = (quests?.quests ?? []).filter((q) => q.completed && !q.claimed).length;
   const locked = data.totalCount - data.earnedCount;
 
-  return (
-    <div className="space-y-5">
-      <PageHeader
-        eyebrow={<><Trophy className="h-3.5 w-3.5" /> Progress & rewards</>}
-        title="Achievements"
-        description="Your XP, level and badges."
-        actions={
-          <Link to="/app/practice">
-            <Button size="sm" leftIcon={<Target className="h-4 w-4" />}>Earn XP</Button>
-          </Link>
-        }
-      />
+  const nextUp = data.achievements
+    .filter((a) => !a.unlocked && a.progress.target > 0)
+    .sort((a, b) => b.progress.current / b.progress.target - a.progress.current / a.progress.target)
+    .slice(0, 3);
+  const latest = data.achievements
+    .filter((a) => a.unlocked)
+    .sort((a, b) => new Date(b.earnedAt ?? 0).getTime() - new Date(a.earnedAt ?? 0).getTime())
+    .slice(0, 8);
+  const heroStats: Array<{ label: string; value: string | number; hint: string; icon: LucideIcon }> = [
+    { label: 'Badges', value: data.earnedCount, hint: `of ${data.totalCount} · ${locked} locked`, icon: Award },
+    { label: 'Total XP', value: formatNumber(level.currentXP), hint: `Level ${level.level}`, icon: Zap },
+    {
+      label: 'Next level',
+      value: level.isMaxLevel ? 'Max' : formatNumber(level.xpToNextLevel),
+      hint: level.isMaxLevel ? 'Every level unlocked' : `XP to ${level.nextLevelName}`,
+      icon: Star
+    }
+  ];
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-        {/* Level card */}
-        <Card className="relative overflow-hidden">
-          <div className="absolute right-0 top-0 h-48 w-48 rounded-full bg-primary/10 blur-3xl" aria-hidden />
-          <CardBody className="relative flex flex-col gap-5 pt-6 sm:flex-row sm:items-center">
-            <Ring value={level.progressPercent} max={100} size={132} stroke={11} tone={level.isMaxLevel ? 'success' : 'brand'}>
-              <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">Level</span>
-              <span className="font-display text-3xl font-extrabold text-foreground">{level.level}</span>
-              <span className="text-[10px] font-semibold text-brand dark:text-primary">{level.name}</span>
+  return (
+    <div className="stagger space-y-5">
+      {/* Trophy hall */}
+      <section className="relative overflow-hidden rounded-3xl border border-primary/30 bg-card p-5 shadow-card dark:shadow-card-dark sm:p-7">
+        <div className="glow-orb -right-12 -top-20 h-64 w-64 animate-float bg-primary/25" aria-hidden />
+        <Trophy className="pointer-events-none absolute -bottom-6 right-4 h-44 w-44 text-primary/[0.07]" aria-hidden />
+        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center">
+          <motion.div initial={{ scale: 0.6, rotate: -25, opacity: 0 }} animate={{ scale: 1, rotate: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 150, damping: 14 }} className="shrink-0 self-center">
+            <Ring value={level.progressPercent} max={100} size={156} stroke={12} tone={level.isMaxLevel ? 'success' : 'brand'}>
+              <Crown className="h-5 w-5 text-brand dark:text-primary" />
+              <span className="font-display text-4xl font-extrabold leading-none text-foreground">{level.level}</span>
+              <span className="mt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">Level</span>
             </Ring>
-            <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-brand dark:text-primary">Current level</p>
-              <h2 className="mt-0.5 font-display text-2xl font-extrabold tracking-tight text-foreground">
-                {level.name}
-              </h2>
-              <p className="mt-1 text-[12px] text-muted-foreground">
-                {formatNumber(level.currentXP)} XP total
-                {level.isMaxLevel ? ' · maximum level reached' : ` · ${formatNumber(level.xpToNextLevel)} XP to ${level.nextLevelName}`}
+          </motion.div>
+          <div className="min-w-0 flex-1">
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-brand dark:text-primary">
+              <Trophy className="h-3.5 w-3.5" /> Achievements
+            </span>
+            <h1 className="gradient-text mt-2.5 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{level.name}</h1>
+            <div className="mt-3 max-w-xl">
+              <ProgressBar value={level.progressPercent} barClassName="h-2.5" tone={level.isMaxLevel ? 'success' : 'brand'} className="[&>div]:h-2.5" />
+              <p className="mt-1.5 flex justify-between gap-2 text-[11.5px] text-muted-foreground">
+                <span>{formatNumber(level.xpIntoLevel)} / {formatNumber(level.xpForLevel)} XP in this level</span>
+                <span className="font-semibold tabular-nums text-foreground">{formatPercent(level.progressPercent, 0)}</span>
               </p>
-              <div className="mt-3">
-                <div className="mb-1 flex items-center justify-between text-[10.5px] text-muted-foreground">
-                  <span>
-                    {formatNumber(level.xpIntoLevel)} / {formatNumber(level.xpForLevel)} XP in this level
-                  </span>
-                  <span className="tabular-nums">{formatPercent(level.progressPercent, 0)}</span>
-                </div>
-                <ProgressBar value={level.progressPercent} barClassName="h-2" tone={level.isMaxLevel ? 'success' : 'brand'} />
-              </div>
-              {level.rewards.length > 0 ? (
-                <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Rewards</span>
-                  {level.rewards.map((reward) => (
-                    <Badge key={reward} tone="brand">{reward}</Badge>
-                  ))}
-                </div>
-              ) : null}
             </div>
+            {level.rewards.length > 0 ? (
+              <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                <Gift className="h-3.5 w-3.5 text-muted-foreground" />
+                {level.rewards.map((reward) => (
+                  <Badge key={reward} tone="brand">{reward}</Badge>
+                ))}
+              </div>
+            ) : null}
+            <Link to="/app/practice" className="mt-4 inline-block">
+              <Button leftIcon={<Target className="h-4 w-4" />}>Earn XP</Button>
+            </Link>
+          </div>
+          <dl className="grid grid-cols-3 gap-2.5 lg:grid-cols-1 lg:w-52">
+            {heroStats.map((stat) => (
+              <div key={stat.label} className="rounded-2xl border border-border bg-surface/60 px-3.5 py-3 backdrop-blur">
+                <dt className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                  <stat.icon className="h-3.5 w-3.5 text-brand dark:text-primary" /> {stat.label}
+                </dt>
+                <dd className="mt-1 font-display text-2xl font-bold leading-tight text-foreground">{stat.value}</dd>
+                <dd className="text-[10.5px] leading-4 text-muted-foreground">{stat.hint}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* Trophy shelf: what was earned last */}
+      {latest.length > 0 ? (
+        <Card>
+          <CardHeader title="Your trophy shelf" description="The badges you earned most recently" icon={<Sparkles className="h-4 w-4" />} />
+          <CardBody className="pt-3">
+            <ul className="flex gap-3 overflow-x-auto pb-1">
+              {latest.map((achievement, i) => (
+                <motion.li
+                  key={achievement.code}
+                  initial={{ opacity: 0, y: 24, rotate: -6 }}
+                  animate={{ opacity: 1, y: 0, rotate: 0 }}
+                  transition={{ delay: 0.15 + i * 0.07, type: 'spring', stiffness: 180, damping: 14 }}
+                  whileHover={{ y: -5 }}
+                  className="flex w-28 shrink-0 flex-col items-center text-center"
+                  title={achievement.description}
+                >
+                  <Medallion icon={achievement.icon} unlocked size="lg" />
+                  <span className="mt-2 text-[11.5px] font-semibold leading-4 text-foreground">{achievement.name}</span>
+                </motion.li>
+              ))}
+            </ul>
           </CardBody>
         </Card>
+      ) : null}
 
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {/* Daily quests */}
         <Card>
           <CardHeader
@@ -256,61 +322,67 @@ export default function Achievements() {
             </p>
           </CardBody>
         </Card>
-      </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Badges earned" value={data.earnedCount} hint={`of ${data.totalCount} total`} icon={<Award className="h-5 w-5" />} tone="brand" />
-        <StatCard label="Still locked" value={locked} hint="Keep solving to unlock" icon={<Lock className="h-5 w-5" />} tone="info" />
-        <StatCard label="Total XP" value={formatNumber(level.currentXP)} hint={`Level ${level.level} · ${level.name}`} icon={<Zap className="h-5 w-5" />} tone="success" />
-        <StatCard
-          label="Next milestone"
-          value={level.isMaxLevel ? 'Max' : formatNumber(level.xpToNextLevel)}
-          hint={level.isMaxLevel ? 'Every level unlocked' : `XP to ${level.nextLevelName}`}
-          icon={<Star className="h-5 w-5" />}
-          tone="warning"
-        />
+        {/* Closest badges */}
+        <Card>
+          <CardHeader title="Almost there" description="The locked badges you are closest to" icon={<Crosshair className="h-4 w-4" />} />
+          <CardBody className="space-y-2.5 pt-3">
+            {nextUp.length === 0 ? (
+              <p className="py-6 text-center text-[12px] text-muted-foreground">Every badge is unlocked. Outstanding.</p>
+            ) : (
+              nextUp.map((achievement) => {
+                const pct = Math.min(100, (achievement.progress.current / achievement.progress.target) * 100);
+                return (
+                  <div key={achievement.code} className="flex items-center gap-3 rounded-2xl border border-border bg-surface/40 p-3">
+                    <Ring value={pct} max={100} size={52} stroke={5}>
+                      <AchievementIcon icon={achievement.icon} className="h-4 w-4 text-brand dark:text-primary" />
+                    </Ring>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[13px] font-semibold text-foreground">{achievement.name}</p>
+                      <p className="line-clamp-2 text-[11px] leading-4 text-muted-foreground">{achievement.description}</p>
+                    </div>
+                    <span className="shrink-0 text-[11.5px] font-bold tabular-nums text-foreground">
+                      {achievement.progress.current}/{achievement.progress.target}
+                    </span>
+                  </div>
+                );
+              })
+            )}
+          </CardBody>
+        </Card>
       </div>
 
       {/* Levels roadmap */}
       <Card>
-        <CardHeader
-          title="Level roadmap"
-          description="Ten levels, unlocked by XP"
-          icon={<Medal className="h-4 w-4" />}
-        />
+        <CardHeader title="Level roadmap" description="Ten levels, unlocked by XP" icon={<Medal className="h-4 w-4" />} />
         <CardBody className="pt-3">
-          <details>
-          <summary className="mb-3 cursor-pointer text-[12.5px] font-medium text-foreground">Show all levels</summary>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-5">
-            {data.levels.map((def) => {
+          <ol className="flex gap-0 overflow-x-auto pb-2 pt-1">
+            {data.levels.map((def, i) => {
               const reached = level.currentXP >= def.requiredXP;
               const isCurrent = def.level === level.level;
               return (
-                <div
-                  key={def.level}
-                  className={cn(
-                    'rounded-xl border p-2.5',
-                    isCurrent
-                      ? 'border-primary/50 bg-primary/8'
-                      : reached
-                        ? 'border-success/30 bg-success/5'
-                        : 'border-border bg-surface/40'
-                  )}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className={cn('font-display text-lg font-bold', reached ? 'text-foreground' : 'text-muted-foreground')}>
-                      {def.level}
-                    </span>
-                    {reached ? <CheckCircle2 className="h-4 w-4 text-success" /> : <Lock className="h-3.5 w-3.5 text-muted-foreground" />}
-                  </div>
-                  <p className="text-[11.5px] font-semibold text-foreground">{def.name}</p>
-                  <p className="mt-0.5 text-[10px] tabular-nums text-muted-foreground">{formatNumber(def.requiredXP)} XP</p>
-                  {isCurrent ? <Badge tone="brand" className="mt-1.5">You are here</Badge> : null}
-                </div>
+                <li key={def.level} className="relative flex min-w-[6.5rem] flex-1 flex-col items-center text-center" aria-current={isCurrent ? 'step' : undefined}>
+                  {i > 0 ? (
+                    <span className={cn('absolute right-1/2 top-5 h-1 w-full', reached ? 'bg-primary' : 'bg-secondary')} aria-hidden />
+                  ) : null}
+                  <motion.span
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ delay: i * 0.06, type: 'spring', stiffness: 260, damping: 18 }}
+                    className={cn(
+                      'relative z-10 flex h-11 w-11 items-center justify-center rounded-full border-2 font-display text-[15px] font-bold',
+                      reached ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-muted-foreground',
+                      isCurrent && 'ring-4 ring-primary/30'
+                    )}
+                  >
+                    {isCurrent ? <Crown className="h-5 w-5" /> : reached ? def.level : <Lock className="h-4 w-4" />}
+                  </motion.span>
+                  <span className={cn('mt-2 px-1 text-[11.5px] font-semibold leading-4', reached ? 'text-foreground' : 'text-muted-foreground')}>{def.name}</span>
+                  <span className="text-[10px] tabular-nums text-muted-foreground">{formatNumber(def.requiredXP)} XP</span>
+                </li>
               );
             })}
-          </div>
-          </details>
+          </ol>
         </CardBody>
       </Card>
 
@@ -346,18 +418,11 @@ export default function Achievements() {
                   <div
                     key={achievement.code}
                     className={cn(
-                      'relative flex gap-3 rounded-xl border p-3 transition-colors',
-                      achievement.unlocked ? 'border-primary/25 bg-primary/5' : 'border-border bg-surface/40'
+                      'group relative flex gap-3 overflow-hidden rounded-2xl border p-3 transition-all hover:-translate-y-1 hover:shadow-glow',
+                      achievement.unlocked ? 'border-primary/35 bg-gradient-to-br from-primary/10 to-transparent' : 'border-border bg-surface/40'
                     )}
                   >
-                    <span
-                      className={cn(
-                        'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl',
-                        achievement.unlocked ? 'bg-primary/15 text-brand dark:text-primary' : 'bg-secondary text-muted-foreground'
-                      )}
-                    >
-                      {achievement.unlocked ? <AchievementIcon icon={achievement.icon} className="h-5 w-5" /> : <Lock className="h-4 w-4" />}
-                    </span>
+                    <Medallion icon={achievement.icon} unlocked={achievement.unlocked} />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-1.5">
                         <p className={cn('text-[12.5px] font-semibold', achievement.unlocked ? 'text-foreground' : 'text-muted-foreground')}>

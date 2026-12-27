@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight, Search } from 'lucide-react';
 import { api, getErrorMessage } from '../lib/api';
+import { subjectIcon } from '../lib/subjectIcon';
 import type { Catalog } from '../lib/types';
 import { Card } from '../components/ui/Card';
 import { ErrorState, PageSkeleton } from '../components/ui/Feedback';
@@ -77,18 +79,16 @@ export default function Subjects() {
             <span className="inline-flex items-center gap-1.5"><i className="h-3 w-3 rounded-sm" style={WRONG_STYLE} /> Wrong</span>
             <span className="inline-flex items-center gap-1.5"><i className="h-3 w-3 rounded-sm bg-secondary ring-1 ring-border" /> Not tried</span>
           </div>
-          <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search subjects…" className="h-9 sm:w-60" aria-label="Search subjects" />
+          <div className="relative sm:w-60">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+            <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search subjects…" className="h-9 pl-9" aria-label="Search subjects" />
+          </div>
         </div>
 
         <ul className="stagger space-y-3.5">
           {rows.map((s) => (
-            <li key={s.subjectCode} className="grid grid-cols-1 items-center gap-x-5 gap-y-1.5 md:grid-cols-[250px_minmax(0,1fr)_110px]">
-              <Link
-                to={`/app/subjects/${encodeURIComponent(s.subjectCode)}`}
-                className="text-[15px] font-semibold leading-snug text-foreground underline underline-offset-4 decoration-muted-foreground/50 hover:text-primary hover:decoration-primary"
-              >
-                {s.subjectName}
-              </Link>
+            <li key={s.subjectCode} className="grid grid-cols-1 items-center gap-x-5 gap-y-1.5 md:grid-cols-[280px_minmax(0,1fr)_110px]">
+              <SubjectLink code={s.subjectCode} name={s.subjectName} />
               <div className="flex h-4 overflow-hidden rounded-md bg-secondary/70">
                 <span className="bg-success" style={{ width: `${s.questionCount ? (s.right / s.questionCount) * 100 : 0}%` }} />
                 <span style={{ ...WRONG_STYLE, width: `${s.questionCount ? (s.wrong / s.questionCount) * 100 : 0}%` }} />
@@ -111,6 +111,22 @@ export default function Subjects() {
         ) : null}
       </div>
     </div>
+  );
+}
+
+function SubjectLink({ code, name }: { code: string; name: string }) {
+  const Icon = subjectIcon(name);
+  return (
+    <Link
+      to={`/app/subjects/${encodeURIComponent(code)}`}
+      className="group flex items-center gap-3 text-[15px] font-semibold leading-snug text-foreground hover:text-brand dark:hover:text-primary"
+    >
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/12 text-brand transition-all group-hover:-rotate-6 group-hover:bg-primary group-hover:text-primary-foreground dark:text-primary">
+        <Icon className="h-5 w-5" />
+      </span>
+      <span className="min-w-0 flex-1">{name}</span>
+      <ArrowRight className="h-4 w-4 shrink-0 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
+    </Link>
   );
 }
 
