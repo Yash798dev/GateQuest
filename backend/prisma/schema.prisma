@@ -284,6 +284,7 @@ model User {
   devices          DeviceRegistration[]
   sessions         UserSession[]
   replacementRequests DeviceReplacementRequest[]
+  departmentRequests DepartmentChangeRequest[]
   notifications    Notification[]
 
   @@index([email])
@@ -868,6 +869,25 @@ model DeviceReplacementRequest {
   @@index([userId, requestedAt])
   @@index([status, requestedAt])
   @@map("device_replacement_requests")
+}
+
+/// A student's request to move to another department. At most one per account is PENDING
+/// (partial unique index in the migration).
+model DepartmentChangeRequest {
+  id             String            @id @default(uuid())
+  userId         String            @map("user_id")
+  user           User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fromDepartment String            @map("from_department")
+  toDepartment   String            @map("to_department")
+  status         ReplacementStatus @default(PENDING)
+  requestedAt    DateTime          @default(now()) @map("requested_at")
+  reviewedById   String?           @map("reviewed_by_id")
+  reviewedAt     DateTime?         @map("reviewed_at")
+  decisionNote   String?           @map("decision_note")
+
+  @@index([userId, requestedAt])
+  @@index([status, requestedAt])
+  @@map("department_change_requests")
 }
 
 // ============================================

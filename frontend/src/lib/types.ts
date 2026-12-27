@@ -39,6 +39,16 @@ export interface ProgressSummary {
   level: LevelInfo;
 }
 
+export interface DepartmentRequest {
+  id: string;
+  status: 'PENDING' | 'APPROVED' | 'REJECTED' | 'CANCELLED';
+  fromDepartment: string;
+  toDepartment: string;
+  requestedAt: string;
+  reviewedAt: string | null;
+  decisionNote: string | null;
+}
+
 export interface User {
   id: string;
   email: string;
@@ -47,6 +57,7 @@ export interface User {
   avatarUrl: string | null;
   targetExamYear: number | null;
   targetDepartment: string | null;
+  departmentRequest?: DepartmentRequest | null;
   isVerified: boolean;
   isAdmin: boolean;
   createdAt: string;

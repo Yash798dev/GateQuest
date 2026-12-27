@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  GraduationCap,
   Activity,
   AlertTriangle,
   BarChart3,
@@ -50,8 +51,9 @@ import { useAuthStore } from '../store/authStore';
 import { cn } from '../utils/cn';
 import { SecurityPanel } from './admin/SecurityPanel';
 import { BillingPanel } from './admin/BillingPanel';
+import { DepartmentPanel } from './admin/DepartmentPanel';
 
-type AdminTab = 'overview' | 'users' | 'security' | 'billing' | 'quality' | 'dataset' | 'system';
+type AdminTab = 'overview' | 'users' | 'departments' | 'security' | 'billing' | 'quality' | 'dataset' | 'system';
 
 const QUALITY_FLAGS = [
   { value: 'all_flagged', label: 'All flagged' },
@@ -78,6 +80,16 @@ export default function Admin() {
   const currentUser = useAuthStore((s) => s.user);
 
   const [tab, setTab] = useState<AdminTab>('overview');
+  const [departmentPending, setDepartmentPending] = useState(0);
+  const loadDepartmentPending = useCallback(() => {
+    api
+      .get<{ total: number }>('/admin/department-requests?status=PENDING')
+      .then((data) => setDepartmentPending(data.total))
+      .catch(() => undefined);
+  }, []);
+  useEffect(() => {
+    loadDepartmentPending();
+  }, [loadDepartmentPending]);
   const [dashboard, setDashboard] = useState<AdminDashboardResponse | null>(null);
   const [health, setHealth] = useState<AdminHealth | null>(null);
   const [importStatus, setImportStatus] = useState<AdminImportStatus | null>(null);
@@ -319,6 +331,7 @@ export default function Admin() {
         tabs={[
           { value: 'overview', label: 'Overview', icon: <Gauge className="h-3.5 w-3.5" /> },
           { value: 'users', label: 'Users', count: usersTotal, icon: <Users className="h-3.5 w-3.5" /> },
+          { value: 'departments', label: 'Department requests', count: departmentPending, icon: <GraduationCap className="h-3.5 w-3.5" /> },
           { value: 'security', label: 'Security alerts', icon: <ShieldAlert className="h-3.5 w-3.5" /> },
           { value: 'billing', label: 'Subscriptions & payments', icon: <Zap className="h-3.5 w-3.5" /> },
           { value: 'quality', label: 'Content quality', count: dashboard.contentQuality.flaggedQuestions, icon: <ShieldAlert className="h-3.5 w-3.5" /> },
@@ -512,6 +525,7 @@ export default function Admin() {
 
       {tab === 'security' ? <SecurityPanel /> : null}
       {tab === 'billing' ? <BillingPanel /> : null}
+      {tab === 'departments' ? <DepartmentPanel onChanged={loadDepartmentPending} /> : null}
 
       {tab === 'quality' ? (
         <Card>

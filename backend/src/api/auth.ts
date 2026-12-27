@@ -7,6 +7,7 @@ import { AuthRequest, resolveAuth } from '../middleware/auth';
 import { getLevelProgress } from '../services/gamification';
 import { canonicalizeEmail } from '../utils/email';
 import { isDepartmentCode } from '../services/department';
+import { latestDepartmentRequest, requestDepartmentChange } from '../services/departmentRequests';
 import { DeviceProofError, issueChallenge, verifyDeviceProof } from '../services/security/deviceCrypto';
 import { DomainError, RequestMeta, listDevices, revokeAllSessionsForUser, revokeSession, runEstablish } from '../services/security/deviceAuth';
 import { recordSecurityEvent } from '../services/security/events';
@@ -200,7 +201,11 @@ export const getMe = async (req: AuthRequest, res: Response) => {
       include: { progress: true }
     });
     if (!user) return res.status(404).json({ error: 'User not found' });
-    return res.json({ ...publicUser(user), entitlement: await loadEntitlement(user.id, user.isAdmin) });
+    return res.json({
+      ...publicUser(user),
+      entitlement: await loadEntitlement(user.id, user.isAdmin),
+      departmentRequest: await latestDepartmentRequest(user.id)
+    });
   } catch (error) {
     console.error('Error fetching profile:', error);
     return res.status(500).json({ error: 'Failed to fetch profile' });
@@ -224,6 +229,9 @@ export const updateProfile = async (req: AuthRequest, res: Response) => {
       return res.status(400).json({ error: 'Avatar URL must start with http:// or https://' });
     }
 
+    // The department is never written here: a different one only opens a request for an administrator.
+    if (targetDepartment) await requestDepartmentChange(req.userId!, targetDepartment);
+
     const user = await prisma.user.update({
       where: { id: req.userId },
       data: {
@@ -231,13 +239,12 @@ export const updateProfile = async (req: AuthRequest, res: Response) => {
         ...(fullName !== undefined && { fullName: String(fullName).trim() }),
         ...(avatarUrl !== undefined && { avatarUrl: avatarUrl ? String(avatarUrl).trim() : null }),
         ...(targetExamYear !== undefined && { targetExamYear: targetExamYear ? Number(targetExamYear) : null }),
-        ...(targetDepartment && { targetDepartment }),
         ...(dateOfBirth !== undefined && { dateOfBirth: dateOfBirth ? new Date(dateOfBirth) : null })
       },
       include: { progress: true }
     });
 
-    return res.json(publicUser(user));
+    return res.json({ ...publicUser(user), departmentRequest: await latestDepartmentRequest(user.id) });
   } catch (error) {
     console.error('Error updating profile:', error);
     return res.status(500).json({ error: 'Failed to update profile' });

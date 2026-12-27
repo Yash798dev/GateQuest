@@ -2,7 +2,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   CheckCircle2,
+  Clock,
   KeyRound,
+  Lock,
   Save,
   ShieldCheck,
   User as UserIcon
@@ -94,7 +96,14 @@ export default function Profile() {
         targetDepartment: form.targetDepartment || null
       });
       setUser(updated);
-      toast.success('Profile updated');
+      const current = updated.targetDepartment === 'EC' ? 'EC' : 'CS';
+      const asked = form.targetDepartment !== current;
+      setForm((f) => ({ ...f, targetDepartment: current }));
+      if (asked) {
+        toast.info('Please wait for admin acceptance', 'Your department change request was sent. Nothing changes until it is approved.');
+      } else {
+        toast.success('Profile updated');
+      }
     } catch (err) {
       toast.error('Could not update the profile', getErrorMessage(err));
     } finally {
@@ -147,6 +156,9 @@ export default function Profile() {
   }
 
   const progress = user.progress;
+  const request = user.departmentRequest;
+  const pending = request?.status === 'PENDING';
+  const departmentName = (code: string) => DEPARTMENTS.find((d) => d.code === code)?.name ?? code;
   const level = progress?.level ?? home?.level ?? null;
 
   return (
@@ -223,14 +235,29 @@ export default function Profile() {
                     })}
                   </Select>
                 </Field>
-                <Field label="Target department">
-                  <Select value={form.targetDepartment} onChange={(e) => setForm((f) => ({ ...f, targetDepartment: e.target.value }))}>
+                <Field label="Department" hint={pending ? 'Locked while your request is being reviewed.' : 'Set at registration. A change needs admin approval.'}>
+                  <Select value={form.targetDepartment} disabled={pending} onChange={(e) => setForm((f) => ({ ...f, targetDepartment: e.target.value }))}>
                     {DEPARTMENTS.map((dept) => (
                       <option key={dept.code} value={dept.code}>{dept.name}</option>
                     ))}
                   </Select>
                 </Field>
               </div>
+              {request && pending ? (
+                <div role="status" className="mt-4 flex items-start gap-2.5 rounded-xl border border-warning/40 bg-warning/10 px-3.5 py-3">
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
+                  <p className="text-[12.5px] leading-5 text-foreground">
+                    <span className="font-semibold">Waiting for admin acceptance.</span> You asked to move to{' '}
+                    {departmentName(request.toDepartment)}. You keep your current department until an admin approves it.
+                  </p>
+                </div>
+              ) : request?.status === 'REJECTED' ? (
+                <p className="mt-4 flex items-start gap-2 text-[12px] leading-5 text-muted-foreground">
+                  <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                  Your request to move to {departmentName(request.toDepartment)} was declined.
+                  {request.decisionNote ? ` ${request.decisionNote}` : ''}
+                </p>
+              ) : null}
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
                 <p className="text-[10.5px] text-muted-foreground">Email changes are not supported from this screen.</p>
                 <Button loading={savingProfile} onClick={() => void saveProfile()} leftIcon={<Save className="h-4 w-4" />}>Save changes</Button>

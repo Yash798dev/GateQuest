@@ -1,28 +1,19 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import {
   ArrowRight,
-  ArrowUpRight,
-  Award,
   BarChart3,
   BookOpen,
-  Bot,
-  CalendarDays,
   CheckCircle2,
   Clock,
-  Flame,
   Gift,
-  History,
   Layers,
-  StickyNote,
   Play,
   RefreshCw,
   Sparkles,
   Target,
   Timer,
   Trophy,
-  XCircle,
   Zap
 } from 'lucide-react';
 import { api, getErrorMessage } from '../lib/api';
@@ -32,11 +23,9 @@ import { useAuthStore } from '../store/authStore';
 import { toast } from '../store/toastStore';
 import { Card, CardBody, CardHeader } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
-import { Badge } from '../components/ui/Badge';
-import { ProgressBar, Ring } from '../components/ui/Progress';
+import { ProgressBar } from '../components/ui/Progress';
 import { HelpGuide } from '../components/HelpGuide';
 import { ActivityChart } from '../components/ActivityChart';
-import { subjectIcon } from '../lib/subjectIcon';
 import { EmptyState, ErrorState, PageSkeleton } from '../components/ui/Feedback';
 import { cn } from '../utils/cn';
 
@@ -62,17 +51,6 @@ const QUEST_ICONS: Record<string, typeof Target> = {
   timer: Timer
 };
 
-const SHORTCUTS = [
-  { to: '/app/practice', label: 'Practice sets', hint: 'Build your own', icon: Target },
-  { to: '/app/subjects', label: 'By subject', hint: 'Topic by topic', icon: Layers },
-  { to: '/app/pyq', label: 'Previous years', hint: 'Real papers', icon: BookOpen },
-  { to: '/app/mock-tests', label: 'Mock exams', hint: 'Timed, full length', icon: Timer },
-  { to: '/app/library?tab=mistakes', label: 'Mistake book', hint: 'Fix weak answers', icon: StickyNote },
-  { to: '/app/planner', label: 'Study plan', hint: 'Plan your week', icon: CalendarDays },
-  { to: '/app/analytics', label: 'Analytics', hint: 'See your trend', icon: BarChart3 },
-  { to: '/app/tutor', label: 'AI tutor', hint: 'Ask a doubt', icon: Bot }
-];
-
 function QuestRow({
   quest,
   onClaim,
@@ -86,7 +64,7 @@ function QuestRow({
   const claimable = quest.completed && !quest.claimed;
 
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-border bg-surface/40 px-3 py-2.5">
+    <div className="flex items-center gap-3 py-2.5">
       <span
         className={cn(
           'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl',
@@ -195,54 +173,29 @@ export default function HomePage() {
 
   return (
     <div className="stagger space-y-4 sm:space-y-5">
-      {/* Player hero */}
-      <section className="relative overflow-hidden rounded-3xl border border-primary/30 bg-card p-5 shadow-card dark:shadow-card-dark sm:p-6">
-        <div className="glow-orb -right-10 -top-16 h-56 w-56 animate-float bg-primary/25" aria-hidden />
-        <div className="glow-orb -bottom-24 left-1/3 h-48 w-48 bg-violet/10" aria-hidden />
-        <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex items-center gap-4">
-            <Ring value={level.progressPercent} max={100} size={88} stroke={8}>
-              <span className="font-display text-2xl font-extrabold leading-none text-foreground">{level.level}</span>
-              <span className="mt-0.5 text-[8.5px] font-bold uppercase tracking-widest text-muted-foreground">level</span>
-            </Ring>
-            <div className="min-w-0">
-              <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-brand dark:text-primary">
-                {greeting()}, {firstName}
-              </p>
-              <h1 className="gradient-text mt-0.5 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
-                {level.name}
-              </h1>
-              <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                <span className="inline-flex items-center gap-1 rounded-full bg-primary/20 px-2.5 py-1 text-[11px] font-bold text-foreground dark:text-primary">
-                  <Zap className="h-3 w-3" /> {formatNumber(data.progress.totalXP)} XP
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-full border border-border bg-surface/60 px-2.5 py-1 text-[11px] font-semibold text-foreground">
-                  <Flame className="h-3 w-3 text-warning" /> {data.progress.currentStreak} day streak
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-full border border-border bg-surface/60 px-2.5 py-1 text-[11px] font-semibold text-foreground">
-                  <Trophy className="h-3 w-3 text-brand dark:text-primary" /> Best {data.progress.longestStreak}
-                </span>
-              </div>
-              <p className="mt-2 text-[11.5px] text-muted-foreground">
-                {level.isMaxLevel ? 'Every level unlocked' : `${formatNumber(level.xpToNextLevel)} XP to ${level.nextLevelName}`}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex shrink-0 flex-wrap items-center gap-2">
-            <Link to="/app/practice">
-              <Button size="lg" leftIcon={<Play className="h-4 w-4" />} data-testid="home-start-practice">
-                {isNew ? 'Start practising' : 'Continue practice'}
-              </Button>
-            </Link>
-            <Link to="/app/mock-tests">
-              <Button size="lg" variant="outline" leftIcon={<Timer className="h-4 w-4" />}>
-                Take a mock
-              </Button>
-            </Link>
-          </div>
+      <section className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-foreground">
+            {greeting()}, {firstName}
+          </h1>
+          <p className="mt-1 text-[13px] text-muted-foreground">
+            Level {level.level} · {level.name} · {formatNumber(data.progress.totalXP)} XP · {data.progress.currentStreak} day streak
+          </p>
+          <ProgressBar value={level.progressPercent} className="mt-3 max-w-sm [&>div]:h-1.5" />
+          <p className="mt-1 text-[11px] text-muted-foreground">
+            {level.isMaxLevel ? 'Every level unlocked' : `${formatNumber(level.xpToNextLevel)} XP to ${level.nextLevelName}`}
+          </p>
         </div>
-
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
+          <Link to="/app/practice">
+            <Button leftIcon={<Play className="h-4 w-4" />} data-testid="home-start-practice">
+              {isNew ? 'Start practising' : 'Continue practice'}
+            </Button>
+          </Link>
+          <Link to="/app/mock-tests">
+            <Button variant="outline" leftIcon={<Timer className="h-4 w-4" />}>Take a mock</Button>
+          </Link>
+        </div>
       </section>
 
       {isNew ? (
@@ -311,7 +264,6 @@ export default function HomePage() {
             value: formatNumber(stats.uniqueAttempted),
             hint: `of ${formatNumber(stats.totalQuestions)} questions`,
             icon: Target,
-            meter: stats.coverage,
             to: '/app/subjects'
           },
           {
@@ -319,7 +271,6 @@ export default function HomePage() {
             value: formatPercent(stats.accuracy, 1),
             hint: `${formatNumber(stats.totalAttempts)} attempts`,
             icon: BarChart3,
-            meter: stats.accuracy,
             to: '/app/analytics'
           },
           {
@@ -327,7 +278,6 @@ export default function HomePage() {
             value: String(data.mockSummary.completed),
             hint: data.mockSummary.completed ? `${formatPercent(data.mockSummary.averageScorePercent, 0)} average score` : 'Take your first one',
             icon: Trophy,
-            meter: data.mockSummary.averageScorePercent,
             to: '/app/mock-tests'
           },
           {
@@ -335,213 +285,82 @@ export default function HomePage() {
             value: formatNumber(stats.mistakesToRevise),
             hint: `${formatNumber(stats.bookmarkedCount)} bookmarked`,
             icon: RefreshCw,
-            meter: stats.mistakesTotal ? ((stats.mistakesTotal - stats.mistakesToRevise) / stats.mistakesTotal) * 100 : 0,
             to: '/app/library?tab=mistakes'
           }
         ].map((item) => (
-          <Link key={item.label} to={item.to} className="card card-hover group relative overflow-hidden p-4">
-            <item.icon
-              className="pointer-events-none absolute -right-3 -top-3 h-20 w-20 text-foreground/[0.04] transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110"
-              aria-hidden
-            />
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/15 text-brand dark:text-primary">
-              <item.icon className="h-4 w-4" />
-            </span>
-            <p className="mt-3 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{item.label}</p>
-            <p className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{item.value}</p>
-            <p className="truncate text-[11px] text-muted-foreground">{item.hint}</p>
-            <ProgressBar value={item.meter} className="mt-2.5 [&>div]:h-1" />
+          <Link key={item.label} to={item.to} className="card card-hover p-4">
+            <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+              <item.icon className="h-4 w-4 text-brand dark:text-primary" /> {item.label}
+            </p>
+            <p className="mt-2 font-display text-2xl font-bold tracking-tight text-foreground">{item.value}</p>
+            <p className="truncate text-[11.5px] text-muted-foreground">{item.hint}</p>
           </Link>
         ))}
       </div>
 
-      {/* Shortcuts */}
-      <nav aria-label="Shortcuts" className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 xl:grid-cols-8">
-        {SHORTCUTS.map((item, i) => (
-          <motion.div key={item.to} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.04 }} whileHover={{ y: -4 }}>
-            <Link
-              to={item.to}
-              className="group flex h-full flex-col items-center rounded-2xl border border-border bg-card px-2 py-3.5 text-center transition-colors hover:border-primary/60 hover:bg-primary/5"
-            >
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-secondary text-foreground transition-all duration-300 group-hover:-rotate-6 group-hover:bg-primary group-hover:text-primary-foreground">
-                <item.icon className="h-5 w-5" />
-              </span>
-              <span className="mt-2 text-[12px] font-semibold leading-4 text-foreground">{item.label}</span>
-              <span className="mt-0.5 text-[10px] leading-4 text-muted-foreground">{item.hint}</span>
-            </Link>
-          </motion.div>
-        ))}
-      </nav>
-
-      {data.activity && data.activity.length > 0 ? (
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+      <div className={cn('grid grid-cols-1 items-start gap-4', data.activity && !isNew && 'lg:grid-cols-2')}>
+        {data.activity && !isNew ? (
           <Card>
-            <CardHeader title="Your last two weeks" description="Answers per day" icon={<BarChart3 className="h-4 w-4" />} />
+            <CardHeader title="Your last two weeks" description="Answers per day" />
             <CardBody className="pt-3">
               <ActivityChart days={data.activity} />
             </CardBody>
           </Card>
-          <Card>
-            <CardHeader
-              title="Recent badges"
-              description={`${data.achievements.earnedCount} earned so far`}
-              icon={<Award className="h-4 w-4" />}
-              action={
-                <Link to="/app/achievements" className="text-xs font-medium text-brand hover:underline dark:text-primary">
-                  See all
-                </Link>
-              }
-            />
-            <CardBody className="space-y-2 pt-3">
-              {data.achievements.recent.length === 0 ? (
-                <p className="py-5 text-center text-[12px] text-muted-foreground">Answer your first question to earn a badge.</p>
-              ) : (
-                data.achievements.recent.map((badge) => (
-                  <div key={badge.code} className="flex items-center gap-3 rounded-2xl border border-primary/25 bg-gradient-to-r from-primary/10 to-transparent px-3 py-2.5">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow">
-                      <Award className="h-4 w-4" />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block truncate text-[12.5px] font-semibold text-foreground">{badge.name}</span>
-                      <span className="block truncate text-[11px] text-muted-foreground">{badge.description}</span>
-                    </span>
-                  </div>
-                ))
-              )}
-            </CardBody>
-          </Card>
-        </div>
-      ) : null}
+        ) : null}
 
-      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
-        {/* Today's missions */}
-          <Card>
-            <CardHeader
-              title="Today’s missions"
-              description={`${quests?.completedCount ?? 0} of ${quests?.quests.length ?? 0} complete · resets at midnight IST`}
-              icon={<Target className="h-4 w-4" />}
-              action={
-                claimable ? (
-                  <Button size="sm" variant="subtle" loading={claiming} onClick={claim} leftIcon={<Gift className="h-3.5 w-3.5" />}>
-                    Claim XP
-                  </Button>
-                ) : null
-              }
-            />
-            <CardBody className="space-y-2 pt-3">
-              {quests && quests.quests.length > 0 ? (
-                quests.quests.map((quest) => (
-                  <QuestRow key={quest.code} quest={quest} onClaim={claim} claiming={claiming} />
-                ))
-              ) : (
-                <EmptyState title="No missions today" description="Daily missions appear once the day begins." />
-              )}
-            </CardBody>
-          </Card>
-
-          <Card>
-            <CardHeader
-              title="Subject progress"
-              description="Questions solved in each subject"
-              icon={<Layers className="h-4 w-4" />}
-              action={
-                <Link to="/app/subjects" className="text-xs font-medium text-brand hover:underline dark:text-primary">
-                  All subjects
-                </Link>
-              }
-            />
-            <CardBody className="space-y-1 pt-3">
-              {data.subjectOverview.slice(0, 6).map((subject) => {
-                const Icon = subjectIcon(subject.subjectName);
-                return (
-                  <Link
-                    key={subject.subjectCode}
-                    to={`/app/subjects/${encodeURIComponent(subject.subjectCode)}`}
-                    className="group flex items-center gap-3 rounded-xl px-2 py-1.5 transition-colors hover:bg-surface/60"
-                  >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-brand transition-transform group-hover:scale-110 dark:text-primary">
-                      <Icon className="h-4 w-4" />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="flex justify-between gap-2">
-                        <span className="truncate text-[12.5px] font-medium text-foreground">{subject.subjectName}</span>
-                        <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">
-                          {subject.attempted}/{subject.available}
-                        </span>
-                      </span>
-                      <ProgressBar value={subject.coverage} className="mt-1.5 [&>div]:h-1.5" />
-                    </span>
-                  </Link>
-                );
-              })}
-            </CardBody>
-          </Card>
-
-          {data.weakTopics.length > 0 ? (
-            <Card>
-              <CardHeader
-                title="Train your weak spots"
-                description="Topics below 70% accuracy — quick XP when you fix them"
-                icon={<Flame className="h-4 w-4" />}
-                action={
-                  <Link to="/app/practice?mode=weak" className="text-xs font-medium text-brand hover:underline dark:text-primary">
-                    Practice all
-                  </Link>
-                }
-              />
-              <CardBody className="pt-3">
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  {data.weakTopics.slice(0, 4).map((topic) => (
-                    <Link
-                      key={topic.topicCode}
-                      to={`/app/practice?mode=topic&topic=${encodeURIComponent(topic.topicCode)}`}
-                      className="group flex items-center justify-between gap-2 rounded-2xl border border-border bg-surface/40 px-3 py-2.5 transition-colors hover:border-primary/50"
-                    >
-                      <div className="min-w-0">
-                        <p className="truncate text-[12.5px] font-medium text-foreground">{topic.topicName}</p>
-                        <p className="truncate text-[10.5px] text-muted-foreground">{topic.subjectName}</p>
-                      </div>
-                      <div className="flex shrink-0 items-center gap-1.5">
-                        <Badge tone="danger">{formatPercent(topic.accuracy, 0)}</Badge>
-                        <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground transition-colors group-hover:text-brand dark:group-hover:text-primary" />
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </CardBody>
-            </Card>
-          ) : null}
-
-          {data.recentAttempts.length > 0 ? (
-            <Card>
-              <CardHeader title="Recently answered" description="Pick up where you left off" icon={<History className="h-4 w-4" />} />
-              <CardBody className="space-y-1 pt-3">
-                {data.recentAttempts.slice(0, 5).map((attempt) =>
-                  attempt.question ? (
-                    <Link
-                      key={attempt.id}
-                      to={`/app/pyq?questionId=${attempt.questionId}`}
-                      className="flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-surface/60"
-                    >
-                      {attempt.isCorrect ? (
-                        <CheckCircle2 className="h-4 w-4 shrink-0 text-success" aria-label="Correct" />
-                      ) : (
-                        <XCircle className="h-4 w-4 shrink-0 text-destructive" aria-label="Incorrect" />
-                      )}
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[12.5px] font-medium text-foreground">{attempt.question.subjectName}</span>
-                        <span className="block truncate text-[11px] text-muted-foreground">
-                          GATE {attempt.question.year} · Q.{attempt.question.questionNumber} · {relativeTime(attempt.attemptedAt)}
-                        </span>
-                      </span>
-                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-                    </Link>
-                  ) : null
-                )}
-              </CardBody>
-            </Card>
-          ) : null}
+        <Card>
+          <CardHeader
+            title="Today’s missions"
+            description={`${quests?.completedCount ?? 0} of ${quests?.quests.length ?? 0} complete`}
+            action={
+              claimable ? (
+                <Button size="sm" variant="subtle" loading={claiming} onClick={claim} leftIcon={<Gift className="h-3.5 w-3.5" />}>
+                  Claim XP
+                </Button>
+              ) : null
+            }
+          />
+          <CardBody className="divide-y divide-border pt-2">
+            {quests && quests.quests.length > 0 ? (
+              quests.quests.map((quest) => <QuestRow key={quest.code} quest={quest} onClaim={claim} claiming={claiming} />)
+            ) : (
+              <EmptyState title="No missions today" description="Daily missions appear once the day begins." />
+            )}
+          </CardBody>
+        </Card>
       </div>
+
+      {data.weakTopics.length > 0 ? (
+        <Card>
+          <CardHeader
+            title="What to work on next"
+            description="Topics below 70% accuracy"
+            action={
+              <Link to="/app/practice?mode=weak" className="text-xs font-medium text-brand hover:underline dark:text-primary">
+                Practise all
+              </Link>
+            }
+          />
+          <CardBody className="grid grid-cols-1 gap-x-6 pt-2 sm:grid-cols-2">
+            {data.weakTopics.slice(0, 4).map((topic) => (
+              <Link
+                key={topic.topicCode}
+                to={`/app/practice?mode=topic&topic=${encodeURIComponent(topic.topicCode)}`}
+                className="group flex items-center justify-between gap-3 border-b border-border py-2.5"
+              >
+                <span className="min-w-0">
+                  <span className="block truncate text-[13px] font-medium text-foreground">{topic.topicName}</span>
+                  <span className="block truncate text-[11px] text-muted-foreground">{topic.subjectName}</span>
+                </span>
+                <span className="flex shrink-0 items-center gap-2 text-[12px] font-semibold tabular-nums text-muted-foreground">
+                  {formatPercent(topic.accuracy, 0)}
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </Link>
+            ))}
+          </CardBody>
+        </Card>
+      ) : null}
 
       <HelpGuide open={helpOpen} onClose={() => setHelpOpen(false)} />
     </div>

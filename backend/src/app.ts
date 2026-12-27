@@ -40,6 +40,7 @@ import {
   rejectReplacementRequest,
   reviewSecurityEvent
 } from './api/admin-security';
+import { approveDepartmentRequest, listDepartmentRequests, rejectDepartmentRequest } from './api/admin-departments';
 import {
   getBillingOverview,
   getPlanAdmin,
@@ -262,6 +263,9 @@ admin.get('/replacements', listReplacementRequests);
 admin.post('/replacements/:id/approve', approveReplacementRequest);
 admin.post('/replacements/:id/reject', rejectReplacementRequest);
 admin.get('/users/:userId/devices', getUserDevicesAdmin);
+admin.get('/department-requests', listDepartmentRequests);
+admin.post('/department-requests/:id/approve', approveDepartmentRequest);
+admin.post('/department-requests/:id/reject', rejectDepartmentRequest);
 admin.get('/audit', listAuditLogs);
 // Subscriptions, payments, plan, trial and feature configuration
 admin.get('/billing/overview', getBillingOverview);
