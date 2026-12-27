@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { AnimatePresence, animate, motion, useInView, useScroll, useSpring } from 'framer-motion';
 import {
   ArrowRight,
   BarChart3,
@@ -10,15 +10,12 @@ import {
   CheckCircle2,
   ChevronRight,
   Flame,
-  Layers,
-  LineChart,
   Lock,
   Menu,
   Moon,
   ShieldCheck,
   Sparkles,
   Sun,
-  Target,
   Timer,
   Trophy,
   X,
@@ -32,12 +29,13 @@ import { useAuthStore } from '../store/authStore';
 import { Button } from '../components/ui/Button';
 import { Skeleton, ErrorState } from '../components/ui/Feedback';
 import { cn } from '../utils/cn';
+import { WarmUp } from './landing/WarmUp';
 
 const FEATURES = [
   {
     icon: BookOpen,
     title: 'PYQ Explorer that respects the paper',
-    body: 'Browse every GATE CS question by year, paper, session and section. Filters, search, palette navigation and self-testing — with the original wording intact.'
+    body: 'Browse every GATE question by year, paper, session and section. Filters, search, palette navigation and self-testing — with the original wording intact.'
   },
   {
     icon: Timer,
@@ -66,20 +64,124 @@ const FEATURES = [
   }
 ];
 
-const STEPS = [
-  {
-    title: 'Pick a paper or a topic',
-    body: 'Start with a full previous-year paper, a single subject, your weak areas, or a revision queue of missed questions.'
-  },
-  {
-    title: 'Solve and get graded instantly',
-    body: 'MCQ, MSQ and NAT are evaluated server-side with the official key, including alternates, ranges and marks-to-all cases.'
-  },
-  {
-    title: 'Watch the dashboard update',
-    body: 'XP, streaks, quests, accuracy and recommendations all move from your real attempts — then plan the next session.'
-  }
+const QUEST = [
+  { icon: BookOpen, level: 'Level 1', title: 'Pick your battle', body: 'A full previous-year paper, one subject, your weak areas, or the questions you missed last time.' },
+  { icon: CheckCircle2, level: 'Level 2', title: 'Solve, and know instantly', body: 'MCQ, MSQ and NAT are graded on the server with the official key, including alternates and ranges.' },
+  { icon: BarChart3, level: 'Level 3', title: 'See your weak spots', body: 'Accuracy by subject and topic comes from your own attempts, so you know what to revise next.' },
+  { icon: Trophy, level: 'Boss level', title: 'Beat the mock exam', body: 'Full-length timed papers with negative marking, a question palette and an on-screen calculator.' }
 ];
+
+const ROTATING = ['unfair advantage.', 'daily quest.', 'next rank.', 'secret weapon.'];
+
+function RotatingWords() {
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    const timer = window.setInterval(() => setIndex((i) => (i + 1) % ROTATING.length), 2600);
+    return () => window.clearInterval(timer);
+  }, []);
+  return (
+    <span className="relative block h-[1.25em] overflow-hidden" aria-live="off">
+      <AnimatePresence initial={false}>
+        <motion.span
+          key={ROTATING[index]}
+          initial={{ y: '100%', opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: '-100%', opacity: 0 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          className="text-shimmer absolute inset-0 italic"
+        >
+          {ROTATING[index]}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
+
+/** Counts up from zero the first time it scrolls into view. */
+function CountUp({ value }: { value: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const seen = useInView(ref, { once: true });
+  const [shown, setShown] = useState(0);
+  useEffect(() => {
+    if (!seen) return;
+    const controls = animate(0, value, { duration: 1.4, ease: 'easeOut', onUpdate: (v) => setShown(Math.round(v)) });
+    return () => controls.stop();
+  }, [seen, value]);
+  return <span ref={ref}>{formatNumber(shown)}</span>;
+}
+
+function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 32 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/** A vertical path that draws itself as the visitor scrolls through the four levels. */
+function QuestPath() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 75%', 'end 55%'] });
+  const scaleY = useSpring(scrollYProgress, { stiffness: 90, damping: 22 });
+  return (
+    <div ref={ref} className="relative mt-12">
+      <div className="absolute bottom-0 left-6 top-0 w-[3px] rounded-full bg-border md:left-1/2 md:-translate-x-1/2" aria-hidden />
+      <motion.div style={{ scaleY }} className="absolute bottom-0 left-6 top-0 w-[3px] origin-top rounded-full bg-gradient-to-b from-primary via-orange-400 to-fuchsia-500 md:left-1/2 md:-ml-[1.5px]" aria-hidden />
+      <ol className="space-y-8">
+        {QUEST.map((step, i) => (
+          <li key={step.title} className={cn('relative pl-16 md:w-1/2 md:pl-0', i % 2 === 0 ? 'md:pr-14' : 'md:ml-auto md:pl-14')}>
+            <span
+              className={cn(
+                'absolute left-0 top-3 flex h-[52px] w-[52px] items-center justify-center rounded-2xl border-2 border-primary bg-background text-brand shadow-glow dark:text-primary',
+                i % 2 === 0 ? 'md:left-auto md:-right-[26px]' : 'md:-left-[26px]'
+              )}
+              aria-hidden
+            >
+              <step.icon className="h-6 w-6" />
+            </span>
+            <Reveal>
+              <div className="card card-hover p-5">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand dark:text-primary">{step.level}</p>
+                <h3 className="mt-1 font-display text-xl font-bold">{step.title}</h3>
+                <p className="mt-2 text-[14px] leading-6 text-muted-foreground">{step.body}</p>
+              </div>
+            </Reveal>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/** Small moving picture for a feature tile. Decorative only. */
+function TileArt({ kind }: { kind: number }) {
+  if (kind === 1) {
+    const colours = ['bg-green-600', 'bg-green-600', 'bg-red-600', 'bg-yellow-400', 'bg-green-600', 'bg-secondary', 'bg-yellow-400', 'bg-green-600', 'bg-secondary', 'bg-secondary', 'bg-red-600', 'bg-green-600'];
+    return (
+      <div className="grid grid-cols-6 gap-1.5" aria-hidden>
+        {colours.map((c, i) => (
+          <motion.i key={i} initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.07, type: 'spring' }} className={cn('h-7 rounded-md', c)} />
+        ))}
+      </div>
+    );
+  }
+  if (kind === 2) {
+    return (
+      <div className="flex h-16 items-end gap-2" aria-hidden>
+        {[35, 55, 42, 68, 60, 82, 96].map((h, i) => (
+          <motion.i key={i} initial={{ height: 4 }} whileInView={{ height: `${h}%` }} viewport={{ once: true }} transition={{ delay: i * 0.08, duration: 0.6 }} className="flex-1 rounded-t-md bg-gradient-to-t from-primary/30 to-primary" />
+        ))}
+      </div>
+    );
+  }
+  return null;
+}
 
 export default function Landing() {
   const [catalog, setCatalog] = useState<Catalog | null>(null);
@@ -128,14 +230,23 @@ export default function Landing() {
   }, [catalog]);
 
   const maxYear = Math.max(1, ...yearBars.map((y) => y.count));
+  const yearRange = yearBars.length ? `${yearBars[0].year}–${yearBars[yearBars.length - 1].year}` : '';
+  const subjectNames = catalog?.subjects.map((subject) => subject.subjectName) ?? [];
+
+  // The hero spotlight follows the mouse through CSS variables, without re-rendering.
+  const spotlight = (e: ReactPointerEvent<HTMLElement>) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - box.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - box.top}px`);
+  };
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[620px] overflow-hidden">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[760px] overflow-hidden" aria-hidden>
         <div className="hero-grid absolute inset-0 opacity-60" />
-        <div className="glow-orb -top-24 left-1/4 h-72 w-72 bg-primary/40" />
-        <div className="glow-orb right-10 top-20 h-64 w-64 bg-info/30" />
-        <div className="glow-orb left-0 top-64 h-56 w-56 bg-violet/25" />
+        <div className="aurora -left-32 -top-40 bg-primary/30" />
+        <div className="aurora -right-24 top-10 bg-fuchsia-500/20 [animation-delay:-6s]" />
+        <div className="aurora left-1/3 top-72 bg-sky-500/20 [animation-delay:-12s]" />
       </div>
 
       <header className="relative z-20">
@@ -146,16 +257,16 @@ export default function Landing() {
             </span>
             <span className="leading-none">
               <span className="block font-display text-[15px] font-extrabold tracking-tight">GATE QUEST</span>
-              <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
+              <span className="mt-0.5 hidden text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground sm:block">
                 Learn · Practice · Level up
               </span>
             </span>
           </Link>
 
           <nav className="hidden items-center gap-6 text-[13px] font-medium text-muted-foreground md:flex">
+            <a href="#how" className="transition-colors hover:text-foreground">Your quest</a>
             <a href="#features" className="transition-colors hover:text-foreground">Features</a>
             <a href="#bank" className="transition-colors hover:text-foreground">Question bank</a>
-            <a href="#how" className="transition-colors hover:text-foreground">How it works</a>
             <a href="#trust" className="transition-colors hover:text-foreground">Answer integrity</a>
           </nav>
 
@@ -206,257 +317,150 @@ export default function Landing() {
 
       <main className="relative z-10">
         {/* Hero */}
-        <section className="mx-auto w-full max-w-6xl px-4 pb-14 pt-10 sm:px-6 sm:pt-16">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12">
-            <div>
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4 }}
-                className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[11px] font-semibold text-brand dark:text-primary"
-              >
-                <Sparkles className="h-3.5 w-3.5" />
-                GATE CS · 2021–2026 previous-year bank
-              </motion.div>
-
-              <motion.h1
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.05 }}
-                className="mt-4 text-balance font-display text-[34px] font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.35rem]"
-              >
-                Turn past papers into your <span className="gradient-text">unfair advantage.</span>
-              </motion.h1>
-
-              <motion.p
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.1 }}
-                className="mt-4 max-w-xl text-pretty text-[15px] leading-7 text-muted-foreground sm:text-base"
-              >
-                A gamified GATE Computer Science workspace built on real previous-year questions. Practice with
-                official keys, take honest timed mocks, and see exactly where your preparation stands.
-              </motion.p>
-
-              <motion.div
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.15 }}
-                className="mt-6 flex flex-col gap-2.5 sm:flex-row"
-              >
+        <section onPointerMove={spotlight} className="spotlight relative">
+          <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-4 pb-16 pt-10 sm:px-6 sm:pt-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+            <div className="min-w-0">
+              <Reveal>
+                <p className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1.5 text-[12px] font-semibold text-brand dark:text-primary">
+                  <Sparkles className="h-3.5 w-3.5" /> GATE CS &amp; ECE previous-year questions
+                </p>
+              </Reveal>
+              <Reveal delay={0.08}>
+                <h1 className="mt-5 font-display text-[2.6rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-[4.1rem]">
+                  Turn past papers into your <RotatingWords />
+                </h1>
+              </Reveal>
+              <Reveal delay={0.16}>
+                <p className="mt-5 max-w-xl text-pretty text-[16px] leading-8 text-muted-foreground sm:text-lg">
+                  Preparing for GATE, but make it a game. Solve real questions, earn XP, keep your streak and watch your weak topics shrink.
+                </p>
+              </Reveal>
+              <Reveal delay={0.24} className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <Link to={token ? '/app/practice' : '/register'}>
-                  <Button size="lg" className="w-full sm:w-auto" rightIcon={<ArrowRight className="h-4 w-4" />}>
-                    Start practising free
+                  <Button size="lg" className="w-full !rounded-full !px-8 sm:w-auto" rightIcon={<ArrowRight className="h-4 w-4" />}>
+                    Start your quest, free
                   </Button>
                 </Link>
-                <a href="#bank">
-                  <Button size="lg" variant="outline" className="w-full sm:w-auto" leftIcon={<BookOpen className="h-4 w-4" />}>
-                    Explore the question bank
-                  </Button>
+                <a href="#how">
+                  <Button size="lg" variant="outline" className="w-full !rounded-full sm:w-auto">See how it works</Button>
                 </a>
-              </motion.div>
-
-              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] text-muted-foreground">
-                <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-success" /> No credit card</span>
-                <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5 text-success" /> Official answer keys</span>
-                <span className="inline-flex items-center gap-1.5"><Lock className="h-3.5 w-3.5 text-success" /> Your data stays yours</span>
+              </Reveal>
+              <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-muted-foreground">
+                <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-success" /> No credit card</span>
+                <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-success" /> Official answer keys</span>
+                <span className="inline-flex items-center gap-1.5"><Lock className="h-4 w-4 text-success" /> Your data stays yours</span>
               </div>
             </div>
 
-            {/* Dashboard preview */}
-            <motion.div
-              initial={{ opacity: 0, y: 20, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.55, delay: 0.15 }}
-              className="relative"
-            >
-              <div className="absolute -inset-4 rounded-[2rem] bg-primary/10 blur-2xl" aria-hidden />
-              <div className="relative overflow-hidden rounded-2xl border border-border bg-card/90 p-4 shadow-2xl backdrop-blur sm:p-5">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">Today on GATE QUEST</p>
-                    <p className="mt-0.5 font-display text-lg font-bold">Your preparation, quantified</p>
-                  </div>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-warning/12 px-2 py-1 text-[10px] font-bold text-warning">
-                    <Flame className="h-3 w-3" /> Streak
-                  </span>
-                </div>
+            <Reveal delay={0.2} className="relative min-w-0">
+              <span className="float-chip -left-3 -top-5 text-warning sm:-left-8"><Flame className="h-4 w-4" /> Streaks</span>
+              <span className="float-chip -right-2 -top-6 text-success [animation-delay:-2s]"><Zap className="h-4 w-4" /> Earn XP</span>
+              <WarmUp signedIn={Boolean(token)} />
+            </Reveal>
+          </div>
+        </section>
 
-                <div className="mt-4 grid grid-cols-3 gap-2">
-                  {[
-                    { label: 'Questions', value: loading ? null : formatNumber(totalQuestions), icon: BookOpen },
-                    { label: 'Sessions', value: loading ? null : String(sessions), icon: Timer },
-                    { label: 'Subjects', value: loading ? null : String(catalog?.subjects.length ?? 0), icon: Layers }
-                  ].map((stat) => (
-                    <div key={stat.label} className="rounded-xl border border-border bg-surface/70 p-2.5">
-                      <stat.icon className="h-3.5 w-3.5 text-brand dark:text-primary" />
-                      <div className="mt-1.5 font-display text-lg font-bold leading-none">
-                        {stat.value === null ? <Skeleton className="h-5 w-10" /> : stat.value}
-                      </div>
-                      <p className="mt-1 text-[10px] text-muted-foreground">{stat.label}</p>
-                    </div>
-                  ))}
-                </div>
+        {/* Subject ticker */}
+        {subjectNames.length > 0 ? (
+          <div className="marquee border-y border-border bg-surface/50 py-4" aria-label="Subjects covered">
+            <ul className="marquee-track">
+              {[...subjectNames, ...subjectNames].map((name, i) => (
+                <li key={i} aria-hidden={i >= subjectNames.length} className="flex shrink-0 items-center gap-6 pr-6 font-display text-xl font-semibold italic text-muted-foreground">
+                  {name} <Sparkles className="h-4 w-4 text-brand dark:text-primary" />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
 
-                <div className="mt-3 rounded-xl border border-border bg-surface/70 p-3">
-                  <div className="flex items-center justify-between text-[11px] font-semibold text-muted-foreground">
-                    <span>Questions by year</span>
-                    <span className="text-brand dark:text-primary">Verified bank</span>
-                  </div>
-                  <div className="mt-2.5 flex h-24 items-end gap-2">
-                    {loading
-                      ? Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="flex-1" style={{ height: `${40 + i * 8}%` }} />)
-                      : yearBars.map((bar) => (
-                          <div key={bar.year} className="flex flex-1 flex-col items-center gap-1">
-                            <span className="text-[9px] font-semibold tabular-nums text-muted-foreground">{bar.count}</span>
-                            <div
-                              className="w-full rounded-t-md bg-gradient-to-t from-primary/40 to-primary transition-all"
-                              style={{ height: `${Math.max(12, (bar.count / maxYear) * 64)}px` }}
-                              title={`${bar.year}: ${bar.count} questions`}
-                            />
-                            <span className="text-[9px] font-medium text-muted-foreground">{String(bar.year).slice(2)}</span>
-                          </div>
-                        ))}
-                  </div>
-                </div>
+        {/* Quest path */}
+        <section id="how" className="mx-auto w-full max-w-5xl px-4 py-16 sm:px-6 sm:py-24">
+          <Reveal className="text-center">
+            <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-brand dark:text-primary">Your quest</p>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-5xl">
+              Four levels from <em className="text-brand dark:text-primary">nervous</em> to ready.
+            </h2>
+          </Reveal>
+          <QuestPath />
+        </section>
 
-                <div className="mt-3 grid grid-cols-2 gap-2">
-                  <div className="rounded-xl border border-border bg-surface/70 p-3">
-                    <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                      <Target className="h-3 w-3" /> Practice modes
-                    </div>
-                    <p className="mt-1.5 text-[12px] font-medium">Subject · Topic · Weak · Revision</p>
-                    <p className="mt-0.5 text-[10px] text-muted-foreground">Instant server-side grading</p>
-                  </div>
-                  <div className="rounded-xl border border-border bg-surface/70 p-3">
-                    <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                      <LineChart className="h-3 w-3" /> Insight
-                    </div>
-                    <p className="mt-1.5 text-[12px] font-medium">Accuracy by subject</p>
-                    <p className="mt-0.5 text-[10px] text-muted-foreground">Built from your attempts</p>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
+        {/* Features */}
+        <section id="features" className="border-y border-border bg-surface/40">
+          <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+            <Reveal className="max-w-2xl">
+              <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-brand dark:text-primary">Built for focus</p>
+              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-5xl">Everything in one place.</h2>
+            </Reveal>
+            <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {FEATURES.map((feature, i) => (
+                <Reveal key={feature.title} delay={(i % 3) * 0.08}>
+                  <motion.div whileHover={{ y: -6 }} className="card flex h-full flex-col p-6">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/30 to-fuchsia-500/20 text-brand dark:text-primary">
+                      <feature.icon className="h-6 w-6" />
+                    </span>
+                    <h3 className="mt-4 font-display text-xl font-bold">{feature.title}</h3>
+                    <p className="mt-2 text-[14px] leading-6 text-muted-foreground">{feature.body}</p>
+                    <div className="mt-auto pt-5 empty:hidden"><TileArt kind={i} /></div>
+                  </motion.div>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </section>
 
         {/* Bank */}
-        <section id="bank" className="border-y border-border bg-surface/40">
-          <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand dark:text-primary">The question bank</p>
-                <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight sm:text-3xl">Every paper, mapped properly.</h2>
-                <p className="mt-2 max-w-2xl text-[14px] leading-6 text-muted-foreground">
-                  {loading
-                    ? 'Loading the verified bank…'
-                    : `${formatNumber(totalQuestions)} questions across ${sessions} GATE CS sessions, ${catalog?.subjects.length ?? 0} subjects and ${catalog?.topics.length ?? 0} topics. Original question text, options and marks are preserved.`}
-                </p>
-              </div>
-              <Link to={token ? '/app/pyq' : '/register'}>
-                <Button variant="outline" rightIcon={<ChevronRight className="h-4 w-4" />}>Browse PYQs</Button>
-              </Link>
-            </div>
+        <section id="bank" className="mx-auto w-full max-w-6xl px-4 pt-16 sm:px-6 sm:pt-24">
+          <Reveal className="text-center">
+            <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-brand dark:text-primary">The question bank</p>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-5xl">Every paper, mapped properly.</h2>
+          </Reveal>
 
-            {error ? (
-              <div className="card mt-6">
-                <ErrorState message={error} onRetry={load} />
-              </div>
-            ) : (
-              <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                {loading
-                  ? Array.from({ length: 4 }).map((_, i) => (
-                      <div key={i} className="card p-4">
-                        <Skeleton className="h-4 w-16" />
-                        <Skeleton className="mt-3 h-7 w-20" />
-                        <Skeleton className="mt-3 h-3 w-full" />
-                      </div>
-                    ))
-                  : yearBars.slice(-4).reverse().map((bar) => {
-                      const exam = catalog?.exams.find((e) => e.year === bar.year);
-                      const papers = exam?.papers.map((p) => p.paperCode).join(' · ');
-                      return (
-                        <div key={bar.year} className="card card-hover p-4">
-                          <div className="flex items-center justify-between">
-                            <span className="font-display text-lg font-bold">{bar.year}</span>
-                            <span className="chip">{bar.count} Qs</span>
-                          </div>
-                          <p className="mt-1 text-[11px] font-medium text-muted-foreground">{papers}</p>
-                          <div className="mt-3 space-y-1.5">
-                            {exam?.papers.flatMap((paper) =>
-                              paper.sessions.map((session) => (
-                                <div key={session.id} className="flex items-center justify-between text-[11px]">
-                                  <span className="text-muted-foreground">
-                                    {paper.paperCode} · Session {session.sessionNumber}
-                                  </span>
-                                  <span className="font-semibold tabular-nums">{session.questionCount}</span>
-                                </div>
-                              ))
-                            )}
-                          </div>
-                        </div>
-                      );
-                    })}
-              </div>
-            )}
-          </div>
-        </section>
-
-        {/* Features */}
-        <section id="features" className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-          <div className="max-w-2xl">
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand dark:text-primary">Built for focus</p>
-            <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight sm:text-3xl">
-              Everything you need. Nothing that wastes your time.
-            </h2>
-            <p className="mt-2 text-[14px] leading-6 text-muted-foreground">
-              Each module is wired to the same verified dataset, so your practice, mocks, notes and analytics stay in sync.
-            </p>
-          </div>
-
-          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map((feature) => (
-              <div key={feature.title} className="card card-hover p-5">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/12 text-brand dark:text-primary">
-                  <feature.icon className="h-5 w-5" />
-                </span>
-                <h3 className="mt-3.5 text-[15px] font-semibold">{feature.title}</h3>
-                <p className="mt-1.5 text-[13px] leading-6 text-muted-foreground">{feature.body}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* How it works */}
-        <section id="how" className="border-y border-border bg-surface/40">
-          <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand dark:text-primary">How it works</p>
-                <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight sm:text-3xl">A study loop that compounds.</h2>
-                <p className="mt-2 text-[14px] leading-6 text-muted-foreground">
-                  GATE QUEST is designed around one habit: attempt, review, adjust. Every feature feeds the next step.
-                </p>
-                <Link to={token ? '/app' : '/register'} className="mt-5 inline-block">
-                  <Button rightIcon={<ArrowRight className="h-4 w-4" />}>Create your account</Button>
-                </Link>
-              </div>
-              <div className="space-y-3">
-                {STEPS.map((step, index) => (
-                  <div key={step.title} className="card flex gap-4 p-4">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-sm font-bold text-primary-foreground">
-                      {index + 1}
-                    </span>
-                    <div>
-                      <h3 className="text-sm font-semibold">{step.title}</h3>
-                      <p className="mt-1 text-[13px] leading-6 text-muted-foreground">{step.body}</p>
-                    </div>
+          {error ? (
+            <div className="card mt-8"><ErrorState message={error} onRetry={load} /></div>
+          ) : loading ? (
+            <Skeleton className="mt-8 h-72 w-full" />
+          ) : (
+            <>
+              <dl className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+                {[
+                  { label: 'CS questions', value: totalQuestions },
+                  { label: 'Exam sessions', value: sessions },
+                  { label: 'Subjects', value: catalog?.subjects.length ?? 0 },
+                  { label: 'Topics', value: catalog?.topics.length ?? 0 }
+                ].map((stat) => (
+                  <div key={stat.label} className="card p-5 text-center">
+                    <dd className="font-display text-4xl font-extrabold text-foreground sm:text-5xl"><CountUp value={stat.value} /></dd>
+                    <dt className="mt-1 text-[13px] text-muted-foreground">{stat.label}</dt>
                   </div>
                 ))}
+              </dl>
+
+              <div className="card mt-4 p-5 sm:p-7">
+                <p className="text-[13px] font-semibold text-muted-foreground">CS questions by year {yearRange ? `· ${yearRange}` : ''}</p>
+                <div className="mt-4 flex h-44 items-end gap-1 sm:gap-3">
+                  {yearBars.map((bar, i) => (
+                    <div key={bar.year} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1.5">
+                      <span className="text-[9px] font-semibold tabular-nums text-muted-foreground sm:text-[11px]">{bar.count}</span>
+                      <motion.div
+                        initial={{ height: 0 }}
+                        whileInView={{ height: `${Math.max(8, (bar.count / maxYear) * 75)}%` }}
+                        viewport={{ once: true }}
+                        transition={{ delay: i * 0.05, duration: 0.7, ease: 'easeOut' }}
+                        className="w-full rounded-t-lg bg-gradient-to-t from-primary/30 to-primary"
+                        title={`${bar.year}: ${bar.count} questions`}
+                      />
+                      <span className="text-[10px] text-muted-foreground sm:text-[11px]">’{String(bar.year).slice(2)}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-6 text-center">
+                  <Link to={token ? '/app/pyq' : '/register'}>
+                    <Button variant="outline" className="!rounded-full" rightIcon={<ChevronRight className="h-4 w-4" />}>Browse previous-year questions</Button>
+                  </Link>
+                </div>
               </div>
-            </div>
-          </div>
+            </>
+          )}
         </section>
 
         {/* Trust */}

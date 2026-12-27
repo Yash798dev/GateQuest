@@ -1,48 +1,49 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
+  BookOpen,
   CalendarDays,
   Check,
-  CheckCircle2,
-  Clock,
+  ChevronLeft,
+  ChevronRight,
   Loader2,
+  StickyNote,
   Plus,
+  RotateCcw,
   Save,
+  Settings2,
   Sparkles,
   Target,
+  Timer,
   Trash2,
   X
 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { api, getErrorMessage } from '../lib/api';
 import type { Catalog, PlannerResponse, PlannerSuggestion, StudyTask } from '../lib/types';
 import { addDaysISO, dayLabel, formatMinutes, todayISO, weekdayShort } from '../lib/format';
 import { PageHeader } from '../components/ui/PageHeader';
-import { StatCard } from '../components/ui/StatCard';
-import { Card, CardBody, CardHeader } from '../components/ui/Card';
+import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
-import { Badge } from '../components/ui/Badge';
 import { Field, Input, Select } from '../components/ui/Input';
 import { Modal } from '../components/ui/Modal';
-import { ProgressBar } from '../components/ui/Progress';
-import { EmptyState, ErrorState, PageSkeleton } from '../components/ui/Feedback';
+import { Ring } from '../components/ui/Progress';
+import { ErrorState, PageSkeleton } from '../components/ui/Feedback';
 import { toast } from '../store/toastStore';
 import { cn } from '../utils/cn';
 
 const TASK_TYPES = [
-  { value: 'study', label: 'Study' },
-  { value: 'practice', label: 'Practice' },
-  { value: 'revision', label: 'Revision' },
-  { value: 'mock', label: 'Mock test' },
-  { value: 'notes', label: 'Notes' }
+  { value: 'study', label: 'Study', icon: BookOpen, tone: 'bg-sky-500/15 text-sky-600 dark:text-sky-300' },
+  { value: 'practice', label: 'Practice', icon: Target, tone: 'bg-primary/15 text-brand dark:text-primary' },
+  { value: 'revision', label: 'Revision', icon: RotateCcw, tone: 'bg-orange-500/15 text-orange-600 dark:text-orange-300' },
+  { value: 'mock', label: 'Mock test', icon: Timer, tone: 'bg-fuchsia-500/15 text-fuchsia-600 dark:text-fuchsia-300' },
+  { value: 'notes', label: 'Notes', icon: StickyNote, tone: 'bg-success/15 text-success' }
 ];
 
-const TASK_TONE: Record<string, string> = {
-  study: 'border-info/30 bg-info/8 text-info',
-  practice: 'border-primary/30 bg-primary/8 text-brand dark:text-primary',
-  revision: 'border-warning/30 bg-warning/8 text-warning',
-  mock: 'border-violet/30 bg-violet/8 text-violet',
-  notes: 'border-success/30 bg-success/8 text-success'
-};
+const taskType = (value: string) => TASK_TYPES.find((t) => t.value === value) ?? TASK_TYPES[0];
+
+const DAILY_CHOICES = [30, 60, 90, 120, 180];
 
 function startOfWeek(iso: string): string {
   const date = new Date(`${iso}T00:00:00`);
@@ -51,7 +52,7 @@ function startOfWeek(iso: string): string {
 }
 
 function taskTypeLabel(value: string): string {
-  return TASK_TYPES.find((t) => t.value === value)?.label ?? value;
+  return taskType(value).label;
 }
 
 interface TaskDraft {
@@ -80,6 +81,8 @@ export default function Planner() {
   const [draft, setDraft] = useState<TaskDraft>({ title: '', scheduledDate: todayISO(), subjectName: '', taskType: 'study', durationMinutes: 45 });
   const [savingTask, setSavingTask] = useState(false);
   const [busyTaskId, setBusyTaskId] = useState<string | null>(null);
+  const [selectedDay, setSelectedDay] = useState(todayISO);
+  const [goalOpen, setGoalOpen] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -131,7 +134,6 @@ export default function Planner() {
   }, [weekTasks]);
 
   const today = todayISO();
-  const todayTasks = weekTasks[today] ?? [];
 
   const savePlan = async () => {
     setSavingPlan(true);
@@ -143,6 +145,7 @@ export default function Planner() {
         preferredSubjects
       });
       setData((prev) => (prev ? { ...prev, plan: result.plan, hasSavedPlan: true } : prev));
+      setGoalOpen(false);
       toast.success('Study plan saved', 'Suggestions will use your updated targets.');
       const refreshed = await api.get<{ suggestions: PlannerSuggestion[] }>('/planner/suggestions').catch(() => null);
       if (refreshed) setSuggestions(refreshed.suggestions);
@@ -156,7 +159,7 @@ export default function Planner() {
   const openAddTask = (prefill?: Partial<TaskDraft>) => {
     setDraft({
       title: '',
-      scheduledDate: today,
+      scheduledDate: selectedDay,
       subjectName: '',
       taskType: 'study',
       durationMinutes: dailyMinutes || 45,
@@ -181,6 +184,8 @@ export default function Planner() {
       });
       setData((prev) => (prev ? { ...prev, tasks: [...prev.tasks, created] } : prev));
       setTaskModalOpen(false);
+      setSelectedDay(created.scheduledDate);
+      setWeekStart(startOfWeek(created.scheduledDate));
       toast.success('Task added', `${dayLabel(created.scheduledDate)} · ${formatMinutes(created.durationMinutes)}`);
     } catch (err) {
       toast.error('Could not add the task', getErrorMessage(err));
@@ -241,316 +246,300 @@ export default function Planner() {
   }
 
   const weeklyTargetMinutes = weeklyHours * 60;
+  const goalPercent = weeklyTargetMinutes > 0 ? Math.min(100, Math.round((weekStats.completedMinutes / weeklyTargetMinutes) * 100)) : 0;
+  const selectedTasks = weekTasks[selectedDay] ?? [];
+  const isThisWeek = weekStart === startOfWeek(today);
+
+  const showWeek = (start: string) => {
+    setWeekStart(start);
+    setSelectedDay(start === startOfWeek(today) ? today : start);
+  };
+
+  const steps = [
+    { title: 'Set your goal', body: 'How many hours a week can you study?', done: data.hasSavedPlan, action: 'Set goal', run: () => setGoalOpen(true) },
+    { title: 'Add a study session', body: 'Pick a day, a subject and a duration.', done: tasks.length > 0, action: 'Add session', run: () => openAddTask() },
+    { title: 'Tick it when done', body: 'Your progress ring fills up.', done: tasks.some((t) => t.completed), action: null, run: () => undefined }
+  ];
+  const nextStep = steps.findIndex((step) => !step.done);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <PageHeader
-        eyebrow={<><CalendarDays className="h-3.5 w-3.5" /> Weekly plan</>}
+        eyebrow="Your week at a glance"
+        icon={<CalendarDays className="h-3.5 w-3.5" />}
         title="Study planner"
-        description="Set a weekly target, then schedule study sessions against it."
+        description="Plan short study sessions, tick them off, and watch your week fill up."
         actions={
           <>
-            <Button variant="outline" size="sm" onClick={() => openAddTask()} leftIcon={<Plus className="h-4 w-4" />}>Add task</Button>
-            <Button size="sm" loading={savingPlan} onClick={() => void savePlan()} leftIcon={<Save className="h-4 w-4" />}>Save plan</Button>
+            <Button variant="outline" onClick={() => setGoalOpen(true)} leftIcon={<Settings2 className="h-4 w-4" />}>My goal</Button>
+            <Button onClick={() => openAddTask()} leftIcon={<Plus className="h-4 w-4" />}>Add session</Button>
           </>
         }
       />
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <StatCard label="This week" value={`${weekStats.completed}/${weekStats.total}`} hint="Tasks completed" icon={<CheckCircle2 className="h-5 w-5" />} tone={weekStats.total > 0 && weekStats.completed === weekStats.total ? 'success' : 'brand'} />
-        <StatCard label="Planned time" value={formatMinutes(weekStats.plannedMinutes)} hint={`Target ${formatMinutes(weeklyTargetMinutes)}`} icon={<Clock className="h-5 w-5" />} tone="info" />
-        <StatCard label="Today" value={todayTasks.length} hint={todayTasks.length === 1 ? 'task scheduled' : 'tasks scheduled'} icon={<CalendarDays className="h-5 w-5" />} tone="violet" />
-      </div>
-
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_330px]">
-        {/* Week board */}
-        <Card>
-          <CardHeader
-            title="Week board"
-            description={`${dayLabel(weekStart)} – ${dayLabel(addDaysISO(weekStart, 6))}`}
-            icon={<CalendarDays className="h-4 w-4" />}
-            action={
-              <div className="flex flex-wrap items-center gap-1.5">
-                <Button variant="ghost" size="sm" onClick={() => setWeekStart(addDaysISO(weekStart, -7))} leftIcon={<ArrowRight className="h-3.5 w-3.5 rotate-180" />}>
-                  Prev
-                </Button>
-                <Button variant="outline" size="sm" onClick={() => setWeekStart(startOfWeek(todayISO()))}>This week</Button>
-                <Button variant="ghost" size="sm" onClick={() => setWeekStart(addDaysISO(weekStart, 7))} rightIcon={<ArrowRight className="h-3.5 w-3.5" />}>
-                  Next
-                </Button>
-              </div>
-            }
-          />
-          <CardBody className="pt-3">
-            <div className="mb-3 flex items-center gap-2">
-              <ProgressBar value={weeklyTargetMinutes > 0 ? (weekStats.plannedMinutes / weeklyTargetMinutes) * 100 : 0} className="flex-1" barClassName="h-1.5" tone={weekStats.plannedMinutes >= weeklyTargetMinutes ? 'success' : 'brand'} />
-              <span className="shrink-0 text-[10.5px] tabular-nums text-muted-foreground">
-                {formatMinutes(weekStats.plannedMinutes)} / {formatMinutes(weeklyTargetMinutes)}
+      {nextStep >= 0 ? (
+        <section aria-label="Getting started" className="stagger grid gap-3 md:grid-cols-3">
+          {steps.map((step, i) => (
+            <div
+              key={step.title}
+              className={cn(
+                'flex items-start gap-3 rounded-2xl border p-4',
+                i === nextStep ? 'border-primary/60 bg-primary/10' : 'border-border bg-card'
+              )}
+            >
+              <span
+                className={cn(
+                  'flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-display text-base font-bold',
+                  step.done ? 'bg-success text-success-foreground' : i === nextStep ? 'bg-primary text-primary-foreground' : 'bg-secondary text-muted-foreground'
+                )}
+              >
+                {step.done ? <Check className="h-4 w-4" /> : i + 1}
               </span>
+              <div className="min-w-0">
+                <p className="text-[14px] font-semibold text-foreground">{step.title}</p>
+                <p className="mt-0.5 text-[12.5px] leading-5 text-muted-foreground">{step.body}</p>
+                {i === nextStep && step.action ? (
+                  <button onClick={step.run} className="mt-2 inline-flex items-center gap-1 text-[13px] font-semibold text-brand hover:underline dark:text-primary">
+                    {step.action} <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                ) : null}
+              </div>
             </div>
+          ))}
+        </section>
+      ) : null}
 
-            <div className="grid grid-cols-1 gap-2 md:grid-cols-7">
-              {weekDays.map((day) => {
-                const dayTasks = weekTasks[day] ?? [];
-                const isToday = day === today;
-                const done = dayTasks.filter((t) => t.completed).length;
-                return (
-                  <div
-                    key={day}
-                    className={cn(
-                      'flex min-h-[150px] flex-col rounded-xl border p-2',
-                      isToday ? 'border-primary/50 bg-primary/6' : 'border-border bg-surface/40'
-                    )}
-                  >
-                    <div className="mb-1.5 flex items-center justify-between">
-                      <div>
-                        <p className={cn('text-[10px] font-bold uppercase tracking-wider', isToday ? 'text-brand dark:text-primary' : 'text-muted-foreground')}>
-                          {weekdayShort(day)}
-                        </p>
-                        <p className="text-[11px] font-semibold text-foreground">{dayLabel(day)}</p>
-                      </div>
+      <Card className="flex flex-col items-center gap-6 p-5 sm:flex-row sm:gap-8 sm:p-7">
+        <Ring value={goalPercent} max={100} size={132} stroke={12}>
+          <span className="font-display text-3xl font-bold leading-none text-foreground">{goalPercent}%</span>
+          <span className="mt-1 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">of goal</span>
+        </Ring>
+        <div className="w-full min-w-0 flex-1 text-center sm:text-left">
+          <h2 className="font-display text-xl font-bold text-foreground">
+            {weekStats.total === 0
+              ? isThisWeek ? 'Your week is a blank page' : 'Nothing planned in this week'
+              : weekStats.completed === weekStats.total
+                ? 'Everything planned is done'
+                : `${weekStats.total - weekStats.completed} session${weekStats.total - weekStats.completed === 1 ? '' : 's'} left this week`}
+          </h2>
+          <dl className="mt-4 grid grid-cols-3 gap-3">
+            {[
+              { label: 'Studied', value: formatMinutes(weekStats.completedMinutes) },
+              { label: 'Planned', value: formatMinutes(weekStats.plannedMinutes) },
+              { label: 'Weekly goal', value: formatMinutes(weeklyTargetMinutes) }
+            ].map((item) => (
+              <div key={item.label} className="rounded-2xl bg-surface px-3 py-3">
+                <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{item.label}</dt>
+                <dd className="mt-1 font-display text-lg font-bold text-foreground sm:text-2xl">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </Card>
+
+      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <Card className="p-4 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-display text-xl font-bold text-foreground">
+              {dayLabel(weekStart)} – {dayLabel(addDaysISO(weekStart, 6))}
+            </h2>
+            <div className="flex items-center gap-1">
+              <Button variant="ghost" size="sm" onClick={() => showWeek(addDaysISO(weekStart, -7))} aria-label="Previous week"><ChevronLeft className="h-4 w-4" /></Button>
+              <Button variant="outline" size="sm" onClick={() => showWeek(startOfWeek(today))}>This week</Button>
+              <Button variant="ghost" size="sm" onClick={() => showWeek(addDaysISO(weekStart, 7))} aria-label="Next week"><ChevronRight className="h-4 w-4" /></Button>
+            </div>
+          </div>
+
+          <div className="mt-4 grid grid-cols-7 gap-1.5 sm:gap-2.5" role="tablist" aria-label="Day">
+            {weekDays.map((day) => {
+              const dayTasks = weekTasks[day] ?? [];
+              const active = day === selectedDay;
+              return (
+                <button
+                  key={day}
+                  role="tab"
+                  aria-selected={active}
+                  aria-label={`${dayLabel(day)}, ${dayTasks.length} session${dayTasks.length === 1 ? '' : 's'}`}
+                  onClick={() => setSelectedDay(day)}
+                  className={cn(
+                    'relative flex flex-col items-center gap-1 rounded-2xl border py-3 transition-colors',
+                    active ? 'border-transparent text-primary-foreground' : 'border-border text-foreground hover:border-primary/50',
+                    !active && day === today && 'border-primary/60'
+                  )}
+                >
+                  {active ? <motion.span layoutId="planner-day" className="absolute inset-0 rounded-2xl bg-primary" transition={{ type: 'spring', stiffness: 420, damping: 34 }} /> : null}
+                  <span className="relative text-[10px] font-bold uppercase tracking-wider opacity-70">{weekdayShort(day)}</span>
+                  <span className="relative font-display text-xl font-bold leading-none">{Number(day.slice(8))}</span>
+                  <span className="relative flex h-1.5 items-center gap-0.5">
+                    {dayTasks.slice(0, 3).map((t) => (
+                      <i key={t.id} className={cn('h-1.5 w-1.5 rounded-full', active ? 'bg-primary-foreground' : t.completed ? 'bg-success' : 'bg-primary', active && !t.completed && 'opacity-50')} />
+                    ))}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-6">
+            <h3 className="text-[14px] font-semibold text-muted-foreground">
+              {selectedDay === today ? 'Today' : `${weekdayShort(selectedDay)}, ${dayLabel(selectedDay)}`}
+            </h3>
+            <motion.div key={selectedDay} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-3 space-y-2.5">
+              {selectedTasks.length === 0 ? (
+                <div className="rounded-2xl border border-dashed border-border px-4 py-10 text-center">
+                  <p className="font-display text-lg font-semibold text-foreground">A free day, for now</p>
+                  <p className="mt-1 text-[13px] text-muted-foreground">Even 30 focused minutes counts.</p>
+                  <Button className="mt-4" onClick={() => openAddTask()} leftIcon={<Plus className="h-4 w-4" />}>Add session</Button>
+                </div>
+              ) : (
+                selectedTasks.map((task) => {
+                  const type = taskType(task.taskType);
+                  return (
+                    <div key={task.id} className="flex items-center gap-3 rounded-2xl border border-border bg-surface/50 p-3 sm:p-4">
                       <button
-                        onClick={() => openAddTask({ scheduledDate: day })}
-                        className="rounded-md p-1 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-                        aria-label={`Add task on ${dayLabel(day)}`}
+                        onClick={() => void toggleTask(task)}
+                        disabled={busyTaskId === task.id}
+                        className={cn(
+                          'flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 transition-all active:scale-90',
+                          task.completed ? 'border-success bg-success text-success-foreground' : 'border-muted-foreground/40 hover:border-success'
+                        )}
+                        aria-label={task.completed ? `Mark "${task.title}" as not done` : `Mark "${task.title}" as done`}
                       >
-                        <Plus className="h-3.5 w-3.5" />
+                        {task.completed ? <Check className="h-4 w-4" /> : null}
+                      </button>
+                      <span className={cn('hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl sm:flex', type.tone)}>
+                        <type.icon className="h-5 w-5" />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className={cn('text-[15px] font-semibold leading-snug', task.completed ? 'text-muted-foreground line-through' : 'text-foreground')}>{task.title}</p>
+                        <p className="mt-0.5 text-[12.5px] text-muted-foreground">
+                          {type.label} · {formatMinutes(task.durationMinutes)}
+                          {task.subjectName ? ` · ${task.subjectName}` : ''}
+                        </p>
+                      </div>
+                      <button onClick={() => void deleteTask(task)} disabled={busyTaskId === task.id} className="shrink-0 rounded-lg p-2 text-muted-foreground hover:bg-destructive/10 hover:text-destructive" aria-label={`Delete "${task.title}"`}>
+                        {busyTaskId === task.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
                       </button>
                     </div>
+                  );
+                })
+              )}
+            </motion.div>
+          </div>
+        </Card>
 
-                    <div className="flex-1 space-y-1.5">
-                      {dayTasks.length === 0 ? (
-                        <p className="rounded-lg border border-dashed border-border px-2 py-3 text-center text-[10px] text-muted-foreground/70">
-                          Nothing planned
-                        </p>
-                      ) : (
-                        dayTasks.map((task) => (
-                          <div
-                            key={task.id}
-                            className={cn(
-                              'group rounded-lg border px-2 py-1.5 transition-opacity',
-                              task.completed ? 'border-border bg-secondary/40 opacity-70' : TASK_TONE[task.taskType] ?? 'border-border bg-card'
-                            )}
-                          >
-                            <div className="flex items-start gap-1.5">
-                              <button
-                                onClick={() => void toggleTask(task)}
-                                disabled={busyTaskId === task.id}
-                                className={cn(
-                                  'mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors',
-                                  task.completed ? 'border-success bg-success text-success-foreground' : 'border-current bg-transparent hover:bg-current/10'
-                                )}
-                                aria-label={task.completed ? 'Mark incomplete' : 'Mark complete'}
-                              >
-                                {task.completed ? <Check className="h-3 w-3" /> : null}
-                              </button>
-                              <div className="min-w-0 flex-1">
-                                <p className={cn('text-[10.5px] font-medium leading-4', task.completed ? 'text-muted-foreground line-through' : 'text-foreground')}>
-                                  {task.title}
-                                </p>
-                                <p className="mt-0.5 text-[9px] text-muted-foreground">
-                                  {taskTypeLabel(task.taskType)} · {formatMinutes(task.durationMinutes)}
-                                </p>
-                              </div>
-                              <button
-                                onClick={() => void deleteTask(task)}
-                                disabled={busyTaskId === task.id}
-                                className="shrink-0 rounded p-0.5 text-muted-foreground opacity-0 transition-opacity hover:text-destructive group-hover:opacity-100"
-                                aria-label="Delete task"
-                              >
-                                <Trash2 className="h-3 w-3" />
-                              </button>
-                            </div>
-                          </div>
-                        ))
-                      )}
+        <Card className="p-4 sm:p-5">
+          <h2 className="flex items-center gap-2 font-display text-lg font-bold text-foreground">
+            <Sparkles className="h-4 w-4 text-brand dark:text-primary" /> What to study next
+          </h2>
+          <p className="mt-1 text-[12.5px] text-muted-foreground">Picked from your own attempts.</p>
+          {suggestions.length === 0 ? (
+            <div className="mt-4 rounded-2xl border border-dashed border-border px-3 py-6 text-center text-[12.5px] leading-5 text-muted-foreground">
+              Solve a few questions and suggestions will appear here.
+            </div>
+          ) : (
+            <ul className="stagger mt-4 space-y-3">
+              {suggestions.slice(0, 4).map((suggestion) => (
+                <li key={suggestion.id} className="rounded-2xl border border-border bg-surface/50 p-3.5">
+                  <p className="text-[13.5px] font-semibold text-foreground">{suggestion.title}</p>
+                  <p className="mt-1 text-[12px] leading-5 text-muted-foreground">{suggestion.reason}</p>
+                  <div className="mt-3 flex items-center justify-between gap-2">
+                    <span className="text-[11.5px] text-muted-foreground">{taskTypeLabel(suggestion.taskType)} · {formatMinutes(suggestion.durationMinutes)}</span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        onClick={() =>
+                          openAddTask({
+                            title: suggestion.title,
+                            subjectName: suggestion.subjectName ?? '',
+                            taskType: suggestion.taskType,
+                            durationMinutes: suggestion.durationMinutes
+                          })
+                        }
+                        className="rounded-lg border border-border px-2.5 py-1 text-[12px] font-semibold text-foreground hover:border-primary/60"
+                      >
+                        Plan it
+                      </button>
+                      <Link to={suggestionLink(suggestion)} className="rounded-lg bg-primary px-2.5 py-1 text-[12px] font-semibold text-primary-foreground hover:brightness-105">
+                        Start now
+                      </Link>
                     </div>
-                    {dayTasks.length > 0 ? (
-                      <p className="mt-1 text-right text-[9px] tabular-nums text-muted-foreground">{done}/{dayTasks.length} done</p>
-                    ) : null}
                   </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+      </div>
+
+      <Modal
+        open={goalOpen}
+        onClose={() => setGoalOpen(false)}
+        title="My study goal"
+        description="Used for your progress ring and suggestions."
+        size="lg"
+        footer={
+          <div className="flex justify-end gap-2">
+            <Button variant="outline" onClick={() => setGoalOpen(false)}>Cancel</Button>
+            <Button loading={savingPlan} onClick={() => void savePlan()} leftIcon={<Save className="h-4 w-4" />}>Save goal</Button>
+          </div>
+        }
+      >
+        <div className="space-y-5">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <Field label="Hours per week">
+              <Input type="number" min={1} max={80} value={weeklyHours} onChange={(e) => setWeeklyHours(Math.min(80, Math.max(1, Number(e.target.value) || 1)))} />
+            </Field>
+            <Field label="Target exam year">
+              <Select value={targetYear} onChange={(e) => setTargetYear(e.target.value)}>
+                <option value="">Not set</option>
+                {Array.from({ length: 8 }).map((_, i) => {
+                  const year = new Date().getFullYear() + i;
+                  return <option key={year} value={year}>{year}</option>;
+                })}
+              </Select>
+            </Field>
+          </div>
+
+          <div>
+            <p className="label">Usual session length</p>
+            <div className="flex flex-wrap gap-2">
+              {DAILY_CHOICES.map((minutes) => (
+                <button
+                  key={minutes}
+                  type="button"
+                  aria-pressed={dailyMinutes === minutes}
+                  onClick={() => setDailyMinutes(minutes)}
+                  className={cn('rounded-full border px-3.5 py-1.5 text-[13px] font-medium', dailyMinutes === minutes ? 'border-primary bg-primary text-primary-foreground' : 'border-border text-muted-foreground hover:text-foreground')}
+                >
+                  {formatMinutes(minutes)}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p className="label">Subjects to focus on ({preferredSubjects.length} selected)</p>
+            <div className="flex flex-wrap gap-2">
+              {(catalog?.subjects ?? []).length === 0 ? <p className="text-[13px] text-muted-foreground">Catalog unavailable.</p> : null}
+              {(catalog?.subjects ?? []).map((subject) => {
+                const active = preferredSubjects.includes(subject.subjectName);
+                return (
+                  <button
+                    key={subject.subjectCode}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => toggleSubject(subject.subjectName)}
+                    className={cn('inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] transition-colors', active ? 'border-primary bg-primary/15 text-foreground' : 'border-border text-muted-foreground hover:text-foreground')}
+                  >
+                    {active ? <Check className="h-3.5 w-3.5" /> : null}
+                    {subject.subjectName}
+                  </button>
                 );
               })}
             </div>
-          </CardBody>
-        </Card>
-
-        {/* Settings + suggestions */}
-        <div className="space-y-4">
-          <Card>
-            <CardHeader title="Plan settings" description="Used to shape suggestions and targets" icon={<Target className="h-4 w-4" />} />
-            <CardBody className="space-y-3 pt-3">
-              <Field label="Target exam year">
-                <Select value={targetYear} onChange={(e) => setTargetYear(e.target.value)}>
-                  <option value="">Not set</option>
-                  {Array.from({ length: 8 }).map((_, i) => {
-                    const year = new Date().getFullYear() + i;
-                    return <option key={year} value={year}>{year}</option>;
-                  })}
-                </Select>
-              </Field>
-              <div className="grid grid-cols-2 gap-2">
-                <Field label="Daily minutes">
-                  <Input
-                    type="number"
-                    min={10}
-                    max={720}
-                    value={dailyMinutes}
-                    onChange={(e) => setDailyMinutes(Math.min(720, Math.max(10, Number(e.target.value) || 10)))}
-                  />
-                </Field>
-                <Field label="Weekly hours">
-                  <Input
-                    type="number"
-                    min={1}
-                    max={80}
-                    value={weeklyHours}
-                    onChange={(e) => setWeeklyHours(Math.min(80, Math.max(1, Number(e.target.value) || 1)))}
-                  />
-                </Field>
-              </div>
-
-              <div>
-                <p className="label">Preferred subjects</p>
-                <div className="max-h-44 space-y-1 overflow-y-auto rounded-xl border border-border bg-surface/40 p-2">
-                  {(catalog?.subjects ?? []).length === 0 ? (
-                    <p className="px-1 py-2 text-[11px] text-muted-foreground">Catalog unavailable.</p>
-                  ) : (
-                    (catalog?.subjects ?? []).map((subject) => {
-                      const active = preferredSubjects.includes(subject.subjectName);
-                      return (
-                        <button
-                          key={subject.subjectCode}
-                          onClick={() => toggleSubject(subject.subjectName)}
-                          className={cn(
-                            'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[11.5px] transition-colors',
-                            active ? 'bg-primary/10 text-foreground' : 'text-muted-foreground hover:bg-secondary/60 hover:text-foreground'
-                          )}
-                        >
-                          <span
-                            className={cn(
-                              'flex h-4 w-4 shrink-0 items-center justify-center rounded border',
-                              active ? 'border-primary bg-primary text-primary-foreground' : 'border-border'
-                            )}
-                          >
-                            {active ? <Check className="h-3 w-3" /> : null}
-                          </span>
-                          <span className="truncate">{subject.subjectName}</span>
-                        </button>
-                      );
-                    })
-                  )}
-                </div>
-                <p className="mt-1 text-[10px] text-muted-foreground">{preferredSubjects.length} selected</p>
-              </div>
-
-              <Button className="w-full" loading={savingPlan} onClick={() => void savePlan()} leftIcon={<Save className="h-4 w-4" />}>
-                Save plan
-              </Button>
-              {!data.hasSavedPlan ? (
-                <p className="text-[10.5px] leading-4 text-muted-foreground">No saved plan yet — these are the defaults.</p>
-              ) : null}
-            </CardBody>
-          </Card>
-
-          <Card>
-            <CardHeader
-              title="Smart suggestions"
-              description="Built from your own attempt history"
-              icon={<Sparkles className="h-4 w-4" />}
-              action={<Badge tone="brand">{suggestions.length}</Badge>}
-            />
-            <CardBody className="pt-2">
-              {suggestions.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-border bg-surface/40 px-3 py-6 text-center">
-                  <p className="text-[12px] font-medium text-foreground">No suggestions right now</p>
-                  <p className="mt-1 text-[10.5px] leading-4 text-muted-foreground">
-                    Solve a few questions and save a plan to unlock personalised suggestions.
-                  </p>
-                </div>
-              ) : (
-                <div className="space-y-2">
-                  {suggestions.slice(0, 5).map((suggestion) => (
-                    <div key={suggestion.id} className="rounded-xl border border-border bg-surface/40 p-2.5">
-                      <p className="text-[12px] font-semibold text-foreground">{suggestion.title}</p>
-                      <p className="mt-0.5 text-[10.5px] leading-4 text-muted-foreground">{suggestion.reason}</p>
-                      <div className="mt-1.5 flex items-center justify-between gap-2">
-                        <span className="text-[9.5px] text-muted-foreground">
-                          {taskTypeLabel(suggestion.taskType)} · {formatMinutes(suggestion.durationMinutes)}
-                        </span>
-                        <div className="flex items-center gap-1">
-                          <button
-                            onClick={() =>
-                              openAddTask({
-                                title: suggestion.title,
-                                subjectName: suggestion.subjectName ?? '',
-                                taskType: suggestion.taskType,
-                                durationMinutes: suggestion.durationMinutes,
-                                scheduledDate: today
-                              })
-                            }
-                            className="rounded-md border border-border px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground hover:text-foreground"
-                          >
-                            Add
-                          </button>
-                          <a
-                            href={suggestionLink(suggestion)}
-                            className="rounded-md border border-primary/30 bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-brand dark:text-primary"
-                          >
-                            Start
-                          </a>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </CardBody>
-          </Card>
+          </div>
         </div>
-      </div>
-
-      <Card>
-        <CardHeader title="Today" description={`${todayTasks.length} task${todayTasks.length === 1 ? '' : 's'} scheduled for ${dayLabel(today)}`} icon={<Clock className="h-4 w-4" />} />
-        <CardBody className="pt-3">
-          {todayTasks.length === 0 ? (
-            <EmptyState
-              icon={<CalendarDays className="h-6 w-6" />}
-              title="Nothing planned for today"
-              description="Add a focused session, or pull one in from the suggestions above."
-              action={<Button size="sm" onClick={() => openAddTask()} leftIcon={<Plus className="h-4 w-4" />}>Add a task</Button>}
-            />
-          ) : (
-            <div className="space-y-2">
-              {todayTasks.map((task) => (
-                <div key={task.id} className="flex items-center gap-3 rounded-xl border border-border bg-surface/40 p-2.5">
-                  <button
-                    onClick={() => void toggleTask(task)}
-                    disabled={busyTaskId === task.id}
-                    className={cn(
-                      'flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border transition-colors',
-                      task.completed ? 'border-success bg-success text-success-foreground' : 'border-border hover:border-primary/50'
-                    )}
-                    aria-label={task.completed ? 'Mark incomplete' : 'Mark complete'}
-                  >
-                    {task.completed ? <Check className="h-4 w-4" /> : null}
-                  </button>
-                  <div className="min-w-0 flex-1">
-                    <p className={cn('text-[12.5px] font-medium', task.completed ? 'text-muted-foreground line-through' : 'text-foreground')}>{task.title}</p>
-                    <p className="text-[10.5px] text-muted-foreground">
-                      {taskTypeLabel(task.taskType)} · {formatMinutes(task.durationMinutes)}
-                      {task.subjectName ? ` · ${task.subjectName}` : ''}
-                    </p>
-                  </div>
-                  <button onClick={() => void deleteTask(task)} disabled={busyTaskId === task.id} className="rounded-lg p-1.5 text-muted-foreground hover:text-destructive" aria-label="Delete task">
-                    {busyTaskId === task.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}
-                  </button>
-                </div>
-              ))}
-            </div>
-          )}
-        </CardBody>
-      </Card>
+      </Modal>
 
       <Modal
         open={taskModalOpen}

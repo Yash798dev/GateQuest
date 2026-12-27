@@ -26,6 +26,7 @@ interface Config {
   // ---- Device and session policy ----
   deviceLimit: number;
   sessionIdleTimeoutMinutes: number;
+  sessionTakeoverIdleMinutes: number;
   requireRequestProof: boolean;
   deviceReplacementMaxPerDay: number;
   trialIpAlertThreshold: number;
@@ -70,7 +71,7 @@ const config: Config = {
   nodeEnv,
   databaseUrl: process.env.DATABASE_URL || '',
   jwtSecret: process.env.JWT_SECRET || 'change-this-secret',
-  jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
+  jwtExpiresIn: process.env.JWT_EXPIRES_IN || '24h',
   corsOrigin: process.env.CORS_ORIGIN || 'http://localhost:5173',
   rateLimitWindowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS || '900000', 10),
   rateLimitMaxRequests: parseInt(process.env.RATE_LIMIT_MAX_REQUESTS || '100', 10),
@@ -85,7 +86,10 @@ const config: Config = {
 
   // The database trigger hard-caps active devices at 2; the env value may only lower it.
   deviceLimit: int('DEVICE_LIMIT', 2, 1, 2),
-  sessionIdleTimeoutMinutes: int('SESSION_IDLE_TIMEOUT_MINUTES', 30, 1, 1440),
+  // How long a signed-in device may sit unused before it is signed out.
+  sessionIdleTimeoutMinutes: int('SESSION_IDLE_TIMEOUT_MINUTES', 1440, 1, 1440),
+  // How long it must sit unused before the account's OTHER registered device may sign in and take over.
+  sessionTakeoverIdleMinutes: int('SESSION_TAKEOVER_IDLE_MINUTES', 30, 1, 1440),
   // Every API request must carry a signature made by the device's non-extractable key (blocks copied tokens).
   requireRequestProof: process.env.REQUIRE_REQUEST_PROOF !== 'false',
   deviceReplacementMaxPerDay: int('DEVICE_REPLACEMENT_MAX_PER_DAY', 3, 1, 50),

@@ -157,6 +157,15 @@ describeDb('two devices, one active session', () => {
     expect((await laptop.get('/api/auth/me')).status).toBe(401); // stale laptop session is gone
   });
 
+  it('stays signed in while unused, until the 24 hour login period ends', async () => {
+    const { device } = await newStudent(EMAIL);
+    __testClock.advance(23 * 60 * 60_000);
+    expect((await device.get('/api/auth/me')).status).toBe(200);
+    __testClock.advance(61 * 60_000);
+    const res = await device.get('/api/auth/me');
+    expect(res.status).toBe(401);
+  });
+
   it('Scenario 4: a revoked session cannot reach premium APIs', async () => {
     const { device } = await newStudent(EMAIL);
     const oldToken = device.token!;

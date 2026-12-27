@@ -24,40 +24,42 @@ export const STATUS_LABEL: Record<QuestionStatus, string> = {
   answered_marked: 'Answered & Marked for Review'
 };
 
-const TILE_STYLE: Record<QuestionStatus, string> = {
-  answered: 'border-primary bg-primary text-primary-foreground',
-  not_answered: 'border-red-500 bg-red-600 text-white',
-  not_visited: 'border-border bg-secondary text-muted-foreground',
-  marked: 'border-white bg-white text-black',
-  answered_marked: 'border-white bg-primary text-primary-foreground'
+/**
+ * Exam colours: green answered, red not answered, yellow marked for review, grey not visited.
+ * The shapes follow the official GATE screen, so the states stay readable without colour.
+ */
+export const TILE_STYLE: Record<QuestionStatus, string> = {
+  answered: 'border-green-500 bg-green-600 text-white rounded-t-[14px] rounded-b-[4px]',
+  not_answered: 'border-red-500 bg-red-600 text-white rounded-b-[14px] rounded-t-[4px]',
+  not_visited: 'border-neutral-400/60 bg-neutral-200 text-neutral-800 dark:border-neutral-600 dark:bg-neutral-700 dark:text-neutral-100 rounded-[5px]',
+  marked: 'border-yellow-300 bg-yellow-400 text-black rounded-full',
+  answered_marked: 'border-yellow-300 bg-yellow-400 text-black rounded-full'
 };
 
 const LEGEND_ORDER: QuestionStatus[] = ['answered', 'not_answered', 'not_visited', 'marked', 'answered_marked'];
+
+/** Green tick badge that tells "answered and marked" apart from "marked". */
+export function AnsweredBadge({ className }: { className?: string }) {
+  return (
+    <span className={cn('absolute -bottom-0.5 -right-0.5 flex items-center justify-center rounded-full bg-green-600 text-white ring-1 ring-white', className)}>
+      <svg viewBox="0 0 12 12" className="h-full w-full p-px" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden>
+        <path d="M2.5 6.2 5 8.6 9.6 3.6" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
+  );
+}
 
 export function StatusSwatch({ status, size = 'sm' }: { status: QuestionStatus; size?: 'sm' | 'md' }) {
   return (
     <span
       className={cn(
         'relative inline-flex shrink-0 items-center justify-center border',
-        size === 'sm' ? 'h-3.5 w-3.5 rounded-[4px]' : 'h-5 w-5 rounded-md',
+        size === 'sm' ? 'h-4 w-4' : 'h-5 w-5',
         TILE_STYLE[status]
       )}
       aria-hidden
     >
-      {status === 'answered' ? (
-        <svg viewBox="0 0 12 12" className={cn('text-primary-foreground', size === 'sm' ? 'h-2.5 w-2.5' : 'h-3 w-3')} fill="none" stroke="currentColor" strokeWidth="2.2">
-          <path d="M2.5 6.2 5 8.6 9.6 3.6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      ) : null}
-      {status === 'marked' || status === 'answered_marked' ? (
-        <span
-          className={cn(
-            'absolute -right-1 -top-1 rounded-full ring-2',
-            status === 'marked' ? 'bg-black ring-white' : 'bg-white ring-primary',
-            size === 'sm' ? 'h-1.5 w-1.5' : 'h-2 w-2'
-          )}
-        />
-      ) : null}
+      {status === 'answered_marked' ? <AnsweredBadge className={size === 'sm' ? 'h-2 w-2' : 'h-2.5 w-2.5'} /> : null}
     </span>
   );
 }
@@ -175,12 +177,13 @@ export function QuestionPalette({
                       data-palette-index={index + 1}
                       data-status={status}
                       className={cn(
-                        'relative flex h-9 items-center justify-center rounded-md border text-[12px] font-bold tabular-nums transition-all hover:brightness-110',
+                        'relative flex h-9 items-center justify-center border text-[12px] font-bold tabular-nums transition-all hover:brightness-110',
                         TILE_STYLE[status],
-                        isCurrent && 'z-10 ring-2 ring-primary ring-offset-2 ring-offset-card'
+                        isCurrent && 'z-10 ring-2 ring-foreground ring-offset-2 ring-offset-card'
                       )}
                     >
                       {index + 1}
+                      {status === 'answered_marked' ? <AnsweredBadge className="h-3 w-3" /> : null}
                     </button>
                   );
                 })}

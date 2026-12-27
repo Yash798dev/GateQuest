@@ -145,7 +145,8 @@ export async function establishSession(tx: Tx, p: EstablishParams): Promise<Esta
   }
 
   // ---- 2. Single active session ---------------------------------------------------------------
-  const idleMs = config.sessionIdleTimeoutMinutes * 60 * 1000;
+  // An unused session stays signed in, but stops blocking the other registered device much sooner.
+  const idleMs = Math.min(config.sessionTakeoverIdleMinutes, config.sessionIdleTimeoutMinutes) * 60 * 1000;
   const current = await tx.userSession.findFirst({ where: { userId: p.userId, status: 'ACTIVE' }, include: { device: true } });
   if (current) {
     const expired = current.expiresAt <= at;

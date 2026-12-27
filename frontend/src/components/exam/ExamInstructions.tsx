@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { Modal } from '../ui/Modal';
 import { Button } from '../ui/Button';
+import { StatusSwatch } from './QuestionPalette';
 
 export interface ExamMeta {
   questions: number;
@@ -48,25 +49,6 @@ function SectionCard({
       </h3>
       <div className="mt-2 space-y-1.5 pl-8 text-[12.5px] leading-6 text-muted-foreground">{children}</div>
     </section>
-  );
-}
-
-type PaletteTone = 'answered' | 'not_answered' | 'not_visited' | 'marked' | 'answered_marked';
-
-function PaletteSwatch({ tone, shape }: { tone: PaletteTone; shape: 'rounded-sm' | 'rounded-full' }) {
-  const styles: Record<PaletteTone, string> = {
-    answered: 'border-primary bg-primary text-primary-foreground',
-    not_answered: 'border-red-500 bg-red-600 text-white',
-    not_visited: 'border-border bg-secondary text-muted-foreground',
-    marked: 'border-white bg-white text-black',
-    answered_marked: 'border-white bg-primary text-primary-foreground ring-2 ring-white/80'
-  };
-  return (
-    <span className={`relative inline-flex h-4 w-4 shrink-0 items-center justify-center border ${shape} ${styles[tone]}`}>
-      {(tone === 'marked' || tone === 'answered_marked') && (
-        <span className="absolute -right-1 -top-1 h-1.5 w-1.5 rounded-full bg-foreground ring-1 ring-card" />
-      )}
-    </span>
   );
 }
 
@@ -242,7 +224,7 @@ export function ExamInstructions({
                 { tone: 'answered_marked' as const, label: 'Answered & Marked for Review', note: 'Will be evaluated.' }
               ].map((item) => (
                 <div key={item.label} className="flex items-start gap-2">
-                  <span className="mt-1"><PaletteSwatch tone={item.tone} shape="rounded-sm" /></span>
+                  <span className="mt-1"><StatusSwatch status={item.tone} /></span>
                   <span>
                     <strong className="text-foreground">{item.label}:</strong> {item.note}
                   </span>
