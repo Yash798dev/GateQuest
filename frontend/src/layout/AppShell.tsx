@@ -1,24 +1,17 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   BarChart3,
-  BookOpen,
-  Bot,
-  CalendarDays,
   ChevronRight,
   Flame,
-  GraduationCap,
   HelpCircle,
   Home,
-  Crown,
-  Layers,
-  MonitorSmartphone,
   LogOut,
   Menu,
+  MessageSquareHeart,
   Moon,
   ShieldCheck,
-  StickyNote,
   Sun,
   Target,
   Timer,
@@ -27,179 +20,17 @@ import {
   X,
   Zap
 } from 'lucide-react';
-import { departmentLabel } from '../lib/departments';
 import { useAuthStore } from '../store/authStore';
 import { useThemeStore } from '../store/themeStore';
-import { getInitials, formatNumber } from '../lib/format';
+import { formatNumber } from '../lib/format';
 import { cn } from '../utils/cn';
 import { HelpGuide } from '../components/HelpGuide';
 import { PlanChip, PlanStatusCard } from '../components/premium/PremiumUI';
 import { useAccessStore } from '../store/accessStore';
+import { useMediaQuery } from '../hooks/useMediaQuery';
+import { Avatar, BrandMark, SidebarContent } from './Sidebar';
 
-interface NavItem {
-  to: string;
-  label: string;
-  icon: typeof Home;
-  end?: boolean;
-}
-
-const SECTIONS: Array<{ title: string; items: NavItem[] }> = [
-  {
-    title: 'Start here',
-    items: [
-      { to: '/app', label: 'Dashboard', icon: Home, end: true },
-      { to: '/app/subjects', label: 'Learn by subject', icon: Layers }
-    ]
-  },
-  {
-    title: 'Practice',
-    items: [
-      { to: '/app/practice', label: 'Practice sets', icon: Target },
-      { to: '/app/pyq', label: 'Previous year Qs', icon: BookOpen },
-      { to: '/app/mock-tests', label: 'Mock exams', icon: Timer }
-    ]
-  },
-  {
-    title: 'Track & review',
-    items: [
-      { to: '/app/analytics', label: 'Analytics', icon: BarChart3 },
-      { to: '/app/library', label: 'Notes & mistakes', icon: StickyNote },
-      { to: '/app/planner', label: 'Study planner', icon: CalendarDays }
-    ]
-  },
-  {
-    title: 'Account',
-    items: [
-      { to: '/app/premium', label: 'Premium', icon: Crown },
-      { to: '/app/devices', label: 'My devices', icon: MonitorSmartphone }
-    ]
-  },
-  {
-    title: 'Community',
-    items: [
-      { to: '/app/achievements', label: 'Achievements', icon: Trophy },
-      { to: '/app/leaderboard', label: 'Leaderboard', icon: GraduationCap },
-      { to: '/app/tutor', label: 'AI Tutor', icon: Bot }
-    ]
-  }
-];
-
-function BrandMark({ compact }: { compact?: boolean }) {
-  const department = useAuthStore((s) => s.user?.targetDepartment);
-  return (
-    <Link to="/app" className="flex items-center gap-2.5">
-      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-[0_8px_24px_-10px_hsl(var(--primary)/0.9)]">
-        <Zap className="h-5 w-5" strokeWidth={2.4} />
-      </span>
-      {!compact ? (
-        <span className="leading-none">
-          <span className="block font-display text-[15px] font-extrabold tracking-tight text-foreground">GATE QUEST</span>
-          <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
-            {departmentLabel(department)} · Level up
-          </span>
-        </span>
-      ) : null}
-    </Link>
-  );
-}
-
-function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
-  const user = useAuthStore((s) => s.user);
-  const logout = useAuthStore((s) => s.logout);
-  const navigate = useNavigate();
-
-  const handleLogout = () => {
-    logout();
-    navigate('/login', { replace: true });
-  };
-
-  return (
-    <div className="flex h-full flex-col">
-      <div className="flex h-16 items-center px-4">
-        <BrandMark />
-      </div>
-
-      <nav className="min-h-0 flex-1 space-y-4 overflow-y-auto px-3 pb-4">
-        {SECTIONS.map((section) => (
-          <div key={section.title}>
-            <p className="mb-1 px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground/70">
-              {section.title}
-            </p>
-            <div className="space-y-0.5">
-              {section.items.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.end}
-                  onClick={onNavigate}
-                  className={({ isActive }) => cn('nav-link', isActive && 'nav-link-active')}
-                >
-                  <item.icon className="h-[17px] w-[17px] shrink-0" />
-                  <span className="truncate">{item.label}</span>
-                </NavLink>
-              ))}
-            </div>
-          </div>
-        ))}
-
-        {user?.isAdmin ? (
-          <div>
-            <p className="mb-1 px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground/70">Admin</p>
-            <NavLink
-              to="/app/admin"
-              onClick={onNavigate}
-              className={({ isActive }) => cn('nav-link', isActive && 'nav-link-active')}
-            >
-              <ShieldCheck className="h-[17px] w-[17px] shrink-0" />
-              <span className="truncate">Admin Console</span>
-            </NavLink>
-          </div>
-        ) : null}
-      </nav>
-
-      <div className="border-t border-border p-3">
-        <div className="flex items-center gap-2">
-          <Link
-            to="/app/profile"
-            onClick={onNavigate}
-            className="flex min-w-0 flex-1 items-center gap-2.5 rounded-xl px-2 py-2 transition-colors hover:bg-secondary/70"
-          >
-            <Avatar user={user} />
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-xs font-semibold text-foreground">{user?.displayName ?? 'Student'}</span>
-              <span className="block truncate text-[11px] text-muted-foreground">{user?.email}</span>
-            </span>
-          </Link>
-          <button
-            onClick={handleLogout}
-            className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-            aria-label="Log out"
-            title="Log out"
-          >
-            <LogOut className="h-4 w-4" />
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Avatar({ user, size = 'md' }: { user: { displayName?: string; fullName?: string; avatarUrl?: string | null } | null; size?: 'sm' | 'md' }) {
-  const dimension = size === 'sm' ? 'h-8 w-8 text-[11px]' : 'h-9 w-9 text-xs';
-  if (user?.avatarUrl) {
-    return <img src={user.avatarUrl} alt="" className={cn('shrink-0 rounded-full object-cover', dimension)} />;
-  }
-  return (
-    <span
-      className={cn(
-        'flex shrink-0 items-center justify-center rounded-full bg-primary/15 font-bold text-brand dark:text-primary',
-        dimension
-      )}
-    >
-      {getInitials(user?.displayName ?? user?.fullName)}
-    </span>
-  );
-}
+const SIDEBAR_KEY = 'gq-sidebar';
 
 function Topbar({ onMenu, onHelp }: { onMenu: () => void; onHelp: () => void }) {
   const user = useAuthStore((s) => s.user);
@@ -224,16 +55,16 @@ function Topbar({ onMenu, onHelp }: { onMenu: () => void; onHelp: () => void }) 
     <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-border bg-background/85 px-3 backdrop-blur-xl sm:gap-3 sm:px-5">
       <button
         onClick={onMenu}
-        className="rounded-lg p-2 text-muted-foreground hover:bg-secondary hover:text-foreground lg:hidden"
+        className="rounded-lg p-2 text-muted-foreground hover:bg-secondary hover:text-foreground md:hidden"
         aria-label="Open navigation menu"
       >
         <Menu className="h-5 w-5" />
       </button>
 
-      <div className="lg:hidden">
+      <div className="md:hidden">
         <BrandMark compact />
       </div>
-      <h2 className="hidden truncate font-display text-sm font-semibold text-muted-foreground lg:block">{pageTitle}</h2>
+      <h2 className="hidden truncate font-display text-base font-bold text-foreground md:block">{pageTitle}</h2>
 
       <div className="ml-auto flex min-w-0 items-center gap-1 sm:gap-2">
         <PlanChip />
@@ -319,6 +150,13 @@ function Topbar({ onMenu, onHelp }: { onMenu: () => void; onHelp: () => void }) 
                         <ShieldCheck className="h-4 w-4 text-muted-foreground" /> Admin console
                       </Link>
                     ) : null}
+                    <Link
+                      to="/app/feedback"
+                      className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-[13px] text-foreground hover:bg-secondary"
+                      role="menuitem"
+                    >
+                      <MessageSquareHeart className="h-4 w-4 text-muted-foreground" /> Send feedback
+                    </Link>
                     <button
                       onClick={() => {
                         logout();
@@ -348,7 +186,7 @@ function MobileNav({ onMenu }: { onMenu: () => void }) {
     { to: '/app/analytics', label: 'Stats', icon: BarChart3 }
   ];
   return (
-    <nav className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 backdrop-blur-xl lg:hidden">
+    <nav className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 backdrop-blur-xl md:hidden">
       <div className="flex items-stretch">
         {items.map((item) => (
           <NavLink
@@ -428,6 +266,38 @@ export function AppShell() {
   const location = useLocation();
   const refreshAccess = useAccessStore((s) => s.refresh);
 
+  // Desktop remembers the user's choice. Tablets always show the icon rail and open the full menu as an overlay.
+  const desktop = useMediaQuery('(min-width: 1024px)');
+  const [preferCollapsed, setPreferCollapsed] = useState(() => {
+    try { return localStorage.getItem(SIDEBAR_KEY) === 'collapsed'; } catch { return false; }
+  });
+  const collapsed = !desktop || preferCollapsed;
+  const toggleSidebar = useCallback(() => {
+    if (!desktop) {
+      setDrawerOpen((v) => !v);
+      return;
+    }
+    setPreferCollapsed((value) => {
+      try { localStorage.setItem(SIDEBAR_KEY, value ? 'expanded' : 'collapsed'); } catch { /* ignore */ }
+      return !value;
+    });
+  }, [desktop]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'b') {
+        e.preventDefault();
+        toggleSidebar();
+      } else if (e.key === 'Escape') {
+        setDrawerOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [toggleSidebar]);
+
   // Load the plan/entitlement once, then every 4 minutes while the tab is visible. The same authenticated
   // call doubles as the session heartbeat, so an open tab is never mistaken for an abandoned device.
   useEffect(() => {
@@ -461,7 +331,7 @@ export function AppShell() {
   }, [title]);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="app-ambient min-h-screen bg-background">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
@@ -469,8 +339,14 @@ export function AppShell() {
         Skip to content
       </a>
 
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[248px] border-r border-border bg-card/60 lg:block">
-        <SidebarContent />
+      <aside
+        className={cn(
+          'fixed inset-y-0 left-0 z-40 hidden border-r border-border bg-card/70 backdrop-blur-xl transition-[width] duration-300 ease-out md:block',
+          collapsed ? 'w-[72px]' : 'w-[248px]'
+        )}
+        data-testid="sidebar"
+      >
+        <SidebarContent collapsed={collapsed} onToggle={toggleSidebar} indicatorId="nav-indicator-rail" />
       </aside>
 
       <AnimatePresence>
@@ -487,8 +363,8 @@ export function AppShell() {
               initial={{ x: -280 }}
               animate={{ x: 0 }}
               exit={{ x: -280 }}
-              transition={{ type: 'tween', duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute inset-y-0 left-0 w-[270px] border-r border-border bg-card"
+              transition={{ type: 'tween', duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              className="absolute inset-y-0 left-0 w-[270px] max-w-[85vw] border-r border-border bg-card"
             >
               <button
                 onClick={() => setDrawerOpen(false)}
@@ -497,17 +373,30 @@ export function AppShell() {
               >
                 <X className="h-4 w-4" />
               </button>
-              <SidebarContent onNavigate={() => setDrawerOpen(false)} />
+              <SidebarContent onNavigate={() => setDrawerOpen(false)} indicatorId="nav-indicator-drawer" />
             </motion.div>
           </div>
         ) : null}
       </AnimatePresence>
 
-      <div className="lg:pl-[248px]">
+      <div
+        className={cn(
+          'relative transition-[padding] duration-300 ease-out md:pl-[72px]',
+          collapsed ? 'lg:pl-[72px]' : 'lg:pl-[248px]'
+        )}
+      >
         <Topbar onMenu={() => setDrawerOpen(true)} onHelp={() => setHelpOpen(true)} />
-        <main id="main" className="mx-auto w-full max-w-[1360px] px-3 pb-24 pt-5 sm:px-5 sm:pb-10 lg:px-7 lg:pt-6">
-          {location.pathname === '/app' ? <><WelcomeTour /><PlanStatusCard /></> : null}
-          <Outlet />
+        <main id="main" className="mx-auto w-full max-w-[1360px] px-3 pb-24 pt-5 sm:px-5 md:pb-10 lg:px-7 lg:pt-6">
+          {/* Framer (not CSS) so no transform is left behind to trap fixed or sticky children. */}
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {location.pathname === '/app' ? <><WelcomeTour /><PlanStatusCard /></> : null}
+            <Outlet />
+          </motion.div>
         </main>
       </div>
 

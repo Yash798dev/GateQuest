@@ -28,7 +28,7 @@ export function StatCard({
   } as const;
 
   return (
-    <div className={cn('card relative overflow-hidden p-4 sm:p-5', className)}>
+    <div className={cn('card card-hover group relative overflow-hidden p-4 sm:p-5', className)}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{label}</p>
@@ -36,7 +36,7 @@ export function StatCard({
           {hint ? <p className="mt-1 text-xs leading-5 text-muted-foreground">{hint}</p> : null}
         </div>
         {icon ? (
-          <span className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-xl', tones[tone])}>{icon}</span>
+          <span className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110', tones[tone])}>{icon}</span>
         ) : null}
       </div>
       {trend ? <div className="mt-3">{trend}</div> : null}

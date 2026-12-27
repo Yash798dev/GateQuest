@@ -37,6 +37,8 @@ import { Tabs } from '../components/ui/Tabs';
 import { EmptyState, ErrorState, PageSkeleton } from '../components/ui/Feedback';
 import { MathText } from '../components/MathText';
 import { PracticeSession } from './practice/PracticeSession';
+import { PyqQuestion } from './pyq/PyqQuestion';
+import { useQuestionPatches } from './pyq/questionSet';
 import { toast } from '../store/toastStore';
 import { cn } from '../utils/cn';
 
@@ -56,6 +58,11 @@ interface TileItem {
   revised?: boolean;
 }
 
+/** Order of the tiles, and therefore of Next / Previous. */
+function byOldest(a: Question, b: Question): number {
+  return (a.session?.paper?.exam?.year ?? 0) - (b.session?.paper?.exam?.year ?? 0) || a.questionNumber - b.questionNumber;
+}
+
 /** MetPYQ-style grid of "2004 Q.31" tiles; each opens the exam-style question page. */
 function TilePanel({
   title,
@@ -65,7 +72,8 @@ function TilePanel({
   emptyText,
   onPractise,
   practising,
-  filters
+  filters,
+  hrefFor
 }: {
   title: string;
   subtitle: string;
@@ -75,12 +83,9 @@ function TilePanel({
   onPractise: () => void;
   practising: boolean;
   filters?: React.ReactNode;
+  hrefFor: (questionId: string) => string;
 }) {
-  const sorted = [...items].sort(
-    (a, b) =>
-      (a.question.session?.paper?.exam?.year ?? 0) - (b.question.session?.paper?.exam?.year ?? 0) ||
-      a.question.questionNumber - b.question.questionNumber
-  );
+  const sorted = [...items].sort((a, b) => byOldest(a.question, b.question));
   return (
     <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
       <h2 className="font-display text-xl font-bold">{title}</h2>
@@ -96,14 +101,14 @@ function TilePanel({
         />
       ) : (
         <>
-          <div className="mt-4 grid grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8">
+          <div className="stagger mt-4 grid grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8">
             {sorted.map((item) => {
               const q = item.question;
               const year = q.session?.paper?.exam?.year;
               return (
                 <Link
                   key={item.id}
-                  to={`/app/pyq?questionId=${item.id}`}
+                  to={hrefFor(item.id)}
                   title={[q.subject?.subjectName, q.topic?.topicName, item.note].filter(Boolean).join(' · ')}
                   className={cn(
                     'relative rounded-xl border bg-surface/50 px-3 py-2.5 transition-all hover:-translate-y-0.5 hover:border-primary/60 hover:bg-secondary/60',
@@ -164,8 +169,12 @@ export default function Library() {
   const [error, setError] = useState<string | null>(null);
 
   const [collectionFilter, setCollectionFilter] = useState('all');
-  const [mistakeFilter, setMistakeFilter] = useState<MistakeFilter>('all');
-
+  const [mistakeFilter, setMistakeFilter] = useState<MistakeFilter>(() => {
+    const status = params.get('status');
+    return status === 'needs' || status === 'revised' ? status : 'all';
+  });
+  const questionId = params.get('questionId');
+  const { apply, onPatch } = useQuestionPatches();
 
   const [noteDraft, setNoteDraft] = useState<NoteDraft | null>(null);
   const [savingNote, setSavingNote] = useState(false);
@@ -227,9 +236,17 @@ export default function Library() {
     }
   }, []);
 
+  // Reload on returning from a question, so removed bookmarks and revised mistakes show up.
+  const viewingQuestion = Boolean(questionId);
   useEffect(() => {
-    void load();
-  }, [load]);
+    if (!viewingQuestion) void load();
+  }, [load, viewingQuestion]);
+
+  // Opened straight on a question (refresh or shared link): the list is still needed for Next / Previous.
+  useEffect(() => {
+    if (params.get('questionId')) void load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     const next = new URLSearchParams(params);
@@ -237,9 +254,11 @@ export default function Library() {
     else next.set('tab', tab);
     if (subjectFilter) next.set('subject', subjectFilter);
     else next.delete('subject');
+    if (mistakeFilter === 'all') next.delete('status');
+    else next.set('status', mistakeFilter);
     setParams(next, { replace: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tab, subjectFilter]);
+  }, [tab, subjectFilter, mistakeFilter]);
 
   const subjectByCode = useMemo(() => {
     const map = new Map<string, string>();
@@ -396,6 +415,38 @@ export default function Library() {
     );
   }
 
+  const hrefFor = (id: string) => {
+    const next = new URLSearchParams(params);
+    next.set('questionId', id);
+    return `/app/library?${next.toString()}`;
+  };
+
+  // A question opened from here stays here, so Next / Previous walk the mistake book or bookmarks.
+  if (questionId) {
+    const mistakeMode = tab === 'mistakes';
+    const back = new URLSearchParams(params);
+    back.delete('questionId');
+    const backHref = back.toString() ? `/app/library?${back.toString()}` : '/app/library';
+    const source = mistakeMode ? filteredMistakes : filteredBookmarks;
+    return (
+      <PyqQuestion
+        key={questionId}
+        questionId={questionId}
+        set={{
+          title: mistakeMode ? 'Mistake book' : 'Bookmarks',
+          crumbs: [
+            { label: 'Notes & mistakes', to: '/app/library' },
+            { label: mistakeMode ? 'Mistake book' : 'Bookmarks', to: backHref }
+          ],
+          backHref,
+          items: loading ? null : apply(source.map((item) => item.question).sort(byOldest)),
+          hrefFor,
+          onPatch
+        }}
+      />
+    );
+  }
+
   if (loading) return <PageSkeleton />;
 
   if (error) {
@@ -493,6 +544,7 @@ export default function Library() {
               ? 'Tap Bookmark on any previous-year question to keep it here.'
               : 'Try another collection, subject or search term.'
           }
+          hrefFor={hrefFor}
           onPractise={() => void practise('bookmarked')}
           practising={starting === 'bookmarked'}
         />
@@ -575,6 +627,7 @@ export default function Library() {
               ? 'Questions you answer wrongly are added here automatically. You can also tap “Add to mistake book” on any question.'
               : 'Try another status, subject or search term.'
           }
+          hrefFor={hrefFor}
           onPractise={() => void practise('incorrect')}
           practising={starting === 'incorrect'}
           filters={

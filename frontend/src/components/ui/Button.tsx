@@ -15,10 +15,10 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANTS: Record<Variant, string> = {
   primary:
-    'bg-primary text-primary-foreground font-semibold hover:brightness-105 active:brightness-95 shadow-[0_6px_20px_-8px_hsl(var(--primary)/0.7)]',
+    'btn-shine bg-primary text-primary-foreground font-semibold hover:-translate-y-0.5 hover:brightness-105 active:brightness-95 shadow-[0_6px_20px_-8px_hsl(var(--primary)/0.7)]',
   secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
   ghost: 'bg-transparent text-foreground hover:bg-secondary/70',
-  outline: 'border border-border bg-transparent text-foreground hover:bg-secondary/60',
+  outline: 'border border-border bg-transparent text-foreground hover:border-primary/50 hover:bg-secondary/60',
   danger: 'bg-destructive text-destructive-foreground hover:brightness-110',
   success: 'bg-success text-success-foreground hover:brightness-110',
   subtle: 'bg-primary/12 text-brand hover:bg-primary/20 dark:text-primary'
@@ -39,7 +39,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     <button
       ref={ref}
       className={cn(
-        'inline-flex select-none items-center justify-center whitespace-nowrap font-medium transition-all duration-150 disabled:pointer-events-none disabled:opacity-50',
+        'inline-flex select-none items-center justify-center whitespace-nowrap font-medium transition-all duration-200 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50',
         VARIANTS[variant],
         SIZES[size],
         className

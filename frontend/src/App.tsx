@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
+import { MotionConfig } from 'framer-motion';
 import { useAuthStore } from './store/authStore';
 import { AppShell } from './layout/AppShell';
 import { Toaster } from './components/ui/Toaster';
@@ -29,6 +30,7 @@ import Premium from './pages/Premium';
 import Devices from './pages/Devices';
 import DeviceReplacement from './pages/auth/DeviceReplacement';
 import NotFound from './pages/NotFound';
+import Feedback from './pages/Feedback';
 
 function ScrollToTop() {
   const location = useLocation();
@@ -84,6 +86,7 @@ function PublicOnly({ children }: { children: ReactNode }) {
 
 export default function App() {
   return (
+    <MotionConfig reducedMotion="user">
     <BrowserRouter>
       <ScrollToTop />
       <Routes>
@@ -118,6 +121,7 @@ export default function App() {
           <Route path="profile" element={<Profile />} />
           <Route path="premium" element={<Premium />} />
           <Route path="devices" element={<Devices />} />
+          <Route path="feedback" element={<Feedback />} />
           <Route
             path="admin"
             element={
@@ -141,5 +145,6 @@ export default function App() {
       </Routes>
       <Toaster />
     </BrowserRouter>
+    </MotionConfig>
   );
 }

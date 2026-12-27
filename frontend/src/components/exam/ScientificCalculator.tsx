@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
-import { GripHorizontal, X } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from 'react';
+import { GripHorizontal, RotateCcw, X } from 'lucide-react';
 import { CalcError, deleteLastToken, evaluateExpression, formatCalcNumber, type AngleMode } from '../../utils/calc';
 import { cn } from '../../utils/cn';
 
@@ -86,11 +86,13 @@ export function ScientificCalculator({ open, onClose }: { open: boolean; onClose
   const [memory, setMemory] = useState(0);
   const [justEvaluated, setJustEvaluated] = useState(false);
 
-  // ---- Dragging: the header is the handle. `pos === null` means the default bottom-right dock. ----
+  // ---- Moving: drag any part that is not a button, or double-click to pick it up and click to drop it.
+  // `pos === null` means the default bottom-right dock. ----
   const panelRef = useRef<HTMLDivElement>(null);
   const dragOffset = useRef<{ dx: number; dy: number } | null>(null);
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
   const [dragging, setDragging] = useState(false);
+  const [following, setFollowing] = useState(false);
 
   /** Keeps the whole panel inside the visible window. */
   const clampToViewport = useCallback((x: number, y: number) => {
@@ -104,7 +106,14 @@ export function ScientificCalculator({ open, onClose }: { open: boolean; onClose
   }, []);
 
   const onDragStart = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if ((event.target as HTMLElement).closest('button')) return; // mode / close buttons keep working
+    if ((event.target as HTMLElement).closest('button')) return; // keys keep working
+    if (following) {
+      // This click drops a picked-up calculator.
+      setFollowing(false);
+      dragOffset.current = null;
+      return;
+    }
+    if (event.button !== 0) return;
     const rect = panelRef.current?.getBoundingClientRect();
     if (!rect) return;
     dragOffset.current = { dx: event.clientX - rect.left, dy: event.clientY - rect.top };
@@ -114,15 +123,36 @@ export function ScientificCalculator({ open, onClose }: { open: boolean; onClose
   };
   const onDragMove = (event: ReactPointerEvent<HTMLDivElement>) => {
     const offset = dragOffset.current;
-    if (!offset) return;
+    if (!offset || following) return;
     setPos(clampToViewport(event.clientX - offset.dx, event.clientY - offset.dy));
   };
   const onDragEnd = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (!dragOffset.current) return;
+    if (!dragOffset.current || following) return;
     dragOffset.current = null;
     setDragging(false);
     if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
   };
+
+  const pickUp = (event: ReactMouseEvent<HTMLDivElement>) => {
+    if ((event.target as HTMLElement).closest('button')) return;
+    // Touch screens have no hovering pointer to follow: they drag instead.
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+    const rect = panelRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    dragOffset.current = { dx: event.clientX - rect.left, dy: event.clientY - rect.top };
+    setPos({ x: rect.left, y: rect.top });
+    setFollowing(true);
+  };
+
+  useEffect(() => {
+    if (!following) return;
+    const onMove = (event: PointerEvent) => {
+      const offset = dragOffset.current;
+      if (offset) setPos(clampToViewport(event.clientX - offset.dx, event.clientY - offset.dy));
+    };
+    window.addEventListener('pointermove', onMove);
+    return () => window.removeEventListener('pointermove', onMove);
+  }, [following, clampToViewport]);
 
   // Keep it on screen when the window is resized or the phone is rotated.
   useEffect(() => {
@@ -134,6 +164,9 @@ export function ScientificCalculator({ open, onClose }: { open: boolean; onClose
 
   // Fresh calculator each time it is opened.
   useEffect(() => {
+    setFollowing(false);
+    setDragging(false);
+    dragOffset.current = null;
     if (open) {
       setExpr('');
       setResult(null);
@@ -167,6 +200,11 @@ export function ScientificCalculator({ open, onClose }: { open: boolean; onClose
       };
       if (k === 'Escape') {
         stop();
+        if (following) {
+          setFollowing(false);
+          dragOffset.current = null;
+          return;
+        }
         onClose();
         return;
       }
@@ -234,7 +272,7 @@ export function ScientificCalculator({ open, onClose }: { open: boolean; onClose
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, onClose, expr, mode, justEvaluated, result, memory]);
+  }, [open, onClose, expr, mode, justEvaluated, result, memory, following]);
 
   const press = (kind: KeyKind, token = '') => {
     if (kind === 'clear') {
@@ -343,24 +381,22 @@ export function ScientificCalculator({ open, onClose }: { open: boolean; onClose
       style={pos ? { left: pos.x, top: pos.y, right: 'auto', bottom: 'auto' } : undefined}
       className={cn(
         'fixed bottom-4 right-4 z-[75] w-[min(94vw,340px)] select-none overflow-hidden rounded-2xl border border-neutral-700 bg-neutral-950 text-neutral-100 shadow-2xl shadow-black/70 sm:bottom-20',
-        dragging && 'ring-2 ring-[#FFE45C]/60'
+        dragging ? 'cursor-grabbing' : following ? 'cursor-move' : 'cursor-grab',
+        (dragging || following) && 'ring-2 ring-[#FFE45C]/70'
       )}
+      onPointerDown={onDragStart}
+      onPointerMove={onDragMove}
+      onPointerUp={onDragEnd}
+      onPointerCancel={onDragEnd}
+      onDoubleClick={pickUp}
       role="dialog"
       aria-label="Scientific calculator"
       data-testid="scientific-calculator"
     >
-      {/* Header strip: drag here to move the calculator, double-click to put it back */}
+      {/* Header strip. Dragging works anywhere outside the buttons. */}
       <div
-        className={cn(
-          'flex touch-none items-center justify-between border-b border-neutral-800 bg-neutral-900 px-3 py-2',
-          dragging ? 'cursor-grabbing' : 'cursor-grab'
-        )}
-        onPointerDown={onDragStart}
-        onPointerMove={onDragMove}
-        onPointerUp={onDragEnd}
-        onPointerCancel={onDragEnd}
-        onDoubleClick={() => setPos(null)}
-        title="Drag to move · double-click to reset position"
+        className="flex touch-none items-center justify-between border-b border-neutral-800 bg-neutral-900 px-3 py-2"
+        title="Drag to move · double-click to pick up, click to drop"
         data-testid="calculator-drag-handle"
       >
         <div className="flex items-center gap-2">
@@ -377,6 +413,17 @@ export function ScientificCalculator({ open, onClose }: { open: boolean; onClose
           >
             {mode}
           </button>
+          {pos ? (
+            <button
+              type="button"
+              onClick={() => { setFollowing(false); dragOffset.current = null; setPos(null); }}
+              className="rounded-md p-1 text-neutral-400 hover:bg-neutral-800 hover:text-white"
+              aria-label="Put the calculator back"
+              title="Put back in the corner"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+            </button>
+          ) : null}
           <button
             type="button"
             onClick={onClose}
@@ -389,7 +436,7 @@ export function ScientificCalculator({ open, onClose }: { open: boolean; onClose
       </div>
 
       {/* LCD */}
-      <div className="mx-3 mt-3 rounded-lg border-2 border-neutral-600 bg-[#e8e6da] px-3 py-2 font-mono text-neutral-900 shadow-inner">
+      <div className="mx-3 mt-3 touch-none rounded-lg border-2 border-neutral-600 bg-[#e8e6da] px-3 py-2 font-mono text-neutral-900 shadow-inner">
         <div className="flex items-center justify-between text-[9px] font-bold tracking-wider text-neutral-600">
           <span>{mode}</span>
           <span>{memory !== 0 ? 'M' : ''}</span>
@@ -429,7 +476,7 @@ export function ScientificCalculator({ open, onClose }: { open: boolean; onClose
         ))}
       </div>
       <p className="border-t border-neutral-800 px-3 py-1.5 text-center text-[9.5px] text-neutral-500">
-        You can also type with your keyboard · Enter = · Backspace deletes · Esc closes
+        {following ? 'Move the mouse, then click to drop' : 'Drag or double-click to move · type with your keyboard · Esc closes'}
       </p>
     </div>
   );

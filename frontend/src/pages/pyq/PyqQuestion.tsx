@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, Eye, Flag, ListChecks, MessageCircleQuestion, RotateCcw, Send } from 'lucide-react';
 import { api, buildQuery, getErrorMessage } from '../../lib/api';
@@ -21,7 +21,8 @@ import { isAnswerEmpty, normalizeAnswer, type AnswerValue } from '../../componen
 import { cn } from '../../utils/cn';
 import { motion } from 'framer-motion';
 import { pickQuote, RIGHT_QUOTES, WRONG_QUOTES } from './quotes';
-import { aimSeconds, countStatuses, mmss, negativeLabel, questionStatus, sortQuestions, STATUS_STYLE } from './shared';
+import { countStatuses, negativeLabel, questionStatus, sortQuestions, STATUS_STYLE } from './shared';
+import { EMPTY_STATE, type QuestionSet } from './questionSet';
 
 type Reveal = {
   correctAnswers: string[];
@@ -38,30 +39,31 @@ type Reveal = {
   graded: boolean;
 };
 
-const EMPTY_STATE: QuestionUserState = {
-  attempted: false, attempts: 0, correctAttempts: 0, lastIsCorrect: null, lastAttemptAt: null,
-  bookmarked: false, bookmarkCollection: null, bookmarkedAt: null, bookmarkNote: null,
-  inMistakeBook: false, mistakeWrongCount: null, mistakeRevisedAt: null, lastSkipped: false
-};
-
-export function PyqQuestion({ questionId }: { questionId: string }) {
+export function PyqQuestion({ questionId, set }: { questionId: string; set?: QuestionSet }) {
   const navigate = useNavigate();
   const fetchMe = useAuthStore((s) => s.fetchMe);
   const [detail, setDetail] = useState<QuestionDetailResponse | null>(null);
-  const [list, setList] = useState<Question[]>([]);
+  const [paperList, setList] = useState<Question[]>([]);
+  const list = set ? set.items ?? [] : paperList;
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   const [answer, setAnswer] = useState<AnswerValue>(null);
   const [reveal, setReveal] = useState<Reveal | null>(null);
   const [busy, setBusy] = useState<null | 'check' | 'show' | 'bookmark' | 'mistake'>(null);
-  const [seconds, setSeconds] = useState(0);
+  // Time spent is still recorded for analytics; it is just not shown.
   const started = useRef(Date.now());
 
+  const onSetPatch = set?.onPatch;
   const patchState = useCallback((id: string, patch: Partial<QuestionUserState>) => {
+    onSetPatch?.(id, patch);
     setList((prev) => prev.map((q) => (q.id === id ? { ...q, userState: { ...(q.userState ?? EMPTY_STATE), ...patch } } : q)));
     setDetail((prev) => (prev && prev.id === id ? { ...prev, userState: { ...(prev.userState ?? EMPTY_STATE), ...patch } } : prev));
-  }, []);
+  }, [onSetPatch]);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [questionId]);
 
   // Load question detail
   useEffect(() => {
@@ -71,7 +73,6 @@ export function PyqQuestion({ questionId }: { questionId: string }) {
     setAnswer(null);
     setReveal(null);
     started.current = Date.now();
-    setSeconds(0);
     api
       .get<QuestionDetailResponse>(`/questions/${questionId}`)
       .then((d) => !cancelled && setDetail(d))
@@ -87,7 +88,7 @@ export function PyqQuestion({ questionId }: { questionId: string }) {
     ? `${detail.session?.paper?.exam?.year}|${detail.session?.paper?.paperCode}|${detail.session?.sessionNumber}`
     : '';
   useEffect(() => {
-    if (!detail) return;
+    if (!detail || set) return;
     const year = detail.session?.paper?.exam?.year;
     if (!year) return;
     let cancelled = false;
@@ -109,11 +110,6 @@ export function PyqQuestion({ questionId }: { questionId: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paperKey]);
 
-  useEffect(() => {
-    const t = window.setInterval(() => setSeconds(Math.floor((Date.now() - started.current) / 1000)), 1000);
-    return () => window.clearInterval(t);
-  }, []);
-
   const year = detail?.session?.paper?.exam?.year;
   const index = list.findIndex((q) => q.id === questionId);
   const prev = index > 0 ? list[index - 1] : null;
@@ -122,7 +118,10 @@ export function PyqQuestion({ questionId }: { questionId: string }) {
   const state = detail?.userState ?? EMPTY_STATE;
   const locked = Boolean(reveal);
 
-  const go = (q: Question | null) => q && navigate(`/app/pyq?questionId=${q.id}`);
+  const hrefFor = (id: string) => (set ? set.hrefFor(id) : `/app/pyq?questionId=${id}`);
+  const go = (q: Question | null) => q && navigate(hrefFor(q.id));
+  // In a topic or mistake list question numbers repeat across years, so buttons are labelled by year too.
+  const shortName = (item: Question) => (set ? `${item.session?.paper?.exam?.year ?? ''} · Q.${item.questionNumber}` : `Q.${item.questionNumber}`);
 
   const checkAnswer = async () => {
     if (!detail || busy) return;
@@ -135,7 +134,7 @@ export function PyqQuestion({ questionId }: { questionId: string }) {
       const r = await api.post<PracticeAnswerResponse>('/practice/answer', {
         questionId: detail.id,
         answer,
-        timeTakenSeconds: Math.max(1, seconds),
+        timeTakenSeconds: Math.max(1, Math.round((Date.now() - started.current) / 1000)),
         practiceMode: 'pyq'
       });
       setReveal({ ...r, correctAnswers: r.correctAnswers ?? [], graded: true });
@@ -206,7 +205,6 @@ export function PyqQuestion({ questionId }: { questionId: string }) {
     setReveal(null);
     setAnswer(null);
     started.current = Date.now();
-    setSeconds(0);
   };
 
   if (error) {
@@ -219,19 +217,22 @@ export function PyqQuestion({ questionId }: { questionId: string }) {
 
   const q = detail;
   const total = list.length || undefined;
-  const aim = q ? aimSeconds(q.marks) : 90;
-  const backHref = year
+  const backHref = set
+    ? set.backHref
+    : year
     ? `/app/pyq?year=${year}&paper=${encodeURIComponent(q?.session?.paper?.paperCode ?? '')}&session=${q?.session?.sessionNumber ?? ''}`
     : '/app/pyq';
 
   return (
     <div className="space-y-4">
       <nav className="text-[13px] text-muted-foreground" aria-label="Breadcrumb">
-        <Link to="/app/pyq" className="underline-offset-2 hover:text-foreground hover:underline">Papers</Link>
-        <span className="mx-1.5">›</span>
-        <Link to={backHref} className="underline-offset-2 hover:text-foreground hover:underline">GATE {year ?? '…'}</Link>
-        <span className="mx-1.5">›</span>
-        <span className="text-foreground">Q.{q?.questionNumber ?? '…'}</span>
+        {(set ? set.crumbs : [{ label: 'Papers', to: '/app/pyq' }, { label: `GATE ${year ?? '…'}`, to: backHref }]).map((crumb) => (
+          <span key={crumb.to}>
+            <Link to={crumb.to} className="underline-offset-2 hover:text-foreground hover:underline">{crumb.label}</Link>
+            <span className="mx-1.5">›</span>
+          </span>
+        ))}
+        <span className="text-foreground">{set ? `GATE ${year ?? '…'} · ` : ''}Q.{q?.questionNumber ?? '…'}</span>
       </nav>
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
@@ -240,14 +241,16 @@ export function PyqQuestion({ questionId }: { questionId: string }) {
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
-                Q.{q?.questionNumber ?? '…'}
+                Q.{(set ? (index >= 0 ? index + 1 : undefined) : q?.questionNumber) ?? '…'}
                 <span className="ml-2 text-xl font-semibold text-muted-foreground sm:text-2xl">
-                  of {total ?? '…'} · GATE {year ?? ''}
+                  of {total ?? '…'} · {set ? set.title : `GATE ${year ?? ''}`}
                 </span>
               </h1>
-              <p className="mt-2 text-[13px] text-muted-foreground">
-                Time on this question <span className="font-mono font-semibold text-foreground">{mmss(seconds)}</span> · aim for about {mmss(aim)}
-              </p>
+              {set ? (
+                <p className="mt-2 text-[13px] text-muted-foreground">
+                  GATE {year ?? '…'} · question {q?.questionNumber ?? '…'} in the paper
+                </p>
+              ) : null}
             </div>
             {q ? (
               <div className="flex flex-wrap items-center gap-1.5">
@@ -390,13 +393,13 @@ export function PyqQuestion({ questionId }: { questionId: string }) {
           {/* Prev / Next */}
           <div className="flex items-center justify-between border-t border-border pt-4">
             <Button variant="outline" disabled={!prev} onClick={() => go(prev)} leftIcon={<ArrowLeft className="h-4 w-4" />}>
-              {prev ? `Q.${prev.questionNumber}` : 'Previous'}
+              {prev ? shortName(prev) : 'Previous'}
             </Button>
             <Link to={backHref} className="text-[13px] font-medium text-muted-foreground hover:text-foreground">
               <ListChecks className="mr-1.5 inline h-4 w-4" /> All questions
             </Link>
             <Button variant="outline" disabled={!next} onClick={() => go(next)} rightIcon={<ArrowRight className="h-4 w-4" />}>
-              {next ? `Q.${next.questionNumber}` : 'Next'}
+              {next ? shortName(next) : 'Next'}
             </Button>
           </div>
         </div>
@@ -404,16 +407,17 @@ export function PyqQuestion({ questionId }: { questionId: string }) {
         {/* Palette */}
         <aside className="lg:sticky lg:top-20 lg:self-start">
           <div className="rounded-2xl border border-border bg-card p-5">
-            <h2 className="font-display text-lg font-bold">GATE {year ?? ''}</h2>
+            <h2 className="font-display text-lg font-bold">{set ? set.title : `GATE ${year ?? ''}`}</h2>
             <p className="mb-4 text-[13px] text-muted-foreground">
               {counts.right + counts.wrong} of {list.length || '…'} tried · {counts.right} right
             </p>
-            <div className="grid grid-cols-6 gap-2">
-              {list.map((item) => (
+            <div className="grid max-h-[50vh] grid-cols-6 gap-2 overflow-y-auto p-1">
+              {list.map((item, position) => (
                 <button
                   key={item.id}
                   onClick={() => go(item)}
-                  aria-label={`Go to question ${item.questionNumber}`}
+                  aria-label={`Go to question ${set ? shortName(item) : item.questionNumber}`}
+                  title={set ? shortName(item) : undefined}
                   aria-current={item.id === questionId ? 'true' : undefined}
                   className={cn(
                     'flex h-10 items-center justify-center rounded-lg border text-[13px] font-bold tabular-nums transition-all',
@@ -421,7 +425,7 @@ export function PyqQuestion({ questionId }: { questionId: string }) {
                     item.id === questionId && 'ring-2 ring-primary ring-offset-2 ring-offset-card'
                   )}
                 >
-                  {item.questionNumber}
+                  {set ? position + 1 : item.questionNumber}
                 </button>
               ))}
               {list.length === 0 ? Array.from({ length: 12 }).map((_, i) => <Skeleton key={i} className="h-10 w-full" />) : null}
@@ -463,7 +467,7 @@ function Confetti() {
   );
 }
 
-function Chip({ children }: { children: React.ReactNode }) {
+function Chip({ children }: { children: ReactNode }) {
   return (
     <span className="rounded-full border border-border bg-secondary/70 px-3 py-1 text-[12px] font-semibold text-foreground">{children}</span>
   );

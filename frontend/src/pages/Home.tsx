@@ -166,10 +166,11 @@ export default function HomePage() {
   const isNew = stats.totalAttempts === 0;
 
   return (
-    <div className="space-y-4 sm:space-y-5">
+    <div className="stagger space-y-4 sm:space-y-5">
       {/* Player hero */}
       <section className="relative overflow-hidden rounded-3xl border border-primary/30 bg-card p-5 shadow-card dark:shadow-card-dark sm:p-6">
-        <div className="glow-orb -right-10 -top-16 h-56 w-56 bg-primary/25" aria-hidden />
+        <div className="glow-orb -right-10 -top-16 h-56 w-56 animate-float bg-primary/25" aria-hidden />
+        <div className="glow-orb -bottom-24 left-1/3 h-48 w-48 bg-violet/10" aria-hidden />
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center gap-4">
             <Ring value={level.progressPercent} max={100} size={88} stroke={8}>
@@ -180,7 +181,7 @@ export default function HomePage() {
               <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-brand dark:text-primary">
                 {greeting()}, {firstName}
               </p>
-              <h1 className="mt-0.5 font-display text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">
+              <h1 className="gradient-text mt-0.5 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
                 {level.name}
               </h1>
               <div className="mt-2 flex flex-wrap items-center gap-1.5">
@@ -222,7 +223,7 @@ export default function HomePage() {
                 Open quick guide
               </Button>
             </div>
-            <div className="mt-4 grid gap-2.5 md:grid-cols-3">
+            <div className="stagger mt-4 grid gap-2.5 md:grid-cols-3">
               {[
                 { to: '/app/practice', icon: Target, title: '1 · Solve 10 questions', body: 'Quick mixed practice, graded instantly.' },
                 { to: '/app/pyq', icon: BookOpen, title: '2 · Browse PYQs', body: 'Explore previous-year GATE questions for your department.' },
@@ -231,7 +232,7 @@ export default function HomePage() {
                 <Link
                   key={step.to}
                   to={step.to}
-                  className="group flex items-start gap-3 rounded-2xl border border-border bg-surface/40 p-3.5 transition-colors hover:border-primary/60 hover:bg-surface"
+                  className="group flex items-start gap-3 rounded-2xl border border-border bg-surface/40 p-3.5 transition-all hover:-translate-y-1 hover:border-primary/60 hover:bg-surface hover:shadow-glow"
                 >
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/25 text-brand dark:text-primary">
                     <step.icon className="h-4 w-4" />
@@ -299,7 +300,7 @@ export default function HomePage() {
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
         {/* Today's missions */}
-        <div className="space-y-4 lg:col-span-3">
+        <div className="space-y-4 lg:col-span-5">
           <Card>
             <CardHeader
               title="Today’s missions"
@@ -360,9 +361,6 @@ export default function HomePage() {
           ) : null}
         </div>
 
-        {/* Badges + recent activity */}
-        <div className="space-y-4 lg:col-span-2">
-        </div>
       </div>
 
       <HelpGuide open={helpOpen} onClose={() => setHelpOpen(false)} />

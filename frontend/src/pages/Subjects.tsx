@@ -80,7 +80,7 @@ export default function Subjects() {
           <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search subjects…" className="h-9 sm:w-60" aria-label="Search subjects" />
         </div>
 
-        <ul className="space-y-3.5">
+        <ul className="stagger space-y-3.5">
           {rows.map((s) => (
             <li key={s.subjectCode} className="grid grid-cols-1 items-center gap-x-5 gap-y-1.5 md:grid-cols-[250px_minmax(0,1fr)_110px]">
               <Link

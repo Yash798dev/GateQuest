@@ -17,19 +17,10 @@ export const STATUS_STYLE: Record<QStatus, string> = {
   new: 'border-border bg-secondary/60 text-muted-foreground hover:border-primary/50 hover:text-foreground'
 };
 
-export function mmss(totalSeconds: number): string {
-  const s = Math.max(0, Math.floor(totalSeconds));
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-}
-
 /** GATE negative marking label for display chips. */
 export function negativeLabel(q: Pick<Question, 'type' | 'marks'>): string {
   if (q.type !== 'MCQ') return 'No negative marking';
   return q.marks >= 2 ? '−⅔ if wrong' : '−⅓ if wrong';
-}
-
-export function aimSeconds(marks: number): number {
-  return marks >= 2 ? 180 : 90;
 }
 
 export function sortQuestions(list: Question[]): Question[] {

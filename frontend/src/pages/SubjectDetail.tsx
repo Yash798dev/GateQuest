@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Layers, Play, Timer } from 'lucide-react';
 import { api, buildQuery, getErrorMessage } from '../lib/api';
 import type { Catalog, Question, QuestionListResponse } from '../lib/types';
@@ -9,6 +9,8 @@ import { EmptyState, ErrorState, PageSkeleton } from '../components/ui/Feedback'
 import { Input } from '../components/ui/Input';
 import { cn } from '../utils/cn';
 import { countStatuses, questionStatus } from './pyq/shared';
+import { useQuestionPatches } from './pyq/questionSet';
+import { PyqQuestion } from './pyq/PyqQuestion';
 
 const TILE: Record<string, string> = {
   right: 'border-success/70 bg-success/15 text-success hover:bg-success/25',
@@ -16,6 +18,12 @@ const TILE: Record<string, string> = {
   skipped: 'border-warning/60 bg-warning/15 text-warning hover:bg-warning/25',
   new: 'border-border bg-card text-foreground hover:border-primary/60 hover:bg-secondary/60'
 };
+
+const topicKey = (q: Question) => q.topic?.topicCode ?? '_none';
+
+/** Order of the tiles inside a topic, and therefore of Next / Previous. */
+const byNewest = (a: Question, b: Question) =>
+  (b.session?.paper?.exam?.year ?? 0) - (a.session?.paper?.exam?.year ?? 0) || a.questionNumber - b.questionNumber;
 
 async function fetchAll(subject: string): Promise<Question[]> {
   const out: Question[] = [];
@@ -37,6 +45,10 @@ export default function SubjectDetail() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState('');
+  const [params] = useSearchParams();
+  const questionId = params.get('questionId');
+  const { apply, onPatch } = useQuestionPatches();
+  const patched = useMemo(() => apply(questions), [apply, questions]);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -61,8 +73,8 @@ export default function SubjectDetail() {
   const groups = useMemo(() => {
     const q = query.trim().toLowerCase();
     const map = new Map<string, { name: string; items: Question[] }>();
-    for (const item of questions) {
-      const code = item.topic?.topicCode ?? '_none';
+    for (const item of patched) {
+      const code = topicKey(item);
       const name = item.topic?.topicName ?? 'Other';
       if (q && !name.toLowerCase().includes(q)) continue;
       (map.get(code) ?? map.set(code, { name, items: [] }).get(code)!).items.push(item);
@@ -71,13 +83,35 @@ export default function SubjectDetail() {
       .map(([code, g]) => ({
         code,
         name: g.name,
-        items: g.items.sort(
-          (a, b) =>
-            (b.session?.paper?.exam?.year ?? 0) - (a.session?.paper?.exam?.year ?? 0) || a.questionNumber - b.questionNumber
-        )
+        items: g.items.sort(byNewest)
       }))
       .sort((a, b) => a.name.localeCompare(b.name));
-  }, [questions, query]);
+  }, [patched, query]);
+
+  const subjectPath = `/app/subjects/${encodeURIComponent(subjectCode)}`;
+
+  // A question opened from this subject stays here, so Next / Previous walk its topic.
+  if (questionId) {
+    const current = patched.find((q) => q.id === questionId);
+    const items = current ? patched.filter((q) => topicKey(q) === topicKey(current)).sort(byNewest) : null;
+    return (
+      <PyqQuestion
+        key={questionId}
+        questionId={questionId}
+        set={{
+          title: current?.topic?.topicName ?? 'Topic',
+          crumbs: [
+            { label: 'Subjects', to: '/app/subjects' },
+            { label: subject?.subjectName ?? 'Subject', to: subjectPath }
+          ],
+          backHref: subjectPath,
+          items: loading ? null : items ?? [],
+          hrefFor: (id) => `${subjectPath}?questionId=${id}`,
+          onPatch
+        }}
+      />
+    );
+  }
 
   if (loading) return <PageSkeleton />;
   if (error || !catalog) {
@@ -100,7 +134,7 @@ export default function SubjectDetail() {
     );
   }
 
-  const counts = countStatuses(questions);
+  const counts = countStatuses(patched);
 
   return (
     <div className="space-y-5">
@@ -151,11 +185,11 @@ export default function SubjectDetail() {
             <h2 className="text-[15px] font-bold text-foreground">
               {g.name} <span className="font-medium text-muted-foreground">· {g.items.length}</span>
             </h2>
-            <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-9 xl:grid-cols-12">
+            <div className="stagger grid grid-cols-3 gap-2.5 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-9 xl:grid-cols-12">
               {g.items.map((q) => (
                 <button
                   key={q.id}
-                  onClick={() => navigate(`/app/pyq?questionId=${q.id}`)}
+                  onClick={() => navigate(`${subjectPath}?questionId=${q.id}`)}
                   title={`GATE ${q.session?.paper?.exam?.year} · Q.${q.questionNumber} · ${q.type} · ${q.marks} mark${q.marks === 1 ? '' : 's'}`}
                   className={cn('relative rounded-xl border-2 px-2.5 py-2 text-left transition-all hover:-translate-y-0.5', TILE[questionStatus(q)])}
                 >

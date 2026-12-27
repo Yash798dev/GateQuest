@@ -139,7 +139,6 @@ export function PracticeSession({
   const [unlocked, setUnlocked] = useState<UnlockedAchievement | null>(null);
   const [xpTotal, setXpTotal] = useState(0);
   const [sessionSeconds, setSessionSeconds] = useState(0);
-  const [questionSeconds, setQuestionSeconds] = useState(0);
 
   const questionStart = useRef<number>(Date.now());
   const sessionStart = useRef<number>(Date.now());
@@ -154,13 +153,11 @@ export function PracticeSession({
 
   useEffect(() => {
     questionStart.current = Date.now();
-    setQuestionSeconds(0);
   }, [index]);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
       setSessionSeconds(Math.floor((Date.now() - sessionStart.current) / 1000));
-      setQuestionSeconds(Math.floor((Date.now() - questionStart.current) / 1000));
     }, 1000);
     return () => window.clearInterval(timer);
   }, []);
@@ -488,10 +485,6 @@ export function PracticeSession({
       </div>
 
       <div className="card p-4 sm:p-5">
-        <p className="mb-3 text-[11.5px] text-muted-foreground">
-          Time on this question <span className="font-mono font-semibold text-foreground">{formatClock(questionSeconds)}</span> · aim for about{' '}
-          {formatClock(question.marks >= 2 ? 180 : 90)}
-        </p>
         <ExamQuestion
           practice
           question={question}
