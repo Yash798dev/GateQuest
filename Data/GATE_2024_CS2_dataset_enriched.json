@@ -317,7 +317,7 @@
     },
     "correct_answer": ["C"],
     "subject": "Computer Organization and Architecture",
-    "topic": "I/O Interface - DMA Cycle Stealing",
+    "topic": "I/O Interface (Interrupt and DMA)",
     "explanation": "Cycles available to DMA per second = 1% of 4 × 10^6 = 40,000 cycles/sec. Each cycle transfers 8 bytes = 64 bits. Data transfer rate = 40,000 × 64 = 2,560,000 bits/sec.",
     "why_others_are_wrong": {
       "A": "2,56,000 is off by a factor of 10.",
@@ -347,7 +347,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Engineering Mathematics",
-    "topic": "Propositional Logic - Translation",
+    "topic": "Discrete Mathematics",
     "explanation": "'A when B' translates to 'If B, then A'. Here B is q (scores > 50%) and A is ¬p (fail grade cannot be given), yielding q → ¬p.",
     "why_others_are_wrong": {
       "B": "States that scoring > 50% implies a fail grade can be given.",
@@ -377,7 +377,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Programming and Data Structures",
-    "topic": "Functions - Parameter Evaluation Order",
+    "topic": "Programming in C",
     "explanation": "Evaluating arguments of f(g(10), h(20)) from right to left calls h(20) first (prints 20, returns 20) and then g(10) (prints 10, returns 10). Inside f(10, 20), g(10) prints 10 and then h(20) prints 20. Total output: 20101020.",
     "why_others_are_wrong": {
       "B": "Evaluates arguments left-to-right and reverses calls inside f.",
@@ -407,7 +407,7 @@
     },
     "correct_answer": ["B"],
     "subject": "Digital Logic",
-    "topic": "Floating Point Representation - IEEE 754",
+    "topic": "Number Representation and Arithmetic",
     "explanation": "In IEEE 754 single precision, an exponent of all 1s (1111 1111) with a non-zero mantissa represents NaN (Not a Number), not a valid floating-point number. Therefore, the largest representable finite floating-point number has exponent 1111 1110 (254, unbiased +127) and all 1s in the mantissa, which is option B.",
     "why_others_are_wrong": {
       "A": "Represents approximately 2.0 (unbiased exponent 0), far smaller than option B.",
@@ -437,7 +437,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Engineering Mathematics",
-    "topic": "Recurrence Relations - Characteristic Equations",
+    "topic": "Discrete Mathematics",
     "explanation": "The characteristic equation r^2 - 5r + 6 = 0 has roots r = 2 and r = 3, giving T(n) = c1 * 2^n + c2 * 3^n. Using T(0) = c1 + c2 = 1 and T(1) = 2c1 + 3c2 = 2 yields c2 = 0 and c1 = 1. Thus T(n) = 2^n = Θ(2^n).",
     "why_others_are_wrong": {
       "B": "The roots are distinct (no repeated root 2), so there is no factor of n.",
@@ -467,7 +467,7 @@
     },
     "correct_answer": ["B"],
     "subject": "Engineering Mathematics",
-    "topic": "Calculus - Properties of Definite Integrals",
+    "topic": "Calculus",
     "explanation": "Let I = ∫_0^2 f(x) dx. Substituting u = 2 - x gives I = ∫_0^2 f(2 - x) dx. Adding the two integrals yields 2I = ∫_0^2 [f(x) + f(2 - x)] dx = ∫_0^2 1 dx = 2, so I = 1.",
     "why_others_are_wrong": {
       "A": "Incorrect; f(x) + f(2 - x) = 1, not 0.",
@@ -497,7 +497,7 @@
     },
     "correct_answer": ["B"],
     "subject": "Engineering Mathematics",
-    "topic": "Graph Theory - Adjacency Matrix",
+    "topic": "Linear Algebra",
     "explanation": "Since A = A^(-1), A^2 = I. The (i, i) diagonal entry of A^2 counts the walks of length 2 from vertex i to itself, which equals deg(i). Thus deg(i) = 1 for every vertex i, meaning G is a 1-regular graph (a disjoint union of edges, i.e., a perfect matching).",
     "why_others_are_wrong": {
       "A": "In a cycle, every vertex has degree 2, so the diagonal entries of A^2 are 2, not 1.",
@@ -527,7 +527,7 @@
     },
     "correct_answer": ["B"],
     "subject": "Engineering Mathematics",
-    "topic": "Probability - Classical Probability",
+    "topic": "Probability and Statistics",
     "explanation": "Total outcomes = 6^6 = 46,656. Favorable outcomes (permutations of {1,2,3,4,5,6}) = 6! = 720. Probability = 720 / 46,656 = 5 / 324.",
     "why_others_are_wrong": {
       "A": "1/324 drops the factor of 5 from 6! = 720.",
@@ -557,7 +557,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Databases",
-    "topic": "Transactions - ACID Properties",
+    "topic": "Transactions and Concurrency Control",
     "explanation": "Durability guarantees that once a transaction commits, its updates survive subsequent system failures (typically ensured via write-ahead logging).",
     "why_others_are_wrong": {
       "B": "Atomicity ensures all-or-nothing execution of a transaction.",
@@ -587,7 +587,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Databases",
-    "topic": "ER Model - Weak Entity Sets",
+    "topic": "ER Model",
     "explanation": "Every weak entity depends on an owner entity for its existence and primary key identification, so the weak entity set must have total participation in the identifying relationship. The owner entity set may have partial participation.",
     "why_others_are_wrong": {
       "B": "An owner entity can exist without owning any weak entities (partial participation).",
@@ -617,7 +617,7 @@
     },
     "correct_answer": ["B"],
     "subject": "Compiler Design",
-    "topic": "Compiler Phases",
+    "topic": "Lexical Analysis",
     "explanation": "Lexical Analyzer produces Tokens (P-2), Syntax Analyzer builds the Parse Tree (Q-3), Intermediate Code Generator can use/produce an Abstract Syntax Tree (R-1), and Code Optimizer performs Constant Folding (S-4).",
     "why_others_are_wrong": {
       "A": "Incorrectly pairs all four compiler phases.",
@@ -647,7 +647,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Theory of Computation",
-    "topic": "Finite Automata - Regular Expressions",
+    "topic": "Regular Expressions and Finite Automata",
     "explanation": "The 2-state DFA starts in a non-accepting state (even number of 1s), stays in the same state on '0', and toggles state on '1'. Thus it accepts all binary strings with an odd number of 1s. Option A matches 0*1 (first 1) followed by any number of 0s or pairs of 1s (10*1), capturing all strings with an odd number of 1s.",
     "why_others_are_wrong": {
       "B": "Accepts ε (zero 1s) and '111' but misses single '1'.",
@@ -677,7 +677,7 @@
     },
     "correct_answer": ["B"],
     "subject": "Computer Networks",
-    "topic": "Network and Data Link Layer - IP vs MAC Addressing",
+    "topic": "IPv4, Fragmentation, CIDR and NAT",
     "explanation": "The destination IP address remains the end-to-end destination Y (B). Because R is the next-hop Layer-3 gateway and switch S is a transparent Layer-2 device, the destination MAC address on the frame leaving X is the MAC address of router R's interface—neither S nor Y.",
     "why_others_are_wrong": {
       "A": "Destination IP is the final host Y, not the intermediate router R.",
@@ -706,8 +706,8 @@
       "D": "Raise a trap when a process tries to write to a page marked with read-only permission in the page table"
     },
     "correct_answer": ["B", "C", "D"],
-    "subject": "Operating Systems",
-    "topic": "Memory Management - MMU Responsibilities",
+    "subject": "Operating System",
+    "topic": "Memory Management and Virtual Memory",
     "explanation": "The hardware MMU performs virtual-to-physical address translation via the page table/TLB (B), raises a page fault trap when a mapping is missing/invalid (C), and raises a protection fault trap on permission violations such as writing to a read-only page (D).",
     "why_others_are_wrong": {
       "A": "Allocating memory and creating page tables for a new process is the responsibility of the OS kernel, not the hardware MMU."
@@ -734,8 +734,8 @@
       "D": "A timer interrupt is raised by the hardware"
     },
     "correct_answer": ["A", "B"],
-    "subject": "Operating Systems",
-    "topic": "Process Management - Process States and Context Switching",
+    "subject": "Operating System",
+    "topic": "Processes and Threads",
     "explanation": "A blocking I/O system call (A) and a major page fault requiring disk I/O from swap space (B) always move P to the blocked/waiting state and trigger a context switch.",
     "why_others_are_wrong": {
       "C": "After servicing the disk interrupt, the OS may resume P directly if the woken process does not preempt P.",
@@ -764,7 +764,7 @@
     },
     "correct_answer": ["A", "B"],
     "subject": "Databases",
-    "topic": "File Organization and Indexing - Scan Operations",
+    "topic": "File Organization and Indexing",
     "explanation": "A full file scan reads all records sequentially page-by-page. Both heap files (A) and sorted files (B) store records densely in contiguous data pages, making sequential scans efficient.",
     "why_others_are_wrong": {
       "C": "Hash indexes scatter records across buckets with empty space and overflow chains, making full scans less efficient.",
@@ -793,7 +793,7 @@
     },
     "correct_answer": ["A", "C", "D"],
     "subject": "Databases",
-    "topic": "Concurrency Control - Two-Phase Locking (2PL)",
+    "topic": "Transactions and Concurrency Control",
     "explanation": "Basic 2PL guarantees conflict-serializable (hence serializable) schedules (A), enforces a growing phase followed by a shrinking phase where no new locks can be acquired after any unlock (C), and is susceptible to deadlocks (D).",
     "why_others_are_wrong": {
       "B": "Releasing a lock immediately after an operation and acquiring another lock later violates the two-phase rule."
@@ -821,7 +821,7 @@
     },
     "correct_answer": ["B", "C"],
     "subject": "Computer Networks",
-    "topic": "Network Layer - IPv4 Fragmentation",
+    "topic": "IPv4, Fragmentation, CIDR and NAT",
     "explanation": "In IPv4, any intermediate router can fragment a datagram whose size exceeds the outgoing link's MTU (assuming DF=0) (B), while reassembly is performed exclusively at the final destination host (C).",
     "why_others_are_wrong": {
       "A": "Unlike IPv6, IPv4 allows intermediate routers to fragment datagrams.",
@@ -850,7 +850,7 @@
     },
     "correct_answer": ["B", "D"],
     "subject": "Compiler Design",
-    "topic": "Syntax Directed Translation - S-Attributed and L-Attributed SDDs",
+    "topic": "Syntax-Directed Translation",
     "explanation": "Statement B is FALSE because every L-attributed SDD can always be evaluated in a single left-to-right depth-first traversal of the parse tree. Statement D is FALSE because not all L-attributed SDDs on LR(1) grammars can be evaluated during bottom-up parsing (inherited attributes may require non-trivial transformations or fail to be evaluable on-the-fly).",
     "why_others_are_wrong": {
       "A": "This is the standard textbook definition of an attribute grammar (side-effect-free SDD), so it is TRUE.",
@@ -879,7 +879,7 @@
     },
     "correct_answer": ["B", "C"],
     "subject": "Digital Logic",
-    "topic": "Boolean Algebra - Basic Identities",
+    "topic": "Boolean Algebra and Minimization",
     "explanation": "By the dominance law, x + 1 = 1 (not x), so B is FALSE. By the idempotent law, x . x = x (not 0), so C is FALSE.",
     "why_others_are_wrong": {
       "A": "Identity law of AND (x . 1 = x) is TRUE.",
@@ -908,7 +908,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Computer Organization and Architecture",
-    "topic": "Pipelining - Data Dependencies",
+    "topic": "Instruction Pipelining and Hazards",
     "explanation": "I1 writes R3 and I2 reads R3, creating a Read-After-Write (RAW) dependency on R3 between I1 and I2 (A).",
     "why_others_are_wrong": {
       "B": "Both I1 and I3 write R3, which is a WAW dependency (not WAR).",
@@ -938,7 +938,7 @@
     },
     "correct_answer": ["C", "D"],
     "subject": "Computer Networks",
-    "topic": "Network Layer - IPv4 Header Fields",
+    "topic": "IPv4, Fragmentation, CIDR and NAT",
     "explanation": "Every router decrements the Time to Live (TTL) field by 1 before forwarding (C), and because the header changed, it must recompute and update the Header Checksum (D).",
     "why_others_are_wrong": {
       "A": "Source IP address is not modified by standard IP routers (only by NAT devices).",
@@ -967,7 +967,7 @@
     },
     "correct_answer": ["A", "B", "D"],
     "subject": "Programming and Data Structures",
-    "topic": "Pointers and Strings",
+    "topic": "Programming in C",
     "explanation": "fX computes the length of a null-terminated C string (returning 4 for \"abcd\") using only read accesses. It compiles cleanly and safely returns 4 whether passed a string literal (A), a character array (B), or a character pointer to a string literal (D).",
     "why_others_are_wrong": {
       "C": "The syntax and pointer arithmetic (b - a) are completely valid ANSI C."
@@ -992,7 +992,7 @@
     "accepted_min": 5,
     "accepted_max": 5,
     "subject": "Engineering Mathematics",
-    "topic": "Posets - Linear Extensions",
+    "topic": "Discrete Mathematics",
     "explanation": "A total order containing P is a linear ordering satisfying 1 < 2, 3 < 2, and 3 < 4. Starting with 1 gives (1, 3, 2, 4) and (1, 3, 4, 2). Starting with 3 gives (3, 1, 2, 4), (3, 1, 4, 2), and (3, 4, 1, 2). Total = 5.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1014,7 +1014,7 @@
     "accepted_min": 3,
     "accepted_max": 3,
     "subject": "Algorithms",
-    "topic": "Dynamic Programming - Longest Non-Decreasing Subsequence",
+    "topic": "Dynamic Programming",
     "explanation": "To minimize replacements, keep the longest non-decreasing subsequence (LNDS) unchanged and replace the remaining elements. In [2, 5, 3, 1, 4, 2, 6] (length 7), the LNDS is [2, 3, 4, 6] of length 4. Minimum replacements = 7 - 4 = 3.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1039,7 +1039,7 @@
     },
     "correct_answer": ["B"],
     "subject": "Programming and Data Structures",
-    "topic": "Pointers - Pointer Arithmetic",
+    "topic": "Programming in C",
     "explanation": "Pointer subtraction (q - p) returns the number of elements (not bytes) between q and p, so q - p = 1. Meanwhile, *q - *p = a[1] - a[0] = 25.0 - 20.0 = 5.0. Casting both to int prints 1,5.",
     "why_others_are_wrong": {
       "A": "Confuses pointer subtraction with sizeof(int)/sizeof(double).",
@@ -1068,8 +1068,8 @@
       "D": "SRTF = 7, NP-SJF = 8.5"
     },
     "correct_answer": ["B"],
-    "subject": "Operating Systems",
-    "topic": "CPU Scheduling - SRTF and SJF",
+    "subject": "Operating System",
+    "topic": "CPU and I/O Scheduling",
     "explanation": "SRTF schedule: A(0-2), B(2-4), C(4-7), B(7-11), D(11-18), A(18-26). Waiting times: A=16, B=3, C=0, D=5 -> average = 24/4 = 6. NP-SJF schedule: A(0-10), C(10-13), B(13-19), D(19-26). Waiting times: A=0, C=6, B=11, D=13 -> average = 30/4 = 7.5.",
     "why_others_are_wrong": {
       "A": "Incorrectly computes NP-SJF average waiting time as 7 instead of 7.5.",
@@ -1099,7 +1099,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Computer Networks",
-    "topic": "IP Addressing - CIDR",
+    "topic": "IPv4, Fragmentation, CIDR and NAT",
     "explanation": "The range 10.12.2.0 to 10.12.3.255 spans 512 addresses (2^9), requiring 32 - 9 = 23 network bits. Since the third octet 2 (00000010_2) is divisible by 2, 10.12.2.0/23 aligns exactly with 10.12.2.0–10.12.3.255.",
     "why_others_are_wrong": {
       "B": "/24 covers only 256 addresses (10.12.2.0 to 10.12.2.255).",
@@ -1129,7 +1129,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Programming and Data Structures",
-    "topic": "Binary Search Trees - Traversals",
+    "topic": "Binary Search Trees",
     "explanation": "Regardless of insertion order, the inorder traversal of a BST always yields the elements of V in strictly ascending sorted order, so it is uniquely determined by V alone.",
     "why_others_are_wrong": {
       "B": "The root is whichever element was inserted first, which is unknown.",
@@ -1159,7 +1159,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Compiler Design",
-    "topic": "Syntax Analysis - LL(1) Parsing Table",
+    "topic": "Parsing",
     "explanation": "FIRST(AaAb) = {c, a} places S → AaAb in cell (1) [S, c]. FIRST(BbBa) = {d, b} places S → BbBa in cell (2) [S, d]. FOLLOW(A) = {a, b}, so A → ε goes in cell (3) [A, b]. FOLLOW(B) = {b, a}, so B → ε goes in cell (4) [B, a].",
     "why_others_are_wrong": {
       "B": "Swaps the entries for (1) and (2).",
@@ -1189,7 +1189,7 @@
     },
     "correct_answer": ["B"],
     "subject": "Theory of Computation",
-    "topic": "Finite Automata - ε-NFA to Regular Expression",
+    "topic": "Regular Expressions and Finite Automata",
     "explanation": "Paths to accepting state 2 generate (00)*. Paths to accepting state 5 via state 4 generate 1(11)*. Paths to accepting state 5 via state 3 (using the ε-transition 3 → 5) generate 0(00)*(11)*. Taking their union gives (00)* + 0(00)*(11)* + 1(11)* = 0* + (1 + 0(00)*)(11)*.",
     "why_others_are_wrong": {
       "A": "Ignores the ε-transition from state 3 to state 5 (misses strings like '0' and '011').",
@@ -1218,8 +1218,8 @@
       "D": "(P) len2 + 1, (Q) len1 + 1"
     },
     "correct_answer": ["B"],
-    "subject": "Algorithms",
-    "topic": "Array Algorithms - Sliding Window",
+    "subject": "Programming and Data Structures",
+    "topic": "Arrays",
     "explanation": "When X[i] == second (and X[i] != first), the current trailing run of identical elements resets to length 1, so (P) = 1. When X[i] is a third distinct value, the longest valid subarray ending at X[i] retains only the trailing run of 'first' (length len1) plus X[i], so (Q) = len1 + 1.",
     "why_others_are_wrong": {
       "A": "Fails to reset len1 on a value change and grows len2 past two distinct values.",
@@ -1249,7 +1249,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Compiler Design",
-    "topic": "Intermediate Code Generation - Triples",
+    "topic": "Intermediate Code Generation",
     "explanation": "Triple (1) reads the r-value s[i] using the array-read operator '=[]' with operands s and i. Triple (3) multiplies (p + r) at (0) by -s[i] at (2): '* (0) (2)'. Triple (6) computes the l-value target x[i] using '[]=' with operands x and i, which is then assigned the result (5) in triple (7).",
     "why_others_are_wrong": {
       "B": "Swaps the array-read and array-write operators and passes (5) into triple (6).",
@@ -1279,7 +1279,7 @@
     },
     "correct_answer": ["D"],
     "subject": "Engineering Mathematics",
-    "topic": "Probability - Expectation and Inequalities",
+    "topic": "Probability and Statistics",
     "explanation": "Since x >= 0 and y <= 1 everywhere, xy <= x holds for every outcome. By monotonicity of expectation, E[xy] <= E[x], i.e., z̄ <= x̄.",
     "why_others_are_wrong": {
       "A": "Holds only when Cov(x, y) = 0, not for general dependent variables.",
@@ -1309,7 +1309,7 @@
     },
     "correct_answer": ["B"],
     "subject": "Databases",
-    "topic": "Relational Algebra - Self-Joins and Cross Products",
+    "topic": "Relational Algebra",
     "explanation": "Without aggregation/grouping, verifying that at least 3 distinct persons live in the same city requires combining 3 copies of Person (P1 × P2 × P3) and selecting P1.city = P2.city = P3.city with pairwise distinct pids. Combining 3 relations requires a minimum of 2 cross product operations.",
     "why_others_are_wrong": {
       "A": "1 cross product only pairs 2 tuples, which can only check for at least 2 persons.",
@@ -1338,8 +1338,8 @@
       "D": "T2 runs first and prints 1, and then deadlock occurs"
     },
     "correct_answer": ["B", "C"],
-    "subject": "Operating Systems",
-    "topic": "Process Synchronization - Semaphores and Deadlock",
+    "subject": "Operating System",
+    "topic": "Concurrency and Synchronization",
     "explanation": "If T1 acquires s1 first, it increments x to 1, prints 1, and blocks on wait(s2) while still holding s1; T2 then blocks on wait(s1), causing deadlock (B). If T2 acquires s1 first, it increments x to 1, prints 1, signals s2 (s2=1), and releases s1; T1 then acquires s1, increments x to 2, prints 2, succeeds on wait(s2), and releases s1 (C).",
     "why_others_are_wrong": {
       "A": "If T1 enters first, it deadlocks on wait(s2) before releasing s1, so T2 can never print 2.",
@@ -1368,7 +1368,7 @@
     },
     "correct_answer": ["A", "B"],
     "subject": "Engineering Mathematics",
-    "topic": "Linear Algebra - Matrix Operations and Determinants",
+    "topic": "Linear Algebra",
     "explanation": "Swapping two rows multiplies the determinant by -1, so det(B) = -det(A) (A). Consequently, det(A) != 0 implies det(B) != 0, so invertibility is preserved (B).",
     "why_others_are_wrong": {
       "C": "Swapping two rows of a symmetric matrix (e.g., [[1,0],[0,2]]) yields [[0,2],[1,0]], which is not symmetric.",
@@ -1397,7 +1397,7 @@
     },
     "correct_answer": ["B", "C", "D"],
     "subject": "Programming and Data Structures",
-    "topic": "Stacks - Bounded Capacity Stack Permutations",
+    "topic": "Stacks",
     "explanation": "Since S2 has capacity 2, at most 2 elements from S1 can be temporarily moved aside. Option B: move 400, 300 to S2 -> output 200 -> move 300 back & output -> move 400 back & output -> output 100. Option C: output 400 -> move 300 to S2 -> output 200 -> output 100 -> move 300 back & output. Option D: move 400 to S2 -> output 300 -> output 200 -> move 400 back & output -> output 100.",
     "why_others_are_wrong": {
       "A": "Outputting 100 first requires moving 400, 300, and 200 to S2 simultaneously, which exceeds S2's capacity of 2."
@@ -1425,7 +1425,7 @@
     },
     "correct_answer": ["A", "B", "D"],
     "subject": "Digital Logic",
-    "topic": "Number Systems - Radix Conversions",
+    "topic": "Number Representation and Arithmetic",
     "explanation": "(224)_5 = 2 × 5^2 + 2 × 5^1 + 4 × 5^0 = 50 + 10 + 4 = 64 in radix-10 (A). Converting 64: (100)_8 = 1 × 8^2 = 64 (B); (121)_7 = 1 × 49 + 2 × 7 + 1 = 64 (D).",
     "why_others_are_wrong": {
       "C": "(50)_16 = 5 × 16 = 80 in base 10, not 64 (64 in base 16 is 40)."
@@ -1453,7 +1453,7 @@
     },
     "correct_answer": ["C", "D"],
     "subject": "Digital Logic",
-    "topic": "Boolean Algebra - Minterms and Maxterms",
+    "topic": "Boolean Algebra and Minimization",
     "explanation": "f1 AND f2 = {3, 5, 7, 11, 13}. f3 OR f4 = {0, 1, 2, 4, 6, 11, 13}. Taking the symmetric difference (XOR) cancels 11 and 13, leaving Y = Σ(0, 1, 2, 3, 4, 5, 6, 7) (C). Its equivalent product-of-maxterms form is Π(8, 9, 10, 11, 12, 13, 14, 15) (D).",
     "why_others_are_wrong": {
       "A": "Incorrectly includes 11 and 13 (which cancel under XOR) and omits 3, 4, 5, 6, 7.",
@@ -1482,7 +1482,7 @@
     },
     "correct_answer": ["D"],
     "subject": "Engineering Mathematics",
-    "topic": "Graph Theory - Spanning Trees and Cycles",
+    "topic": "Discrete Mathematics",
     "explanation": "If a cycle C contained both an even-weight edge and an odd-weight edge, then swapping one for the other in a spanning tree containing all but one edge of C would change the spanning tree's weight parity from even to odd—a contradiction. Thus all edges in any cycle C must have the same parity (D).",
     "why_others_are_wrong": {
       "A": "Counterexample: a triangle with three edges of weight 1 has all spanning trees of weight 2 (even).",
@@ -1512,7 +1512,7 @@
     },
     "correct_answer": ["B", "C"],
     "subject": "Theory of Computation",
-    "topic": "Context-Free Grammars - Structural Induction",
+    "topic": "Context-Free Grammars and Push-Down Automata",
     "explanation": "Starting with one S, each application of S → aSbS adds one 'a', one 'b', and one net S; S → aS adds one 'a' and zero net S; and every S eventually terminates via S → c. Thus n_c(w) = n_b(w) + 1 (C). Also n_a(w) >= n_b(w) = n_c(w) - 1 > n_c(w) - 2 (B).",
     "why_others_are_wrong": {
       "A": "Fails for w = c, where n_a(c) = 0 and n_b(c) = 0.",
@@ -1538,7 +1538,7 @@
     "accepted_min": 29.50,
     "accepted_max": 30.50,
     "subject": "Computer Organization and Architecture",
-    "topic": "Secondary Storage - Disk Access Time",
+    "topic": "Memory Interfacing and Hierarchy",
     "explanation": "6000 RPM = 100 rotations/sec, so 1 rotation takes 10 ms and average rotational latency is 5 ms. Transfer time per sector = 10 ms / 500 = 0.02 ms. Time per random sector = 5 + 5 + 0.02 = 10.02 ms. For 3000 sectors, total time = 3000 × 10.02 ms = 30,060 ms = 30.06 seconds.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1560,7 +1560,7 @@
     "accepted_min": 4,
     "accepted_max": 4,
     "subject": "Computer Networks",
-    "topic": "Transport Layer - TCP Congestion Control",
+    "topic": "TCP: Flow Control, Congestion Control and Sockets",
     "explanation": "On timeout at cwnd = 12 MSS, ssthresh is set to 12/2 = 6 MSS and cwnd resets to 1 MSS (slow start). RTT 1 transmits 1 MSS -> cwnd doubles to 2 MSS. RTT 2 transmits 2 MSS -> cwnd doubles to 4 MSS (< 6 MSS). Thus during the third RTT, cwnd = 4 MSS.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1582,7 +1582,7 @@
     "accepted_min": 500,
     "accepted_max": 500,
     "subject": "Computer Networks",
-    "topic": "Data Link Layer - CSMA/CD Minimum Frame Size",
+    "topic": "Data Link Layer: MAC and Ethernet",
     "explanation": "Propagation delay T_p = 500 / (2 × 10^8) = 2.5 × 10^-6 s. For collision detection, T_t >= 2 T_p, so minimum frame size = 2 × T_p × Bandwidth = 5 × 10^-6 × 10^8 = 500 bits.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1604,7 +1604,7 @@
     "accepted_min": 50,
     "accepted_max": 50,
     "subject": "Databases",
-    "topic": "Normalization - Functional Dependencies Counting",
+    "topic": "Normal Forms",
     "explanation": "Each of the 4 attributes can be placed in X, in Y, or in neither (3^4 = 81 total disjoint pairs (X, Y)). Subtracting cases with X = ∅ (2^4 = 16) and Y = ∅ (2^4 = 16), and adding back X = Y = ∅ (1) by inclusion-exclusion gives 81 - 16 - 16 + 1 = 50.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1626,7 +1626,7 @@
     "accepted_min": 32,
     "accepted_max": 32,
     "subject": "Computer Organization and Architecture",
-    "topic": "Instruction Set Architecture - Instruction Format",
+    "topic": "Instruction Set and Addressing Modes",
     "explanation": "Bits used by other fields: 8 addressing modes = 3 bits; 2 register operands of log_2(16) = 4 bits each = 8 bits; scalar field = 16 bits. Remaining bits for opcode = 32 - (3 + 8 + 16) = 5 bits, supporting 2^5 = 32 unique opcodes.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1648,7 +1648,7 @@
     "accepted_min": 2.9,
     "accepted_max": 3.1,
     "subject": "Computer Organization and Architecture",
-    "topic": "Pipelining - Speedup with Hazards",
+    "topic": "Instruction Pipelining and Hazards",
     "explanation": "Both designs operate at the same 2 GHz clock frequency. Non-pipelined CPI = 6. Pipelined CPI = 1 + (0.20 × 2) + (0.20 × 3) = 1 + 0.4 + 0.6 = 2.0. Speedup = 6 / 2.0 = 3.0.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1670,7 +1670,7 @@
     "accepted_min": 9,
     "accepted_max": 9,
     "subject": "Algorithms",
-    "topic": "Graph Algorithms - Minimum Spanning Trees",
+    "topic": "Minimum Spanning Trees",
     "explanation": "All four weight-1 edges (a,b), (a,f), (c,d), and (d,e) are acyclic and must be included in every MST, forming three components: {a,b,f}, {c,d,e}, and {g}. To connect {a,b,f} to {g}, we can choose any 1 of the 3 weight-2 edges {(a,g), (b,g), (f,g)}; to connect {c,d,e} to {g}, we can choose any 1 of the 3 weight-2 edges {(c,g), (d,g), (e,g)}. Total distinct MSTs = 3 × 3 = 9.",
     "difficulty": "Easy",
     "diagram": "Weighted undirected graph on 7 vertices {a,b,c,d,e,f,g} with edges: (a,b)=1, (a,f)=1, (c,d)=1, (d,e)=1, (a,g)=2, (b,g)=2, (f,g)=2, (c,g)=2, (d,g)=2, (e,g)=2, (b,c)=3, (f,e)=3.",
@@ -1692,7 +1692,7 @@
     "accepted_min": 2,
     "accepted_max": 2,
     "subject": "Engineering Mathematics",
-    "topic": "Graph Theory - Chromatic Number",
+    "topic": "Discrete Mathematics",
     "explanation": "Coloring the 8 vertices along the outer octagon alternately with two colors (say Red and Blue) shows that every edge—including all internal chords—connects a Red vertex to a Blue vertex. Thus the graph is bipartite (with at least one edge), so its chromatic number is 2.",
     "difficulty": "Easy",
     "diagram": "An 8-vertex bipartite 4-regular graph drawn as an octagon with internal chords connecting opposite-parity vertices.",
@@ -1714,7 +1714,7 @@
     "accepted_min": 34,
     "accepted_max": 34,
     "subject": "Computer Organization and Architecture",
-    "topic": "Instruction Set Architecture - Instruction Encoding",
+    "topic": "Instruction Set and Addressing Modes",
     "explanation": "Each type has 150 / 2 = 75 operations, requiring ceil(log_2(75)) = 7 bits, plus 1 bit to distinguish R-type vs I-type => Y = 8 bits. 50 registers require ceil(log_2(50)) = 6 bits per register field. In R-type: X = 32 - 8 - 3(6) = 6 bits. In I-type: Z = 32 - 8 - 2(6) = 12 bits. Therefore, X + 2Y + Z = 6 + 2(8) + 12 = 34.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1736,7 +1736,7 @@
     "accepted_min": 15,
     "accepted_max": 15,
     "subject": "Theory of Computation",
-    "topic": "Regular Languages - Counting Strings",
+    "topic": "Regular Expressions and Finite Automata",
     "explanation": "L_1 consists of all strings over {a, b} containing an odd number of a's. Counting strings in L_1 of length <= 4: length 0 -> 0; length 1 -> C(1,1) = 1; length 2 -> C(2,1) = 2; length 3 -> C(3,1) + C(3,3) = 4; length 4 -> C(4,1) + C(4,3) = 8. Total = 1 + 2 + 4 + 8 = 15.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1758,7 +1758,7 @@
     "accepted_min": 4,
     "accepted_max": 4,
     "subject": "Engineering Mathematics",
-    "topic": "Group Theory - Direct Product of Groups",
+    "topic": "Discrete Mathematics",
     "explanation": "An element (x, y, z) is its own inverse iff 2x ≡ 0 (mod 2), 2y ≡ 0 (mod 3), and 2z ≡ 0 (mod 4). The solutions are x ∈ {0, 1} (2 choices), y ∈ {0} (1 choice), and z ∈ {0, 2} (2 choices). Total self-inverse elements = 2 × 1 × 2 = 4.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1779,8 +1779,8 @@
     "correct_answer": null,
     "accepted_min": 1028,
     "accepted_max": 1028,
-    "subject": "Operating Systems",
-    "topic": "Memory Management - Multi-Level Page Tables",
+    "subject": "Operating System",
+    "topic": "Memory Management and Virtual Memory",
     "explanation": "Each 4 KB page holds 4096 / 4 = 1024 PTEs, so the outer page directory (1 page) points to at most 1024 inner page table pages. For 2000 unique pages: minimum inner pages = ceil(2000 / 1024) = 2, giving X = 1 + 2 = 3; maximum inner pages = min(2000, 1024) = 1024, giving Y = 1 + 1024 = 1025. Hence X + Y = 3 + 1025 = 1028.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1802,7 +1802,7 @@
     "accepted_min": 9,
     "accepted_max": 9,
     "subject": "Compiler Design",
-    "topic": "Syntax Analysis - LR(0) / SLR Items",
+    "topic": "Parsing",
     "explanation": "In I_0, the items with dot before S are S' → •S and S → •SS. Advancing the dot over S yields the kernel {S' → S•, S → S•S}. Taking CLOSURE adds the 5 S-productions (S → •SS, S → •Aa, S → •bAc, S → •Bc, S → •bBa) and the 2 productions for A and B (A → •d#, B → •d@), giving 2 + 5 + 2 = 9 items.",
     "difficulty": "Medium",
     "diagram": null,

@@ -347,7 +347,7 @@
     },
     "correct_answer": ["D"],
     "subject": "Theory of Computation",
-    "topic": "Finite Automata - Regular Expressions",
+    "topic": "Regular Expressions and Finite Automata",
     "explanation": "From the start state, the automaton can loop back to the start via either ab*b or ba*a arbitrarily many times, giving (ba*a + ab*b)*, and then transition to one of the two accepting states via ab* or ba*, giving (ba*a + ab*b)*(ab* + ba*).",
     "why_others_are_wrong": {
       "A": "Only matches finite strings without Kleene-star cycles back to the start state.",
@@ -377,7 +377,7 @@
     },
     "correct_answer": ["D"],
     "subject": "Compiler Design",
-    "topic": "Syntax Analysis - LR(1) and DCFLs",
+    "topic": "Parsing",
     "explanation": "Every deterministic context-free language (DCFL) has an LR(1) grammar, so LR(1) parsing is sufficient to recognize all DCFLs.",
     "why_others_are_wrong": {
       "A": "Merging LR(1) states with identical cores to form LALR(1) states can introduce reduce-reduce conflicts.",
@@ -407,7 +407,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Databases",
-    "topic": "Normalization - BCNF",
+    "topic": "Normal Forms",
     "explanation": "In a binary relation R(A, B), any non-trivial functional dependency is either A → B (making A a superkey) or B → A (making B a superkey), so every binary relation is always in BCNF.",
     "why_others_are_wrong": {
       "B": "Having all prime attributes guarantees 3NF, not BCNF (e.g., R(A,B,C) with AB→C, C→B).",
@@ -437,7 +437,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Programming and Data Structures",
-    "topic": "Linked Lists - In-Place Reversal",
+    "topic": "Linked Lists",
     "explanation": "Using three pointers (prev, curr, next), a singly linked list of n nodes can be reversed iteratively in-place in Θ(n) time and O(1) auxiliary space.",
     "why_others_are_wrong": {
       "B": "Θ(n log n) is suboptimal since linear time suffices.",
@@ -467,7 +467,7 @@
     },
     "correct_answer": ["B"],
     "subject": "Algorithms",
-    "topic": "Hashing - Simple Uniform Hashing",
+    "topic": "Hashing",
     "explanation": "Each key—whether odd (hashed via h_1) or even (hashed via h_2)—maps to any given slot with probability 1/m. By linearity of expectation, the expected number of keys in a slot is Σ_{i=1}^n (1/m) = n/m.",
     "why_others_are_wrong": {
       "A": "m/n is the inverse of the load factor.",
@@ -497,7 +497,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Computer Organization and Architecture",
-    "topic": "I/O Interface - DMA",
+    "topic": "I/O Interface (Interrupt and DMA)",
     "explanation": "Direct Memory Access (DMA) transfers entire blocks of data directly between the disk controller and main memory without per-word CPU intervention, providing the highest bulk transfer throughput.",
     "why_others_are_wrong": {
       "B": "Interrupt-driven I/O incurs CPU interrupt overhead for every word/small buffer.",
@@ -527,7 +527,7 @@
     },
     "correct_answer": ["B"],
     "subject": "Digital Logic",
-    "topic": "Number Representations - Two's Complement Overflow",
+    "topic": "Number Representation and Arithmetic",
     "explanation": "4-bit 2's complement represents [-8, +7]. In B, R1 = 1100 (-4) and R2 = 1010 (-6), so R1 + R2 = -10 < -8, causing arithmetic overflow.",
     "why_others_are_wrong": {
       "A": "-5 + (-2) = -7, which is within [-8, +7].",
@@ -556,8 +556,8 @@
       "D": "S1 = 0; S2 = 1; S3 = 1"
     },
     "correct_answer": ["C"],
-    "subject": "Operating Systems",
-    "topic": "Process Synchronization - Semaphores",
+    "subject": "Operating System",
+    "topic": "Concurrency and Synchronization",
     "explanation": "To strictly enforce the repeating order B → C → A → B..., exactly one semaphore—the one waited on by thread T2 (S1)—must be initialized to 1, while S2 and S3 must be initialized to 0 so that only T2 can run first.",
     "why_others_are_wrong": {
       "A": "All three threads can run in arbitrary order initially.",
@@ -587,7 +587,7 @@
     },
     "correct_answer": ["C"],
     "subject": "Engineering Mathematics",
-    "topic": "Linear Algebra - Trace of Matrices",
+    "topic": "Linear Algebra",
     "explanation": "For any A_{m×n} and B_{n×m}, both AB (m×m) and BA (n×n) are square matrices with tr(AB) = Σ_i Σ_j A_{ij} B_{ji} = tr(BA). Statement 2 is the special case m = n. Hence both statements are correct.",
     "why_others_are_wrong": {
       "A": "Statement 2 is also true.",
@@ -617,7 +617,7 @@
     },
     "correct_answer": ["D"],
     "subject": "Programming and Data Structures",
-    "topic": "Pointers and Arrays",
+    "topic": "Programming in C",
     "explanation": "p = &x; *p = 10 updates x to 10. &z[0] + 1 points to z[1], so *(&z[0] + 1) += 3 increments z[1] from 11 to 14 while z[0] remains 10. Thus it prints 10, 10, 14.",
     "why_others_are_wrong": {
       "A": "Ignores both the update to x and the update to z[1].",
@@ -647,7 +647,7 @@
     },
     "correct_answer": ["C"],
     "subject": "Computer Networks",
-    "topic": "Network Layer - Subnets and Routers",
+    "topic": "IPv4, Fragmentation, CIDR and NAT",
     "explanation": "Each router interface connects to a distinct subnet. Counting the interior links/segments inside the enterprise network (excluding the external link to the Internet): 2 Ethernet LAN segments + 1 link to the Web Server + 3 inter-router/firewall links = 6 subnets.",
     "why_others_are_wrong": {
       "A": "3 omits the point-to-point router-to-router subnets.",
@@ -677,7 +677,7 @@
     },
     "correct_answer": ["B", "C", "D"],
     "subject": "Theory of Computation",
-    "topic": "Formal Language Hierarchy and Decidability",
+    "topic": "Turing Machines and Undecidability",
     "explanation": "B is Post's theorem (L and L' both RE iff L is recursive). C is true because every CFL is recursive and recursive languages are closed under complementation. D is true because regular languages are closed under intersection and every regular language is a DCFL.",
     "why_others_are_wrong": {
       "A": "False because Σ* is recursively enumerable, yet it contains undecidable/non-RE subsets."
@@ -705,7 +705,7 @@
     },
     "correct_answer": ["A", "B", "D"],
     "subject": "Computer Organization and Architecture",
-    "topic": "Cache Memory - Write-Back vs Write-Through",
+    "topic": "Cache Memory",
     "explanation": "A is FALSE because a write-through (WT) cache keeps main memory always up-to-date and does not use a dirty bit. B is FALSE because a write hit in WB updates only the cache and sets the dirty bit. D is FALSE because a read miss in WB can replace an LRU victim block that is dirty, triggering a write-back.",
     "why_others_are_wrong": {
       "C": "This statement is TRUE for a write-through cache, so it is not selected among the FALSE options."
@@ -733,7 +733,7 @@
     },
     "correct_answer": ["A", "B"],
     "subject": "Databases",
-    "topic": "Relational Algebra - Division Operator",
+    "topic": "Relational Algebra",
     "explanation": "Option A directly uses the relational division operator (Own ÷ Π_{bId}(Brand)). Option B is the exact expansion of relational division using Cartesian product and set difference.",
     "why_others_are_wrong": {
       "C": "Divides by brands present in Own rather than all brands in Brand.",
@@ -761,8 +761,8 @@
       "D": "In the resource-allocation graph of a system, if every edge is an assignment edge, then the system is not in deadlock state."
     },
     "correct_answer": ["A", "D"],
-    "subject": "Operating Systems",
-    "topic": "Deadlocks - Conditions and Resource Allocation Graphs",
+    "subject": "Operating System",
+    "topic": "Deadlock",
     "explanation": "Circular wait is one of the four Coffman necessary conditions for deadlock (A). If every edge in the resource-allocation graph is an assignment edge, then there are no request edges (no process is waiting for any resource), so no deadlock exists (D).",
     "why_others_are_wrong": {
       "B": "With multiple instances per resource, a cycle is necessary but not sufficient for deadlock.",
@@ -791,7 +791,7 @@
     },
     "correct_answer": ["A", "B", "C"],
     "subject": "Engineering Mathematics",
-    "topic": "Group Theory - Abelian Groups",
+    "topic": "Discrete Mathematics",
     "explanation": "A: xyxy = xxyy implies yx = xy after left-cancelling x and right-cancelling y. B: x^2 = 1 for all x implies (xy)^2 = 1 = x^2 y^2, so G is commutative by A. C: Every group of prime order 2 is cyclic and hence commutative.",
     "why_others_are_wrong": {
       "D": "Commutativity is hereditary: every subgroup of a commutative (abelian) group is necessarily commutative."
@@ -816,7 +816,7 @@
     "accepted_min": 509,
     "accepted_max": 509,
     "subject": "Programming and Data Structures",
-    "topic": "Binary Search Trees - Array Representation",
+    "topic": "Binary Search Trees",
     "explanation": "For 1000 nodes (indices 0..999), levels 0..8 fill indices 0..510 and level 9 fills 511..999. Following right children from root 0 gives 0 → 2 → 6 → 14 → 30 → 62 → 126 → 254 → 510. Since 510 has no children (2*510+1 = 1021 > 999), 510 is the largest element, its parent 254 is the 2nd largest, and the left child of 254 (index 2*254 + 1 = 509, also a leaf) is the 3rd largest.",
     "difficulty": "Medium",
     "diagram": null,
@@ -838,7 +838,7 @@
     "accepted_min": 5,
     "accepted_max": 5,
     "subject": "Compiler Design",
-    "topic": "Syntax Analysis - LR(0) Items",
+    "topic": "Parsing",
     "explanation": "closure(I_0) = I_0 because no dot precedes a non-terminal. Advancing the dot over '+' gives kernel {[S → S + .R]}. Taking its closure adds [R → .R * P], [R → .P], [P → .(S)], and [P → .id], for a total of 5 items.",
     "difficulty": "Easy",
     "diagram": null,
@@ -860,7 +860,7 @@
     "accepted_min": 36,
     "accepted_max": 36,
     "subject": "Engineering Mathematics",
-    "topic": "Graph Theory - Connectivity",
+    "topic": "Discrete Mathematics",
     "explanation": "A disconnected simple graph on n vertices has the maximum number of edges when it consists of K_{n-1} and one isolated vertex, giving C(n - 1, 2) edges. For n = 10, C(9, 2) = 9 * 8 / 2 = 36.",
     "difficulty": "Easy",
     "diagram": null,
@@ -882,7 +882,7 @@
     "accepted_min": 8,
     "accepted_max": 8,
     "subject": "Databases",
-    "topic": "Normalization - Candidate Keys and Superkeys",
+    "topic": "Normal Forms",
     "explanation": "Attributes A and B never appear on the right-hand side of any FD, so every candidate key must contain AB. Since (AB)+ = {A, B, C, D, E}, AB is the unique candidate key. Any subset of the remaining 3 attributes {C, D, E} can be added to AB, giving 2^3 = 8 superkeys.",
     "difficulty": "Easy",
     "diagram": null,
@@ -904,7 +904,7 @@
     "accepted_min": 7,
     "accepted_max": 7,
     "subject": "Engineering Mathematics",
-    "topic": "Combinatorics - Integer Partitions",
+    "topic": "Discrete Mathematics",
     "explanation": "This equals the number of integer partitions of 6 into at most 3 non-negative parts: (6,0,0), (5,1,0), (4,2,0), (4,1,1), (3,3,0), (3,2,1), and (2,2,2), giving 7 arrangements.",
     "difficulty": "Easy",
     "diagram": null,
@@ -926,7 +926,7 @@
     "accepted_min": 0.85,
     "accepted_max": 0.85,
     "subject": "Computer Organization and Architecture",
-    "topic": "Cache Memory - Average Memory Access Time (AMAT)",
+    "topic": "Cache Memory",
     "explanation": "Initial AMAT = 10 + (1 - 0.8) * 100 = 30 ns. After optimization, 15 + (1 - h) * 100 <= 30 => (1 - h) * 100 <= 15 => 1 - h <= 0.15 => h >= 0.85.",
     "difficulty": "Easy",
     "diagram": null,
@@ -948,7 +948,7 @@
     "accepted_min": -0.5,
     "accepted_max": -0.5,
     "subject": "Engineering Mathematics",
-    "topic": "Calculus - Limits",
+    "topic": "Calculus",
     "explanation": "Substituting t = √x (so t → 0+), the limit becomes lim_{t→0+} t / (1 - e^(2t)). Applying L'Hôpital's rule gives lim_{t→0+} 1 / (-2 e^(2t)) = -1/2 = -0.5.",
     "difficulty": "Easy",
     "diagram": null,
@@ -970,7 +970,7 @@
     "accepted_min": 4,
     "accepted_max": 4,
     "subject": "Computer Networks",
-    "topic": "Application Layer - DNS Resolution",
+    "topic": "Application Layer: DNS and HTTP",
     "explanation": "In iterative resolution with empty caches, the resolver queries: (1) Root server (refers to .in), (2) .in TLD server (refers to .org.in), (3) .org.in server (refers to gate.org.in), and (4) gate.org.in authoritative server (returns IP of www.gate.org.in), totaling 4 query-response pairs.",
     "difficulty": "Easy",
     "diagram": null,
@@ -995,7 +995,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Engineering Mathematics",
-    "topic": "Combinatorics - Generating Functions",
+    "topic": "Discrete Mathematics",
     "explanation": "Write a_n = 1 + b_n, where b_n = n for odd n and 0 for even n. Then Σ a_n x^n = 1/(1-x) + (x + 3x^3 + 5x^5 + ...). Since d/dx (x / (1 - x^2)) = (1 + x^2)/(1 - x^2)^2 = 1 + 3x^2 + 5x^4 + ..., multiplying by x gives x(1 + x^2)/(1 - x^2)^2 + 1/(1 - x).",
     "why_others_are_wrong": {
       "B": "Gives coefficient 4 for x^1 instead of a_1 = 2.",
@@ -1025,7 +1025,7 @@
     },
     "correct_answer": ["D"],
     "subject": "Engineering Mathematics",
-    "topic": "Graph Theory - Adjacency Matrix Powers",
+    "topic": "Linear Algebra",
     "explanation": "In a simple graph, (A^3)_{ii} counts closed walks of length 3 starting and ending at vertex i, which correspond strictly to triangles containing i. Each 3-cycle has 3 starting vertices and 2 traversal directions (clockwise and counter-clockwise), so tr(A^3) counts every 3-cycle 6 times. Dividing by 6 gives the exact count.",
     "why_others_are_wrong": {
       "A": "Overcounts each 3-cycle by a factor of 6.",
@@ -1054,8 +1054,8 @@
       "D": "In a system that uses hashed page tables, if two distinct virtual addresses V1 and V2 map to the same value while hashing, then the memory access time of these addresses will not be the same."
     },
     "correct_answer": ["C"],
-    "subject": "Operating Systems",
-    "topic": "Memory Management - Page Tables and TLB",
+    "subject": "Operating System",
+    "topic": "Memory Management and Virtual Memory",
     "explanation": "An inverted page table is indexed by physical frame number, so translating a virtual address requires searching the table (linearly or via a hash chain). Because different virtual addresses sit at different positions in the search/chain, memory access time is NOT the same for all virtual addresses, making C FALSE.",
     "why_others_are_wrong": {
       "A": "Standard hardware behavior of a fully associative TLB (TRUE).",
@@ -1085,7 +1085,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Databases",
-    "topic": "Transactions - Conflict Serializability",
+    "topic": "Transactions and Concurrency Control",
     "explanation": "Precedence edges from conflicts on x: R_4(x) before W_2(x) gives T_4 → T_2; R_3(x) before W_2(x) gives T_3 → T_2. Conflicts on y: R_1(y) and W_1(y) before W_3(y) give T_1 → T_3; W_1(y) before R_4(y) gives T_1 → T_4; W_3(y) before R_4(y) gives T_3 → T_4. The unique topological order is T_1 → T_3 → T_4 → T_2.",
     "why_others_are_wrong": {
       "B": "Violates T_3 → T_4.",
@@ -1115,7 +1115,7 @@
     },
     "correct_answer": ["C"],
     "subject": "Digital Logic",
-    "topic": "Combinational Circuits - Decoders and Multiplexers",
+    "topic": "Combinational Circuits",
     "explanation": "Addressing 1024 = 2^10 words in S requires a 10:2^10 decoder (P); addressing 32 = 2^5 words in R requires a 5:2^5 decoder (Q); selecting between the output of S and the output of R using 1 mode bit M requires a 2:1 multiplexer (T).",
     "why_others_are_wrong": {
       "A": "Address decoding into 2^10 and 2^5 word lines uses decoders, not 10:1 or 5:1 multiplexers.",
@@ -1145,7 +1145,7 @@
     },
     "correct_answer": ["B"],
     "subject": "Digital Logic",
-    "topic": "Floating Point Representation - IEEE 754",
+    "topic": "Number Representation and Arithmetic",
     "explanation": "Decoding each register: R_A = -1.5 * 2^3 = -12.0; R_B = +1.125 * 2^5 = +36.0; R_C = +1.5 * 2^3 = +12.0. Checking B: A + B = -12 + 36 = 24 != C (12), so C = A + B is FALSE.",
     "why_others_are_wrong": {
       "A": "-12 + 12 = 0 is TRUE.",
@@ -1174,8 +1174,8 @@
       "D": "P = 3, Q = 7, R = 7, S = 3"
     },
     "correct_answer": ["D"],
-    "subject": "Operating Systems",
-    "topic": "CPU Scheduling - Round Robin",
+    "subject": "Operating System",
+    "topic": "CPU and I/O Scheduling",
     "explanation": "Tracing option D (P=3, Q=7, R=7, S=3) with quantum 4: Round 1 runs P(3, done) → Q(4, rem 3) → R(4, rem 3) → S(3, done). Round 2 runs Q(3, done) → R(3, done). Here there is NO context switch from R to Q, violating the given condition.",
     "why_others_are_wrong": {
       "A": "Runs P→Q→R→S→Q→R→Q, giving S→Q (1), R→Q (1), Q→R (2), S→P (0).",
@@ -1205,7 +1205,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Programming and Data Structures",
-    "topic": "Multidimensional Arrays",
+    "topic": "Arrays",
     "explanation": "Since j stays fixed at 0, the nested loops print row 0 of each of the three 3×3 slices: a[0][0][0..2] = 1 2 3, a[1][0][0..2] = 10 11 12, and a[2][0][0..2] = 19 20 21.",
     "why_others_are_wrong": {
       "B": "Corresponds to indexing a[i][k][0] instead of a[i][0][k].",
@@ -1235,7 +1235,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Programming and Data Structures",
-    "topic": "Bitwise Operators and ASCII Encoding",
+    "topic": "Programming in C",
     "explanation": "'P' = 80 (01010000_2) and 'x' = 120 (01111000_2). Computing: (a & b) = 80, so c = 80 + 42 = 122 ('z'); (a | b) = 120, so d = 120 - 45 = 75 ('K'); (a ^ b) = 40, so e = 40 + 43 = 83 ('S'). Printed with %c, the output is 'z K S'.",
     "why_others_are_wrong": {
       "B": "122, 75, 83 are the decimal ASCII values, which would be printed by %d rather than %c.",
@@ -1265,7 +1265,7 @@
     },
     "correct_answer": ["D"],
     "subject": "Engineering Mathematics",
-    "topic": "Linear Algebra - LU Decomposition",
+    "topic": "Linear Algebra",
     "explanation": "Factoring A = [[1,1,-2],[1,3,-1],[2,1,-5]] with L_{ii} = 1 gives L = [[1,0,0],[1,1,0],[2,-1/2,1]] and U = [[1,1,-2],[0,2,1],[0,0,-1/2]], so L_{32} = -1/2 and U_{33} = -1/2. Solving Ax = [4, 7, 7]^T yields x_3 = -1, x_2 = 2, and x_1 = 0.",
     "why_others_are_wrong": {
       "A": "Has wrong values for L_{32} and x_1.",
@@ -1295,7 +1295,7 @@
     },
     "correct_answer": ["A", "B", "C"],
     "subject": "Theory of Computation",
-    "topic": "Decidability - Rice's Theorem",
+    "topic": "Turing Machines and Undecidability",
     "explanation": "Equivalence of TMs (A), regularity of L(M) (B), and universality of L(M) (C) are all non-trivial semantic properties of recursively enumerable languages and are undecidable by Rice's theorem.",
     "why_others_are_wrong": {
       "D": "Decidable because M can read at most 1073 input symbols in 1073 steps, so simulating M for 1073 steps on all finitely many prefixes of length <= 1073 decides the problem."
@@ -1351,7 +1351,7 @@
     },
     "correct_answer": ["B", "C", "D"],
     "subject": "Theory of Computation",
-    "topic": "Context-Free Languages - Properties and Complements",
+    "topic": "Regular and Context-Free Languages",
     "explanation": "B is FALSE because L_2 is context-free. C is FALSE because L_2 ∩ L_3 = {a^n b^n c^n | n >= 0} is not context-free. D is FALSE because the complement of {ww} IS context-free (strings of odd length or strings with mismatched characters at distance |s|/2).",
     "why_others_are_wrong": {
       "A": "This statement is TRUE, so it is not among the FALSE options."
@@ -1379,7 +1379,7 @@
     },
     "correct_answer": ["A", "B", "C"],
     "subject": "Algorithms",
-    "topic": "Graph Algorithms - Minimum Spanning Tree Properties",
+    "topic": "Minimum Spanning Trees",
     "explanation": "A: In Kruskal's algorithm, the two smallest edges can never form a cycle in a simple graph, so both are always included. B: If the 3rd smallest edge is rejected, it must close a triangle with the 1st and 2nd edges; then the 4th smallest edge cannot lie inside that same 3-vertex triangle (in a simple graph) and must be accepted. C: The cut property guarantees the unique lightest crossing edge is in every MST.",
     "why_others_are_wrong": {
       "D": "When all edge weights are distinct, the MST of a connected graph is unique."
@@ -1407,7 +1407,7 @@
     },
     "correct_answer": ["A", "B", "C"],
     "subject": "Engineering Mathematics",
-    "topic": "Graph Theory - Petersen Graph",
+    "topic": "Discrete Mathematics",
     "explanation": "The Petersen graph contains 5-cycles (so chromatic number >= 3) and is 3-colorable (A). Although non-Hamiltonian, it is hypohamiltonian and contains a Hamiltonian path (B). The alternative drawing in option C is a standard isomorphic embedding of the Petersen graph (C).",
     "why_others_are_wrong": {
       "D": "The independence number of the Petersen graph is 4, not 3."
@@ -1435,7 +1435,7 @@
     },
     "correct_answer": ["A", "B", "C"],
     "subject": "Engineering Mathematics",
-    "topic": "Recurrence Relations - Josephus Problem",
+    "topic": "Discrete Mathematics",
     "explanation": "This is the Josephus recurrence with closed form f(2^k + l) = 2l + 1 for 0 <= l < 2^k. Thus: f(2^n - 1) = f(2^(n-1) + 2^(n-1) - 1) = 2^n - 1 (A); f(2^n) = 2(0) + 1 = 1 (B); f(5 * 2^n) = f(2^(n+2) + 2^n) = 2^(n+1) + 1 (C).",
     "why_others_are_wrong": {
       "D": "f(2^n + 1) = 2(1) + 1 = 3 for all n >= 1, not 2^n + 1."
@@ -1463,7 +1463,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Engineering Mathematics",
-    "topic": "Graph Theory - Adjacency Matrix Properties",
+    "topic": "Linear Algebra",
     "explanation": "(A^2)_{ii} = Σ_k A_{ik} A_{ki} = Σ_k (A_{ik})^2 = deg(v_i), so the diagonal entries of A^2 equal the vertex degrees (A).",
     "why_others_are_wrong": {
       "B": "Fails for bipartite graphs like path P_3 (n = 3): A^2 + I_3 has zeros at (1, 2) and (2, 1) because walks of length 2 cannot connect adjacent vertices.",
@@ -1493,7 +1493,7 @@
     },
     "correct_answer": ["A", "C", "D"],
     "subject": "Engineering Mathematics",
-    "topic": "Linear Algebra - Eigenvectors",
+    "topic": "Linear Algebra",
     "explanation": "Multiplying A by each vector: for A, Av = [-1, 1, 0, 1]^T = 1*v; for C, Av = [-3, 0, 6, 6]^T = 3*v; for D, Av = [0, 3, -9, 0]^T = 3*v. Thus A, C, and D are eigenvectors.",
     "why_others_are_wrong": {
       "B": "For v = [1, 0, -1, 0]^T, Av = [-7, -5, 12, 25]^T, which is not a scalar multiple of v."
@@ -1521,7 +1521,7 @@
     },
     "correct_answer": ["A", "B", "D"],
     "subject": "Computer Organization and Architecture",
-    "topic": "Cache Memory - Direct Mapped Cache",
+    "topic": "Cache Memory",
     "explanation": "16-bit address splits into 5-bit tag, 5-bit index (2 KB / 64 B = 32 lines), and 6-bit offset. Decoding (tag, index): P (0xA248) = (20, 9), S (0xA262) = (20, 9), Q (0xC28A) = (24, 10), R (0xCA8A) = (25, 10). P and S belong to the same block at index 9 with no conflicts, so P is never evicted (B) and every access to S hits (A). Q and R map to index 10 with different tags, so every access to R evicts Q (D).",
     "why_others_are_wrong": {
       "C": "At the end of execution, P, S (in block 9) and R (in block 10) all reside in the cache, not just R and S."
@@ -1549,7 +1549,7 @@
     },
     "correct_answer": ["B", "D"],
     "subject": "Computer Networks",
-    "topic": "IP Addressing - CIDR Route Aggregation",
+    "topic": "IPv4, Fragmentation, CIDR and NAT",
     "explanation": "The subnets cover third-octet ranges 164–167 (12.20.164.0/22, which already contains 166–167), 168–169, and 170–171, spanning 12.20.164.0 to 12.20.171.255. Since 164 is not a multiple of 8, it cannot form a single /21 block; instead it aggregates exactly into two /22 blocks: 12.20.164.0/22 (B) and 12.20.168.0/22 (D).",
     "why_others_are_wrong": {
       "A": "164 is not divisible by 16, so 12.20.164.0/20 is not a valid /20 CIDR prefix.",
@@ -1575,7 +1575,7 @@
     "accepted_min": 2,
     "accepted_max": 2,
     "subject": "Databases",
-    "topic": "SQL - Division using NOT EXISTS and EXCEPT",
+    "topic": "SQL",
     "explanation": "The query returns all students registered for every course offered by department D01 ({C11, C12}). Checking the Register table: S01 has {C11, C12} and S04 has {C11, C12}, while S02, S03, and S05 miss at least one of them. Thus 2 rows are returned.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1597,7 +1597,7 @@
     "accepted_min": 0.5,
     "accepted_max": 0.5,
     "subject": "Computer Networks",
-    "topic": "Network Layer - Distance Vector Routing (Count-to-Infinity)",
+    "topic": "Routing (Distance Vector and Link State)",
     "explanation": "After Q-R fails, Q sets its distance to R to infinity while P still believes its distance to R is 2 (via Q). A routing loop forms if and only if P sends its stale update to Q before Q sends its infinity update to P. Since both send updates at the same average rate independently, by symmetry this happens with probability 0.5.",
     "difficulty": "Medium",
     "diagram": "Linear 3-router topology P—Q—R with unit link costs.",
@@ -1619,7 +1619,7 @@
     "accepted_min": 24,
     "accepted_max": 24,
     "subject": "Engineering Mathematics",
-    "topic": "Graph Theory - Directed Spanning Trees (Arborescences)",
+    "topic": "Discrete Mathematics",
     "explanation": "Ignoring self-loops, edges go from i to j whenever i > j (a DAG). To form an arborescence rooted at 5, each vertex j ∈ {1, 2, 3, 4} independently chooses exactly one incoming edge from a vertex i > j (no cycles can form since all edges strictly decrease vertex indices). Choices: 1 for vertex 4, 2 for vertex 3, 3 for vertex 2, and 4 for vertex 1, giving 1 * 2 * 3 * 4 = 24.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1641,7 +1641,7 @@
     "accepted_min": 7.07,
     "accepted_max": 7.09,
     "subject": "Computer Networks",
-    "topic": "Network Performance - Transmission and Propagation Delay",
+    "topic": "Layering, Switching and Performance Metrics",
     "explanation": "Propagation delay T_p = (2100 × 10^3 m) / (3 × 10^8 m/s) = 7 ms. Transmission delay T_t = (1000 × 8 bits) / (100 × 10^6 bits/s) = 0.08 ms. Total time = 7 + 0.08 = 7.08 ms.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1663,7 +1663,7 @@
     "accepted_min": 33,
     "accepted_max": 33,
     "subject": "Computer Networks",
-    "topic": "Transport Layer - TCP Sequence Number Space",
+    "topic": "TCP: Flow Control, Congestion Control and Sockets",
     "explanation": "At 1 Gbps = 10^9 / 8 = 1.25 × 10^8 bytes/s, bytes transmitted in 60 s = 60 × 1.25 × 10^8 = 7.5 × 10^9 bytes. Since 2^32 ≈ 4.29 × 10^9 < 7.5 × 10^9 < 2^33 ≈ 8.59 × 10^9, at least 33 bits are required.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1685,7 +1685,7 @@
     "accepted_min": 1.42,
     "accepted_max": 1.45,
     "subject": "Computer Organization and Architecture",
-    "topic": "Pipelining - Branch Prediction and Speedup",
+    "topic": "Instruction Pipelining and Hazards",
     "explanation": "CPI of X1 = 1 + 0.30 * 2 = 1.6. In X2, only 20% of branches are mispredicted, so CPI of X2 = 1 + 0.30 * 0.20 * 2 = 1.12. With identical clock rates, speedup = 1.6 / 1.12 = 1.42857 ≈ 1.43.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1707,7 +1707,7 @@
     "accepted_min": 0,
     "accepted_max": 0,
     "subject": "Programming and Data Structures",
-    "topic": "Queues - Queue Manipulation",
+    "topic": "Queues",
     "explanation": "Each time an element x is dequeued from Q1 and enqueued at the rear of Q2, all previously inserted elements in Q2 can be rotated behind x by dequeuing from Q2 and enqueuing back into Q2 (0 rotations for 1, 1 for 2, 2 for 3, 3 for 4). This reverses Q1 into Q2 using 0 Enqueue operations on Q1.",
     "difficulty": "Medium",
     "diagram": "Initial state: Q1=[1,2,3,4], Q2=[]; Final state: Q1=[], Q2=[4,3,2,1].",
@@ -1728,8 +1728,8 @@
     "correct_answer": null,
     "accepted_min": 153,
     "accepted_max": 153,
-    "subject": "Operating Systems",
-    "topic": "File Systems - Contiguous vs Linked Allocation",
+    "subject": "Operating System",
+    "topic": "File Systems",
     "explanation": "In contiguous allocation (A), blocks 51..100 must be read and written one position forward (50 reads + 50 writes = 100), plus 1 write for the new block, giving n_A = 101. In linked allocation (B), blocks 1..50 must be read sequentially (50 reads) to get the 50th block's pointer to the 51st block, then write the new block pointing to the 51st (1 write) and update the 50th block to point to the new block (1 write), giving n_B = 52. Total n_A + n_B = 101 + 52 = 153.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1750,8 +1750,8 @@
     "correct_answer": null,
     "accepted_min": 0.6,
     "accepted_max": 0.6,
-    "subject": "Operating Systems",
-    "topic": "Virtual Memory - LRU Page Replacement",
+    "subject": "Operating System",
+    "topic": "Memory Management and Virtual Memory",
     "explanation": "Tracing the 15 references with 4 frames (F=fault, H=hit): 7(F), 2(F), 7(H), 3(F), 2(H), 5(F), 3(H), 4(F, evict 7), 6(F, evict 2), 7(F, evict 5), 7(H), 1(F, evict 3), 5(F, evict 4), 6(H), 1(H). Total page faults = 9, so page fault rate = 9 / 15 = 0.6.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1773,7 +1773,7 @@
     "accepted_min": 80,
     "accepted_max": 80,
     "subject": "Compiler Design",
-    "topic": "Syntax Directed Translation - Precedence and Associativity",
+    "topic": "Syntax-Directed Translation",
     "explanation": "The grammar gives '%' (division) higher precedence than '#' (multiplication), and both operators are left-associative. Evaluating: 20 * (10 ÷ 5) * ((8 ÷ 2) ÷ 2) = 20 * 2 * (4 ÷ 2) = 20 * 2 * 2 = 80.",
     "difficulty": "Easy",
     "diagram": null,

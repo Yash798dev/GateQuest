@@ -348,7 +348,7 @@
       "C"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Linear Algebra - Matrix Powers",
+    "topic": "Linear Algebra",
     "explanation": "For A=[[1,2],[2,-1]], direct multiplication gives A²=5I. Therefore A⁸=(A²)⁴=5⁴I=625I, option C.",
     "difficulty": "Easy",
     "diagram": null,
@@ -380,7 +380,7 @@
       "A"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Calculus - Definite Integral",
+    "topic": "Calculus",
     "explanation": "An antiderivative is (t²/2)ln(t)−t²/4. At x=√e, the upper-limit value is 0; at t=1 it is −1/4. The definite integral is therefore 1/4, as required.",
     "difficulty": "Easy",
     "diagram": null,
@@ -412,7 +412,7 @@
       "B"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "Trees - Full Binary Tree Property",
+    "topic": "Trees",
     "explanation": "Let I be the number of internal nodes and L the number of leaves. A full binary tree has 2I child edges, while any tree with n nodes has n−1 edges. Thus 2I=n−1 and I=(n−1)/2.",
     "difficulty": "Easy",
     "diagram": null,
@@ -444,7 +444,7 @@
       "A"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Linear Algebra - Determinants and Matrix Identities",
+    "topic": "Linear Algebra",
     "explanation": "L²=L⁻¹ implies L³=I. Hence L⁶=I and L⁸=L². Since M=L⁸ and N=L², M−N is the zero matrix and its determinant is 0.",
     "difficulty": "Easy",
     "diagram": null,
@@ -476,7 +476,7 @@
       "A"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Mathematical Logic - Principle of Induction",
+    "topic": "Discrete Mathematics",
     "explanation": "Option A is the standard induction principle: the base case P(0) and implication P(x)⇒P(x+1) for all natural x establish P for every natural number.",
     "difficulty": "Easy",
     "diagram": null,
@@ -508,7 +508,7 @@
       "B"
     ],
     "subject": "Computer Networks",
-    "topic": "Network Layer and Transport Layer - ARP and TCP",
+    "topic": "TCP: Flow Control, Congestion Control and Sockets",
     "explanation": "Statement (i) is true: ARP resolves an IPv4 address to a link-layer address on a local network. Statement (ii) is false because TCP is full duplex and a segment can carry data and an acknowledgement together.",
     "difficulty": "Easy",
     "diagram": null,
@@ -540,7 +540,7 @@
       "A"
     ],
     "subject": "Computer Networks",
-    "topic": "Routing Algorithms - Distance Vector and Link State",
+    "topic": "Routing (Distance Vector and Link State)",
     "explanation": "Distance-vector routing is based on Bellman-Ford relaxation; link-state routing computes shortest paths using Dijkstra’s algorithm.",
     "difficulty": "Easy",
     "diagram": null,
@@ -572,7 +572,7 @@
       "D"
     ],
     "subject": "Computer Networks",
-    "topic": "IPv4 - Protocol Field and Encapsulation",
+    "topic": "IPv4, Fragmentation, CIDR and NAT",
     "explanation": "RIP is an application-layer routing protocol carried over UDP; it is not identified directly by its own protocol number in the IPv4 Protocol field. ICMP, IGMP and OSPF are directly carried in IP.",
     "difficulty": "Easy",
     "diagram": null,
@@ -604,7 +604,7 @@
       "D"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "C Programming - Pointers and Overlapping String Copy",
+    "topic": "Programming in C",
     "explanation": "The source starts at a+2, so the first copied character is H. Copying forward into the same array overwrites the source as it advances; the terminating null is not copied. The residual suffix therefore remains and the resulting printed string is “Hello World!d!”.",
     "difficulty": "Easy",
     "diagram": null,
@@ -636,7 +636,7 @@
       "A"
     ],
     "subject": "Algorithms",
-    "topic": "Searching - Minimum Comparisons",
+    "topic": "Searching",
     "explanation": "For N≥2 distinct elements, compare any two elements. The smaller of the pair is guaranteed not to be the largest in the entire list, so one comparison suffices.",
     "difficulty": "Easy",
     "diagram": null,
@@ -668,7 +668,7 @@
       "C"
     ],
     "subject": "Compiler Design",
-    "topic": "Intermediate Code Generation - Backpatching",
+    "topic": "Intermediate Code Generation",
     "explanation": "Backpatching maintains lists of unresolved jump targets and fills them when target addresses become known. It supports one-pass generation for Boolean expressions and flow-of-control statements.",
     "difficulty": "Easy",
     "diagram": null,
@@ -700,7 +700,7 @@
       "C"
     ],
     "subject": "Compiler Design",
-    "topic": "Syntax Directed Translation - S-attributed and L-attributed Definitions",
+    "topic": "Syntax-Directed Translation",
     "explanation": "Rule 1 has inherited attributes depending on the parent/right sibling in a way that violates L-attributed ordering, and it is not S-attributed. Rule 2 has an inherited attribute for D depending on C, so it is L-attributed but not S-attributed. Rule 3 uses only synthesized attributes, so it is both S- and L-attributed.",
     "difficulty": "Easy",
     "diagram": null,
@@ -732,7 +732,7 @@
       "D"
     ],
     "subject": "Computer Networks",
-    "topic": "IPv4 Fragmentation - MTU and Fragment Sizes",
+    "topic": "IPv4, Fragmentation, CIDR and NAT",
     "explanation": "UDP datagram length is 7488+8=7496 bytes. IPv4 adds 20 bytes, total 7516. Each non-final fragment carries at most 1480 bytes of IP payload (multiple of 8): five carry 7400, leaving 96 bytes. The last fragment totals 96+20=116 bytes; total fragments=6.",
     "difficulty": "Easy",
     "diagram": null,
@@ -764,7 +764,7 @@
       "A"
     ],
     "subject": "Theory of Computation",
-    "topic": "Pushdown Automata - Deterministic CFLs",
+    "topic": "Context-Free Grammars and Push-Down Automata",
     "explanation": "Every regular language can be recognized by a deterministic finite automaton, which is a special case of a deterministic pushdown automaton. Hence every regular language is accepted.",
     "difficulty": "Easy",
     "diagram": null,
@@ -796,7 +796,7 @@
       "D"
     ],
     "subject": "Theory of Computation",
-    "topic": "Decidability - Context-Free Languages",
+    "topic": "Turing Machines and Undecidability",
     "explanation": "Emptiness of a context-free grammar is decidable: determine whether any terminal string can be derived from the start symbol. Equivalence of two CFGs and emptiness of intersection of two CFLs are undecidable in general; equality with a regular language is also undecidable.",
     "difficulty": "Easy",
     "diagram": null,
@@ -827,8 +827,8 @@
     "correct_answer": [
       "D"
     ],
-    "subject": "Operating Systems",
-    "topic": "CPU Scheduling - Shortest Remaining Time First",
+    "subject": "Operating System",
+    "topic": "CPU and I/O Scheduling",
     "explanation": "SRTF schedule: P1 runs 0–2; P3 runs 2–8; P1 runs 8–16; P4 runs 16–25; P2 runs 25–38. Turnaround times are 16, 37, 6 and 17 ms, so average=(76/4)=19 ms.",
     "difficulty": "Easy",
     "diagram": null,
@@ -861,7 +861,7 @@
       "C"
     ],
     "subject": "Databases",
-    "topic": "Transactions - ACID Properties and Isolation",
+    "topic": "Transactions and Concurrency Control",
     "explanation": "Both transfers read the same old balance and both credit B, while only one debit is reflected. This is a lost-update/concurrency anomaly (isolation violation) and it breaks the account-balance invariant (consistency violation).",
     "difficulty": "Easy",
     "diagram": null,
@@ -892,7 +892,7 @@
       "D"
     ],
     "subject": "Computer Organization and Architecture",
-    "topic": "Instruction Set Architecture - Programmer-visible State",
+    "topic": "Instruction Set and Addressing Modes",
     "explanation": "The architecturally visible register set, including the total number of registers, is part of the ISA. Cache size, clock frequency and cache-level count are implementation/microarchitectural choices.",
     "difficulty": "Easy",
     "diagram": null,
@@ -926,7 +926,7 @@
       "D"
     ],
     "subject": "Algorithms",
-    "topic": "Graph Traversal - BFS and DFS Properties",
+    "topic": "Graph Traversals",
     "explanation": "In an undirected DFS, every non-tree edge connects an ancestor and descendant (back edge). In BFS, endpoints of an edge have levels differing by at most one. Both traversals can enumerate connected components.",
     "difficulty": "Easy",
     "diagram": null,
@@ -957,7 +957,7 @@
       "C"
     ],
     "subject": "Theory of Computation",
-    "topic": "Theory of Computation - Closure Properties",
+    "topic": "Regular and Context-Free Languages",
     "explanation": "The correct pairings are: CFLs are closed under union (a) but not complement (b); recursive languages are closed under intersection (c); regular languages are closed under union (a) and intersection (c). The official key accepts B and C under the listed matching interpretation.",
     "difficulty": "Easy",
     "diagram": null,
@@ -990,7 +990,7 @@
       "C"
     ],
     "subject": "Digital Logic",
-    "topic": "Digital Logic - Boolean Circuit Analysis",
+    "topic": "Combinational Circuits",
     "explanation": "The circuit output simplifies to the NAND function ¬(XY)=X̅+Y̅. Options A, B and C are algebraically equivalent forms of this function; D is not.",
     "difficulty": "Easy",
     "diagram": {
@@ -1018,7 +1018,7 @@
     "accepted_min": 13,
     "accepted_max": 13,
     "subject": "Computer Organization and Architecture",
-    "topic": "Computer Arithmetic - Booth Multiplication",
+    "topic": "Design of ALU and Data Path",
     "explanation": "Booth recoding examines adjacent multiplier-bit pairs (Q_i,Q_{i−1}), with Q_{−1}=0. A 01 pair causes an addition and a 10 pair causes a subtraction; 00 and 11 cause no operation. Counting the nonzero transitions in the given 16-bit multiplier gives 13 operations.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1040,7 +1040,7 @@
     "accepted_min": 21,
     "accepted_max": 21,
     "subject": "Programming and Data Structures",
-    "topic": "C Programming - Euclidean Algorithm / GCD",
+    "topic": "Programming in C",
     "explanation": "The loop repeatedly subtracts the smaller positive value from the larger until they are equal. This is the subtraction-based Euclidean algorithm, so the final value is gcd(126,105)=21.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1062,7 +1062,7 @@
     "accepted_min": 250,
     "accepted_max": 250,
     "subject": "Digital Logic",
-    "topic": "Digital Logic - Ripple Counter Frequency Division",
+    "topic": "Sequential Circuits",
     "explanation": "A 4-bit binary ripple counter divides the input frequency by 2⁴=16. The last flip-flop output period is 64 μs, so its frequency is 1/64 μs=15.625 kHz; the input/counter clock frequency is 16×15.625=250 kHz.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1084,7 +1084,7 @@
     "accepted_min": 4,
     "accepted_max": 4,
     "subject": "Programming and Data Structures",
-    "topic": "Binary Search Trees - Insertion and Depth",
+    "topic": "Binary Search Trees",
     "explanation": "Insertion gives the search path for 19 as 10 → 15 → 30 → 20 → 19. There are four edges from 19 to the root.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1111,7 +1111,7 @@
       "A"
     ],
     "subject": "Computer Networks",
-    "topic": "Data Link Layer - Stop-and-Wait Utilization",
+    "topic": "Data Link Layer: Error Detection and Flow Control",
     "explanation": "Frame transmission time=3000/2000=1.5 s. One-way propagation is 0.1 s, so the cycle time is 1.5+2(0.1)=1.7 s. Utilization=1.5/1.7×100≈88.23%.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1143,7 +1143,7 @@
       "C"
     ],
     "subject": "Algorithms",
-    "topic": "Graph Algorithms - MST and Shortest Paths under Uniform Edge Shift",
+    "topic": "Minimum Spanning Trees",
     "explanation": "Every spanning tree has exactly |V|−1 edges, so adding α to every edge adds the same α(|V|−1) to every spanning-tree weight; all MSTs remain MSTs. Shortest paths can change because paths may contain different numbers of edges.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1175,7 +1175,7 @@
       "A"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "Data Structure Operations - Meld Complexity",
+    "topic": "Binary Heaps",
     "explanation": "Two unsorted doubly linked lists can be concatenated by pointer changes in Θ(1). Two array heaps can be combined and heapified in Θ(n). Merging two arbitrary BSTs can require sorting/rebuilding or repeated insertion, Θ(n log n) worst case.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1207,7 +1207,7 @@
       "A"
     ],
     "subject": "Computer Organization and Architecture",
-    "topic": "Cache Memory - Address Fields and Capacity",
+    "topic": "Cache Memory",
     "explanation": "With 4 tag bits, 12 index bits and zero byte-offset bits, the address width is 16 bits, giving 2¹⁶=64 KB main memory. The cache has 2¹² one-byte blocks, giving 4 KB.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1239,7 +1239,7 @@
       "C"
     ],
     "subject": "Compiler Design",
-    "topic": "Parsing - SLR, LALR and CLR Grammars",
+    "topic": "Parsing",
     "explanation": "The grammar is LALR(1) but not SLR(1): the SLR(1) FOLLOW-based reductions introduce a conflict, while the more precise LR(1) lookaheads permit the LALR parser. Thus option C is correct.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1271,7 +1271,7 @@
       "D"
     ],
     "subject": "Algorithms",
-    "topic": "Searching - Bitonic Array Search",
+    "topic": "Searching",
     "explanation": "Find the peak of a bitonic array by binary search in O(log n), then binary-search the increasing and decreasing portions. This yields O(log n) worst-case comparisons, and the bound is asymptotically optimal.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1304,7 +1304,7 @@
       "C"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Relations - Partial Orders and Lattices",
+    "topic": "Discrete Mathematics",
     "explanation": "Pointwise order on Boolean-valued functions is a partial order: reflexive, antisymmetric and transitive. It is a lattice because meet and join are pointwise minimum and maximum.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1336,7 +1336,7 @@
       "D"
     ],
     "subject": "Digital Logic",
-    "topic": "Digital Logic - Karnaugh Maps and Boolean Minimization",
+    "topic": "Boolean Algebra and Minimization",
     "explanation": "The K-map has ones in the two outer columns and the two middle rows (Gray-code ordering). Grouping yields the equivalent compact form X̅Z̅+XZ, which is XNOR(X,Z); option D is that expression, and option A is an equivalent sum-of-products form according to the official key.",
     "difficulty": "Medium",
     "diagram": {
@@ -1372,7 +1372,7 @@
       "C"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Linear Algebra - LU Decomposition",
+    "topic": "Linear Algebra",
     "explanation": "With P=LU, solve LY=Q followed by UX=Y. If P is invertible, det(P)=det(L)det(U) and unit-lower-triangular L has determinant 1, so U is invertible. If P is singular, U has a zero diagonal entry. Symmetry of P does not imply symmetry of L and U.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1402,7 +1402,7 @@
       "A"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "Stacks - Supporting Constant-time Minimum",
+    "topic": "Stacks",
     "explanation": "Store at each stack record a pointer to the minimum record beneath it. On push, compute the new minimum pointer in O(1); on pop, the previous minimum is immediately available. This supports MIN in O(1) without worsening push/pop.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1435,7 +1435,7 @@
       "D"
     ],
     "subject": "Databases",
-    "topic": "Relational Database Design - Third Normal Form",
+    "topic": "Normal Forms",
     "explanation": "For R1, candidate key AD; D→E violates 3NF because D is not a superkey and E is non-prime. For R2, candidate key C; A→D and A→B violate 3NF because A is not a superkey and D,B are non-prime. Thus both are not in 3NF.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1465,8 +1465,8 @@
     "correct_answer": [
       "D"
     ],
-    "subject": "Operating Systems",
-    "topic": "Virtual Memory - Page Replacement Policies",
+    "subject": "Operating System",
+    "topic": "Memory Management and Virtual Memory",
     "explanation": "Simulating the supplied frame sequence and the marked replacement points eliminates LRU, LFU and MFU; the sequence is consistent with the Optimal policy, which evicts the page whose next use is farthest in the future (or is never used again).",
     "difficulty": "Medium",
     "diagram": null,
@@ -1498,8 +1498,8 @@
       "C",
       "D"
     ],
-    "subject": "Operating Systems",
-    "topic": "Deadlocks - Resource Allocation Graph",
+    "subject": "Operating System",
+    "topic": "Deadlock",
     "explanation": "The claim graph contains cycles P1→R2→P2→R3→P3→R1→P1 and P2→R4→P4→R2→P2. Aborting P2 breaks both cycles; aborting both P1 and P4 also breaks both cycles. Hence C and D.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1532,7 +1532,7 @@
       "C"
     ],
     "subject": "Digital Logic",
-    "topic": "Floating Point - IEEE 754 Single Precision",
+    "topic": "Number Representation and Arithmetic",
     "explanation": "Decode the bit patterns: X=−9, Y=6 and Z=12. Then 4(X+Y)+Z=4(−3)+12=0; 2Y−Z=12−12=0; and 4X+3Z=−36+36=0. The sum X+Y+Z=9, not zero.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1564,7 +1564,7 @@
       "D"
     ],
     "subject": "Digital Logic",
-    "topic": "Digital Logic - Boolean Algebra Identities",
+    "topic": "Boolean Algebra and Minimization",
     "explanation": "Check each identity using Boolean algebra/truth-table evaluation. The official key identifies B, C and D as valid identities; A fails for at least one assignment.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1595,7 +1595,7 @@
       "D"
     ],
     "subject": "Compiler Design",
-    "topic": "Parsing - LL(1) Grammars and Ambiguity",
+    "topic": "Parsing",
     "explanation": "G1 has the classic dangling-else ambiguity and is not LL(1). G2 also has a predictive-choice conflict in the stated form, and the official key marks both grammars as not LL(1) and both as ambiguous.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1627,7 +1627,7 @@
       "C"
     ],
     "subject": "Theory of Computation",
-    "topic": "Regular Languages - Counting and Modular Constraints",
+    "topic": "Regular Expressions and Finite Automata",
     "explanation": "A is a*b* and regular. C is regular because a DFA can track the number of a’s modulo 7 and b’s modulo 9 using a finite product state space. B reduces to a^n b^n after intersection with {a,b}*, which is nonregular; D imposes equality of counts and is nonregular.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1658,7 +1658,7 @@
       "B"
     ],
     "subject": "Databases",
-    "topic": "Transaction Processing - Conflict Serializability",
+    "topic": "Transactions and Concurrency Control",
     "explanation": "Construct the precedence graph by adding an edge for each conflicting pair on the same item in different transactions. Only schedule B yields an acyclic precedence graph, so it is conflict-serializable.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1692,7 +1692,7 @@
       "D"
     ],
     "subject": "Databases",
-    "topic": "SQL - EXISTS, COUNT and JOIN",
+    "topic": "SQL",
     "explanation": "A uses EXISTS correctly; C uses COUNT(*)>0 correctly; D uses a natural join on the common rollno attribute and filters course 1470. B uses SIZEOF, which is not standard SQL.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1717,7 +1717,7 @@
     "accepted_min": 4.0,
     "accepted_max": 4.0,
     "subject": "Computer Organization and Architecture",
-    "topic": "Memory Hierarchy - Average Memory Access Time",
+    "topic": "Memory Interfacing and Hierarchy",
     "explanation": "AMAT= L1 hit time + L1 miss rate×(L2 access/miss service). Using L1=1 ns, L1 miss=0.1, L2 miss=0.2 and penalties 10 ns and 100 ns gives 1+0.1(10+0.2×100)=4.0 ns.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1739,7 +1739,7 @@
     "accepted_min": 260.2,
     "accepted_max": 261.2,
     "subject": "Computer Organization and Architecture",
-    "topic": "Pipelining - Execution Time",
+    "topic": "Instruction Pipelining and Hazards",
     "explanation": "Clock period is the maximum stage delay plus latch overhead: 250+10=260 ns. A 5-stage pipeline needs k+n−1=5+1000−1=1004 cycles. Time=1004×260 ns=261040 ns=261.04 μs.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1761,7 +1761,7 @@
     "accepted_min": 33,
     "accepted_max": 33,
     "subject": "Databases",
-    "topic": "Indexing - B+ Tree Insertion and Node Split",
+    "topic": "File Organization and Indexing",
     "explanation": "The target leaf overflows after inserting 23. Splitting the leaf promotes its smallest key to the parent; the parent then overflows and is split according to the specified separator convention. The parent of the leaf containing 25* has smallest key 33.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1782,8 +1782,8 @@
     "correct_answer": null,
     "accepted_min": 11,
     "accepted_max": 11,
-    "subject": "Operating Systems",
-    "topic": "Virtual Memory - Two-level Paging",
+    "subject": "Operating System",
+    "topic": "Memory Management and Virtual Memory",
     "explanation": "Page size 4096=2¹² bytes, so page offset is 12 bits. Each inner page-table page holds 4096/8=512=2⁹ entries, so the inner index is 9 bits. The remaining outer index is 32−12−9=11 bits.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1805,7 +1805,7 @@
     "accepted_min": 6,
     "accepted_max": 6,
     "subject": "Algorithms",
-    "topic": "Graph Algorithms - Tree Diameter using BFS",
+    "topic": "Graph Traversals",
     "explanation": "For a tree, two BFS sweeps find a diameter: start at any vertex, choose a farthest vertex u, then BFS from u and take the maximum distance. Applying this to the supplied tree gives diameter 6 edges.",
     "difficulty": "Medium",
     "diagram": {
@@ -1830,7 +1830,7 @@
     "accepted_min": 6,
     "accepted_max": 6,
     "subject": "Theory of Computation",
-    "topic": "Finite Automata - DFA for Product Modulo 7",
+    "topic": "Regular Expressions and Finite Automata",
     "explanation": "Because every alphabet symbol is nonzero modulo 7, the running product can only be one of the six nonzero residues {1,2,3,4,5,6}. Each residue is reachable, and distinct residues are distinguishable by a suitable continuation because multiplication by 1, 2, 3 or 4 permutes the nonzero residues. Hence the minimum DFA has 6 states; residue 0 is unreachable.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1852,7 +1852,7 @@
     "accepted_min": 3.0,
     "accepted_max": 3.0,
     "subject": "Computer Organization and Architecture",
-    "topic": "Processor Performance - CPI and Clock Cycle Time",
+    "topic": "Design of Control Unit",
     "explanation": "Total clock cycles are Σ(CPI×instruction count) = 2(2.25)+5(1.20)+4(1.65)+3(1.30), in units of 10⁸, giving 21×10⁸ cycles. Dividing by 6.3 s gives 3.333…×10⁸ cycles/s, hence cycle time 3.0 ns.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1874,7 +1874,7 @@
     "accepted_min": 111,
     "accepted_max": 111,
     "subject": "Programming and Data Structures",
-    "topic": "C Programming - Pointer Arithmetic and Side Effects",
+    "topic": "Programming in C",
     "explanation": "ptr initially points to arr[1]=50, so a=50. (*ptr)++ changes arr[1] to 51. ptr++ then points to arr[2]=10. The expression is 50+10+51=111.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1896,7 +1896,7 @@
     "accepted_min": 46,
     "accepted_max": 46,
     "subject": "Programming and Data Structures",
-    "topic": "C Programming - Function Calls and Loop Evaluation",
+    "topic": "Programming in C",
     "explanation": "g(n)=n+10 and f(n)=g(2n)=2n+10. Thus g(f(n))=2n+20. For n=1 and 2 the values are 22 and 24; sum=46.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1918,7 +1918,7 @@
     "accepted_min": 0.5,
     "accepted_max": 0.5,
     "subject": "Engineering Mathematics",
-    "topic": "Probability - Square-invariant Quadratic Polynomials",
+    "topic": "Probability and Statistics",
     "explanation": "Square invariance requires the unordered root multiset {α,β} to equal {α²,β²}. Matching roots directly gives α,β∈{0,1}, producing (0,0), (0,1), and (1,1). Matching them crosswise gives α=β² and β=α², whose additional nontrivial solution is {ω,ω²}, where ω³=1 and ω≠1; the 0 and 1 cases are already counted. Thus there are four distinct square-invariant quadratics, and two have equal roots: probability 2/4=0.5.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1940,7 +1940,7 @@
     "accepted_min": 0.7,
     "accepted_max": 0.8,
     "subject": "Engineering Mathematics",
-    "topic": "Probability - Expected Length of Randomly Cut Interval",
+    "topic": "Probability and Statistics",
     "explanation": "Let U be the uniform cut point. The segment containing 0.4 has length 1−U when U<0.4 and U when U>0.4. Its expectation is ∫₀^.4(1−u)du+∫_.4^1u du=0.74, which lies in the official accepted range.",
     "difficulty": "Medium",
     "diagram": null,

@@ -19,7 +19,7 @@
       "D"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Propositional Logic - Logical Equivalence and Contrapositive",
+    "topic": "Discrete Mathematics",
     "explanation": "(NOT p) => (NOT q) is the contrapositive of q => p (II), so they are logically equivalent. Also q => p is equivalent to (NOT q) OR p (III). Hence both II and III are logically equivalent.",
     "why_others_are_wrong": {
       "A": "p => q is the converse of q => p, not equivalent to (NOT p) => (NOT q).",
@@ -51,7 +51,7 @@
       "B"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "First-Order Logic - Quantifiers and Logical Implication",
+    "topic": "Discrete Mathematics",
     "explanation": "Since the domain is non-empty, there is at least one element x0, and by F there is some y0 with R(x0, y0), so exists y exists x R(x, y) holds (I is implied). By quantifier negation rules, NOT exists x (forall y NOT R(x, y)) is logically equivalent to forall x (exists y R(x, y)) = F (IV is implied). II and III are not implied (e.g., R(x, y) meaning x < y over integers satisfies F, yet has no single y greater than all x).",
     "why_others_are_wrong": {
       "A": "Omits I, which is implied over any non-empty domain.",
@@ -83,7 +83,7 @@
       "C"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Linear Algebra - Systems of Linear Equations",
+    "topic": "Linear Algebra",
     "explanation": "Since b = sum_{i=1}^n a_i = A * J_n, x = J_n is a particular solution. Since c = [c_1, ..., c_n]^T != 0 satisfies A * c = 0, any vector of the form x = J_n + t * c (for any real scalar t) also satisfies Ax = A*J_n + t*A*c = b + 0 = b. Therefore there are infinitely many solutions.",
     "why_others_are_wrong": {
       "A": "The non-trivial nullspace vector c yields infinitely many solutions, not a unique one.",
@@ -115,7 +115,7 @@
       "B"
     ],
     "subject": "Algorithms",
-    "topic": "Asymptotic Analysis - Growth Rate Comparison",
+    "topic": "Asymptotic Analysis",
     "explanation": "As n -> infinity: 100/n -> 0 (strictly smaller than constant 10), 10 is Theta(1), log_2(n) grows logarithmically, sqrt(n) = n^(0.5) grows faster than log_2(n), and n grows faster than sqrt(n). Thus the increasing order is 100/n, 10, log_2(n), sqrt(n), n.",
     "why_others_are_wrong": {
       "A": "Places log_2(n) before 100/n and 10.",
@@ -147,7 +147,7 @@
       "C"
     ],
     "subject": "Algorithms",
-    "topic": "Algorithm Design Paradigms",
+    "topic": "Greedy Algorithms",
     "explanation": "Kruskal's MST algorithm uses the Greedy paradigm (P <-> ii); Quicksort uses Divide and Conquer (Q <-> i); Floyd-Warshall all-pairs shortest path algorithm uses Dynamic Programming (R <-> iii).",
     "why_others_are_wrong": {
       "A": "Swaps Quicksort and Floyd-Warshall.",
@@ -179,7 +179,7 @@
       "B"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "Trees - Binary Search Tree Height",
+    "topic": "Binary Search Trees",
     "explanation": "With single-node height = 0, a binary tree of n = 15 nodes has minimum height floor(log_2(15)) = 3 (a complete/full binary tree of levels 0, 1, 2, 3 holding 1+2+4+8 = 15 nodes) and maximum height n - 1 = 14 (a skewed chain).",
     "why_others_are_wrong": {
       "A": "Counts nodes instead of edges (uses single-node height = 1).",
@@ -211,7 +211,7 @@
       "D"
     ],
     "subject": "Digital Logic",
-    "topic": "Number Representations - Fixed-Point Unsigned Range",
+    "topic": "Number Representation and Arithmetic",
     "explanation": "When all n bits are 0, the minimum value is 0. When all n bits are 1, the maximum value is sum_{k=-f}^{i-1} 2^k = (2^i - 1) + (1 - 2^(-f)) = 2^i - 2^(-f). Thus the range is 0 to (2^i - 2^(-f)).",
     "why_others_are_wrong": {
       "A": "Excludes 0 and overstates the maximum by 2^(-f).",
@@ -243,7 +243,7 @@
       "B"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "Linked Lists - Edge Cases and Null Pointer Dereference",
+    "topic": "Linked Lists",
     "explanation": "If list n is non-empty, p traverses to the last node of n and sets p->next = m, appending list m to the end of list n. However, if list n is empty (n == NULL, which is a valid NULL-terminated list), evaluating p->next in the while condition causes a null pointer dereference.",
     "why_others_are_wrong": {
       "A": "Fails when n is NULL (empty list).",
@@ -275,7 +275,7 @@
       "C"
     ],
     "subject": "Digital Logic",
-    "topic": "Arithmetic Circuits - 2's Complement Overflow Detection",
+    "topic": "Number Representation and Arithmetic",
     "explanation": "In 2's complement addition, overflow occurs if and only if adding two positive numbers (A7=0, B7=0) yields a negative sum (S7=1) or adding two negative numbers (A7=1, B7=1) yields a positive sum (S7=0). This condition is precisely (A7 . B7 . S7' + A7' . B7' . S7) = 1.",
     "why_others_are_wrong": {
       "A": "Carry-out C7 = 1 indicates unsigned overflow, not 2's complement signed overflow (e.g., (-1) + (-1) = -2 sets C7 = 1 without overflow).",
@@ -307,7 +307,7 @@
       "B"
     ],
     "subject": "Theory of Computation",
-    "topic": "Context-Free Grammars - Language Generation",
+    "topic": "Context-Free Grammars and Push-Down Automata",
     "explanation": "Each application of S -> abScT adds 'ab' on the left and 'cT' on the right, ending with S -> abcT. Thus S derives (ab)^n (cT)^n for n >= 1. Each independent occurrence of T derives b^(m_i) for any m_i >= 1 independently of the other T's, yielding {(ab)^n c b^(m_1) c b^(m_2) ... c b^(m_n) | n, m_1, ..., m_n >= 1}.",
     "why_others_are_wrong": {
       "A": "Restricts each T to derive only a single 'b'.",
@@ -339,7 +339,7 @@
       "D"
     ],
     "subject": "Computer Organization and Architecture",
-    "topic": "Instruction Set Architecture - Addressing Modes",
+    "topic": "Instruction Set and Addressing Modes",
     "explanation": "Since student.grade is located at a fixed compile-time byte offset X (e.g., 100 * sizeof(int) = 400 bytes) from the base address of student stored in R1, index (base-displacement) addressing mode X(R1) computes Effective Address = X + [R1] in a single instruction.",
     "why_others_are_wrong": {
       "A": "Post-increment only advances R1 by one element size and modifies R1.",
@@ -371,7 +371,7 @@
       "B"
     ],
     "subject": "Compiler Design",
-    "topic": "Intermediate Code Generation - Static Single Assignment (SSA)",
+    "topic": "Intermediate Code Generation",
     "explanation": "In Static Single Assignment (SSA) form, every variable is assigned exactly once, and every use refers to the most recent definition. Option B assigns unique names (p3, q4, p4, q5) and correctly preserves all data dependencies: q4 uses p3, and q5 uses p4 and q4.",
     "why_others_are_wrong": {
       "A": "Reassigns p1 and q1 multiple times, violating SSA.",
@@ -403,7 +403,7 @@
       "D"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "C Programming - Dynamic Memory Allocation and Memory Leaks",
+    "topic": "Programming in C",
     "explanation": "In C, void* returned by malloc converts implicitly to int*, and 'NULL == x' is valid. However, inside 'if (x)', x is overwritten with a new malloc() allocation without freeing the first allocated block, causing the first block's address to be lost (a memory leak).",
     "why_others_are_wrong": {
       "A": "In C (unlike C++), explicit casting of malloc's void* return value is not required.",
@@ -435,7 +435,7 @@
       "D"
     ],
     "subject": "Computer Networks",
-    "topic": "Transport Layer - TCP Connection Termination State Machine",
+    "topic": "TCP: Flow Control, Congestion Control and Sockets",
     "explanation": "When the client initiates active close by sending FIN, it enters FIN-WAIT-1. Upon receiving the server's ACK for that FIN, the client transitions to FIN-WAIT-2, where it waits for the server's FIN segment.",
     "why_others_are_wrong": {
       "A": "LAST-ACK is a server-side (passive close) state after the server sends its FIN.",
@@ -467,7 +467,7 @@
       "B"
     ],
     "subject": "Computer Networks",
-    "topic": "Network Security - Digital Signatures and Birthday Attacks",
+    "topic": "Application Layer: DNS and HTTP",
     "explanation": "A birthday attack finds a colliding pair (m, m') with H(m) = H(m') before signing. Because S is the one generating and signing m, S can prepare two colliding messages (one benign m, one fraudulent m') beforehand, sign m, and later claim S signed m' (repudiation/replacement). Neither a third party nor R can mount a birthday attack on an already-fixed message m (finding m' for a fixed m requires a second-preimage attack, not a birthday attack).",
     "why_others_are_wrong": {
       "A": "A third party cannot launch a birthday attack after m is already chosen and signed.",
@@ -499,7 +499,7 @@
       "A"
     ],
     "subject": "Databases",
-    "topic": "Normalization - Canonical Cover (Irreducible FD Set)",
+    "topic": "Normal Forms",
     "explanation": "Decompose RHS: V -> W, VW -> X, Y -> V, Y -> X, Y -> Z. Since V -> W, W is extraneous in VW -> X, reducing it to V -> X. Then Y -> V and V -> X imply Y -> X by transitivity, so Y -> X is redundant and removed. The irreducible canonical cover is {V -> W, V -> X, Y -> V, Y -> Z}.",
     "why_others_are_wrong": {
       "B": "W -> X is not implied by the original FDs.",
@@ -531,7 +531,7 @@
       "C"
     ],
     "subject": "Compiler Design",
-    "topic": "Parsing - FIRST and FOLLOW Sets",
+    "topic": "Parsing",
     "explanation": "From P -> xQRS, FOLLOW(Q) contains FIRST(RS) = (FIRST(R) - {epsilon}) U FIRST(S) (since R =>* epsilon). Here FIRST(R) = {w, epsilon} and FIRST(S) = {y}. Therefore FOLLOW(Q) = {w, y}.",
     "why_others_are_wrong": {
       "A": "FOLLOW sets contain only terminals (and $), never non-terminals like R.",
@@ -562,8 +562,8 @@
     "correct_answer": [
       "D"
     ],
-    "subject": "Operating Systems",
-    "topic": "Threads and Concurrency - Shared Resources",
+    "subject": "Operating System",
+    "topic": "Processes and Threads",
     "explanation": "All threads belonging to the same process share the process's address space, which includes the code segment, global/static variables (data segment), and the dynamically allocated heap. Only stack, registers, and PC are per-thread.",
     "why_others_are_wrong": {
       "A": "Heap is also shared among threads.",
@@ -590,7 +590,7 @@
     "accepted_min": 0.0,
     "accepted_max": 0.0,
     "subject": "Engineering Mathematics",
-    "topic": "Probability - Normal Distribution and Median",
+    "topic": "Probability and Statistics",
     "explanation": "Since X ~ N(0, sigma^2) is symmetric about 0, P(X <= 0) = 0.5 and P(X >= 0) = 0.5. Because Y = max(X, 0) >= 0 always, P(Y <= 0) = P(X <= 0) = 0.5 and P(Y >= 0) = 1 >= 0.5. Therefore the median of Y is 0.",
     "difficulty": "Easy",
     "diagram": null,
@@ -612,7 +612,7 @@
     "accepted_min": 18.0,
     "accepted_max": 18.0,
     "subject": "Engineering Mathematics",
-    "topic": "Graph Theory - Trees and Handshaking Lemma",
+    "topic": "Discrete Mathematics",
     "explanation": "A tree with n = 10 vertices has n - 1 = 9 edges. By the handshaking lemma, the sum of degrees of all vertices equals 2 * |E| = 2 * 9 = 18.",
     "difficulty": "Easy",
     "diagram": null,
@@ -634,7 +634,7 @@
     "accepted_min": 1.0,
     "accepted_max": 1.0,
     "subject": "Digital Logic",
-    "topic": "Boolean Minimization - K-Map and Universal NOR Gates",
+    "topic": "Boolean Algebra and Minimization",
     "explanation": "In the K-map, the 1's and the don't-care at (dc=01, ba=10) form a 2x2 quad covering {dc in {01, 11} (i.e., c = 1), ba in {00, 10} (i.e., a = 0)}. This simplifies to f = a' . c = (a + c')' = NOR(a, c'). Since complements are available, only 1 two-input NOR gate is required.",
     "difficulty": "Easy",
     "diagram": "4x4 Karnaugh map with rows dc and columns ba showing 1's and don't-cares X (source page 11)",
@@ -656,7 +656,7 @@
     "accepted_min": 4.0,
     "accepted_max": 4.0,
     "subject": "Theory of Computation",
-    "topic": "Finite Automata - Minimal DFA Construction",
+    "topic": "Regular Expressions and Finite Automata",
     "explanation": "L consists of all strings over {a, b} whose second-to-last symbol is 'b'. A DFA must remember the last 2 symbols read: {aa, ab, ba, bb}, where {ba, bb} are accepting states. Since all 4 states are pairwise distinguishable by strings of length <= 2, the minimal DFA requires 2^2 = 4 states.",
     "difficulty": "Easy",
     "diagram": null,
@@ -677,7 +677,7 @@
     "accepted_min": 2.6,
     "accepted_max": 2.6,
     "subject": "Databases",
-    "topic": "SQL - GROUP BY and Aggregate Functions",
+    "topic": "SQL",
     "marks": 1,
     "explanation": "The inner query groups the 13 employees by DeptName into 5 department counts: (AA, 4), (AB, 3), (AC, 3), (AD, 2), (AE, 1). The outer query averages these 5 counts: AVG = (4 + 3 + 3 + 2 + 1) / 5 = 13 / 5 = 2.6.",
     "difficulty": "Easy",
@@ -699,8 +699,8 @@
     "correct_answer": null,
     "accepted_min": 3.0,
     "accepted_max": 3.0,
-    "subject": "Operating Systems",
-    "topic": "CPU Scheduling - Preemptive SRTF",
+    "subject": "Operating System",
+    "topic": "CPU and I/O Scheduling",
     "explanation": "Gantt chart: P1(0-3, rem=4) -> P2(3-6, completes at 6) -> P4(6-8, completes at 8) -> P1(8-12, completes at 12) -> P3(12-17, completes at 17). Waiting times (CT - AT - BT): P1 = 12 - 0 - 7 = 5; P2 = 6 - 3 - 3 = 0; P3 = 17 - 5 - 5 = 7; P4 = 8 - 6 - 2 = 0. Average WT = (5 + 0 + 7 + 0) / 4 = 12 / 4 = 3.0 ms.",
     "difficulty": "Easy",
     "diagram": null,
@@ -722,7 +722,7 @@
     "accepted_min": 0.05,
     "accepted_max": 0.05,
     "subject": "Computer Organization and Architecture",
-    "topic": "Cache Memory - Local vs Global Miss Rate",
+    "topic": "Cache Memory",
     "explanation": "In 1000 instructions, total memory accesses = 1.4 * 1000 = 1400. L1 misses (which become L2 accesses) = 0.1 * 1400 = 140. Since L2 experiences 7 misses per 1000 instructions, the local miss rate of L2 = 7 / 140 = 0.05.",
     "difficulty": "Easy",
     "diagram": null,
@@ -749,7 +749,7 @@
       "A"
     ],
     "subject": "Algorithms",
-    "topic": "Graph Algorithms - MST and Shortest Paths Uniqueness",
+    "topic": "Minimum Spanning Trees",
     "explanation": "(I) is always true: distinct edge weights guarantee a unique Minimum Spanning Tree. (II) is false: distinct edge weights can still produce two different paths with the same total weight (e.g., a triangle with edges (u,v)=5, (u,w)=2, (w,v)=3 has two shortest paths of length 5 between u and v).",
     "why_others_are_wrong": {
       "B": "(II) is false and (I) is true.",
@@ -780,8 +780,8 @@
     "correct_answer": [
       "D"
     ],
-    "subject": "Operating Systems",
-    "topic": "Deadlocks - Non-Reentrant Locks",
+    "subject": "Operating System",
+    "topic": "Deadlock",
     "explanation": "Because the lock is non-reentrant, a single thread (x = 1) holding a single lock (y = 1) that attempts to acquire the same lock again (e.g., in a recursive function) will block forever waiting for itself to release the lock, resulting in self-deadlock. Thus minimum x = 1 and y = 1.",
     "why_others_are_wrong": {
       "A": "A second lock is unnecessary for self-deadlock with a non-reentrant lock.",
@@ -813,7 +813,7 @@
       "C"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Calculus - Limits and L'Hopital's Rule",
+    "topic": "Calculus",
     "explanation": "Substituting x = 1 yields the 0/0 form. Applying L'Hopital's rule: lim_{x->1} (7x^6 - 10x^4) / (3x^2 - 6x) = (7 - 10) / (3 - 6) = (-3) / (-3) = 1.",
     "why_others_are_wrong": {
       "A": "The ratio of derivatives at x = 1 is -3/-3 = 1, not 0.",
@@ -845,7 +845,7 @@
       "D"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Propositional Logic - Truth Tables and Implications",
+    "topic": "Discrete Mathematics",
     "explanation": "For (p -> q) -> r to be FALSE (a contradiction), we must have r = FALSE and (p -> q) = TRUE. With r = FALSE, (r -> p) = (FALSE -> p) = TRUE for all p. Therefore (r -> p) -> q simplifies to TRUE -> q, which is equivalent to q. Hence it is always TRUE when q is TRUE (and FALSE when q is FALSE, which occurs when p = FALSE, q = FALSE, r = FALSE).",
     "why_others_are_wrong": {
       "A": "When p = F, q = F, r = F, (p -> q) -> r is F, and (r -> p) -> q evaluates to F.",
@@ -877,7 +877,7 @@
       "A"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Linear Algebra - Vector Geometry and Angle Bisectors",
+    "topic": "Linear Algebra",
     "explanation": "The internal angle bisector of u and v lies along the sum of their unit vectors: u/||u|| + v/||v||. Multiplying by ||u|| gives u + (||u|| / ||v||) * v = u + 2v. Therefore alpha = 2.",
     "why_others_are_wrong": {
       "B": "1/2 inverts the ratio ||u|| / ||v||.",
@@ -909,7 +909,7 @@
       "B"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Linear Algebra - Symmetric Matrices, Frobenius Norm, and Eigenvalues",
+    "topic": "Linear Algebra",
     "explanation": "For a real symmetric matrix of rank 2, there are exactly two non-zero real eigenvalues lambda_1, lambda_2 (and n - 2 zero eigenvalues). The squared Frobenius norm equals the sum of squared eigenvalues: lambda_1^2 + lambda_2^2 = 50. Thus min(lambda_1^2, lambda_2^2) <= 25 => the smaller non-zero eigenvalue satisfies |lambda| <= 5, i.e., lies in [-5, 5] (I is necessarily true). However, if lambda_1 = 5 and lambda_2 = 5 (5^2 + 5^2 = 50), the largest magnitude is 5 (not strictly greater than 5), so (II) is not necessarily true.",
     "why_others_are_wrong": {
       "A": "(II) fails when both non-zero eigenvalues equal 5 (or +-5).",
@@ -941,7 +941,7 @@
       "C"
     ],
     "subject": "Computer Networks",
-    "topic": "Data Link Layer - CRC (Cyclic Redundancy Check)",
+    "topic": "Data Link Layer: Error Detection and Flow Control",
     "explanation": "Generator G = 1011 (degree 3). Append 3 zeros to message 01011011 -> 01011011000. Performing modulo-2 (XOR) division by 1011: 1011011000 / 1011 leaves remainder 101. Appending the 3-bit CRC remainder 101 to the message yields 01011011101.",
     "why_others_are_wrong": {
       "A": "Remainder 010 is incorrect.",
@@ -973,7 +973,7 @@
       "B"
     ],
     "subject": "Digital Logic",
-    "topic": "Sequential Circuits - Synchronous T and D Flip-Flops",
+    "topic": "Sequential Circuits",
     "explanation": "Next-state equations: Q1+ = Q1 XOR Q0 (since T = Q0) and Q0+ = Q1 (since D = Q1). Tracing (Q1, Q0): Initial = 11; after cycle 1 -> (1 XOR 1, 1) = 01; after cycle 2 -> (0 XOR 1, 0) = 10; after cycle 3 -> (1 XOR 0, 1) = 11; after cycle 4 -> (1 XOR 1, 1) = 01. Thus 11 after 3rd cycle and 01 after 4th cycle.",
     "why_others_are_wrong": {
       "A": "After cycle 4, Q0+ = Q1 = 1, giving 01, not 00.",
@@ -1005,7 +1005,7 @@
       "D"
     ],
     "subject": "Theory of Computation",
-    "topic": "Context-Free Grammars - Invariants and Derivations",
+    "topic": "Context-Free Grammars and Push-Down Automata",
     "explanation": "Every production of G adds either equal numbers of a's and b's (aSb, bSa) or an extra 'a' (SaS), so every string generated by G satisfies #(a) >= #(b). In option D ('babba'), #(a) = 2 < #(b) = 3, so it cannot be generated by G.",
     "why_others_are_wrong": {
       "A": "'abab' has #(a)=2, #(b)=2 and is derived via S -> SS -> (aSb)(aSb) -> abab.",
@@ -1037,7 +1037,7 @@
       "A"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "C Programming - Mutual Recursion",
+    "topic": "Recursion",
     "explanation": "Tracing calls (note ++n modifies fun2's local n before fun1 is called, so fun2 prints n+1 on return): fun1(5) prints 5 -> fun2(3) prints 3 -> fun1(4) prints 4 -> fun2(2) prints 2 -> fun1(3) prints 3 -> fun2(1) prints 1 -> fun1(2) prints 2 -> fun2(0) returns. Unwinding prints: fun1(2)->2, fun2(1)->2, fun1(3)->3, fun2(2)->3, fun1(4)->4, fun2(3)->4, fun1(5)->5. Full output: 53423122233445.",
     "why_others_are_wrong": {
       "B": "Incorrectly prints 0 inside fun2(0), which returns immediately.",
@@ -1069,7 +1069,7 @@
       "C"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "C Programming - Recursion, Stack Overflow, and Infinite Loops",
+    "topic": "Recursion",
     "explanation": "In foo(3), post-decrement 'val--' passes 3 to the recursive call foo(3), causing unbounded recursion foo(3) -> foo(3) -> ... and stack overflow (abnormal termination). In bar(3), bar(3) calls bar(2) -> bar(1) -> bar(0) which returns 0; however, val is never decremented inside the while loop of bar(1), so bar(1) repeatedly calls bar(0) forever without growing the stack (infinite loop).",
     "why_others_are_wrong": {
       "A": "Neither function terminates normally.",
@@ -1101,7 +1101,7 @@
       "B"
     ],
     "subject": "Theory of Computation",
-    "topic": "Regular and Context-Free Languages - Intersection",
+    "topic": "Regular and Context-Free Languages",
     "explanation": "L(G1) = {a^n c^m b^n | n, m >= 0} and L(G2) = {b^k c^p a^k | k, p >= 0}. Any string in both languages cannot start with 'a' (not in L(G2)) or 'b' (not in L(G1)), forcing n = k = 0. Thus L(G1) intersect L(G2) = {c^m | m >= 0} = c*, which is infinite (not finite) and regular.",
     "why_others_are_wrong": {
       "A": "c* contains infinitely many strings.",
@@ -1133,7 +1133,7 @@
       "A"
     ],
     "subject": "Theory of Computation",
-    "topic": "Context-Free Languages - Closure Under Union and Intersection",
+    "topic": "Regular and Context-Free Languages",
     "explanation": "Both L1 and L2 are context-free, and CFLs are closed under union, so L1 U L2 is context-free (I is true). However, L1 intersect L2 = {a^n b^n c^n | n >= 0}, which is the canonical non-context-free language (II is false).",
     "why_others_are_wrong": {
       "B": "II is not context-free and I is context-free.",
@@ -1165,7 +1165,7 @@
       "A"
     ],
     "subject": "Theory of Computation",
-    "topic": "Computability - Total Computable Functions and Graph Languages",
+    "topic": "Turing Machines and Undecidability",
     "explanation": "If f is computable, a decider for L_f checks input u#v by computing f(u) and comparing with v, halting with accept/reject (so L_f is recursive). Conversely, if L_f is recursive (in fact even if L_f is RE, since f is total!), given x, a TM can dovetail/enumerate all y in B* and test x#y in L_f; because f is total, the unique y = f(x) is guaranteed to be found and returned, making f computable. Note: Option A is the official GATE 2017 CS-1 key.",
     "why_others_are_wrong": {
       "B": "Although also mathematically equivalent for total functions (a known subtlety), Option A is the standard characterization and official key.",
@@ -1196,8 +1196,8 @@
     "correct_answer": [
       "B"
     ],
-    "subject": "Operating Systems",
-    "topic": "Virtual Memory - Page Replacement and Belady's Anomaly",
+    "subject": "Operating System",
+    "topic": "Memory Management and Virtual Memory",
     "explanation": "Random page replacement does not satisfy the stack (inclusion) property, so it can suffer from Belady's anomaly (S1 is true). LRU is a stack algorithm (pages in k frames are always a subset of pages in k+1 frames), so it never suffers from Belady's anomaly (S2 is false).",
     "why_others_are_wrong": {
       "A": "LRU never suffers from Belady's anomaly.",
@@ -1229,7 +1229,7 @@
       "D"
     ],
     "subject": "Databases",
-    "topic": "Tuple Relational Calculus - Safe Queries",
+    "topic": "Tuple Relational Calculus",
     "explanation": "In the official GATE 2017 CS-1 key, the intended query in all three options bounds t[EmpName] to u[EmpName] (and treats t's schema as projecting EmpName with the typo t[DeptId] intended as u[DeptId]), making all three queries return finite subsets of EMP's domain and thus safe (Option D). (Strictly, if t has attribute DeptId unconstrained by equality in I and II, only III would be safe; IIT Roorkee's official key is D.)",
     "why_others_are_wrong": {
       "A": "Excludes (III), which is definitely safe.",
@@ -1261,7 +1261,7 @@
       "A"
     ],
     "subject": "Databases",
-    "topic": "Transactions and Concurrency Control - Wound-Wait Deadlock Prevention",
+    "topic": "Transactions and Concurrency Control",
     "explanation": "This is the Wound-Wait scheme: an older transaction T2 (smaller timestamp) wounds/kills younger T1, while a younger T2 waits for older T1. Wait-for edges only go from younger to older timestamps, preventing cycles (deadlock-free). Because killed transactions retain their original timestamp, any transaction eventually becomes the oldest in the system and cannot be killed by anyone else, guaranteeing completion (starvation-free).",
     "why_others_are_wrong": {
       "B": "Retaining the original timestamp upon restart prevents starvation.",
@@ -1288,7 +1288,7 @@
     "accepted_min": 1024.0,
     "accepted_max": 1024.0,
     "subject": "Compiler Design",
-    "topic": "Control Flow Analysis - Path Counting",
+    "topic": "Data Flow Analysis",
     "explanation": "The grammar generates a sequence of 10 sequential if-then-else statements (no nesting, since the then/else branches are non-branching expressions). Each if-then-else statement has 2 independent paths, so 10 sequential statements yield 2^10 = 1024 control flow paths.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1310,7 +1310,7 @@
     "accepted_min": 11.0,
     "accepted_max": 11.0,
     "subject": "Computer Networks",
-    "topic": "Network Security - RSA Key Generation",
+    "topic": "Application Layer: DNS and HTTP",
     "explanation": "phi(n) = (p - 1)(q - 1) = 12 * 16 = 192. The private key d satisfies e * d == 1 (mod 192), i.e., 35 * d == 1 (mod 192). Testing: 35 * 11 = 385 = 2 * 192 + 1 == 1 (mod 192). Thus d = 11.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1332,7 +1332,7 @@
     "accepted_min": 86.5,
     "accepted_max": 89.5,
     "subject": "Computer Networks",
-    "topic": "Data Link Layer - Stop-and-Wait ARQ Efficiency",
+    "topic": "Data Link Layer: Error Detection and Flow Control",
     "explanation": "Data bytes = 1980 - 20 = 1960 bytes => Useful time T_data = (1960 * 8) / 10^6 = 15.68 ms. Frame transmission time T_frame = (1980 * 8) / 10^6 = 15.84 ms. ACK transmission time T_ack = (20 * 8) / 10^6 = 0.16 ms. Round-trip propagation = 2 * 0.75 = 1.50 ms. Processing time = 0.25 ms (or 0.50 ms if both frames processed). Total cycle time = 15.84 + 1.50 + 0.16 + 0.25 = 17.75 ms (or 18.00 ms). Efficiency = 15.68 / 17.75 = 88.34% (or 15.68 / 18.00 = 87.11%), both within the official range 86.5 to 89.5.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1354,7 +1354,7 @@
     "accepted_min": 4.0,
     "accepted_max": 4.0,
     "subject": "Databases",
-    "topic": "Relational Algebra - Division Operator",
+    "topic": "Relational Algebra",
     "explanation": "T1 contains all courses taken by SA: {CA, CB, CC}. The relational division CR / T1 returns all students who have taken every course in {CA, CB, CC}. These students are SA, SC, SD, and SF (SB lacks CA; SE lacks CC). Thus T2 has 4 rows.",
     "difficulty": "Easy",
     "diagram": "Table CR(StudentName, CourseName) with 18 rows (source page 21)",
@@ -1376,7 +1376,7 @@
     "accepted_min": 271.0,
     "accepted_max": 271.0,
     "subject": "Engineering Mathematics",
-    "topic": "Combinatorics - Inclusion-Exclusion Principle",
+    "topic": "Discrete Mathematics",
     "explanation": "By Inclusion-Exclusion: |A3 U A5 U A7| = floor(500/3) + floor(500/5) + floor(500/7) - floor(500/15) - floor(500/21) - floor(500/35) + floor(500/105) = 166 + 100 + 71 - 33 - 23 - 14 + 4 = 271.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1398,7 +1398,7 @@
     "accepted_min": 5.0,
     "accepted_max": 5.0,
     "subject": "Algorithms",
-    "topic": "Divide and Conquer - Binary Search Lower Bound",
+    "topic": "Divide and Conquer",
     "explanation": "There are 32 possible valid arrays (having 0, 1, 2, ..., or 31 ones), and each probe yields 2 outcomes (0 or 1). By the information-theoretic lower bound, distinguishing 32 outcomes requires at least ceil(log_2(32)) = 5 probes. Binary search on 31 elements achieves this bound in at most 5 probes.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1420,7 +1420,7 @@
     "accepted_min": -16.0,
     "accepted_max": -16.0,
     "subject": "Computer Organization and Architecture",
-    "topic": "Instruction Set Architecture - PC-Relative Addressing",
+    "topic": "Instruction Set and Addressing Modes",
     "explanation": "When executing 'beq' at instruction i+3, the PC points to the next instruction at i+4 (byte address Addr(i) + 16). To branch back to target address Addr(i), Offset = Target - PC = Addr(i) - (Addr(i) + 16) = -16 bytes.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1442,7 +1442,7 @@
     "accepted_min": 1.49,
     "accepted_max": 1.52,
     "subject": "Computer Organization and Architecture",
-    "topic": "Pipelining - Cycle Time and Speedup",
+    "topic": "Instruction Pipelining and Hazards",
     "explanation": "For NP (5 stages): cycle time = max(5, 4, 20, 10, 3) + 2 = 22 ns. Time for 20 instructions = (5 + 20 - 1) * 22 = 24 * 22 = 528 ns. For EP (6 stages): cycle time = max(5, 4, 12, 8, 10, 3) + 2 = 14 ns. Time for 20 instructions = (6 + 20 - 1) * 14 = 25 * 14 = 350 ns. Speedup = 528 / 350 = 1.5086 -> 1.51.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1464,7 +1464,7 @@
     "accepted_min": 76.0,
     "accepted_max": 76.0,
     "subject": "Computer Organization and Architecture",
-    "topic": "Cache Memory - Compulsory and Conflict Misses",
+    "topic": "Cache Memory",
     "explanation": "Number of sets = 256 / 2 = 128. Blocks {0, 128, 256} all map to Set 0, and blocks {1, 129, 257} all map to Set 1. In the first pass of the 8-access Set-0 pattern (0, 128, 256, 128, 0, 128, 256, 128): 0(M-comp), 128(M-comp), 256(M-comp, evicts 0), 128(H), 0(M-conf, evicts 256), 128(H), 256(M-conf, evicts 0), 128(H) -> 3 compulsory + 2 conflict misses. In each of the remaining 9 passes for Set 0: 0(M-conf), 128(H), 256(M-conf), 128(H), 0(M-conf), 128(H), 256(M-conf), 128(H) -> 4 conflict misses per pass. Total conflict misses in Set 0 = 2 + 9*4 = 38. Symmetrically, Set 1 has 38 conflict misses. Total conflict misses = 38 + 38 = 76.",
     "difficulty": "Hard",
     "diagram": null,
@@ -1486,7 +1486,7 @@
     "accepted_min": 2.0,
     "accepted_max": 2.0,
     "subject": "Compiler Design",
-    "topic": "Code Generation - Ershov Numbers and Register Allocation",
+    "topic": "Local Optimisation",
     "explanation": "Using Sethi-Ullman / Ershov numbering with immediate operands supported in arithmetic instructions: (1) Load b -> R1, Load c -> R2, Add R1 = R1 + R2 (R2 free). (2) Div R1 = R1 / 3 (immediate). (3) Load d -> R2, Add R1 = R1 + R2 (R2 free). (4) Load a -> R2, Sub R2 = R2 - 1 (immediate). (5) Mul R1 = R2 * R1. Only 2 registers (R1 and R2) are required.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1508,7 +1508,7 @@
     "accepted_min": 3.0,
     "accepted_max": 3.0,
     "subject": "Programming and Data Structures",
-    "topic": "C Programming - Unsigned Integer Arithmetic Underflow",
+    "topic": "Programming in C",
     "explanation": "strlen(x) = 3 and strlen(y) = 5, both unsigned. Therefore strlen(s) - strlen(t) = 3u - 5u wraps around modulo 2^32 (or 2^64) to a huge positive unsigned integer, which is strictly greater than c = 0. Thus the ternary operator selects strlen(s) = 3 and prints 3.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1530,7 +1530,7 @@
     "accepted_min": 14.0,
     "accepted_max": 14.0,
     "subject": "Computer Organization and Architecture",
-    "topic": "Cache Memory - Direct Mapped vs Set-Associative Tag Bits",
+    "topic": "Cache Memory",
     "explanation": "Moving from direct-mapped (1-way) to 16-way set-associative reduces the number of sets by a factor of 16, reducing the Set Index field by log_2(16) = 4 bits. Since address size and block offset are unchanged, the Tag field increases by 4 bits: 10 + 4 = 14 bits.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1552,7 +1552,7 @@
     "accepted_min": 23.0,
     "accepted_max": 23.0,
     "subject": "Programming and Data Structures",
-    "topic": "C Programming - Static Variables and Bitwise Operators",
+    "topic": "Programming in C",
     "explanation": "total(v) adds the number of 1-bits (popcount) in v to its static variable 'count' and returns the cumulative count: popcount(5)=2 -> total(5)=2; popcount(4)=1 -> total(4)=3; popcount(3)=2 -> total(3)=5; popcount(2)=1 -> total(2)=6; popcount(1)=1 -> total(1)=7. Thus x = 2 + 3 + 5 + 6 + 7 = 23.",
     "difficulty": "Easy",
     "diagram": null,

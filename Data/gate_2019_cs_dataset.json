@@ -339,7 +339,7 @@
       "D"
     ],
     "subject": "Computer Organization and Architecture",
-    "topic": "Cache Memory - Fully Associative Mapping",
+    "topic": "Cache Memory",
     "explanation": "Block size = 16 bytes => Block offset = log2(16) = 4 bits. Since the cache is fully associative (only 1 set), the Index field requires log2(1) = 0 bits. Tag bits = 32 - 4 - 0 = 28 bits.",
     "why_others_are_wrong": {
       "A": "Incorrectly leaves out 4 bits from the 32-bit address.",
@@ -371,7 +371,7 @@
       "A"
     ],
     "subject": "Computer Organization and Architecture",
-    "topic": "Memory Interfacing - Address Decoding and Chip Select",
+    "topic": "Memory Interfacing and Hierarchy",
     "explanation": "The 5-input AND gate asserts CS = 1 when A15 = 1, A14 = 1, A13 = 0, A12 = 0, and A11 = 1. Thus A15..A12 = 1100 (0xC), and A11 = 1 with A10..A0 ranging from 000 0000 0000 to 111 1111 1111 (0x800 to 0xFFF). Hence the enabled address range is C800 to CFFF.",
     "why_others_are_wrong": {
       "B": "Incorrectly fixes A10..A8 as 010 instead of don't-care.",
@@ -403,7 +403,7 @@
       "D"
     ],
     "subject": "Compiler Design",
-    "topic": "Parsing - LR Parsers",
+    "topic": "Parsing",
     "explanation": "LR parsers scan input from Left to right and construct a Rightmost derivation in reverse (bottom-up reduction from the input string to the start symbol).",
     "why_others_are_wrong": {
       "A": "Leftmost derivation is used by top-down LL parsers.",
@@ -435,7 +435,7 @@
       "C"
     ],
     "subject": "Digital Logic",
-    "topic": "Number Representations - 2's Complement",
+    "topic": "Number Representation and Arithmetic",
     "explanation": "+28 in 16-bit binary is 0000 0000 0001 1100. Taking 1's complement gives 1111 1111 1110 0011. Adding 1 gives 1111 1111 1110 0100.",
     "why_others_are_wrong": {
       "A": "Only flips the upper byte without taking the 2's complement of the lower byte.",
@@ -467,7 +467,7 @@
       "C"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Combinatorics - Double Counting and Binomial Identities",
+    "topic": "Discrete Mathematics",
     "explanation": "Counting by choosing x first (n choices) and then choosing a subset of the remaining n - 1 elements (2^(n-1) choices) gives |A| = n * 2^(n-1) (I is true). Counting by choosing a subset X of size k (C(n, k) choices) and then choosing x in X (k choices) gives |A| = sum_{k=1}^n k * C(n, k) (II is true).",
     "why_others_are_wrong": {
       "A": "Statement II is also true.",
@@ -499,7 +499,7 @@
       "B"
     ],
     "subject": "Digital Logic",
-    "topic": "Boolean Algebra - Identities and XOR Properties",
+    "topic": "Boolean Algebra and Minimization",
     "explanation": "For option B, take x = 1, y = 1, z = 0: LHS = (1 + 1) XOR 0 = 1 XOR 0 = 1, while RHS = 1 XOR (1 + 0) = 1 XOR 1 = 0. Hence (x + y) XOR z != x XOR (y + z).",
     "why_others_are_wrong": {
       "A": "Valid: XOR is associative.",
@@ -531,7 +531,7 @@
       "B"
     ],
     "subject": "Theory of Computation",
-    "topic": "Regular Languages - Closure Properties",
+    "topic": "Regular and Context-Free Languages",
     "explanation": "If L = (a + b)* (which is regular), then {w w^R | w in L} is the set of all even-length palindromes over {a, b}, which is context-free and not regular. Hence option B is not guaranteed to be regular.",
     "why_others_are_wrong": {
       "A": "Regular languages are closed under reversal and concatenation, so L . L^R is always regular.",
@@ -563,7 +563,7 @@
       "C"
     ],
     "subject": "Digital Logic",
-    "topic": "Number Representations - Sign-Magnitude Arithmetic",
+    "topic": "Number Representation and Arithmetic",
     "explanation": "An n-bit sign-magnitude number has 1 sign bit and n - 1 magnitude bits, spanning [-(2^(n-1) - 1), +(2^(n-1) - 1)]. The maximum magnitude of X - Y occurs when X and Y have opposite signs, yielding 2*(2^(n-1) - 1) = 2^n - 2, which requires n magnitude bits plus 1 sign bit = n + 1 bits.",
     "why_others_are_wrong": {
       "A": "n bits can only represent magnitudes up to 2^(n-1) - 1, causing overflow.",
@@ -595,7 +595,7 @@
       "D"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Linear Algebra - Invertible Matrices and Determinants",
+    "topic": "Linear Algebra",
     "explanation": "A fundamental theorem of linear algebra states that a square matrix X (over a field) is invertible if and only if det(X) != 0. Therefore, I and II are logically equivalent.",
     "why_others_are_wrong": {
       "A": "II also implies I.",
@@ -627,7 +627,7 @@
       "B"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Group Theory - Equivalence Relations and Conjugacy",
+    "topic": "Discrete Mathematics",
     "explanation": "R1 (conjugacy) is reflexive (choose g = e), symmetric (b = (g^(-1))^(-1) a g^(-1)), and transitive (if a = g^(-1)bg and b = h^(-1)ch, then a = (hg)^(-1)c(hg)), so R1 is always an equivalence relation. R2 is not reflexive in an arbitrary group because a = a^(-1) does not hold for elements of order > 2 (e.g., in (Z, +), 1 != -1).",
     "why_others_are_wrong": {
       "A": "R2 fails reflexivity (and transitivity) in general groups.",
@@ -659,7 +659,7 @@
       "C"
     ],
     "subject": "Databases",
-    "topic": "Transactions and Concurrency Control - 2PL and Timestamp Ordering",
+    "topic": "Transactions and Concurrency Control",
     "explanation": "Statement I is true: Strict 2PL holds exclusive locks until commit/abort, guaranteeing conflict serializability, cascadelessness, and recoverability. Statement II is true: Thomas' Write Rule ignores obsolete writes (blind writes), permitting view serializable schedules that are not conflict serializable.",
     "why_others_are_wrong": {
       "A": "Statement II is also true.",
@@ -692,7 +692,7 @@
       "D"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Graph Theory - Hamiltonian Cycles",
+    "topic": "Discrete Mathematics",
     "explanation": "In a labeled undirected complete graph K_n (n > 2), fixing a starting vertex gives (n - 1)! cyclic orderings, and dividing by 2 (since reversing a cycle yields the same undirected cycle) gives (n - 1)! / 2 distinct Hamiltonian cycles (Option D). Under an unlabeled (up to isomorphism) interpretation, all Hamiltonian cycles in K_n are isomorphic to C_n, giving 1 (Option C). The official GATE 2019 key accepted both C and D (C OR D).",
     "why_others_are_wrong": {
       "A": "n! overcounts both starting vertices and reverse directions.",
@@ -723,7 +723,7 @@
       "C"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Calculus - Limits and L'Hopital's Rule",
+    "topic": "Calculus",
     "explanation": "Substituting x = 3 gives the 0/0 indeterminate form. Applying L'Hopital's rule: lim_{x->3} (4x^3) / (4x - 5) = (4 * 27) / (12 - 5) = 108/7.",
     "why_others_are_wrong": {
       "A": "1 does not equal 108/7.",
@@ -755,7 +755,7 @@
       "B"
     ],
     "subject": "Databases",
-    "topic": "Indexing - B+ Trees",
+    "topic": "File Organization and Indexing",
     "explanation": "In a B+ tree, only leaf nodes contain pointers to data records (or the data records themselves). Non-leaf (internal) nodes store only search keys and child node pointers to guide traversal.",
     "why_others_are_wrong": {
       "A": "Correct property: all leaf nodes in a B+ tree are at the same depth.",
@@ -787,7 +787,7 @@
       "D"
     ],
     "subject": "Theory of Computation",
-    "topic": "Regular Languages - Pumping Lemma",
+    "topic": "Regular and Context-Free Languages",
     "explanation": "A valid pumping length p must allow every string s in L with |s| >= p to be split as s = xyz with |xy| <= p, |y| >= 1, and x y^i z in L for all i >= 0. For strings of b's, |y| must be a positive multiple of 12 (at least 12), so p must be at least 12 (or > 10 to exclude b^10 if b^10 cannot be pumped with |y| <= p). For p = 24, any string in L of length >= 24 is either a^(2+3k) (pump y = a^3, |xy| <= 24) or b^(10+12k) with length >= 34 (pump y = b^12, |xy| <= 24). Thus 24 is a valid pumping length.",
     "why_others_are_wrong": {
       "A": "For p = 3, b^10 has length >= 3, but |y| <= 3 cannot be a multiple of 12.",
@@ -819,7 +819,7 @@
       "B"
     ],
     "subject": "Computer Networks",
-    "topic": "Application Layer - Email Protocols",
+    "topic": "Application Layer: DNS and HTTP",
     "explanation": "SMTP (Simple Mail Transfer Protocol) is used to send/push e-mails, while POP3 (Post Office Protocol v3) or IMAP is used to retrieve/pull e-mails from a mail server.",
     "why_others_are_wrong": {
       "A": "Both IMAP and POP3 are mail retrieval protocols.",
@@ -845,8 +845,8 @@
     "correct_answer": null,
     "accepted_min": 31,
     "accepted_max": 31,
-    "subject": "Operating Systems",
-    "topic": "Process Management - fork() System Call",
+    "subject": "Operating System",
+    "topic": "Processes and Threads",
     "explanation": "The condition i % 2 == 0 is true for i = 0, 2, 4, 6, 8 (5 times). Each fork() doubles the total number of processes, producing 2^5 = 32 total processes. Excluding the original parent process, 32 - 1 = 31 child processes are created.",
     "difficulty": "Easy",
     "diagram": null,
@@ -868,7 +868,7 @@
     "accepted_min": 26,
     "accepted_max": 26,
     "subject": "Programming and Data Structures",
-    "topic": "C Programming - Functions and Parameter Passing",
+    "topic": "Programming in C",
     "explanation": "Initially x = 2, y = 5. First call: y = jumble(5, 2) = 2*5 + 2 = 12. Second call: x = jumble(12, 2) = 2*12 + 2 = 26. Thus 26 is printed.",
     "difficulty": "Easy",
     "diagram": null,
@@ -890,7 +890,7 @@
     "accepted_min": 31,
     "accepted_max": 31,
     "subject": "Compiler Design",
-    "topic": "Parsing - FIRST and FOLLOW Sets",
+    "topic": "Parsing",
     "explanation": "From A -> BD, FIRST(D) - {epsilon} = {d} is in FOLLOW(B). Since D =>* epsilon, FOLLOW(A) is also in FOLLOW(B). From S -> Aa, FOLLOW(A) = {a}. Thus FOLLOW(B) = {a, d}. Their indices are a = 3 and d = 1; in descending order, the answer is 31.",
     "difficulty": "Easy",
     "diagram": null,
@@ -912,7 +912,7 @@
     "accepted_min": 0.08,
     "accepted_max": 0.08,
     "subject": "Algorithms",
-    "topic": "Sorting - Randomized Quicksort",
+    "topic": "Sorting",
     "explanation": "The worst possible locations for the pivot are the first or last positions (when either the minimum or maximum element is selected as pivot), leaving a partition of size 0 and 24. There are 2 such elements out of 25, so probability = 2 / 25 = 0.08.",
     "difficulty": "Easy",
     "diagram": null,
@@ -934,7 +934,7 @@
     "accepted_min": 2,
     "accepted_max": 2,
     "subject": "Engineering Mathematics",
-    "topic": "Number Theory - Modular Arithmetic",
+    "topic": "Discrete Mathematics",
     "explanation": "By Fermat's Little Theorem, 3^4 = 81 ≡ 1 (mod 5). Since 51 = 4 * 12 + 3, 3^51 = (3^4)^12 * 3^3 ≡ 1^12 * 27 ≡ 2 (mod 5).",
     "difficulty": "Easy",
     "diagram": null,
@@ -956,7 +956,7 @@
     "accepted_min": 0.502,
     "accepted_max": 0.504,
     "subject": "Engineering Mathematics",
-    "topic": "Probability - Discrete Uniform Distribution",
+    "topic": "Probability and Statistics",
     "explanation": "In 4-bit unsigned binary, numbers 1 through 7 (7 numbers) have MSB = 0, while numbers 8 through 13 (6 numbers) have MSB = 1. Probability that both have the same MSB = (7/13)^2 + (6/13)^2 = (49 + 36) / 169 = 85 / 169 ≈ 0.50296 -> 0.503.",
     "difficulty": "Easy",
     "diagram": null,
@@ -977,8 +977,8 @@
     "correct_answer": null,
     "accepted_min": 80,
     "accepted_max": 80,
-    "subject": "Operating Systems",
-    "topic": "Process Synchronization - Race Conditions",
+    "subject": "Operating System",
+    "topic": "Concurrency and Synchronization",
     "explanation": "Without synchronization, each update is a read-modify-write sequence. Minimum value X = 50: P2 reads D = 100, then P1 and P3 complete, and finally P2 writes 100 - 50 = 50. Maximum value Y = 130: P1 reads D = 100, P2 completes, P1 writes 100 + 20 = 120, and then P3 reads 120 and writes 120 + 10 = 130. Therefore Y - X = 130 - 50 = 80.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1000,7 +1000,7 @@
     "accepted_min": 6,
     "accepted_max": 6,
     "subject": "Programming and Data Structures",
-    "topic": "C Programming - Pointers and Arrays",
+    "topic": "Programming in C",
     "explanation": "ip = arr + 4 points to arr[4] (value 5). Therefore ip[1] accesses *(ip + 1) = arr[5] = 6.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1022,7 +1022,7 @@
     "accepted_min": 29,
     "accepted_max": 29,
     "subject": "Algorithms",
-    "topic": "Dynamic Programming / Divide and Conquer - Maximum Subarray Sum",
+    "topic": "Dynamic Programming",
     "explanation": "Using Kadane's algorithm, the maximum contiguous subarray runs from index 2 to index 11: [6, 3, -1, -2, 13, 4, -9, -1, 4, 12], whose sum is 6 + 3 - 1 - 2 + 13 + 4 - 9 - 1 + 4 + 12 = 29.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1049,7 +1049,7 @@
       "D"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "C Programming - Recursion and Base Cases",
+    "topic": "Recursion",
     "explanation": "For any positive integer n, repeated integer division by 2 eventually reaches n = 0. Because the base case checks (n < 0) instead of (n == 0), convert(0) enters the else branch and calls convert(0 / 2) = convert(0) infinitely. Since printf comes after the recursive call, nothing is ever printed and the recursion never terminates (until stack overflow).",
     "why_others_are_wrong": {
       "A": "The base case n < 0 is never reached for positive n.",
@@ -1081,7 +1081,7 @@
       "B"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "C Programming - Static Variables and For Loops",
+    "topic": "Programming in C",
     "explanation": "num starts at 7 and r() returns num then decrements it: Init r() returns 7 (num=6). Condition r() returns 6 (true, num=5). Body printf prints r() = 5 (num=4). Increment r() returns 4 (num=3). Condition r() returns 3 (true, num=2). Body printf prints r() = 2 (num=1). Increment r() returns 1 (num=0). Condition r() returns 0 (false, loop ends). Output: 52.",
     "why_others_are_wrong": {
       "A": "Incorrectly traces pre-decrement instead of post-decrement.",
@@ -1113,7 +1113,7 @@
       "C"
     ],
     "subject": "Computer Networks",
-    "topic": "IP Addressing - Subnetting",
+    "topic": "IPv4, Fragmentation, CIDR and NAT",
     "explanation": "Bitwise ANDing each IP with 255.255.255.252 (/30, block size 4): M -> 100.10.5.0; N -> 100.10.5.4; P -> 100.10.5.4. Thus only N and P belong to the same subnet (100.10.5.4/30).",
     "why_others_are_wrong": {
       "A": "M is in subnet 100.10.5.0/30, different from N and P.",
@@ -1145,7 +1145,7 @@
       "C"
     ],
     "subject": "Computer Networks",
-    "topic": "Data Link / Network Layer - ARP Protocol",
+    "topic": "IPv4, Fragmentation, CIDR and NAT",
     "explanation": "To resolve the MAC address of host Y in the same subnet, X encapsulates an ARP request (containing Y's IP address) inside an Ethernet frame whose destination MAC address is the Layer-2 broadcast address (FF:FF:FF:FF:FF:FF).",
     "why_others_are_wrong": {
       "A": "ARP for a local-subnet host does not go through the gateway.",
@@ -1177,7 +1177,7 @@
       "A"
     ],
     "subject": "Digital Logic",
-    "topic": "Boolean Algebra - Minterm Operations",
+    "topic": "Boolean Algebra and Minimization",
     "explanation": "AND corresponds to set intersection: f1 AND f2 = {0, 2, 5, 8, 14} intersect {2, 3, 6, 8, 14, 15} = {2, 8, 14}. XOR corresponds to symmetric difference: {2, 8, 14} XOR {2, 7, 11, 14} = {7, 8, 11}.",
     "why_others_are_wrong": {
       "B": "Computes OR (union) instead of XOR (symmetric difference) with f3.",
@@ -1209,7 +1209,7 @@
       "C"
     ],
     "subject": "Theory of Computation",
-    "topic": "Context-Free Languages - Pumping Lemma and Non-CFLs",
+    "topic": "Regular and Context-Free Languages",
     "explanation": "In {w a^n w^R b^n}, the dependencies between (w, w^R) and (a^n, b^n) cross each other, which a single stack cannot match simultaneously. Intersecting with the regular language b* a* b* a* (or choosing w = b^m) yields {b^m a^n b^m b^n}, or with w = b^m a... specifically taking w = b^k gives {b^k a^n b^(k+n)} — wait, even simpler, intersecting with (ab)* a* (ba)* b* forces matching both w with w^R and a^n with b^n across each other, which fails the CFL pumping lemma.",
     "why_others_are_wrong": {
       "A": "Standard CFL generated by S -> aSa | bSb | epsilon.",
@@ -1241,7 +1241,7 @@
       "C"
     ],
     "subject": "Databases",
-    "topic": "Normalization - BCNF, Lossless Join, and Dependency Preservation",
+    "topic": "Normal Forms",
     "explanation": "For Y = (PR), the projected FD is R -> P and R is a key of Y, so Y is in BCNF. For Z = (QRS), the projected FDs are QR -> S and S -> Q, giving candidate keys QR and RS; since S is not a superkey of Z, S -> Q violates BCNF, so Statement I is false. For Statement II, Y intersect Z = R, and R -> P makes R a superkey of Y (lossless join); all FDs in F (R -> P in Y; QR -> S and S -> Q in Z) are preserved (dependency preserving). Thus only II is correct.",
     "why_others_are_wrong": {
       "A": "Statement I is false because Z is not in BCNF.",
@@ -1272,8 +1272,8 @@
     "correct_answer": [
       "B"
     ],
-    "subject": "Operating Systems",
-    "topic": "Virtual Memory - TLB Reach",
+    "subject": "Operating System",
+    "topic": "Memory Management and Virtual Memory",
     "explanation": "Each page is 8 kB = 8192 bytes. Since memory is word-addressable with a 4-byte word, each page contains 8192 / 4 = 2048 = 2 x 2^10 distinct word addresses. With 128 valid TLB entries (each mapping 1 page), at most 128 * (2 x 2^10) = 256 x 2^10 distinct virtual addresses can be translated without a TLB miss.",
     "why_others_are_wrong": {
       "A": "Underestimates the number of words per page or TLB entries.",
@@ -1305,7 +1305,7 @@
       "B"
     ],
     "subject": "Theory of Computation",
-    "topic": "Computability - Countability of Languages",
+    "topic": "Turing Machines and Undecidability",
     "explanation": "S1 is countable because every RE language is accepted by a Turing machine and TMs have finite encodings. S2 is countable because every C program is a finite string over a finite alphabet. S3 = P({0, 1}*) is uncountable by Cantor's theorem. S4 = S3 - (set of regular languages) is uncountable minus countable, which remains uncountable.",
     "why_others_are_wrong": {
       "A": "Both S1 and S2 are countable.",
@@ -1337,7 +1337,7 @@
       "C"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "First-Order Logic - Models and Interpretations",
+    "topic": "Discrete Mathematics",
     "explanation": "The predicate (forall z (z|x => z=x OR z=1)) characterizes prime numbers (and 1) in positive integers, so phi states that for every prime x there exists a strictly larger prime w (no largest prime). S1 fails phi because 97 is the largest prime in {1, ..., 100} with no larger prime w in S1. S2 satisfies phi because there are infinitely many positive primes. Per the official GATE 2019 key, S3 also satisfies phi (interpreting divisibility over positive divisors / vacuously when negative divisors exist for all x != -1).",
     "why_others_are_wrong": {
       "A": "S1 does not satisfy phi (counterexample x = 97).",
@@ -1369,7 +1369,7 @@
       "A"
     ],
     "subject": "Compiler Design",
-    "topic": "Syntax Directed Translation - Inherited Attributes",
+    "topic": "Syntax-Directed Translation",
     "explanation": "T synthesizes the type (int or float). In D -> T L, the type is passed from T to L as an inherited attribute: L.type = T.type (X1 = L, X2 = T). In L -> L1, id, L passes its inherited type down to its child L1: L1.type = L.type (X3 = L1, X4 = L).",
     "why_others_are_wrong": {
       "B": "Incorrectly assigns L.type to T.type and references T which is not in the L -> L1, id production.",
@@ -1401,7 +1401,7 @@
       "C"
     ],
     "subject": "Algorithms",
-    "topic": "Divide and Conquer - Order Statistics and Linear-Time Selection",
+    "topic": "Divide and Conquer",
     "explanation": "Using the deterministic linear-time selection algorithm (median-of-medians / BFPRT), the median of each unsorted array of size n can be found in O(n) worst-case time. Computing the medians of all n arrays takes n * O(n) = O(n^2) time. Finally, finding the median of these n medians takes O(n) time. Total worst-case complexity = O(n^2).",
     "why_others_are_wrong": {
       "A": "There are n^2 total elements that must be inspected, so O(n) is impossible.",
@@ -1433,7 +1433,7 @@
       "C"
     ],
     "subject": "Algorithms",
-    "topic": "Graph Algorithms - Minimum Spanning Tree Properties",
+    "topic": "Minimum Spanning Trees",
     "explanation": "Statement I is true: distinct edge weights guarantee a unique MST. Statement II is true: by the cut property, if every cut has a unique light edge, that edge must belong to every MST, forcing all n - 1 edges of the MST to be uniquely determined (note that II is actually a weaker sufficient condition than I, and both are true).",
     "why_others_are_wrong": {
       "A": "Statement II is also true.",
@@ -1464,8 +1464,8 @@
     "correct_answer": [
       "A"
     ],
-    "subject": "Operating Systems",
-    "topic": "Deadlocks - Resource Allocation and Banker's Safety Condition",
+    "subject": "Operating System",
+    "topic": "Deadlock",
     "explanation": "Initially 0 instances are available. Only p and q need 0 additional instances, so they can finish and release Xp + Xq instances. If Xp + Xq is strictly less than the minimum need among all remaining processes k != p, q, then no remaining process can have its maximum request satisfied, guaranteeing deadlock for all processes other than p and q.",
     "why_others_are_wrong": {
       "B": "Being less than the maximum Yk still allows a process with smaller Yk to complete and release more resources.",
@@ -1497,7 +1497,7 @@
       "A"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "Heaps and Binary Search Trees",
+    "topic": "Binary Heaps",
     "explanation": "I is true (any internal node is larger than its children, so the minimum must be a leaf). II is true (assuming distinct elements, the second largest can only be a child of the root). III is true (traverse the BST into an array in Theta(n) and run Build-Max-Heap in Theta(n)). IV is false (building a BST from an arbitrary max-heap allows sorting in Theta(n) via inorder traversal, contradicting the Omega(n log n) comparison sorting lower bound).",
     "why_others_are_wrong": {
       "B": "Statement IV is false.",
@@ -1523,8 +1523,8 @@
     "correct_answer": null,
     "accepted_min": 2,
     "accepted_max": 2,
-    "subject": "Operating Systems",
-    "topic": "CPU Scheduling - Preemptive SRTF",
+    "subject": "Operating System",
+    "topic": "CPU and I/O Scheduling",
     "explanation": "t=0..1: P1 runs (remaining 2). t=1..2: P2 arrives (BT=1 < 2), runs and completes at t=2 (WT_P2 = 0). t=2..4: P1 resumes and completes at t=4 (WT_P1 = 4 - 0 - 3 = 1). At t=4, P3 (AT=3, rem=3) and P4 (AT=4, rem=Z) are ready. If Z >= 3, P3 runs t=4..7 (WT_P3 = 1) and P4 runs t=7..7+Z (WT_P4 = 3), giving avg WT = 5/4 = 1.25 != 1. If Z < 3, P4 runs t=4..4+Z (WT_P4 = 0) and P3 runs t=4+Z..7+Z (WT_P3 = (7+Z) - 3 - 3 = 1 + Z). Total WT = 1 + 0 + (1 + Z) + 0 = 2 + Z. Setting (2 + Z)/4 = 1 gives Z = 2.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1545,8 +1545,8 @@
     "correct_answer": null,
     "accepted_min": 3.7,
     "accepted_max": 4.1,
-    "subject": "Operating Systems",
-    "topic": "File Systems - Unix Inode Structure",
+    "subject": "Operating System",
+    "topic": "File Systems",
     "explanation": "With 4 kB = 4096 bytes and 32-bit (4-byte) addresses, pointers per block = 4096 / 4 = 1024 = 2^10. Max data blocks = 12 + 2^10 + 2^20 = 1,049,612. Max file size = 1,049,612 * 4096 bytes = 4,299,210,752 bytes ≈ 4.004 GiB (4.0 GB). Using 1 kB = 1000 bytes (1000 pointers/block) and dividing by 2^30 gives 3.73 GB. Note: The official key accepts 3.7 to 3.8 OR 4.0 to 4.1.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1568,7 +1568,7 @@
     "accepted_min": 5,
     "accepted_max": 5,
     "subject": "Compiler Design",
-    "topic": "Parsing - LR(0) Items and GOTO/CLOSURE",
+    "topic": "Parsing",
     "explanation": "I0 contains [S -> .(L)], so GOTO(I0, '(') = CLOSURE({[S -> (.L)]}). Expanding L adds [L -> .L, S] and [L -> .S]; expanding S adds [S -> .(L)] and [S -> .id]. Thus GOTO(I0, '(') has 5 items.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1590,7 +1590,7 @@
     "accepted_min": 12,
     "accepted_max": 12,
     "subject": "Engineering Mathematics",
-    "topic": "Linear Algebra - Eigenvalues and Vandermonde Determinant",
+    "topic": "Linear Algebra",
     "explanation": "The product of eigenvalues of R equals det(R). R is a 4x4 Vandermonde matrix with nodes (2, 3, 4, 5), so det(R) = (3 - 2)(4 - 2)(5 - 2)(4 - 3)(5 - 3)(5 - 4) = 1 * 2 * 3 * 1 * 2 * 1 = 12.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1612,7 +1612,7 @@
     "accepted_min": 160,
     "accepted_max": 160,
     "subject": "Computer Organization and Architecture",
-    "topic": "Memory System - Memory Bandwidth",
+    "topic": "Memory Interfacing and Hierarchy",
     "explanation": "Each block transfer moves 8 words * 4 bytes/word = 32 bytes and requires 1 (address) + 3 (fetch) + 8 (transmit) = 12 clock cycles. At 60 MHz (60 x 10^6 cycles/sec), bandwidth = (32 / 12) * 60 x 10^6 = 160 x 10^6 bytes/sec.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1634,7 +1634,7 @@
     "accepted_min": 4.25,
     "accepted_max": 4.25,
     "subject": "Engineering Mathematics",
-    "topic": "Probability - Expectation on Trees",
+    "topic": "Probability and Statistics",
     "explanation": "A full binary tree with 8 leaves has height 3 and is symmetric across all leaves. Fixing leaf a, the 8 choices for leaf b have distances: 0 (1 leaf: a itself), 2 (1 leaf: sibling), 4 (2 leaves: same subtree of root, different parent), and 6 (4 leaves: opposite subtree of root). Expected distance = (1*0 + 1*2 + 2*4 + 4*6) / 8 = 34 / 8 = 4.25.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1656,7 +1656,7 @@
     "accepted_min": 0.8,
     "accepted_max": 0.8,
     "subject": "Engineering Mathematics",
-    "topic": "Probability - Continuous Uniform Distribution",
+    "topic": "Probability and Statistics",
     "explanation": "The quadratic has real roots iff its discriminant >= 0: (6Y)^2 - 4(3)(3Y + 6) >= 0 => 36Y^2 - 36Y - 72 >= 0 => Y^2 - Y - 2 >= 0 => (Y - 2)(Y + 1) >= 0. Within (1, 6), this holds for Y in [2, 6). Probability = (6 - 2) / (6 - 1) = 4 / 5 = 0.8.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1678,7 +1678,7 @@
     "accepted_min": 120,
     "accepted_max": 120,
     "subject": "Theory of Computation",
-    "topic": "Finite Automata - DFA Minimization and Myhill-Nerode Theorem",
+    "topic": "Regular Expressions and Finite Automata",
     "explanation": "Sigma is the symmetric group S_5 of size 5! = 120. For any two distinct permutations p, q in S_5, p o p^(-1) = id while q o p^(-1) != id, so every permutation lies in a distinct Myhill-Nerode equivalence class. Hence the minimal DFA requires exactly |S_5| = 120 states.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1700,7 +1700,7 @@
     "accepted_min": 3,
     "accepted_max": 3,
     "subject": "Computer Networks",
-    "topic": "Data Link Layer - Ethernet Switching and LAN Design",
+    "topic": "Data Link Layer: MAC and Ethernet",
     "explanation": "Connecting k switches in a spanning tree uses k - 1 inter-switch links, consuming 2(k - 1) ports. Remaining host ports = 8k - 2(k - 1) = 6k + 2. We need 6k + 2 >= 15 => 6k >= 13 => k >= 3. With 2 switches only 14 machines fit; with 3 switches up to 20 machines fit. Minimum switches = 3.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1722,7 +1722,7 @@
     "accepted_min": 3,
     "accepted_max": 3,
     "subject": "Digital Logic",
-    "topic": "Combinational Circuits - Universal Gates (NOR Implementation)",
+    "topic": "Combinational Circuits",
     "explanation": "Let the variables be A, B, C, D (MSB to LSB). Grouping minterms on a K-map gives f = B'D' + BD = (B + D')(B' + D). Using De Morgan's law, f = ((B + D')' + (B' + D)')', which is implemented using 3 two-input NOR gates: G1 = NOR(B, D'), G2 = NOR(B', D), and G3 = NOR(G1, G2).",
     "difficulty": "Medium",
     "diagram": null,
@@ -1744,7 +1744,7 @@
     "accepted_min": 5,
     "accepted_max": 5,
     "subject": "Databases",
-    "topic": "SQL - Cartesian Product and GROUP BY",
+    "topic": "SQL",
     "explanation": "Because there is no join predicate (S.Roll_no = P.Roll_no), the FROM clause takes the Cartesian product of all 5 students with the 5 rows of Performance where Marks > 84 (25 rows total). Grouping by S.Student_name produces 1 row per distinct student name in Student, returning 5 rows.",
     "difficulty": "Easy",
     "diagram": "Two relational tables: Student (5 rows) and Performance (6 rows)",
@@ -1766,7 +1766,7 @@
     "accepted_min": 5,
     "accepted_max": 5,
     "subject": "Programming and Data Structures",
-    "topic": "C Programming - Loops and Floating Point Arithmetic",
+    "topic": "Programming in C",
     "explanation": "0.0625 = 1/16. Tracing i/j at each while condition check: (1) 2/1 = 2 > 0.0625 -> j=2, print 1; (2) 2/2 = 1 > 0.0625 -> j=4, print 2; (3) 2/4 = 0.5 > 0.0625 -> j=8, print 3; (4) 2/8 = 0.25 > 0.0625 -> j=16, print 4; (5) 2/16 = 0.125 > 0.0625 -> j=32, print 5; (6) 2/32 = 0.0625 (not > 0.0625) -> loop terminates. Printed 5 times.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1788,7 +1788,7 @@
     "accepted_min": 10,
     "accepted_max": 10,
     "subject": "Programming and Data Structures",
-    "topic": "C Programming - Pointer Arithmetic",
+    "topic": "Programming in C",
     "explanation": "b points to a[4], so *b = 10 throughout the loop. Iteration values of (*b - i) - *(b - i): i=0 -> (10-0)-10 = 0; i=1 -> (10-1)-8 = 1; i=2 -> (10-2)-6 = 2; i=3 -> (10-3)-4 = 3; i=4 -> (10-4)-2 = 4. Total sum = 0 + 1 + 2 + 3 + 4 = 10.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1810,7 +1810,7 @@
     "accepted_min": 97,
     "accepted_max": 97,
     "subject": "Computer Networks",
-    "topic": "Network Security - RSA Cryptosystem",
+    "topic": "Application Layer: DNS and HTTP",
     "explanation": "For n = p * q, phi(n) = (p - 1)(q - 1) = n - (p + q) + 1. Thus p + q = 3007 - 2880 + 1 = 128. Solving t^2 - 128t + 3007 = 0 gives discriminant 128^2 - 4(3007) = 16384 - 12028 = 4356 = 66^2, so the primes are (128 +- 66) / 2 = 97 and 31. The prime factor greater than 50 is 97.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1832,7 +1832,7 @@
     "accepted_min": 1,
     "accepted_max": 1,
     "subject": "Databases",
-    "topic": "Relational Algebra - Selection, Projection, Join, and Set Difference",
+    "topic": "Relational Algebra",
     "explanation": "Left operand: R tuples with V = V2 are (Y3, V2) and (Y2, V2). Joining with P on Y matches (X2, Y2, Z2), so Pi_X yields {X2}. Right operand: Q tuples with T > 2 are (X1, Y2, 5) and (X1, Y1, 6); both Y2 and Y1 match tuples in R, so Pi_X yields {X1}. Set difference {X2} - {X1} = {X2}, which contains 1 tuple.",
     "difficulty": "Easy",
     "diagram": "Three relational tables P(X,Y,Z), Q(X,Y,T), and R(Y,V) with 4 rows each",

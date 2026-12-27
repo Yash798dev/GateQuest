@@ -19,7 +19,7 @@
       "D"
     ],
     "subject": "Digital Logic",
-    "topic": "Number Systems - Base Conversion",
+    "topic": "Number Representation and Arithmetic",
     "explanation": "Convert BCA9 (hex) to 16-bit binary: B=1011, C=1100, A=1010, 9=1001 => 1011110010101001. Grouping into 3-bit octal digits from the right: 1 011 110 010 101 001 = 136251 in octal.",
     "why_others_are_wrong": {
       "A": "Incorrectly groups bits from the left instead of the right and misreads the last digit.",
@@ -51,7 +51,7 @@
       "A"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "C Programming - Storage Classes, Pointers, and Dynamic Memory",
+    "topic": "Programming in C",
     "explanation": "P ('static char var;') is allocated in the static/data segment -> (ii). Q overwrites the only pointer to a 10-byte heap block with NULL, causing a memory leak -> (iv). R ('char *ptr[10];') is an array of 10 character pointers (addresses) -> (i). S ('register int var1;') hints the compiler to store var1 in a CPU register -> (iii).",
     "why_others_are_wrong": {
       "B": "Swaps the matches for Q and R.",
@@ -83,7 +83,7 @@
       "C"
     ],
     "subject": "Algorithms",
-    "topic": "Asymptotic Analysis - Standard Algorithm Complexities",
+    "topic": "Asymptotic Analysis",
     "explanation": "Towers of Hanoi requires 2^n - 1 moves -> Theta(2^n) (P -> iii). Binary search takes Theta(log n) (Q -> iv). Worst-case Heap sort takes Theta(n log n) (R -> ii). Adding two n x n matrices requires n^2 additions -> Theta(n^2) (S -> i).",
     "why_others_are_wrong": {
       "A": "Swaps the complexities of Heap sort and Matrix addition.",
@@ -115,7 +115,7 @@
       "B"
     ],
     "subject": "Theory of Computation",
-    "topic": "Context-Free Languages - Closure Properties",
+    "topic": "Regular and Context-Free Languages",
     "explanation": "CFLs are closed under union (I is true) and under intersection with regular languages; since R is regular, Complement(R) is regular, so L1 - R = L1 intersect Complement(R) is context-free (III is true). CFLs are NOT closed under complementation (II is false) or intersection of two CFLs (IV is false).",
     "why_others_are_wrong": {
       "A": "Statements II and IV are false.",
@@ -147,7 +147,7 @@
       "C"
     ],
     "subject": "Compiler Design",
-    "topic": "Phases of Compiler",
+    "topic": "Lexical Analysis",
     "explanation": "Lexical analyzer takes Character stream (Q -> iv); Syntax analyzer takes Token stream (S -> ii); Semantic analyzer takes Syntax tree (P -> iii); Code generator takes Intermediate representation (R -> i).",
     "why_others_are_wrong": {
       "A": "Incorrectly maps all four inputs to the wrong compiler phases.",
@@ -179,7 +179,7 @@
       "A"
     ],
     "subject": "Compiler Design",
-    "topic": "Parsing - LR Parser Hierarchy",
+    "topic": "Parsing",
     "explanation": "The hierarchy of bottom-up LR parsers by grammar-recognition power is: LR(0) < SLR(1) < LALR(1) < Canonical LR(1). Therefore only Statement I is correct.",
     "why_others_are_wrong": {
       "B": "LALR is strictly more powerful than SLR, not vice versa.",
@@ -210,8 +210,8 @@
     "correct_answer": [
       "B"
     ],
-    "subject": "Operating Systems",
-    "topic": "Threads and Concurrency - Thread Context",
+    "subject": "Operating System",
+    "topic": "Processes and Threads",
     "explanation": "Threads within the same process share the process address space (code, data, heap, open files), whereas each thread maintains its own private Program Counter, Register set, and Stack.",
     "why_others_are_wrong": {
       "A": "Program counter and stack are private to each thread.",
@@ -242,8 +242,8 @@
     "correct_answer": [
       "D"
     ],
-    "subject": "Operating Systems",
-    "topic": "File Systems - Disk Space Allocation",
+    "subject": "Operating System",
+    "topic": "File Systems",
     "explanation": "Contiguous allocation requires consecutive disk blocks and suffers from external fragmentation. Both Linked allocation and Indexed allocation can allocate any free disk block anywhere on the disk, eliminating external fragmentation.",
     "why_others_are_wrong": {
       "A": "Contiguous allocation suffers from external fragmentation.",
@@ -275,7 +275,7 @@
       "C"
     ],
     "subject": "Computer Networks",
-    "topic": "Network Layer - Routing Protocols (RIP and OSPF)",
+    "topic": "Routing (Distance Vector and Link State)",
     "explanation": "RIP is a distance-vector protocol (I is true) that encapsulates its messages in UDP on port 520 (II is true). OSPF is a link-state routing protocol (IV is true) that runs directly over IP (protocol number 89), not over TCP (III is false).",
     "why_others_are_wrong": {
       "A": "Omits Statement II, which is true.",
@@ -307,7 +307,7 @@
       "C"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Calculus - Differentiation and Integration",
+    "topic": "Calculus",
     "explanation": "f'(x) = R*(pi/2)*cos(pi*x/2). At x = 1/2, f'(1/2) = R*(pi/2)*cos(pi/4) = R*(pi/2)*(1/sqrt(2)) = sqrt(2) => R = 4/pi. Integrating from 0 to 1: [-R*(2/pi)*cos(pi*x/2) + S*x]_0^1 = (2R/pi) + S = 2R/pi => S = 0.",
     "why_others_are_wrong": {
       "A": "Both R and S are incorrect.",
@@ -339,7 +339,7 @@
       "A"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Propositional Logic - Translating English Statements",
+    "topic": "Discrete Mathematics",
     "explanation": "'It is not raining and it is pleasant' translates to (NOT p AND r). 'A only if B' translates to A -> B, so 'it is not pleasant only if it is raining and it is cold' translates to (NOT r -> (p AND q)). Joining them with 'and' gives (NOT p AND r) AND (NOT r -> (p AND q)).",
     "why_others_are_wrong": {
       "B": "Reverses the implication direction ('only if' is A -> B, not B -> A).",
@@ -371,7 +371,7 @@
       "C"
     ],
     "subject": "Digital Logic",
-    "topic": "Floating Point Representation - IEEE 754 Single Precision",
+    "topic": "Number Representation and Arithmetic",
     "explanation": "Sign bit = 0 (+). Exponent = 01111100_2 = 124, so unbiased exponent = 124 - 127 = -3. Significand = 1.1101101_2 = 1 + 0.5 + 0.25 + 0.0625 + 0.03125 + 0.0078125 = 1.8515625. Value = 1.8515625 * 2^(-3) = 0.2314 (closest to 2.27 x 10^(-1) among the given options).",
     "why_others_are_wrong": {
       "A": "Incorrect magnitude and exponent sign.",
@@ -403,7 +403,7 @@
       "B"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "Queues - Circular Linked List Implementation",
+    "topic": "Queues",
     "explanation": "In a circular singly linked list implementing a queue, links proceed from FRONT toward REAR, and REAR->next points back to FRONT (II is true). This allows O(1) insertion at REAR and O(1) deletion at FRONT (updating FRONT = FRONT->next and REAR->next = FRONT). If FRONT->next pointed to REAR (I), links would point backward and deleting FRONT would require O(n) traversal to find the new front.",
     "why_others_are_wrong": {
       "A": "Statement I does not support O(1) dequeue.",
@@ -435,7 +435,7 @@
       "C"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "C Programming - Pointers",
+    "topic": "Programming in C",
     "explanation": "x is set to 0, ptr points to x, then y = *ptr assigns y = 0. Next, *ptr = 1 modifies x to 1 while y remains 0. Thus printf outputs '1,0'.",
     "why_others_are_wrong": {
       "A": "Ignores that *ptr = 1 updates x to 1.",
@@ -467,7 +467,7 @@
       "D"
     ],
     "subject": "Algorithms",
-    "topic": "Graph Algorithms - Breadth First Search (BFS)",
+    "topic": "Graph Traversals",
     "explanation": "Starting BFS at P: neighbors of P are {O, Q} -> visit O, Q (order: P, O, Q). Next dequeue O -> unvisited neighbor N -> enqueue N. Next dequeue Q -> unvisited neighbor M -> enqueue M (order: P, O, Q, N, M). Next dequeue N (no unvisited), dequeue M -> unvisited neighbor R -> enqueue R. Final valid BFS order: P, O, Q, N, M, R.",
     "why_others_are_wrong": {
       "A": "Starting at M, all neighbors {N, Q, R} must be visited before O (distance 2).",
@@ -499,7 +499,7 @@
       "C"
     ],
     "subject": "Theory of Computation",
-    "topic": "Context-Free Grammars - Language Generation",
+    "topic": "Context-Free Grammars and Push-Down Automata",
     "explanation": "X generates {a^k | k >= 1} and Y generates {a^n b^n | n >= 0}. Concatenating them gives {a^(k+n) b^n | k >= 1, n >= 0} = {a^m b^n | m > n, n >= 0}.",
     "why_others_are_wrong": {
       "A": "Allows m = n (impossible since k >= 1) and excludes n = 0 (Y can derive epsilon).",
@@ -531,7 +531,7 @@
       "C"
     ],
     "subject": "Databases",
-    "topic": "ER Model - ER to Relational Mapping",
+    "topic": "ER Model",
     "explanation": "A relationship table R can be cleanly merged into entity table A without introducing NULLs or multi-valued attributes when each entity in A participates in at most one instance of R (many-to-one from A to B) and at least one instance of R (total participation of A in R).",
     "why_others_are_wrong": {
       "A": "In a one-to-many relationship from A to B, one A can relate to many B's, so merging R into A violates 1NF.",
@@ -563,7 +563,7 @@
       "B"
     ],
     "subject": "Computer Networks",
-    "topic": "Transport Layer - UDP Socket Programming",
+    "topic": "TCP: Flow Control, Congestion Control and Sockets",
     "explanation": "Statement I is false: a connected UDP socket binds a single remote peer IP/port in the kernel and only exchanges datagrams with that one peer. Statement II is true: unlike TCP sockets, a process can call connect() again on an already connected UDP socket to specify a new peer address or to unconnect it (using AF_UNSPEC).",
     "why_others_are_wrong": {
       "A": "Statement I is false and Statement II is true.",
@@ -590,7 +590,7 @@
     "accepted_min": 0.0,
     "accepted_max": 0.0,
     "subject": "Databases",
-    "topic": "Relational Model - Referential Integrity Constraints",
+    "topic": "Integrity Constraints",
     "explanation": "Deleting (3, 8) from T1 removes P = 3. In T2, tuple (8, 3) has S = 3 referencing T1.P; because T2.S has ON DELETE SET NULL, (8, 3) is updated to (8, NULL) rather than deleted. Since no tuple in T2 is deleted and R is unchanged, no cascading deletions occur in T1. Thus 0 additional records are deleted from T1.",
     "difficulty": "Easy",
     "diagram": "Tables T1(P, Q) and T2(R, S) (source page 8)",
@@ -612,7 +612,7 @@
     "accepted_min": 9.0,
     "accepted_max": 9.0,
     "subject": "Computer Networks",
-    "topic": "Network Layer - IPv4 Header Options",
+    "topic": "IPv4, Fragmentation, CIDR and NAT",
     "explanation": "The IPv4 header has a maximum length of 60 bytes (20 bytes fixed header + 40 bytes options). The Record Route option uses 3 bytes for type, length, and pointer, leaving 37 bytes for 4-byte IPv4 addresses. Thus at most floor(37 / 4) = 9 router addresses can be recorded.",
     "difficulty": "Easy",
     "diagram": null,
@@ -634,7 +634,7 @@
     "accepted_min": -0.01,
     "accepted_max": 0.01,
     "subject": "Engineering Mathematics",
-    "topic": "Posets and Lattices",
+    "topic": "Discrete Mathematics",
     "explanation": "Every pair of elements in X already has a unique least upper bound (join) and greatest lower bound (meet) - in fact, this poset is the classic non-modular pentagon lattice N5 (e.g., LUB(b,d)=e, GLB(b,d)=a; LUB(c,d)=e, GLB(c,d)=a). Since (X, R) is already a lattice, 0 ordered pairs need to be added.",
     "difficulty": "Easy",
     "diagram": "Hasse diagram of N5 with bottom a, left chain a -> b -> c -> e, and right chain a -> d -> e",
@@ -656,7 +656,7 @@
     "accepted_min": 2.0,
     "accepted_max": 2.0,
     "subject": "Engineering Mathematics",
-    "topic": "Linear Algebra - Matrix Rank",
+    "topic": "Linear Algebra",
     "explanation": "P + Q = [[0, -1, -2], [8, 9, 10], [8, 8, 8]]. Row 3 equals Row 1 + Row 2 ([0+8, -1+9, -2+10] = [8, 8, 8]), so Row 3 is linearly dependent on Rows 1 and 2. Rows 1 and 2 are linearly independent, so rank(P + Q) = 2.",
     "difficulty": "Easy",
     "diagram": null,
@@ -678,7 +678,7 @@
     "accepted_min": 16.0,
     "accepted_max": 16.0,
     "subject": "Engineering Mathematics",
-    "topic": "Graph Theory - Handshaking Lemma",
+    "topic": "Discrete Mathematics",
     "explanation": "By the handshaking lemma, sum of degrees = 2|E| = 2 * 25 = 50. Since each of the n vertices has degree >= 3, 3n <= 50 => n <= 16.67. Thus the maximum integer value of n is 16.",
     "difficulty": "Easy",
     "diagram": null,
@@ -700,7 +700,7 @@
     "accepted_min": 8.0,
     "accepted_max": 8.0,
     "subject": "Digital Logic",
-    "topic": "Number Systems - Radix Equations",
+    "topic": "Number Representation and Arithmetic",
     "explanation": "By Vieta's formulas, sum of roots = 5 + 6 = 11 (decimal) = (13)_b = b + 3 => b = 8. Verifying product of roots: 5 * 6 = 30 (decimal) = (36)_8 = 3*8 + 6 = 30. Hence b = 8.",
     "difficulty": "Easy",
     "diagram": null,
@@ -722,7 +722,7 @@
     "accepted_min": 8.0,
     "accepted_max": 8.0,
     "subject": "Theory of Computation",
-    "topic": "Finite Automata - Minimal DFA Construction",
+    "topic": "Regular Expressions and Finite Automata",
     "explanation": "L consists of all strings of length >= 6 whose 3rd symbol is 'a'. A minimal DFA tracks: 0, 1, 2 symbols read (3 states: q0, q1, q2); after reading the 3rd symbol, if 'b' go to a dead state (1 state: q_dead); if 'a' proceed through 3 more symbols to accept (4 states: q3, q4, q5, q6 where q6 is accepting with self-loops on a, b). Total states = 3 + 1 + 4 = 8.",
     "difficulty": "Easy",
     "diagram": null,
@@ -749,7 +749,7 @@
       "A"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Probability - Conditional Probability and Bayes' Rule",
+    "topic": "Probability and Statistics",
     "explanation": "Given P(P) = 1/4, P(P|Q) = 1/2, P(Q|P) = 1/3. Then P(P intersect Q) = P(Q|P)*P(P) = (1/3)*(1/4) = 1/12. Also P(Q) = P(P intersect Q) / P(P|Q) = (1/12) / (1/2) = 1/6. Thus P(Q') = 5/6, and P(P' intersect Q') = 1 - P(P U Q) = 1 - (1/4 + 1/6 - 1/12) = 1 - 1/3 = 2/3. Finally, P(P'|Q') = P(P' intersect Q') / P(Q') = (2/3) / (5/6) = 4/5.",
     "why_others_are_wrong": {
       "B": "5/6 is P(Q'), not P(P'|Q').",
@@ -781,7 +781,7 @@
       "C"
     ],
     "subject": "Digital Logic",
-    "topic": "Boolean Algebra - Simplification and Identities",
+    "topic": "Boolean Algebra and Minimization",
     "explanation": "Simplifying the LHS of option C: since x' * x = 0, w * x' * (y + x * z') = w * x' * y. Thus LHS = (w * x' * y + w' * x') * y = w * x' * y + w' * x' * y = (w + w') * x' * y = x' * y, which is NOT equal to x * y'.",
     "why_others_are_wrong": {
       "A": "Valid: wx + wx + wy + x + xy = x(1 + w + y) + wy = x + wy.",
@@ -813,7 +813,7 @@
       "A"
     ],
     "subject": "Digital Logic",
-    "topic": "Boolean Minimization - K-Map POS Form",
+    "topic": "Boolean Algebra and Minimization",
     "explanation": "The maxterms (zeros of f) are M(4, 9, 12, 13, 14) with don't-cares d(5, 6, 11, 15). Grouping zeros on a 4-variable K-map: (1) {4, 6, 12, 14} (x=1, z=0) gives sum term (x' + z). (2) {9, 11, 13, 15} (w=1, z=1) gives sum term (w' + z'). These two prime implicates cover all maxterms {4, 9, 12, 13, 14}, giving minimum POS f = (w' + z')(x' + z).",
     "why_others_are_wrong": {
       "B": "Evaluates to 0 on minterm 0 (0000), which must be 1.",
@@ -845,7 +845,7 @@
       "A"
     ],
     "subject": "Computer Organization and Architecture",
-    "topic": "Cache Memory - Multi-Level Cache AMAT",
+    "topic": "Cache Memory",
     "explanation": "Let m2 = x, so m1 = 2x. AMAT = T_L1 + m1 * (T_L2 + m2 * Penalty_L2) => 2 = 1 + 2x * (8 + 18x) => 36x^2 + 16x - 1 = 0. Solving the quadratic: x = (-16 + sqrt(256 + 144)) / 72 = (-16 + 20) / 72 = 4 / 72 = 1/18 ~= 0.0556 (0.056). Thus m1 = 2x = 1/9 ~= 0.111.",
     "why_others_are_wrong": {
       "B": "Reverses L1 and L2 miss rates (L1 miss rate is twice L2's).",
@@ -877,7 +877,7 @@
       "B"
     ],
     "subject": "Algorithms",
-    "topic": "Asymptotic Analysis - Recurrence Relations",
+    "topic": "Asymptotic Analysis",
     "explanation": "Substitute n = 2^m (so m = log2(n)) and let S(m) = T(2^m). Then S(m) = 2S(m/2) + 1. By the Master Theorem (a=2, b=2, f(m)=1 = O(m^(1-eps))), S(m) = Theta(m) = Theta(log n).",
     "why_others_are_wrong": {
       "A": "Theta(log log n) would result if the recurrence were T(n) = T(sqrt(n)) + 1 (without the factor of 2).",
@@ -909,7 +909,7 @@
       "B"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Probability - Probability Generating Functions",
+    "topic": "Probability and Statistics",
     "explanation": "Differentiating the probability generating function gives g'_Y(z) = sum_{j=0}^N j * p_j * z^(j-1), so E[Y] = g'_Y(1). Here g'_Y(z) = N * (1 - beta + beta*z)^(N-1) * beta. Evaluating at z = 1 gives E[Y] = N * 1^(N-1) * beta = N * beta (recognizing Y ~ Binomial(N, beta)).",
     "why_others_are_wrong": {
       "A": "N * beta * (1 - beta) is the variance of Y, not the expectation.",
@@ -941,7 +941,7 @@
       "C"
     ],
     "subject": "Compiler Design",
-    "topic": "Parsing - Elimination of Left Recursion",
+    "topic": "Parsing",
     "explanation": "Applying standard immediate left-recursion elimination (A -> A alpha | beta becomes A -> beta A', A' -> alpha A' | epsilon) to both E and T yields: E -> T X, X -> - T X | epsilon; T -> F Y, Y -> + F Y | epsilon; F -> (E) | id, which is Option C.",
     "why_others_are_wrong": {
       "A": "Still contains left recursion in both E and T.",
@@ -972,8 +972,8 @@
     "correct_answer": [
       "B"
     ],
-    "subject": "Operating Systems",
-    "topic": "Deadlocks - Safe State and Banker's Algorithm",
+    "subject": "Operating System",
+    "topic": "Deadlock",
     "explanation": "Total allocated = 3 + 1 + 3 = 7, so Available = 9 - 7 = 2. Remaining Needs: P1 = 4, P2 = 5, P3 = 2. P3 can finish (Need 2 <= 2) -> Available becomes 2 + 3 = 5. Then P1 can finish (Need 4 <= 5) -> Available becomes 5 + 3 = 8. Finally P2 can finish (Need 5 <= 8). Since safe sequence <P3, P1, P2> exists, the system is Safe and Not Deadlocked.",
     "why_others_are_wrong": {
       "A": "A safe state can never be deadlocked.",
@@ -1005,7 +1005,7 @@
       "A"
     ],
     "subject": "Computer Networks",
-    "topic": "Data Link Layer - Error Detection and Correction (Hamming Distance)",
+    "topic": "Data Link Layer: Error Detection and Flow Control",
     "explanation": "Pairwise Hamming distances: d(00000, 01011) = 3, d(00000, 10101) = 3, d(00000, 11110) = 4, d(01011, 10101) = 4, d(01011, 11110) = 3, d(10101, 11110) = 3. Thus minimum Hamming distance p = 3. Maximum correctable bit errors q = floor((p - 1) / 2) = floor(2 / 2) = 1.",
     "why_others_are_wrong": {
       "B": "With p = 3, only 1-bit errors can be corrected (2-bit errors can be detected, not corrected).",
@@ -1037,7 +1037,7 @@
       "D"
     ],
     "subject": "Computer Networks",
-    "topic": "Network Performance - Transmission and Propagation Delay",
+    "topic": "Layering, Switching and Performance Metrics",
     "explanation": "Transmission delay p = (50,000 * 8 bits) / (10^6 bits/sec) = 400,000 / 10^6 s = 0.4 s = 400 ms. Propagation delay q = (10,000 * 10^3 m) / (2 * 10^8 m/sec) = 10^7 / (2 * 10^8) s = 0.05 s = 50 ms.",
     "why_others_are_wrong": {
       "A": "Swaps and miscalculates the values.",
@@ -1069,7 +1069,7 @@
       "B"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "Trees - Binary Search Tree Traversals",
+    "topic": "Binary Search Trees",
     "explanation": "Root is 12. Left subtree (root 8): left of 8 is (root 6, left 2, right 7) -> postorder 2, 7, 6; right of 8 is (root 9, right 10) -> postorder 10, 9; so left subtree postorder is 2, 7, 6, 10, 9, 8. Right subtree (root 16): left 15; right (root 19, left 17, right 20) -> postorder 17, 20, 19; so right subtree postorder is 15, 17, 20, 19, 16. Full postorder: 2, 7, 6, 10, 9, 8, 15, 17, 20, 19, 16, 12.",
     "why_others_are_wrong": {
       "A": "This is the inorder traversal (sorted order).",
@@ -1101,7 +1101,7 @@
       "C"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "Program Verification - Loop Invariants",
+    "topic": "Programming in C",
     "explanation": "The loop invariant is x == y*q + r. To establish this invariant before the loop starts, we need q == 0 and r == x (giving x == y*0 + x). To ensure termination (strict decrease of unsigned int r on every iteration), we need y > 0 (if y == 0, r >= 0 loops infinitely). Thus (q == 0) && (r == x) && (y > 0) guarantees both termination and the postcondition.",
     "why_others_are_wrong": {
       "A": "Fails if x != 0 or y == 0.",
@@ -1133,7 +1133,7 @@
       "C"
     ],
     "subject": "Algorithms",
-    "topic": "Asymptotic Analysis - Harmonic Series and Loop Complexity",
+    "topic": "Asymptotic Analysis",
     "explanation": "For each i from 1 to n, the inner loop increments j by i and runs roughly n / i times. Total iterations = sum_{i=1}^n (n / i) = n * H_n = Theta(n log n).",
     "why_others_are_wrong": {
       "A": "Overestimates the harmonic sum n * H_n.",
@@ -1165,7 +1165,7 @@
       "C"
     ],
     "subject": "Theory of Computation",
-    "topic": "Finite Automata - Epsilon-NFA Extended Transition Function",
+    "topic": "Regular Expressions and Finite Automata",
     "explanation": "eps-closure(q2) = {q2, q0}. Reading 'a': delta({q2, q0}, a) = {q1}; eps-closure({q1}) = {q0, q1, q2}. Reading 'b': delta({q0, q1, q2}, b) = {q0, q3}; eps-closure({q0, q3}) = {q0, q2, q3}. Reading 'a': delta({q0, q2, q3}, a) = {q1}; eps-closure({q1}) = {q0, q1, q2}.",
     "why_others_are_wrong": {
       "A": "Fails to take epsilon-closure from q2 to q0 before reading 'a'.",
@@ -1197,7 +1197,7 @@
       "D"
     ],
     "subject": "Theory of Computation",
-    "topic": "Chomsky Hierarchy - Regular, DCFL, CFL, and Recursive Languages",
+    "topic": "Regular and Context-Free Languages",
     "explanation": "I is false: by Parikh's theorem, every unary CFL is regular, and L1 is not regular, so L1 is not context-free. II is false: L2 is generated by the CFG S -> aS | B, B -> bBcc | epsilon, so L2 is context-free. III is true: L3 fails the CFL pumping lemma (3-way count dependency) but is easily decidable by a Turing machine (recursive). IV is true: L4 is accepted by a DPDA.",
     "why_others_are_wrong": {
       "A": "Statements I and II are false.",
@@ -1229,7 +1229,7 @@
       "D"
     ],
     "subject": "Theory of Computation",
-    "topic": "Decidability and Undecidability",
+    "topic": "Turing Machines and Undecidability",
     "explanation": "I (membership for regular languages) is decidable. II (emptiness for CFGs) is decidable by marking generating non-terminals. III (universality / completeness for CFGs: L(G) = Sigma*) is undecidable. IV (acceptance problem A_TM for Turing machines) is undecidable. Thus III and IV only.",
     "why_others_are_wrong": {
       "A": "I is decidable and III is omitted.",
@@ -1261,7 +1261,7 @@
       "B"
     ],
     "subject": "Digital Logic",
-    "topic": "Sequential Circuits - Synchronous Counter Design (T Flip-Flops)",
+    "topic": "Sequential Circuits",
     "explanation": "Using the T flip-flop excitation equation T = Q XOR Q+: For Q1: (00)->0, (01)->1, (10)->0, (11)->0 => T1 = Q1' Q0. For Q0: (00)->1, (01)->1, (10)->1, (11)->0 => T0 = (Q1 Q0)' = Q1' + Q0'.",
     "why_others_are_wrong": {
       "A": "Both T1 and T0 fail to match the required toggle rows.",
@@ -1287,8 +1287,8 @@
     "correct_answer": null,
     "accepted_min": 3.0,
     "accepted_max": 3.0,
-    "subject": "Programming and Data Structures",
-    "topic": "Sorting - Cocktail Shaker Sort (Descending)",
+    "subject": "Algorithms",
+    "topic": "Sorting",
     "explanation": "Both inner loops swap adjacent elements whenever the left element is smaller than the right element, sorting the array in strictly descending order: {6, 5, 4, 3, 2, 1}. Thus array[3] = 3.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1310,7 +1310,7 @@
     "accepted_min": 54.0,
     "accepted_max": 54.0,
     "subject": "Databases",
-    "topic": "Transactions and Concurrency Control - Counting Conflict Serializable Schedules",
+    "topic": "Transactions and Concurrency Control",
     "explanation": "Total interleavings of 4 ops in T1 and 4 ops in T2 = C(8, 4) = 70. Conflicts occur only on Y, between {r1(Y), w1(Y)} (ops 3,4 of T1) and {r2(Y), w2(Y)} (ops 1,2 of T2). A schedule is NOT conflict serializable iff both T1 -> T2 and T2 -> T1 occur on Y, which happens whenever the Y-blocks overlap. Overlap occurs when r2(Y) precedes w1(Y) AND r1(Y) precedes w2(Y). Equivalently, count non-overlapping (serializable) schedules: (1) T1 -> T2 (w1(Y) before r2(Y)): all 4 ops of T1 precede all 4 ops of T2 -> 1 schedule. (2) T2 -> T1 (w2(Y) before r1(Y)): r2(Y), w2(Y) precede r1(Y), w1(Y); r1(X), w1(X) can interleave with r2(Y), w2(Y) before r1(Y), and r2(Z), w2(Z) can interleave with r1(Y), w1(Y) after w2(Y). Counting directly: total schedules where w2(Y) is at position k (k in {2,3,4}) before r1(Y) gives 53 schedules (sum over valid placements of {r1(X),w1(X)} and {r2(Z),w2(Z)} = 1 + 1 + ... = 53). Total conflict serializable schedules = 1 + 53 = 54.",
     "difficulty": "Hard",
     "diagram": null,
@@ -1332,7 +1332,7 @@
     "accepted_min": 4.72,
     "accepted_max": 4.72,
     "subject": "Computer Organization and Architecture",
-    "topic": "Cache Memory - Split L1 and Unified L2 AMAT",
+    "topic": "Cache Memory",
     "explanation": "L2 miss penalty to main memory = 90 ns, so AMAT_L2 = 8 + (1 - 0.9) * 90 = 8 + 9 = 17 ns. For I-cache (60% of reads): AMAT_I = 2 + (1 - 0.8) * 17 = 2 + 3.4 = 5.4 ns. For D-cache (40% of reads): AMAT_D = 2 + (1 - 0.9) * 17 = 2 + 1.7 = 3.7 ns. Overall average read access time = 0.60 * 5.4 + 0.40 * 3.7 = 3.24 + 1.48 = 4.72 ns.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1354,7 +1354,7 @@
     "accepted_min": 7.0,
     "accepted_max": 7.0,
     "subject": "Databases",
-    "topic": "SQL - ALL, ANY, and Empty Subqueries",
+    "topic": "SQL",
     "explanation": "The first subquery (country = 'Spain') returns an empty set; in SQL, 'x > ALL (empty set)' evaluates to TRUE for all rows. The second subquery (country = 'Germany') returns {16, 14, 11, 10, 10}, so 'ta.goals > ANY (...)' means ta.goals > min({16, 14, 11, 10}) = 10. Counting rows with goals > 10: Klose(16), Ronaldo(15), G Muller(14), Fontaine(13), Pele(12), Klinsmann(11), Kocsis(11) = 7 tuples.",
     "difficulty": "Medium",
     "diagram": "Table top_scorer(player, country, goals) with 13 rows (source page 19)",
@@ -1376,7 +1376,7 @@
     "accepted_min": 15.0,
     "accepted_max": 15.0,
     "subject": "Engineering Mathematics",
-    "topic": "Combinatorics - Generating Functions",
+    "topic": "Discrete Mathematics",
     "explanation": "Since 1 / (1 - z)^3 = sum_{n=0}^inf C(n + 2, 2) z^n, multiplying by (1 + z) gives a_n = C(n + 2, 2) + C(n + 1, 2) = (n + 1)^2. Thus a_0 = 1^2 = 1 and a_3 = 4^2 = 16, so a_3 - a_0 = 16 - 1 = 15.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1398,7 +1398,7 @@
     "accepted_min": 54.0,
     "accepted_max": 54.0,
     "subject": "Engineering Mathematics",
-    "topic": "Probability - Poisson Distribution and Expectation",
+    "topic": "Probability and Statistics",
     "explanation": "For Poisson(lambda = 5), E[X] = 5 and Var(X) = 5, so E[X^2] = Var(X) + (E[X])^2 = 5 + 25 = 30. Therefore E[(X + 2)^2] = E[X^2] + 4E[X] + 4 = 30 + 20 + 4 = 54.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1420,7 +1420,7 @@
     "accepted_min": 52.0,
     "accepted_max": 52.0,
     "subject": "Databases",
-    "topic": "Indexing - B+ Tree Order Calculation",
+    "topic": "File Organization and Indexing",
     "explanation": "For an internal node of order p (having p block pointers and p - 1 search keys): p * 2 + (p - 1) * 8 <= 512 => 10p - 8 <= 512 => 10p <= 520 => p <= 52. Hence the maximum order is 52.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1442,7 +1442,7 @@
     "accepted_min": 225.0,
     "accepted_max": 225.0,
     "subject": "Algorithms",
-    "topic": "Greedy Algorithms - Huffman Coding",
+    "topic": "Greedy Algorithms",
     "explanation": "Building the Huffman tree: combine T(0.08) + R(0.17) = 0.25; combine S(0.19) + P(0.22) = 0.41; combine (T+R)(0.25) + Q(0.34) = 0.59; combine 0.41 + 0.59 = 1.00. Codeword lengths: P=2, S=2, Q=2, R=3, T=3. Average bits per character = (0.22 + 0.19 + 0.34)*2 + (0.17 + 0.08)*3 = 0.75*2 + 0.25*3 = 1.50 + 0.75 = 2.25. For 100 characters, expected length = 225 bits.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1463,8 +1463,8 @@
     "correct_answer": null,
     "accepted_min": 29.0,
     "accepted_max": 29.0,
-    "subject": "Operating Systems",
-    "topic": "CPU Scheduling - Preemptive Priority Scheduling",
+    "subject": "Operating System",
+    "topic": "CPU and I/O Scheduling",
     "explanation": "Gantt chart: P1(0-2, rem=9) -> P4(2-5, rem=7) -> P2(5-33, completes at 33) -> P4(33-40, completes at 40) -> P1(40-49, completes at 49) -> P3(49-51, completes at 51) -> P5(51-67, completes at 67). Waiting times (CT - AT - BT): P1 = 49 - 0 - 11 = 38; P2 = 33 - 5 - 28 = 0; P3 = 51 - 12 - 2 = 37; P4 = 40 - 2 - 10 = 28; P5 = 67 - 9 - 16 = 42. Average WT = (38 + 0 + 37 + 28 + 42) / 5 = 145 / 5 = 29 ms.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1486,7 +1486,7 @@
     "accepted_min": 5.0,
     "accepted_max": 5.0,
     "subject": "Engineering Mathematics",
-    "topic": "Linear Algebra - Characteristic Polynomial and Eigenvalues",
+    "topic": "Linear Algebra",
     "explanation": "Since lambda = 2 is a root: 8 - 16 + 2a + 30 = 0 => 2a = -22 => a = -11. Factoring lambda^3 - 4*lambda^2 - 11*lambda + 30 = (lambda - 2)(lambda^2 - 2*lambda - 15) = (lambda - 2)(lambda - 5)(lambda + 3). Eigenvalues are 2, 5, and -3. Largest absolute value = max(|2|, |5|, |-3|) = 5.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1508,7 +1508,7 @@
     "accepted_min": 18.0,
     "accepted_max": 18.0,
     "subject": "Computer Organization and Architecture",
-    "topic": "Cache Memory - Direct Mapped Cache Addressing",
+    "topic": "Cache Memory",
     "explanation": "Physical address = 32 bits. Block size = 32 bytes => Block offset = log2(32) = 5 bits. Number of cache lines = 512 => Line index = log2(512) = 9 bits. Tag bits = 32 - 9 - 5 = 18 bits.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1530,7 +1530,7 @@
     "accepted_min": 0.0,
     "accepted_max": 0.0,
     "subject": "Programming and Data Structures",
-    "topic": "C Programming - Increment and Decrement Operators",
+    "topic": "Programming in C",
     "explanation": "m = 10. n = ++m sets m = 11, n = 11. n1 = m++ sets n1 = 11, m = 12. n-- sets n = 10. --n1 sets n1 = 10. n -= n1 sets n = 10 - 10 = 0. Output is 0.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1552,7 +1552,7 @@
     "accepted_min": 2.0,
     "accepted_max": 2.0,
     "subject": "Programming and Data Structures",
-    "topic": "C Programming - Strings and Pointer Indexing",
+    "topic": "Programming in C",
     "explanation": "In C, 2[p] is equivalent to p[2] = 'T' (ASCII 84) and 6[p] is equivalent to p[6] = 'I' (ASCII 73). Thus 2[p] - 6[p] - 1 = 84 - 73 - 1 = 10. Pointer c + 10 points to the substring \"17\", whose length is 2.",
     "difficulty": "Easy",
     "diagram": null,

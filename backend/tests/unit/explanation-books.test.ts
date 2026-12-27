@@ -3,6 +3,7 @@ import path from 'path';
 import { DatasetQuestion, datasetKey, entryKey, keyMatches, parseAuthoredFile, validateEntry } from '../../src/services/explanations/format';
 import { loadDatasetFile, parseDatasetText } from '../../scripts/import/load-dataset';
 import { SYLLABUS, decide } from '../../scripts/data/normalize-subjects';
+import { TAXONOMY, Section, classify } from '../../scripts/data/classify-topics';
 
 const root = path.join(__dirname, '..', '..');
 const dataDir = path.join(root, '..', 'Data');
@@ -84,7 +85,7 @@ describe('dataset subjects follow the official syllabus sections', () => {
       ['Discrete Mathematics', 'Graph Theory - Matchings', 'Engineering Mathematics'],
       ['Data Structures', 'Linked Lists', 'Programming and Data Structures'],
       ['Programming in C', 'Pointers', 'Programming and Data Structures'],
-      ['Operating System', 'Scheduling', 'Operating Systems'],
+      ['Operating Systems', 'Scheduling', 'Operating System'],
       ['Database Management Systems', 'SQL', 'Databases'],
       ['Computer Science and Information Technology', 'Compiler Design - Symbol Table', 'Compiler Design'],
       ['Data Structures', 'Hashing - Chaining', 'Algorithms'],
@@ -95,6 +96,50 @@ describe('dataset subjects follow the official syllabus sections', () => {
       expect(d?.to ?? subject).toBe(expected);
       expect(decide({ section: 'CS', year: 2099, paper: 'X', session: 1, question_number: 1, subject: expected, topic: d?.topicTo ?? topic })?.to ?? expected).toBe(expected);
     }
+  });
+});
+
+describe('dataset topics follow the official syllabus topics', () => {
+  const files = fs.readdirSync(dataDir).filter(f => /\.(json|txt)$/.test(f));
+  it('every non-GA question has one topic of its own subject, and classifying again changes nothing', () => {
+    let checked = 0;
+    for (const f of files) {
+      for (const q of loadDatasetFile(path.join(dataDir, f)) as any[]) {
+        if (q.section === 'GA') continue;
+        expect(TAXONOMY[q.subject as Section]).toContain(q.topic);
+        expect(classify(q)).toMatchObject({ subject: q.subject, topic: q.topic });
+        checked++;
+      }
+    }
+    expect(checked).toBe(880); // 1040 dataset questions minus 160 General Aptitude
+  });
+
+  it('every syllabus subject keeps a topic list and the old free-text topics map to the right syllabus topic', () => {
+    expect(Object.keys(TAXONOMY).sort()).toEqual([...SYLLABUS].sort());
+    const q = (subject: string, topic: string) => ({ section: 'CS', year: 2099, paper: 'X', session: 1, question_number: 1, subject, topic });
+    const cases: Array<[string, string, string, string]> = [
+      ['Compiler Design', 'Code Optimization - Live Variable Analysis', 'Compiler Design', 'Data Flow Analysis'],
+      ['Computer Networks', 'Data Link Layer - CSMA/CD Minimum Frame Size', 'Computer Networks', 'Data Link Layer: MAC and Ethernet'],
+      ['Computer Networks', 'Network Layer - Routing Protocols (OSPF)', 'Computer Networks', 'Routing (Distance Vector and Link State)'],
+      ['Algorithms', 'Graph Algorithms - Topological Sorting', 'Algorithms', 'Graph Traversals'],
+      ['Algorithms', 'Max-Heap Construction', 'Programming and Data Structures', 'Binary Heaps'],
+      ['Programming and Data Structures', 'Sorting - Cocktail Shaker Sort (Descending)', 'Algorithms', 'Sorting'],
+      ['Programming and Data Structures', 'C Programming - Recursion and Arrays', 'Programming and Data Structures', 'Recursion'],
+      ['Programming and Data Structures', 'Memory Layout - Heap vs Stack vs Data Segment', 'Programming and Data Structures', 'Programming in C'],
+      ['Theory of Computation', 'Regular Languages - Pumping Lemma', 'Theory of Computation', 'Regular and Context-Free Languages'],
+      ['Operating System', 'Threads and Concurrency - Thread Context', 'Operating System', 'Processes and Threads'],
+      ['Digital Logic', 'Arithmetic Circuits - 2\'s Complement Overflow Detection', 'Digital Logic', 'Number Representation and Arithmetic'],
+      ['Engineering Mathematics', 'Probability - Bayes\' Theorem', 'Engineering Mathematics', 'Probability and Statistics'],
+      ['Engineering Mathematics', 'Graph Theory - Matchings', 'Engineering Mathematics', 'Discrete Mathematics'],
+      ['Databases', 'Relational Model - Referential Integrity Constraints', 'Databases', 'Integrity Constraints']
+    ];
+    for (const [subject, topic, toSubject, toTopic] of cases) {
+      expect(classify(q(subject, topic))).toMatchObject({ subject: toSubject, topic: toTopic });
+    }
+  });
+
+  it('never touches General Aptitude', () => {
+    expect(classify({ section: 'GA', year: 2099, paper: 'X', session: 1, question_number: 1, subject: 'General Aptitude', topic: 'Verbal Ability - Analogies' })).toBeNull();
   });
 });
 

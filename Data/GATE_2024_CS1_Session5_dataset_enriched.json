@@ -342,7 +342,7 @@
       "D"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Calculus - Differentiability",
+    "topic": "Calculus",
     "explanation": "The branches x and x³ meet at −1,0,1; their slopes differ at each intersection, so all three are nondifferentiable points.",
     "why_others_are_wrong": {
       "A": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: {−1, 1, 2}",
@@ -374,7 +374,7 @@
       "B"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Linear Algebra - Determinants",
+    "topic": "Linear Algebra",
     "explanation": "The product of eigenvalues equals the determinant. The rows are linearly dependent, so the determinant is zero.",
     "why_others_are_wrong": {
       "A": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: −1",
@@ -406,7 +406,7 @@
       "B"
     ],
     "subject": "Digital Logic",
-    "topic": "Two's Complement Arithmetic",
+    "topic": "Number Representation and Arithmetic",
     "explanation": "A=10 and B=−6. A−B=16 exceeds the 5-bit signed maximum 15, causing overflow.",
     "why_others_are_wrong": {
       "A": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: 𝐴 + 𝐵",
@@ -438,7 +438,7 @@
       "B"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Probability - Independence",
+    "topic": "Probability and Statistics",
     "explanation": "The relative order of 1,2 is independent of the relative order of 3,4; each event has probability 1/2 and their intersection 1/4.",
     "why_others_are_wrong": {
       "A": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: The events 𝑋 and 𝑌 are mutually exclusive",
@@ -470,7 +470,7 @@
       "C"
     ],
     "subject": "Computer Organization and Architecture",
-    "topic": "DMA and Interrupts",
+    "topic": "I/O Interface (Interrupt and DMA)",
     "explanation": "Programmed I/O consumes CPU time by polling. Interrupt-driven I/O generally improves CPU utilization, so statement C is false.",
     "why_others_are_wrong": {
       "A": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: In the cycle stealing mode of DMA, one word of data is transferred between an I/O device and main memory in a stolen cycle",
@@ -502,7 +502,7 @@
       "C"
     ],
     "subject": "Computer Networks",
-    "topic": "HTTP, DNS and TCP",
+    "topic": "Application Layer: DNS and HTTP",
     "explanation": "With empty caches, DNS resolution occurs before TCP SYN; after connection setup the index GET precedes embedded-image GETs.",
     "why_others_are_wrong": {
       "A": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: (iv), (ii), (iii), (i)",
@@ -566,7 +566,7 @@
       "C"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "C - Integer Division and Loops",
+    "topic": "Programming in C",
     "explanation": "Integer division makes 6/12=0, so a becomes 1 and remains 1 forever; the loop does not terminate.",
     "why_others_are_wrong": {
       "A": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: The program prints 9 as output",
@@ -598,7 +598,7 @@
       "C"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "C - Recursion",
+    "topic": "Recursion",
     "explanation": "Characters are read 1,2,3,4 before newline; printing while recursion unwinds reverses them to 4321.",
     "why_others_are_wrong": {
       "A": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: The program will not terminate",
@@ -630,7 +630,7 @@
       "D"
     ],
     "subject": "Databases",
-    "topic": "ER Modeling",
+    "topic": "ER Model",
     "explanation": "Diagram (iv) correctly models Instructor, Course, Student, Classroom and the four specified relationships.",
     "why_others_are_wrong": {
       "A": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: (i)",
@@ -665,7 +665,7 @@
       "A"
     ],
     "subject": "Databases",
-    "topic": "B+ Trees",
+    "topic": "File Organization and Indexing",
     "explanation": "Only the root is exempt from the minimum half-full occupancy requirement.",
     "why_others_are_wrong": {
       "B": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: All leaf nodes",
@@ -698,7 +698,7 @@
       "C"
     ],
     "subject": "Databases",
-    "topic": "First Normal Form",
+    "topic": "Normal Forms",
     "explanation": "A relation may have a composite key, but 1NF requires atomic attribute values and disallows composite-valued attributes.",
     "why_others_are_wrong": {
       "B": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: R cannot have a foreign key",
@@ -730,7 +730,7 @@
       "D"
     ],
     "subject": "Theory of Computation",
-    "topic": "Regular Language Closure",
+    "topic": "Regular and Context-Free Languages",
     "explanation": "The complement of a nonregular language is nonregular; regular languages are closed under union and complement.",
     "why_others_are_wrong": {
       "A": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: 𝐿1 = 𝐿2 if and only if 𝐿1 ∩ 𝐿2̅̅̅ = 𝜙",
@@ -760,8 +760,8 @@
     "correct_answer": [
       "D"
     ],
-    "subject": "Operating Systems",
-    "topic": "Threads",
+    "subject": "Operating System",
+    "topic": "Processes and Threads",
     "explanation": "Threads share a process address space and are not isolated by default; each has its own stack and can be user- or kernel-level.",
     "why_others_are_wrong": {
       "A": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: Threads can only be implemented in kernel space",
@@ -793,8 +793,8 @@
       "B",
       "C"
     ],
-    "subject": "Operating Systems",
-    "topic": "Process State Transitions",
+    "subject": "Operating System",
+    "topic": "Processes and Threads",
     "explanation": "Waiting moves to Ready before Running; Ready cannot move to Waiting without executing a blocking operation.",
     "why_others_are_wrong": {
       "A": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: Running to Ready",
@@ -826,7 +826,7 @@
       "D"
     ],
     "subject": "Compiler Design",
-    "topic": "Bottom-Up Parsing",
+    "topic": "Parsing",
     "explanation": "Shift-reduce and LR parsers are bottom-up; predictive and LL(1) parsers are top-down.",
     "why_others_are_wrong": {
       "B": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: Predictive Parser",
@@ -858,7 +858,7 @@
       "C"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Probability - Set Operations",
+    "topic": "Probability and Statistics",
     "explanation": "P(A∪B)=.3+.5−.1=.7 and P(A∩Bᶜ)=.3−.1=.2; independence fails since .1≠.15.",
     "why_others_are_wrong": {
       "A": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: The two events 𝐴 and 𝐵 are independent",
@@ -890,7 +890,7 @@
       "C"
     ],
     "subject": "Digital Logic",
-    "topic": "Propagation Delays and Hazards",
+    "topic": "Combinational Circuits",
     "explanation": "Ideally Y=X·¬X=0. On a 0→1 transition the direct path can rise before the inverter output falls, creating a transient 1.",
     "why_others_are_wrong": {
       "B": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: With no propagation delays, the output 𝒀 is always logic One",
@@ -925,7 +925,7 @@
       "D"
     ],
     "subject": "Computer Networks",
-    "topic": "TCP Three-Way Handshake",
+    "topic": "TCP: Flow Control, Congestion Control and Sockets",
     "explanation": "The initial sequence number is unpredictable; SYN consumes one sequence number, so SYN-ACK acknowledges NP+1.",
     "why_others_are_wrong": {
       "B": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: The sequence number 𝑁𝑃 is always 0 for a new connection",
@@ -958,7 +958,7 @@
       "C"
     ],
     "subject": "Computer Organization and Architecture",
-    "topic": "Pipeline Forwarding",
+    "topic": "Instruction Pipelining and Hazards",
     "explanation": "Forwarding routes earlier results to dependent stages, including MEM-to-EX; it reduces but cannot eliminate all stalls and needs bypass hardware.",
     "why_others_are_wrong": {
       "D": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: Forwarding does not require any extra hardware to retrieve the data from the pipeline stages Computer Science and Information Technology Set 1 (CS1)"
@@ -989,7 +989,7 @@
       "C"
     ],
     "subject": "Computer Networks",
-    "topic": "Network Address Translation",
+    "topic": "IPv4, Fragmentation, CIDR and NAT",
     "explanation": "Outbound source NAT changes source IP and IPv4 header checksum; destination IP and total length remain unchanged.",
     "why_others_are_wrong": {
       "B": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: Destination IP",
@@ -1013,7 +1013,7 @@
     "options": null,
     "correct_answer": null,
     "subject": "Engineering Mathematics",
-    "topic": "Set Cardinality",
+    "topic": "Discrete Mathematics",
     "explanation": "Bijection A↔B gives equal size n; n²=|A∪B| with n≤|A∪B|≤2n. Positive solutions n=1,2, so there are two possible values.",
     "why_others_are_wrong": null,
     "difficulty": "Medium",
@@ -1036,7 +1036,7 @@
     "options": null,
     "correct_answer": null,
     "subject": "Programming and Data Structures",
-    "topic": "Operator Precedence",
+    "topic": "Programming in C",
     "explanation": "Apply the nonstandard precedence and associativity table exactly; the official accepted result is 6.",
     "why_others_are_wrong": null,
     "difficulty": "Medium",
@@ -1059,7 +1059,7 @@
     "options": null,
     "correct_answer": null,
     "subject": "Engineering Mathematics",
-    "topic": "Cayley's Formula",
+    "topic": "Discrete Mathematics",
     "explanation": "The number of spanning trees in K4 is 4^(4−2)=16.",
     "why_others_are_wrong": null,
     "difficulty": "Easy",
@@ -1112,7 +1112,7 @@
       "B"
     ],
     "subject": "Computer Networks",
-    "topic": "Pipelined Transmission",
+    "topic": "Layering, Switching and Performance Metrics",
     "explanation": "There are 1000 chunks; each takes .008 s per link. Two-link pipelining completes in (1000+1)×.008=8.008 s.",
     "why_others_are_wrong": {
       "A": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: 8.000",
@@ -1176,7 +1176,7 @@
       "A"
     ],
     "subject": "Compiler Design",
-    "topic": "FIRST and FOLLOW Sets",
+    "topic": "Parsing",
     "explanation": "Select productions consistent with the supplied FIRST and FOLLOW sets; the official matching option is A.",
     "why_others_are_wrong": {
       "B": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: (1) 𝑆 → 𝑓𝑅 (2) 𝑇 → 𝜖 (3) 𝑅 → 𝑐𝑇𝑅",
@@ -1208,7 +1208,7 @@
       "D"
     ],
     "subject": "Compiler Design",
-    "topic": "Basic Blocks",
+    "topic": "Local Optimisation",
     "explanation": "Partition at the first instruction, branch targets and instructions following branches; result is seven blocks, largest size six.",
     "why_others_are_wrong": {
       "A": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: 6 and 6",
@@ -1239,8 +1239,8 @@
     "correct_answer": [
       "A"
     ],
-    "subject": "Operating Systems",
-    "topic": "Concurrency and Interleavings",
+    "subject": "Operating System",
+    "topic": "Concurrency and Synchronization",
     "explanation": "Enumerating interleavings while preserving each thread's order yields final pairs (4,4),(3,3),(4,3).",
     "why_others_are_wrong": {
       "B": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: (a = 3, b = 4); (a = 4, b = 3); (a = 3, b = 3)",
@@ -1271,8 +1271,8 @@
     "correct_answer": [
       "D"
     ],
-    "subject": "Algorithms",
-    "topic": "Max-Heap Construction",
+    "subject": "Programming and Data Structures",
+    "topic": "Binary Heaps",
     "explanation": "Bottom-up max-heapification places 131 at the root and 111,90 as its children.",
     "why_others_are_wrong": {
       "A": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: 82, 90, 101",
@@ -1304,7 +1304,7 @@
       "A"
     ],
     "subject": "Algorithms",
-    "topic": "Recurrence Relations",
+    "topic": "Asymptotic Analysis",
     "explanation": "With n=2^m and S(m)=T(2^m)/2^m, S(m)=S(m/2)+1=Θ(log log n), so T(n)=Θ(n log log n).",
     "why_others_are_wrong": {
       "B": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: 𝑇(𝑛) = Θ(𝑛 log 𝑛)",
@@ -1335,8 +1335,8 @@
     "correct_answer": [
       "A"
     ],
-    "subject": "Algorithms",
-    "topic": "Min-Heap Properties",
+    "subject": "Programming and Data Structures",
+    "topic": "Binary Heaps",
     "explanation": "A maximum in a distinct-key min-heap must be a leaf. For 105 elements, leaf indices are 53–105: 53 possibilities.",
     "why_others_are_wrong": {
       "B": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: 52",
@@ -1370,7 +1370,7 @@
       "D"
     ],
     "subject": "Databases",
-    "topic": "Functional Dependencies",
+    "topic": "Normal Forms",
     "explanation": "Decomposition, augmentation and transitivity establish B,C,D; (X,Y)→Z,W does not imply X→Z,W.",
     "why_others_are_wrong": {
       "A": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: (𝑋, 𝑌) → (𝑍, 𝑊) implies 𝑋 → (𝑍, 𝑊)"
@@ -1400,7 +1400,7 @@
       "C"
     ],
     "subject": "Algorithms",
-    "topic": "DFS and BFS Edge Classification",
+    "topic": "Graph Traversals",
     "explanation": "A forward edge to a proper descendant would conflict with the same tree being a BFS tree; back and cross edges can exist.",
     "why_others_are_wrong": {
       "A": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: There are no back-edges in 𝐺 with respect to the tree 𝑇",
@@ -1434,7 +1434,7 @@
       "D"
     ],
     "subject": "Databases",
-    "topic": "Conflict Equivalence",
+    "topic": "Transactions and Concurrency Control",
     "explanation": "T1 is independent of T2,T3; the conflict on y forces T3 before T2. The valid serial orders are B,C,D.",
     "why_others_are_wrong": {
       "A": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: 𝑇1𝑇2𝑇3"
@@ -1465,7 +1465,7 @@
       "B"
     ],
     "subject": "Digital Logic",
-    "topic": "Minterms and Boolean Simplification",
+    "topic": "Boolean Algebra and Minimization",
     "explanation": "Zero minterms are 0,1,2,4, so F=Π(0,1,2,4); the function simplifies to XY+YZ+XZ.",
     "why_others_are_wrong": {
       "C": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: 𝐹(𝑋, 𝑌, 𝑍) is independent of input 𝑌",
@@ -1498,7 +1498,7 @@
       "D"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "C - Loop Recurrence",
+    "topic": "Programming in C",
     "explanation": "Each iteration updates x←2x+y, so after y iterations x=(x0+y)2^y−y. This makes the official key's omission of A inconsistent with the printed code; flag for review. Independent calculation: after y iterations x=(x0+y)·2^y−y. For x0=20,y=10, this is 30·1024−10=30,710, greater than 220; hence A is also true under the printed code. The official key lists only B,D. Resolve this discrepancy before scoring this item.",
     "why_others_are_wrong": {},
     "difficulty": "Hard",
@@ -1526,7 +1526,7 @@
       "A"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Rank-Nullity Theorem",
+    "topic": "Linear Algebra",
     "explanation": "Nullity(A)=m−rank(A)≥m−n, guaranteeing at least m−n linearly independent null-space solutions.",
     "why_others_are_wrong": {
       "B": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: There exist 𝑚 − 𝑛 linearly independent vectors such that every solution is a linear combination of these vectors",
@@ -1559,7 +1559,7 @@
       "C"
     ],
     "subject": "Theory of Computation",
-    "topic": "DFA State Equivalence",
+    "topic": "Regular Expressions and Finite Automata",
     "explanation": "Use the page-31 DFA diagram and accepting markings to test distinguishing suffixes; the official key marks B,C false.",
     "why_others_are_wrong": {
       "A": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: States 2 and 4 are distinguishable in 𝑀",
@@ -1594,7 +1594,7 @@
       "C"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Chromatic Number",
+    "topic": "Discrete Mathematics",
     "explanation": "A k-colouring partitions vertices into k independent sets, one of size at least n/k. A k-chromatic graph has at least k(k−1)/2 edges.",
     "why_others_are_wrong": {
       "A": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: 𝐺 contains a complete subgraph with 𝑘 vertices",
@@ -1626,7 +1626,7 @@
       "D"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Associativity and Distributivity",
+    "topic": "Discrete Mathematics",
     "explanation": "Multiplication is associative, and a□(b◊c)=ab+2ac=(a□b)◊(a□c). The ◊ operation is not associative.",
     "why_others_are_wrong": {
       "A": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: Operator ◊ obeys the associative law",
@@ -1658,7 +1658,7 @@
       "C"
     ],
     "subject": "Computer Organization and Architecture",
-    "topic": "Cache Write Policies",
+    "topic": "Cache Memory",
     "explanation": "Write-through has no dirty victim to write back on read miss; write-back write hits can set the dirty bit.",
     "why_others_are_wrong": {
       "A": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: A read miss in WBC never evicts a dirty block",
@@ -1682,7 +1682,7 @@
     "options": null,
     "correct_answer": null,
     "subject": "Computer Organization and Architecture",
-    "topic": "Disk Geometry",
+    "topic": "Memory Interfacing and Hierarchy",
     "explanation": "Capacity per cylinder=32×4096×1024 bytes. 512×2³⁰ divided by this equals 4096 cylinders.",
     "why_others_are_wrong": null,
     "difficulty": "Medium",
@@ -1705,7 +1705,7 @@
     "options": null,
     "correct_answer": null,
     "subject": "Computer Organization and Architecture",
-    "topic": "Amdahl's Law and Overhead",
+    "topic": "Design of Control Unit",
     "explanation": "Time=10+90/n+10(n−1) ns when overhead is 10 ns per added core. Minimizing gives n=3.",
     "why_others_are_wrong": null,
     "difficulty": "Hard",
@@ -1728,7 +1728,7 @@
     "options": null,
     "correct_answer": null,
     "subject": "Computer Organization and Architecture",
-    "topic": "Cache CPI and Speedup",
+    "topic": "Cache Memory",
     "explanation": "Instruction stalls add 2 CPI; data stalls add .25×.08×100=2 CPI. Actual CPI=6 vs ideal 2, speedup=3.00.",
     "why_others_are_wrong": null,
     "difficulty": "Medium",
@@ -1750,8 +1750,8 @@
     "question": "Consider the following code snippet using the fork() and wait() system calls. Assume that the code compiles and runs correctly, and that the system calls run successfully without any errors. int x = 3; while(x > 0) { fork(); printf(\"hello\"); wait(NULL); x--; } The total number of times the printf statement is executed is _______",
     "options": null,
     "correct_answer": null,
-    "subject": "Operating Systems",
-    "topic": "fork() and wait()",
+    "subject": "Operating System",
+    "topic": "Processes and Threads",
     "explanation": "Three loop levels create 1,2,4 parent processes; each fork creates a second process that also prints. Total prints=2+4+8=14.",
     "why_others_are_wrong": null,
     "difficulty": "Medium",
@@ -1774,7 +1774,7 @@
     "options": null,
     "correct_answer": null,
     "subject": "Computer Networks",
-    "topic": "Longest Prefix Matching",
+    "topic": "IPv4, Fragmentation, CIDR and NAT",
     "explanation": "Hosts .132 and .191 use the /25 entry via R2; 2 hosts×20 packets=40.",
     "why_others_are_wrong": null,
     "difficulty": "Medium",
@@ -1797,7 +1797,7 @@
     "options": null,
     "correct_answer": null,
     "subject": "Theory of Computation",
-    "topic": "CNF Derivation Length",
+    "topic": "Context-Free Grammars and Push-Down Automata",
     "explanation": "For a length-90 string, CNF derivation uses 89 binary rules and 90 terminal rules: 179 total.",
     "why_others_are_wrong": null,
     "difficulty": "Medium",
@@ -1820,7 +1820,7 @@
     "options": null,
     "correct_answer": null,
     "subject": "Algorithms",
-    "topic": "DFS Forest",
+    "topic": "Graph Traversals",
     "explanation": "A forest has components V−E; 100−40=60.",
     "why_others_are_wrong": null,
     "difficulty": "Easy",
@@ -1843,7 +1843,7 @@
     "options": null,
     "correct_answer": null,
     "subject": "Theory of Computation",
-    "topic": "Regular Expression Counting",
+    "topic": "Regular Expressions and Finite Automata",
     "explanation": "There are 63 binary strings of length≤5. The union of r and s has 11+10−2=19 strings, leaving 44.",
     "why_others_are_wrong": null,
     "difficulty": "Medium",
@@ -1865,8 +1865,8 @@
     "question": "Consider a memory management system that uses a page size of 2 KB. Assume that both the physical and virtual addresses start from 0. Assume that the pages 0, 1, 2, and 3 are stored in the page frames 1, 3, 2, and 0, respectively. The physical address (in decimal format) corresponding to the virtual address 2500 (in decimal format) is _________",
     "options": null,
     "correct_answer": null,
-    "subject": "Operating Systems",
-    "topic": "Paging and Address Translation",
+    "subject": "Operating System",
+    "topic": "Memory Management and Virtual Memory",
     "explanation": "Page size 2048; VA 2500 is page 1 offset 452. Page 1 maps to frame 3: PA=3×2048+452=6596.",
     "why_others_are_wrong": null,
     "difficulty": "Easy",
@@ -1889,7 +1889,7 @@
     "options": null,
     "correct_answer": null,
     "subject": "Engineering Mathematics",
-    "topic": "Conditional Probability",
+    "topic": "Probability and Statistics",
     "explanation": "Given first red, 9 red remain among 24 balls, so probability second red is 9/24=.375.",
     "why_others_are_wrong": null,
     "difficulty": "Easy",
@@ -1912,7 +1912,7 @@
     "options": null,
     "correct_answer": null,
     "subject": "Digital Logic",
-    "topic": "Multiplexers",
+    "topic": "Combinational Circuits",
     "explanation": "M1 always outputs 1; M2 always outputs 0. M3 gives 1 whenever it selects M1, for all four A,B combinations.",
     "why_others_are_wrong": null,
     "difficulty": "Easy",
@@ -1938,7 +1938,7 @@
     "options": null,
     "correct_answer": null,
     "subject": "Computer Networks",
-    "topic": "IPv4 Fragmentation",
+    "topic": "IPv4, Fragmentation, CIDR and NAT",
     "explanation": "Payload is 1400 bytes. MTU 542 permits 520-byte payload fragments; MTU 360 permits 336-byte payloads. The three first-hop fragments split into 2 each, total 6.",
     "why_others_are_wrong": null,
     "difficulty": "Medium",

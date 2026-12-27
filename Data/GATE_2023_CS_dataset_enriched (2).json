@@ -318,7 +318,7 @@
     },
     "correct_answer": ["B"],
     "subject": "Compiler Design",
-    "topic": "Compiler Architecture - Front-end and Back-end",
+    "topic": "Intermediate Code Generation",
     "explanation": "The front-end (lexical, syntax, semantic analysis, IR generation) depends on the source language and is target-independent (S1 is TRUE). The back-end (machine-dependent optimization, code generation) depends on the target hardware and is independent of the source language (S2 is TRUE, S3 is FALSE).",
     "why_others_are_wrong": {
       "A": "Misses S2, which is also true.",
@@ -348,7 +348,7 @@
     },
     "correct_answer": ["B"],
     "subject": "Programming and Data Structures",
-    "topic": "Heaps - Max-Heap Property",
+    "topic": "Binary Heaps",
     "explanation": "In a 1-indexed max-heap, A[i] >= A[2i] and A[i] >= A[2i+1] for all i. For B: A[1]=23>={17,14}, A[2]=17>={7,13}, A[3]=14>={10,1}, A[4]=7>={5,6}, A[5]=13>=12. All parent-child constraints hold.",
     "why_others_are_wrong": {
       "A": "Violates max-heap at A[3]=10 < A[6]=14 and A[4]=6 < A[9]=7.",
@@ -378,7 +378,7 @@
     },
     "correct_answer": ["D"],
     "subject": "Programming and Data Structures",
-    "topic": "Linked Lists - Deletion Complexity",
+    "topic": "Linked Lists",
     "explanation": "In a singly-linked list, deleting the last node requires traversing from the head to locate its predecessor, taking O(n) worst-case time. In a doubly-linked list, the node directly stores its prev and next pointers, allowing deletion in O(1) time.",
     "why_others_are_wrong": {
       "A": "Swaps the complexities of SLLdel and DLLdel.",
@@ -408,7 +408,7 @@
     },
     "correct_answer": ["C"],
     "subject": "Theory of Computation",
-    "topic": "Finite Automata - Regular Expressions",
+    "topic": "Regular Expressions and Finite Automata",
     "explanation": "From start state s, reading '1' transitions to accepting state p (reading '0' goes to dead state r). At p, there is a self-loop on '0', and a 2-step cycle p --1--> q --1--> p (while q on '0' goes to r). Thus any sequence of '0' or '11' loops back to p, giving 1(0 + 11)*.",
     "why_others_are_wrong": {
       "A": "Does not accept '10' because any 0 must be followed by '11' in (0*11)*.",
@@ -438,7 +438,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Engineering Mathematics",
-    "topic": "Recurrence Relations - Closed Form Solutions",
+    "topic": "Discrete Mathematics",
     "explanation": "The characteristic equation r^2 - r - 1 = 0 has roots φ = (1 + √5)/2 and ψ = (1 - √5)/2. Setting L_n = c1*φ^n + c2*ψ^n with L_1 = 1 and L_2 = 3 gives c1 = c2 = 1, so L_n = φ^n + ψ^n.",
     "why_others_are_wrong": {
       "B": "Uses (1 - √5)/3, which is not a root of the characteristic equation.",
@@ -468,7 +468,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Databases",
-    "topic": "Relational Model - Basic Terminology",
+    "topic": "Relational Model",
     "explanation": "In the relational data model, the degree (or arity) of a relation is defined as the number of attributes (columns) in its schema.",
     "why_others_are_wrong": {
       "B": "The number of tuples is called the cardinality of the relation.",
@@ -498,7 +498,7 @@
     },
     "correct_answer": ["B"],
     "subject": "Computer Networks",
-    "topic": "Data Link Layer - Stop-and-Wait Utilization",
+    "topic": "Data Link Layer: Error Detection and Flow Control",
     "explanation": "Stop-and-Wait utilization is U = 1 / (1 + 2a), where a = T_p / T_t = (link length / propagation speed) / (frame size / transmission rate). Utilization is lowest when a is largest, i.e., with a longer link length and a higher transmission rate.",
     "why_others_are_wrong": {
       "A": "Lower transmission rate increases T_t, which increases utilization.",
@@ -528,7 +528,7 @@
     },
     "correct_answer": ["B"],
     "subject": "Engineering Mathematics",
-    "topic": "Linear Algebra - Determinants",
+    "topic": "Linear Algebra",
     "explanation": "Matrix B is obtained from matrix A by interchanging Row 1 and Row 3. A single row swap multiplies the determinant by -1, so det(B) = -det(A).",
     "why_others_are_wrong": {
       "A": "A single row swap negates the determinant, and det(A) = -160 ≠ 0.",
@@ -558,7 +558,7 @@
     },
     "correct_answer": ["C"],
     "subject": "Compiler Design",
-    "topic": "Lexical Analysis - Thompson's Construction (NFA)",
+    "topic": "Lexical Analysis",
     "explanation": "Automaton (C) requires an initial 'letter' transition followed by a Kleene star loop over the union of 'letter' and 'digit' (including an ε-bypass for zero repetitions), accurately matching letter (letter | digit)*.",
     "why_others_are_wrong": {
       "A": "Does not properly model the Kleene closure (letter | digit)* after the initial letter.",
@@ -588,7 +588,7 @@
     },
     "correct_answer": ["C"],
     "subject": "Algorithms",
-    "topic": "Hashing - Universal Hashing",
+    "topic": "Hashing",
     "explanation": "Any fixed deterministic hash function can be defeated by an adversary who chooses keys that all hash to the same slot. Universal hashing selects the hash function randomly at runtime from a universal family, guaranteeing O(1) expected lookup time regardless of the adversary's keys.",
     "why_others_are_wrong": {
       "A": "Deterministic; the adversary can choose multiples of m so all keys collide in slot 0.",
@@ -618,7 +618,7 @@
     },
     "correct_answer": ["B"],
     "subject": "Digital Logic",
-    "topic": "Sequential Circuits - Latches using Multiplexers",
+    "topic": "Sequential Circuits",
     "explanation": "With output Q fed back to input 0, data input D at input 1, and select line S acting as enable/clock: when S = 1, Q follows D continuously (transparent); when S = 0, Q holds its previous value. This level-sensitive behavior is a D Latch.",
     "why_others_are_wrong": {
       "A": "A D Flip-flop is edge-triggered, whereas this single MUX feedback circuit is level-sensitive.",
@@ -647,8 +647,8 @@
       "D": "General purpose registers"
     },
     "correct_answer": ["B", "C", "D"],
-    "subject": "Operating Systems",
-    "topic": "Threads - Thread Context Switching",
+    "subject": "Operating System",
+    "topic": "Processes and Threads",
     "explanation": "Threads of the same process share the virtual address space (page tables), so each thread only maintains its own execution context: stack pointer (B), program counter (C), and general purpose registers (D).",
     "why_others_are_wrong": {
       "A": "The page table base register is shared across all threads of the same process and does not need to be saved or reloaded."
@@ -675,8 +675,8 @@
       "D": "System Call"
     },
     "correct_answer": ["C", "D"],
-    "subject": "Operating Systems",
-    "topic": "OS Basics - Dual-Mode Operation and Traps",
+    "subject": "Operating System",
+    "topic": "System Calls",
     "explanation": "A page fault (C) triggers a hardware exception handled by the OS kernel, and a system call (D) executes a software trap instruction to enter kernel mode. Both guarantee a user-to-kernel mode transition.",
     "why_others_are_wrong": {
       "A": "A regular user-level function call executes entirely in user mode.",
@@ -705,7 +705,7 @@
     },
     "correct_answer": ["A", "C", "D"],
     "subject": "Theory of Computation",
-    "topic": "Closure Properties of Formal Languages",
+    "topic": "Regular and Context-Free Languages",
     "explanation": "Regular languages (via product DFA construction), recursive languages (run both deciders and accept iff both accept), and recursively enumerable languages (run both recognizers in parallel/sequentially and accept iff both accept) are all closed under intersection.",
     "why_others_are_wrong": {
       "B": "Context-free languages are NOT closed under intersection; for example, {a^n b^n c^m} ∩ {a^m b^n c^n} = {a^n b^n c^n}, which is not context-free."
@@ -733,7 +733,7 @@
     },
     "correct_answer": ["A", "C"],
     "subject": "Computer Networks",
-    "topic": "Network Layer - Routing Protocols (OSPF)",
+    "topic": "Routing (Distance Vector and Link State)",
     "explanation": "OSPF is a link-state intra-domain routing protocol that runs Dijkstra's algorithm and supports hierarchical routing via areas. Therefore, statements A (Bellman-Ford, used by RIP) and C (inter-domain, handled by BGP) are INCORRECT.",
     "why_others_are_wrong": {
       "B": "This statement is correct about OSPF, so it is not among the incorrect options.",
@@ -762,7 +762,7 @@
     },
     "correct_answer": ["B", "C"],
     "subject": "Engineering Mathematics",
-    "topic": "First-Order Logic - Logical Implication",
+    "topic": "Discrete Mathematics",
     "explanation": "B implies the conjecture because if Q(x, y) holds for all integers x, y (non-empty domain), then ∃y Q(x, y) is always true, making P(x) ⇒ ∃y Q(x, y) true for every x. C implies the conjecture because a single integer y_0 satisfying P(x) ⇒ Q(x, y_0) for all x guarantees that for each x with P(x), there exists a y (namely y_0) such that Q(x, y).",
     "why_others_are_wrong": {
       "A": "Only asserts the property for some specific x, not for all x.",
@@ -791,8 +791,8 @@
     },
     "correct_answer": ["C", "D"],
     "alternate_correct_answer": ["A", "C", "D"],
-    "subject": "Operating Systems",
-    "topic": "CPU Scheduling - Starvation",
+    "subject": "Operating System",
+    "topic": "CPU and I/O Scheduling",
     "explanation": "Priority Scheduling (C) can starve low-priority processes if higher-priority processes keep arriving, and Shortest Job First (D) can starve long jobs if short jobs keep arriving. Additionally, if a process runs indefinitely without yielding, non-preemptive FIFO (A) can starve subsequent processes; accordingly, the official GATE 2023 key accepted both {C, D} and {A, C, D}.",
     "why_others_are_wrong": {
       "B": "Round Robin gives every ready process a bounded time quantum in cyclic order, preventing starvation."
@@ -820,7 +820,7 @@
     },
     "correct_answer": ["B", "D"],
     "subject": "Engineering Mathematics",
-    "topic": "Calculus - Maxima and Minima",
+    "topic": "Calculus",
     "explanation": "f'(x) = 3x^2 + 30x - 33 = 3(x + 11)(x - 1), giving critical points x = -11 and x = 1. The second derivative is f''(x) = 6x + 30. Since f''(-11) = -36 < 0, f has a local maximum at x = -11 (B). Since f''(1) = 36 > 0, f has a local minimum at x = 1 (D).",
     "why_others_are_wrong": {
       "A": "Contradicted by the local maximum at x = -11.",
@@ -849,7 +849,7 @@
     },
     "correct_answer": ["A", "C"],
     "subject": "Algorithms",
-    "topic": "Asymptotic Analysis - Asymptotic Notations",
+    "topic": "Asymptotic Analysis",
     "explanation": "Since lim_{n→∞} f(n)/g(n) = lim_{n→∞} (n / n^2) = 0, f(n) grows strictly slower than g(n), so f ∈ o(g) (C), which also implies f ∈ O(g) (A).",
     "why_others_are_wrong": {
       "B": "n is not asymptotically lower-bounded by c * n^2 for any constant c > 0.",
@@ -877,7 +877,7 @@
     "alternate_accepted_min": 4,
     "alternate_accepted_max": 4,
     "subject": "Engineering Mathematics",
-    "topic": "Linear Algebra - Eigenvalues and Trace",
+    "topic": "Linear Algebra",
     "explanation": "The sum of the eigenvalues of any square matrix equals its trace (sum of diagonal entries). The given undirected graph has 2 self-loops. Depending on whether a self-loop is represented by 1 or 2 on the diagonal of the adjacency matrix, the trace is 2 or 4; the official GATE 2023 key accepted both 2 and 4.",
     "difficulty": "Easy",
     "diagram": "Undirected graph on 5 vertices {1, 2, 3, 4, 5} with 2 self-loops.",
@@ -899,7 +899,7 @@
     "accepted_min": 0,
     "accepted_max": 0,
     "subject": "Engineering Mathematics",
-    "topic": "Calculus - Multiple Integrals",
+    "topic": "Calculus",
     "explanation": "Splitting the integral: 4x^2 y is an odd function of y integrated over the symmetric interval [-2, 2], giving 0; -z^3 is an odd function of z integrated over [-1, 1], also giving 0. Thus the total integral is 0.",
     "difficulty": "Easy",
     "diagram": null,
@@ -921,7 +921,7 @@
     "accepted_min": 110,
     "accepted_max": 110,
     "subject": "Digital Logic",
-    "topic": "Number Systems - Radix Conversion",
+    "topic": "Number Representation and Arithmetic",
     "explanation": "Converting (132)_4 to decimal: 1*4^2 + 3*4^1 + 2*4^0 = 16 + 12 + 2 = 30. Converting 30 to radix-5: 30 = 1*5^2 + 1*5^1 + 0*5^0 = (110)_5.",
     "difficulty": "Easy",
     "diagram": null,
@@ -943,7 +943,7 @@
     "accepted_min": 2040,
     "accepted_max": 2040,
     "subject": "Computer Organization and Architecture",
-    "topic": "Pipelining - Execution Time",
+    "topic": "Instruction Pipelining and Hazards",
     "explanation": "Clock cycle time = max(10, 20, 14) = 20 ns. For k = 3 stages and n = 100 instructions without hazards, total cycles = k + n - 1 = 3 + 100 - 1 = 102 cycles. Total execution time = 102 * 20 = 2040 ns.",
     "difficulty": "Easy",
     "diagram": null,
@@ -965,7 +965,7 @@
     "accepted_min": 10.2,
     "accepted_max": 10.2,
     "subject": "Computer Organization and Architecture",
-    "topic": "I/O Interface - Polling vs Interrupts",
+    "topic": "I/O Interface (Interrupt and DMA)",
     "explanation": "In 1 second, polling occurs 1000 ms / 10 ms = 100 times, taking 100 * 100 μs = 10,000 μs = 10 ms, plus 200 μs = 0.2 ms to process the single keystroke, giving T_1 = 10.2 ms / 1000 ms. With interrupts, 1 keystroke/sec takes 1 ms, giving T_2 = 1 ms / 1000 ms. Thus T_1 / T_2 = 10.2 / 1 = 10.2.",
     "difficulty": "Easy",
     "diagram": null,
@@ -987,7 +987,7 @@
     "accepted_min": 7,
     "accepted_max": 7,
     "subject": "Programming and Data Structures",
-    "topic": "Storage Classes - Static Variables",
+    "topic": "Programming in C",
     "explanation": "The static variable x inside funcp() retains its value across calls. First call: static x becomes 2, so main's x = 2. Second call: static x becomes 3, so y = 3 + 2 = 5. Finally, x + y = 2 + 5 = 7 is printed.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1012,7 +1012,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Compiler Design",
-    "topic": "Runtime Environments - Activation Trees",
+    "topic": "Runtime Environments",
     "explanation": "main() invokes f1(), f2(2), and f3() in order. f2(2) invokes f3() and recursively f2(1). f2(1) invokes f3() and then returns f1(). This exact call hierarchy matches tree (A).",
     "why_others_are_wrong": {
       "B": "Omits the recursive f2(1) activation node.",
@@ -1042,7 +1042,7 @@
     },
     "correct_answer": ["D"],
     "subject": "Compiler Design",
-    "topic": "Code Optimization - Live Variable Analysis",
+    "topic": "Data Flow Analysis",
     "explanation": "Solving the backward dataflow equations OUT[B] = ∪ IN[S] and IN[B] = USE[B] ∪ (OUT[B] - DEF[B]) across the loop back-edges yields OUT[B1] = {a, i, j}, OUT[B2] = {a, j}, OUT[B3] = {a, j}, and OUT[B4] = {a, i, j}.",
     "why_others_are_wrong": {
       "A": "Incorrectly leaves B1 exit empty even though i, j, and a are used in subsequent blocks.",
@@ -1071,8 +1071,8 @@
       "D": "12, 8"
     },
     "correct_answer": ["C"],
-    "subject": "Operating Systems",
-    "topic": "Process Synchronization - Semaphores and Race Conditions",
+    "subject": "Operating System",
+    "topic": "Concurrency and Synchronization",
     "explanation": "In I-1 (s = 1), strict mutual exclusion holds, so X is always 10 + 5 - 3 = 12. In I-2 (s = 2), up to two threads can enter simultaneously: one decr thread reads X = 10 and stalls, while all 5 incr threads run serially (taking the second permit one by one), raising X to 15; then the stalled decr writes 10 - 1 = 9, overwriting all 5 increments, and the remaining 2 decr threads decrement X to 7. Thus (V1, V2) = (12, 7).",
     "why_others_are_wrong": {
       "A": "V1 cannot be 15 because mutual exclusion ensures all 3 decrements take effect.",
@@ -1102,7 +1102,7 @@
     },
     "correct_answer": ["B"],
     "subject": "Theory of Computation",
-    "topic": "Context-Free Grammars - Language Equivalence",
+    "topic": "Context-Free Grammars and Push-Down Automata",
     "explanation": "X generates all non-empty strings of a's followed by b's, i.e., a*(a + b)b*. Any derivation S ⇒* a^k X b^k simply prepends k a's and appends k b's, which remains inside a*(a + b)b*, while S ⇒ X already generates all of a*(a + b)b*. Hence L(G) = a*(a + b)b*.",
     "why_others_are_wrong": {
       "A": "G cannot generate ε or any string containing 'ba'.",
@@ -1132,7 +1132,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Theory of Computation",
-    "topic": "Pushdown Automata - Acceptance by Empty Stack",
+    "topic": "Context-Free Grammars and Push-Down Automata",
     "explanation": "State s pushes one A for each 'a' read (at least one 'a' is required because moving to q requires popping an A). Reading 'b' moves to p and pops one A per 'b'. To reach state q and pop ⊥ for empty-stack acceptance, an ε-transition must pop at least one remaining A, enforcing n < m and m >= 1.",
     "why_others_are_wrong": {
       "B": "Includes ε (m = 0) and m = n, neither of which can transition to q to pop ⊥.",
@@ -1162,7 +1162,7 @@
     },
     "correct_answer": ["B"],
     "subject": "Computer Organization and Architecture",
-    "topic": "Assembly Language and Addressing",
+    "topic": "Instruction Set and Addressing Modes",
     "explanation": "Multiplying by 8 corresponds to left-shifting by 3 bits (U1 = 3). Since each 32-bit int occupies 4 bytes in byte-addressable memory, array pointers r3 and r4 must each be incremented by 4 (U2 = 4, U3 = 4). The loop must jump back to the termination check at L01 (U4 = L01).",
     "why_others_are_wrong": {
       "A": "Shifts by 8 (multiplying by 256), increments r4 by 1, and skips the loop check L01.",
@@ -1192,7 +1192,7 @@
     },
     "correct_answer": ["C"],
     "subject": "Computer Organization and Architecture",
-    "topic": "Memory Organization - Address Decoding and Interleaving",
+    "topic": "Memory Interfacing and Hierarchy",
     "explanation": "With Addr = 0, all 10 address bits other than IA4 and IA3 are 0. The decoder selects X1, X2, X3, X4 when (IA4, IA3) = 00, 01, 10, 11, respectively. Since IA4 has weight 2^4 = 16 and IA3 has weight 2^3 = 8, the starting addresses are 0, 8, 16, and 24.",
     "why_others_are_wrong": {
       "A": "Corresponds to using IA1 and IA0 for chip select.",
@@ -1222,7 +1222,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Digital Logic",
-    "topic": "Sequential Circuits - State Transition Analysis",
+    "topic": "Sequential Circuits",
     "explanation": "Tracing the flip-flop next-state equations starting from (Q1, Q2, Q3) = (0, 1, 1), the circuit cycles through reachable states that include (1, 0, 0), (1, 0, 1), and (1, 1, 1), whereas (0, 0, 1) is never reached.",
     "why_others_are_wrong": {
       "B": "(1, 0, 0) is a reachable state in the cycle.",
@@ -1252,7 +1252,7 @@
     },
     "correct_answer": ["C"],
     "subject": "Digital Logic",
-    "topic": "Combinational Circuits - Multiplexer Implementation",
+    "topic": "Combinational Circuits",
     "explanation": "Simplifying the target function: F = A' + A'C' + AB'C = A' + AB'C. M3 selects M1 when B = 0 and M2 when B = 1, while M1 and M2 use (S1, S0) = (A, C). For B = 0: F = A' + AC, giving (X0, X1, X2, X3) = (1, 1, 0, 1) for (A, C) = 00, 01, 10, 11. For B = 1: F = A', giving (X4, X5, X6, X7) = (1, 1, 0, 0). Thus (X0..X7) = (1, 1, 0, 1, 1, 1, 0, 0).",
     "why_others_are_wrong": {
       "A": "Sets X3 = 0 and X6 = 1, implementing A' + ABC' instead.",
@@ -1282,7 +1282,7 @@
     },
     "correct_answer": ["C"],
     "subject": "Digital Logic",
-    "topic": "Floating Point Representation - IEEE 754 Arithmetic",
+    "topic": "Number Representation and Arithmetic",
     "explanation": "P = 0xC1800000 has sign = 1, biased exponent = 131 (unbiased +4), and mantissa = 1.0, so P = -2^4 = -16. Q = 0x3F5C2EF4 has sign = 0 and biased exponent = 126. Multiplying Q by -2^4 flips the sign bit to 1, adds 4 to Q's biased exponent (126 + 4 = 130 = 10000010_2), and keeps Q's 23-bit fraction unchanged. Combining 1 10000010 with the top 3 fraction bits (101) gives 0xC15, yielding 0xC15C2EF4.",
     "why_others_are_wrong": {
       "A": "Has positive sign bit (0) and wrong exponent/fraction nibble.",
@@ -1312,7 +1312,7 @@
     },
     "correct_answer": ["B"],
     "subject": "Programming and Data Structures",
-    "topic": "Heaps - Priority Queue Operations",
+    "topic": "Binary Heaps",
     "explanation": "EXTRACT-MAX removes the root, replaces it with the last leaf, and performs sift-down (max-heapify) in O(log n) worst-case time. INSERT appends the new key at the end and performs sift-up in O(log n) worst-case time.",
     "why_others_are_wrong": {
       "A": "Neither operation can restore the heap property in O(1) worst-case time.",
@@ -1342,7 +1342,7 @@
     },
     "correct_answer": ["C"],
     "subject": "Programming and Data Structures",
-    "topic": "Binary Trees - Recursive Postorder Traversal",
+    "topic": "Trees",
     "explanation": "foo() computes the sum of values in each node's subtree and prints it in postorder (left, right, root). Left subtree: leaf 3 prints 3, leaf 8 prints 8, node 5 prints 5+3+8 = 16. Right subtree: leaf 13 prints 13, node 11 prints 11+13 = 24. Root 10 prints 10+16+24 = 50. Output: 3 8 16 13 24 50.",
     "why_others_are_wrong": {
       "A": "Prints raw node values in postorder instead of subtree sums.",
@@ -1372,7 +1372,7 @@
     },
     "correct_answer": ["D"],
     "subject": "Engineering Mathematics",
-    "topic": "Combinatorics - Permutations",
+    "topic": "Discrete Mathematics",
     "explanation": "Choose 2k positions out of n for the elements of A ∪ B in C(n, 2k) ways, and permute the remaining n - 2k elements in (n - 2k)! ways. Within the 2k chosen positions, either A occupies the first k and B the last k, or vice versa (2 choices), and elements within A and B can be permuted in k! * k! = (k!)^2 ways. Total = 2 * C(n, 2k) * (n - 2k)! * (k!)^2.",
     "why_others_are_wrong": {
       "A": "Counts all permutations, including those where elements of A and B interleave.",
@@ -1402,7 +1402,7 @@
     },
     "correct_answer": ["B", "C", "D"],
     "subject": "Engineering Mathematics",
-    "topic": "Functions and Equivalence Relations",
+    "topic": "Discrete Mathematics",
     "explanation": "F is well-defined because [x_1] = [x_2] implies x_1 ~ x_2, so f(x_1) = f(x_2). It is onto (B) since f is onto. It is one-to-one (C) because F([x_1]) = F([x_2]) implies f(x_1) = f(x_2), so x_1 ~ x_2 and [x_1] = [x_2]. Being both injective and surjective, F is bijective (D).",
     "why_others_are_wrong": {
       "A": "F is well-defined since the output depends only on the equivalence class, not the chosen representative."
@@ -1430,7 +1430,7 @@
     },
     "correct_answer": ["B", "C", "D"],
     "subject": "Computer Networks",
-    "topic": "Transport Layer - Sequence Number Wrap-Around",
+    "topic": "TCP: Flow Control, Congestion Control and Sockets",
     "explanation": "At 100 Mbps = 1.25 * 10^7 bytes/s, the bytes transmitted in 1 MSL (120 s) is 1.5 * 10^9 bytes (and in 2 MSL is 3 * 10^9 bytes). Since 2^30 ≈ 1.07 * 10^9 < 1.5 * 10^9 < 2^31 ≈ 2.15 * 10^9 < 3 * 10^9 < 2^32 ≈ 4.29 * 10^9, at least 31 (or 32 for 2 MSL) bits are needed. Therefore 32, 34, and 36 bits are valid.",
     "why_others_are_wrong": {
       "A": "30 bits only provides 2^30 ≈ 1.07 * 10^9 sequence numbers, which wraps around in ~85.9 seconds (< 2 minutes)."
@@ -1458,7 +1458,7 @@
     },
     "correct_answer": ["A", "D"],
     "subject": "Engineering Mathematics",
-    "topic": "Group Theory - Symmetric Difference Group",
+    "topic": "Calculus",
     "explanation": "Symmetric difference Δ is closed and associative on 2^X, has identity element ∅ (since A Δ ∅ = A), and every element A is its own inverse because A Δ A = ∅ (D). Hence H is an abelian group (A).",
     "why_others_are_wrong": {
       "B": "H satisfies all four group axioms (closure, associativity, identity, inverse).",
@@ -1487,7 +1487,7 @@
     },
     "correct_answer": ["C", "D"],
     "subject": "Computer Networks",
-    "topic": "Application Layer - DNS and HTTP Latency",
+    "topic": "Application Layer: DNS and HTTP",
     "explanation": "Iterative 3-tier DNS lookup (Root, TLD, Authoritative) takes 3 RTTs. For non-persistent HTTP with 5 parallel TCP connections: 2 RTTs for base HTML (1 TCP + 1 HTTP) + 2 batches of 5 parallel objects * 2 RTTs = 6 RTTs; total = 3 + 6 = 9 RTTs (C). For persistent HTTP with pipelining: 1 RTT TCP + 1 RTT base HTML + 1 RTT all 10 pipelined objects = 3 RTTs; total = 3 + 3 = 6 RTTs (D).",
     "why_others_are_wrong": {
       "A": "Undercounts by 2 RTTs (misses one batch or the TCP handshake).",
@@ -1516,7 +1516,7 @@
     },
     "correct_answer": ["C", "D"],
     "subject": "Engineering Mathematics",
-    "topic": "Probability - Independence of Events",
+    "topic": "Probability and Statistics",
     "explanation": "Sample space = {HH, HT, TH, TT}. P(A) = 1/4, P(B) = 1/2, P(C) = 1/2. Since P(B ∩ C) = P({HH}) = 1/4 = P(B)*P(C), B and C are independent (C), which is equivalent to P(B | C) = P(B) (D).",
     "why_others_are_wrong": {
       "A": "P(A ∩ B) = P(A) = 1/4 ≠ P(A)*P(B) = 1/8, so A and B are dependent.",
@@ -1545,7 +1545,7 @@
     },
     "correct_answer": ["A", "D"],
     "subject": "Algorithms",
-    "topic": "Asymptotic Analysis - Loop Complexity",
+    "topic": "Asymptotic Analysis",
     "explanation": "In Function_1, f_1(n) = n + floor(n/2) + floor(n/4) + ... <= 2n, so f_1(n) = Θ(n) and thus f_1(n) ∈ O(n) (D). In Function_2, f_2(n) = 100n = Θ(n). Since both functions are Θ(n), f_1(n) ∈ Θ(f_2(n)) (A).",
     "why_others_are_wrong": {
       "B": "False because f_1(n)/f_2(n) approaches a positive constant (~1/50), not 0.",
@@ -1574,7 +1574,7 @@
     },
     "correct_answer": ["A", "B"],
     "subject": "Engineering Mathematics",
-    "topic": "Graph Theory - Greedy Vertex Coloring",
+    "topic": "Discrete Mathematics",
     "explanation": "Each vertex is assigned a color unused by any already-colored neighbor, guaranteeing a proper vertex coloring (A). Since any vertex has at most Δ(G) neighbors, at most Δ(G) colors are forbidden, so the minimum available color is always at most Δ(G) + 1 (B).",
     "why_others_are_wrong": {
       "C": "Fails for complete graphs K_n and odd cycles, which require Δ(G) + 1 colors.",
@@ -1600,7 +1600,7 @@
     "accepted_min": 5040,
     "accepted_max": 5040,
     "subject": "Algorithms",
-    "topic": "Graph Algorithms - Breadth First Search (BFS)",
+    "topic": "Graph Traversals",
     "explanation": "|2^U| = 2^3 = 8 vertices. The empty set ∅ is a proper subset of every other subset in 2^U, so ∅ is directly adjacent to all 7 other vertices. In BFS starting from ∅, all 7 neighbors are at distance 1 and can be enqueued and visited in any permutation: 7! = 5040.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1621,8 +1621,8 @@
     "correct_answer": null,
     "accepted_min": 4096,
     "accepted_max": 4096,
-    "subject": "Operating Systems",
-    "topic": "Virtual Memory - Page Replacement (LRU)",
+    "subject": "Operating System",
+    "topic": "Memory Management and Virtual Memory",
     "explanation": "Array D has 128 * 128 = 16,384 elements, occupying 16,384 / 512 = 32 pages (4 rows per page). The inner loop accesses column i across all rows j = 0..127, cycling through all 32 pages sequentially once per outer iteration. Since only 30 frames (< 32) are available under LRU, every page is evicted before it is needed in the next column, causing 32 page faults per outer iteration. Total page faults = 128 * 32 = 4096.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1643,8 +1643,8 @@
     "correct_answer": null,
     "accepted_min": 5,
     "accepted_max": 5,
-    "subject": "Operating Systems",
-    "topic": "Memory Management - Multi-Level Paging",
+    "subject": "Operating System",
+    "topic": "Memory Management and Virtual Memory",
     "explanation": "Page offset = log_2(4096) = 12 bits, leaving 57 - 12 = 45 virtual page number bits. Each page holds 4096 / 8 = 512 = 2^9 page table entries, indexing 9 bits per level. Thus L = ceil(45 / 9) = 5 levels.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1666,7 +1666,7 @@
     "accepted_min": 8,
     "accepted_max": 8,
     "subject": "Programming and Data Structures",
-    "topic": "Stacks and Queues - Operations Trace",
+    "topic": "Stacks",
     "explanation": "After I & II: S = [1, 5, 7, 8, 9, 2] (top=2), Q = [1, 5, 7, 8, 9, 2] (front=1). After III–VI (two pops from S, two dequeues from Q): S = [1, 5, 7, 8], Q = [7, 8, 9, 2]. After VII & VIII (4 dequeues from Q pushed to S): S = [1, 5, 7, 8, 7, 8, 9, 2], Q = []. After IX & X (pop 2, then pop 9): S = [1, 5, 7, 8, 7, 8]. The top element of S is 8.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1688,7 +1688,7 @@
     "accepted_min": 2.374,
     "accepted_max": 2.376,
     "subject": "Compiler Design",
-    "topic": "Syntax Directed Translation",
+    "topic": "Syntax-Directed Translation",
     "explanation": "The SDT evaluates a binary number with '#' as the radix point. For I = 10: I.val = 2*(1) + 0 = 2. For F = 011: F(1) = 0.5, F(11) = 0.5*(1 + 0.5) = 0.75, F(011) = 0.5*(0 + 0.75) = 0.375. Therefore N.val = 2 + 0.375 = 2.375.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1710,7 +1710,7 @@
     "accepted_min": 2,
     "accepted_max": 2,
     "subject": "Databases",
-    "topic": "SQL - Filtering with WHERE Clause",
+    "topic": "SQL",
     "explanation": "Filtering rows with gender = 'F' gives rollNum 2 (marks 70), 3 (marks 80), and 5 (marks 65). Applying the strict inequality marks > 65 excludes rollNum 5 (65), leaving 2 rows (rollNum 2 and 3).",
     "difficulty": "Easy",
     "diagram": null,
@@ -1732,7 +1732,7 @@
     "accepted_min": 6,
     "accepted_max": 6,
     "subject": "Databases",
-    "topic": "Indexing - Primary Index and Block Accesses",
+    "topic": "File Organization and Indexing",
     "explanation": "Data records per block = floor(1024 / 100) = 10, so number of data blocks = 25,000 / 10 = 2,500. A primary index stores 1 anchor entry per data block (2,500 entries), each of size 15 + 5 = 20 bytes. Index entries per block = floor(1024 / 20) = 51, so number of index blocks b = ceil(2500 / 51) = 50. Binary search on the index file to identify the data block takes ceil(log_2(50)) = 6 block accesses.",
     "difficulty": "Medium",
     "diagram": "Diagram showing Index File (Block Anchor Primary Key + Block Pointer) pointing to blocks of Data File (15-byte Primary Key + 85-byte Other Fields).",
@@ -1754,7 +1754,7 @@
     "accepted_min": 4,
     "accepted_max": 4,
     "subject": "Theory of Computation",
-    "topic": "Finite Automata - DFA Minimization",
+    "topic": "Regular Expressions and Finite Automata",
     "explanation": "By Myhill-Nerode equivalence classes, 4 states are needed: q0 (0 trailing 1's, accepting), q1 (1 trailing 1, accepting), q2 (2 trailing 1's, accepting), and q3 (has seen '111', dead/rejecting state). Thus the minimum number of states is 4.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1776,7 +1776,7 @@
     "accepted_min": 19,
     "accepted_max": 19,
     "subject": "Computer Organization and Architecture",
-    "topic": "Cache Memory - Set Associative Mapping",
+    "topic": "Cache Memory",
     "explanation": "For an 8-way set associative cache of size 64 KB, the size of each way is 64 KB / 8 = 8 KB = 2^13 bytes. Regardless of block size B, (INDEX bits + BLOCK OFFSET bits) = log_2(8 KB / B) + log_2(B) = 13 bits. Therefore, TAG bits = 32 - 13 = 19.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1798,7 +1798,7 @@
     "accepted_min": 3,
     "accepted_max": 3,
     "subject": "Computer Networks",
-    "topic": "Network Layer - Longest Prefix Matching",
+    "topic": "IPv4, Fragmentation, CIDR and NAT",
     "explanation": "Bitwise ANDing 200.150.68.118 with each subnet mask: /16 gives 200.150.0.0 (match, ID 1); /19 gives 200.150.64.0 (match, ID 2); /24 gives 200.150.68.0 (match, ID 3); /27 gives 200.150.68.96 ≠ 200.150.68.64 (no match). By longest prefix matching (/24), the packet is forwarded to interface ID 3.",
     "difficulty": "Easy",
     "diagram": null,

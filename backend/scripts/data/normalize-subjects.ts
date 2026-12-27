@@ -22,7 +22,7 @@ export const SYLLABUS = [
   'Algorithms',
   'Theory of Computation',
   'Compiler Design',
-  'Operating Systems',
+  'Operating System',
   'Databases',
   'Computer Networks',
 ] as const;

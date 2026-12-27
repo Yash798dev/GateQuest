@@ -322,7 +322,7 @@
     },
     "correct_answer": ["B"],
     "subject": "Engineering Mathematics",
-    "topic": "Probability - Conditional Probability",
+    "topic": "Probability and Statistics",
     "explanation": "Initially there is one red and one blue ball. To have equal counts after two steps, one red and one blue ball must be added. The probability of red followed by blue is (1/2)(1/3) = 1/6. The probability of blue followed by red is also 1/6. Total probability = 1/3.",
     "why_others_are_wrong": {
       "A": "Does not account for both possible color orders correctly.",
@@ -351,7 +351,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Engineering Mathematics",
-    "topic": "Combinatorics - Binary Matrices and Parity",
+    "topic": "Linear Algebra",
     "explanation": "For each of the first three rows, choose four binary entries with even parity. Each row has 8 possibilities, giving 8^3 choices. The fourth row is uniquely determined by the requirement that every column has even parity. Its row parity is automatically even because the first three rows each contain an even number of ones. Total = 8^3 = 512.",
     "why_others_are_wrong": {
       "B": "Does not satisfy the independent parity constraints.",
@@ -380,7 +380,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Engineering Mathematics",
-    "topic": "Linear Algebra - Eigenvalues and Multiplicity",
+    "topic": "Linear Algebra",
     "explanation": "An n × n matrix has a characteristic polynomial of degree n. An eigenvalue can have algebraic multiplicity as large as n. For example, the identity matrix has eigenvalue 1 with multiplicity n.",
     "why_others_are_wrong": {
       "B": "The maximum can be n, not merely n - 1.",
@@ -409,7 +409,7 @@
     },
     "correct_answer": ["B"],
     "subject": "Computer Organization and Architecture",
-    "topic": "Instruction Set Architecture - Addressing Modes",
+    "topic": "Instruction Set and Addressing Modes",
     "explanation": "Immediate addressing supplies a constant directly. Indirect addressing uses a pointer containing an address. Base-with-index addressing is commonly used for array elements. Base-with-displacement addressing accesses record fields at fixed offsets. Therefore P-4, Q-2, R-1 and S-3.",
     "why_others_are_wrong": {
       "A": "Incorrectly maps indirect addressing to a record element and displacement to a pointer.",
@@ -438,7 +438,7 @@
     },
     "correct_answer": ["D"],
     "subject": "Computer Organization and Architecture",
-    "topic": "Load-Store Architecture - Instruction Execution",
+    "topic": "Instruction Set and Addressing Modes",
     "explanation": "In a load-store architecture, arithmetic operations operate on registers, not directly on memory operands. Load X and Y into registers, add the register values into R2, and store R2 into memory location Z.",
     "why_others_are_wrong": {
       "A": "Attempts to perform arithmetic directly on memory operands.",
@@ -467,7 +467,7 @@
     },
     "correct_answer": ["B"],
     "subject": "Computer Organization and Architecture",
-    "topic": "Instruction Pipelining - Data Hazards",
+    "topic": "Instruction Pipelining and Hazards",
     "explanation": "Read-after-write (RAW) is a true data dependency. A later instruction reads a register before an earlier instruction has completed writing its required value. The pipeline may need forwarding or a stall.",
     "why_others_are_wrong": {
       "A": "Two reads of the same register do not create a conflicting dependency.",
@@ -496,7 +496,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Algorithms",
-    "topic": "Recurrence Relations - Master Theorem",
+    "topic": "Asymptotic Analysis",
     "explanation": "For T2, the Master Theorem gives Θ(n^(log4 5)) because n^(log4 5) grows faster than the logarithmic additive term. For T1, the homogeneous part 4T1(n/2) has solution Θ(n^2). Since n^(log4 5) has exponent approximately 1.161, it is asymptotically smaller than n^2. Therefore T1(n) = Θ(n^2).",
     "why_others_are_wrong": {
       "B": "There is no n^2 log n factor because the additive T2 term is asymptotically smaller than n^2.",
@@ -525,7 +525,7 @@
     },
     "correct_answer": ["D"],
     "subject": "Computer Networks",
-    "topic": "Transport Layer - TCP Connection Management",
+    "topic": "TCP: Flow Control, Congestion Control and Sockets",
     "explanation": "TCP supports simultaneous close. Both endpoints can independently send FIN segments, and the connection is closed through the TCP state machine. TCP connection establishment uses a three-way handshake, and TCP provides full-duplex communication.",
     "why_others_are_wrong": {
       "A": "TCP connection establishment uses a three-way handshake.",
@@ -554,7 +554,7 @@
     },
     "correct_answer": ["A", "C", "D"],
     "subject": "Computer Networks",
-    "topic": "Application Layer - HTTP/1.1 Persistent Connections and Pipelining",
+    "topic": "Application Layer: DNS and HTTP",
     "explanation": "HTTP/1.1 supports persistent connections, allowing multiple objects from the same server to be transferred over one TCP connection. HTTP/1.1 pipelining permits multiple requests to be sent without waiting for each previous response to finish. Multiple pages from the same server can also reuse a persistent connection.",
     "why_others_are_wrong": {
       "B": "A single TCP connection is established between endpoints; different servers generally require different connections.",
@@ -584,7 +584,7 @@
     },
     "correct_answer": ["B", "D"],
     "subject": "Engineering Mathematics",
-    "topic": "Linear Algebra - Null Space, Rank and Determinant",
+    "topic": "Linear Algebra",
     "explanation": "Since a non-zero vector belongs to the null space, M is singular. Therefore its determinant is zero. Also, if v is in the null space, every scalar multiple of v is in the null space. For example, v and 2v are distinct non-zero vectors.",
     "why_others_are_wrong": {
       "A": "A matrix with a non-zero null vector cannot have determinant 1.",
@@ -616,7 +616,7 @@
     },
     "correct_answer": ["A", "C"],
     "subject": "Digital Logic",
-    "topic": "Boolean Algebra - XOR and Boolean Equivalence",
+    "topic": "Boolean Algebra and Minimization",
     "explanation": "Evaluate the original Boolean expression using a truth table and compare it with each candidate expression. The official answer key identifies A and C. The overbar placement in the original expression and options must be retained exactly from the PDF when creating the production mathematical rendering.",
     "why_others_are_wrong": {
       "B": "Does not match the official equivalent-expression set.",
@@ -645,7 +645,7 @@
     },
     "correct_answer": ["B", "C"],
     "subject": "Digital Logic",
-    "topic": "Number Representation - Sign Magnitude and Overflow",
+    "topic": "Number Representation and Arithmetic",
     "explanation": "X represents -52 and Y represents +76. The representable signed magnitude range is -127 to +127. A gives 24, B gives -128, C gives 128, and D gives -24. Therefore B and C exceed the representable range.",
     "why_others_are_wrong": {
       "A": "The result is 24, which is representable.",
@@ -674,7 +674,7 @@
     },
     "correct_answer": ["B", "C"],
     "subject": "Programming and Data Structures",
-    "topic": "Binary Heaps - Array Representation",
+    "topic": "Binary Heaps",
     "explanation": "For a 1-indexed binary heap, nodes at indices floor(n/2)+1 through n are leaves. Since n is odd, the first leaf index is (n+1)/2. Both (n-1)/2 and (n-3)/2 are internal-node indices.",
     "why_others_are_wrong": {
       "A": "This is exactly the first leaf index.",
@@ -703,7 +703,7 @@
     },
     "correct_answer": ["C"],
     "subject": "Algorithms",
-    "topic": "Hashing - Linear Probing",
+    "topic": "Hashing",
     "explanation": "Insertion positions are: 1 goes to 8; 13 to 9; 22 to 7; 15 to 0; 11 hashes to 7 and probes to 10; 24 hashes to 9 and probes to 1. Thus positions 7,8,9,0,10,1 are occupied. Position 2 is empty.",
     "why_others_are_wrong": {
       "A": "Position 0 contains 15.",
@@ -733,7 +733,7 @@
     },
     "correct_answer": ["A", "B", "C"],
     "subject": "Theory of Computation",
-    "topic": "Context-Free Grammars - Ambiguity and Derivations",
+    "topic": "Context-Free Grammars and Push-Down Automata",
     "explanation": "The production alternatives permit multiple parse structures for certain strings, establishing ambiguity. The string abb has distinct derivations. The string abab has only one rightmost derivation. The grammar generates a context-free language, which is decidable.",
     "why_others_are_wrong": {
       "D": "Every context-free language is decidable; a context-free grammar does not generate an undecidable language."
@@ -761,7 +761,7 @@
     },
     "correct_answer": ["B", "D"],
     "subject": "Theory of Computation",
-    "topic": "Finite Automata - NFA to DFA Conversion",
+    "topic": "Regular Expressions and Finite Automata",
     "explanation": "The subset construction generates at most 2^6 = 64 DFA states. Minimization cannot increase the number of states. Therefore, 65 and 128 are impossible. A minimal DFA with 1 or 32 states is possible.",
     "why_others_are_wrong": {
       "A": "32 is within the upper bound of 64.",
@@ -790,7 +790,7 @@
     },
     "correct_answer": ["C"],
     "subject": "Programming and Data Structures",
-    "topic": "C Programming - Lexical, Syntax and Semantic Errors",
+    "topic": "Programming in C",
     "explanation": "S1 contains an unterminated string literal, which is a lexical error. S2 is a valid string initialization. S3 attempts to initialize an int pointer using a string literal, producing an incompatible pointer-type constraint violation classified as a semantic/type error.",
     "why_others_are_wrong": {
       "A": "S2 is a valid C statement.",
@@ -820,7 +820,7 @@
     },
     "correct_answer": ["C"],
     "subject": "Compiler Design",
-    "topic": "Parsing - LL(1) Grammar",
+    "topic": "Parsing",
     "explanation": "LL(1) parsing selects productions using one lookahead token without backtracking. Left recursion must be eliminated, and common prefixes must be factored when needed to obtain the required predictive parsing conditions. SLR recognizes a strictly larger class of grammars than LL(1).",
     "why_others_are_wrong": {
       "A": "Predictive LL(1) parsing does not use backtracking.",
@@ -849,8 +849,8 @@
       "D": "A safe state guarantees that all processes can finish without formation of a deadlock."
     },
     "correct_answer": ["A", "C"],
-    "subject": "Operating Systems",
-    "topic": "Deadlocks - Prevention, Avoidance and Resource Allocation Graphs",
+    "subject": "Operating System",
+    "topic": "Deadlock",
     "explanation": "Banker's algorithm is a deadlock avoidance algorithm, not a deadlock prevention algorithm. An assignment edge points from a resource instance to a process, while a request edge points from a process to a resource. Eliminating hold-and-wait prevents deadlock, and a safe state has a safe execution sequence.",
     "why_others_are_wrong": {
       "B": "This is a valid deadlock prevention strategy.",
@@ -879,7 +879,7 @@
     },
     "correct_answer": ["C", "D"],
     "subject": "Databases",
-    "topic": "Functional Dependencies - Armstrong's Axioms",
+    "topic": "Normal Forms",
     "explanation": "By the union rule, P → R and Q → S imply PQ → RS. By augmentation, P → R implies PQ → R. These establish C and D.",
     "why_others_are_wrong": {
       "A": "The stated dependencies do not imply Q → R.",
@@ -908,7 +908,7 @@
     },
     "correct_answer": ["A", "B", "C"],
     "subject": "Databases",
-    "topic": "Database Normalization - 1NF, 2NF, 3NF and BCNF",
+    "topic": "Normal Forms",
     "explanation": "The 3NF synthesis algorithm can produce a lossless, dependency-preserving decomposition. A relation can be represented in 1NF while preserving its dependencies. BCNF decomposition does not always preserve all functional dependencies. A dependency-preserving 2NF decomposition is also achievable.",
     "why_others_are_wrong": {
       "D": "A dependency-preserving 2NF decomposition can be obtained."
@@ -933,7 +933,7 @@
     "accepted_min": 3,
     "accepted_max": 3,
     "subject": "Engineering Mathematics",
-    "topic": "Calculus - Continuity and Limits",
+    "topic": "Calculus",
     "explanation": "As x approaches 0 from the right, log(1/x) tends to positive infinity. For the limit to be finite, c2 must be zero. The remaining right-hand limit is c1. Continuity requires c1 = f(0) = 3. Hence c1+c2 = 3.",
     "difficulty": "Medium",
     "diagram": null,
@@ -955,7 +955,7 @@
     "accepted_min": 11,
     "accepted_max": 11,
     "subject": "Programming and Data Structures",
-    "topic": "Trees - Full Binary Tree Properties",
+    "topic": "Trees",
     "explanation": "A full binary tree with 23 nodes has 11 internal nodes and 12 leaves. To maximize height, arrange the internal nodes along one chain, with one leaf attached to each internal node except the final internal node, which has two leaf children. The longest root-to-leaf path then has 11 edges.",
     "difficulty": "Medium",
     "diagram": null,
@@ -977,7 +977,7 @@
     "accepted_min": 9,
     "accepted_max": 9,
     "subject": "Programming and Data Structures",
-    "topic": "C Programming - Scope and Variable Shadowing",
+    "topic": "Programming in C",
     "explanation": "The function parameters are i=9 and j=10. The condition i<j is true. Inside the if block, a new local variable i is declared and initialized to zero. The loop changes this inner variable, not the parameter. After leaving the block, printf refers to the parameter i, whose value remains 9.",
     "difficulty": "Easy",
     "diagram": null,
@@ -998,8 +998,8 @@
     "correct_answer": null,
     "accepted_min": 6,
     "accepted_max": 6,
-    "subject": "Operating Systems",
-    "topic": "Deadlocks - Multiple Resource Instances",
+    "subject": "Operating System",
+    "topic": "Deadlock",
     "explanation": "For n processes each requiring at most m identical resource instances, the sufficient deadlock-free bound is n(m-1)+1. Here n=5 and m=2, so k=5(2-1)+1=6. With six instances, at least one process can obtain its second instance, finish and release resources.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1026,7 +1026,7 @@
     },
     "correct_answer": ["C"],
     "subject": "Digital Logic",
-    "topic": "Floating Point Representation - IEEE 754",
+    "topic": "Number Representation and Arithmetic",
     "explanation": "Decode both hexadecimal values into sign, exponent and significand fields. Align the significands using the exponent difference, perform the addition and normalize the result. Encoding the resulting sign, biased exponent and fraction gives 35E80000.",
     "why_others_are_wrong": {
       "A": "Does not represent the normalized sum.",
@@ -1056,7 +1056,7 @@
     },
     "correct_answer": ["B"],
     "subject": "Digital Logic",
-    "topic": "Sequential Circuits - Counters and D Flip-Flops",
+    "topic": "Sequential Circuits",
     "explanation": "For a synchronous circuit using D flip-flops, the D input equals the corresponding next-state bit. Derive D1 and D0 from the eight rows of the provided next-state table and simplify the Boolean expressions. The official answer key identifies option B.",
     "why_others_are_wrong": {
       "A": "The expressions do not match the required next-state table.",
@@ -1089,7 +1089,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Computer Organization and Architecture",
-    "topic": "Cache Memory - Set Associativity and Address Fields",
+    "topic": "Cache Memory",
     "explanation": "Block size 128 bytes requires 7 offset bits. Direct mapping has 2^23/2^7 = 2^16 lines, so M=32-16-7=9 bits. A K-way cache has 2^(16-L) sets, so N=32-(16-L)-7=9+L=M+L.",
     "why_others_are_wrong": {
       "B": "The number of index bits decreases by L, so tag bits increase by L.",
@@ -1119,7 +1119,7 @@
     },
     "correct_answer": ["B"],
     "subject": "Programming and Data Structures",
-    "topic": "Linked Lists - Recursive Traversal",
+    "topic": "Linked Lists",
     "explanation": "The base case occurs when the current node is the last node, identified by head->next == NULL. For every other node, count one and recursively count the remaining list using head->next.",
     "why_others_are_wrong": {
       "A": "The recursive call does not advance and would not terminate.",
@@ -1149,7 +1149,7 @@
     },
     "correct_answer": ["D"],
     "subject": "Programming and Data Structures",
-    "topic": "Binary Search Trees - Insertion Order and Completeness",
+    "topic": "Binary Search Trees",
     "explanation": "The final complete BST containing 1 through 15 must have root 8, with 4 and 12 as its children. The first insertion must be 8. The second insertion must be either 4 or 12, and the third must be the other child to complete the second level. Therefore 5 cannot be third.",
     "why_others_are_wrong": {
       "A": "4 can be third if 12 is inserted second.",
@@ -1179,7 +1179,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Algorithms",
-    "topic": "Shortest Paths - Dynamic Programming and Path Length Bounds",
+    "topic": "Shortest Paths",
     "explanation": "Increasing the maximum permitted number of edges cannot remove previously feasible paths, so the shortest-path value cannot increase. Thus S1 is true. S2 is not guaranteed for every k because the shortest path to v may require one more edge than the best path to u under the same edge limit.",
     "why_others_are_wrong": {
       "B": "S1 is always true.",
@@ -1209,7 +1209,7 @@
     },
     "correct_answer": ["D"],
     "subject": "Compiler Design",
-    "topic": "Code Optimization - Common Subexpression Elimination",
+    "topic": "Local Optimisation",
     "explanation": "Redundancy is determined through available-expression data-flow analysis across the control-flow graph. An expression must have been computed on every path reaching the block and its operands must not have been modified. The official key selects the expression g*k in B4 and no redundant expression in B5.",
     "why_others_are_wrong": {
       "A": "The listed expressions are not the correct available-expression result.",
@@ -1242,7 +1242,7 @@
     },
     "correct_answer": ["B"],
     "subject": "Databases",
-    "topic": "Relational Algebra - Joins and Projection",
+    "topic": "Relational Algebra",
     "explanation": "The tuple in R has the form (u,v), and the tuple in S has the form (v,w). Therefore the join condition must equate R.Q with S.X. Projecting R.P returns the required u values.",
     "why_others_are_wrong": {
       "A": "Joins R.P with S.X instead of matching the shared variable v.",
@@ -1272,7 +1272,7 @@
     },
     "correct_answer": ["B"],
     "subject": "Computer Networks",
-    "topic": "TCP Congestion Control - Slow Start",
+    "topic": "TCP: Flow Control, Congestion Control and Sockets",
     "explanation": "Starting with a congestion window of one segment, slow start approximately doubles the number of segments transmitted per RTT. The successive segment ranges are 1, 2–3, 4–7, 8–15, 16–31, 32–63, 64–127, 128–255, 256–511, 512–1023 and 1024–2047. Segment 2000 therefore starts in the transmission round beginning at 10 ms.",
     "why_others_are_wrong": {
       "A": "This interval corresponds to the round beginning with segment 512.",
@@ -1302,7 +1302,7 @@
     },
     "correct_answer": ["B"],
     "subject": "Computer Networks",
-    "topic": "Data Link Layer - Sliding Window and Link Utilization",
+    "topic": "Data Link Layer: Error Detection and Flow Control",
     "explanation": "Frame transmission time is 1000/100000 = 0.01 seconds = 10 ms. Round-trip propagation time is 200 ms. For full utilization, W must be at least 1 + RTT/transmission time = 1 + 200/10 = 21 frames.",
     "why_others_are_wrong": {
       "A": "The window is too small to cover the round-trip delay.",
@@ -1332,7 +1332,7 @@
     },
     "correct_answer": ["A", "C", "D"],
     "subject": "Engineering Mathematics",
-    "topic": "Calculus - Differentiability and Local Extrema",
+    "topic": "Calculus",
     "explanation": "For x<0, f(x)=-9x²/4; for x>0, f(x)=-x²/4; and f(0)=0. Hence zero is a local maximum. The derivative is 9x/2 for x<0 and -x/2 for x>0, with derivative zero at the origin. It is continuous at zero, but its left and right derivatives at zero differ, so f' is not differentiable there.",
     "why_others_are_wrong": {
       "B": "The function is non-positive on both sides of zero, so zero is a maximum rather than a minimum."
@@ -1359,8 +1359,8 @@
       "D": "The vertex v is part of a clique of size k."
     },
     "correct_answer": ["A"],
-    "subject": "Algorithms",
-    "topic": "Algorithms - Minimum Vertex Cover",
+    "subject": "Engineering Mathematics",
+    "topic": "Discrete Mathematics",
     "explanation": "Suppose v were not in S. Then every neighbor of v would have to be included in S to cover the edges incident on v. If degree(v) is at least k+1, S would need at least k+1 vertices, contradicting its size k. Thus v must belong to every minimum vertex cover.",
     "why_others_are_wrong": {
       "B": "A path of the stated length does not force every minimum vertex cover to include a particular vertex.",
@@ -1390,7 +1390,7 @@
     },
     "correct_answer": ["B", "D"],
     "subject": "Digital Logic",
-    "topic": "Boolean Algebra - Karnaugh Maps and Minimization",
+    "topic": "Boolean Algebra and Minimization",
     "explanation": "Use a four-variable Karnaugh map for minterms 1,2,3,4,5,7,10,12,13,14. Group adjacent minterms into the largest valid implicants and compare the resulting minimal SOP covers with the four options. The official answer key identifies B and D.",
     "why_others_are_wrong": {
       "A": "Does not provide a valid minimal cover of the specified minterms.",
@@ -1419,7 +1419,7 @@
     },
     "correct_answer": ["A", "D"],
     "subject": "Algorithms",
-    "topic": "Graph Algorithms - Minimum Spanning Trees",
+    "topic": "Minimum Spanning Trees",
     "explanation": "By the cycle property, the unique maximum-weight edge in a cycle cannot belong to an MST. By the cut property, the unique minimum-weight edge crossing the cut separating a vertex from all other vertices belongs to every MST. This proves A and D.",
     "why_others_are_wrong": {
       "B": "The minimum edge in a cycle is not necessarily part of every MST.",
@@ -1448,7 +1448,7 @@
     },
     "correct_answer": ["B", "D"],
     "subject": "Algorithms",
-    "topic": "Graph Traversal - DFS Discovery and Finishing Times",
+    "topic": "Graph Traversals",
     "explanation": "If v is discovered before u and remains an ancestor of u, the edge u→v is a back edge and creates a directed cycle, impossible in a DAG. Thus B is impossible. If u is discovered before v but finishes before v, the intervals cross. DFS edge exploration cannot produce such a crossing relationship for an edge u→v. Thus D is also impossible.",
     "why_others_are_wrong": {
       "A": "This is the valid ancestor-descendant interval pattern when DFS explores v from u.",
@@ -1477,7 +1477,7 @@
     },
     "correct_answer": ["C"],
     "subject": "Theory of Computation",
-    "topic": "Theory of Computation - Regular and Context-Free Languages",
+    "topic": "Regular and Context-Free Languages",
     "explanation": "Every regular language is context-free, so L2 is necessarily context-free. The assumptions do not guarantee that L1 is regular or context-free, and its union with L2 need not be regular.",
     "why_others_are_wrong": {
       "A": "A regular intersection with L2 does not imply that L1 itself is regular.",
@@ -1509,7 +1509,7 @@
     },
     "correct_answer": ["B", "D"],
     "subject": "Theory of Computation",
-    "topic": "Context-Free Grammars - Language Properties and Symbol Counting",
+    "topic": "Context-Free Grammars and Push-Down Automata",
     "explanation": "Analyze the number of a and b symbols contributed by each production. The production B → ab has equal counts, and B → aBb adds one a and one b, so every generated B string has equal counts. The A productions and the fixed terminal portions of S establish that the generated strings satisfy n1 >= n2 and n1 <= 2n2. Therefore B and D hold.",
     "why_others_are_wrong": {
       "A": "The generated strings do not have fewer a symbols than b symbols.",
@@ -1538,7 +1538,7 @@
     },
     "correct_answer": ["A", "B", "D"],
     "subject": "Compiler Design",
-    "topic": "Syntax-Directed Translation - Attribute Grammars",
+    "topic": "Syntax-Directed Translation",
     "explanation": "Both grammars describe type declarations with a type followed by one or more identifiers. In SDD2, type information is synthesized through the declaration structure, making it S-attributed. SDD1 propagates type information through inherited attributes. Both specifications assign the same declared type to the same identifiers in the symbol table.",
     "why_others_are_wrong": {
       "C": "SDD1 does not contain only inherited attributes; its type information includes synthesized attributes as well."
@@ -1569,7 +1569,7 @@
     },
     "correct_answer": ["B", "C"],
     "subject": "Computer Organization and Architecture",
-    "topic": "Memory Management - TLB, Page Faults and Cache",
+    "topic": "Memory Interfacing and Hierarchy",
     "explanation": "A TLB hit means the address translation is already available in the TLB, so a simultaneous page-table miss is not possible in the stated model. If the TLB misses and the page table also misses, the referenced page is absent from main memory. Its corresponding cache blocks are invalidated, so a cache hit cannot occur. Thus B and C are impossible.",
     "why_others_are_wrong": {
       "A": "A TLB miss followed by a page-table hit can lead to a physical-address cache hit.",
@@ -1598,7 +1598,7 @@
     },
     "correct_answer": ["B", "C"],
     "subject": "Algorithms",
-    "topic": "Algorithms - Bipartite Graphs and Graph Coloring",
+    "topic": "Graph Traversals",
     "explanation": "A graph is 2-colorable exactly when it is bipartite. Bipartite graphs cannot contain odd cycles, but can contain even cycles. BFS or DFS checks bipartiteness in Θ(V+E) time using adjacency lists.",
     "why_others_are_wrong": {
       "A": "An odd cycle cannot be properly colored using only two colors.",
@@ -1627,7 +1627,7 @@
     },
     "correct_answer": ["A", "B", "C"],
     "subject": "Computer Networks",
-    "topic": "IP Addressing - CIDR and Subnet Allocation",
+    "topic": "IPv4, Fragmentation, CIDR and NAT",
     "explanation": "A /19 prefix contains 2^(32-19) = 8192 addresses, enough for 6000. The /15 ISP block covers 202.16.0.0 through 202.17.255.255. A /19 network must start at a third-octet boundary divisible by 32. Options A, B and C satisfy the alignment and lie within the ISP block. Option D is not correctly aligned.",
     "why_others_are_wrong": {
       "D": "The third octet 24 is not a multiple of 32, so 202.17.24.0/19 is not a valid network boundary."
@@ -1652,7 +1652,7 @@
     "accepted_min": 34,
     "accepted_max": 34,
     "subject": "Engineering Mathematics",
-    "topic": "Graph Theory - Matchings",
+    "topic": "Discrete Mathematics",
     "explanation": "Let M(n) denote the number of matchings in a path on n vertices. Either the first vertex is unmatched, leaving a path on n-1 vertices, or it is matched with its neighbor, leaving a path on n-2 vertices. Thus M(n)=M(n-1)+M(n-2), with M(0)=1 and M(1)=1. Therefore M(8)=34.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1674,7 +1674,7 @@
     "accepted_min": 4.24,
     "accepted_max": 4.26,
     "subject": "Engineering Mathematics",
-    "topic": "Probability - Expected Value of a Random Variable",
+    "topic": "Probability and Statistics",
     "explanation": "E[X] = (1+2+5+7)/6 + (3+4+6+8)/12 = 15/6 + 21/12 = 2.5 + 1.75 = 4.25. The accepted range is 4.24 to 4.26.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1696,7 +1696,7 @@
     "accepted_min": 77.3,
     "accepted_max": 77.3,
     "subject": "Computer Organization and Architecture",
-    "topic": "Secondary Storage - Disk Access Time",
+    "topic": "Memory Interfacing and Hierarchy",
     "explanation": "At 15000 rpm, one revolution takes 4 ms, so the average rotational latency is 2 ms. The head movement is 0→5→12→7, requiring 17 ms. For 30 randomly located sectors, average rotational latency contributes 60 ms. Transferring 10 sectors on each of three tracks takes 0.3 ms because each sector takes 4/400=0.01 ms. Total = 17 + 60 + 0.3 = 77.3 ms.",
     "difficulty": "Hard",
     "diagram": null,
@@ -1718,7 +1718,7 @@
     "accepted_min": 95,
     "accepted_max": 95,
     "subject": "Computer Organization and Architecture",
-    "topic": "Pipelining - Structural Hazards and Stalls",
+    "topic": "Instruction Pipelining and Hazards",
     "explanation": "The number of extra cycles per instruction is ceil(tEX/1ns)-1. LOAD contributes 1×15=15; IMUL contributes 1×10=10; IDIV contributes 2×5=10; FADD contributes 1×10=10; FSUB contributes 1×5=5; FMUL contributes 2×15=30; FDIV contributes 3×5=15. Other instructions contribute zero. Total = 95 stall cycles.",
     "difficulty": "Hard",
     "diagram": {
@@ -1743,7 +1743,7 @@
     "accepted_min": 65536,
     "accepted_max": 65536,
     "subject": "Programming and Data Structures",
-    "topic": "Programming and Data Structures - Recursive Functions and Logarithmic Growth",
+    "topic": "Recursion",
     "explanation": "For positive integer n, bar(n) equals floor(log2 n). We need foo(n)=5, which means foo(bar(n))=4. The smallest argument whose foo value is 4 is 16, since foo(16)=1+foo(4)=1+1+foo(2)=1+1+1+foo(1)=4. Thus floor(log2 n)=16 is required, and the smallest such n is 2^16=65536.",
     "difficulty": "Hard",
     "diagram": null,
@@ -1765,7 +1765,7 @@
     "accepted_min": 7,
     "accepted_max": 7,
     "subject": "Programming and Data Structures",
-    "topic": "Binary Search Trees - Preorder and Postorder Traversals",
+    "topic": "Binary Search Trees",
     "explanation": "Reconstruct the BST using the preorder sequence. Its left subtree contains 25, 13, 40, 30 and 47; its right subtree contains 75, 60, 70, 80 and 77. The postorder sequence is 13, 30, 47, 40, 25, 70, 60, 77, 80, 75, 50. Element 60 is in position 7.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1786,8 +1786,8 @@
     "correct_answer": null,
     "accepted_min": 4,
     "accepted_max": 4,
-    "subject": "Operating Systems",
-    "topic": "Process Management - fork() System Call",
+    "subject": "Operating System",
+    "topic": "Processes and Threads",
     "explanation": "The original parent exits the loop at the first iteration after fork returns a non-zero value. Its child continues to the next iteration and forks again. This creates a chain of child processes. The final loop iteration produces the last child, and all four resulting processes execute printf exactly once. Total executions = 4.",
     "difficulty": "Medium",
     "diagram": null,
@@ -1808,8 +1808,8 @@
     "correct_answer": null,
     "accepted_min": 9.5,
     "accepted_max": 9.5,
-    "subject": "Operating Systems",
-    "topic": "CPU Scheduling - First Come First Serve",
+    "subject": "Operating System",
+    "topic": "CPU and I/O Scheduling",
     "explanation": "Using FCFS, the execution order and waiting times are: A1=0, C1=5, A2=4, C2=8, A3=8, C3=11, A4=12, C4=14, A5=16, C5=17 seconds. The total waiting time is 95 seconds. Average waiting time = 95/10 = 9.5 seconds.",
     "difficulty": "Hard",
     "diagram": null,
@@ -1831,7 +1831,7 @@
     "accepted_min": 6,
     "accepted_max": 6,
     "subject": "Databases",
-    "topic": "Relational Database Theory - Candidate Keys and Superkeys",
+    "topic": "Normal Forms",
     "explanation": "Every superkey must contain at least one candidate key. Supersets of AB are AB, ABC, ABD and ABCD. Supersets of AC are AC, ABC, ACD and ABCD. Their intersection contains ABC and ABCD. By inclusion-exclusion, the total number is 4+4-2=6.",
     "difficulty": "Medium",
     "diagram": null,

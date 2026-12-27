@@ -334,7 +334,7 @@
     "accepted_min": 11.0,
     "accepted_max": 11.0,
     "subject": "Engineering Mathematics",
-    "topic": "Propositional Logic - Simplification and Satisfiability",
+    "topic": "Discrete Mathematics",
     "explanation": "By De Morgan's law, NOT((p => q) AND (NOT r OR NOT s)) <=> NOT(p => q) OR (r AND s) <=> (p AND NOT q) OR (r AND s). No integer x >= 2 is both a perfect square and prime, so (r AND s) is always false. Thus we need (p AND NOT q): x in {8, 9, 10, 11, 12} and x is NOT composite, which uniquely gives x = 11.",
     "difficulty": "Easy",
     "diagram": null,
@@ -361,7 +361,7 @@
       "B"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Combinatorics - Recurrence Relations",
+    "topic": "Discrete Mathematics",
     "explanation": "A valid n-bit string either ends in '0' (preceded by any valid (n-1)-bit string: a_{n-1} ways) or ends in '01' (preceded by any valid (n-2)-bit string: a_{n-2} ways). Thus a_n = a_{n-1} + a_{n-2}.",
     "why_others_are_wrong": {
       "A": "Overcounts strings ending in 01 by a factor of 2.",
@@ -388,7 +388,7 @@
     "accepted_min": 1.0,
     "accepted_max": 1.0,
     "subject": "Engineering Mathematics",
-    "topic": "Calculus - Standard Limits",
+    "topic": "Calculus",
     "explanation": "Substituting t = x - 4, as x -> 4 we have t -> 0, and lim_{t -> 0} sin(t) / t = 1.",
     "difficulty": "Easy",
     "diagram": null,
@@ -410,7 +410,7 @@
     "accepted_min": 0.5,
     "accepted_max": 0.5,
     "subject": "Engineering Mathematics",
-    "topic": "Probability - Continuous Probability Density Functions",
+    "topic": "Probability and Statistics",
     "explanation": "Total probability must equal 1: integral from a to 1 of (1/x^2) dx = [-1/x]_a^1 = -1 + 1/a = 1 => 1/a = 2 => a = 0.5.",
     "difficulty": "Easy",
     "diagram": null,
@@ -432,7 +432,7 @@
     "accepted_min": 15.0,
     "accepted_max": 15.0,
     "subject": "Engineering Mathematics",
-    "topic": "Linear Algebra - Complex Eigenvalues and Determinant",
+    "topic": "Linear Algebra",
     "explanation": "Complex eigenvalues of a real matrix occur in conjugate pairs, so the third eigenvalue must be (2 - i). Determinant equals the product of eigenvalues: (2 + i)(2 - i)(3) = (4 + 1) * 3 = 15.",
     "difficulty": "Easy",
     "diagram": null,
@@ -459,7 +459,7 @@
       "A"
     ],
     "subject": "Digital Logic",
-    "topic": "Boolean Algebra - XOR Operator",
+    "topic": "Boolean Algebra and Minimization",
     "explanation": "The given four identities uniquely define the Exclusive-OR (XOR) operator: x # y = x XOR y = x y' + x' y.",
     "why_others_are_wrong": {
       "B": "Simplifies to y', failing x # 0 = x.",
@@ -486,7 +486,7 @@
     "accepted_min": -11.0,
     "accepted_max": -11.0,
     "subject": "Digital Logic",
-    "topic": "Number Representations - 2's Complement",
+    "topic": "Number Representation and Arithmetic",
     "explanation": "The sign bit is 1 (negative). Taking 2's complement: invert bits -> 0000 0000 0000 1010 (10), add 1 -> 0000 0000 0000 1011 (11). Thus the decimal value is -11.",
     "difficulty": "Easy",
     "diagram": null,
@@ -508,7 +508,7 @@
     "accepted_min": 3.0,
     "accepted_max": 4.0,
     "subject": "Digital Logic",
-    "topic": "Sequential Circuits - Synchronous Counters",
+    "topic": "Sequential Circuits",
     "explanation": "The sequence 0-1-0-2-0-3 has 6 distinct cycle positions (because 0 is followed by 1, 2, and 3 on different visits, requiring 3 distinct internal states for output 0 plus states for 1, 2, 3). To encode 6 states requires at least ceil(log_2(6)) = 3 J-K flip-flops. (The official key accepts 3 to 4.)",
     "difficulty": "Easy",
     "diagram": null,
@@ -530,7 +530,7 @@
     "accepted_min": 31.0,
     "accepted_max": 31.0,
     "subject": "Computer Organization and Architecture",
-    "topic": "Memory Organization - Word-Addressable Memory",
+    "topic": "Memory Interfacing and Hierarchy",
     "explanation": "4 GB = 2^32 bytes. With a 2-byte word size, the number of addressable words is 2^32 / 2 = 2^31 words. Thus the address bus needs at least log_2(2^31) = 31 bits.",
     "difficulty": "Easy",
     "diagram": null,
@@ -557,7 +557,7 @@
       "A"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "Queues - Circular Array Implementation",
+    "topic": "Queues",
     "explanation": "Using a circular array with front and rear indices (updated modulo array capacity), both ENQUEUE and DEQUEUE execute in O(1) time.",
     "why_others_are_wrong": {
       "B": "Applies only to a naive shifting array implementation, not a circular array.",
@@ -584,7 +584,7 @@
     "accepted_min": 6.0,
     "accepted_max": 6.0,
     "subject": "Algorithms",
-    "topic": "Graph Algorithms - Topological Sorting",
+    "topic": "Graph Traversals",
     "explanation": "The DAG forces 'a' first and 'f' last, with internal dependencies allowing exactly 6 valid linear extensions (topological orderings) of the 6 vertices.",
     "difficulty": "Easy",
     "diagram": "6-vertex directed acyclic graph on {a, b, c, d, e, f} (source page 6)",
@@ -611,7 +611,7 @@
       "D"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "C Programming - Type Checking and Pointers",
+    "topic": "Programming in C",
     "explanation": "f expects (int, short) and returns void. In f(i, *p), i has type int and *p dereferences short* to yield type short, matching f's signature cleanly.",
     "why_others_are_wrong": {
       "A": "Dereferencing non-pointer short s (*s) is a type error.",
@@ -643,7 +643,7 @@
       "D"
     ],
     "subject": "Algorithms",
-    "topic": "Sorting - Worst-Case Time Complexity",
+    "topic": "Sorting",
     "explanation": "Insertion sort takes Theta(n^2) in the worst case (reverse sorted), Merge sort always takes Theta(n log n), and standard Quick sort takes Theta(n^2) in the worst case (unbalanced partitions).",
     "why_others_are_wrong": {
       "A": "Insertion sort is Theta(n^2), not Theta(n log n), in the worst case.",
@@ -675,7 +675,7 @@
       "A"
     ],
     "subject": "Algorithms",
-    "topic": "Graph Algorithms - MST and Shortest Path Invariance",
+    "topic": "Minimum Spanning Trees",
     "explanation": "Every spanning tree has exactly |V| - 1 edges, so adding a constant c to every edge increases every spanning tree's weight by (|V| - 1)*c, preserving the MST (P is true). However, shortest paths can have different numbers of edges, so adding c penalizes paths with more edges more heavily and can change the shortest path (Q is false).",
     "why_others_are_wrong": {
       "B": "Q is false and P is true.",
@@ -702,7 +702,7 @@
     "accepted_min": 2016.0,
     "accepted_max": 2016.0,
     "subject": "Programming and Data Structures",
-    "topic": "C Programming - Pass by Value of Pointers",
+    "topic": "Programming in C",
     "explanation": "mystery() swaps only its local pointer parameters ptra and ptrb without dereferencing them, so variables a, b, c, d in main() are never modified. Hence 'a' remains 2016.",
     "difficulty": "Easy",
     "diagram": null,
@@ -729,7 +729,7 @@
       "D"
     ],
     "subject": "Theory of Computation",
-    "topic": "Regular Grammars - Language Generation",
+    "topic": "Context-Free Grammars and Push-Down Automata",
     "explanation": "At each step S can prepend either 'a' or 'b' in any order, or terminate with epsilon. Thus it generates all finite strings over {a, b}, i.e., {a, b}*.",
     "why_others_are_wrong": {
       "A": "Excludes strings like 'ba' where 'a' follows 'b'.",
@@ -761,7 +761,7 @@
       "C"
     ],
     "subject": "Theory of Computation",
-    "topic": "Decidability and Undecidability",
+    "topic": "Turing Machines and Undecidability",
     "explanation": "I (emptiness of intersection of two NFAs) is decidable via product automaton reachability. II (CFG membership) is decidable via CYK algorithm. III (CFG equivalence) is undecidable. IV (TM emptiness E_TM) is undecidable by Rice's theorem. Thus III and IV only.",
     "why_others_are_wrong": {
       "A": "I is decidable and III is omitted.",
@@ -793,7 +793,7 @@
       "B"
     ],
     "subject": "Theory of Computation",
-    "topic": "Regular Languages - Regular Expressions",
+    "topic": "Regular Expressions and Finite Automata",
     "explanation": "A string has both substring '00' and substring '11' iff either '00' appears before '11' (with arbitrary symbols before, between, and after) or '11' appears before '00'. This is exact in (0+1)*(00(0+1)*11 + 11(0+1)*00)(0+1)*.",
     "why_others_are_wrong": {
       "A": "Requires 00 and 11 to be immediately adjacent (misses '001011').",
@@ -820,7 +820,7 @@
     "accepted_min": 10.0,
     "accepted_max": 10.0,
     "subject": "Compiler Design",
-    "topic": "Intermediate Code Generation - Static Single Assignment (SSA)",
+    "topic": "Intermediate Code Generation",
     "explanation": "There are 5 read-only input variables: u, t, v, w, z. The 5 assignment statements each require a unique LHS variable in SSA form: x1, y1, x2, y2, y3. Total variables = 5 + 5 = 10.",
     "difficulty": "Easy",
     "diagram": null,
@@ -846,8 +846,8 @@
     "correct_answer": [
       "A"
     ],
-    "subject": "Operating Systems",
-    "topic": "CPU Scheduling - Optimality of SJF/SRTF",
+    "subject": "Operating System",
+    "topic": "CPU and I/O Scheduling",
     "explanation": "When all processes arrive simultaneously, Shortest Remaining Time First (SRTF) behaves identically to Shortest Job First (SJF), which is provably optimal for minimizing average waiting time.",
     "why_others_are_wrong": {
       "B": "Round-robin increases average waiting time compared to SJF/SRTF.",
@@ -879,7 +879,7 @@
       "B"
     ],
     "subject": "Databases",
-    "topic": "Relational Model - Keys and Superkeys",
+    "topic": "Relational Model",
     "explanation": "A superkey must contain a candidate key (such as the primary key {V, Y}). Option B (V W X Z) does not contain Y, so it is not guaranteed to be a superkey.",
     "why_others_are_wrong": {
       "A": "Contains primary key {V, Y}, hence a superkey.",
@@ -911,7 +911,7 @@
       "D"
     ],
     "subject": "Databases",
-    "topic": "Transactions - ACID Properties",
+    "topic": "Transactions and Concurrency Control",
     "explanation": "ACID stands for Atomicity, Consistency, Isolation, and Durability. Deadlock-freedom is a concurrency control concern, not one of the four ACID properties.",
     "why_others_are_wrong": {
       "A": "Atomicity is the 'A' in ACID.",
@@ -943,7 +943,7 @@
       "B"
     ],
     "subject": "Databases",
-    "topic": "Normalization - 2NF and Partial Dependencies",
+    "topic": "Normal Forms",
     "explanation": "In the old schema, (VOLUME, NUMBER) -> YEAR is a partial dependency of non-prime attribute YEAR on a proper subset of the primary key, so the old schema is in 1NF but violates 2NF. The new schemas eliminate this partial dependency and satisfy 2NF (as well as 3NF and BCNF). The weakest normal form satisfied by the new schema but not the old one is 2NF.",
     "why_others_are_wrong": {
       "A": "Both the old and new schemas satisfy 1NF.",
@@ -975,7 +975,7 @@
       "C"
     ],
     "subject": "Computer Networks",
-    "topic": "Application & Network Layer - DNS, ARP, DHCP, RARP",
+    "topic": "IPv4, Fragmentation, CIDR and NAT",
     "explanation": "DHCP dynamically assigns/leases IP configuration parameters to hosts rather than resolving one address form to another. DNS resolves domain names to IP addresses, ARP resolves IP to MAC addresses, and RARP resolves MAC to IP addresses.",
     "why_others_are_wrong": {
       "A": "DNS resolves domain names to IP addresses.",
@@ -1007,7 +1007,7 @@
       "C"
     ],
     "subject": "Computer Networks",
-    "topic": "Application Layer - Stateful vs Stateless Protocols",
+    "topic": "Application Layer: DNS and HTTP",
     "explanation": "FTP (tracks current working directory and user session) and POP3 (tracks authentication, transaction state, and deleted messages during a session) are stateful application layer protocols. HTTP is stateless, and TCP is a transport layer protocol (not application layer).",
     "why_others_are_wrong": {
       "A": "HTTP is stateless.",
@@ -1034,7 +1034,7 @@
     "accepted_min": 10.0,
     "accepted_max": 10.0,
     "subject": "Engineering Mathematics",
-    "topic": "Combinatorics - Generating Functions",
+    "topic": "Discrete Mathematics",
     "explanation": "Factor out x^3 from each factor: (x^3 + x^4 + ...)^3 = x^9 * (1 + x + x^2 + ...)^3 = x^9 * (1 - x)^(-3). We need the coefficient of x^(12 - 9) = x^3 in (1 - x)^(-3), which is C(3 + 3 - 1, 3) = C(5, 3) = 10.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1056,7 +1056,7 @@
     "accepted_min": 197.9,
     "accepted_max": 198.1,
     "subject": "Engineering Mathematics",
-    "topic": "Combinatorics - Summation and Recurrence Relations",
+    "topic": "Discrete Mathematics",
     "explanation": "Note a_1 = 8 = 6(1)^2 + 2(1). Thus a_n = sum_{k=1}^n (6k^2 + 2k) = 6 * n(n+1)(2n+1)/6 + 2 * n(n+1)/2 = n(n+1)(2n+1) + n(n+1) = n(n+1)(2n+2) = 2n(n+1)^2. For n = 99: a_99 = 2 * 99 * 100^2 = 198 * 10^4. Hence K = 198.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1078,7 +1078,7 @@
     "accepted_min": 2.0,
     "accepted_max": 2.0,
     "subject": "Engineering Mathematics",
-    "topic": "Functions and Number Theory - Equivalence Classes",
+    "topic": "Discrete Mathematics",
     "explanation": "Notice both operations preserve divisibility by 5: dividing an even number by 2 preserves (n mod 5 == 0), and adding 5 preserves (n mod 5 == 0). Every multiple of 5 reduces to f(5) (e.g., 5 -> 10 -> 5; 15 -> 20 -> 10 -> 5). Every non-multiple of 5 reduces to f(1) (e.g., 1 -> 6 -> 3 -> 8 -> 4 -> 2 -> 1; 7 -> 12 -> 6 -> ... -> 1; 9 -> 14 -> 7 -> ... -> 1). Thus f can take at most 2 distinct values: f(1) and f(5).",
     "difficulty": "Medium",
     "diagram": null,
@@ -1100,7 +1100,7 @@
     "accepted_min": 0.33,
     "accepted_max": 0.34,
     "subject": "Engineering Mathematics",
-    "topic": "Probability - Recursive Events and Geometric Series",
+    "topic": "Probability and Statistics",
     "explanation": "Let p be the probability of outputting Y. On each round: P(TH)=1/4 outputs Y, P(HH or HT)=1/2 outputs N, and P(TT)=1/4 repeats. Thus p = 1/4 + (1/4)*p => (3/4)*p = 1/4 => p = 1/3 ~= 0.33.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1127,7 +1127,7 @@
       "D"
     ],
     "subject": "Digital Logic",
-    "topic": "Combinational Circuits - Multiplexers",
+    "topic": "Combinational Circuits",
     "explanation": "Output of MUX1 = P' * 0 + P * R = P R. Output of MUX2: X = Q' * R' + Q * (P R) = Q' R' + P Q R.",
     "why_others_are_wrong": {
       "A": "When Q = 0, MUX2 selects R', not P'.",
@@ -1154,7 +1154,7 @@
     "accepted_min": 456.0,
     "accepted_max": 456.0,
     "subject": "Computer Organization and Architecture",
-    "topic": "I/O Interface - DMA Controller",
+    "topic": "I/O Interface (Interrupt and DMA)",
     "explanation": "A 16-bit data count register can transfer at most 2^16 bytes = 64 KB per bus acquisition. File size = 29,154 KB. Minimum transfers = ceil(29154 / 64) = ceil(455.53125) = 456.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1176,7 +1176,7 @@
     "accepted_min": 33.0,
     "accepted_max": 34.0,
     "subject": "Computer Organization and Architecture",
-    "topic": "Pipelining - Throughput Increase",
+    "topic": "Instruction Pipelining and Hazards",
     "explanation": "Original cycle time = max(800, 500, 400, 300) = 800 ps -> throughput T1 = 1 / 800. New cycle time = max(600, 350, 500, 400, 300) = 600 ps -> throughput T2 = 1 / 600. Percentage increase = ((T2 - T1) / T1) * 100 = ((800 - 600) / 600) * 100 = 33.33%.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1203,7 +1203,7 @@
       "B"
     ],
     "subject": "Digital Logic",
-    "topic": "Arithmetic Circuits - Carry Lookahead Adder Complexity",
+    "topic": "Combinational Circuits",
     "explanation": "With unbounded fan-in gates, a CLA takes O(1) gate levels, but with constant fan-in (at most 2), computing an n-input AND/OR tree (or parallel prefix carry tree) requires depth Theta(log n). Thus addition takes Theta(log n) time.",
     "why_others_are_wrong": {
       "A": "Theta(1) requires unbounded fan-in gates.",
@@ -1235,7 +1235,7 @@
       "D"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "Programming and Data Structures - Two-Pointer Invariant",
+    "topic": "Arrays",
     "explanation": "Each iteration discards the smaller of p[a] and p[b] by advancing a or decrementing b. The loop must stop as soon as a == b (one candidate left, which is guaranteed to be the maximum), so the condition is 'b != a'.",
     "why_others_are_wrong": {
       "A": "When a == b, p[a] <= p[b] is true, so a increments past b and may access out-of-bounds.",
@@ -1267,7 +1267,7 @@
       "A"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "C Programming - Recursion and Static Variables",
+    "topic": "Recursion",
     "explanation": "count(3): prints '3 1', d=2, calls count(2). count(2): prints '2 2', d=3, calls count(1). count(1): prints '1 3', d=4, skips recursion, prints '4'. Unwinding count(2) prints '4', unwinding count(3) prints '4'. Output: 3 1 2 2 1 3 4 4 4.",
     "why_others_are_wrong": {
       "B": "Treats d as a non-static local variable instead of static.",
@@ -1299,7 +1299,7 @@
       "D"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "Programming Languages - Pass by Reference and Dynamic Scoping",
+    "topic": "Programming in C",
     "explanation": "main() calls m(a), so y is a reference to global a (value 3). In m(y), local a is set to 1, then local a = y - a = 3 - 1 = 2. Next m calls n(a), so x is a reference to m's local a (value 2). Under dynamic scoping, 'a' inside n(x) resolves to m's local a (value 2). Thus x = x * a sets m's local a = 2 * 2 = 4, prints 4, and back in m, print(a) prints 4. Output: 4, 4.",
     "why_others_are_wrong": {
       "A": "Uses static scoping (global a = 3) and pass-by-value.",
@@ -1331,7 +1331,7 @@
       "B"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "Heaps - Arbitrary Node Deletion Complexity",
+    "topic": "Binary Heaps",
     "explanation": "To delete node i, replace A[i] with the last element A[n], decrement heap size, and either sift-up or sift-down from index i. Both sift-up and sift-down traverse at most the height/depth d of the heap, taking O(d) time (and not O(1) in the worst case).",
     "why_others_are_wrong": {
       "A": "Sifting can traverse up to d levels, so it is not O(1).",
@@ -1358,7 +1358,7 @@
     "accepted_min": 12.0,
     "accepted_max": 12.0,
     "subject": "Algorithms",
-    "topic": "Graph Algorithms - All-Pairs Shortest Paths",
+    "topic": "Shortest Paths",
     "explanation": "Edge {3, 4} has weight x. Without using edge {3, 4}, the shortest path between vertices 3 and 4 is 3 -> 2 -> 1 -> 4 with weight 5 + 2 + 5 = 12 (other paths: 3->1->4 is 13, 3->2->4 is 13). For edge {3, 4} to lie on at least one shortest path between 3 and 4, we need x <= 12. Thus the largest possible integer value of x is 12.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1380,7 +1380,7 @@
     "accepted_min": 7.0,
     "accepted_max": 7.0,
     "subject": "Algorithms",
-    "topic": "Graph Algorithms - Minimum Spanning Tree",
+    "topic": "Minimum Spanning Trees",
     "explanation": "In K_4, an MST has 3 edges. Edges of weights 1 and 2 are always chosen by Kruskal's algorithm. Edge 3 can only be skipped if edges 1, 2, and 3 form a triangle (cycle), in which case edge 4 must connect the 4th vertex to the triangle, giving MST weight 1 + 2 + 4 = 7. No larger MST weight is possible because 3 edges cannot form a cycle without using 1, 2, 3.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1407,7 +1407,7 @@
       "B"
     ],
     "subject": "Algorithms",
-    "topic": "Graph Algorithms - Cycle Property of MST",
+    "topic": "Minimum Spanning Trees",
     "explanation": "Statement II is the standard Cycle Property of MSTs: the uniquely heaviest edge on any cycle can never belong to any MST (true). Statement I is false: an edge can be the lightest edge of one cycle while simultaneously being the heaviest edge of another cycle (e.g., two triangles sharing edge e of weight 3, where one triangle has weights 3, 4, 5 and the other has weights 1, 2, 3; then e = 3 is excluded from the MST).",
     "why_others_are_wrong": {
       "A": "Statement I is false and Statement II is true.",
@@ -1433,8 +1433,8 @@
     "correct_answer": null,
     "accepted_min": 256.0,
     "accepted_max": 256.0,
-    "subject": "Algorithms",
-    "topic": "Stacks and Queues - Worst-Case Iteration Count",
+    "subject": "Programming and Data Structures",
+    "topic": "Stacks",
     "explanation": "In the worst case (when Q initially holds n = 16 elements in strictly decreasing order: 16, 15, ..., 1), inserting the k-th smallest element requires popping and re-enqueuing elements, leading to a total of n^2 iterations: for n = 16, 16^2 = 256 iterations (verified by simulating decreasing input: n=1->1, n=2->4, n=3->9, n=4->16, ..., n=16->256).",
     "difficulty": "Hard",
     "diagram": null,
@@ -1461,7 +1461,7 @@
       "D"
     ],
     "subject": "Theory of Computation",
-    "topic": "Context-Free Grammars - Language Equivalence",
+    "topic": "Context-Free Grammars and Push-Down Automata",
     "explanation": "In G1, S produces 0 or more a's (m >= 0) followed by B, which produces 1 or more b's (n > 0): {a^m b^n | m >= 0 and n > 0}. In G2, S starts with either 'a' (giving m >= 1, n >= 0) or 'b' (giving m = 0, n >= 1), which excludes only epsilon: {a^m b^n | m > 0 or n > 0}.",
     "why_others_are_wrong": {
       "A": "Swaps and mismatches the conditions on m and n.",
@@ -1493,7 +1493,7 @@
       "D"
     ],
     "subject": "Theory of Computation",
-    "topic": "Pushdown Automata - Deterministic Context-Free Languages",
+    "topic": "Context-Free Grammars and Push-Down Automata",
     "explanation": "Since q0 is an accepting state and pushes one X per 'a', any string a^n (n >= 0) is accepted in q0. Upon reading 'b', the PDA transitions deterministically to q1, pops one X per 'b', and moves on (eps, Z/Z) to accepting state q2 when all X's are popped, accepting a^n b^n (n >= 1). The PDA is completely deterministic, so L = {a^n | n >= 0} U {a^n b^n | n >= 0} is a DCFL.",
     "why_others_are_wrong": {
       "A": "Misses {a^n | n >= 0} accepted at state q0.",
@@ -1525,7 +1525,7 @@
       "C"
     ],
     "subject": "Theory of Computation",
-    "topic": "Computability - Many-One Reductions",
+    "topic": "Turing Machines and Undecidability",
     "explanation": "Since Y is RE but not recursive, Complement(Y) is NOT RE. Since Complement(Y) <=_m W, if W were RE then Complement(Y) would also be RE (contradiction), so W is NOT RE. Since X is recursive, Complement(X) is recursive; since Z <=_m Complement(X), Z must also be recursive.",
     "why_others_are_wrong": {
       "A": "W cannot be recursively enumerable.",
@@ -1552,7 +1552,7 @@
     "accepted_min": 9.0,
     "accepted_max": 9.0,
     "subject": "Compiler Design",
-    "topic": "Parsing - Operator Precedence and Associativity",
+    "topic": "Parsing",
     "explanation": "Highest precedence '+' first: 5 + 1 = 6 -> expression becomes 2 - 6 - 7 * 3. Next precedence '-' is right-associative: 2 - (6 - 7) = 2 - (-1) = 3 -> expression becomes 3 * 3. Lowest precedence '*': 3 * 3 = 9.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1579,7 +1579,7 @@
       "C"
     ],
     "subject": "Compiler Design",
-    "topic": "Syntax Directed Translation - Bottom-Up Evaluation",
+    "topic": "Syntax-Directed Translation",
     "explanation": "Parse tree for 'aab': S -> aA -> a(Sb) -> a(ab). A bottom-up parser executes semantic actions at the end of each reduction (postorder): (1) reduce second 'a' via S -> a (prints 2), (2) reduce 'Sb' via A -> Sb (prints 3), (3) reduce 'aA' via S -> aA (prints 1). Output: 231.",
     "why_others_are_wrong": {
       "A": "132 would be printed by a top-down (preorder) evaluation, not bottom-up.",
@@ -1605,8 +1605,8 @@
     "correct_answer": null,
     "accepted_min": 384.0,
     "accepted_max": 384.0,
-    "subject": "Operating Systems",
-    "topic": "Virtual Memory - Page Table Size",
+    "subject": "Operating System",
+    "topic": "Memory Management and Virtual Memory",
     "explanation": "Page size = 16 KB = 2^14 bytes. Number of pages (entries) = 2^40 / 2^14 = 2^26 entries. Each entry is 48 bits = 6 bytes. Page table size = 2^26 * 6 bytes = 6 * 64 MB = 384 MB.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1627,8 +1627,8 @@
     "correct_answer": null,
     "accepted_min": 346.0,
     "accepted_max": 346.0,
-    "subject": "Operating Systems",
-    "topic": "Disk Scheduling - C-LOOK",
+    "subject": "Operating System",
+    "topic": "CPU and I/O Scheduling",
     "explanation": "Sorted requests: {10, 11, 38, 47} and {87, 92, 121, 191}. Starting at 63 moving up, C-LOOK services 87 -> 92 -> 121 -> 191 (movement = 191 - 63 = 128), jumps directly to the lowest request 10 (movement = 191 - 10 = 181), then services 10 -> 11 -> 38 -> 47 (movement = 47 - 10 = 37). Total head movement = 128 + 181 + 37 = 346 cylinders.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1649,8 +1649,8 @@
     "correct_answer": null,
     "accepted_min": 1.0,
     "accepted_max": 1.0,
-    "subject": "Operating Systems",
-    "topic": "Virtual Memory - Page Replacement Policies (LIFO vs OPT)",
+    "subject": "Operating System",
+    "topic": "Memory Management and Virtual Memory",
     "explanation": "First pass (a_1..a_20): both LIFO and OPT incur 20 page faults. Under LIFO, frames 1..9 hold a_1..a_9 and frame 10 is repeatedly overwritten, ending the first pass with {a_1..a_9, a_20}; in the second pass, a_1..a_9 are hits (9 hits) and a_10..a_20 are misses (11 faults), giving 31 total faults. Under OPT, during the first pass after a_1..a_10 fill memory, OPT evicts the page used farthest in the future, ending with {a_1..a_9, a_20}; in the second pass, a_1..a_9 hit, a_10..a_19 fault (evicting already-used pages a_1..a_9 while keeping a_20 in memory), and a_20 hits, giving 20 + 10 = 30 total faults. Difference = 31 - 30 = 1.",
     "difficulty": "Hard",
     "diagram": null,
@@ -1676,8 +1676,8 @@
     "correct_answer": [
       "A"
     ],
-    "subject": "Operating Systems",
-    "topic": "Process Synchronization - Lamport's Bakery Algorithm",
+    "subject": "Operating System",
+    "topic": "Concurrency and Synchronization",
     "explanation": "This is Lamport's Bakery algorithm WITHOUT tie-breaking on process IDs (uses t[j] <= t[i] instead of (t[j], j) < (t[i], i)). Because two processes can simultaneously pick the same ticket number t[i] == t[j], both will spin forever in while(t[j] <= t[i]), causing deadlock (violating progress, bounded waiting, and deadlock-freedom). However, mutual exclusion STILL holds: at most one process can be in the critical section at any time.",
     "why_others_are_wrong": {
       "B": "Deadlock on equal ticket numbers violates bounded wait.",
@@ -1709,7 +1709,7 @@
       "A"
     ],
     "subject": "Databases",
-    "topic": "Transactions and Concurrency Control - Conservative Ordered 2PL",
+    "topic": "Transactions and Concurrency Control",
     "explanation": "Acquiring all locks before releasing any (2PL) guarantees conflict serializability. Acquiring all locks in a globally fixed increasing order of addresses prevents circular wait, guaranteeing deadlock-freedom.",
     "why_others_are_wrong": {
       "B": "Both serializability and deadlock-freedom are guaranteed.",
@@ -1741,7 +1741,7 @@
       "B"
     ],
     "subject": "Computer Networks",
-    "topic": "Network Security - Digital Signatures",
+    "topic": "Application Layer: DNS and HTTP",
     "explanation": "To digitally sign message m, sender B hashes m to get digest H(m) and encrypts the digest using B's own private key K_B^-. Receiver A verifies it using B's public key K_B^+. Thus B sends {m, K_B^-(H(m))}.",
     "why_others_are_wrong": {
       "A": "Encrypting with B's public key allows anyone to forge it and nobody except B to verify it.",
@@ -1768,7 +1768,7 @@
     "accepted_min": 13.0,
     "accepted_max": 13.0,
     "subject": "Computer Networks",
-    "topic": "Network Layer - IPv4 Fragmentation",
+    "topic": "IPv4, Fragmentation, CIDR and NAT",
     "explanation": "Original payload = 1000 - 20 = 980 bytes. Maximum payload per fragment = MTU - 20 = 80 bytes, which is already a multiple of 8 bytes. Number of fragments = ceil(980 / 80) = ceil(12.25) = 13.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1790,7 +1790,7 @@
     "accepted_min": 1.1,
     "accepted_max": 1.1,
     "subject": "Computer Networks",
-    "topic": "Congestion Control - Token Bucket Algorithm",
+    "topic": "TCP: Flow Control, Congestion Control and Sockets",
     "explanation": "With a full bucket of C = 1 MB, token arrival rate r = 10 MB/s, and max output rate M = 20 MB/s: burst duration until bucket empties is t1 = C / (M - r) = 1 / (20 - 10) = 0.1 s, sending 0.1 * 20 = 2 MB. Remaining data = 12 - 2 = 10 MB, sent at token arrival rate 10 MB/s in t2 = 10 / 10 = 1.0 s. Total minimum time = 0.1 + 1.0 = 1.1 seconds.",
     "difficulty": "Easy",
     "diagram": null,
@@ -1812,7 +1812,7 @@
     "accepted_min": 2500.0,
     "accepted_max": 2500.0,
     "subject": "Computer Networks",
-    "topic": "Data Link Layer - Stop-and-Wait ARQ Throughput",
+    "topic": "Data Link Layer: Error Detection and Flow Control",
     "explanation": "Frame transmission time T_data = (1000 * 8) / 80000 = 0.1 s = 100 ms. ACK transmission time T_ack = (100 * 8) / 8000 = 0.1 s = 100 ms. Round-trip propagation delay = 2 * 100 ms = 200 ms. Total cycle time = 100 + 200 + 100 = 400 ms = 0.4 s. Throughput = 1000 bytes / 0.4 s = 2500 bytes/second.",
     "difficulty": "Easy",
     "diagram": null,
@@ -2154,7 +2154,7 @@
     "accepted_min": 4.0,
     "accepted_max": 4.0,
     "subject": "Engineering Mathematics",
-    "topic": "Propositional Logic - Logical Implication",
+    "topic": "Discrete Mathematics",
     "explanation": "P AND (P => Q) simplifies to P AND Q (so both P and Q are true). Whenever P = T and Q = T: (i) false is F (not implied); (ii) Q is T (implied); (iii) true is T (implied); (iv) P OR Q is T (implied); (v) NOT Q OR P is T (implied). Thus 4 expressions are logically implied.",
     "difficulty": "Easy",
     "diagram": null,
@@ -2176,7 +2176,7 @@
     "accepted_min": 9.0,
     "accepted_max": 9.0,
     "subject": "Engineering Mathematics",
-    "topic": "Calculus - Derivatives of Even and Odd Polynomials",
+    "topic": "Calculus",
     "explanation": "Let h(x) = f(x) + f(-x), which is an even polynomial of degree 10 (contains only even powers of x, with non-zero x^10 term). Differentiating gives h'(x) = f'(x) - f'(-x) = g(x) - g(-x). Differentiating a degree-10 polynomial yields degree 10 - 1 = 9.",
     "difficulty": "Easy",
     "diagram": null,
@@ -2198,7 +2198,7 @@
     "accepted_min": 4.0,
     "accepted_max": 4.0,
     "subject": "Engineering Mathematics",
-    "topic": "Graph Theory - Four Color Theorem",
+    "topic": "Discrete Mathematics",
     "explanation": "By the Four Color Theorem, every planar graph is 4-colorable (and K_4 is planar and requires 4 colors), so the minimum number of colors sufficient for any planar graph is 4.",
     "difficulty": "Easy",
     "diagram": null,
@@ -2225,7 +2225,7 @@
       "C"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Linear Algebra - Consistency of Linear Systems",
+    "topic": "Linear Algebra",
     "explanation": "I is false: inconsistent equations like x + y + z = 1 and x + y + z = 2 (m=2 < n=3) have no solution. II is false: consistent overdetermined systems like x = 1 and 2x = 2 (m=2 > n=1) have a solution. III is true: for any m = n, the identity system I_n * x = b always has a solution. Thus only III is true.",
     "why_others_are_wrong": {
       "A": "I and II are false.",
@@ -2252,7 +2252,7 @@
     "accepted_min": 0.55,
     "accepted_max": 0.55,
     "subject": "Engineering Mathematics",
-    "topic": "Probability - Law of Total Probability",
+    "topic": "Probability and Statistics",
     "explanation": "By the law of total probability: P(>100h) = P(Type 1)*0.7 + P(Type 2)*0.4 = 0.5*0.7 + 0.5*0.4 = 0.35 + 0.20 = 0.55.",
     "difficulty": "Easy",
     "diagram": null,
@@ -2274,7 +2274,7 @@
     "accepted_min": 0.124,
     "accepted_max": 0.126,
     "subject": "Engineering Mathematics",
-    "topic": "Linear Algebra - Determinants and Eigenvalues",
+    "topic": "Linear Algebra",
     "explanation": "det(A) = 1 * 2 * 4 = 8. Since det((A^(-1))^T) = det(A^(-1)) = 1 / det(A) = 1/8 = 0.125.",
     "difficulty": "Easy",
     "diagram": null,
@@ -2296,7 +2296,7 @@
     "accepted_min": -1.0,
     "accepted_max": -1.0,
     "subject": "Digital Logic",
-    "topic": "Arithmetic Circuits - Ripple-Carry Adder Carry Propagation",
+    "topic": "Combinational Circuits",
     "explanation": "With A = 1 = 0000 0001_2, the longest carry propagation occurs when a carry is generated at bit 0 and propagated through all 8 bit positions (bits 1 to 7). This requires B to have 1 in every bit position: B = 1111 1111_2, which in 8-bit 2's complement represents -1.",
     "difficulty": "Easy",
     "diagram": null,
@@ -2323,7 +2323,7 @@
       "C"
     ],
     "subject": "Digital Logic",
-    "topic": "Boolean Algebra - XOR Properties",
+    "topic": "Boolean Algebra and Minimization",
     "explanation": "Since x1 XOR x2 XOR x3 XOR x4 = 0, rearranging gives x1 XOR x3 = x2 XOR x4. Using the identity a' XOR b' = a XOR b on both sides yields x1' XOR x3' = x2' XOR x4'.",
     "why_others_are_wrong": {
       "A": "Fails for x1 = x2 = x3 = x4 = 1 (XOR is 0, product is 1).",
@@ -2350,7 +2350,7 @@
     "accepted_min": 1.0,
     "accepted_max": 1.0,
     "subject": "Digital Logic",
-    "topic": "Number Representations - 2's Complement vs Sign-Magnitude",
+    "topic": "Number Representation and Arithmetic",
     "explanation": "16-bit 2's complement has a unique representation for 0, giving X = 2^16 distinct integers. Sign-magnitude has two representations for 0 (+0 and -0), giving Y = 2^16 - 1 distinct integers. Hence X - Y = 1.",
     "difficulty": "Easy",
     "diagram": null,
@@ -2372,7 +2372,7 @@
     "accepted_min": 16.0,
     "accepted_max": 16.0,
     "subject": "Computer Organization and Architecture",
-    "topic": "Instruction Set Architecture - Instruction Format",
+    "topic": "Instruction Set and Addressing Modes",
     "explanation": "40 instructions require ceil(log_2(40)) = 6 opcode bits. 24 registers require ceil(log_2(24)) = 5 bits per register operand. Remaining bits for immediate field = 32 - 6 - 5 - 5 = 16 bits.",
     "difficulty": "Easy",
     "diagram": null,
@@ -2394,7 +2394,7 @@
     "accepted_min": 31.0,
     "accepted_max": 31.0,
     "subject": "Programming and Data Structures",
-    "topic": "Trees - Breadth First Search Level Order",
+    "topic": "Trees",
     "explanation": "BFS visits vertices level by level. To maximize the rank n of vertex t at distance (level) 4, levels 0 through 4 should be completely full and t should be the last vertex visited at level 4. Maximum nodes in levels 0..4 = 2^0 + 2^1 + 2^2 + 2^3 + 2^4 = 2^5 - 1 = 31.",
     "difficulty": "Easy",
     "diagram": null,
@@ -2416,7 +2416,7 @@
     "accepted_min": 30.0,
     "accepted_max": 30.0,
     "subject": "Programming and Data Structures",
-    "topic": "C Programming - Call by Value and Pointers",
+    "topic": "Programming in C",
     "explanation": "p points to i (5), m is a copy of j (10). Inside f: m becomes 15, *p (i.e. i) becomes 5 + 15 = 20. Back in main, j is unchanged (10), so i + j = 20 + 10 = 30.",
     "difficulty": "Easy",
     "diagram": null,
@@ -2443,7 +2443,7 @@
       "D"
     ],
     "subject": "Algorithms",
-    "topic": "Sorting - Best and Worst Cases on Sorted Input",
+    "topic": "Sorting",
     "explanation": "On an already-sorted array: standard deterministic Quicksort (picking first/last element as pivot) produces maximally unbalanced partitions and runs in Theta(n^2) (I is true); optimized Bubblesort with a swapped flag runs in Theta(n) (II is false); Mergesort always runs in Theta(n log n) (III is false); Insertion sort makes only n - 1 comparisons and runs in Theta(n) (IV is true).",
     "why_others_are_wrong": {
       "A": "Optimized Bubblesort takes Theta(n), and IV is omitted.",
@@ -2475,7 +2475,7 @@
       "C"
     ],
     "subject": "Algorithms",
-    "topic": "Dynamic Programming - Floyd-Warshall Algorithm",
+    "topic": "Dynamic Programming",
     "explanation": "Floyd-Warshall iteratively builds shortest paths using intermediate vertices {1..k} via the dynamic programming recurrence d^(k)[i,j] = min(d^(k-1)[i,j], d^(k-1)[i,k] + d^(k-1)[k,j]).",
     "why_others_are_wrong": {
       "A": "Dijkstra's algorithm is greedy, not Floyd-Warshall.",
@@ -2507,7 +2507,7 @@
       "C"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "Linked Lists - Operation Complexity",
+    "topic": "Linked Lists",
     "explanation": "On a sorted doubly linked list: delete (given pointer) is O(1) -> Theta(N)*O(1) = Theta(N); insert is O(N) -> O(log N)*O(N) = O(N log N); find is O(N) -> O(log N)*O(N) = O(N log N); decrease-key (given pointer) may shift the node left up to O(N) positions to maintain sorted order -> Theta(N)*O(N) = O(N^2). Total time complexity = O(N^2).",
     "why_others_are_wrong": {
       "A": "Ignores linear-time traversal in linked lists.",
@@ -2534,7 +2534,7 @@
     "accepted_min": 2.0,
     "accepted_max": 2.0,
     "subject": "Theory of Computation",
-    "topic": "Finite Automata - Minimal DFA",
+    "topic": "Regular Expressions and Finite Automata",
     "explanation": "(0 + 1)*(0 + 1)(0 + 1)* represents all non-empty binary strings (length >= 1). The minimal DFA needs 2 states: a non-accepting start state q0 (for epsilon) that transitions on 0 or 1 to an accepting state q1 (with self-loops on 0 and 1).",
     "difficulty": "Easy",
     "diagram": null,
@@ -2561,7 +2561,7 @@
       "C"
     ],
     "subject": "Theory of Computation",
-    "topic": "Regular vs Context-Free Languages",
+    "topic": "Regular and Context-Free Languages",
     "explanation": "L1 = {a^n b^n | n >= 0} is a classic non-regular context-free language (P is false). L2 = (ab)* is generated by a right-linear grammar and is regular (Q is true).",
     "why_others_are_wrong": {
       "A": "L1 is not regular.",
@@ -2593,7 +2593,7 @@
       "D"
     ],
     "subject": "Theory of Computation",
-    "topic": "Chomsky Hierarchy - Closure Properties",
+    "topic": "Regular and Context-Free Languages",
     "explanation": "I is true: Complement(L3) is recursive (hence RE), and RE languages are closed under union. II is true: every CFL L2 is recursive, so Complement(L2) is recursive, and recursive languages are closed under union. III is true: L1* is regular, and CFL intersect Regular is context-free. IV is false: CFLs are not closed under complementation (take L1 = empty set, then Complement(L2) need not be context-free).",
     "why_others_are_wrong": {
       "A": "Omits II and III, which are also true.",
@@ -2625,7 +2625,7 @@
       "B"
     ],
     "subject": "Compiler Design",
-    "topic": "Phases of Compiler",
+    "topic": "Lexical Analysis",
     "explanation": "Lexical analysis uses Regular expressions (P <-> iii); Top-down parsing uses Leftmost derivation (Q <-> i); Semantic analysis performs Type checking (R <-> ii); Runtime environments manage Activation records (S <-> iv).",
     "why_others_are_wrong": {
       "A": "Mismatches all four pairs.",
@@ -2656,8 +2656,8 @@
     "correct_answer": [
       "D"
     ],
-    "subject": "Operating Systems",
-    "topic": "Virtual Memory - Belady's Anomaly",
+    "subject": "Operating System",
+    "topic": "Memory Management and Virtual Memory",
     "explanation": "FIFO is not a stack algorithm and is the classic page replacement algorithm that suffers from Belady's anomaly (more frames can yield more page faults). LRU, OPT, and MRU all satisfy the stack/inclusion property and are immune to Belady's anomaly.",
     "why_others_are_wrong": {
       "A": "LRU is a stack algorithm and never suffers from Belady's anomaly.",
@@ -2689,7 +2689,7 @@
       "A"
     ],
     "subject": "Databases",
-    "topic": "Indexing - B+ Tree Properties",
+    "topic": "File Organization and Indexing",
     "explanation": "By definition of a B+ tree, every leaf node resides at the exact same depth from the root, ensuring uniform O(log n) search path length.",
     "why_others_are_wrong": {
       "B": "Describes AVL trees (height difference <= 1), not B+ trees (all leaves at equal depth).",
@@ -2721,7 +2721,7 @@
       "A"
     ],
     "subject": "Databases",
-    "topic": "Transactions and Concurrency Control - Precedence Graph",
+    "topic": "Transactions and Concurrency Control",
     "explanation": "When the precedence graph of a conflict-serializable schedule is acyclic (a DAG), any topological sort of the graph respects all conflict edges T_i -> T_j and yields an equivalent serial schedule.",
     "why_others_are_wrong": {
       "B": "DFS discovery order can visit a child before another parent finishes.",
@@ -2753,7 +2753,7 @@
       "A"
     ],
     "subject": "Computer Networks",
-    "topic": "Network Security - Digital Signature Verification",
+    "topic": "Application Layer: DNS and HTTP",
     "explanation": "Anarkali signs the message digest with her private key; Salim verifies the signature by decrypting it with Anarkali's public key and comparing the hash.",
     "why_others_are_wrong": {
       "B": "Salim's public key is used to encrypt messages for Salim, not verify Anarkali's signature.",
@@ -2785,7 +2785,7 @@
       "D"
     ],
     "subject": "Computer Networks",
-    "topic": "Data Link Layer - Ethernet CSMA/CD",
+    "topic": "Data Link Layer: MAC and Ethernet",
     "explanation": "Binary exponential backoff doubles the contention window after each consecutive collision, spreading out retransmission times and reducing the probability of repeated collisions.",
     "why_others_are_wrong": {
       "A": "In CSMA/CD, a station continuously monitors (senses) the channel while transmitting to detect collisions.",
@@ -2817,7 +2817,7 @@
       "C"
     ],
     "subject": "Computer Networks",
-    "topic": "Application & Transport Layer - Web Request Lifecycle",
+    "topic": "Application Layer: DNS and HTTP",
     "explanation": "After restart (empty DNS cache), the host first sends a DNS query to resolve the server's domain name to an IP address, next sends a TCP SYN to establish a TCP connection with the server, and finally sends the HTTP GET request over that TCP connection.",
     "why_others_are_wrong": {
       "A": "Cannot send HTTP GET before resolving IP or opening a TCP connection.",
@@ -2849,7 +2849,7 @@
       "B"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Set Theory and Relations - Reflexivity and Transitivity",
+    "topic": "Discrete Mathematics",
     "explanation": "R is reflexive because a <= a holds for all (a, b) (P is true). R is NOT transitive (Q is false): counterexample (3, 1) R (1, 2) (since 1 <= 2) and (1, 2) R (2, 0) (since 1 <= 2), yet (3, 1) is NOT related to (2, 0) because 3 > 2 and 1 > 0.",
     "why_others_are_wrong": {
       "A": "R is not transitive.",
@@ -2881,7 +2881,7 @@
       "D"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "First-Order Logic - Quantifier Distribution",
+    "topic": "Probability and Statistics",
     "explanation": "Universal quantification does NOT distribute over OR: e.g., over the integers, every integer is even or odd (forall x (Even(x) OR Odd(x)) is TRUE), but it is FALSE that either all integers are even or all integers are odd. Thus option D is NOT valid.",
     "why_others_are_wrong": {
       "A": "Valid: A => B is equivalent to NOT A OR B, and NOT(forall x p(x)) <=> exists x NOT p(x).",
@@ -2913,7 +2913,7 @@
       "B"
     ],
     "subject": "Engineering Mathematics",
-    "topic": "Graph Theory - Handshaking Lemma and Odd-Degree Vertices",
+    "topic": "Discrete Mathematics",
     "explanation": "Model compounds as vertices and reactions as undirected edges. In any graph, the number of odd-degree vertices must be even. Since S has 9 vertices of odd degree (degree 3), there must be an odd number (hence at least 1) of odd-degree vertices in U \\ S to make the total count of odd-degree vertices even. Thus Statement II is always true, while I and III need not hold.",
     "why_others_are_wrong": {
       "A": "Some vertices in U \\ S can have even degree (e.g., degree 0).",
@@ -2940,7 +2940,7 @@
     "accepted_min": 4.0,
     "accepted_max": 4.0,
     "subject": "Engineering Mathematics",
-    "topic": "Number Theory - Fermat's Little Theorem",
+    "topic": "Discrete Mathematics",
     "explanation": "By Fermat's Little Theorem, since 17 is prime, 13^16 == 1 (mod 17). Since 99 = 16 * 6 + 3, 13^99 == 13^3 == (-4)^3 == -64 (mod 17). Since -64 + 68 = 4, the remainder is 4.",
     "difficulty": "Easy",
     "diagram": null,
@@ -2962,7 +2962,7 @@
     "accepted_min": 28.0,
     "accepted_max": 28.0,
     "subject": "Computer Organization and Architecture",
-    "topic": "Pipelining and Parallel Functional Units",
+    "topic": "Instruction Pipelining and Hazards",
     "explanation": "Split the 10 inputs into two parallel pipelines of 5 inputs each (each pipeline has one U_G of 3 ns and one U_F of 5 ns). In each pipeline: X_1 finishes G at t = 3 ns, then U_F runs 5 items back-to-back from t = 3 to t = 3 + 5*5 = 28 ns (since G takes only 3 ns < 5 ns, U_G always supplies the next input before U_F finishes). Both pipelines finish in 28 ns.",
     "difficulty": "Medium",
     "diagram": null,
@@ -2984,7 +2984,7 @@
     "accepted_min": 500.0,
     "accepted_max": 500.0,
     "subject": "Computer Organization and Architecture",
-    "topic": "Instruction Set Architecture - Instruction Size and Alignment",
+    "topic": "Instruction Set and Addressing Modes",
     "explanation": "Opcode bits = ceil(log_2(12)) = 4. Three register fields (64 registers => 6 bits each) = 18 bits. Immediate = 12 bits. Total instruction length = 4 + 18 + 12 = 34 bits. Byte-aligned size = ceil(34 / 8) = 5 bytes per instruction. For 100 instructions: 100 * 5 = 500 bytes.",
     "difficulty": "Easy",
     "diagram": null,
@@ -3006,7 +3006,7 @@
     "accepted_min": 24.0,
     "accepted_max": 24.0,
     "subject": "Computer Organization and Architecture",
-    "topic": "Cache Memory - Set-Associative Tag Calculation",
+    "topic": "Cache Memory",
     "explanation": "In a K-way set-associative cache of size C bytes, (Index bits + Block offset bits) = log_2(C / K), independent of block size. Here C = 512 KB = 2^19 bytes and K = 8 = 2^3, so Index + Offset = 19 - 3 = 16 bits. Tag bits = 40 - 16 = 24 bits.",
     "difficulty": "Easy",
     "diagram": null,
@@ -3028,7 +3028,7 @@
     "accepted_min": 3.9,
     "accepted_max": 4.1,
     "subject": "Computer Organization and Architecture",
-    "topic": "Pipelining - Clock Frequency and Stage Splitting",
+    "topic": "Instruction Pipelining and Hazards",
     "explanation": "Let tau_2 = T (longest stage). Then tau_1 = (3/4)T and tau_3 = (3/8)T. Original frequency = 1 / T = 3 GHz. Splitting tau_2 into two equal stages of T/2 gives new stage latencies: (3/4)T, (1/2)T, (1/2)T, (3/8)T. The new bottleneck is tau_1 = (3/4)T. New frequency = 1 / ((3/4)T) = (4/3) * 3 GHz = 4 GHz.",
     "difficulty": "Easy",
     "diagram": null,
@@ -3050,7 +3050,7 @@
     "accepted_min": 8.0,
     "accepted_max": 8.0,
     "subject": "Programming and Data Structures",
-    "topic": "Heaps - Binary Min-Heap Depth Bounds",
+    "topic": "Binary Heaps",
     "explanation": "In a binary min-heap, every ancestor of node 9 must be strictly smaller than 9. There are 8 integers smaller than 9 ({1, 2, 3, 4, 5, 6, 7, 8}), so 9 can have at most 8 ancestors along the path from the root (depths 0 through 7). Thus the maximum possible depth of 9 is 8 (and since the heap has 1023 elements, its height is 9 >= 8, so depth 8 is achievable).",
     "difficulty": "Easy",
     "diagram": null,
@@ -3077,7 +3077,7 @@
       "C"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "Program Verification - Loop Invariants (Binary Exponentiation)",
+    "topic": "Programming in C",
     "explanation": "Initially res = 1, a = X, b = Y => res * a^b = 1 * X^Y = X^Y. When b is even: res * (a^2)^(b/2) = res * a^b. When b is odd: (res * a) * a^(b-1) = res * a^b. Thus X^Y = res * a^b is the loop invariant.",
     "why_others_are_wrong": {
       "A": "Fails as soon as the else branch executes (res becomes > 1).",
@@ -3109,7 +3109,7 @@
       "C"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "Trees - Expression Trees and Traversals",
+    "topic": "Trees",
     "explanation": "New-order (Root, Right, Left) is the exact reverse of Postorder (Left, Right, Root)! Reversing the given postfix (postorder) string '3 4 * 5 - 2 ^ 6 7 * 1 + -' directly yields '- + 1 * 7 6 ^ 2 - 5 * 4 3'.",
     "why_others_are_wrong": {
       "A": "Incorrect root and ordering.",
@@ -3136,7 +3136,7 @@
     "accepted_min": 3.0,
     "accepted_max": 3.0,
     "subject": "Programming and Data Structures",
-    "topic": "C Programming - Recursion and Arrays",
+    "topic": "Recursion",
     "explanation": "f computes max(0, a[0]-a[1], a[1]-a[2], a[2]-a[3], a[3]-a[4]) = max(0, 3-5, 5-2, 2-6, 6-4) = max(0, -2, 3, -4, 2) = 3.",
     "difficulty": "Easy",
     "diagram": null,
@@ -3158,7 +3158,7 @@
     "accepted_min": 1500.0,
     "accepted_max": 1500.0,
     "subject": "Algorithms",
-    "topic": "Dynamic Programming - Matrix Chain Multiplication",
+    "topic": "Dynamic Programming",
     "explanation": "Dimensions p = [10, 5, 20, 10, 5]. Computing optimal costs: m[2,3] = 5*20*10 = 1000; m[3,4] = 20*10*5 = 1000; m[2,4] = min((A2 A3)A4: 1000 + 5*10*5 = 1250, A2(A3 A4): 1000 + 5*20*5 = 1500) = 1250. Then m[1,4] = min(A1(A2..A4): 1250 + 10*5*5 = 1500, (A1 A2)(A3 A4): 1000 + 1000 + 10*20*5 = 3000, (A1..A3)A4: ... > 1500) = 1500 (via A1 * ((A2 * A3) * A4)).",
     "difficulty": "Easy",
     "diagram": null,
@@ -3180,7 +3180,7 @@
     "accepted_min": 2.2,
     "accepted_max": 2.4,
     "subject": "Algorithms",
-    "topic": "Asymptotic Analysis - Master Theorem and Recurrences",
+    "topic": "Asymptotic Analysis",
     "explanation": "Tracing the longest path through the flowchart from Start to Return passes through 5 calls to A(n/2): 1 before the first decision, 2 on the right branch, 1 going down from the second decision, and 1 going left from the third decision. Thus the worst-case recurrence is T(n) = 5T(n/2) + O(1). By the Master Theorem, T(n) = Theta(n^(log_2(5))), where log_2(5) ~= 2.32.",
     "difficulty": "Medium",
     "diagram": "Flowchart for recursive function A(n) with 3 decision diamonds and 5 calls to A(n/2) on the worst-case path (source page 36)",
@@ -3202,7 +3202,7 @@
     "accepted_min": 64.0,
     "accepted_max": 64.0,
     "subject": "Programming and Data Structures",
-    "topic": "Trees - Counting Skewed Binary Search Trees",
+    "topic": "Binary Search Trees",
     "explanation": "A 7-node BST has height 6 iff it is completely degenerate (each node has at most one child). At each of the first 6 insertions, the inserted key must be either the minimum or the maximum of the remaining uninserted keys (2 choices each), and the 7th key has 1 choice. Total insertion orders = 2^6 = 64.",
     "difficulty": "Easy",
     "diagram": null,
@@ -3229,7 +3229,7 @@
       "B"
     ],
     "subject": "Algorithms",
-    "topic": "Graph Algorithms - Adjacency List Linear-Time Processing",
+    "topic": "Graph Traversals",
     "explanation": "Using bucket/radix sort (or an auxiliary array of lists indexed by vertices, or an n x n pointer table initialized lazily/via two linear passes), we can normalize each edge entry as (min(u, v), max(u, v), ptr) and bucket-sort twice in O(n + m) time so that twin entries appear consecutively and link to each other in O(1). Total time complexity = Theta(n + m).",
     "why_others_are_wrong": {
       "A": "Can be beaten by bucket sorting in Theta(n + m) without initializing an n x n matrix.",
@@ -3261,7 +3261,7 @@
       "B"
     ],
     "subject": "Theory of Computation",
-    "topic": "Regular Languages - NFAs and Closure Properties",
+    "topic": "Regular and Context-Free Languages",
     "explanation": "I is false: an NFA can have missing transitions on some symbols (so computation dies before reading the entire string), meaning it need not accept all of Sigma*. II is true: choose A = empty set (which is regular); then for EVERY language B (even undecidable ones), empty set intersect B = empty set, which is regular.",
     "why_others_are_wrong": {
       "A": "I is false because NFA transition functions are partial, and II is true.",
@@ -3293,7 +3293,7 @@
       "B"
     ],
     "subject": "Theory of Computation",
-    "topic": "Context-Free Languages - Pushdown Automata and Pumping Lemma",
+    "topic": "Regular and Context-Free Languages",
     "explanation": "L1 is context-free: a PDA pushes a's and b's onto the stack and pops one symbol for each c (CFG: S -> aSc | aAc, A -> bAc | bc). L2 is NOT context-free because it requires matching three dependent counts (n, n, and 2n), which fails the CFL pumping lemma.",
     "why_others_are_wrong": {
       "A": "L2 is not context-free.",
@@ -3325,7 +3325,7 @@
       "C"
     ],
     "subject": "Theory of Computation",
-    "topic": "Decidability - Bounded-Step Turing Machine Simulation",
+    "topic": "Turing Machines and Undecidability",
     "explanation": "In 2016 steps, a TM M can read at most the first 2016 tape cells, so its behavior for 2016 steps depends only on the first 2016 symbols of the input. Because there are only finitely many input prefixes of length <= 2016, a decider can simulate M for 2016 steps on all of them to decide both L1 and L2 (both recursive). However, L3 is a non-trivial semantic property of L(M) and is undecidable (not recursive) by Rice's theorem.",
     "why_others_are_wrong": {
       "A": "L2 is also recursive.",
@@ -3357,7 +3357,7 @@
       "B"
     ],
     "subject": "Compiler Design",
-    "topic": "Parsing - Direct and Indirect Left Recursion",
+    "topic": "Parsing",
     "explanation": "In Option B, S depends on A and B, A depends on B, and B derives only terminal 'e'. There is no cycle in the leftmost-symbol dependency graph, so Option B is completely free from both direct and indirect left recursion.",
     "why_others_are_wrong": {
       "A": "Has direct left recursion: A -> Aa.",
@@ -3389,7 +3389,7 @@
       "A"
     ],
     "subject": "Compiler Design",
-    "topic": "Context-Free Grammars - Array Declarations",
+    "topic": "Parsing",
     "explanation": "Both G1 and G2 generate 'int id [num]+ ;': in G1, D => int L; => int id[E; => int id[num][E; => int id[num][num];. In G2, D => int L; => int id E; => int id E[num]; => int id[num][num];. Thus both G1 and G2 are correct.",
     "why_others_are_wrong": {
       "B": "G2 also generates the exact same language.",
@@ -3415,8 +3415,8 @@
     "correct_answer": null,
     "accepted_min": 8.2,
     "accepted_max": 8.3,
-    "subject": "Operating Systems",
-    "topic": "CPU Scheduling - Preemptive SRTF",
+    "subject": "Operating System",
+    "topic": "CPU and I/O Scheduling",
     "explanation": "Gantt chart: P1(0-3, rem=7) -> P2(3-7, rem=2) -> P3(7-8, completes at 8) -> P2(8-10, completes at 10) -> P4(10-13, completes at 13) -> P1(13-20, completes at 20). Turnaround times (CT - AT): P1 = 20 - 0 = 20; P2 = 10 - 3 = 7; P3 = 8 - 7 = 1; P4 = 13 - 8 = 5. Average TAT = (20 + 7 + 1 + 5) / 4 = 33 / 4 = 8.25 ms.",
     "difficulty": "Easy",
     "diagram": null,
@@ -3442,8 +3442,8 @@
     "correct_answer": [
       "C"
     ],
-    "subject": "Operating Systems",
-    "topic": "Process Synchronization - Strict Alternation",
+    "subject": "Operating System",
+    "topic": "Concurrency and Synchronization",
     "explanation": "Strict alternation guarantees mutual exclusion and bounded wait (at most 1 turn), but violates the Progress requirement: if turn == 0 and Process 0 is in its remainder section (not wanting to enter CS), Process 1 is blocked from entering CS even though CS is free.",
     "why_others_are_wrong": {
       "A": "Fails the progress requirement.",
@@ -3469,8 +3469,8 @@
     "correct_answer": null,
     "accepted_min": 7.0,
     "accepted_max": 7.0,
-    "subject": "Operating Systems",
-    "topic": "Process Synchronization - Counting Semaphores",
+    "subject": "Operating System",
+    "topic": "Concurrency and Synchronization",
     "explanation": "For at least one P(S) to remain permanently blocked after all 12 V(S) operations have occurred, the total permits available (initial S + 12) must be strictly less than 20: S + 12 <= 19 => S <= 7. Thus the largest such initial value of S is 7.",
     "difficulty": "Easy",
     "diagram": null,
@@ -3491,8 +3491,8 @@
     "correct_answer": null,
     "accepted_min": 30.0,
     "accepted_max": 30.0,
-    "subject": "Operating Systems",
-    "topic": "File Systems - Buffer Cache Performance",
+    "subject": "Operating System",
+    "topic": "File Systems",
     "explanation": "Average read latency = (1 - m) * 1 + m * 10 = 1 + 9m (or 1 + 10m if hierarchical). Requiring latency < 6 ms: 1 + 9m < 6 => m < 5/9 ~= 55.6% (or 1 + 10m < 6 => m < 50%). At 20 MB, m = 60% (latency >= 6.4 ms); at 30 MB, m = 40% (latency = 4.6 ms or 5.0 ms < 6 ms). Thus the smallest cache size is 30 MB.",
     "difficulty": "Easy",
     "diagram": "Line plot of Miss rate (%) vs Cache size (MB) from 10 MB to 80 MB (source page 41)",
@@ -3519,7 +3519,7 @@
       "C"
     ],
     "subject": "Databases",
-    "topic": "Transactions and Concurrency Control - Recoverability, Cascadelessness, and Strictness",
+    "topic": "Transactions and Concurrency Control",
     "explanation": "Neither T1 nor T2 reads any uncommitted value written by the other (all reads happen before the other transaction writes X, and neither writes Y). Therefore S has no dirty reads and does NOT have a cascading abort (Option C is true; it is cascadeless and recoverable). However, S is NOT strict because T2 overwrites X (w2(X)) after T1 wrote X (w1(X)) and before T1 aborted (a1).",
     "why_others_are_wrong": {
       "A": "S is recoverable (no dirty reads and both transactions abort).",
@@ -3546,7 +3546,7 @@
     "accepted_min": 2.0,
     "accepted_max": 2.0,
     "subject": "Databases",
-    "topic": "SQL - WITH Clause, GROUP BY, and Aggregates",
+    "topic": "SQL",
     "explanation": "District totals in 'total': Ajmer = 20, Bikaner = 40, Churu = 30, Dungargarh = 10. Average in 'total_avg' = (20 + 40 + 30 + 10) / 4 = 25. Districts with capacity >= 25 are Bikaner (40) and Churu (30). Thus 2 tuples are returned.",
     "difficulty": "Easy",
     "diagram": "Table water_schemes(scheme_no, district_name, capacity) with 7 rows (source page 42)",
@@ -3568,7 +3568,7 @@
     "accepted_min": 200.0,
     "accepted_max": 200.0,
     "subject": "Computer Networks",
-    "topic": "Data Link Layer - CSMA/CD Minimum Frame Size",
+    "topic": "Data Link Layer: MAC and Ethernet",
     "explanation": "In CSMA/CD, transmission time >= 2 * propagation delay: L / B >= 2 * T_p => L >= 2 * (40 * 10^(-6) s) * (20 * 10^6 bits/s) = 1600 bits = 1600 / 8 = 200 bytes.",
     "difficulty": "Easy",
     "diagram": null,
@@ -3595,7 +3595,7 @@
       "B"
     ],
     "subject": "Computer Networks",
-    "topic": "Data Link Layer - IEEE 802.11 Wireless LAN (CSMA/CA)",
+    "topic": "Data Link Layer: MAC and Ethernet",
     "explanation": "I is true (e.g., channels 1, 6, and 11 in 2.4 GHz Wi-Fi are non-overlapping). II is false: RTS-CTS is used for collision AVOIDANCE (mitigating the hidden terminal problem), not collision detection. III is true: IEEE 802.11 requires positive link-layer ACKs for unicast frames. Thus I and III only.",
     "why_others_are_wrong": {
       "A": "Statement II is false (RTS-CTS is for collision avoidance, not detection).",
@@ -3622,7 +3622,7 @@
     "accepted_min": 4.0,
     "accepted_max": 4.0,
     "subject": "Computer Networks",
-    "topic": "Data Link Layer - Selective Repeat ARQ Window Size",
+    "topic": "Data Link Layer: Error Detection and Flow Control",
     "explanation": "Frame size = 1 KB = 1024 * 8 = 8192 bits (or 8000 bits). T_t = 8192 / 128000 = 0.064 s = 64 ms (or 62.5 ms). Round-trip time = 2 * 150 = 300 ms. For 100% utilization, sender window W_s >= 1 + 2 * T_p / T_t = 1 + 300 / 64 = 5.6875 => W_s >= 6. In Selective Repeat, sequence space must be >= 2 * W_s = 12. Minimum sequence number bits = ceil(log_2(12)) = 4 bits.",
     "difficulty": "Medium",
     "diagram": null,
