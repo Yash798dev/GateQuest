@@ -1,0 +1,344 @@
+# GATE 2026, paper CS-1 (session 3) - Computer Science Q51-60.
+
+=== 2026 | CS-1 | 3 | CS-1 | 51
+status: verified
+derived: C
+@@ concept | Concept: closure properties and what regularity of an intersection tells you
+Regular languages are closed under union, intersection and complement, and **every regular language is context-free**. But the converse direction is weak: knowing that $L_1 \cap L_2$ is regular says almost nothing about $L_1$ when $L_2$ is small. In particular $L_2 = \varnothing$ is regular and gives $L_1 \cap L_2 = \varnothing$ (regular) **whatever $L_1$ is**.
+@@ understanding | Understanding the question
+$L_1, L_2$ are languages over a finite alphabet. We are told only that $L_1 \cap L_2$ and $L_2$ are regular. Which statements follow in **every** such situation ("always true")?
+@@ solution | Step-by-step solution
+1. To show a statement is *not* always true, one counter-example is enough. Use the extreme case $L_2 = \varnothing$. Then $L_2$ is regular and $L_1 \cap L_2 = \varnothing$ is regular, for any $L_1$ at all.
+2. **(A) $L_1$ regular?** Take $L_1 = \{a^n b^n : n \ge 0\}$ (not regular) with $L_2 = \varnothing$: both hypotheses hold but $L_1$ is not regular. Not always true.
+3. **(B) $L_1 \cup L_2$ regular?** With $L_2 = \varnothing$ we get $L_1 \cup L_2 = L_1 = \{a^nb^n\}$, not regular. Not always true.
+4. **(C) $L_2$ context-free?** $L_2$ is regular by hypothesis, and every regular language is context-free (a DFA is a special PDA that ignores its stack, or a right-linear grammar is a CFG). **Always true.**
+5. **(D) $L_1$ context-free?** Take $L_1 = \{a^nb^nc^n : n \ge 0\}$, which is not context-free, and $L_2 = \varnothing$. Both hypotheses hold but $L_1$ is not context-free. Not always true.
+
+| Statement | Counter-example ($L_2 = \varnothing$) | Always true? |
+|---|---|---|
+| A | $L_1 = \{a^nb^n\}$ | no |
+| B | $L_1 = \{a^nb^n\}$ | no |
+| C | none: regular $\subseteq$ CFL | **yes** |
+| D | $L_1 = \{a^nb^nc^n\}$ | no |
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+Not forced. With $L_2 = \varnothing$ the intersection is empty (regular) while $L_1$ can be the non-regular language $\{a^nb^n\}$.
+@@ option B | incorrect
+Not forced. With $L_2 = \varnothing$, $L_1 \cup L_2 = L_1$, which can be the non-regular $\{a^nb^n\}$.
+@@ option C | correct
+$L_2$ is regular by hypothesis and every regular language is context-free, so this holds in every case.
+@@ option D | incorrect
+Not forced. With $L_2 = \varnothing$, $L_1$ can be $\{a^nb^nc^n\}$, which is not even context-free.
+@@ mistakes | Common mistakes
+- Reading "$L_1 \cap L_2$ regular" as if it constrained $L_1$ itself. A tiny $L_2$ makes the intersection trivially small.
+@@ takeaways | GATE takeaway
+For "always true" questions, test the degenerate cases $L_2 = \varnothing$ and $L_2 = \Sigma^*$ first. Regular $\subset$ CFL $\subset$ CSL: a regular language is automatically context-free.
+@@ related | Related ideas
+Closure: regular languages are closed under $\cup, \cap, \bar{\ }, \cdot, *$, reversal. CFLs are closed under $\cup, \cdot, *$ but not under $\cap$ or complement; the intersection of a CFL with a regular language is a CFL.
+
+=== 2026 | CS-1 | 3 | CS-1 | 52
+status: review
+derived: B,D
+note: The grammar text is garbled in the dataset ("bB abaa"). It is read here as the production A -> bBabaa. Under that reading the key (B, D) is reproduced exactly, but the original paper should be checked for the exact right-hand side.
+@@ concept | Concept: counting terminals in a context-free grammar
+Instead of listing strings, compute an **invariant** for every non-terminal: how the number of $a$'s and $b$'s are related in everything it can generate. Then combine the invariants through the productions of $S$.
+@@ understanding | Understanding the question
+Grammar $G$ (as read): $S \to abaABAbba$, $A \to aaBBAb \mid bBabaa$, $B \to aBb \mid ab$. $n_1(s)$ = number of $a$'s and $n_2(s)$ = number of $b$'s in $s \in L(G)$. Which of the four statements hold?
+@@ solution | Step-by-step solution
+1. **Non-terminal $B$.** $B \to aBb \mid ab$ generates exactly $a^k b^k$ for $k \ge 1$. So every $B$ contributes equally many $a$'s and $b$'s. Write $\beta_B \ge 1$ for the number of $a$'s of a $B$ (equal to its number of $b$'s).
+2. **Non-terminal $A$.** The recursion bottoms out only with the production $A \to bBabaa$.
+   - Base case $A \to bBabaa$: the letters outside $B$ are $b, a, b, a, a$, so $a$'s $= 3 + k$ and $b$'s $= 2 + k$. Difference $n_1 - n_2 = +1$.
+   - Recursive case $A \to aaBBAb$: the new letters outside the two $B$'s and the inner $A$ are $a, a$ and $b$, so the difference grows by $2 - 1 = +1$ per level.
+   - A derivation using the recursive rule $m$ times then the base rule gives $n_1 - n_2 = m + 1 \ge 1$.
+3. **Whole string.** $S \to abaABAbba$ contributes the letters $a,b,a,b,b,a$ (3 $a$'s and 3 $b$'s) plus one $B$ (balanced) plus two $A$'s. So
+   $$n_1 - n_2 = 0 + 0 + (m_1 + 1) + (m_2 + 1) \ge 2.$$
+   Hence $n_1 > n_2$ for **every** string. Statement **(B)** $n_1 \ge n_2$ is true, and statement **(A)** $n_1 < n_2$ is false.
+4. **Upper bound on $n_1$.** For an $A$ derived with $m$ recursive steps, $a$'s $= 3 + 2m + \Sigma$ and $b$'s $= 2 + m + \Sigma$, where $\Sigma$ is the total number of $a$'s inside its $B$'s and $\Sigma \ge 1 + 2m$ (one $B$ in the base, two more per level). Therefore
+   $$2 \cdot b - a = 4 + 2m + 2\Sigma - 3 - 2m - \Sigma = 1 + \Sigma > 0.$$
+   For the whole string, the fixed part gives $2\cdot 3 - 3 = 3 > 0$, the $B$ gives $+\beta_B > 0$, and the two $A$'s each give a positive amount. So $2 n_2 - n_1 > 0$ always, i.e. $n_1 < 2n_2$. Statement **(D)** $n_1 \le 2n_2$ is true and **(C)** $n_1 > 2 n_2$ is false.
+
+| Statement | Verdict | Reason |
+|---|---|---|
+| A: some $s$ with $n_1 < n_2$ | false | $n_1 - n_2 \ge 2$ always |
+| B: all $s$: $n_1 \ge n_2$ | **true** | same |
+| C: some $s$ with $n_1 > 2n_2$ | false | $2n_2 - n_1 \ge 1 + \dots > 0$ |
+| D: all $s$: $n_1 \le 2n_2$ | **true** | same |
+@@ final | Final answer
+**Options B and D.**
+@@ option A | incorrect
+It needs a string with fewer $a$'s than $b$'s, but each $A$ adds a surplus of at least one $a$ and nothing in $S$ gives a surplus of $b$'s; $n_1 - n_2 \ge 2$ for every string of $L(G)$.
+@@ option B | correct
+$n_1 - n_2 = (m_1 + 1) + (m_2 + 1) \ge 2 > 0$ for every derivation, so $n_1 \ge n_2$ always.
+@@ option C | incorrect
+It asks for more than twice as many $a$'s as $b$'s. The bound $2n_2 - n_1 \ge 3 + \beta_B + \dots > 0$ shows that $n_1$ always stays below $2 n_2$, so no such string exists.
+@@ option D | correct
+Since $2 n_2 - n_1 > 0$ for all derivations (the fixed part of $S$, the $B$'s and the $A$'s all contribute positive amounts), $n_1 \le 2n_2$ holds for every string.
+@@ mistakes | Common mistakes
+- Trying to enumerate strings instead of finding an invariant per non-terminal.
+- Forgetting that $A$ can recurse: the difference is $m+1$, not just $1$.
+@@ takeaways | GATE takeaway
+For counting questions on grammars, compute for each non-terminal the pair (count of $a$, count of $b$) as a linear relation, and combine them through the productions.
+
+=== 2026 | CS-1 | 3 | CS-1 | 53
+status: review
+derived: A,B,D
+note: The comparison table of SDD1 and SDD2 (grammars G1 and G2 with their semantic rules) is in the original paper (page 41) and is not available in the dataset. The key (A, B, D) is followed. The explanation gives the method for deciding each statement and the reason C fails, but the individual rules could not be re-checked.
+@@ concept | Concept: attribute grammars (S-attributed and L-attributed definitions)
+In a syntax-directed definition (SDD) every grammar symbol has **attributes**:
+- **Synthesized** attribute: the value at a node is computed from the attributes of its **children** (and itself).
+- **Inherited** attribute: the value at a node is computed from its **parent and siblings**.
+
+| Class | Definition |
+|---|---|
+| **S-attributed** | uses **only synthesized** attributes (so it is evaluated bottom-up during LR parsing) |
+| **L-attributed** | every inherited attribute of a symbol on the right side depends only on the parent's inherited attributes and on symbols **to its left** (so it can be evaluated in one left-to-right pass) |
+
+Every S-attributed SDD is also L-attributed, because it has no inherited attributes at all.
+@@ understanding | Understanding the question
+SDD1 on grammar G1 and SDD2 on grammar G2 describe type declarations such as `int a, b, c;` using `put()` to record each identifier's type in the symbol table. $P = L(G_1)$ and $Q = L(G_2)$. Which statements about these two definitions are true?
+@@ solution | Step-by-step solution
+1. **The languages (A).** Both grammars generate the same kind of declaration, a type followed by a list of identifiers, so $P = Q$. The key marks this as true.
+2. **SDD2 (B).** The key says SDD2 is S-attributed with synthesized attributes only. To check this from the table, list every attribute and confirm that each rule computes a head attribute from body attributes only; if no inherited attribute appears, the SDD is S-attributed (and so also L-attributed) and can be evaluated during bottom-up parsing.
+3. **SDD1 (C).** The key marks "SDD1 is L-attributed and contains **only** inherited attributes" as false. To refute "only inherited", it is enough that SDD1 has at least one synthesized attribute (for example the attribute of the start symbol or of a list non-terminal). The word *only* is what breaks the statement: L-attributed definitions are allowed to mix both kinds of attribute.
+4. **Symbol table (D).** Both definitions call `put(id, type)` once for every identifier, so after parsing a declaration both fill the symbol table with the same entries. The key marks this as true.
+
+| Statement | Verdict (per key) |
+|---|---|
+| A: $P = Q$ | true |
+| B: SDD2 S-attributed, synthesized only | true |
+| C: SDD1 L-attributed with **only** inherited attributes | false |
+| D: same symbol-table entries | true |
+@@ final | Final answer
+**Options A, B and D** (as per the official key; see the review note).
+@@ option A | correct
+Both G1 and G2 generate declarations of the form type followed by an identifier list, so they define the same language.
+@@ option B | correct
+SDD2 uses only synthesized attributes, so it is S-attributed (and therefore also L-attributed) and can be evaluated during bottom-up parsing.
+@@ option C | incorrect
+According to the key the statement is false because of the word "only": an L-attributed definition may mix inherited and synthesized attributes, and SDD1 is not built from inherited attributes alone.
+@@ option D | correct
+Each definition calls `put()` once for every identifier with the declared type, so the same (identifier, type) entries end up in the symbol table.
+@@ mistakes | Common mistakes
+- Assuming that an L-attributed SDD can only have inherited attributes. L-attributed definitions may use both kinds; only the dependency order is restricted.
+- Forgetting that S-attributed is a special case of L-attributed.
+@@ takeaways | GATE takeaway
+S-attributed: synthesized only, bottom-up. L-attributed: inherited attributes depend only on the parent and left siblings, so one left-to-right depth-first pass suffices.
+
+=== 2026 | CS-1 | 3 | CS-1 | 54
+status: verified
+derived: B,C
+@@ concept | Concept: the memory-access path: TLB, page table, cache
+A virtual address is translated first by the **TLB**. On a TLB miss the **page table** is consulted. A **page-table miss** means the page is not in main memory (a page fault): the OS must bring it in. Only then can the **physical address** be sent to the cache. The cache is indexed by physical addresses, and (by the problem's assumption) when a page is evicted its cache blocks are invalidated.
+@@ understanding | Understanding the question
+For one memory reference, which sequences of the three events (TLB, page table, cache) can **never** occur?
+@@ solution | Step-by-step solution
+1. **Sequence (A): TLB miss, page table hit, cache hit.** The translation is not in the TLB but the page is in memory, and its block may be in the cache from an earlier access. This happens routinely. **Possible.**
+2. **Sequence (B): TLB hit, page table miss, cache hit.** A TLB hit means a valid translation exists, so the page is in memory. A page-table miss means the page is *not* in memory. These two contradict each other (the TLB never holds a translation for a page that is not resident). **Never happens.** (The cache hit adds nothing.)
+3. **Sequence (C): TLB miss, page table miss, cache hit.** The page was not in memory, so it has to be loaded now. Any earlier cache blocks of this page were invalidated when the page was evicted, and the page has only just been brought in, so none of its blocks can be in the cache yet. A cache hit is impossible. **Never happens.**
+4. **Sequence (D): TLB miss, page table miss, cache miss.** A page fault followed by a cache miss on the first access to the freshly loaded page. This is the normal slow case. **Possible.**
+
+| Sequence | Possible? | Why |
+|---|---|---|
+| A | yes | page resident, block cached |
+| B | **no** | TLB hit implies page resident |
+| C | **no** | page just loaded, cache blocks invalid |
+| D | yes | page fault then cold cache miss |
+@@ final | Final answer
+**Options B and C.**
+@@ option A | incorrect
+This is an ordinary case: the page is resident (page table hit) but its translation is not cached in the TLB, and the data block is still in the cache. It can happen.
+@@ option B | correct
+A TLB hit means the page is resident, which contradicts a page-table miss (page not in memory). The sequence is self-contradictory.
+@@ option C | correct
+After a page-table miss the page is newly loaded and the invalidation assumption means that none of its blocks can be in the cache, so a cache hit is impossible.
+@@ option D | incorrect
+A page fault is followed by a cold-cache miss on the freshly loaded page. This is the typical worst case and does happen.
+@@ mistakes | Common mistakes
+- Forgetting the invalidation assumption, which is what rules out the cache hit in option C.
+@@ takeaways | GATE takeaway
+Check consistency of the events: TLB hit $\Rightarrow$ page resident $\Rightarrow$ no page fault. Page fault $\Rightarrow$ page newly loaded $\Rightarrow$ cache miss (under the invalidation rule).
+
+=== 2026 | CS-1 | 3 | CS-1 | 55
+status: verified
+derived: B,C
+@@ concept | Concept: 2-colourable = bipartite
+A graph is **2-colourable** exactly when it is **bipartite**, which holds exactly when it contains **no odd-length cycle**. The test is done with BFS or DFS: colour the start vertex 0, give every neighbour the opposite colour, and report failure if an edge joins two vertices of the same colour.
+@@ understanding | Understanding the question
+Decide which of four statements about 2-colourable graphs are true, including the running time of the best test with adjacency lists.
+@@ solution | Step-by-step solution
+1. **(A) May contain an odd cycle?** On an odd cycle of length $2k + 1$ the colours must alternate, but after going around the cycle the first and last vertex would get the same colour and be adjacent. So a 2-colourable graph has **no** odd cycle. False.
+2. **(B) May contain an even cycle?** Yes: the 4-cycle $C_4$ is 2-colourable (colour alternately 0, 1, 0, 1). True.
+3. **(C) $\Theta(|V| + |E|)$ with adjacency lists?** BFS visits each vertex once and scans each adjacency list once (total length $2|E|$), so the test takes $O(|V| + |E|)$. Every vertex and edge must be examined at least once to be sure of the answer, so the bound is tight, $\Theta(|V| + |E|)$. True.
+4. **(D) $\Theta(|E| \log |V|)$?** The linear-time algorithm shows the optimal time is not as large as $|E| \log |V|$ in general (for example, on dense or sparse graphs it is strictly faster). False.
+
+| Statement | Verdict |
+|---|---|
+| A | false (bipartite $\Rightarrow$ no odd cycle) |
+| B | **true** ($C_4$) |
+| C | **true** (BFS/DFS) |
+| D | false (linear time is achievable) |
+@@ final | Final answer
+**Options B and C.**
+@@ option A | incorrect
+An odd cycle cannot be properly 2-coloured: colours alternate along the cycle, so the two ends of the last edge get the same colour. Hence a 2-colourable graph has no odd cycle.
+@@ option B | correct
+Even cycles such as $C_4$ or $C_6$ alternate colours consistently, so 2-colourable graphs may contain them.
+@@ option C | correct
+BFS/DFS with colour alternation visits each vertex and each adjacency-list entry once, giving $\Theta(|V| + |E|)$, which is also a lower bound since every edge has to be inspected.
+@@ option D | incorrect
+Because a linear-time algorithm exists, $\Theta(|E|\log|V|)$ is not the optimal running time (there is no sorting or priority queue needed).
+@@ mistakes | Common mistakes
+- Mixing up "bipartite" with "no cycles": even cycles are allowed.
+@@ takeaways | GATE takeaway
+Bipartite $\Leftrightarrow$ 2-colourable $\Leftrightarrow$ no odd cycle; test in $\Theta(V+E)$ by BFS.
+
+=== 2026 | CS-1 | 3 | CS-1 | 56
+status: verified
+derived: A,B,C
+@@ concept | Concept: CIDR blocks and alignment
+A CIDR block with prefix length $/p$ holds $2^{32 - p}$ addresses. Its **network address** must be a multiple of the block size (the host bits must be all 0). Also, the block must lie **inside** the ISP's block.
+@@ understanding | Understanding the question
+An ISP owns $202.16.0.0/15$ and gives a client 6000 addresses. Which of the four listed blocks can be assigned?
+@@ solution | Step-by-step solution
+1. **Size needed.** $6000 \le 2^{13} = 8192$ and $6000 > 2^{12} = 4096$, so the block must hold $2^{13}$ addresses: prefix $/(32 - 13) = /19$. All four options are $/19$, so the size is right.
+2. **ISP range.** $/15$ means the first 15 bits are fixed. In the second octet that is the top 7 bits: $16 = 0001\,0000_2$, so the second octet is 16 or 17. The ISP range is $202.16.0.0$ to $202.17.255.255$.
+3. **Alignment of a /19.** A /19 has 13 host bits: the lowest 8 bits of the last octet plus the lowest 5 bits of the third octet. So the third octet of a valid /19 network address must be a **multiple of 32** (0, 32, 64, 96, 128, 160, 192, 224).
+4. Check each option:
+
+| Option | Second octet | Third octet | Inside the ISP block? | Third octet multiple of 32? | Valid? |
+|---|---|---|---|---|---|
+| A: 202.16.0.0/19 | 16 | 0 | yes | yes | **yes** |
+| B: 202.17.64.0/19 | 17 | 64 | yes | yes | **yes** |
+| C: 202.16.32.0/19 | 16 | 32 | yes | yes | **yes** |
+| D: 202.17.24.0/19 | 17 | 24 | yes | no ($24 = 3 \times 8$) | **no** |
+@@ final | Final answer
+**Options A, B and C.**
+@@ option A | correct
+$202.16.0.0/19$ is 32-aligned (third octet 0) and lies in the ISP's block, so it can be assigned; it holds 8192 addresses, enough for 6000.
+@@ option B | correct
+$202.17.64.0/19$ has third octet 64 (a multiple of 32) and the second octet 17 is inside the ISP's /15, so it is a valid block.
+@@ option C | correct
+$202.16.32.0/19$ has third octet 32 (a multiple of 32) and lies in the ISP's block, so it is a valid block.
+@@ option D | incorrect
+$202.17.24.0/19$ is not a valid network: the third octet 24 is not a multiple of 32, so the host bits are not all 0. (The block would really start at $202.17.0.0$.)
+@@ mistakes | Common mistakes
+- Rounding 6000 to 4096 (too small) or to 8000, instead of to the next power of two, 8192.
+- Ignoring alignment: a network address must be a multiple of the block size.
+@@ takeaways | GATE takeaway
+Number of addresses needed $\to$ next power of two $\to$ prefix length $\to$ check that the network address has all host bits zero and lies in the parent block.
+
+=== 2026 | CS-1 | 3 | CS-1 | 57
+status: verified
+derived: 34
+@@ concept | Concept: counting matchings in a path
+A **matching** is a set of edges, no two sharing a vertex. The empty set counts as a matching. Let $m_n$ be the number of matchings in a path with $n$ vertices.
+@@ understanding | Understanding the question
+Count all matchings (of every size, including the empty one) in the path $P_8$ on 8 vertices.
+@@ solution | Step-by-step solution
+1. **Recurrence.** Look at the last vertex $v_n$.
+   - If $v_n$ is not matched, the edges used form a matching of the path on the first $n-1$ vertices: $m_{n-1}$ ways.
+   - If $v_n$ is matched, it must use the edge $v_{n-1}v_n$, and then the first $n - 2$ vertices form a matching: $m_{n-2}$ ways.
+   So $m_n = m_{n-1} + m_{n-2}$ (Fibonacci).
+2. **Base values.** $m_1 = 1$ (no edges, only the empty matching), $m_2 = 2$ (empty, or the single edge).
+3. **Compute:**
+
+| $n$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| $m_n$ | 1 | 2 | 3 | 5 | 8 | 13 | 21 | **34** |
+
+4. **Check by size** for $P_8$ (7 edges): matchings of size $k$ number $\binom{8-k}{k}$: $1 + 7 + 15 + 10 + 1 = 34$.
+@@ final | Final answer
+**34**
+@@ mistakes | Common mistakes
+- Leaving out the empty matching (this gives 33).
+- Counting only perfect or maximum matchings.
+@@ takeaways | GATE takeaway
+Matchings in a path $P_n$ follow Fibonacci: $m_n = F_{n+1}$ ($F_1 = F_2 = 1$).
+
+=== 2026 | CS-1 | 3 | CS-1 | 58
+status: verified
+derived: 4.25
+@@ concept | Concept: expected value of a discrete random variable
+$E[X] = \sum_x x \cdot \Pr(X = x)$. First check that the probabilities add up to 1.
+@@ understanding | Understanding the question
+$X \in \{1, \dots, 8\}$ with probability $1/6$ for $x \in \{1, 2, 5, 7\}$ and $1/12$ for $x \in \{3, 4, 6, 8\}$. Find $E[X]$ to two decimal places.
+@@ solution | Step-by-step solution
+1. **Check:** $4 \cdot \tfrac16 + 4 \cdot \tfrac1{12} = \tfrac46 + \tfrac4{12} = \tfrac23 + \tfrac13 = 1$. ✔
+2. Group by probability:
+   $$E[X] = \tfrac16(1 + 2 + 5 + 7) + \tfrac1{12}(3 + 4 + 6 + 8) = \tfrac{15}{6} + \tfrac{21}{12}.$$
+3. $\tfrac{15}{6} = 2.5$ and $\tfrac{21}{12} = 1.75$, so $E[X] = 2.5 + 1.75 = 4.25$.
+
+| $x$ | $\Pr$ | $x \cdot \Pr$ |
+|---|---|---|
+| 1, 2, 5, 7 | $1/6$ each | $15/6 = 2.5$ |
+| 3, 4, 6, 8 | $1/12$ each | $21/12 = 1.75$ |
+| total | 1 | **4.25** |
+@@ final | Final answer
+**4.25**
+@@ mistakes | Common mistakes
+- Using $1/8$ for every value (that gives 4.5).
+@@ takeaways | GATE takeaway
+Group equal probabilities and factor them out; always verify that the probabilities sum to 1.
+
+=== 2026 | CS-1 | 3 | CS-1 | 59
+status: verified
+derived: 77.3
+@@ concept | Concept: disk access time
+For a random sector the access time is
+$$T = \text{seek} + \text{rotational latency} + \text{transfer}.$$
+With no other information, the **average rotational latency** is half a rotation, and the **transfer time of one sector** is (time of one rotation) / (sectors per track).
+@@ understanding | Understanding the question
+15000 rpm, track-to-track move 1 ms, 400 sectors per track, 1024 bytes per sector. The head starts on track 0, then 10 random sectors are transferred on track 5, then on track 12, then on track 7. Find the total time in ms, to one decimal place.
+@@ solution | Step-by-step solution
+1. **Rotation time:** $60{,}000\ \text{ms} / 15000 = 4$ ms per rotation.
+2. **Average rotational latency:** $4/2 = 2$ ms for each random sector.
+3. **Transfer of one sector:** $4\ \text{ms} / 400 = 0.01$ ms.
+4. **Time per random sector:** $2 + 0.01 = 2.01$ ms. For $3 \times 10 = 30$ sectors: $30 \times 2.01 = 60.3$ ms.
+5. **Seek time (head movement):** tracks $0 \to 5 \to 12 \to 7$, i.e. $5 + 7 + 5 = 17$ tracks at 1 ms each $= 17$ ms.
+6. **Total:** $17 + 60.3 = 77.3$ ms.
+
+| Component | Calculation | Time (ms) |
+|---|---|---|
+| Seeks | $5 + 7 + 5$ tracks $\times$ 1 ms | 17 |
+| Rotational latency | $30 \times 2$ | 60 |
+| Transfer | $30 \times 0.01$ | 0.3 |
+| **Total** | | **77.3** |
+@@ final | Final answer
+**77.3 ms**
+@@ mistakes | Common mistakes
+- Forgetting to add rotational latency for **each** sector (the sectors are at random positions).
+- Counting the seek from track 0 to 5 only once and missing the return to track 7.
+@@ takeaways | GATE takeaway
+For random sectors use average latency $=\tfrac12$ rotation; transfer time per sector $=$ rotation time / sectors per track. Seeks add up along the visited track sequence.
+
+=== 2026 | CS-1 | 3 | CS-1 | 60
+status: verified
+derived: 95
+@@ concept | Concept: structural hazards from a multi-cycle EX stage
+The clock cycle is 1 ns. An instruction whose EX stage takes $t$ ns occupies EX for $\lceil t / 1\ \text{ns}\rceil$ cycles. EX is a single unit, so while it is busy the following instructions cannot enter it: each extra cycle is a **stall** (structural hazard). The number of stall cycles caused by one instruction is
+$$\lceil t \rceil - 1.$$
+@@ understanding | Understanding the question
+Instruction mix and EX times (from the original table, reproduced in the dataset text): LOAD 1.8 ns (15), IMUL 1.5 (10), IDIV 2.5 (5), FADD 1.7 (10), FSUB 1.7 (5), FMUL 2.8 (15), FDIV 3.2 (5), others $\le 1$ ns (35). Find the total number of stall cycles due to structural hazards in EX.
+@@ solution | Step-by-step solution
+
+| Instruction | EX time | Cycles $\lceil t \rceil$ | Stalls each | Count | Stalls |
+|---|---|---|---|---|---|
+| LOAD | 1.8 | 2 | 1 | 15 | 15 |
+| IMUL | 1.5 | 2 | 1 | 10 | 10 |
+| IDIV | 2.5 | 3 | 2 | 5 | 10 |
+| FADD | 1.7 | 2 | 1 | 10 | 10 |
+| FSUB | 1.7 | 2 | 1 | 5 | 5 |
+| FMUL | 2.8 | 3 | 2 | 15 | 30 |
+| FDIV | 3.2 | 4 | 3 | 5 | 15 |
+| others | $\le 1$ | 1 | 0 | 35 | 0 |
+| **Total** | | | | 100 | **95** |
+
+Sum: $15 + 10 + 10 + 10 + 5 + 30 + 15 + 0 = 95$.
+@@ final | Final answer
+**95**
+@@ mistakes | Common mistakes
+- Using $\lceil t \rceil$ instead of $\lceil t \rceil - 1$: the first cycle is the normal EX cycle and is not a stall.
+- Rounding 1.8 down to 1 (EX time is always rounded **up** to whole clock cycles).
+@@ takeaways | GATE takeaway
+Stalls per instruction $=\lceil t_{EX}/T_{clk} \rceil - 1$. Multiply by the instruction counts and sum.

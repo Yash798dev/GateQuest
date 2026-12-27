@@ -1,0 +1,399 @@
+# GATE 2026, paper CS-2 (session 4) - Computer Science Q21-30.
+
+=== 2026 | CS-2 | 4 | CS-2 | 21
+status: verified
+derived: B
+@@ concept | Concept: end-to-end throughput and the bottleneck link
+A path made of several links in series can carry data only as fast as its **slowest link** (the **bottleneck**). When processing and propagation delays are negligible and the file is sent as a continuous stream (pipelined through the links), the transfer time is
+$$T = \frac{\text{file size in bits}}{\text{bottleneck bandwidth}}.$$
+Remember that bandwidth is in **bits** per second while file sizes are often given in **bytes** (1 byte = 8 bits).
+@@ understanding | Understanding the question
+A file of 4 million bytes goes over three links of 2 Mbps, 500 kbps and 1 Mbps. Find the transfer time in seconds. With $1\text{M} = 10^6$ and $1\text{k} = 10^3$.
+@@ solution | Step-by-step solution
+1. File size in bits: $4 \times 10^6 \text{ bytes} \times 8 = 32 \times 10^6$ bits.
+2. Link rates in bits per second: $2 \times 10^6$, $500 \times 10^3 = 5 \times 10^5$ and $1 \times 10^6$.
+3. The bottleneck is the smallest rate: $5 \times 10^5$ bps (the 500 kbps link).
+4. Time $= \dfrac{32 \times 10^6}{5 \times 10^5} = 64$ seconds.
+
+| Link | Rate | Time if it were alone |
+|---|---|---|
+| 1 | 2 Mbps | 16 s |
+| 2 | 500 kbps | **64 s** (bottleneck) |
+| 3 | 1 Mbps | 32 s |
+
+The data flows through the faster links at the bottleneck's pace, so the total time is the bottleneck time, 64 s.
+@@ final | Final answer
+**Option B - 64 seconds.**
+@@ option A | incorrect
+731 s does not correspond to the problem: the slowest possible rate gives 64 s, and even a full store-and-forward of the whole file at each link in turn would give only $16 + 64 + 32 = 112$ s. No consistent calculation gives 731.
+@@ option B | correct
+$32 \times 10^6 \text{ bits} / (5 \times 10^5 \text{ bits/s}) = 64$ s, using the 500 kbps bottleneck.
+@@ option C | incorrect
+8 s is what you get by forgetting to convert bytes to bits: $4 \times 10^6 / (5 \times 10^5) = 8$. The unit conversion by a factor of 8 is the whole point of the question.
+@@ option D | incorrect
+16 s is the time for the **fastest** link (2 Mbps): $32 \times 10^6 / (2 \times 10^6) = 16$. Data cannot move faster than the slowest link, so the fastest link's time is not the answer.
+@@ mistakes | Common mistakes
+- Using bytes instead of bits.
+- Summing the times of all three links (that applies only to store-and-forward of the entire file at each hop, not to streaming).
+@@ takeaways | GATE takeaway
+Throughput of a path = minimum link bandwidth. Time = size (bits) / bottleneck bandwidth, when delays are negligible. Convert bytes to bits first.
+
+=== 2026 | CS-2 | 4 | CS-2 | 22
+status: verified
+derived: C
+@@ concept | Concept: why DHCP uses broadcast
+When a host boots it has **no IP address** and does not know where a DHCP server is. **DHCP** (Dynamic Host Configuration Protocol, UDP ports 67/68) therefore starts with **broadcast** messages:
+
+| Step | Message | Sent as |
+|---|---|---|
+| 1 | DHCP Discover | broadcast (source 0.0.0.0, destination 255.255.255.255) |
+| 2 | DHCP Offer | broadcast or unicast |
+| 3 | DHCP Request | broadcast (so that all servers learn which offer was accepted) |
+| 4 | DHCP Ack | broadcast or unicast |
+
+SMTP, FTP and HTTP all run over **TCP**, which is a connection-oriented, point-to-point protocol: it cannot be broadcast.
+@@ understanding | Understanding the question
+Which of the four application-layer protocols may need to send some of its messages as broadcasts?
+@@ solution | Step-by-step solution
+1. A protocol can broadcast only if it runs over a connectionless transport (UDP) and its design requires reaching unknown hosts.
+2. SMTP (port 25), FTP (21/20) and HTTP (80) each use a TCP connection between two known endpoints identified by IP addresses, so no broadcast is ever used.
+3. DHCP clients start without an IP address and without knowledge of the server, so the Discover (and often Request) messages **must be broadcast** on the local network.
+4. Hence the answer is DHCP.
+@@ final | Final answer
+**Option C - DHCP.**
+@@ option A | incorrect
+SMTP delivers mail over a TCP connection from one mail server to another (or from a client to a server). Both ends are known by name or IP address, so it never broadcasts.
+@@ option B | incorrect
+FTP uses two TCP connections (control and data) between a client and a server that the user specifies. TCP is point-to-point, so FTP never needs a broadcast.
+@@ option C | correct
+A host that has just booted has no IP address and does not know the DHCP server's address, so DHCP Discover is sent to the broadcast address 255.255.255.255 on UDP port 67.
+@@ option D | incorrect
+HTTP runs over a TCP connection to a known server address (found by DNS). There is no broadcast in HTTP.
+@@ mistakes | Common mistakes
+- Thinking ARP is an application protocol. ARP also uses broadcast, but it is a link-layer helper and not among the options.
+@@ takeaways | GATE takeaway
+Protocols that must bootstrap without addresses (DHCP, ARP) use broadcast; TCP-based protocols (HTTP, SMTP, FTP) never do.
+@@ related | Related ideas
+A DHCP relay agent forwards the broadcast Discover to a DHCP server on another subnet as a unicast.
+
+=== 2026 | CS-2 | 4 | CS-2 | 23
+status: verified
+derived: B
+@@ concept | Concept: preemptive versus non-preemptive scheduling
+- **Non-preemptive:** once the CPU is given to a process, it keeps it until it finishes or blocks.
+- **Preemptive:** the OS can take the CPU away from a running process (on a timer tick or when a more urgent process arrives).
+
+| Algorithm | Can be preemptive? |
+|---|---|
+| FCFS | **No**, it is non-preemptive by definition |
+| SJF | non-preemptive; its preemptive form is SRTF |
+| SRTF | preemptive (always) |
+| Round Robin | preemptive (time quantum) |
+| Priority | **both** variants exist |
+@@ understanding | Understanding the question
+Which of the four algorithms has no preemptive version at all?
+@@ solution | Step-by-step solution
+1. **SRTF** is the preemptive version of SJF: a newly arrived shorter job preempts the current one. So it is preemptive.
+2. **Round Robin** gives each process a fixed time quantum and then preempts it, so it is preemptive.
+3. **Priority scheduling** has two variants: a higher-priority arrival may or may not preempt. So it *can* be preemptive.
+4. **FCFS** serves processes strictly in arrival order, running each to completion (or blocking). If a running process could be taken away, the order would no longer be "first come first served". So FCFS **cannot** be preemptive.
+@@ final | Final answer
+**Option B - First Come First Serve.**
+@@ option A | incorrect
+SRTF is by definition preemptive: when a new process arrives with burst time shorter than the remaining time of the running one, the CPU is taken away. So it *is* preemptive.
+@@ option B | correct
+FCFS has no notion of taking the CPU away: processes run to completion or until they block, in arrival order. It is inherently non-preemptive.
+@@ option C | incorrect
+Round Robin preempts a process when its time quantum expires, so it is a classic preemptive algorithm.
+@@ option D | incorrect
+Priority scheduling can be preemptive: a higher-priority process that arrives interrupts the running lower-priority one. A non-preemptive variant also exists, but the question asks which algorithm *cannot* be preemptive.
+@@ mistakes | Common mistakes
+- Picking Priority because many textbooks present it first as non-preemptive; it has both forms.
+@@ takeaways | GATE takeaway
+Only FCFS (and plain, non-preemptive SJF) are fixed as non-preemptive. SRTF and RR are always preemptive; Priority can be either.
+
+=== 2026 | CS-2 | 4 | CS-2 | 24
+status: verified
+derived: A
+@@ concept | Concept: growth rates of common functions
+Standard ladder of growth rates, slowest to fastest:
+$$\log n \;\prec\; n^{\epsilon} \;\prec\; n \;\prec\; n\log n \;\prec\; n^2 \;\prec\; 2^n \;\prec\; n!$$
+for any constant $0<\epsilon<1$. Two identities help here: $2^{\log_2 n} = n$ and **Stirling's approximation** $\log_2(n!) = \Theta(n \log n)$.
+@@ understanding | Understanding the question
+Order the four functions $n^{1/3}$, $\log n$, $\log(n!)$ and $2^{\log n}$ by increasing asymptotic growth (log base 2).
+@@ solution | Step-by-step solution
+1. Simplify each function:
+   - $2^{\log_2 n} = n$ (since $a^{\log_a n} = n$).
+   - $\log(n!) = \log 1 + \log 2 + \dots + \log n = \Theta(n \log n)$. Indeed $n! \le n^n \Rightarrow \log n! \le n \log n$, and $n! \ge (n/2)^{n/2} \Rightarrow \log n! \ge \tfrac n2 \log \tfrac n2$.
+2. Compare:
+   - $\log n$ grows slower than any positive power of $n$, so $\log n \prec n^{1/3}$.
+   - $n^{1/3} \prec n$ (a smaller power).
+   - $n \prec n \log n$.
+3. Increasing order: $\log n,\; n^{1/3},\; 2^{\log n} (= n),\; \log(n!) (= \Theta(n\log n))$.
+
+| Function | Simplified | Rank |
+|---|---|---|
+| $\log n$ | $\log n$ | 1 |
+| $n^{1/3}$ | $n^{1/3}$ | 2 |
+| $2^{\log n}$ | $n$ | 3 |
+| $\log(n!)$ | $\Theta(n \log n)$ | 4 |
+
+Numerical check at $n = 2^{12} = 4096$: $\log n = 12$; $n^{1/3} = 16$; $2^{\log n} = 4096$; $\log(n!) \approx n\log n - 1.44n \approx 4096 \times 12 - 5900 \approx 43{,}000$. The order 12, 16, 4096, 43000 agrees.
+@@ final | Final answer
+**Option A:** $\log n,\ n^{1/3},\ 2^{\log n},\ \log(n!)$.
+@@ option A | correct
+This is the order $\log n \prec n^{1/3} \prec n \prec n\log n$ after simplifying $2^{\log n}$ to $n$ and $\log(n!)$ to $\Theta(n\log n)$.
+@@ option B | incorrect
+It puts $n^{1/3}$ before $\log n$. But any logarithm grows more slowly than any positive power of $n$; at $n = 4096$, $\log n = 12 < 16 = n^{1/3}$ and the gap widens as $n$ grows.
+@@ option C | incorrect
+It puts $\log(n!)$ before $2^{\log n}$. Since $\log(n!) = \Theta(n \log n)$ is larger than $2^{\log n} = n$ by a $\log n$ factor, the last two are swapped.
+@@ option D | incorrect
+It starts with $2^{\log n} = n$, the second largest function here, followed by the smaller $n^{1/3}$ and $\log n$. That is nearly the reverse of the correct order.
+@@ mistakes | Common mistakes
+- Not simplifying $2^{\log n}$ to $n$; treating it as exponential.
+- Forgetting that $\log(n!)$ is $\Theta(n \log n)$, not $\Theta(\log n)$.
+@@ takeaways | GATE takeaway
+Reduce every function to a standard form first: $2^{\log_2 n} = n$ and $\log(n!) = \Theta(n \log n)$. Then use the ladder: log < power < linear < $n \log n$.
+
+=== 2026 | CS-2 | 4 | CS-2 | 25
+status: verified
+derived: A,B
+@@ concept | Concept: solving divide-and-conquer and linear recurrences
+Two tools:
+1. **Unrolling / telescoping** for $T(n) = T(n-1) + f(n)$: the solution is $T(1) + \sum f(k)$.
+2. **Master theorem** for $T(n) = aT(n/b) + f(n)$ compared with $n^{\log_b a}$:
+   - if $f(n) = O(n^{\log_b a - \epsilon})$, then $T(n) = \Theta(n^{\log_b a})$;
+   - if $f(n) = \Theta(n^{\log_b a})$, then $T(n) = \Theta(n^{\log_b a}\log n)$;
+   - if $f(n) = \Omega(n^{\log_b a + \epsilon})$ (with regularity), then $T(n) = \Theta(f(n))$.
+@@ understanding | Understanding the question
+Several recurrences are given; select all whose solution is $\Theta(n)$.
+@@ solution | Step-by-step solution
+1. **(A)** $T(n) = T(n-1) + 1$, $T(1) = 1$. Unrolling gives $T(n) = 1 + (n-1) \cdot 1 = n = \Theta(n)$. ✔
+2. **(B)** $T(n) = 2T(n/2) + 1$, $T(1)=1$. Here $a = 2$, $b = 2$ so $n^{\log_2 2} = n$; $f(n) = 1 = O(n^{1-\epsilon})$. Case 1: $T(n) = \Theta(n)$. (Direct check: the recursion tree has $n$ leaves and $n-1$ internal nodes each costing 1: $2n - 1$ in total.) ✔
+3. **(C)** $T(n) = 2T(n/2) + n$. Now $f(n) = n = \Theta(n^{\log_2 2})$: case 2 gives $\Theta(n \log n)$. ✘ (This is merge sort.)
+4. **(D)** $T(n) = T(n-1) + n$, $T(1) = 1$. Unrolling: $T(n) = 1 + 2 + \dots + n = n(n+1)/2 = \Theta(n^2)$. ✘
+
+| Recurrence | Solution | $\Theta(n)$? |
+|---|---|---|
+| A | $n$ | yes |
+| B | $2n - 1$ | yes |
+| C | $n \log n$ | no |
+| D | $n(n+1)/2$ | no |
+@@ final | Final answer
+**Options A and B.**
+@@ option A | correct
+$T(n) = T(n-1)+1$ unrolls to $n$: each call does one unit of work and recurses on a size smaller by one, e.g. a linear scan.
+@@ option B | correct
+By the master theorem (case 1), since $f(n) = 1$ is polynomially smaller than $n^{\log_2 2} = n$, $T(n) = \Theta(n)$; exactly $T(n) = 2n - 1$. Example: finding the maximum of an array by recursively splitting it into halves.
+@@ option C | incorrect
+Here $f(n) = n$ equals $n^{\log_2 2}$, so case 2 of the master theorem gives $\Theta(n\log n)$, like merge sort. It is not linear.
+@@ option D | incorrect
+Each step adds $n$ to the previous value, so $T(n) = 1 + 2 + \dots + n = \Theta(n^2)$, like selection sort or insertion-sort comparisons. It is quadratic.
+@@ mistakes | Common mistakes
+- Treating $T(n) = 2T(n/2) + 1$ as $n \log n$ because it "looks like merge sort"; the combine cost there is $1$, not $n$.
+@@ takeaways | GATE takeaway
+Compare the combine cost $f(n)$ with $n^{\log_b a}$. Smaller $\Rightarrow$ $\Theta(n^{\log_b a})$; equal $\Rightarrow$ extra $\log n$; larger $\Rightarrow$ $\Theta(f(n))$.
+@@ related | Related ideas
+Memorise: binary search $T(n)=T(n/2)+1 = \Theta(\log n)$; merge sort $2T(n/2)+n = \Theta(n\log n)$; Strassen $7T(n/2)+n^2 = \Theta(n^{\log_2 7})$.
+
+=== 2026 | CS-2 | 4 | CS-2 | 26
+status: verified
+derived: A,B,C
+@@ concept | Concept: properties of a binary relation
+For a relation $R$ on a set $S$:
+- **Reflexive:** $(x,x) \in R$ for all $x \in S$.
+- **Symmetric:** $(x,y) \in R \Rightarrow (y,x) \in R$.
+- **Antisymmetric:** $(x,y) \in R$ and $(y,x) \in R \Rightarrow x = y$.
+- **Transitive:** $(x,y) \in R$ and $(y,z) \in R \Rightarrow (x,z) \in R$.
+A relation that is reflexive, symmetric and transitive is an **equivalence relation** (it partitions the set into classes).
+@@ understanding | Understanding the question
+$R$ on $\{1, 2, \dots, 10\}$ with $(x, y) \in R$ iff $x\cdot y$ is a perfect square. Find all properties that hold.
+@@ solution | Step-by-step solution
+1. **Reflexive:** $x \cdot x = x^2$ is a perfect square for every $x$. ✔
+2. **Symmetric:** $xy = yx$, so if $xy$ is a square then $yx$ is too. ✔
+3. **Transitive:** suppose $xy = m^2$ and $yz = n^2$. Then $(xy)(yz) = (mn)^2$, so $xz = \dfrac{(mn)^2}{y^2} = \left(\dfrac{mn}{y}\right)^2$. Since $xz$ is an integer and its square root $mn/y$ is rational, the root is an integer. So $xz$ is a perfect square. ✔
+4. **Antisymmetric:** take $x = 2$, $y = 8$: $2 \cdot 8 = 16 = 4^2$, so both $(2,8)$ and $(8,2)$ are in $R$, yet $2 \ne 8$. ✘
+5. **Structure:** $xy$ is a square exactly when $x$ and $y$ have the same **square-free part**. The equivalence classes on $\{1,\dots,10\}$ are:
+
+| Square-free part | Members |
+|---|---|
+| 1 | 1, 4, 9 |
+| 2 | 2, 8 |
+| 3 | 3 |
+| 5 | 5 |
+| 6 | 6 |
+| 7 | 7 |
+| 10 | 10 |
+
+   So $R$ is an equivalence relation, and equivalence relations with a class of size at least 2 cannot be antisymmetric.
+@@ final | Final answer
+**Options A, B and C** (reflexive, symmetric and transitive; not antisymmetric).
+@@ option A | correct
+Every number times itself is a perfect square, so $(x,x) \in R$ for all $x$.
+@@ option B | correct
+The product is commutative, so $xy$ is a square if and only if $yx$ is.
+@@ option C | correct
+Two numbers are related iff they have the same square-free part. "Same square-free part" is an equivalence, hence transitive. Algebraic proof: $xz = (xy)(yz)/y^2$ is a square of a rational number that is an integer, hence a perfect square.
+@@ option D | incorrect
+$(2, 8)$ and $(8, 2)$ both belong to $R$ because $2\times 8 = 16 = 4^2$, but $2 \ne 8$. Hence $R$ is not antisymmetric (the same happens for $(1,4)$, $(1,9)$ and $(4,9)$).
+@@ mistakes | Common mistakes
+- Testing transitivity with only one example. A proof (or the square-free-part argument) is needed.
+- Calling the relation antisymmetric because "most pairs are not related".
+@@ takeaways | GATE takeaway
+Any relation of the form "$f(x) = f(y)$" (here $f$ = square-free part) is automatically an equivalence relation; it is antisymmetric only if every class has size 1.
+
+=== 2026 | CS-2 | 4 | CS-2 | 27
+status: verified
+derived: A,C
+@@ concept | Concept: definite integrals of odd and even functions
+Over a symmetric interval $[-c, c]$:
+- an **odd** function ($g(-x) = -g(x)$) integrates to **0**;
+- an **even** function ($g(-x) = g(x)$) integrates to $2\int_0^c g(x)\,dx$.
+@@ understanding | Understanding the question
+$I(a) = \int_{-1}^{1}(3x^2 - ax + 1)\,dx$. Determine which statements about how $I(a)$ depends on $a$ are true.
+@@ solution | Step-by-step solution
+1. Split the integrand: $3x^2$ (even), $-ax$ (odd), $1$ (even).
+2. The odd part integrates to zero over $[-1, 1]$: $\int_{-1}^{1} -ax\,dx = -a\left[\tfrac{x^2}{2}\right]_{-1}^{1} = 0$.
+3. Even parts: $\int_{-1}^{1} 3x^2 dx = [x^3]_{-1}^{1} = 2$ and $\int_{-1}^{1} 1\,dx = 2$.
+4. So $I(a) = 2 + 0 + 2 = 4$ for **every** $a$.
+5. Evaluate the statements:
+   - (A) $I(a)$ is independent of $a$: **true** (it is always 4).
+   - (B) $I(a)$ can vary with $a$: **false**.
+   - (C) there exists $a$ with $I(a) > 0$: **true** (every $a$ gives 4).
+   - (D) there exists $a$ with $I(a) < 0$: **false**.
+@@ final | Final answer
+**Options A and C.** ($I(a) = 4$ for all $a$.)
+@@ option A | correct
+The term $-ax$ is odd and integrates to 0 over $[-1,1]$, so $a$ drops out completely: $I(a) = 4$ for every $a$.
+@@ option B | incorrect
+The value never changes with $a$; it is the constant 4. The only $a$-dependent part, $-ax$, cancels exactly between $[-1, 0]$ and $[0, 1]$.
+@@ option C | correct
+Since $I(a) = 4 > 0$ for every real $a$ (for instance $a=0$), such an $a$ certainly exists.
+@@ option D | incorrect
+$I(a) = 4$ is never negative for any real $a$, so no such $a$ exists.
+@@ mistakes | Common mistakes
+- Integrating $-ax$ without noticing it vanishes, then wrongly believing that $a$ matters.
+@@ takeaways | GATE takeaway
+Before integrating, split into odd and even parts when the limits are symmetric: odd parts vanish, even parts double.
+
+=== 2026 | CS-2 | 4 | CS-2 | 28
+status: verified
+derived: B,D
+@@ concept | Concept: overflow in two's complement arithmetic
+With $n = 4$ bits, two's complement represents integers from $-2^{3} = -8$ to $2^{3}-1 = +7$. The value of a pattern is $-b_3\cdot 8 + b_2\cdot 4 + b_1\cdot 2 + b_0$. An addition or subtraction **overflows** exactly when the true mathematical result lies **outside $[-8, 7]$**. (Equivalent hardware test: carry into the sign bit $\ne$ carry out of the sign bit.)
+@@ understanding | Understanding the question
+Decode $N_1$ to $N_4$ and test four operations for overflow in 4-bit two's complement.
+@@ solution | Step-by-step solution
+1. Decode the numbers:
+
+| Number | Bits | Value |
+|---|---|---|
+| $N_1$ | 1011 | $-8 + 3 = -5$ |
+| $N_2$ | 1101 | $-8 + 5 = -3$ |
+| $N_3$ | 1010 | $-8 + 2 = -6$ |
+| $N_4$ | 1001 | $-8 + 1 = -7$ |
+
+2. Evaluate the operations and compare with the range $[-8, 7]$:
+
+| Operation | True result | In range? | Overflow? |
+|---|---|---|---|
+| A: $N_1 + N_2$ | $-5 + (-3) = -8$ | yes (smallest value, 1000) | no |
+| B: $N_2 + N_3$ | $-3 + (-6) = -9$ | no | **yes** |
+| C: $N_3 - N_4$ | $-6 - (-7) = +1$ | yes | no |
+| D: $N_1 + N_4$ | $-5 + (-7) = -12$ | no | **yes** |
+
+3. Hardware check for B: $1101 + 1010$: the carry into the sign bit is 0 and the carry out of it is 1. They differ, so overflow is flagged ✔. For A: $1011 + 1101 = 1000$ with carry in 1 and carry out 1 (same): no overflow ✔.
+@@ final | Final answer
+**Options B and D.**
+@@ option A | incorrect
+$-5 + (-3) = -8$ is exactly the most negative 4-bit value (1000), so it is representable. Carry into and out of the sign bit are both 1, so no overflow occurs.
+@@ option B | correct
+$-3 + (-6) = -9 < -8$, which cannot be represented in 4 bits. The sum wraps around to $0111 = +7$, a wrong sign, so overflow occurs.
+@@ option C | incorrect
+$N_3 - N_4 = -6 + 7 = +1$, well within $[-8, 7]$. Subtracting a negative number moves the result toward the positive side and cannot overflow here.
+@@ option D | correct
+$-5 + (-7) = -12 < -8$, out of range. The 4-bit sum wraps to $0100 = +4$ (positive from two negatives), a clear overflow.
+@@ mistakes | Common mistakes
+- Treating $-8$ as out of range: the asymmetric range $-8 \ldots +7$ includes it.
+- Forgetting that subtracting a negative number is addition of a positive number.
+@@ takeaways | GATE takeaway
+Overflow occurs only when the true result leaves the range: adding two numbers of the same sign and getting a different sign. Adding numbers of opposite signs never overflows.
+
+=== 2026 | CS-2 | 4 | CS-2 | 29
+status: verified
+derived: B,C
+@@ concept | Concept: ambiguity of a context-free grammar
+A CFG is **ambiguous** if some string has **two or more different parse trees** (equivalently, two distinct leftmost derivations). Typical causes are an unrestricted binary operator without precedence/associativity rules, or two productions that can both generate the same symbol at the same position.
+@@ understanding | Understanding the question
+Four grammars are given. Pick every grammar for which at least one string has more than one parse tree.
+@@ solution | Step-by-step solution
+1. **(A)** $S \to aSb \mid \varepsilon$ generates $a^n b^n$. Each string has one derivation: the number of times $aSb$ is applied is forced by the length. Unambiguous.
+2. **(B)** $E \to E + E \mid E * E \mid id$. The string $id + id * id$ has two parse trees: $(id + id) * id$ and $id + (id * id)$. **Ambiguous.**
+3. **(C)** $S \to aS \mid Sa \mid \varepsilon$ generates $a^*$. The string $a$ has two leftmost derivations: $S \Rightarrow aS \Rightarrow a$ (using $S \to aS$) and $S \Rightarrow Sa \Rightarrow a$ (using $S \to Sa$). **Ambiguous.**
+4. **(D)** $S \to aS \mid \varepsilon$ generates $a^*$ with exactly one derivation per string (apply $aS$ $k$ times then $\varepsilon$). Unambiguous.
+
+Parse trees for $a$ in (C):
+
+```
+  S                S
+ / \              / \
+a   S            S   a
+    |            |
+    ε            ε
+```
+@@ final | Final answer
+**Options B and C.**
+@@ option A | incorrect
+Each $a^n b^n$ has exactly one derivation: apply $S \to aSb$ $n$ times and then $S \to \varepsilon$. Since there are no choices once $n$ is fixed, the grammar is unambiguous.
+@@ option B | correct
+The classic ambiguous expression grammar: $id + id * id$ has two distinct parse trees depending on whether $+$ or $*$ is the root. Precedence and associativity are not encoded.
+@@ option C | correct
+The language is $a^*$, and $a$ already has two parse trees (via $aS$ or via $Sa$). Hence the grammar is ambiguous even though its language is simple.
+@@ option D | incorrect
+This right-linear grammar produces $a^k$ in only one way (apply $S \to aS$ exactly $k$ times and then $S \to \varepsilon$), so it is unambiguous.
+@@ mistakes | Common mistakes
+- Assuming a grammar is unambiguous because its language is regular and simple; (C) generates $a^*$ and is still ambiguous.
+@@ takeaways | GATE takeaway
+To prove ambiguity, exhibit one string with two parse trees (or two leftmost derivations). To prove unambiguity you need an argument covering all strings.
+@@ related | Related ideas
+Ambiguity is a property of a grammar, not of a language. $a^*$ has both an ambiguous grammar (C) and an unambiguous one (D).
+
+=== 2026 | CS-2 | 4 | CS-2 | 30
+status: verified
+derived: 3
+@@ concept | Concept: hashing with chaining
+In **separate chaining** the table has $m$ slots and each slot holds a linked list of all keys with the same hash value. The length of a chain is the number of keys whose hash equals that slot index. With $h(k) = k \bmod 9$ the slots are $0, 1, \dots, 8$.
+@@ understanding | Understanding the question
+Insert the keys $5, 28, 19, 15, 26, 33, 12, 17, 10$ with $h(k) = k \bmod 9$ and report the length of the longest chain.
+@@ solution | Step-by-step solution
+1. Compute the hash values:
+
+| Key | $k \bmod 9$ |
+|---|---|
+| 5 | 5 |
+| 28 | 1 ($28 = 3\cdot 9 + 1$) |
+| 19 | 1 ($19 = 2\cdot 9 + 1$) |
+| 15 | 6 |
+| 26 | 8 ($26 = 2\cdot 9 + 8$) |
+| 33 | 6 ($33 = 3\cdot 9 + 6$) |
+| 12 | 3 |
+| 17 | 8 |
+| 10 | 1 |
+
+2. Group by slot:
+
+| Slot | Chain | Length |
+|---|---|---|
+| 1 | 28, 19, 10 | **3** |
+| 3 | 12 | 1 |
+| 5 | 5 | 1 |
+| 6 | 15, 33 | 2 |
+| 8 | 26, 17 | 2 |
+
+3. The longest chain is in slot 1 with three keys.
+@@ final | Final answer
+**3.**
+@@ mistakes | Common mistakes
+- Arithmetic slips with the remainders, especially $28 \bmod 9 = 1$ and $19 \bmod 9 = 1$.
+@@ takeaways | GATE takeaway
+Always tabulate $k \bmod m$ for every key, then count. The nine keys fall into only five slots, so a chain of length at least $\lceil 9/5\rceil = 2$ is forced; here the clustering at residue 1 gives 3.

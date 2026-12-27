@@ -1,0 +1,339 @@
+# GATE 2026, paper CS-2 (session 4) - Computer Science Q31-40.
+
+=== 2026 | CS-2 | 4 | CS-2 | 31
+status: verified
+derived: 24
+@@ concept | Concept: when does a 2 x 2 linear system have infinitely many solutions?
+For $Ax = c$ with two equations in two unknowns:
+- **unique solution** if $\det A \ne 0$;
+- **no solution** if $\det A = 0$ and the equations are inconsistent (parallel, distinct lines);
+- **infinitely many solutions** if $\det A = 0$ **and** the two equations are proportional (the same line), i.e. $\operatorname{rank}(A) = \operatorname{rank}([A\,|\,c]) < 2$.
+@@ understanding | Understanding the question
+The system is $ax + y = b$ and $16x + ay = 24$. Choose $a$ and $b$ so that there are multiple solutions, then find the product $a\,b$.
+@@ solution | Step-by-step solution
+1. Coefficient matrix $\begin{pmatrix} a & 1 \\ 16 & a \end{pmatrix}$ has determinant $a^2 - 16$. Multiple solutions require $a^2 - 16 = 0$, so $a = 4$ or $a = -4$.
+2. The two equations must then be **proportional**, including the right-hand sides: $\dfrac{a}{16} = \dfrac{1}{a} = \dfrac{b}{24}$.
+3. **Case $a = 4$:** the ratio is $\dfrac{4}{16} = \dfrac{1}{4}$, so $b = 24 \times \dfrac14 = 6$. The system is $4x + y = 6$ and $16x + 4y = 24$ (the second is $4\times$ the first): same line ✔. Product $ab = 4 \times 6 = 24$.
+4. **Case $a = -4$:** the ratio is $\dfrac{-4}{16} = -\dfrac14 = \dfrac{1}{-4}$, so $b = 24 \times (-\tfrac14) = -6$. The system is $-4x + y = -6$ and $16x - 4y = 24$ (the second is $-4\times$ the first) ✔. Product $ab = (-4)(-6) = 24$.
+5. Both valid cases give the same product.
+
+| $a$ | $b$ | Equation 1 | Equation 2 | $ab$ |
+|---|---|---|---|---|
+| 4 | 6 | $4x+y=6$ | $16x+4y=24$ | 24 |
+| -4 | -6 | $-4x+y=-6$ | $16x-4y=24$ | 24 |
+@@ final | Final answer
+**24.**
+@@ mistakes | Common mistakes
+- Using only $\det = 0$. For $a = 4$ and $b \ne 6$ the system would have **no** solution; the right-hand side must also match.
+- Finding only one of $a = \pm 4$ and not noticing that both give the same product.
+@@ takeaways | GATE takeaway
+Infinite solutions = determinant zero **plus** consistency (rank of coefficient matrix equals rank of augmented matrix). For a $2\times2$ system, check the ratios $\frac{a_1}{a_2} = \frac{b_1}{b_2} = \frac{c_1}{c_2}$.
+
+=== 2026 | CS-2 | 4 | CS-2 | 32
+status: verified
+derived: 3
+@@ concept | Concept: structure of merge sort
+Merge sort splits the array in half recursively until single elements remain, then merges sorted halves bottom-up. For $n = 8$ the recursion tree has levels of 4, 2 and 1 merges, **7 merges in total**. A merge of sorted $L$ and $R$ is **void** exactly when **every element of $L$ is smaller than every element of $R$** ($\max L < \min R$), because then the merged output is just $L$ followed by $R$.
+@@ understanding | Understanding the question
+Sort $A = [10, 7, 8, 19, 41, 35, 25, 31]$ with merge sort. Count how many of the 7 merges are void.
+@@ solution | Step-by-step solution
+1. Build the recursion tree for $[10, 7, 8, 19, 41, 35, 25, 31]$ and evaluate each merge bottom-up:
+
+| Merge | $L$ | $R$ | Output | Void? |
+|---|---|---|---|---|
+| 1 | [10] | [7] | [7, 10] | no ($10 > 7$) |
+| 2 | [8] | [19] | [8, 19] | **yes** |
+| 3 | [7, 10] | [8, 19] | [7, 8, 10, 19] | no (8 comes before 10) |
+| 4 | [41] | [35] | [35, 41] | no |
+| 5 | [25] | [31] | [25, 31] | **yes** |
+| 6 | [35, 41] | [25, 31] | [25, 31, 35, 41] | no |
+| 7 | [7, 8, 10, 19] | [25, 31, 35, 41] | [7, 8, 10, 19, 25, 31, 35, 41] | **yes** (19 < 25) |
+
+2. Merges 2, 5 and 7 are void, so the count is $3$.
+@@ final | Final answer
+**3.**
+@@ mistakes | Common mistakes
+- Forgetting the final merge: after sorting each half, $\max(\text{left}) = 19 < 25 = \min(\text{right})$, so the last merge is also void.
+- Splitting the array unevenly: for $n=8$ the halves are always 4 and 4, then 2 and 2, then 1 and 1.
+@@ takeaways | GATE takeaway
+A merge is void iff $\max L < \min R$. For merge sort on $n=8$ draw the tree with 7 merge nodes and check each one with this condition.
+
+=== 2026 | CS-2 | 4 | CS-2 | 33
+status: verified
+derived: 4094
+@@ concept | Concept: subnet mask and usable host addresses
+A subnet mask of $n$ one-bits (prefix length $/n$) leaves $32 - n$ host bits. The block has $2^{32-n}$ addresses, but the **all-zeros** host part is the *network address* and the **all-ones** host part is the *broadcast address*; neither can be assigned to an interface. Usable hosts $= 2^{32-n} - 2$.
+@@ understanding | Understanding the question
+The mask is 255.255.240.0. Find the maximum number of IP addresses that can be assigned to network interfaces in that network.
+@@ solution | Step-by-step solution
+1. Write the mask in binary: $255 = 11111111$, $255 = 11111111$, $240 = 11110000$, $0 = 00000000$.
+2. Count the one-bits: $8 + 8 + 4 + 0 = 20$, so the prefix is **/20**.
+3. Host bits $= 32 - 20 = 12$.
+4. Total addresses $= 2^{12} = 4096$.
+5. Subtract the network address and the broadcast address: $4096 - 2 = 4094$.
+@@ final | Final answer
+**4094.**
+@@ mistakes | Common mistakes
+- Answering 4096 (forgetting to remove the network and broadcast addresses).
+- Miscounting the zero bits of 240 ($240 = 11110000$ has four zero bits).
+@@ takeaways | GATE takeaway
+Usable hosts $= 2^{h} - 2$, where $h$ = number of zero bits in the mask. Quick values: /24 $\to$ 254, /20 $\to$ 4094, /16 $\to$ 65534.
+
+=== 2026 | CS-2 | 4 | CS-2 | 34
+status: verified
+derived: -60.25
+@@ concept | Concept: IEEE 754 single precision
+A 32-bit float has three fields:
+
+| Field | Bits | Meaning |
+|---|---|---|
+| Sign $s$ | 1 (bit 31) | 0 = positive, 1 = negative |
+| Exponent $e$ | 8 (bits 30-23) | biased by 127 |
+| Fraction $f$ | 23 (bits 22-0) | mantissa after the implicit leading 1 |
+
+Value $= (-1)^s \times 1.f \times 2^{\,e - 127}$ for normal numbers.
+@@ understanding | Understanding the question
+Decode the 32-bit pattern $\texttt{0xC2710000}$ and give the decimal value rounded to two places.
+@@ solution | Step-by-step solution
+1. Convert hex to binary: $\texttt{C} = 1100$, $\texttt{2} = 0010$, $\texttt{7} = 0111$, $\texttt{1} = 0001$, then sixteen zero bits:
+   $$1100\ 0010\ 0111\ 0001\ 0000\ 0000\ 0000\ 0000$$
+2. Split the fields:
+   - sign $= 1$ (negative);
+   - exponent $= 10000100_2 = 132$, so the true exponent is $132 - 127 = 5$;
+   - fraction $= 1110001\,0000\dots_2$ (23 bits).
+3. Mantissa: $1.1110001_2 = 1 + \tfrac12 + \tfrac14 + \tfrac18 + \tfrac1{128} = 1.8828125$.
+4. Value $= -1.8828125 \times 2^5 = -1.8828125 \times 32 = -60.25$.
+5. Check in binary: $60.25 = 111100.01_2 = 1.1110001_2 \times 2^5$ ✔.
+@@ final | Final answer
+**-60.25.**
+@@ mistakes | Common mistakes
+- Forgetting the implicit leading 1 of the mantissa.
+- Using bias 128, or misreading the exponent field: it spans bits 30 to 23, so it straddles the second and third hex digits (`2` and `7`).
+@@ takeaways | GATE takeaway
+Decoding steps: sign, exponent minus 127, prepend the hidden 1 to the fraction, scale by $2^{e-127}$.
+
+=== 2026 | CS-2 | 4 | CS-2 | 35
+status: verified
+derived: 13
+@@ concept | Concept: lexical analysis and the longest-match rule
+A lexical analyzer (scanner) splits the input into **tokens** using the regular-expression definitions. Two rules decide ambiguity:
+1. **Longest match (maximal munch):** from the current position take the longest prefix that matches some token pattern.
+2. **Priority:** if two patterns match the same longest prefix, the first listed wins.
+
+Here $\text{id} \to \text{letter}(\text{letter}\mid\text{digit})^*$ **must start with a letter**, while $\text{number} \to \text{digit}^+$ is only digits.
+@@ understanding | Understanding the question
+Count the tokens (excluding white space) in `x1 23mm 78 y 7z zz5 14A 8H AaYcD`.
+@@ solution | Step-by-step solution
+White space separates the words; split each word by maximal munch:
+
+| Word | Scanning | Tokens | Count |
+|---|---|---|---|
+| `x1` | starts with a letter: id `x1` | id | 1 |
+| `23mm` | digits `23` form a number; `mm` then starts a new id | number, id | 2 |
+| `78` | number | number | 1 |
+| `y` | id | id | 1 |
+| `7z` | number `7`, then id `z` | number, id | 2 |
+| `zz5` | id (letters then a digit) | id | 1 |
+| `14A` | number `14`, then id `A` | number, id | 2 |
+| `8H` | number `8`, then id `H` | number, id | 2 |
+| `AaYcD` | id | id | 1 |
+
+Total $= 1 + 2 + 1 + 1 + 2 + 1 + 2 + 2 + 1 = 13$.
+@@ final | Final answer
+**13.**
+@@ mistakes | Common mistakes
+- Treating `23mm` or `7z` as a single identifier. An identifier cannot start with a digit, so the scanner stops the number at the first letter.
+- Splitting `zz5` into two tokens: after the first letter, digits are allowed inside an id.
+@@ takeaways | GATE takeaway
+Scan left to right taking the longest possible match at each step. A change from digit to letter ends a number but a change from letter to digit stays inside an identifier.
+
+=== 2026 | CS-2 | 4 | CS-2 | 36
+status: verified
+derived: C
+@@ concept | Concept: Jaccard coefficient and edge-disjoint spanning trees
+For two edge sets $T_1, T_2$ the **Jaccard coefficient** is $J = \dfrac{|T_1 \cap T_2|}{|T_1 \cup T_2|}$. It lies in $[0, 1]$: it equals $1$ when the sets are identical and $0$ exactly when they share **no edge**. So the lowest possible value is $0$ if two spanning trees of $K_n$ can be **edge-disjoint**.
+
+A spanning tree of $K_n$ has $n - 1$ edges, and $K_n$ has $\dfrac{n(n-1)}{2}$ edges. Two edge-disjoint trees need $2(n - 1) \le \dfrac{n(n-1)}{2}$, i.e. $n \ge 4$.
+@@ understanding | Understanding the question
+For $K_n$ with $n > 4$, what is the smallest possible Jaccard coefficient between two spanning trees (edge sets)?
+@@ solution | Step-by-step solution
+1. Jaccard coefficients are never negative, so $0$ is a lower bound. The answer is $0$ **if** there exist two spanning trees with an empty intersection.
+2. Edge count: for $n = 5$, $K_5$ has 10 edges and each tree needs 4, so there is room for two disjoint trees.
+3. Explicit example in $K_5$ (vertices $1,\dots,5$):
+   - $T_1$ = path $1 - 2 - 3 - 4 - 5$ with edges $\{12, 23, 34, 45\}$;
+   - $T_2$ = path $2 - 4 - 1 - 3 - 5$ with edges $\{24, 14, 13, 35\}$.
+   Both are spanning trees (connected, 4 edges, 5 vertices) and they share no edge. So $J = 0/8 = 0$.
+4. In general, $K_n$ always contains $\lfloor n/2 \rfloor$ edge-disjoint spanning trees (for even $n$ it decomposes into $n/2$ Hamiltonian paths), so for every $n > 4$ two edge-disjoint spanning trees exist.
+5. Therefore the minimum possible Jaccard coefficient is $0$.
+
+```
+T1:  1 - 2 - 3 - 4 - 5          T2:  2 - 4 - 1 - 3 - 5
+edges 12 23 34 45                edges 24 14 13 35   (no common edge)
+```
+@@ final | Final answer
+**Option C - 0.**
+@@ option A | incorrect
+$1/n$ is a positive number. Since two spanning trees with no common edge exist, $J = 0 < 1/n$, so $1/n$ is not the lowest possible value. (With $k$ shared edges $J = k/(2n-2-k)$, and $k = 2 - 4/(n+1)$ would be needed for $J = 1/n$, not an integer for $n > 3$, so this value is not even attainable.)
+@@ option B | incorrect
+$1/(2n-3)$ would be the value if the trees shared exactly one edge and had a union of $2n-3$ edges. That is possible, but not the smallest: disjoint trees give $0$.
+@@ option C | correct
+Two edge-disjoint spanning trees exist in $K_n$ ($n \ge 4$), e.g. two Hamiltonian paths that use different edges, giving intersection size 0 and hence $J = 0$, the smallest possible value of any Jaccard coefficient.
+@@ option D | incorrect
+If two distinct spanning trees share $k$ edges, $J = \dfrac{k}{2(n-1)-k}$. Setting this equal to $\dfrac{1}{n-1}$ needs $k = 2 - \dfrac2n$, which is not an integer for $n > 2$, so this value cannot even occur. In any case it is positive, and $J = 0$ (disjoint trees) is smaller.
+@@ mistakes | Common mistakes
+- Assuming that two spanning trees of $K_n$ must always share an edge.
+- Computing the union size wrongly: for disjoint trees the union has $2(n-1)$ edges.
+@@ takeaways | GATE takeaway
+Minimum Jaccard similarity is 0 iff the sets can be disjoint. For $K_n$ the Nash-Williams-Tutte theorem guarantees $\lfloor n/2\rfloor$ edge-disjoint spanning trees.
+@@ related | Related ideas
+Edge-disjoint spanning trees measure network reliability and arise in broadcast routing, since each tree can carry traffic independently.
+
+=== 2026 | CS-2 | 4 | CS-2 | 37
+status: verified
+derived: A
+@@ concept | Concept: single-source shortest paths in a DAG
+In a **directed acyclic graph** there is a topological order in which every edge goes from an earlier vertex to a later one. Processing vertices in this order and relaxing outgoing edges computes all shortest paths in **one pass**, even when edge weights are negative. Compare with the general-purpose algorithms:
+
+| Algorithm | Time | Needs |
+|---|---|---|
+| **DAG: topological order + relaxation** | $\Theta(m + n)$ | acyclic graph |
+| Dijkstra (binary heap) | $\Theta((m+n)\log n)$ | non-negative weights |
+| Bellman-Ford | $\Theta(nm)$ | any weights, no negative cycle reachable |
+@@ understanding | Understanding the question
+Find the worst-case complexity of the fastest algorithm computing shortest path lengths from $s$ to every reachable vertex in a weighted DAG with $n$ vertices and $m$ edges.
+@@ solution | Step-by-step solution
+1. **Topological sort:** run DFS (or Kahn's algorithm) in $\Theta(m + n)$ time to obtain an order $v_1, v_2, \dots, v_n$.
+2. Initialise $d[s] = 0$ and $d[v] = \infty$ for all other $v$.
+3. Process vertices in topological order; for each outgoing edge $(u, v)$ of $u$, relax: $d[v] = \min(d[v], d[u] + w(u,v))$. Every edge is relaxed exactly once: $\Theta(m)$.
+4. When $u$ is processed, all of its predecessors were already processed, so $d[u]$ is final. Correctness follows by induction on the topological order.
+5. Total time $= \Theta(m + n)$, which is optimal since every vertex and edge must be examined.
+@@ final | Final answer
+**Option A - $\Theta(m + n)$.**
+@@ option A | correct
+Topological sorting plus one relaxation pass per edge gives $\Theta(m+n)$, which is linear in the size of the graph and cannot be beaten since the input itself has size $\Theta(m+n)$.
+@@ option B | incorrect
+$\Theta(m + n\log n)$ is the running time of Dijkstra with a Fibonacci heap. It is slower than $\Theta(m + n)$ and also requires non-negative weights, which a DAG does not need to satisfy.
+@@ option C | incorrect
+$\Theta(nm)$ is the Bellman-Ford bound, which is a general algorithm for graphs with cycles and negative edges. The acyclic structure allows a far faster method.
+@@ option D | incorrect
+$\Theta(n^3)$ is the Floyd-Warshall bound for all-pairs shortest paths. We only need single-source distances, so it is far slower than necessary.
+@@ mistakes | Common mistakes
+- Using Dijkstra, which does not handle negative weights, when the DAG may contain them.
+@@ takeaways | GATE takeaway
+DAG + shortest (or longest) paths = topological order + relax once: $\Theta(m+n)$. The same idea computes the critical path in project scheduling.
+
+=== 2026 | CS-2 | 4 | CS-2 | 38
+status: verified
+derived: A
+@@ concept | Concept: reducing a pairwise condition to adjacent pairs
+A condition over **all pairs** $(i, j)$ with $i > j$ often collapses to a condition over **adjacent** pairs when the relation is transitive. Define the consecutive differences $D_k = A[k+1] - A[k]$ for $k = 1, \dots, n-1$. The condition says $D_i > D_j$ whenever $i > j$, i.e. the sequence $D_1, D_2, \dots, D_{n-1}$ is **strictly increasing** (which means $A$ is *strictly convex*).
+@@ understanding | Understanding the question
+Design the fastest algorithm that checks whether the differences of consecutive entries of $A$ strictly increase, and find its worst-case complexity.
+@@ solution | Step-by-step solution
+1. Compute $D_k$ for $k = 1, \dots, n-1$ in one pass: $\Theta(n)$.
+2. **Reduction:** a sequence is strictly increasing iff each consecutive pair satisfies $D_{k+1} > D_k$. (If $D_1 < D_2 < \dots$ holds step by step, then by transitivity any $i > j$ gives $D_i > D_j$.) So we only need $n - 2$ comparisons rather than $\binom{n-1}{2}$.
+3. Upper bound: scan once, $\Theta(n)$ time.
+4. **Lower bound:** every element of $A$ matters. If an algorithm skips some $A[k]$, an adversary can change that value so that the condition flips from true to false (or vice versa). So any correct algorithm must read all $n$ elements: $\Omega(n)$.
+5. Hence the fastest algorithm runs in $\Theta(n)$.
+
+```
+for k = 1 to n-2:
+    if (A[k+2]-A[k+1]) <= (A[k+1]-A[k]): return false
+return true
+```
+@@ final | Final answer
+**Option A - $\Theta(n)$.**
+@@ option A | correct
+Checking $D_{k+1} > D_k$ for adjacent $k$ is sufficient (transitivity of $>$) and takes one pass; reading all elements is also necessary, so the bound is tight at $\Theta(n)$.
+@@ option B | incorrect
+$\Theta(\log n)$ would require looking at only a few elements, as binary search does on sorted data. Here the array is not assumed sorted and every element can affect the answer, so $\Omega(n)$ reads are needed.
+@@ option C | incorrect
+$\Theta(n\log n)$ is the cost of sorting-based approaches. No sorting is needed since only adjacent differences matter.
+@@ option D | incorrect
+$\Theta(n^2)$ is the cost of the naive method that checks every pair $(i, j)$. Transitivity reduces the check to adjacent pairs, so the quadratic algorithm is far from the fastest.
+@@ mistakes | Common mistakes
+- Checking all pairs and concluding $\Theta(n^2)$ without looking for structure.
+- Claiming $O(\log n)$ by analogy with binary search; the array is arbitrary.
+@@ takeaways | GATE takeaway
+Transitive pairwise conditions ("for all $i > j$") reduce to adjacent pairs. Then argue the lower bound by adversary: any unread element could break the property.
+@@ related | Related ideas
+The same idea tests sortedness (adjacent pairs) and convexity (second differences $> 0$).
+
+=== 2026 | CS-2 | 4 | CS-2 | 39
+status: verified
+derived: A
+@@ concept | Concept: evaluation order in dynamic programming
+A DP table can be filled in **any order in which every entry is computed after the entries it depends on**. Here $T[i][j]$ depends only on $T[i-1][j]$ (the cell above) and $T[i][j-1]$ (the cell to the left). Valid orders include row by row, column by column, and diagonal by diagonal (anti-diagonals $i + j = s$).
+@@ understanding | Understanding the question
+Two loop nests, B1 (row-major) and B2 (anti-diagonal by $s = i + j$), fill the table. Decide which of them computes all entries correctly.
+@@ solution | Step-by-step solution
+1. **Dependencies.** $T[i][j]$ needs the cell above, $(i-1, j)$, and the cell to the left, $(i, j-1)$. Both belong to earlier rows/columns, and the borders are the initial 1s.
+2. **B1 (row by row, left to right):**
+   - when computing $(i, j)$ the whole row $i-1$ is complete, so $T[i-1][j]$ is final;
+   - $T[i][j-1]$ was computed just before in the same row, so it is final too.
+   B1 is **correct**.
+3. **B2 (anti-diagonals):** the outer loop goes over $s = 2, \dots, 2n$ and only cells with $i + j = s$ are computed. The cells $(i-1, j)$ and $(i, j-1)$ both have sum $s - 1$, so they were computed in the previous iteration of $s$ (or are border cells). B2 is **correct**.
+4. Both loops do exactly the same assignment for each interior cell, with the dependencies satisfied. A program check with $n = 5$ confirms that B1 and B2 both match the recursive definition cell by cell.
+
+| Cell | needs | B1 order satisfied by | B2 order satisfied by |
+|---|---|---|---|
+| $(i,j)$ | $(i-1,j)$ | earlier row | earlier diagonal ($s-1$) |
+| $(i,j)$ | $(i,j-1)$ | earlier column in same row | earlier diagonal ($s-1$) |
+@@ final | Final answer
+**Option A - both B1 and B2 are correct.**
+@@ option A | correct
+Both fill order respect the dependencies: row-major order handles "above" and "left" directly, and anti-diagonal order computes each diagonal from the previous one.
+@@ option B | incorrect
+It says B2 is incorrect, but B2 only reorders the same assignments so that each cell is calculated after both of its dependencies (they lie on diagonal $s-1$). The extra `If` test merely selects the cells of the current diagonal.
+@@ option C | incorrect
+It says B1 is incorrect. Row-major order is the standard order for this recurrence: all of row $i-1$ is complete before row $i$ starts, and within a row the left neighbour is computed just before.
+@@ option D | incorrect
+Neither algorithm is wrong, so "both incorrect" is false. A wrong order would be one where some cell is computed before a cell it depends on, for example filling each row from right to left.
+@@ mistakes | Common mistakes
+- Believing that only the obvious row-major order is valid. Any order consistent with the dependency graph is valid.
+@@ takeaways | GATE takeaway
+For DP recurrences that depend on the north and west neighbours, row-major, column-major and anti-diagonal orders all work. B2's cost is higher ($\Theta(n^3)$ due to the nested loops) but its output is correct.
+@@ related | Related ideas
+Anti-diagonal order is used when cells on the same diagonal are independent and can be computed in parallel (wavefront parallelism).
+
+=== 2026 | CS-2 | 4 | CS-2 | 40
+status: verified
+derived: B
+@@ concept | Concept: Karnaugh-map simplification
+In a K-map, groups of 1s of size $2^k$ (rectangular, wrapping around the edges) eliminate $k$ variables. The **largest** possible groups give the **minimal sum of products**. A function whose ones are exactly the cells where one variable has a fixed value reduces to that single literal.
+@@ understanding | Understanding the question
+$F(A,B,C,D) = \Sigma m(0,1,2,3,8,9,10,11)$ with $A$ as MSB. Find the minimal SOP.
+@@ solution | Step-by-step solution
+1. Write the minterms in binary ($ABCD$):
+
+| Minterm | $A\,B\,C\,D$ |
+|---|---|
+| 0, 1, 2, 3 | $0\,0\,x\,x$ |
+| 8, 9, 10, 11 | $1\,0\,x\,x$ |
+
+   In all eight, $B = 0$, while $A$, $C$, $D$ take every combination.
+2. K-map (rows $AB$, columns $CD$):
+
+| $AB \backslash CD$ | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| 00 | 1 | 1 | 1 | 1 |
+| 01 | 0 | 0 | 0 | 0 |
+| 11 | 0 | 0 | 0 | 0 |
+| 10 | 1 | 1 | 1 | 1 |
+
+3. Rows $AB = 00$ and $AB = 10$ are adjacent in a K-map via wrap-around (top and bottom), so the eight ones form **one group of 8**. A group of 8 eliminates 3 variables ($A$, $C$, $D$) and keeps $B = 0$, written $B'$.
+4. So $F = B'$. Check count: $B' $ is true for exactly $2^3 = 8$ of the 16 inputs, equal to the 8 minterms.
+@@ final | Final answer
+**Option B - $B'$.**
+@@ option A | incorrect
+$A' + B' + C' + D' = (ABCD)'$ is 1 for **15** of the 16 inputs, i.e. every minterm except 15. It includes minterms such as 4, 5, 6 and 7 that are not in $F$.
+@@ option B | correct
+The eight minterms are precisely those with $B = 0$, so one group of 8 gives the minimal expression $F = B'$ (a single literal).
+@@ option C | incorrect
+$A'B' + AB$ is the XNOR of $A$ and $B$. It covers minterms $0$-$3$ and $12$-$15$, but $F$ contains $8$-$11$ instead of $12$-$15$. It is a different function.
+@@ option D | incorrect
+$A'$ covers minterms $0$-$7$. It includes $4$-$7$, which are not in $F$, and misses $8$-$11$, which are.
+@@ mistakes | Common mistakes
+- Not noticing that rows $00$ and $10$ are adjacent through wrap-around, which merges two groups of 4 into one group of 8.
+@@ takeaways | GATE takeaway
+If the ones are exactly one half of the cube where a variable has a fixed value, the function is just that literal. Always try to find the largest group first.

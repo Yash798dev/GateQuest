@@ -1,0 +1,378 @@
+# GATE 2026, paper CS-1 (session 3) - Computer Science Q41-50.
+
+=== 2026 | CS-1 | 3 | CS-1 | 41
+status: verified
+derived: A
+@@ concept | Concept: hop-bounded shortest paths (the Bellman-Ford table)
+$d_k(u)$ is the weight of the cheapest path from $s$ to $u$ that uses **at most $k$ edges**. It is the table computed after $k$ rounds of Bellman-Ford:
+$$d_0(s) = 0,\quad d_0(u) = \infty\ (u \ne s),\quad d_{k+1}(u) = \min\Big(d_k(u),\ \min_{(w,u)\in E}\ d_k(w) + \text{wt}(w,u)\Big).$$
+Allowing more edges can only add options, never remove them.
+@@ understanding | Understanding the question
+S1: $d_{k+1}(u) \le d_k(u)$ for all $k$ and $u$. S2: for every edge $(u,v)$ that lies on a shortest path from $s$ to $v$, $d_k(u) \le d_k(v)$ for every $k$. Decide which statements hold.
+@@ solution | Step-by-step solution
+1. **S1 is true.** Every path with at most $k$ edges is also a path with at most $k+1$ edges. The minimum over a larger set of paths cannot be larger: $d_{k+1}(u) \le d_k(u)$ (with $\infty$ allowed).
+2. **S2 is false.** The inequality $d_k(u) \le d_k(v)$ compares *hop-limited* distances, while "on a shortest path" talks about the *unrestricted* weight. A vertex $u$ can be on the shortest path to $v$ and still need more hops than a heavier direct route to $v$. Counter-example (positive weights):
+
+| Edge | Weight |
+|---|---|
+| $s - a$ | 1 |
+| $a - b$ | 1 |
+| $b - u$ | 1 |
+| $u - v$ | 1 |
+| $s - v$ | 100 |
+
+   The shortest path to $v$ is $s, a, b, u, v$ (weight 4), and it uses the edge $(u,v)$. But for $k = 1$: $d_1(v) = 100$ (the direct edge) while $d_1(u) = \infty$ (no path with one edge reaches $u$). So $d_1(u) = \infty > 100 = d_1(v)$, violating S2.
+3. Therefore only S1 is true.
+@@ final | Final answer
+**Option A - only S1 is true.**
+@@ option A | correct
+S1 holds because a larger hop budget gives a superset of paths. S2 fails on the example above where $d_1(u) = \infty$ but $d_1(v) = 100$.
+@@ option B | incorrect
+S2 is not true: in the example, the edge $(u,v)$ is on the shortest path to $v$ yet $d_1(u) = \infty > d_1(v) = 100$. And S1 is true, so "only S2" cannot be correct.
+@@ option C | incorrect
+S1 is true but S2 is false (counter-example with a long cheap path and a short expensive edge), so "both" is wrong.
+@@ option D | incorrect
+S1 is true: $d_k(u)$ is non-increasing in $k$ because every path of at most $k$ edges is allowed with $k+1$ edges. So "neither" is wrong.
+@@ mistakes | Common mistakes
+- Treating $d_k$ as the unrestricted distance, for which $d(u) \le d(v)$ would hold whenever $u$ precedes $v$ on a shortest path (with non-negative weights).
+@@ takeaways | GATE takeaway
+Hop-bounded distances are non-increasing in $k$ and eventually reach the true distances (after $|V|-1$ rounds, if there is no negative cycle). Comparisons between *different vertices* at a fixed $k$ need not follow the unrestricted order.
+
+=== 2026 | CS-1 | 3 | CS-1 | 42
+status: review
+derived: D
+note: The control flow graph (blocks B1 to B5 with their statements) is in the original paper and is not available in the dataset, so the key (D) could not be re-derived. The explanation gives the available-expressions method and the official outcome.
+@@ concept | Concept: common subexpression elimination via available expressions
+An expression $e = x \,\text{op}\, y$ is **available** at a point if on **every** path from the entry to that point $e$ has been computed and neither $x$ nor $y$ has been **redefined** since the last computation. A computation of $e$ at a point where $e$ is available is **redundant** (a common subexpression) and can be replaced by the saved value.
+The data-flow equations (forward, intersection over predecessors):
+- $\text{IN}[B] = \bigcap_{P \in \text{pred}(B)} \text{OUT}[P]$,
+- $\text{OUT}[B] = \text{gen}[B] \cup (\text{IN}[B] - \text{kill}[B])$.
+@@ understanding | Understanding the question
+Blocks B1 to B5 of a control flow graph (shown in the paper) contain assignments over integer variables. We must list the redundant expressions in B4 and B5. The options differ in whether $g*k$, $b+i$ and $c+m$ are redundant.
+@@ solution | Step-by-step solution
+1. For every block compute $\text{gen}$ (expressions computed whose operands are not later changed in the same block) and $\text{kill}$ (expressions that contain a variable assigned in the block).
+2. Solve $\text{IN}/\text{OUT}$ iteratively (start with $\text{OUT}[B] = $ all expressions for non-entry blocks, and shrink).
+3. An expression computed in $B_4$ or $B_5$ is **redundant** only if it is in $\text{IN}$ of that block (available on **all** incoming paths) and has not been killed earlier in the same block.
+4. According to the official key, the result is: $B_4$ has the redundant expression $g*k$, and $B_5$ has none ($b+i$ in $B_4$ and $c+m$ in $B_5$ are not available on every incoming path, typically because one path redefines an operand or does not compute the expression).
+
+| Block | Redundant expressions (official) |
+|---|---|
+| B4 | $\{g*k\}$ |
+| B5 | $\{\}$ |
+
+(The graph is needed to see exactly which path breaks $b+i$ and $c+m$.)
+@@ final | Final answer
+**Option D** (as per the official key): B4: $\{g*k\}$; B5: $\{\}$.
+@@ option A | incorrect
+According to the key it lists $b+i$ in B4 and $c+m$ in B5 as redundant, but neither is available on all paths reaching its block (an operand is redefined, or the expression is missing on some path), so these are not common subexpressions.
+@@ option B | incorrect
+It correctly lists $g*k$ in B4 but adds $c+m$ in B5. According to the key, $c+m$ is not available on every path into B5, so it is not redundant there.
+@@ option C | incorrect
+It lists both $g*k$ and $b+i$ in B4 and nothing in B5. The key marks only $g*k$ as redundant in B4: $b+i$ is not available on every path to B4.
+@@ option D | correct
+Only $g*k$ in B4 is available on all incoming paths with unchanged operands; nothing is redundant in B5.
+@@ mistakes | Common mistakes
+- Using union instead of intersection at join points (an expression must be available on **all** paths).
+- Forgetting that an assignment to an operand kills the expression.
+@@ takeaways | GATE takeaway
+Available expressions: forward analysis, meet = intersection, kill on operand redefinition. Redundant = computed while already available.
+
+=== 2026 | CS-1 | 3 | CS-1 | 43
+status: verified
+derived: B
+@@ concept | Concept: join and projection in relational algebra
+The **natural/theta join** $R \bowtie_{\theta} S$ pairs tuples that satisfy condition $\theta$. The existential quantifier in a calculus-style set $\{u \mid \exists v, w\ (\ldots)\}$ becomes a **join on the shared variable** followed by a **projection** onto the attribute that is kept. Join is commutative: $R \bowtie_\theta S = S \bowtie_\theta R$.
+@@ understanding | Understanding the question
+$R(P, Q)$ and $S(X, Y)$. $E = \{\langle u\rangle \mid \exists v\,\exists w\ (\langle u, v\rangle \in R \wedge \langle v, w\rangle \in S)\}$. Find the equivalent algebra expression.
+@@ solution | Step-by-step solution
+1. $\langle u, v \rangle \in R$ means $u$ is a value of $P$ and $v$ the value of $Q$ in the same tuple of $R$.
+2. $\langle v, w \rangle \in S$ means $v$ is the value of $X$ (first attribute of $S$) and $w$ the value of $Y$.
+3. The same $v$ must appear in both: the join condition is $R.Q = S.X$.
+4. Keep only $u$, the $P$ value: $\pi_P(R \bowtie_{R.Q = S.X} S)$.
+5. By commutativity of join, this equals $\pi_P(S \bowtie_{S.X = R.Q} R)$, which is option (B).
+
+| Option | Join condition | Matches $R.Q = S.X$? |
+|---|---|---|
+| A | $R.P = S.X$ | no |
+| B | $S.X = R.Q$ | **yes** |
+| C | $R.P = S.Y$ | no |
+| D | $S.Y = R.Q$ | no |
+@@ final | Final answer
+**Option B:** $\pi_P(S \bowtie_{S.X = R.Q} R)$.
+@@ option A | incorrect
+It joins on $R.P = S.X$, so it relates the *first* attribute of $R$ to the first of $S$. The query needs the *second* attribute of $R$ ($v$) to match the first of $S$.
+@@ option B | correct
+The condition $S.X = R.Q$ links the second attribute of $R$ with the first attribute of $S$ (the shared $v$), and projecting $P$ returns $u$.
+@@ option C | incorrect
+It joins on $R.P = S.Y$, matching $u$ with the *second* attribute of $S$. Neither side of the equality is the shared variable $v$.
+@@ option D | incorrect
+It joins on $S.Y = R.Q$: the second attribute of $S$ ($w$) against $v$. In the query $v$ is the first attribute of $S$, so this joins the wrong column.
+@@ mistakes | Common mistakes
+- Swapping the roles of $X$ and $Y$ (position in the tuple matters).
+@@ takeaways | GATE takeaway
+Translate each tuple pattern: variables repeated in two relations become join conditions; variables that are quantified away (here $v$, $w$) are not projected.
+
+=== 2026 | CS-1 | 3 | CS-1 | 44
+status: verified
+derived: B
+@@ concept | Concept: TCP slow start by rounds
+In **slow start** the congestion window starts at 1 segment and **doubles every RTT** (each ACK increases it by one segment). In round $r$ ($r = 1, 2, \dots$) the sender transmits $2^{r-1}$ segments back to back at the start of the round, and round $r$ begins at time $(r - 1) \cdot \text{RTT}$. Slow start lasts until the window reaches the **threshold**.
+@@ understanding | Understanding the question
+Threshold 10000 segments, RTT 1 ms, no losses, segments numbered from 1. Find the time interval in which the transmission of segment 2000 starts (time measured from the start of the transmission).
+@@ solution | Step-by-step solution
+1. Segments sent in rounds:
+
+| Round | Starts at | Segments sent | Cumulative segments |
+|---|---|---|---|
+| 1 | 0 ms | 1 | 1 |
+| 2 | 1 ms | 2 | 3 |
+| 3 | 2 ms | 4 | 7 |
+| ... | ... | ... | $2^r - 1$ |
+| 10 | 9 ms | 512 | 1023 |
+| 11 | 10 ms | 1024 | 2047 |
+
+2. After round $r$ the cumulative total is $2^r - 1$. Round 10 ends with segment 1023; round 11 covers segments $1024$ to $2047$, so **segment 2000 is sent in round 11**.
+3. Round 11 begins at $t = (11 - 1) \times 1\ \text{ms} = 10$ ms and its window (1024 segments) is still below the threshold of 10000, so the doubling pattern holds.
+4. Segment 2000 therefore starts transmission within round 11, i.e. $10 \le t < 11$ ms.
+@@ final | Final answer
+**Option B - $10 \le t < 11$.**
+@@ option A | incorrect
+$9 \le t < 10$ is round 10, which sends segments 512 to 1023. Segment 2000 is not among them.
+@@ option B | correct
+Segment 2000 belongs to round 11 (segments 1024 to 2047), which starts at 10 ms and ends before 11 ms.
+@@ option C | incorrect
+$11 \le t < 12$ is round 12, which would carry segments 2048 to 4095, so it starts after segment 2000.
+@@ option D | incorrect
+$12 \le t < 13$ is round 13 (segments 4096 to 8191); segment 2000 is long before that.
+@@ mistakes | Common mistakes
+- Using $2^r$ instead of $2^r - 1$ for the cumulative count, or starting round 1 at 1 ms.
+- Applying congestion avoidance (linear growth) too early: the threshold of 10000 is not reached until round 14.
+@@ takeaways | GATE takeaway
+In slow start the cumulative segments after $r$ RTTs are $2^r - 1$. Find the round containing the target segment, then multiply (round $-1$) by RTT.
+
+=== 2026 | CS-1 | 3 | CS-1 | 45
+status: verified
+derived: B
+@@ concept | Concept: window size for 100% utilisation of a sliding-window protocol
+The sender can transmit $W$ frames before it must wait for an acknowledgement. Link utilisation is 100% when the sender never idles, i.e. when the window covers the **whole cycle** from the start of the first frame's transmission until its ACK returns:
+$$W \cdot T_t \ \ge\ T_t + 2T_p \quad\Longrightarrow\quad W \ge 1 + \frac{2T_p}{T_t}.$$
+$T_t$ = transmission time of one frame, $T_p$ = one-way propagation delay.
+@@ understanding | Understanding the question
+Frame size 1000 bits, bandwidth 100 kbps, one-way propagation delay 100 ms, ACK transmission and processing time are zero. Find the minimum window size for 100% utilisation.
+@@ solution | Step-by-step solution
+1. Transmission time: $T_t = \dfrac{1000\ \text{bits}}{100 \times 10^3\ \text{bits/s}} = 10$ ms.
+2. Propagation delay: $T_p = 100$ ms, so the round-trip propagation is $2T_p = 200$ ms.
+3. Cycle time until the first ACK returns: $T_t + 2T_p = 10 + 200 = 210$ ms.
+4. Frames needed to fill the cycle: $W = \dfrac{210}{10} = 21$.
+
+| Quantity | Value |
+|---|---|
+| $T_t$ | 10 ms |
+| $2T_p$ | 200 ms |
+| $W = 1 + 2T_p/T_t$ | $1 + 20 = 21$ |
+@@ final | Final answer
+**Option B - 21.**
+@@ option A | incorrect
+10 is $T_p / T_t$: it ignores the return trip of the acknowledgement and the first frame itself. With 10 frames the sender idles for most of the cycle.
+@@ option B | correct
+$W = 1 + 2T_p/T_t = 1 + 200/10 = 21$ frames keeps the link busy for the whole 210 ms cycle.
+@@ option C | incorrect
+20 is $2T_p/T_t$: it covers the round trip but forgets the transmission time of the first frame. The sender would still be idle for $T_t = 10$ ms before the first ACK arrives.
+@@ option D | incorrect
+11 is $1 + T_p/T_t$, which uses the one-way instead of the round-trip delay; the ACK needs another 100 ms to come back.
+@@ mistakes | Common mistakes
+- Forgetting the $+1$ (the transmission time of the first frame).
+- Using the one-way delay instead of the round trip.
+@@ takeaways | GATE takeaway
+$W_{\min} = 1 + 2a$, where $a = T_p/T_t$. Utilisation $= \min\!\big(1,\ W/(1+2a)\big)$.
+
+=== 2026 | CS-1 | 3 | CS-1 | 46
+status: verified
+derived: A,C,D
+@@ concept | Concept: simplifying a function with $|x|$, then analysing extrema and differentiability
+Remove the absolute value by splitting into the cases $x \ge 0$ and $x < 0$. A point is a **local maximum** if $f(x_0) \ge f(x)$ near $x_0$. A function is **differentiable** at $x_0$ if the left and right derivatives exist and agree; $f'$ is **continuous** if there is no jump in $f'$; $f'$ is differentiable at $x_0$ iff the left and right values of $f''$ agree.
+@@ understanding | Understanding the question
+$f(x) = \left(\dfrac{|x|}{2} - x\right)\left(x - \dfrac{|x|}{2}\right)$. Determine which of the statements about local extrema and the smoothness of $f'$ are true.
+@@ solution | Step-by-step solution
+1. **Case $x \ge 0$:** $|x| = x$, so $f = \left(\tfrac x2 - x\right)\left(x - \tfrac x2\right) = \left(-\tfrac x2\right)\left(\tfrac x2\right) = -\dfrac{x^2}{4}$.
+2. **Case $x < 0$:** $|x| = -x$, so $f = \left(-\tfrac x2 - x\right)\left(x + \tfrac x2\right) = \left(-\tfrac{3x}{2}\right)\left(\tfrac{3x}{2}\right) = -\dfrac{9x^2}{4}$.
+3. So $f(x) = -\tfrac14 x^2$ for $x \ge 0$ and $-\tfrac94 x^2$ for $x < 0$. Both pieces are $\le 0$ and equal $0$ at $x = 0$.
+4. **(A) local maximum:** $f(0) = 0 \ge f(x)$ for all $x$, so $x = 0$ is a (global) maximum. ✔
+5. **(B) local minimum:** each piece is a downward parabola, strictly decreasing away from 0 on both sides; there is no local minimum. ✘
+6. **(C) $f'$ continuous:** $f'(x) = -\tfrac{x}{2}$ for $x > 0$ and $-\tfrac{9x}{2}$ for $x < 0$. Both tend to $0$ at $0$, and the derivative at $0$ from the definition is $0$. So $f'$ is continuous everywhere. ✔
+7. **(D) $f'$ not differentiable:** $f''(x) = -\tfrac12$ for $x > 0$ but $-\tfrac92$ for $x < 0$. The one-sided derivatives of $f'$ at $0$ differ, so $f'$ is not differentiable at $0$. ✔
+
+| Piece | $f$ | $f'$ | $f''$ |
+|---|---|---|---|
+| $x > 0$ | $-x^2/4$ | $-x/2$ | $-1/2$ |
+| $x < 0$ | $-9x^2/4$ | $-9x/2$ | $-9/2$ |
+| at 0 | 0 | 0 (both sides agree) | jump from $-9/2$ to $-1/2$ |
+
+```svg
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 210' width='500' height='210'><rect width='500' height='210' fill='#ffffff'/><defs><marker id='ahc' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#374151'/></marker></defs><line x1='20' y1='40' x2='480' y2='40' stroke='#6b7280' stroke-width='1.2' /><line x1='250' y1='10' x2='250' y2='200' stroke='#6b7280' stroke-width='1.2' /><path d='M205.0,100.8 L206.5,96.8 L208.0,92.9 L209.5,89.2 L211.0,85.6 L212.5,82.2 L214.0,78.9 L215.5,75.7 L217.0,72.7 L218.5,69.8 L220.0,67.0 L221.5,64.4 L223.0,61.9 L224.5,59.5 L226.0,57.3 L227.5,55.2 L229.0,53.2 L230.5,51.4 L232.0,49.7 L233.5,48.2 L235.0,46.8 L236.5,45.5 L238.0,44.3 L239.5,43.3 L241.0,42.4 L242.5,41.7 L244.0,41.1 L245.5,40.6 L247.0,40.3 L248.5,40.1 L250.0,40.0' fill='none' stroke='#2563eb' stroke-width='2.5'/><path d='M250.0,40.0 L251.5,40.0 L253.0,40.0 L254.5,40.1 L256.0,40.1 L257.5,40.2 L259.0,40.3 L260.5,40.4 L262.0,40.5 L263.5,40.6 L265.0,40.8 L266.5,40.9 L268.0,41.1 L269.5,41.3 L271.0,41.5 L272.5,41.7 L274.0,41.9 L275.5,42.2 L277.0,42.4 L278.5,42.7 L280.0,43.0 L281.5,43.3 L283.0,43.6 L284.5,44.0 L286.0,44.3 L287.5,44.7 L289.0,45.1 L290.5,45.5 L292.0,45.9 L293.5,46.3 L295.0,46.8 L296.5,47.2 L298.0,47.7 L299.5,48.2 L301.0,48.7 L302.5,49.2 L304.0,49.7 L305.5,50.3 L307.0,50.8 L308.5,51.4 L310.0,52.0 L311.5,52.6 L313.0,53.2 L314.5,53.9 L316.0,54.5 L317.5,55.2 L319.0,55.9 L320.5,56.6 L322.0,57.3 L323.5,58.0 L325.0,58.8 L326.5,59.5 L328.0,60.3 L329.5,61.1 L331.0,61.9 L332.5,62.7 L334.0,63.5 L335.5,64.4 L337.0,65.2 L338.5,66.1 L340.0,67.0' fill='none' stroke='#dc2626' stroke-width='2.5'/><text x='150' y='150' text-anchor='middle' font-size='11' fill='#2563eb' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>for x below 0: -9x^2/4 (steeper)</text><text x='370' y='120' text-anchor='middle' font-size='11' fill='#dc2626' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>for x at or above 0: -x^2/4</text><text x='260' y='34' text-anchor='start' font-size='11' fill='#065f46' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>local max at 0</text></svg>
+```
+@@ final | Final answer
+**Options A, C and D.**
+@@ option A | correct
+$f(x) \le 0 = f(0)$ for every $x$, so $x = 0$ is a local (indeed global) maximum.
+@@ option B | incorrect
+On each side of 0 the function strictly decreases away from the maximum (downward parabolas) and tends to $-\infty$, so it has no local minimum.
+@@ option C | correct
+The derivative is $-x/2$ for $x > 0$ and $-9x/2$ for $x < 0$, both approaching 0 as $x \to 0$, and $f'(0) = 0$. So $f'$ is continuous on $\mathbb{R}$.
+@@ option D | correct
+The second derivative jumps from $-9/2$ (left of 0) to $-1/2$ (right of 0). The left and right derivatives of $f'$ at 0 disagree, so $f'$ is not differentiable at 0.
+@@ mistakes | Common mistakes
+- Not splitting the absolute value into cases (the expression then looks like a single parabola).
+- Forgetting to check the derivative at the join point $x = 0$ directly from the definition.
+@@ takeaways | GATE takeaway
+A function can be $C^1$ but not $C^2$: continuous first derivative with a jump in the second derivative.
+
+=== 2026 | CS-1 | 3 | CS-1 | 47
+status: verified
+derived: A
+@@ concept | Concept: vertex cover and forced vertices
+A **vertex cover** is a set $S$ of vertices that touches every edge. For every vertex $v \notin S$, **all of its neighbours must be in $S$** (otherwise an edge $\{v, w\}$ with $w \notin S$ would be uncovered). Hence a vertex of large degree is forced into a small cover.
+@@ understanding | Understanding the question
+$G$ has minimum vertex cover size $k$. For $S$ any minimum vertex cover (size $k$), which condition on a vertex $v$ **always** guarantees $v \in S$?
+@@ solution | Step-by-step solution
+1. **(A) $\deg(v) \ge k + 1$.** Suppose $v \notin S$. Then every neighbour of $v$ must be in $S$, so $|S| \ge \deg(v) \ge k + 1 > k$, contradicting $|S| = k$. Hence $v \in S$. ✔
+2. **(B) $v$ lies on a path of length $k+1$.** Counter-example: the path $a - b - c$ has minimum cover $\{b\}$, $k = 1$. The path itself has length $2 = k + 1$ and contains $a$, but $a \notin S$. ✘
+3. **(C) $v$ lies on a cycle of length $k+1$.** Counter-example: the triangle $K_3$ has minimum cover size $k = 2$ and is a cycle of length $3 = k+1$. A minimum cover is any 2 of the 3 vertices, so the omitted vertex lies on the cycle but is not in $S$. ✘
+4. **(D) $v$ is part of a clique of size $k$.** Counter-example: for the path $a - b - c$ ($k = 1$) the single vertex $a$ is a clique of size 1, but $a \notin S = \{b\}$. ✘ (More generally, a clique of size $k$ needs $k - 1$ of its vertices in the cover, not all of them.)
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+If $v$ were outside $S$, all its $\ge k+1$ neighbours would have to be in $S$, making $|S| \ge k+1$, a contradiction. So every vertex of degree at least $k + 1$ belongs to every minimum vertex cover.
+@@ option B | incorrect
+A long path does not force any particular vertex: in $a - b - c$ the minimum cover is $\{b\}$ ($k=1$), and $a$ lies on a path of length $k+1 = 2$ yet is not in the cover.
+@@ option C | incorrect
+In the triangle $K_3$, $k = 2$ and the triangle is a cycle of length $k+1 = 3$. A minimum cover omits exactly one of its vertices, so lying on such a cycle does not force membership.
+@@ option D | incorrect
+A clique of size $k$ needs only $k - 1$ of its vertices in a cover, so a particular vertex of it may be left out. In $a - b - c$ ($k = 1$) the vertex $a$ is a clique of size 1 yet is not in the cover.
+@@ mistakes | Common mistakes
+- Confusing vertex cover with independent set or clique.
+@@ takeaways | GATE takeaway
+Kernelisation rule: any vertex of degree greater than $k$ must be in every vertex cover of size at most $k$.
+
+=== 2026 | CS-1 | 3 | CS-1 | 48
+status: verified
+derived: B,D
+@@ concept | Concept: minimal sum of products with a Karnaugh map
+Group adjacent 1s into **prime implicants** (rectangles of size 1, 2, 4, 8 with wrap-around). A **minimal SOP** uses essential prime implicants plus the cheapest cover of the remaining 1s. Several different minimal covers can exist, and **all** of them are valid minimal answers.
+@@ understanding | Understanding the question
+$F(P,Q,R,S) = \Sigma m(1,2,3,4,5,7,10,12,13,14)$. Which of the four SOP expressions are minimal sum-of-products forms of $F$?
+@@ solution | Step-by-step solution
+1. K-map (rows $PQ$, columns $RS$; $P$ is the MSB):
+
+| $PQ \backslash RS$ | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| 00 | 0 | 1 | 1 | 1 |
+| 01 | 1 | 1 | 1 | 0 |
+| 11 | 1 | 1 | 0 | 1 |
+| 10 | 0 | 0 | 0 | 1 |
+
+2. Prime implicants:
+
+| Implicant | Covers minterms |
+|---|---|
+| $\bar P S$ | 1, 3, 5, 7 |
+| $Q\bar R$ | 4, 5, 12, 13 |
+| $\bar P \bar Q R$ | 2, 3 |
+| $\bar Q R \bar S$ | 2, 10 |
+| $P R \bar S$ | 10, 14 |
+| $P Q \bar S$ | 12, 14 |
+
+3. **Essential:** $\bar P S$ (only it covers minterm 1) and $Q\bar R$ (only it covers minterm 4). They cover $1,3,4,5,7,12,13$. Remaining: $2, 10, 14$.
+4. Cover $\{2, 10, 14\}$ with two more implicants. The possible choices are:
+   - $\bar P\bar Q R$ (2) + $P R\bar S$ (10, 14) $\Rightarrow$ **option B**;
+   - $\bar Q R\bar S$ (2, 10) + $PQ\bar S$ (14) $\Rightarrow$ **option D**;
+   - $\bar Q R\bar S$ (2, 10) + $P R\bar S$ (14) (also minimal, not offered).
+   Each uses 4 terms and 10 literals.
+5. **Option A** ($\bar P S + Q\bar R + \bar P\bar Q R + \bar Q R\bar S$) never covers minterm 14, so it is not equal to $F$. **Option C** ($\bar P S + Q\bar R + PQ\bar S + PR\bar S$) never covers minterm 2, so it is not equal to $F$. A program comparing each expression with $F$ confirms this: A differs at minterm 14 and C at minterm 2, while B and D equal $F$.
+@@ final | Final answer
+**Options B and D.**
+@@ option A | incorrect
+$\bar P S + Q\bar R + \bar P\bar Q R + \bar Q R\bar S$ leaves minterm 14 ($PQR\bar S$) uncovered, so it does not represent $F$ at all, minimal or not.
+@@ option B | correct
+$\bar P S + Q\bar R + \bar P\bar Q R + P R\bar S$ covers all ten minterms with 4 terms and 10 literals: a minimal cover.
+@@ option C | incorrect
+$\bar P S + Q\bar R + PQ\bar S + PR\bar S$ leaves minterm 2 ($\bar P\bar Q R\bar S$) uncovered, so it is not equal to $F$.
+@@ option D | correct
+$\bar P S + Q\bar R + PQ\bar S + \bar Q R\bar S$ also covers all ten minterms with 4 terms and 10 literals, so it is another minimal cover.
+@@ mistakes | Common mistakes
+- Assuming the minimal SOP is unique (here there are three equally small covers).
+- Forgetting that an expression must first *equal* $F$ before the question of minimality arises.
+@@ takeaways | GATE takeaway
+Find prime implicants, take the essential ones, then cover the rest with the fewest terms. Check each option's coverage minterm by minterm.
+
+=== 2026 | CS-1 | 3 | CS-1 | 49
+status: verified
+derived: A,D
+@@ concept | Concept: cut and cycle properties of minimum spanning trees
+With **distinct edge weights** the MST is unique, and:
+- **Cycle property:** the heaviest edge on any cycle is in **no** MST.
+- **Cut property:** the lightest edge crossing any cut (partition of the vertices) is in **every** MST.
+@@ understanding | Understanding the question
+$G$ is a simple undirected graph with unique edge weights. Which statements about MSTs are true?
+@@ solution | Step-by-step solution
+1. **(A) Largest edge on every cycle is in no MST:** this is exactly the cycle property. ✔
+2. **(B) Smallest edge on every cycle is in every MST:** false. A light edge of one cycle can be the heaviest edge of another cycle. Counter-example: vertices $a, b, c, x$ with edges $ax = 1$, $xb = 2$, $ab = 10$, $bc = 11$, $ca = 12$. In the cycle $a, b, c$ the smallest edge is $ab = 10$. But $ab$ is the heaviest edge of the cycle $a, x, b$, so it is in no MST; the MST is $\{ax, xb, bc\}$. ✘
+3. **(C) Largest edge incident to a vertex is in no MST:** false. A vertex of degree 1 has only one incident edge (its largest), and every spanning tree must contain it. ✘
+4. **(D) Smallest edge incident to a vertex is in every MST:** true. Take the cut $(\{v\}, V - \{v\})$: the lightest edge crossing it is $v$'s lightest incident edge, which belongs to every MST by the cut property. ✔
+
+| Statement | Reason |
+|---|---|
+| A | cycle property |
+| B | counter-example: $ab$ is smallest on cycle $abc$ but largest on cycle $axb$ |
+| C | pendant vertex: its only edge is also its largest |
+| D | cut property for the cut $\{v\}$ |
+@@ final | Final answer
+**Options A and D.**
+@@ option A | correct
+The cycle property: a maximum-weight edge of a cycle can always be removed without disconnecting the graph, and with unique weights it is never in an MST.
+@@ option B | incorrect
+The smallest edge of one cycle may be the largest edge of another cycle. In the example, $ab$ (weight 10) is the lightest edge of triangle $abc$ yet the heaviest in cycle $a x b$, so it is excluded from the MST.
+@@ option C | incorrect
+For a leaf vertex the single incident edge is automatically its largest, and it must be in every spanning tree, so the statement fails.
+@@ option D | correct
+By the cut property applied to the cut separating $v$ from the rest, the lightest edge leaving $v$ is in every MST.
+@@ mistakes | Common mistakes
+- Applying the cycle property in reverse: the lightest edge on a cycle is **not** forced into the MST.
+@@ takeaways | GATE takeaway
+Cycle property excludes the heaviest edge of a cycle; cut property includes the lightest edge of a cut. A vertex's lightest edge is the cut-property special case.
+
+=== 2026 | CS-1 | 3 | CS-1 | 50
+status: verified
+derived: B,D
+@@ concept | Concept: DFS timestamps and edge classification
+In a depth-first search each vertex gets a **discovery time** $d[\cdot]$ and a **finishing time** $f[\cdot]$. Parenthesis theorem: for any two vertices $x, y$ the intervals $[d[x], f[x]]$ and $[d[y], f[y]]$ are either **disjoint** or **one contains the other**; they never partially overlap. For an edge $(u, v)$:
+
+| Edge type | Timestamp pattern |
+|---|---|
+| tree or forward | $d[u] < d[v] < f[v] < f[u]$ ($v$ is a descendant of $u$) |
+| back | $d[v] < d[u] < f[u] < f[v]$ ($v$ is an ancestor of $u$) |
+| cross | $d[v] < f[v] < d[u] < f[u]$ ($v$ finished before $u$ was discovered) |
+
+A directed graph is acyclic iff DFS finds **no back edge**.
+@@ understanding | Understanding the question
+DFS (standard timestamps; the algorithm text is not reproduced in the dataset) runs on a directed **acyclic** graph. For an edge $(u,v)$ which patterns can never occur?
+@@ solution | Step-by-step solution
+1. **(A) $d[u] < d[v] < f[v] < f[u]$:** $v$ is a proper descendant of $u$ (tree or forward edge). Possible in a DAG.
+2. **(B) $d[v] < d[u] < f[u] < f[v]$:** $v$ is an ancestor of $u$ while $u \to v$ is an edge: a **back edge**, which closes a cycle. Impossible in a DAG.
+3. **(C) $d[v] < f[v] < d[u] < f[u]$:** disjoint intervals, $v$ already finished when $u$ is discovered: a **cross edge**. Possible in a DAG.
+4. **(D) $d[u] < d[v] < f[u] < f[v]$:** the intervals partially overlap ($u$ starts first, $v$ starts inside $u$ but finishes after $u$). By the parenthesis theorem this never happens in any DFS. Impossible.
+5. Hence B and D can never be correct.
+@@ final | Final answer
+**Options B and D.**
+@@ option A | incorrect
+$d[u] < d[v] < f[v] < f[u]$ is the normal tree/forward-edge pattern (v nested inside u). It certainly occurs in DAGs, so it is not an "impossible" relation.
+@@ option B | correct
+This pattern means $v$ is an ancestor of $u$, so $u \to v$ is a back edge and together with the tree path from $v$ to $u$ it forms a directed cycle, impossible in a DAG.
+@@ option C | incorrect
+$d[v] < f[v] < d[u] < f[u]$ is a cross edge to an already finished vertex. In a DAG this happens often (for example, two branches sharing a successor), so it is possible.
+@@ option D | correct
+The partially overlapping intervals violate the parenthesis theorem: DFS intervals are always nested or disjoint, never crossing.
+@@ mistakes | Common mistakes
+- Forgetting that crossing intervals (option D) are impossible in every DFS, not only in DAGs.
+@@ takeaways | GATE takeaway
+DFS intervals nest or are disjoint. In a DAG there are no back edges; the only legal patterns for an edge $(u,v)$ are tree/forward (nested) and cross (disjoint, $v$ first).

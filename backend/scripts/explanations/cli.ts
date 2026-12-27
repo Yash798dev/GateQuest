@@ -10,6 +10,8 @@ import dotenv from 'dotenv';
 import { PrismaClient, ExplanationStatus } from '@prisma/client';
 import { AuthoredEntry, DatasetQuestion, datasetKey, entryKey, keyMatches, parseAuthoredFile, toContent, validateEntry } from '../../src/services/explanations/format';
 
+import { loadDatasetFile } from '../import/load-dataset';
+
 dotenv.config();
 
 function arg(name: string): string | undefined {
@@ -18,7 +20,7 @@ function arg(name: string): string | undefined {
 }
 
 function loadDataset(file: string): DatasetQuestion[] {
-  return JSON.parse(fs.readFileSync(file, 'utf8'));
+  return loadDatasetFile(file);
 }
 
 function loadEntries(dir: string): { entries: AuthoredEntry[]; files: Map<string, string> } {

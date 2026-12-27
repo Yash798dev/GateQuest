@@ -1,0 +1,350 @@
+# GATE 2026, paper CS-1 (session 3) - Computer Science Q31-40.
+
+=== 2026 | CS-1 | 3 | CS-1 | 31
+status: verified
+derived: A,B,C
+@@ concept | Concept: normal forms and dependency preservation
+A decomposition of a relation $R$ should be **lossless** (the join returns $R$) and ideally **dependency preserving** (every functional dependency of $R$ can be checked inside one decomposed table).
+
+| Normal form | Lossless + dependency-preserving decomposition always possible? |
+|---|---|
+| 1NF | yes (trivially: every relational table is already in 1NF) |
+| 2NF | yes (any 3NF result is also in 2NF) |
+| **3NF** | **yes** (the 3NF *synthesis* algorithm from a minimal cover) |
+| **BCNF** | **not always** (it may be impossible to preserve all FDs) |
+@@ understanding | Understanding the question
+Four statements about dependency-preserving decompositions into 1NF, 2NF, 3NF and BCNF are given. Select the true ones.
+@@ solution | Step-by-step solution
+1. **(A) 3NF: true.** The synthesis algorithm takes a minimal cover, creates one relation per left side, adds a key relation if needed, and the result is lossless, dependency preserving and in 3NF. So it is **always** possible.
+2. **(B) 1NF: true.** A relation with atomic attribute values is already in 1NF, so the decomposition consisting of the relation itself is dependency preserving.
+3. **(C) BCNF "not always possible": true.** Classic example: $R(A, B, C)$ with $AB \to C$ and $C \to B$. The key is $AB$ (and $AC$); $C \to B$ violates BCNF because $C$ is not a superkey. Decomposing on $C \to B$ gives $R_1(C, B)$ and $R_2(A, C)$, and the dependency $AB \to C$ can no longer be checked in a single table: it is **lost**.
+4. **(D) 2NF "not always possible": false.** Since a dependency-preserving 3NF decomposition always exists and every 3NF relation is also in 2NF, a dependency-preserving 2NF decomposition always exists.
+
+| Statement | Verdict |
+|---|---|
+| A: 3NF always possible | true |
+| B: 1NF always possible | true |
+| C: BCNF not always possible | true |
+| D: 2NF not always possible | false |
+@@ final | Final answer
+**Options A, B and C.**
+@@ option A | correct
+The 3NF synthesis algorithm always produces a lossless, dependency-preserving 3NF decomposition. This is the key practical advantage of 3NF over BCNF.
+@@ option B | correct
+Every relational table is in 1NF (atomic attribute values), so taking the relation itself as the decomposition preserves every dependency.
+@@ option C | correct
+Some relations cannot be put into BCNF without losing a dependency, for instance $R(A,B,C)$ with $AB \to C$ and $C \to B$. So it is not always possible.
+@@ option D | incorrect
+It claims 2NF may be unachievable, but any 3NF decomposition is also 2NF, and a dependency-preserving 3NF decomposition always exists. So a dependency-preserving 2NF decomposition always exists.
+@@ mistakes | Common mistakes
+- Thinking BCNF is simply "3NF plus a little more" and always preserves dependencies.
+@@ takeaways | GATE takeaway
+3NF: always lossless **and** dependency-preserving. BCNF: always lossless but **not** always dependency-preserving.
+@@ related | Related ideas
+Hierarchy: BCNF $\subset$ 3NF $\subset$ 2NF $\subset$ 1NF.
+
+=== 2026 | CS-1 | 3 | CS-1 | 32
+status: verified
+derived: 3
+@@ concept | Concept: continuity of a piecewise function and limits at 0
+$f$ is continuous at $0$ iff $\lim_{x\to 0^-} f(x) = f(0) = \lim_{x\to 0^+} f(x)$. For a function that blows up like $\ln x$ as $x \to 0^+$, the limit exists only if the coefficient of the unbounded term is zero.
+@@ understanding | Understanding the question
+$f(x) = c_1 e^x - c_2 \ln\!\left(\dfrac1x\right)$ for $x > 0$ and $f(x) = 3$ otherwise. Given that $f$ is continuous at $0$, find $c_1 + c_2$.
+@@ solution | Step-by-step solution
+1. For $x \le 0$, $f(x) = 3$, so $f(0) = 3$ and $\lim_{x\to0^-}f(x) = 3$.
+2. For $x > 0$: $\ln(1/x) = -\ln x$, so $f(x) = c_1 e^x + c_2 \ln x$.
+3. As $x \to 0^+$: $e^x \to 1$ and $\ln x \to -\infty$. The limit of $c_1 e^x + c_2\ln x$ is finite only if $c_2 = 0$ (otherwise it tends to $\pm\infty$).
+4. With $c_2 = 0$: $\lim_{x\to 0^+} f(x) = c_1 \cdot 1 = c_1$. Continuity requires $c_1 = 3$.
+5. Hence $c_1 + c_2 = 3 + 0 = 3$.
+@@ final | Final answer
+**3.**
+@@ mistakes | Common mistakes
+- Setting $c_1 - c_2 \ln(\ldots) = 3$ without noticing that the logarithm diverges, so $c_2$ must be $0$.
+@@ takeaways | GATE takeaway
+When a term diverges at the join point, its coefficient has to vanish; then equate the remaining finite limit with the value on the other side.
+
+=== 2026 | CS-1 | 3 | CS-1 | 33
+status: verified
+derived: 11
+@@ concept | Concept: full binary trees
+A **full binary tree** is one in which every node has either 0 or 2 children. If it has $i$ internal nodes it has $i + 1$ leaves, hence $n = 2i + 1$ nodes in total. The **height** is the number of edges on the longest root-to-leaf path.
+@@ understanding | Understanding the question
+Find the greatest possible height of a full binary tree with 23 nodes.
+@@ solution | Step-by-step solution
+1. $n = 2i + 1 = 23 \Rightarrow i = 11$ internal nodes and $12$ leaves.
+2. A path from the root to a leaf passes through internal nodes and ends at a leaf. The number of edges equals the number of internal nodes on the path (each internal node on the path contributes the edge going down to its child on the path). With only 11 internal nodes the path can have at most 11 internal nodes, hence at most **11 edges**.
+3. This is achieved by the **"caterpillar" (chain) tree**: every internal node has one leaf child and one internal child, forming a spine of 11 internal nodes; the last internal node has two leaf children. The deepest leaf is at depth 11.
+4. Check the count: 11 internal + 12 leaves = 23 nodes ✔ and the height is 11 edges.
+
+```svg
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 360' width='480' height='360'><rect width='480' height='360' fill='#ffffff'/><text x='120' y='16' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>Full binary tree, 23 nodes, height 11</text><line x1='60' y1='40' x2='60' y2='68' stroke='#374151' stroke-width='1.8' /><line x1='60' y1='40' x2='105' y2='68' stroke='#374151' stroke-width='1.8' /><line x1='60' y1='68' x2='60' y2='96' stroke='#374151' stroke-width='1.8' /><line x1='60' y1='68' x2='105' y2='96' stroke='#374151' stroke-width='1.8' /><line x1='60' y1='96' x2='60' y2='124' stroke='#374151' stroke-width='1.8' /><line x1='60' y1='96' x2='105' y2='124' stroke='#374151' stroke-width='1.8' /><line x1='60' y1='124' x2='60' y2='152' stroke='#374151' stroke-width='1.8' /><line x1='60' y1='124' x2='105' y2='152' stroke='#374151' stroke-width='1.8' /><line x1='60' y1='152' x2='60' y2='180' stroke='#374151' stroke-width='1.8' /><line x1='60' y1='152' x2='105' y2='180' stroke='#374151' stroke-width='1.8' /><line x1='60' y1='180' x2='60' y2='208' stroke='#374151' stroke-width='1.8' /><line x1='60' y1='180' x2='105' y2='208' stroke='#374151' stroke-width='1.8' /><line x1='60' y1='208' x2='60' y2='236' stroke='#374151' stroke-width='1.8' /><line x1='60' y1='208' x2='105' y2='236' stroke='#374151' stroke-width='1.8' /><line x1='60' y1='236' x2='60' y2='264' stroke='#374151' stroke-width='1.8' /><line x1='60' y1='236' x2='105' y2='264' stroke='#374151' stroke-width='1.8' /><line x1='60' y1='264' x2='60' y2='292' stroke='#374151' stroke-width='1.8' /><line x1='60' y1='264' x2='105' y2='292' stroke='#374151' stroke-width='1.8' /><line x1='60' y1='292' x2='60' y2='320' stroke='#374151' stroke-width='1.8' /><line x1='60' y1='292' x2='105' y2='320' stroke='#374151' stroke-width='1.8' /><line x1='60' y1='320' x2='60' y2='348' stroke='#374151' stroke-width='1.8' /><line x1='60' y1='320' x2='105' y2='348' stroke='#374151' stroke-width='1.8' /><circle cx='60' cy='40' r='9' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='60' y='44' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'></text><circle cx='105' cy='68' r='9' fill='#fde68a' stroke='#b45309' stroke-width='1.5'/><text x='105' y='72' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'></text><circle cx='60' cy='68' r='9' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='60' y='72' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'></text><circle cx='105' cy='96' r='9' fill='#fde68a' stroke='#b45309' stroke-width='1.5'/><text x='105' y='100' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'></text><circle cx='60' cy='96' r='9' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='60' y='100' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'></text><circle cx='105' cy='124' r='9' fill='#fde68a' stroke='#b45309' stroke-width='1.5'/><text x='105' y='128' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'></text><circle cx='60' cy='124' r='9' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='60' y='128' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'></text><circle cx='105' cy='152' r='9' fill='#fde68a' stroke='#b45309' stroke-width='1.5'/><text x='105' y='156' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'></text><circle cx='60' cy='152' r='9' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='60' y='156' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'></text><circle cx='105' cy='180' r='9' fill='#fde68a' stroke='#b45309' stroke-width='1.5'/><text x='105' y='184' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'></text><circle cx='60' cy='180' r='9' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='60' y='184' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'></text><circle cx='105' cy='208' r='9' fill='#fde68a' stroke='#b45309' stroke-width='1.5'/><text x='105' y='212' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'></text><circle cx='60' cy='208' r='9' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='60' y='212' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'></text><circle cx='105' cy='236' r='9' fill='#fde68a' stroke='#b45309' stroke-width='1.5'/><text x='105' y='240' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'></text><circle cx='60' cy='236' r='9' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='60' y='240' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'></text><circle cx='105' cy='264' r='9' fill='#fde68a' stroke='#b45309' stroke-width='1.5'/><text x='105' y='268' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'></text><circle cx='60' cy='264' r='9' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='60' y='268' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'></text><circle cx='105' cy='292' r='9' fill='#fde68a' stroke='#b45309' stroke-width='1.5'/><text x='105' y='296' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'></text><circle cx='60' cy='292' r='9' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='60' y='296' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'></text><circle cx='105' cy='320' r='9' fill='#fde68a' stroke='#b45309' stroke-width='1.5'/><text x='105' y='324' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'></text><circle cx='60' cy='320' r='9' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='60' y='324' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'></text><circle cx='105' cy='348' r='9' fill='#fde68a' stroke='#b45309' stroke-width='1.5'/><text x='105' y='352' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'></text><circle cx='60' cy='348' r='9' fill='#fde68a' stroke='#b45309' stroke-width='1.5'/><text x='60' y='352' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'></text><text x='210' y='80' text-anchor='start' font-size='12' fill='#1d4ed8' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>11 internal nodes (blue): 2 children each</text><text x='210' y='100' text-anchor='start' font-size='12' fill='#b45309' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>12 leaves (yellow)</text><text x='210' y='130' text-anchor='start' font-size='12' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>every internal node of the spine</text><text x='210' y='146' text-anchor='start' font-size='12' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>has one leaf and one internal child</text></svg>
+```
+@@ final | Final answer
+**11.**
+@@ mistakes | Common mistakes
+- Answering 22 (a path using all 23 nodes), which is impossible because every internal node needs two children, so many nodes must be leaves hanging off the path.
+@@ takeaways | GATE takeaway
+For a full binary tree with $n$ nodes: internal $= (n-1)/2$, leaves $= (n+1)/2$, maximum height $= (n-1)/2$, minimum height $= \lceil \log_2 (n+1) \rceil - 1$.
+
+=== 2026 | CS-1 | 3 | CS-1 | 34
+status: verified
+derived: 9
+@@ concept | Concept: block scope and variable shadowing in C
+A variable declared inside a block `{ ... }` is visible only inside that block and **hides** (shadows) any outer variable with the same name for as long as the block lasts. Changes made to the inner variable do not affect the outer one. Once the block ends, the outer name refers to the outer variable again.
+@@ understanding | Understanding the question
+The function (reconstructed from the question) is:
+
+```
+void func(int i, int j) {
+    if (i < j) {
+        int i = 0;            /* a NEW variable, hides the parameter i */
+        while (i < 10) { j += 2; i++; }
+    }
+    printf("%d", i);          /* here "i" is the parameter again */
+}
+int main() { int i = 9, j = 10; func(i, j); }
+```
+We must find what `printf` prints.
+@@ solution | Step-by-step solution
+1. In `main`, `i = 9`, `j = 10`; the call passes copies, so the parameters are `i = 9`, `j = 10`.
+2. The test `i < j` is $9 < 10$, true, so the block is entered.
+3. Inside the block, `int i = 0;` declares a **new** variable that shadows the parameter. The loop runs while the inner `i < 10`: the inner `i` goes $0 \to 10$ and `j` (the parameter, **not** shadowed) is increased by 2 ten times, so `j` becomes $10 + 20 = 30$.
+4. After the closing brace the inner `i` no longer exists. `printf("%d", i)` uses the parameter `i`, which was never changed: **9**.
+
+| Variable | Before block | Inside block | After block |
+|---|---|---|---|
+| parameter `i` | 9 | hidden, unchanged | **9** |
+| inner `i` | - | 0 to 10 | destroyed |
+| `j` | 10 | 30 | 30 |
+@@ final | Final answer
+**9.**
+@@ mistakes | Common mistakes
+- Believing the loop changes the parameter `i` (answering 10).
+- Forgetting that `j` is not shadowed, so it does change (but is not printed).
+@@ takeaways | GATE takeaway
+An inner declaration with the same name creates a different variable. The outer one keeps its value and becomes visible again after the block.
+
+=== 2026 | CS-1 | 3 | CS-1 | 35
+status: verified
+derived: 6
+@@ concept | Concept: deadlock-free resource counts (pigeonhole argument)
+If $n$ processes each need **at most** $m$ instances of one resource type and the system has $k$ instances, deadlock can occur only if every process holds $m - 1$ instances and all are blocked waiting for one more. The **worst case** uses $n(m - 1)$ instances. Therefore the system is deadlock-free iff
+$$k \ge n(m - 1) + 1.$$
+@@ understanding | Understanding the question
+$k$ instances of resource R, 5 processes, each needing at most 2 instances, requested one at a time (the second only after the first). Find the smallest $k$ that guarantees freedom from deadlock.
+@@ solution | Step-by-step solution
+1. Worst case for deadlock: every process holds its **first** instance and waits for its second. That uses $5 \times (2 - 1) = 5$ instances.
+2. With $k = 5$ all instances are held, nobody can proceed: **deadlock** is possible (all five processes hold one instance and need one more).
+3. With $k = 6$ at least one instance is still free when every process holds one. That free instance goes to some process, which finishes and releases two instances, letting the others proceed in turn: **no deadlock**.
+4. Formula: $k_{\min} = n(m-1) + 1 = 5 \times 1 + 1 = 6$.
+
+| $k$ | Worst-case state | Deadlock? |
+|---|---|---|
+| 5 | five processes each hold 1, 0 free | possible |
+| 6 | five processes each hold 1, 1 free | impossible |
+@@ final | Final answer
+**6.**
+@@ mistakes | Common mistakes
+- Answering $5 \times 2 = 10$ (enough for everyone's maximum, which is sufficient but not minimal).
+- Answering 5 (the number of processes) or 2.
+@@ takeaways | GATE takeaway
+Minimum resources to avoid deadlock: $\sum (\text{max need}_i - 1) + 1$.
+
+=== 2026 | CS-1 | 3 | CS-1 | 36
+status: verified
+derived: C
+@@ concept | Concept: adding two IEEE 754 single-precision numbers
+A 32-bit float is $(-1)^s \times 1.f \times 2^{e - 127}$ with fields **sign (1) | exponent (8) | fraction (23)**. To add two numbers:
+1. align the smaller exponent to the larger by shifting its mantissa right;
+2. add the mantissas;
+3. normalise (make the leading digit exactly 1) and adjust the exponent;
+4. round, and re-assemble the bit fields.
+@@ understanding | Understanding the question
+$X = \texttt{35C00000}$ and $Y = \texttt{34A00000}$ are single-precision numbers and $Z = X + Y$. Find the hexadecimal pattern of $Z$.
+@@ solution | Step-by-step solution
+1. **Decode $X = \texttt{0x35C00000}$.** Binary: $0011\ 0101\ 1100\ 0000\ \dots$. Sign $0$; exponent bits $01101011_2 = 107$, so the true exponent is $107 - 127 = -20$; fraction $1000\dots0$, so the mantissa is $1.1_2 = 1.5$. Hence $X = 1.5 \times 2^{-20}$.
+2. **Decode $Y = \texttt{0x34A00000}$.** Binary: $0011\ 0100\ 1010\ 0000\ \dots$. Sign $0$; exponent bits $01101001_2 = 105$, so the true exponent is $-22$; fraction $0100\dots0$, so the mantissa is $1.01_2 = 1.25$. Hence $Y = 1.25 \times 2^{-22}$.
+3. **Align** $Y$ to the exponent of $X$ ($-20$): shift right by 2 places: $1.25 \times 2^{-22} = 0.0101_2 \times 2^{-20}$.
+4. **Add** the mantissas: $1.1000_2 + 0.0101_2 = 1.1101_2 = 1.8125$. This is already normalised, so the exponent stays $-20$ (biased 107).
+5. **Assemble:** sign $0$; exponent $107 = 01101011_2$; fraction $1101\,000\dots0$:
+   $$0\ \ 01101011\ \ 11010000000000000000000$$
+   regroup in nibbles: $0011\ 0101\ 1110\ 1000\ 0000\ 0000\ 0000\ 0000 = \texttt{35E80000}$.
+6. A direct computation with a floating-point library gives the same pattern, $\texttt{35E80000}$.
+
+| Quantity | Value |
+|---|---|
+| $X$ | $1.5 \times 2^{-20}$ |
+| $Y$ | $1.25 \times 2^{-22}$ |
+| $Z$ | $1.8125 \times 2^{-20}$ |
+| $Z$ in hex | **35E80000** |
+@@ final | Final answer
+**Option C - 35E80000.**
+@@ option A | incorrect
+35C80000 has the same exponent as $X$ but the fraction field is `1001`: it represents $1.5625 \times 2^{-20} = 1.5 \times 2^{-20} + 0.0625 \times 2^{-20}$, i.e. $X$ plus $0.0625 \times 2^{-20}$, only one fifth of the true addend $Y = 0.3125 \times 2^{-20}$.
+@@ option B | incorrect
+35CC0000 has the fraction `1001 1`: its value $1.59375 \times 2^{-20}$ adds only $0.09375 \times 2^{-20}$ to $X$, far less than $Y = 0.3125\times 2^{-20}$.
+@@ option C | correct
+The sum is $1.8125 \times 2^{-20}$, whose fraction field starts with $1101$, giving the pattern 35E80000.
+@@ option D | incorrect
+35EC0000 has fraction `1101 1`, i.e. $1.84375 \times 2^{-20}$, which is $0.03125 \times 2^{-20}$ more than the correct sum $1.8125\times 2^{-20}$ (it would correspond to adding $0.34375 \times 2^{-20}$).
+@@ mistakes | Common mistakes
+- Forgetting the implicit leading 1 when aligning and adding mantissas.
+- Shifting in the wrong direction when aligning exponents (the number with the smaller exponent is shifted right).
+@@ takeaways | GATE takeaway
+Decode both floats, align to the larger exponent, add mantissas, normalise, re-encode.
+
+=== 2026 | CS-1 | 3 | CS-1 | 37
+status: review
+derived: B
+note: The next-state table is in the original paper and is not in the dataset, and options B and C appear identical in the dataset text (overbars lost). The standard saturating up/down behaviour reproduces the structure of option B, but the exact overbars could not be confirmed.
+@@ concept | Concept: designing a synchronous counter with D flip-flops
+For a **D flip-flop** the next state equals the D input: $Q^{+} = D$. So to implement a counter, write the **next-state table**, read $D_1$ and $D_0$ as the next values of $Q_1$ and $Q_0$ and **minimise** each as a function of $(P, Q_1, Q_0)$ with a K-map.
+@@ understanding | Understanding the question
+A 2-bit saturating counter: for $P = 0$ it counts **up** and stays at $11$; for $P = 1$ it counts **down** and stays at $00$. Which pair of expressions gives $D_1$ and $D_0$?
+@@ solution | Step-by-step solution
+1. Next-state table from the description (states $Q_1Q_0$):
+
+| $P$ | $Q_1Q_0$ | next $Q_1^+Q_0^+$ ($=D_1D_0$) |
+|---|---|---|
+| 0 | 00 | 01 |
+| 0 | 01 | 10 |
+| 0 | 10 | 11 |
+| 0 | 11 | 11 (saturates) |
+| 1 | 00 | 00 (saturates) |
+| 1 | 01 | 00 |
+| 1 | 10 | 01 |
+| 1 | 11 | 10 |
+
+2. **$D_1$:** for $P = 0$, $D_1 = 1$ when $Q_1Q_0 \in \{01, 10, 11\}$, i.e. $Q_1 + Q_0$; for $P = 1$, $D_1 = 1$ only for $11$, i.e. $Q_1Q_0$. So
+$$D_1 = \bar P (Q_1 + Q_0) + P\,Q_1Q_0 = \bar P Q_1 + \bar P Q_0 + Q_1Q_0.$$
+(The last form uses the consensus rule: adding the already-covered term $\bar P Q_1 Q_0$ lets $P Q_1Q_0$ merge into $Q_1Q_0$.)
+3. **$D_0$:** for $P = 0$, $D_0 = 1$ for $Q_1Q_0 \in \{00, 10, 11\}$, i.e. $Q_1 + \bar Q_0$; for $P = 1$, $D_0 = 1$ only for $10$, i.e. $Q_1 \bar Q_0$. So
+$$D_0 = \bar P (Q_1 + \bar Q_0) + P\,Q_1\bar Q_0 = \bar P Q_1 + \bar P \bar Q_0 + Q_1 \bar Q_0.$$
+4. Compare with the options. The expression for $D_1$ in options B and C, $\bar P Q_1 + \bar P Q_0 + Q_1Q_0$, equals the derived $D_1$; options A and D start with $P Q_1$ (with $P$ uncomplemented), which does not match. For $D_0$ the derived form is $\bar P \bar Q_0 + \bar P Q_1 + Q_1 \bar Q_0$; in the dataset text of options B and C the first product prints as $\bar P Q_0$ (the bar on $Q_0$ seems lost in conversion), and the two options print identically.
+5. The official key selects **B**, which is consistent with this derivation.
+@@ final | Final answer
+**Option B** (official key). The derived expressions are $D_1 = \bar P Q_1 + \bar P Q_0 + Q_1Q_0$ and $D_0 = \bar P Q_1 + \bar P \bar Q_0 + Q_1\bar Q_0$.
+@@ option A | incorrect
+Its $D_1$ begins with the term $P Q_1$ (with $P$ not complemented). In the derivation, the terms with $Q_1$ and $Q_0$ in $D_1$ are multiplied by $\bar P$ (counting up), so the expressions do not match the next-state table.
+@@ option B | correct
+Matches the derived $D_1 = \bar P Q_1 + \bar P Q_0 + Q_1Q_0$ and the structure of the derived $D_0$, and it is the option selected by the official key.
+@@ option C | incorrect
+Its text is identical to option B in the dataset (an overbar was probably lost), so it cannot be told apart here; the official key selects B, not C, so some overbar in the original option C must differ from B.
+@@ option D | incorrect
+Its $D_1$ begins with $P Q_1$ (uncomplemented $P$), which does not reproduce the next-state table, so the pair of expressions is not the correct implementation.
+@@ mistakes | Common mistakes
+- Forgetting the saturation rows (state 11 with $P = 0$, state 00 with $P = 1$ must stay put).
+@@ takeaways | GATE takeaway
+D flip-flop counters: $D = Q^{+}$. Write the next-state table, minimise each next-state bit separately, and check the saturation rows.
+
+=== 2026 | CS-1 | 3 | CS-1 | 38
+status: verified
+derived: A
+@@ concept | Concept: tag size in direct-mapped and set-associative caches
+For a physical address of $A$ bits, block size $2^b$ bytes, cache of $2^c$ bytes and associativity $K$:
+- offset $= b$ bits;
+- number of sets $= \dfrac{2^c}{2^b \cdot K}$, so index bits $= c - b - \log_2 K$;
+- tag $= A - \text{index} - \text{offset}$.
+Raising the associativity reduces the number of sets, which shortens the index and lengthens the tag by the same amount.
+@@ understanding | Understanding the question
+Address space $2^{32}$ bytes, cache $2^{23}$ bytes, block $128 = 2^7$ bytes. Direct-mapped tag length is $M$; $K$-way set-associative ($K = 2^L$, $L \in \{1,2,3\}$) tag length is $N$. Relate $N$ and $M$.
+@@ solution | Step-by-step solution
+1. **Direct-mapped** ($K = 1$): number of lines $= 2^{23}/2^7 = 2^{16}$, so index $= 16$ bits, offset $= 7$ bits, and $M = 32 - 16 - 7 = 9$ bits.
+2. **$K$-way set associative** with $K = 2^L$: sets $= 2^{16}/2^{L} = 2^{16-L}$, so index $= 16 - L$ bits, offset $= 7$ bits, and
+$$N = 32 - (16 - L) - 7 = 9 + L.$$
+3. Therefore $N = M + L$.
+
+| Cache | Index bits | Offset | Tag |
+|---|---|---|---|
+| direct-mapped | 16 | 7 | $M = 9$ |
+| $2^L$-way | $16 - L$ | 7 | $N = 9 + L$ |
+@@ final | Final answer
+**Option A - $N = M + L$.**
+@@ option A | correct
+Each doubling of associativity halves the number of sets, removing one index bit and adding it to the tag, so $N = M + L$.
+@@ option B | incorrect
+$N = M - L$ has the sign reversed. Higher associativity means fewer sets and a shorter index, which makes the tag *longer*.
+@@ option C | incorrect
+$N = M + K$ adds the associativity $K = 2^L$ itself instead of its logarithm. For $K = 4$ it would give a tag 4 bits longer, but only 2 index bits disappear.
+@@ option D | incorrect
+$N = M - K$ is wrong in both direction and magnitude: the tag grows by $L = \log_2 K$ bits, not decreases by $K$.
+@@ mistakes | Common mistakes
+- Using $K$ instead of $\log_2 K$.
+@@ takeaways | GATE takeaway
+Tag bits $= \text{address bits} - \log_2\!\big(\text{cache size}/K\big)$: each doubling of $K$ adds one tag bit.
+
+=== 2026 | CS-1 | 3 | CS-1 | 39
+status: verified
+derived: B
+@@ concept | Concept: recursion on linked lists (base case and progress)
+A correct recursive function needs a **base case** that stops the recursion and a **recursive step that makes progress** toward the base case. For a non-empty singly linked list, the natural base case is "this is the last node" (`head->next == NULL`) and the step is "1 plus the size of the rest" (`head->next`).
+@@ understanding | Understanding the question
+The function (reconstructed from the question) is:
+
+```
+int getListSize(struct node *head) {
+    if (E1) return 1;
+    return E2;
+}
+```
+It must return the number of nodes of a **non-empty** list. Choose $E_1$ and $E_2$.
+@@ solution | Step-by-step solution
+1. **Base case:** a list with exactly one node has size 1. Its last node has `next == NULL`, so $E_1$ should be `head->next == NULL`.
+2. **Recursive case:** otherwise the size is one (this node) plus the size of the list starting at the next node: $E_2$ = `1 + getListSize(head->next)`.
+3. Trace on $A \to B \to C$: `get(A) = 1 + get(B) = 1 + (1 + get(C)) = 1 + 1 + 1 = 3` ✔.
+4. Check the other options:
+   - $E_2$ = `1 + getListSize(head)` calls itself on the same node: infinite recursion.
+   - $E_1$ = `head == NULL` is the base case of an *empty* list. The function is called on non-empty lists, and that test would only fire after the last node, so returning 1 there would count one extra node.
+@@ final | Final answer
+**Option B:** E1: `head->next == NULL`; E2: `1 + getListSize(head->next)`.
+@@ option A | incorrect
+$E_2$ = `1 + getListSize(head)` does not advance: it calls the function again on the same node, so the recursion never ends (stack overflow). Also $E_1$ = `head == NULL` would return 1 for an empty list.
+@@ option B | correct
+The last node (`next == NULL`) returns 1, and every other node returns 1 plus the size of the rest. For a list of $n \ge 1$ nodes it returns $n$.
+@@ option C | incorrect
+$E_2$ advances correctly but $E_1$ = `head == NULL` is reached only after the last node. Then the function returns 1 for the empty remainder, so the result is $n + 1$, one too large.
+@@ option D | incorrect
+$E_1$ = `head->next == NULL` is right, but $E_2$ = `1 + getListSize(head)` repeats the same node and never moves forward, so the recursion does not terminate for lists with two or more nodes.
+@@ mistakes | Common mistakes
+- Choosing `head == NULL` as the base case with return value 1 (should return 0 for the empty list).
+@@ takeaways | GATE takeaway
+For list recursion check: (1) the base case returns the correct value, (2) the recursive call moves to `head->next`.
+
+=== 2026 | CS-1 | 3 | CS-1 | 40
+status: verified
+derived: D
+@@ concept | Concept: BST shape depends on insertion order
+Inserting keys into a BST places each new key as a leaf, below some existing node. To obtain a **specific tree shape**, each node must be inserted **after its parent** (a node can only be attached below a node that is already in the tree). Subtrees can be inserted in any interleaving, as long as parents precede children.
+@@ understanding | Understanding the question
+Keys $1..15$ are inserted in some order so that the final BST is a **complete binary tree**. Which key can **never** be the third inserted key?
+@@ solution | Step-by-step solution
+1. With 15 keys a complete binary tree is a **perfect** tree of height 3 (levels with 1, 2, 4, 8 nodes). In a BST on $1..15$ the shape forces the structure:
+   - root (level 0): **8**;
+   - level 1: **4, 12**;
+   - level 2: **2, 6, 10, 14**;
+   - level 3 (leaves): **1, 3, 5, 7, 9, 11, 13, 15**.
+2. The first inserted key must be the root, **8**.
+3. The second key must be a child of 8, i.e. **4 or 12**.
+4. The third key must have its parent already inserted among the first two. The possible third keys are:
+   - the other child of 8 (12 or 4), or
+   - a child of the second key: if the second is 4, then 2 or 6; if the second is 12, then 10 or 14.
+   So the possible third keys are $\{4, 12, 2, 6, 10, 14\}$.
+5. Among the options: 4 ✔ (possible), 2 ✔, 10 ✔, but **5** is a leaf whose parent is 6, whose parent is 4, whose parent is 8. All three ancestors (8, 4, 6) must be inserted before 5, so 5 can be inserted no earlier than **fourth** (order $8, 4, 6, 5$). It can never be third.
+
+```svg
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 215' width='480' height='215'><rect width='480' height='215' fill='#ffffff'/><line x1='240.0' y1='30' x2='160.0' y2='85' stroke='#6b7280' stroke-width='1.6' /><line x1='240.0' y1='30' x2='320.0' y2='85' stroke='#6b7280' stroke-width='1.6' /><line x1='160.0' y1='85' x2='96.0' y2='140' stroke='#6b7280' stroke-width='1.6' /><line x1='160.0' y1='85' x2='192.0' y2='140' stroke='#6b7280' stroke-width='1.6' /><line x1='320.0' y1='85' x2='288.0' y2='140' stroke='#6b7280' stroke-width='1.6' /><line x1='320.0' y1='85' x2='384.0' y2='140' stroke='#6b7280' stroke-width='1.6' /><line x1='96.0' y1='140' x2='53.333333333333336' y2='195' stroke='#6b7280' stroke-width='1.6' /><line x1='96.0' y1='140' x2='106.66666666666667' y2='195' stroke='#6b7280' stroke-width='1.6' /><line x1='192.0' y1='140' x2='160.0' y2='195' stroke='#6b7280' stroke-width='1.6' /><line x1='192.0' y1='140' x2='213.33333333333334' y2='195' stroke='#6b7280' stroke-width='1.6' /><line x1='288.0' y1='140' x2='266.6666666666667' y2='195' stroke='#6b7280' stroke-width='1.6' /><line x1='288.0' y1='140' x2='320.0' y2='195' stroke='#6b7280' stroke-width='1.6' /><line x1='384.0' y1='140' x2='373.33333333333337' y2='195' stroke='#6b7280' stroke-width='1.6' /><line x1='384.0' y1='140' x2='426.6666666666667' y2='195' stroke='#6b7280' stroke-width='1.6' /><circle cx='240.0' cy='30' r='15' fill='#bbf7d0' stroke='#1d4ed8' stroke-width='1.5'/><text x='240.0' y='34' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>8</text><circle cx='160.0' cy='85' r='15' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='160.0' y='89' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>4</text><circle cx='320.0' cy='85' r='15' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='320.0' y='89' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>12</text><circle cx='96.0' cy='140' r='15' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='96.0' y='144' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>2</text><circle cx='192.0' cy='140' r='15' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='192.0' y='144' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>6</text><circle cx='288.0' cy='140' r='15' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='288.0' y='144' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>10</text><circle cx='384.0' cy='140' r='15' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='384.0' y='144' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>14</text><circle cx='53.333333333333336' cy='195' r='15' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='53.333333333333336' y='199' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>1</text><circle cx='106.66666666666667' cy='195' r='15' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='106.66666666666667' y='199' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>3</text><circle cx='160.0' cy='195' r='15' fill='#fecaca' stroke='#1d4ed8' stroke-width='1.5'/><text x='160.0' y='199' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>5</text><circle cx='213.33333333333334' cy='195' r='15' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='213.33333333333334' y='199' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>7</text><circle cx='266.6666666666667' cy='195' r='15' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='266.6666666666667' y='199' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>9</text><circle cx='320.0' cy='195' r='15' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='320.0' y='199' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>11</text><circle cx='373.33333333333337' cy='195' r='15' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='373.33333333333337' y='199' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>13</text><circle cx='426.6666666666667' cy='195' r='15' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='426.6666666666667' y='199' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>15</text></svg>
+```
+@@ final | Final answer
+**Option D - 5.**
+@@ option A | incorrect
+Key 4 can be the third key: insert $8, 12, 4, \dots$. Key 4 is a child of 8, which is already present, so inserting 4 third gives a valid prefix of the perfect tree.
+@@ option B | incorrect
+Key 2 can be the third key: insert $8, 4, 2$. Its parent 4 is already in the tree, so the shape is still being built correctly.
+@@ option C | incorrect
+Key 10 can be third: insert $8, 12, 10$. Its parent 12 is in the tree by then, so the placement is correct.
+@@ option D | correct
+Key 5 is a leaf below 6, which is itself below 4 and 8. Three ancestors (8, 4, 6) must precede it, so 5 cannot appear earlier than fourth. Hence it can never be third.
+@@ mistakes | Common mistakes
+- Forgetting that every ancestor of a key must already be in the tree when the key is inserted (so a key at depth $d$ cannot come before position $d+1$).
+@@ takeaways | GATE takeaway
+For a BST of fixed shape, each key needs all its ancestors inserted earlier: a key at depth $d$ cannot be inserted before position $d + 1$.

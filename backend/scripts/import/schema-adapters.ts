@@ -64,7 +64,7 @@ class SchemaAdapter2021_2023 implements SchemaAdapter {
       whyOthersAreWrong: json.why_others_are_wrong || {},
       difficulty: json.difficulty,
       diagram: normalizeDiagram(json.diagram),
-      sourcePage: json.source_page,
+      sourcePage: json.source_page ?? null,
       verification: json.verification,
       schemaVersion: this.version
     };
@@ -107,7 +107,7 @@ class SchemaAdapter2024_2026 implements SchemaAdapter {
       whyOthersAreWrong: json.why_others_are_wrong || {},
       difficulty: json.difficulty,
       diagram: normalizeDiagram(json.diagram),
-      sourcePage: json.source_page,
+      sourcePage: json.source_page ?? null,
       verification: json.verification,
       schemaVersion: this.version
     };

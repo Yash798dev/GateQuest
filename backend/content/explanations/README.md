@@ -36,3 +36,14 @@ upserts one row per question (re-running is safe), and lists any question that i
 1. Create `content/explanations/gate_<year>_<paper>/`.
 2. Write batches in the format above (read the question, solve it yourself, compare with the key).
 3. `explanations:validate` until it reports `problems=0`, then `explanations:import`.
+
+## Shipped books
+| Folder | Dataset | Questions | Verified | Review |
+|---|---|---|---|---|
+| `gate_2016_cs` | `gate_2016_cs_dataset.json` | 130 | 128 | 2 |
+| `gate_2026_cs1` (paper CS-1, session 3) | `GATE_2026_CS1_dataset_enriched.txt` | 65 | 58 | 7 |
+| `gate_2026_cs2` (paper CS-2, session 4) | `GATE_2026_CS2_Session2_dataset_enriched.json` | 65 | 65 | 0 |
+
+The CS-1 2026 dataset is a `.txt` holding several concatenated JSON arrays; `scripts/import/load-dataset.ts`
+reads it (and ordinary JSON) for the importer, the explanation CLI and the repair script.
+Run the CLI for each folder with its own `--dataset`/`--dir` pair, exactly as shown above.

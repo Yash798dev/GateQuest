@@ -1,0 +1,381 @@
+# GATE 2026, paper CS-1 (session 3) - Computer Science Q21-30.
+
+=== 2026 | CS-1 | 3 | CS-1 | 21
+status: verified
+derived: A,C
+@@ concept | Concept: simplifying XOR expressions with a truth table
+For two variables the safest way to compare Boolean expressions is the **truth table**. Useful identities:
+$$A \oplus B = A\bar B + \bar A B,\qquad \overline{A \oplus B} = A \odot B \ (\text{XNOR}),\qquad \bar A \oplus B = \overline{A \oplus B},\qquad \bar A \oplus \bar B = A \oplus B.$$
+Complementing exactly one input of an XOR complements its output; complementing both inputs changes nothing.
+@@ understanding | Understanding the question
+$F(P,Q) = (\bar P + Q) \oplus (\bar P Q)$. Find all options equivalent to $F$.
+@@ solution | Step-by-step solution
+1. Build the truth table of $F$:
+
+| $P$ | $Q$ | $\bar P + Q$ | $\bar P Q$ | $F = (\bar P + Q) \oplus (\bar P Q)$ |
+|---|---|---|---|---|
+| 0 | 0 | 1 | 0 | 1 |
+| 0 | 1 | 1 | 1 | 0 |
+| 1 | 0 | 0 | 0 | 0 |
+| 1 | 1 | 1 | 0 | 1 |
+
+2. $F = 1$ exactly when $P = Q$, so $F = \overline{P \oplus Q}$ (XNOR).
+3. Algebraic confirmation: $(\bar P + Q) \oplus \bar P Q$. Note $\bar P Q \Rightarrow \bar P + Q$, so $(\bar P+Q) \oplus \bar P Q = (\bar P + Q)\cdot\overline{\bar P Q} = (\bar P + Q)(P + \bar Q) = \bar P\bar Q + PQ$ (XNOR) ✔.
+4. Compare with the options:
+
+| Option | Expression | Equals $F$? |
+|---|---|---|
+| A | $\overline{P \oplus Q}$ | yes |
+| B | $P \oplus Q$ | no, it is the complement of $F$ |
+| C | $\bar P \oplus Q$ | yes ($= \overline{P \oplus Q}$) |
+| D | $\bar P \oplus \bar Q$ | no ($= P \oplus Q$) |
+@@ final | Final answer
+**Options A and C.**
+@@ option A | correct
+$F$ is 1 exactly when $P = Q$, which is the XNOR $\overline{P \oplus Q}$, so (A) is identical to $F$.
+@@ option B | incorrect
+$P \oplus Q$ is 1 when $P \ne Q$, the exact complement of $F$ (0 for inputs 00 and 11 where $F = 1$).
+@@ option C | correct
+$\bar P \oplus Q$ is 1 when $\bar P \ne Q$, i.e. when $P = Q$. Complementing one input of an XOR gives XNOR, so it equals $F$.
+@@ option D | incorrect
+Complementing **both** inputs leaves an XOR unchanged: $\bar P \oplus \bar Q = P \oplus Q$, which is the complement of $F$.
+@@ mistakes | Common mistakes
+- Simplifying $(\bar P + Q) \oplus \bar P Q$ by treating $\oplus$ like $+$.
+@@ takeaways | GATE takeaway
+Two-variable Boolean expressions: build the 4-row truth table. XOR/XNOR facts: one complement flips the result, two complements cancel.
+
+=== 2026 | CS-1 | 3 | CS-1 | 22
+status: verified
+derived: B,C
+@@ concept | Concept: sign-magnitude representation and overflow
+In **8-bit sign-magnitude** the leftmost bit is the sign (0 = positive, 1 = negative) and the other 7 bits are the magnitude. The representable range is $-127$ to $+127$ (note there are two zeros: $+0$ and $-0$). An operation **overflows** if the true result lies outside this range.
+@@ understanding | Understanding the question
+$X = 10110100$ and $Y = 01001100$ in 8-bit sign-magnitude. Which of the four computations overflow?
+@@ solution | Step-by-step solution
+1. Decode:
+   - $X$: sign 1, magnitude $0110100_2 = 32 + 16 + 4 = 52$, so $X = -52$.
+   - $Y$: sign 0, magnitude $1001100_2 = 64 + 8 + 4 = 76$, so $Y = +76$.
+2. Evaluate each operation and compare with the range $[-127, 127]$:
+
+| Operation | Computation | Result | In range? |
+|---|---|---|---|
+| A: $X + Y$ | $-52 + 76$ | $+24$ | yes |
+| B: $X - Y$ | $-52 - 76$ | $-128$ | **no** (below $-127$) |
+| C: $-X + Y$ | $52 + 76$ | $+128$ | **no** (above $127$) |
+| D: $-X - Y$ | $52 - 76$ | $-24$ | yes |
+
+3. Overflow occurs for B and C.
+@@ final | Final answer
+**Options B and C.**
+@@ option A | incorrect
+$-52 + 76 = +24$, well inside $[-127, 127]$. Adding numbers of opposite sign can never overflow.
+@@ option B | correct
+$-52 - 76 = -128$, one below the smallest representable value $-127$ (sign-magnitude has no pattern for $-128$), so this overflows.
+@@ option C | correct
+$-X + Y = 52 + 76 = 128$, one above the largest value $+127$ (magnitude 128 needs 8 bits), so it overflows.
+@@ option D | incorrect
+$-X - Y = 52 - 76 = -24$, inside the range. The two operands have opposite signs, so no overflow occurs.
+@@ mistakes | Common mistakes
+- Using the two's-complement range ($-128$ is representable there but not in sign-magnitude).
+- Forgetting to negate $X$ in options C and D.
+@@ takeaways | GATE takeaway
+$n$-bit sign-magnitude range is $\pm(2^{n-1} - 1)$. A result of exactly $\pm 128$ overflows in 8 bits, unlike two's complement where $-128$ fits.
+
+=== 2026 | CS-1 | 3 | CS-1 | 23
+status: verified
+derived: B,C
+@@ concept | Concept: array layout of a complete binary heap
+A binary heap with $n$ elements stored from index 1 satisfies:
+- children of node $i$: $2i$ and $2i + 1$;
+- parent of node $i$: $\lfloor i/2 \rfloor$;
+- node $i$ is **internal** iff it has a child, i.e. iff $2i \le n$, i.e. $i \le \lfloor n/2 \rfloor$;
+- the leaves are the indices $\lfloor n/2 \rfloor + 1, \dots, n$.
+@@ understanding | Understanding the question
+$n$ is odd and larger than 100. Which of the indices $(n+1)/2$, $(n-1)/2$, $(n-3)/2$, $n$ are **not** leaves?
+@@ solution | Step-by-step solution
+1. Since $n$ is odd, $\lfloor n/2 \rfloor = \dfrac{n-1}{2}$.
+2. Internal nodes: $1, 2, \dots, \dfrac{n-1}{2}$. Leaves: $\dfrac{n+1}{2}, \dots, n$.
+3. Classify each index:
+
+| Index | Value relative to $\frac{n-1}{2}$ | Internal or leaf? |
+|---|---|---|
+| $(n+1)/2$ | one more | **leaf** (the first leaf) |
+| $(n-1)/2$ | equal | **internal** (last internal node; children $n-1$ and $n$) |
+| $(n-3)/2$ | one less | **internal** |
+| $n$ | last index | leaf |
+
+4. Check with $n = 101$: internal nodes are $1..50$. $(n-1)/2 = 50$ (children 100, 101 ✔), $(n-3)/2 = 49$ (children 98, 99 ✔), $(n+1)/2 = 51$ (children 102, 103 $>101$, so a leaf).
+@@ final | Final answer
+**Options B and C.**
+@@ option A | incorrect
+Index $(n+1)/2$ has children at $n+1$ and $n+2$, which do not exist (they exceed $n$), so it is a leaf (the first one). Hence it is not an answer.
+@@ option B | correct
+Index $(n-1)/2$ has children $n - 1$ and $n$, both within the array. It is the last internal node (and has two children because $n$ is odd).
+@@ option C | correct
+Index $(n-3)/2$ has children $n - 3$ and $n - 2$, both $\le n$, so it is an internal node, not a leaf.
+@@ option D | incorrect
+Index $n$ is the last element of the array; its children would be $2n$ and $2n+1$, beyond the array. It is a leaf.
+@@ mistakes | Common mistakes
+- Using $\lceil n/2\rceil$ as the first leaf, which is off by one for odd $n$.
+@@ takeaways | GATE takeaway
+Leaves of an $n$-element heap are indices $\lfloor n/2\rfloor + 1$ to $n$; internal nodes are $1$ to $\lfloor n/2 \rfloor$.
+
+=== 2026 | CS-1 | 3 | CS-1 | 24
+status: verified
+derived: C
+@@ concept | Concept: open addressing with linear probing
+To insert key $x$, compute $h(x)$ and probe slots $h(x), h(x)+1, h(x)+2, \dots \pmod m$ until an **empty** slot is found. Keys inserted later may land far from their hash value if earlier keys occupy the nearby slots (primary clustering).
+@@ understanding | Understanding the question
+Table $P[0..10]$ ($m = 11$), $h(x) = (x + 7) \bmod 11$, linear probing. Insert $1, 13, 22, 15, 11, 24$ in order. Which positions are empty afterwards?
+@@ solution | Step-by-step solution
+1. Compute home slots:
+
+| Key | $x + 7$ | $h(x)$ |
+|---|---|---|
+| 1 | 8 | 8 |
+| 13 | 20 | 9 |
+| 22 | 29 | 7 |
+| 15 | 22 | 0 |
+| 11 | 18 | 7 |
+| 24 | 31 | 9 |
+
+2. Insert in order:
+   - 1 $\to$ slot 8.
+   - 13 $\to$ slot 9.
+   - 22 $\to$ slot 7.
+   - 15 $\to$ slot 0.
+   - 11: home 7 is occupied (22); try 8 (occupied by 1); try 9 (occupied by 13); try 10: empty $\Rightarrow$ slot 10.
+   - 24: home 9 is occupied (13); try 10 (occupied by 11); try 0 (occupied by 15, wrap-around); try 1: empty $\Rightarrow$ slot 1.
+3. Final table: slot 0 = 15, 1 = 24, 7 = 22, 8 = 1, 9 = 13, 10 = 11. **Empty slots: 2, 3, 4, 5, 6.**
+4. Options: position 0 (occupied), 10 (occupied), **2 (empty)**, 1 (occupied). Only position 2 is empty.
+
+```svg
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 165' width='440' height='165'><rect width='440' height='165' fill='#ffffff'/><text x='190' y='18' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>Table after inserting 1, 13, 22, 15, 11, 24</text><rect x='15' y='40' width='38' height='38' fill='#dbeafe' stroke='#6b7280'/><text x='34' y='64' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>15</text><text x='34' y='94' text-anchor='middle' font-size='11' fill='#6b7280' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>0</text><rect x='53' y='40' width='38' height='38' fill='#dbeafe' stroke='#6b7280'/><text x='72' y='64' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>24</text><text x='72' y='94' text-anchor='middle' font-size='11' fill='#6b7280' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>1</text><rect x='91' y='40' width='38' height='38' fill='#f3f4f6' stroke='#6b7280'/><text x='110' y='64' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'></text><text x='110' y='94' text-anchor='middle' font-size='11' fill='#6b7280' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>2</text><rect x='129' y='40' width='38' height='38' fill='#f3f4f6' stroke='#6b7280'/><text x='148' y='64' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'></text><text x='148' y='94' text-anchor='middle' font-size='11' fill='#6b7280' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>3</text><rect x='167' y='40' width='38' height='38' fill='#f3f4f6' stroke='#6b7280'/><text x='186' y='64' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'></text><text x='186' y='94' text-anchor='middle' font-size='11' fill='#6b7280' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>4</text><rect x='205' y='40' width='38' height='38' fill='#f3f4f6' stroke='#6b7280'/><text x='224' y='64' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'></text><text x='224' y='94' text-anchor='middle' font-size='11' fill='#6b7280' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>5</text><rect x='243' y='40' width='38' height='38' fill='#f3f4f6' stroke='#6b7280'/><text x='262' y='64' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'></text><text x='262' y='94' text-anchor='middle' font-size='11' fill='#6b7280' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>6</text><rect x='281' y='40' width='38' height='38' fill='#dbeafe' stroke='#6b7280'/><text x='300' y='64' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>22</text><text x='300' y='94' text-anchor='middle' font-size='11' fill='#6b7280' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>7</text><rect x='319' y='40' width='38' height='38' fill='#dbeafe' stroke='#6b7280'/><text x='338' y='64' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>1</text><text x='338' y='94' text-anchor='middle' font-size='11' fill='#6b7280' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>8</text><rect x='357' y='40' width='38' height='38' fill='#dbeafe' stroke='#6b7280'/><text x='376' y='64' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>13</text><text x='376' y='94' text-anchor='middle' font-size='11' fill='#6b7280' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>9</text><rect x='395' y='40' width='38' height='38' fill='#dbeafe' stroke='#6b7280'/><text x='414' y='64' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>11</text><text x='414' y='94' text-anchor='middle' font-size='11' fill='#6b7280' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>10</text><text x='210' y='120' text-anchor='middle' font-size='12' fill='#065f46' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>empty: 2, 3, 4, 5, 6</text><text x='220' y='138' text-anchor='middle' font-size='11' fill='#4b5563' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>24 (hash 9): probes 9, 10, 0 (all full), lands in 1</text><text x='220' y='154' text-anchor='middle' font-size='11' fill='#4b5563' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>11 (hash 7): probes 7, 8, 9 (all full), lands in 10</text></svg>
+```
+@@ final | Final answer
+**Option C - position 2.**
+@@ option A | incorrect
+Slot 0 holds key 15, which hashes directly to 0, so it is not empty.
+@@ option B | incorrect
+Slot 10 receives key 11, which probes 7, 8, 9 (all occupied) and settles in the first free slot, 10. It is occupied.
+@@ option C | correct
+Slot 2 is never reached: the last key, 24, wraps around from 10 and 0 and stops at slot 1. Slots 2 to 6 stay empty.
+@@ option D | incorrect
+Slot 1 is filled by key 24 after it probes 9, 10 and 0 (wrap-around) and finds 1 free, so it is occupied.
+@@ mistakes | Common mistakes
+- Forgetting the wrap-around from slot 10 to slot 0 when probing for key 24.
+- Using $h(x) = x \bmod 11$ instead of $(x+7) \bmod 11$.
+@@ takeaways | GATE takeaway
+Insert one key at a time in the given order and probe $h, h+1, \dots$ modulo $m$. Note the wrap-around.
+
+=== 2026 | CS-1 | 3 | CS-1 | 25
+status: verified
+derived: A,B,C
+@@ concept | Concept: ambiguity, derivations and decidability for CFGs
+- A grammar is **ambiguous** if some string has two **parse trees**. Each parse tree corresponds to exactly one **leftmost** derivation and exactly one **rightmost** derivation, so *the number of rightmost derivations = the number of parse trees*.
+- Every context-free language is **decidable** (for example by the CYK algorithm), so a CFG's language is never undecidable.
+@@ understanding | Understanding the question
+Grammar $S \to aSbS \mid bS \mid \varepsilon$. Decide four statements about ambiguity, derivations of $abb$ and $abab$, and decidability.
+@@ solution | Step-by-step solution
+1. **The string $abb$ has two parse trees.** Use $S \to aSbS$ (the first $a$, then an inner $S$, then a $b$, then a final $S$):
+   - Tree 1: inner $S \to \varepsilon$, then the $b$ after it, then the final $S \to bS \to b$: reading $a\,\varepsilon\,b\,b = abb$.
+   - Tree 2: inner $S \to bS \to b$, then the $b$, then the final $S \to \varepsilon$: reading $a\,b\,b\,\varepsilon = abb$.
+   Two distinct trees (hence two distinct derivations) for the same string $\Rightarrow$ **ambiguous** (A and B true).
+2. **The string $abab$ has exactly one parse tree.** It starts with $a$, so the first production must be $S \to aSbS$, i.e. $abab = a \cdot S_1 \cdot b \cdot S_2$. The middle terminal $b$ can only be one of the two $b$'s of the string:
+   - **second symbol as the middle $b$:** then $S_1 = \varepsilon$ and $S_2$ must derive $ab$, which it does in exactly one way ($S_2 \to aSbS$ with both inner $S \to \varepsilon$);
+   - **fourth symbol as the middle $b$:** then $S_1$ must derive $ba$ and $S_2 = \varepsilon$. But $ba$ cannot be derived: a derivation starting with $b$ is $S \to bS$ and the remaining $a$ would need its own matching $b$. So this choice is impossible.
+   Hence there is a single parse tree, so a single rightmost derivation (C true). A small program that counts parse trees by dynamic programming gives 2 for $abb$ and 1 for $abab$.
+3. **Decidability:** $L(G)$ is context-free, so membership is decidable by CYK or Earley's algorithm. (D false.)
+
+| String | Parse trees | Statement |
+|---|---|---|
+| $abb$ | 2 | ambiguous; two derivations |
+| $abab$ | 1 | one rightmost derivation |
+@@ final | Final answer
+**Options A, B and C.**
+@@ option A | correct
+Because the string $abb$ has two different parse trees, the grammar is ambiguous.
+@@ option B | correct
+$abb$ has the two derivations described above: one with the inner $S \to \varepsilon$ and the final $S \to bS$, the other with the inner $S \to bS$ and the final $S \to \varepsilon$.
+@@ option C | correct
+$abab$ has a unique parse tree (the middle $b$ must be the second symbol), hence only one rightmost derivation.
+@@ option D | incorrect
+Every context-free language is decidable, for example by CYK parsing on a Chomsky normal form of the grammar. So $L(G)$ is not undecidable.
+@@ mistakes | Common mistakes
+- Treating "ambiguous grammar" as "ambiguous every string"; only some strings need two trees.
+- Believing that context-free languages can be undecidable; undecidability appears for **questions about grammars** (equivalence, ambiguity) not for membership.
+@@ takeaways | GATE takeaway
+Ambiguity: find a string with two parse trees (the "dangling else" pattern in $S \to aSbS \mid bS$ is the classic source). Membership in a CFL is always decidable.
+@@ related | Related ideas
+$S \to aSbS \mid bS \mid \varepsilon$ generates strings in which every $a$ is matched by a later $b$ (a prefix may start with $b$'s); the ambiguity is like attaching an `else` (the $b$) to a nested `if` (the $a$).
+
+=== 2026 | CS-1 | 3 | CS-1 | 26
+status: verified
+derived: B,D
+@@ concept | Concept: subset construction and the size of the equivalent DFA
+The **subset construction** turns an NFA with $n$ states into a DFA whose states are **subsets** of the NFA's states. There are $2^n$ subsets, so the DFA has **at most $2^n$ states**, and the **minimal** DFA is no larger than that. The bound is tight for some NFAs, and the minimal DFA can be as small as 1 state.
+@@ understanding | Understanding the question
+The NFA has 6 states. Which numbers **cannot** be the size of the minimal equivalent DFA?
+@@ solution | Step-by-step solution
+1. Upper bound: $2^6 = 64$ subsets, so the minimal DFA has at most 64 states.
+2. **32:** possible; $32 \le 64$. Since the question allows any finite alphabet, every size from 1 up to $2^6 = 64$ can occur as the size of a minimal DFA of some 6-state NFA, so 32 can.
+3. **1:** possible. For instance an NFA accepting all strings (or no strings) has a one-state minimal DFA.
+4. **65 and 128:** both exceed 64, so they are **impossible**.
+
+| Number | $\le 64$? | Possible? |
+|---|---|---|
+| 32 | yes | yes |
+| 65 | no | **no** |
+| 1 | yes | yes |
+| 128 | no | **no** |
+@@ final | Final answer
+**Options B and D (65 and 128).**
+@@ option A | incorrect
+32 does not exceed the bound of $2^6 = 64$ and can occur as the size of a minimal DFA for a 6-state NFA, so it is not an impossible value.
+@@ option B | correct
+65 is larger than $2^6 = 64$, the maximum number of subsets of a 6-element state set, so no minimal DFA can have 65 states.
+@@ option C | incorrect
+A one-state DFA is possible (for example the language $\Sigma^*$ or the empty language), so 1 is a possible value and not one of the impossible ones.
+@@ option D | correct
+128 is twice the bound $2^6 = 64$ (it would correspond to a 7-state NFA, $2^7 = 128$), so no 6-state NFA has a minimal DFA that large.
+@@ mistakes | Common mistakes
+- Using $2^6 - 1 = 63$ as the bound (this excludes the empty subset, but the DFA may need a dead state).
+@@ takeaways | GATE takeaway
+NFA with $n$ states $\Rightarrow$ DFA with at most $2^n$ states (the bound can be reached), minimal DFA between 1 and $2^n$.
+
+=== 2026 | CS-1 | 3 | CS-1 | 27
+status: verified
+derived: C
+@@ concept | Concept: lexical, syntax and semantic errors
+- **Lexical error:** the scanner cannot form a valid token, for example an **unterminated string literal** or an illegal character.
+- **Syntax error:** the tokens do not follow the grammar, for example a missing semicolon or unbalanced parenthesis.
+- **Semantic error:** the program is grammatical but violates type or meaning rules, for example assigning a `char *` to an `int *`.
+@@ understanding | Understanding the question
+Three C declarations are given: S1: `char *str1 = "Hello;` S2: `char *str2 = "Hello;";` S3: `int *str3 = "Hello";`. Decide which kind of error each has.
+@@ solution | Step-by-step solution
+1. **S1:** the string literal starts with `"` but is never closed on the line. The scanner cannot produce a complete string token: **lexical error** (compilers report a missing terminating quote character).
+2. **S2:** `"Hello;"` is a perfectly valid literal (the semicolon is inside the string) and the statement is terminated by the final `;`. **No error.**
+3. **S3:** `"Hello"` has type `char *`; initialising an `int *` with it is a **type mismatch**. The grammar is fine but the types are incompatible: a **semantic error**.
+4. So: S1 lexical, S2 none, S3 semantic. The only option saying this is (C).
+
+| Statement | Problem | Error kind |
+|---|---|---|
+| S1 | unterminated string literal | lexical |
+| S2 | none | none |
+| S3 | `int *` initialised with `char *` | semantic |
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+It says S1 and S2 have syntactic errors. S1's problem is at the token level (lexical), and S2 has no error at all.
+@@ option B | incorrect
+It says S2 has a lexical error. S2's literal is properly closed and ends with a semicolon, so it is valid; and S3's problem is semantic rather than syntactic.
+@@ option C | correct
+S1 has an unterminated string literal (lexical) and S3 assigns a `char *` to an `int *` (semantic). Both statements are accurate.
+@@ option D | incorrect
+It calls S1's error syntactic. The unterminated literal prevents the scanner from forming a token, which makes it a lexical error. (The S3 claim is right, but the S1 claim is not.)
+@@ mistakes | Common mistakes
+- Thinking the `;` inside the string in S2 ends the statement early.
+@@ takeaways | GATE takeaway
+Unterminated string or illegal character: lexical. Grammar violation: syntax. Type/meaning violation: semantic.
+
+=== 2026 | CS-1 | 3 | CS-1 | 28
+status: verified
+derived: C
+@@ concept | Concept: LL(1) parsing
+An **LL(1)** parser reads the input **L**eft to right, builds a **L**eftmost derivation, and uses **1** token of look-ahead with a predictive parsing table. A grammar is LL(1) iff, for every non-terminal, the FIRST/FOLLOW sets of its alternatives never conflict. Consequences:
+- **no backtracking** is ever needed;
+- **left recursion** must be removed (it causes infinite loops);
+- common prefixes must be **left-factored**, otherwise two alternatives start with the same terminal and the table cell has two entries.
+@@ understanding | Understanding the question
+Decide which of four statements about LL(1) parsing are true.
+@@ solution | Step-by-step solution
+1. **(A) Uses backtracking:** false. The parsing table chooses a production deterministically from one look-ahead token.
+2. **(B) Must be left-recursive:** false, the opposite. A left-recursive grammar is never LL(1).
+3. **(C) Must be left-factored:** true. If $A \to \alpha\beta_1 \mid \alpha\beta_2$ with a common prefix $\alpha$, both alternatives share FIRST symbols, so the table would have two entries in one cell. Left-factoring is necessary.
+4. **(D) More powerful than SLR:** false. SLR (an LR method) accepts left-recursive grammars and many more constructs than LL(1); LL(1) is generally ranked below the LR family.
+
+| Statement | Verdict | Reason |
+|---|---|---|
+| A | false | deterministic table-driven prediction |
+| B | false | left recursion is forbidden |
+| C | true | common prefixes cause table conflicts |
+| D | false | LR-family parsers handle more grammars (e.g. left recursion) |
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+An LL(1) parser never backtracks: for a given non-terminal and one look-ahead token the table gives at most one production.
+@@ option B | incorrect
+Left recursion ($A \to A\alpha$) makes a top-down parser loop forever and violates the LL(1) condition, so an LL(1) grammar must be **free of** left recursion, not left-recursive.
+@@ option C | correct
+An LL(1) grammar must be left-factored; otherwise two alternatives of a non-terminal begin with the same terminal and the predictive table cell would contain two productions.
+@@ option D | incorrect
+LR methods such as SLR can handle left-recursive grammars that no LL(1) parser can, and LR(1) accepts a strictly larger class of languages than LL(1). The textbook ranking puts LL(1) below the LR family.
+@@ mistakes | Common mistakes
+- Believing that left-factoring alone makes a grammar LL(1): it must also be non-left-recursive and satisfy the FIRST/FOLLOW conditions.
+@@ takeaways | GATE takeaway
+LL(1) needs: no left recursion, left-factoring, FIRST/FOLLOW disjointness. LL(1) $\subset$ LR(1).
+
+=== 2026 | CS-1 | 3 | CS-1 | 29
+status: verified
+derived: A,C
+@@ concept | Concept: prevention, avoidance and detection of deadlock
+Four **necessary conditions** for deadlock: mutual exclusion, hold and wait, no preemption, circular wait.
+- **Prevention** ensures that at least one of them can never hold (for example, forbid hold-and-wait).
+- **Avoidance** (e.g. the **Banker's algorithm**) grants a request only if the system remains in a **safe state**.
+- In a **resource-allocation graph** a **request edge** goes from a process to a resource ($P \to R$) and an **assignment edge** goes from a resource to a process ($R \to P$).
+- A **safe state** means there is some order in which all processes can complete: no deadlock.
+@@ understanding | Understanding the question
+Which of the four statements are **FALSE**?
+@@ solution | Step-by-step solution
+1. **(A) "Banker's algorithm is used to prevent deadlocks."** It is a deadlock **avoidance** algorithm (it needs the maximum demands in advance and checks safety at run time), not prevention. In standard terminology **false**.
+2. **(B) "Deadlock formation can be prevented by ensuring that hold-and-wait is not allowed."** True: removing one necessary condition prevents deadlock.
+3. **(C) "An assignment edge is marked from a process to a resource."** The assignment edge goes **from the resource to the process** holding it; the edge from a process to a resource is a **request** edge. **False.**
+4. **(D) "A safe state guarantees all processes can finish without deadlock."** True, that is the definition of a safe state.
+5. The false statements are A and C.
+@@ final | Final answer
+**Options A and C.**
+@@ option A | correct
+The Banker's algorithm performs deadlock **avoidance**: it lets the system move only into safe states. Prevention, by contrast, structurally breaks one of the four necessary conditions. Calling Banker's a prevention method is incorrect.
+@@ option B | incorrect
+Disallowing hold-and-wait (a process must request all resources at once, or release everything before asking) removes one of the four necessary conditions, so deadlock cannot form. The statement is true, hence not in the FALSE set.
+@@ option C | correct
+In a resource allocation graph the assignment edge is drawn from the **resource** to the process that holds it. A process-to-resource edge is a request edge, so the statement is false.
+@@ option D | incorrect
+A safe state has a safe sequence in which every process can obtain its maximum demand and finish, so deadlock cannot occur from that state. The statement is true.
+@@ mistakes | Common mistakes
+- Mixing up the direction of request and assignment edges.
+- Confusing avoidance (Banker's) with prevention (breaking a condition).
+@@ takeaways | GATE takeaway
+Prevention = break a condition; avoidance = stay in safe states (Banker's); detection = find cycles and recover. Request: $P\to R$; assignment: $R \to P$.
+
+=== 2026 | CS-1 | 3 | CS-1 | 30
+status: verified
+derived: C,D
+@@ concept | Concept: reasoning with functional dependencies
+Armstrong's axioms and derived rules:
+- **Augmentation:** $X \to Y \Rightarrow XZ \to YZ$.
+- **Union:** $X \to Y,\ X \to Z \Rightarrow X \to YZ$.
+- **Decomposition (projectivity):** $X \to YZ \Rightarrow X \to Y$.
+- A dependency with a **larger left side** is weaker: if $X \to Y$ then $XZ \to Y$.
+An implication is "always true" only if it can be **derived** or if every relation satisfying the premises satisfies the conclusion; a single counter-example disproves it.
+@@ understanding | Understanding the question
+Which of the four statements about dependencies on attributes $P, Q, R, S$ always hold?
+@@ solution | Step-by-step solution
+1. **(A)** "$\{P,Q\} \to R$ and $P \to R$ imply $Q \to R$." Counter-example: $R$ is determined by $P$ alone, and $Q$ is arbitrary. Rows $(P,Q,R)$: $(1, a, 5)$ and $(2, a, 6)$. Here $P \to R$ holds and hence $PQ \to R$ holds, but $Q \to R$ fails ($Q = a$ gives $R = 5$ and $6$). **False.**
+2. **(B)** "$PQ \to R$ implies $P \to R$ or $Q \to R$." Counter-example: $R = P \oplus Q$ over $\{0,1\}$ with all four combinations: $PQ \to R$ holds but neither $P \to R$ nor $Q \to R$ does. **False.**
+3. **(C)** "$P \to R$ and $Q \to S$ imply $PQ \to RS$." Augment $P \to R$ with $Q$: $PQ \to RQ$, hence $PQ \to R$ (decomposition). Augment $Q \to S$ with $P$: $PQ \to PS$, hence $PQ \to S$. By union, $PQ \to RS$. **True.**
+4. **(D)** "$P \to R$ implies $PQ \to R$." Augmentation gives $PQ \to RQ$, then decomposition gives $PQ \to R$. **True.**
+@@ final | Final answer
+**Options C and D.**
+@@ option A | incorrect
+Adding $Q$ to the left side makes the dependency weaker, so $PQ \to R$ follows from $P \to R$ but gives no information about $Q$ alone. The rows $(1,a,5)$, $(2,a,6)$ satisfy both premises but violate $Q \to R$.
+@@ option B | incorrect
+A composite determinant need not be reducible. With $R = P \oplus Q$ the pair $\{P,Q\}$ determines $R$ but neither attribute alone does.
+@@ option C | correct
+From $P \to R$ and $Q \to S$: augmentation gives $PQ \to R$ and $PQ \to S$, and union gives $PQ \to RS$. It is always true.
+@@ option D | correct
+$P \to R$ implies $PQ \to R$ by augmentation and decomposition (a larger left side still determines $R$). It is always true.
+@@ mistakes | Common mistakes
+- Assuming that a minimal left side can always be found for a given dependency (that is why the minimal cover step exists).
+@@ takeaways | GATE takeaway
+Adding attributes to the left of an FD is safe. Removing attributes from the left is **not**. Always test suspicious implications with a small counter-example.

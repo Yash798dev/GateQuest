@@ -1,0 +1,373 @@
+# GATE 2026, paper CS-1 (session 3) - General Aptitude Q1-10.
+
+=== 2026 | CS-1 | 3 | GA | 1
+status: verified
+derived: B
+@@ concept | Concept: antonyms and word pairs by role
+An antonym question asks for the word that is **opposite in role or meaning**. For words that name a *person in a story, conflict or movement*, the opposite is usually the person on the other side. Distractors are often words that merely sound similar or belong to the same "-ist" family.
+@@ understanding | Understanding the question
+**Protagonist** is the main character of a story: the one the audience follows and usually supports. We must pick the word that is its opposite.
+@@ solution | Step-by-step solution
+1. Meaning of the word: *protagonist* comes from Greek *protos* (first) and *agonistes* (actor or contestant): the leading character, the hero of a plot.
+2. The character who **opposes** the protagonist is the **antagonist** (from *anti*, against). Together they form the standard pair in literary vocabulary.
+3. Test each option:
+
+| Option | Meaning | Opposite of protagonist? |
+|---|---|---|
+| A. agnostic | a person who holds that the existence of God cannot be known | no, unrelated |
+| B. antagonist | the character or force opposing the hero | **yes** |
+| C. arsonist | a person who sets fire to property | no, a criminal, not an opposite role |
+| D. anarchist | a person who rejects government and authority | no, about politics, not about a story role |
+@@ final | Final answer
+**Option B - antagonist.**
+@@ option A | incorrect
+*Agnostic* describes a belief about the knowability of God. It has no connection with a leading character in a story, so it cannot be the opposite of protagonist. It only shares the "-ist/-ic" look.
+@@ option B | correct
+*Antagonist* is the standard opposite: the protagonist drives the story and the antagonist stands against the protagonist's goals.
+@@ option C | incorrect
+*Arsonist* is a person who deliberately sets fires. It names a type of offender, not a role opposite to the hero of a narrative.
+@@ option D | incorrect
+*Anarchist* is a political term (opposed to state authority). An anarchist can be a protagonist or an antagonist in a book, so it does not mark the opposite role.
+@@ mistakes | Common mistakes
+- Choosing the option that sounds most negative (arsonist, anarchist) rather than the one that is the exact counterpart.
+@@ takeaways | GATE takeaway
+For vocabulary pairs of roles, recall the standard counterpart (hero/villain = protagonist/antagonist, creditor/debtor, employer/employee) and eliminate the rest by meaning.
+
+=== 2026 | CS-1 | 3 | GA | 2
+status: verified
+derived: C
+@@ concept | Concept: tiling and the area (divisibility) test
+When a region is to be tiled with pieces of fixed size, the **total area must be a multiple of the area of one piece** (if every piece has the same area). This is a necessary condition and it often settles the question immediately. If the area test passes, try an explicit tiling.
+@@ understanding | Understanding the question
+Two 4-cell patterns are available: a 2 x 2 square tile and a 1 x 4 straight tile. Either or both may be used any number of times, in any orientation, without overlap. We must find the rectangle that **cannot** be built.
+@@ solution | Step-by-step solution
+1. Each tile covers exactly **4 cells**, so any pattern built from them has an area that is a multiple of 4.
+2. Area of each option:
+
+| Option | Size | Cells | Multiple of 4? | Construction |
+|---|---|---|---|---|
+| A | 2 x 4 | 8 | yes | two 2 x 2 squares side by side |
+| B | 3 x 4 | 12 | yes | three horizontal 1 x 4 strips |
+| C | 3 x 5 | 15 | **no** | impossible |
+| D | 4 x 4 | 16 | yes | four horizontal 1 x 4 strips (or four 2 x 2 squares) |
+
+3. Option C has 15 cells; since $15 = 4 \times 3 + 3$, no collection of 4-cell tiles can cover it exactly, whatever the orientation.
+4. The other three rectangles have explicit tilings, so only C is impossible.
+
+```svg
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 140' width='700' height='140'><rect width='700' height='140' fill='#ffffff'/><text x='75' y='18' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>The two pieces</text><rect x='20' y='30' width='24' height='24' fill='#2563eb' stroke='#9ca3af'/><rect x='44' y='30' width='24' height='24' fill='#2563eb' stroke='#9ca3af'/><rect x='20' y='54' width='24' height='24' fill='#2563eb' stroke='#9ca3af'/><rect x='44' y='54' width='24' height='24' fill='#2563eb' stroke='#9ca3af'/><rect x='20' y='100' width='24' height='24' fill='#dc2626' stroke='#9ca3af'/><rect x='44' y='100' width='24' height='24' fill='#dc2626' stroke='#9ca3af'/><rect x='68' y='100' width='24' height='24' fill='#dc2626' stroke='#9ca3af'/><rect x='92' y='100' width='24' height='24' fill='#dc2626' stroke='#9ca3af'/><text x='180' y='18' text-anchor='start' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>3 x 4 is possible: three 1x4 pieces</text><rect x='180' y='30' width='24' height='24' fill='#dc2626' stroke='#9ca3af'/><rect x='204' y='30' width='24' height='24' fill='#dc2626' stroke='#9ca3af'/><rect x='228' y='30' width='24' height='24' fill='#dc2626' stroke='#9ca3af'/><rect x='252' y='30' width='24' height='24' fill='#dc2626' stroke='#9ca3af'/><rect x='180' y='54' width='24' height='24' fill='#dc2626' stroke='#9ca3af'/><rect x='204' y='54' width='24' height='24' fill='#dc2626' stroke='#9ca3af'/><rect x='228' y='54' width='24' height='24' fill='#dc2626' stroke='#9ca3af'/><rect x='252' y='54' width='24' height='24' fill='#dc2626' stroke='#9ca3af'/><rect x='180' y='78' width='24' height='24' fill='#dc2626' stroke='#9ca3af'/><rect x='204' y='78' width='24' height='24' fill='#dc2626' stroke='#9ca3af'/><rect x='228' y='78' width='24' height='24' fill='#dc2626' stroke='#9ca3af'/><rect x='252' y='78' width='24' height='24' fill='#dc2626' stroke='#9ca3af'/><text x='400' y='18' text-anchor='start' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>3 x 5 = 15 cells: impossible</text><rect x='400' y='30' width='24' height='24' fill='#fee2e2' stroke='#9ca3af'/><rect x='424' y='30' width='24' height='24' fill='#fee2e2' stroke='#9ca3af'/><rect x='448' y='30' width='24' height='24' fill='#fee2e2' stroke='#9ca3af'/><rect x='472' y='30' width='24' height='24' fill='#fee2e2' stroke='#9ca3af'/><rect x='496' y='30' width='24' height='24' fill='#fee2e2' stroke='#9ca3af'/><rect x='400' y='54' width='24' height='24' fill='#fee2e2' stroke='#9ca3af'/><rect x='424' y='54' width='24' height='24' fill='#fee2e2' stroke='#9ca3af'/><rect x='448' y='54' width='24' height='24' fill='#fee2e2' stroke='#9ca3af'/><rect x='472' y='54' width='24' height='24' fill='#fee2e2' stroke='#9ca3af'/><rect x='496' y='54' width='24' height='24' fill='#fee2e2' stroke='#9ca3af'/><rect x='400' y='78' width='24' height='24' fill='#fee2e2' stroke='#9ca3af'/><rect x='424' y='78' width='24' height='24' fill='#fee2e2' stroke='#9ca3af'/><rect x='448' y='78' width='24' height='24' fill='#fee2e2' stroke='#9ca3af'/><rect x='472' y='78' width='24' height='24' fill='#fee2e2' stroke='#9ca3af'/><rect x='496' y='78' width='24' height='24' fill='#fee2e2' stroke='#9ca3af'/><text x='460' y='125' text-anchor='middle' font-size='11' fill='#b91c1c' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>every piece covers 4 cells, 15 is not a multiple of 4</text></svg>
+```
+@@ final | Final answer
+**Option C - the 3 rows by 5 columns rectangle.**
+@@ option A | incorrect
+A 2 x 4 rectangle has 8 cells and is the union of two 2 x 2 squares placed side by side (or of two 1 x 4 strips stacked), so it can be constructed.
+@@ option B | incorrect
+A 3 x 4 rectangle has 12 cells and is built from three horizontal 1 x 4 strips, one per row. It can be constructed.
+@@ option C | correct
+A 3 x 5 rectangle has 15 cells. Every tile covers 4 cells, so only multiples of 4 can be covered. 15 is not a multiple of 4, hence the rectangle cannot be constructed.
+@@ option D | incorrect
+A 4 x 4 square has 16 cells and is built from four 1 x 4 strips (or four 2 x 2 squares, or any mix of the two tilings of its halves). It can be constructed.
+@@ mistakes | Common mistakes
+- Trying to tile 3 x 5 by trial and error for a long time instead of counting cells first.
+- Assuming that a multiple-of-4 area guarantees a tiling: it is only a necessary condition (here each of the other options is checked by an explicit construction).
+@@ takeaways | GATE takeaway
+In tiling problems check the **area divisibility** first, then show an explicit tiling for the options that pass.
+
+=== 2026 | CS-1 | 3 | GA | 3
+status: verified
+derived: C
+@@ concept | Concept: counting games in a knockout tournament
+In a knockout (single-elimination) tournament **every game eliminates exactly one player** (there are no ties) and a champion remains when everyone else is eliminated. So
+$$\text{number of games} = \text{number of players} - 1.$$
+@@ understanding | Understanding the question
+There are 64 players. The loser of every game is eliminated. How many games are played until the winner is declared?
+@@ solution | Step-by-step solution
+1. To get one winner out of 64 players, $64 - 1 = 63$ players must be eliminated.
+2. Each game eliminates exactly one player, so exactly **63 games** are needed.
+3. Check by rounds: $32 + 16 + 8 + 4 + 2 + 1 = 63$.
+
+| Round | Players left | Games |
+|---|---|---|
+| 1 | 64 | 32 |
+| 2 | 32 | 16 |
+| 3 | 16 | 8 |
+| 4 | 8 | 4 |
+| 5 | 4 | 2 |
+| 6 | 2 | 1 |
+| total | | **63** |
+@@ final | Final answer
+**Option C - 63.**
+@@ option A | incorrect
+127 is the number of nodes in a complete binary tree with 64 leaves ($2 \times 64 - 1$), that is, players plus games. It counts the games and the players together.
+@@ option B | incorrect
+64 is the number of players, not the number of games. If 64 games were played, 64 players would be eliminated, leaving no winner.
+@@ option C | correct
+Exactly one player is eliminated per game and 63 of the 64 players must be eliminated, so 63 games are played ($32 + 16 + 8 + 4 + 2 + 1 = 63$).
+@@ option D | incorrect
+32 is the number of games in the **first round only**. The tournament continues for six rounds.
+@@ mistakes | Common mistakes
+- Stopping after the first round (32) or doubling to 128 - 1.
+@@ takeaways | GATE takeaway
+Knockout with $n$ players: $n - 1$ games, because each game removes one player. The same idea counts merges in a tournament tree.
+
+=== 2026 | CS-1 | 3 | GA | 4
+status: verified
+derived: D
+@@ concept | Concept: maximising one quantity under a budget of fixed and minimum parts
+When a total lies in a range and some parts are fixed or have lower bounds, the **maximum of a free part** is obtained by taking the **largest total** and the **smallest allowed values** of the other parts:
+$$\text{max elective} = \text{max total} - \text{fixed parts} - \text{minimum parts}.$$
+@@ understanding | Understanding the question
+Total credits: at least 60 and at most 70. Core: exactly 15. Project: exactly 20. Specialization: at least 10. Remaining credits are electives. Find the largest possible number of elective credits.
+@@ solution | Step-by-step solution
+1. Elective credits $= \text{total} - \text{core} - \text{project} - \text{specialization}$.
+2. To make electives as large as possible: take the **maximum total** $= 70$ and the **minimum specialization** $= 10$.
+3. Electives $= 70 - 15 - 20 - 10 = 25$.
+4. Check feasibility: total $= 15 + 20 + 10 + 25 = 70$, within $[60, 70]$ ✔; specialization $= 10 \ge 10$ ✔.
+
+| Scenario | Total | Specialization | Electives |
+|---|---|---|---|
+| minimum total | 60 | 10 | 15 |
+| **maximum total** | **70** | **10** | **25** |
+@@ final | Final answer
+**Option D - 25.**
+@@ option A | incorrect
+10 is achievable (for example total 70 with specialization 25: $70 - 15 - 20 - 25 = 10$), but it is not the maximum number of electives, since specialization can be as low as 10.
+@@ option B | incorrect
+15 is the electives when the total is only 60 (the *minimum* total): $60 - 15 - 20 - 10 = 15$. The question asks for the maximum, which needs total 70.
+@@ option C | incorrect
+20 is feasible (for example total 65 and specialization 10) but it is not the largest number possible; raising the total to 70 allows 25.
+@@ option D | correct
+With total 70 and specialization 10, electives $= 70 - 45 = 25$, which satisfies all constraints and cannot be exceeded since the total cannot exceed 70 and specialization cannot be below 10.
+@@ mistakes | Common mistakes
+- Using the lower limit of the total (60) when maximising.
+@@ takeaways | GATE takeaway
+For a maximum, push the total to its upper limit and every other flexible part to its lower limit.
+
+=== 2026 | CS-1 | 3 | GA | 5
+status: verified
+derived: C
+@@ concept | Concept: reading a conditional and its consequences
+"When $T$ then $S$" ($T \Rightarrow S$) means: whenever the teacher is in the room, the students stand silently. Statements that follow are:
+- the **contrapositive** $\lnot S \Rightarrow \lnot T$ (always true);
+- any **weakening** of $S$ (for example just "silent" or just "standing") (always true);
+- the **converse** $S \Rightarrow T$ and statements like it (**not** necessarily true).
+@@ understanding | Understanding the question
+Given: "When the teacher is in the room, all students stand silently." Which of the four statements is **not necessarily true**?
+@@ solution | Step-by-step solution
+Let $T$ = teacher is in the room, $S$ = all students are standing **and** silent. Given $T \Rightarrow S$.
+1. **(A)** "If any student is not standing silently, then the teacher is not in the room" is $\lnot S \Rightarrow \lnot T$, the contrapositive. Always true.
+2. **(B)** "When the teacher is in the room, all students are silent": since $S$ includes silence, $T \Rightarrow$ silent. Always true.
+3. **(D)** "When the teacher is in the room, all students are standing": $S$ includes standing, so $T \Rightarrow$ standing. Always true.
+4. **(C)** "If all students are standing, then the teacher is in the room." Students may stand for any reason (an assembly, for example) with no teacher present, and standing alone is not even the full condition $S$ (standing **and silent**). This does not follow from $T \Rightarrow S$.
+
+| Option | Form | Necessarily true? |
+|---|---|---|
+| A | contrapositive | yes |
+| B | weaker consequence (silent) | yes |
+| C | converse with weaker condition (standing) | **no** |
+| D | weaker consequence (standing) | yes |
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+It is the contrapositive of the given statement. If a student is noisy or sitting, the premise's conclusion $S$ fails, so the antecedent $T$ cannot hold: the teacher is not in the room. It is necessarily true.
+@@ option B | incorrect
+When the teacher is in the room, all students stand silently, so in particular they are silent. A part of a conjunction follows from the whole, so this is necessarily true.
+@@ option C | correct
+This reverses the direction of the implication and also weakens the hypothesis to mere standing. Students can stand with the teacher absent, so the statement is not necessarily true.
+@@ option D | incorrect
+When the teacher is in the room, all students stand (and are silent). "Standing" is one component of the given conclusion, so this is necessarily true.
+@@ mistakes | Common mistakes
+- Treating "if teacher then students silent" as a two-way statement.
+@@ takeaways | GATE takeaway
+From $P \Rightarrow Q$ you may infer $\lnot Q \Rightarrow \lnot P$ and anything weaker than $Q$, but **never** $Q \Rightarrow P$.
+
+=== 2026 | CS-1 | 3 | GA | 6
+status: review
+derived: B
+note: The reading passage is not reproduced in the dataset, only a one-line summary, so the key (B) could not be checked against the passage itself. The explanation follows the logic of the two statements as summarised.
+@@ concept | Concept: inference from a passage - "always" versus "sometimes"
+In passage-based inference questions a statement is **true** only if the passage supports it. Words such as *always*, *never*, *all* and *only* are absolute and are rarely supported; they turn a modest claim into a false one. Statements built with *some* or *can* are much easier to support.
+@@ understanding | Understanding the question
+The passage (summarised in the question) discusses combinatorics and how it is used in modelling physical phenomena. We are given two statements:
+- **P:** combinatorics is **always** invoked in modelling physical phenomena;
+- **Q:** modelling **some** physical phenomena involves assigning probabilities to combinatorial possibilities to compute average physical quantities.
+We must decide which of P and Q can be inferred.
+@@ solution | Step-by-step solution
+1. **Statement P** uses the absolute word "always". A passage that describes combinatorics as *useful* in modelling certain physical phenomena does not claim that every physical model needs it, and many physical models (for example, those built from differential equations) do not. So P cannot be inferred: P is **false** with respect to the passage.
+2. **Statement Q** is a restricted claim ("some physical phenomena"). It matches the use the passage describes: counting possible arrangements, weighting them with probabilities, and averaging to obtain physical quantities. So Q is **true**.
+3. Combine: P false, Q true.
+
+| Statement | Quantifier | Supported? |
+|---|---|---|
+| P | always (all models) | no |
+| Q | some phenomena | yes |
+@@ final | Final answer
+**Option B - P is false and Q is true.**
+@@ option A | incorrect
+It declares Q false. Q is a modest claim ("some physical phenomena") that the passage supports through the description of assigning probabilities to combinatorial possibilities, so Q is not false.
+@@ option B | correct
+P overstates the passage by saying "always", so it is false; Q states the limited, supported use, so it is true.
+@@ option C | incorrect
+It declares P true and Q false, the exact reverse of the correct verdicts: P is unsupported (absolute claim) and Q is supported.
+@@ option D | incorrect
+It declares P true. The passage describes combinatorics as a tool used in modelling some phenomena, not as a requirement for every physical model, so P cannot be inferred.
+@@ mistakes | Common mistakes
+- Accepting an absolute claim ("always") because the passage praises the method.
+@@ takeaways | GATE takeaway
+Underline quantifiers (always, never, all, some) in each statement. A passage supports "some" far more easily than "always".
+
+=== 2026 | CS-1 | 3 | GA | 7
+status: review
+derived: D
+note: The figure (front view, top view and the four candidate structures) is not available in the dataset, so the key (D) could not be checked against it. The explanation gives the method for orthographic projection questions.
+@@ concept | Concept: orthographic projections (front view and top view)
+An **orthographic projection** shows a 3D object as flat views seen straight on:
+- **Front view:** what you see looking at the object horizontally from the front; it shows **width and height**.
+- **Top view (plan):** what you see looking down from above; it shows **width and depth**.
+A structure matches the given views only if **both** of its projections agree with the drawings. A candidate that matches one view can fail on the other.
+@@ understanding | Understanding the question
+Panel I shows the front view and the top view of one 3D structure. Panel II shows four candidate structures, (i) to (iv). We must pick the structure whose front and top views are exactly those of Panel I.
+@@ solution | Step-by-step solution
+1. Read the **top view** first: it fixes which columns of the grid are occupied (the footprint) and where the solid is empty.
+2. Read the **front view**: it fixes the tallest height visible in each column when looking from the front.
+3. For each candidate, imagine the two projections:
+   - project it down to get the footprint and compare with the top view;
+   - project it forward, keeping the tallest block in each column, and compare with the front view.
+4. Reject a candidate as soon as one view disagrees. Hidden blocks do not show up in the views, so two different structures may share one view but not both.
+5. According to the official answer key the structure whose two projections both agree with Panel I is **(iv)**.
+
+| Test | Structure (i) | (ii) | (iii) | (iv) |
+|---|---|---|---|---|
+| front view agrees | no | no | no | yes |
+| top view agrees | - | - | - | yes |
+
+(The table records the outcome of the official key; the original figure is needed to see the individual mismatches.)
+@@ final | Final answer
+**Option D - Structure (iv)** (as per the official key; the figure is not reproduced here).
+@@ option A | incorrect
+According to the key, structure (i) fails to reproduce at least one of the two reference views (its footprint or its height profile differs from Panel I), so it cannot be the structure shown.
+@@ option B | incorrect
+According to the key, structure (ii) does not match both Panel I views at the same time; a structure that matches only one view is rejected.
+@@ option C | incorrect
+According to the key, structure (iii) does not match both views of Panel I. Check its top-view footprint and its front-view height profile against the drawings.
+@@ option D | correct
+Structure (iv) is the one whose front-view height profile and top-view footprint both agree with Panel I, which is the condition for being the structure that was drawn.
+@@ mistakes | Common mistakes
+- Matching only one view and forgetting to check the other.
+- Counting hidden blocks: a block behind a taller block never appears in the front view.
+@@ takeaways | GATE takeaway
+Check both views for every candidate: top view = footprint, front view = height per column. Eliminate candidates one view at a time.
+
+=== 2026 | CS-1 | 3 | GA | 8
+status: review
+derived: A
+note: The plotted graph of N(S) is not available in the dataset. The key (A) agrees with the dataset's description of the graph (zero until 10, rising to 10 at 20, then constant), but the graph itself could not be inspected.
+@@ concept | Concept: building piecewise-linear functions from hinge functions
+$H_K(S) = \max(S - K, 0)$ is a **hinge**: it is 0 for $S \le K$ and equals $S - K$ (slope 1) for $S > K$. Adding or subtracting hinges changes the slope by $\pm 1$ at each kink $K$:
+- $+H_K$ adds **+1** to the slope after $K$;
+- $-H_K$ adds **-1** to the slope after $K$.
+This is the same construction as an option "bull call spread" payoff.
+@@ understanding | Understanding the question
+The graph of $N(S)$ (described as zero up to a point, then rising linearly, then flat) must be expressed with the hinge functions in the options.
+@@ solution | Step-by-step solution
+1. Slope of each option, piece by piece:
+
+| Option | $S < 10$ | $10 \le S < 20$ | $S \ge 20$ |
+|---|---|---|---|
+| A: $H_{10} - H_{20}$ | 0 | slope $+1$ | slope $1 - 1 = 0$ (flat at 10) |
+| B: $H_{10} - 2H_{20}$ | 0 | slope $+1$ | slope $1 - 2 = -1$ (falls) |
+| C: $-H_{10} + H_{20}$ | 0 | slope $-1$ | slope $0$ (flat at $-10$) |
+| D: $H_{15} - H_{20}$ | 0 | 0 until 15, then $+1$ | flat at 5 |
+
+2. For $H_{10} - H_{20}$: it is $0$ for $S \le 10$, equals $S - 10$ on $[10, 20]$ (reaching 10 at $S = 20$), and for $S \ge 20$ it equals $(S - 10) - (S - 20) = 10$.
+3. The graph described in the dataset (zero before 10, linear rise between 10 and 20, constant 10 afterwards) is exactly this shape, matching option A.
+
+```svg
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 195' width='400' height='195'><rect width='400' height='195' fill='#ffffff'/><rect x='0' y='0' width='1' height='1' fill='none'/><line x1='50' y1='170' x2='330' y2='170' stroke='#6b7280' stroke-width='1.5' /><line x1='50' y1='170' x2='50' y2='30' stroke='#6b7280' stroke-width='1.5' /><text x='340' y='174' text-anchor='start' font-size='12' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>S</text><text x='50' y='22' text-anchor='middle' font-size='12' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>N(S)</text><path d='M50,170 L130,170 L210,70 L290,70' fill='none' stroke='#2563eb' stroke-width='3'/><line x1='130' y1='167' x2='130' y2='173' stroke='#374151' stroke-width='1.5' /><text x='130' y='186' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>10</text><line x1='210' y1='167' x2='210' y2='173' stroke='#374151' stroke-width='1.5' /><text x='210' y='186' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>20</text><text x='270' y='64' text-anchor='middle' font-size='11' fill='#2563eb' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>constant 10</text><text x='230' y='125' text-anchor='middle' font-size='11' fill='#2563eb' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>slope 1</text><text x='190' y='20' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>N(S) = H10(S) - H20(S)</text></svg>
+```
+@@ final | Final answer
+**Option A - $H_{10}(S) - H_{20}(S)$** (as per the official key and the description of the graph).
+@@ option A | correct
+$H_{10}(S) - H_{20}(S) = 0$ for $S \le 10$, $S - 10$ for $10 \le S \le 20$ and $10$ for $S \ge 20$: it rises with slope 1 on $[10, 20]$ and then stays constant.
+@@ option B | incorrect
+$H_{10} - 2H_{20}$ has slope $-1$ after $S = 20$ (it equals $30 - S$ there), so it would keep falling and become negative after 30 instead of staying constant.
+@@ option C | incorrect
+$-H_{10} + H_{20}$ is the mirror image of option A: it is zero, then falls with slope $-1$ to $-10$ at $S = 20$ and stays at $-10$. It has the wrong sign.
+@@ option D | incorrect
+$H_{15} - H_{20}$ stays 0 until $S = 15$, rises only on $[15, 20]$ and reaches just 5, so it has the wrong kink position and the wrong height.
+@@ mistakes | Common mistakes
+- Forgetting that subtracting $H_{20}$ cancels the slope after 20; using coefficient 2 instead of 1.
+@@ takeaways | GATE takeaway
+Read the graph kink by kink: at each kink the slope changes by the coefficient of the hinge that starts there.
+
+=== 2026 | CS-1 | 3 | GA | 9
+status: verified
+derived: A
+@@ concept | Concept: ordering puzzles solved by elimination
+Write the facts as constraints on the possible rounds and **eliminate** every round that violates a fact. The answer is the only round left.
+@@ understanding | Understanding the question
+Six rounds. Facts: (1) Neeraj dominates rounds 1 and 2. (2) Vesely and Jakub foul in round 6. (3) After four rounds Vesely is second and cannot improve his best throw afterwards, so his best throw happened in rounds 1 to 4. (4) Jakub's round-4 throw is the best of round 4. In which round was Vesely's best throw?
+@@ solution | Step-by-step solution
+1. Candidate rounds for Vesely's best throw: from fact 3, rounds **1, 2, 3 or 4** (he cannot improve later, so the best throw is not in rounds 5 or 6).
+2. **Round 6** is excluded anyway by fact 2 (a foul counts as no throw).
+3. **Rounds 1 and 2:** Neeraj dominates these rounds (fact 1), so they are not the rounds in which Vesely produced his standing-defining best throw.
+4. **Round 4:** the best throw of that round is Jakub's (fact 4), so Vesely's throw in round 4 was not the best in that round and cannot be his best-throw round that puts him second.
+5. The only round left is **round 3**.
+
+| Round | Why possible / impossible |
+|---|---|
+| 1, 2 | dominated by Neeraj |
+| **3** | **remaining candidate** |
+| 4 | Jakub's throw was best |
+| 5 | Vesely cannot improve after round 4 |
+| 6 | foul |
+@@ final | Final answer
+**Option A - the third round.**
+@@ option A | correct
+Rounds 1 and 2 are Neeraj's, round 4 belongs to Jakub's best throw, rounds 5 and 6 cannot contain Vesely's best (no improvement after round 4, and a foul in round 6). Round 3 is the only one left.
+@@ option B | incorrect
+Round 4 is excluded: Jakub's fourth-round throw was the best of that round, so Vesely did not make the best throw there and his best throw cannot be in that round.
+@@ option C | incorrect
+Round 5 is excluded because after four rounds Vesely "cannot improve his best throw in later rounds". His best throw was therefore made by round 4.
+@@ option D | incorrect
+Round 6 was a foul for Vesely, so no valid throw was recorded there; it cannot be the round of his best throw (and he could not improve after round 4 anyway).
+@@ mistakes | Common mistakes
+- Forgetting that "cannot improve later" moves the best throw into rounds 1 to 4.
+@@ takeaways | GATE takeaway
+List all possibilities, cross them out using each fact once, and read off the survivor. Underline the time-words (after, last, first).
+
+=== 2026 | CS-1 | 3 | GA | 10
+status: verified
+derived: C
+@@ concept | Concept: counting favourable ordered pairs
+With two fair dice there are $6 \times 6 = 36$ equally likely ordered pairs $(a, b)$. For "$b$ is a multiple of $a$", count for each first roll $a$ the numbers $b \in \{1, \dots, 6\}$ that are multiples of $a$: there are $\lfloor 6/a \rfloor$ of them.
+@@ understanding | Understanding the question
+A die is rolled twice; find the probability that the second number is an integer multiple of the first.
+@@ solution | Step-by-step solution
+1. Count favourable pairs by first roll $a$:
+
+| First roll $a$ | Multiples of $a$ in $1..6$ | Count |
+|---|---|---|
+| 1 | 1, 2, 3, 4, 5, 6 | 6 |
+| 2 | 2, 4, 6 | 3 |
+| 3 | 3, 6 | 2 |
+| 4 | 4 | 1 |
+| 5 | 5 | 1 |
+| 6 | 6 | 1 |
+| total | | **14** |
+
+2. Probability $= \dfrac{14}{36} = \dfrac{7}{18}$.
+@@ final | Final answer
+**Option C - $\dfrac{7}{18}$.**
+@@ option A | incorrect
+$1/6 = 6/36$ counts only the six pairs with first roll 1 (where every second roll is a multiple). The other first rolls also contribute (3 + 2 + 1 + 1 + 1 = 8 more pairs).
+@@ option B | incorrect
+$5/18 = 10/36$ is too small: it would need only 10 favourable pairs, but the table above has 14.
+@@ option C | correct
+There are 14 favourable ordered pairs out of 36, which simplifies to $7/18$.
+@@ option D | incorrect
+$5/6 = 30/36$ is far too large: only 14 of the 36 pairs satisfy the multiple condition. ($30/36$ is the probability of a different event, namely that the two rolls are *different*.)
+@@ mistakes | Common mistakes
+- Counting only pairs with $b > a$ or forgetting that $b = a$ also counts as a multiple.
+@@ takeaways | GATE takeaway
+Count favourable outcomes per value of the first variable using $\lfloor n/a \rfloor$, then divide by the total.

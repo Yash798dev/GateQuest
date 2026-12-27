@@ -1,0 +1,441 @@
+# GATE 2026, paper CS-2 (session 4) - Computer Science Q41-50.
+
+=== 2026 | CS-2 | 4 | CS-2 | 41
+status: verified
+derived: D
+@@ concept | Concept: LR(0) items, states and conflicts
+An **LR(0) item** is a production with a dot showing how much has been recognised, such as $A \to a\bullet A$. The **canonical LR(0) automaton** is built by closure and goto. In the **LR(0) ACTION table**, a state that contains a *complete* item ($A \to \alpha\bullet$) reduces on **every** terminal and the end marker `$` (no look-ahead is used). Therefore:
+- a **shift-reduce conflict** occurs in a state with a complete item **and** an item with a terminal after the dot; one conflict arises for each such shiftable terminal;
+- a **reduce-reduce conflict** occurs when two complete items are in the same state.
+@@ understanding | Understanding the question
+Grammar: $S \to ACB$, $A \to aA \mid \varepsilon$, $C \to cC \mid \varepsilon$, $B \to bB \mid b$. Count the shift-reduce conflicts in the canonical LR(0) ACTION table.
+@@ solution | Step-by-step solution
+1. Number the productions: $S' \to S$, $S \to ACB$, $A \to aA$, $A \to \varepsilon$, $C \to cC$, $C \to \varepsilon$, $B \to bB$, $B \to b$.
+2. Build the canonical collection of LR(0) item sets (11 states):
+
+| State | Items | Moves |
+|---|---|---|
+| $I_0$ | $S'\to\bullet S$; $S\to\bullet ACB$; $A\to\bullet aA$; $A\to\bullet$ | A: $I_1$; S: $I_2$; a: $I_3$ |
+| $I_1$ | $S\to A\bullet CB$; $C\to\bullet cC$; $C\to\bullet$ | C: $I_4$; c: $I_5$ |
+| $I_2$ | $S'\to S\bullet$ | accept |
+| $I_3$ | $A\to a\bullet A$; $A\to\bullet aA$; $A\to\bullet$ | A: $I_6$; a: $I_3$ |
+| $I_4$ | $S\to AC\bullet B$; $B\to\bullet bB$; $B\to\bullet b$ | B: $I_7$; b: $I_8$ |
+| $I_5$ | $C\to c\bullet C$; $C\to\bullet cC$; $C\to\bullet$ | C: $I_9$; c: $I_5$ |
+| $I_6$ | $A\to aA\bullet$ | reduce |
+| $I_7$ | $S\to ACB\bullet$ | reduce |
+| $I_8$ | $B\to b\bullet B$; $B\to b\bullet$; $B\to\bullet bB$; $B\to\bullet b$ | B: $I_{10}$; b: $I_8$ |
+| $I_9$ | $C\to cC\bullet$ | reduce |
+| $I_{10}$ | $B\to bB\bullet$ | reduce |
+
+3. Find states that contain **both** a complete item and a shift on a terminal:
+
+| State | Complete item (reduce) | Shift on | Conflicts |
+|---|---|---|---|
+| $I_0$ | $A \to \varepsilon$ | $a$ | 1 |
+| $I_1$ | $C \to \varepsilon$ | $c$ | 1 |
+| $I_3$ | $A \to \varepsilon$ | $a$ | 1 |
+| $I_5$ | $C \to \varepsilon$ | $c$ | 1 |
+| $I_8$ | $B \to b$ | $b$ | 1 |
+
+4. Total $= 1 + 1 + 1 + 1 + 1 = 5$ shift-reduce conflicts. There is no reduce-reduce conflict because no state has two complete items.
+5. A program that builds the LR(0) automaton and counts conflicts in the same way gives the same five entries.
+@@ final | Final answer
+**Option D - 5.**
+@@ option A | incorrect
+There are five distinct ACTION entries with both a shift and a reduce, not two. Even if one counted only the states $I_0$ and $I_1$, the repeated states $I_3$, $I_5$ and $I_8$ add three more conflicts.
+@@ option B | incorrect
+Three is two too few. For instance, forgetting the repeated states $I_3$ and $I_5$ (reached after a second $a$ or $c$, created by the recursive productions $A \to aA$ and $C \to cC$) gives 3, but those states contain the same kind of conflict.
+@@ option C | incorrect
+Four is one too few: for example it omits the conflict in $I_8$, where $B \to b\bullet$ can be reduced while $B \to \bullet b$ can shift another $b$. The correct total is 5.
+@@ option D | correct
+There are exactly five ACTION-table entries with both a shift and a reduce: $(I_0, a)$, $(I_1, c)$, $(I_3, a)$, $(I_5, c)$ and $(I_8, b)$.
+@@ mistakes | Common mistakes
+- Forgetting the states created by the recursive productions ($I_3$, $I_5$, $I_8$).
+- Using FOLLOW sets (that is SLR(1)); canonical LR(0) reduces on all terminals, so every shiftable terminal conflicts.
+@@ takeaways | GATE takeaway
+In LR(0), a reduce in a state fills the entire row. Count one shift-reduce conflict for every terminal that could also be shifted in that state. $\varepsilon$-productions and right-recursive lists ($A \to aA$) are the typical sources.
+@@ related | Related ideas
+With SLR(1) the reduce $A \to \varepsilon$ is only on $\text{FOLLOW}(A) = \{b, c\}$, which does not contain $a$, so these particular conflicts disappear.
+
+=== 2026 | CS-2 | 4 | CS-2 | 42
+status: verified
+derived: D
+@@ concept | Concept: Armstrong's axioms and the Union rule
+The three axioms are **reflexivity** ($Y \subseteq X \Rightarrow X \to Y$), **augmentation** ($X \to Y \Rightarrow XZ \to YZ$) and **transitivity** ($X \to Y,\ Y \to Z \Rightarrow X \to Z$). They are *sound* and *complete*. Union, decomposition and pseudo-transitivity are derived rules.
+@@ understanding | Understanding the question
+Prove the Union rule ($X \to Y$ and $X \to Z$ imply $X \to YZ$) and decide which set of axioms is **both necessary and sufficient** for the proof.
+@@ solution | Step-by-step solution
+1. Given: $X \to Y$ and $X \to Z$. Goal: $X \to YZ$.
+2. **Augmentation** on $X \to Y$ with $X$: $XX \to YX$, i.e. $X \to XY$ (since $XX = X$ as a set).
+3. **Augmentation** on $X \to Z$ with $Y$: $XY \to YZ$.
+4. **Transitivity** on $X \to XY$ and $XY \to YZ$: $X \to YZ$. ∎
+5. The proof used exactly two axioms: augmentation (twice) and transitivity. Reflexivity was not used.
+6. Why both are necessary: without augmentation we cannot create $X \to XY$ or $XY \to YZ$; without transitivity we cannot chain them. Union is not derivable from augmentation alone (it never combines two dependencies) nor from transitivity alone (it never adds attributes).
+
+| Combination | Sufficient? | Necessary (no extra axiom)? |
+|---|---|---|
+| A: reflexivity, augmentation, transitivity | yes | no (reflexivity is unnecessary) |
+| B: reflexivity, augmentation | no | not applicable |
+| C: transitivity | no | not applicable |
+| D: augmentation, transitivity | **yes** | **yes** |
+@@ final | Final answer
+**Option D - Augmentation and Transitivity.**
+@@ option A | incorrect
+These three axioms certainly suffice, but the question asks for the combination that is both necessary and sufficient. Reflexivity is not needed in the proof of Union, so including it makes the set larger than necessary.
+@@ option B | incorrect
+Reflexivity and augmentation cannot combine two given dependencies. Without transitivity it is impossible to derive $X \to YZ$ from $X \to XY$ and $XY \to YZ$.
+@@ option C | incorrect
+Transitivity alone cannot create the new dependencies $X \to XY$ and $XY \to YZ$; those require augmentation. With only the given $X \to Y$ and $X \to Z$ nothing can be chained.
+@@ option D | correct
+Augmentation produces $X \to XY$ and $XY \to YZ$; transitivity chains them into $X \to YZ$. Both are used, and nothing else is needed.
+@@ mistakes | Common mistakes
+- Including reflexivity because "Armstrong's axioms are the three rules".
+@@ takeaways | GATE takeaway
+Union: augment each dependency so that the right side of the first equals the left side of the second, then apply transitivity. Decomposition, in contrast, needs reflexivity ($YZ \to Y$) plus transitivity.
+
+=== 2026 | CS-2 | 4 | CS-2 | 43
+status: verified
+derived: D
+@@ concept | Concept: CRC computation (modulo-2 division)
+To compute a CRC with a generator of $r+1$ bits (degree $r$):
+1. append $r$ zero bits to the data;
+2. divide the result by the generator using **modulo-2 (XOR) long division**;
+3. the **remainder** (exactly $r$ bits) is the CRC; it replaces the appended zeros in the transmitted frame.
+The receiver divides the received frame by the same generator; a zero remainder means no detected error.
+@@ understanding | Understanding the question
+Data $= 110001011$, generator $= 1001$ (degree 3, i.e. $x^3 + 1$). Find the 3-bit remainder appended before transmission.
+@@ solution | Step-by-step solution
+1. Append three zeros: dividend $= 110001011\,000$ (12 bits).
+2. Long division (XOR the generator under each leading 1, then move on):
+
+```
+110001011000
+1001
+------------
+010101011000     after 1st XOR (bits 1-4: 1100 xor 1001 = 0101)
+ 1001
+ -----------
+000111011000     after 2nd XOR
+   1001
+   ---------
+000011111000     after 3rd XOR
+    1001
+    --------
+000001101000     after 4th XOR
+     1001
+     -------
+000000100000     after 5th XOR
+      1001
+      ------
+000000000100     after 6th XOR  -> remainder = 100
+```
+3. The remainder is $100$, so the transmitted frame is $110001011\,100$.
+4. **Check:** dividing $110001011100$ by $1001$ leaves remainder $000$ (the codeword is divisible by the generator) ✔.
+@@ final | Final answer
+**Option D - 100.**
+@@ option A | incorrect
+011 is not the remainder. Test it: the codeword would be $110001011\,011$, whose remainder modulo $1001$ is $100 \oplus 011 = 111 \ne 000$, so the receiver would flag an error in an undamaged frame.
+@@ option B | incorrect
+101 differs from the true remainder 100 in the last bit. The codeword $110001011\,101$ leaves remainder $100 \oplus 101 = 001 \ne 000$, so it is not a valid CRC codeword.
+@@ option C | incorrect
+000 would mean that the data followed by three zeros is already divisible by 1001. The long division shows the remainder is 100, so $110001011\,000$ leaves remainder $100 \ne 000$.
+@@ option D | correct
+Modulo-2 division of 110001011000 by 1001 leaves 100. Appending it gives a codeword divisible by the generator.
+@@ mistakes | Common mistakes
+- Appending the wrong number of zeros (must equal the degree of the generator, here 3).
+- Using ordinary subtraction instead of XOR (no borrows in modulo-2 arithmetic).
+@@ takeaways | GATE takeaway
+Append $r$ zeros, XOR-divide, take the last $r$ bits as the CRC. Verify by dividing the full codeword: it must leave 0.
+
+=== 2026 | CS-2 | 4 | CS-2 | 44
+status: verified
+derived: B
+@@ concept | Concept: expanding opcodes
+In an **expanding opcode** (variable-length opcode) scheme, a short opcode prefix is reserved for the instruction format with the most operand bits, and *unused* prefixes are extended with extra bits for instructions that need fewer operand bits. With a fixed instruction length $L$:
+$$\text{opcode bits} = L - \text{operand bits}.$$
+Each unused code of $k$ bits can be expanded into $2^{m}$ codes of $k + m$ bits.
+@@ understanding | Understanding the question
+Instructions are 2 bytes (16 bits) long and there are 16 registers (4 bits per register specifier). M-type (2 registers + 6-bit immediate), R-type (3 registers) and C-type (1 register + 6-bit offset). There are 2 M-type and 7 R-type opcodes. Find the maximum number of C-type opcodes.
+@@ solution | Step-by-step solution
+1. Operand bits for each type:
+   - M-type: $2 \times 4 + 6 = 14$ bits, so the opcode has $16 - 14 = 2$ bits.
+   - R-type: $3 \times 4 = 12$ bits, so the opcode has $16 - 12 = 4$ bits.
+   - C-type: $1 \times 4 + 6 = 10$ bits, so the opcode has $16 - 10 = 6$ bits.
+2. **2-bit codes:** there are $2^2 = 4$ codes; 2 are used by M-type. Unused: $4 - 2 = 2$ codes.
+3. **Expand to 4 bits:** each unused 2-bit code gives $2^{4-2} = 4$ four-bit codes, so $2 \times 4 = 8$ four-bit codes are available. R-type uses 7. Unused: $8 - 7 = 1$ code.
+4. **Expand to 6 bits:** each unused 4-bit code gives $2^{6-4} = 4$ six-bit codes, so $1 \times 4 = 4$ six-bit codes remain for C-type.
+5. Maximum C-type opcodes $= 4$.
+
+| Level | Opcode length | Codes available | Used | Left over |
+|---|---|---|---|---|
+| M-type | 2 bits | 4 | 2 | 2 |
+| R-type | 4 bits | $2 \times 4 = 8$ | 7 | 1 |
+| C-type | 6 bits | $1 \times 4 = 4$ | up to 4 | 0 |
+@@ final | Final answer
+**Option B - 4.**
+@@ option A | incorrect
+8 is the number of 4-bit codes available at the R-type level (before 7 of them are used). Only one 4-bit code remains for expansion, giving 4 six-bit codes, not 8.
+@@ option B | correct
+Starting from 4 two-bit codes: 2 left after M-type; $2 \times 4 = 8$ four-bit codes, 7 used by R-type, 1 left; $1 \times 4 = 4$ six-bit C-type opcodes.
+@@ option C | incorrect
+64 is $2^6$, the total number of 6-bit patterns, but most of them are already taken as prefixes used by M-type and R-type instructions. Only the patterns that extend the single unused 4-bit code are free.
+@@ option D | incorrect
+16 six-bit codes would need 4 spare four-bit codes, i.e. R-type using only 4 of its 8 four-bit codes. With 7 R-type opcodes only $8 - 7 = 1$ four-bit code is left, giving $1 \times 4 = 4$.
+@@ mistakes | Common mistakes
+- Counting register bits as 5 or using byte counts instead of bits.
+- Forgetting that each expansion step multiplies by $2^{\text{extra bits}}$, not by 2.
+@@ takeaways | GATE takeaway
+Work level by level: (codes at this length) $-$ (codes used) $=$ spare; spare $\times\ 2^{\Delta}$ = codes at the next length.
+
+=== 2026 | CS-2 | 4 | CS-2 | 45
+status: verified
+derived: A
+@@ concept | Concept: live variable analysis
+A variable is **live** at a point if its current value may be **used later** along some path before being redefined. This is a **backward** data-flow analysis:
+- $\text{IN}[B] = \text{use}[B] \cup (\text{OUT}[B] - \text{def}[B])$,
+- $\text{OUT}[B] = \bigcup_{S \in \text{succ}(B)} \text{IN}[S]$,
+with $\text{OUT}[\text{exit-block}] = \emptyset$. For loops we iterate until nothing changes (a fixed point).
+@@ understanding | Understanding the question
+Blocks: B1: $a = b + c$; B2: $d = a + e$; B3: $e = a + f$; B4: $g = d + e$. Edges: ENTRY$\to$B1, B1$\to$B2, B1$\to$B3, B3$\to$B1 (a loop), B2$\to$B4, B4$\to$EXIT. Find the live variables at the **exit** (OUT) of every block.
+@@ solution | Step-by-step solution
+1. Compute use/def of each block:
+
+| Block | use | def |
+|---|---|---|
+| B1 | $\{b, c\}$ | $\{a\}$ |
+| B2 | $\{a, e\}$ | $\{d\}$ |
+| B3 | $\{a, f\}$ | $\{e\}$ |
+| B4 | $\{d, e\}$ | $\{g\}$ |
+
+2. **B4:** OUT[B4] $= \emptyset$ (nothing live after EXIT). IN[B4] $= \{d, e\}$.
+3. **B2:** OUT[B2] $=$ IN[B4] $= \{d, e\}$. IN[B2] $= \{a, e\} \cup (\{d, e\} - \{d\}) = \{a, e\}$.
+4. **B1 and B3 form a loop**, so iterate (start with IN[B1] $=\emptyset$):
+
+| Round | IN[B3] | OUT[B1] | IN[B1] | OUT[B3] $=$ IN[B1] |
+|---|---|---|---|---|
+| 1 | $\{a, f\}$ | $\{a,e\}\cup\{a,f\} = \{a,e,f\}$ | $\{b,c\}\cup\{e,f\} = \{b,c,e,f\}$ | $\{b,c,e,f\}$ |
+| 2 | $\{a,f\}\cup(\{b,c,e,f\}-\{e\}) = \{a,b,c,f\}$ | $\{a,e\}\cup\{a,b,c,f\} = \{a,b,c,e,f\}$ | $\{b,c\}\cup\{b,c,e,f\} = \{b,c,e,f\}$ | $\{b,c,e,f\}$ |
+| 3 | unchanged | unchanged | unchanged | unchanged |
+
+5. Fixed point reached:
+   - OUT[B1] $= \{a, b, c, e, f\}$,
+   - OUT[B2] $= \{d, e\}$,
+   - OUT[B3] $= \{b, c, e, f\}$,
+   - OUT[B4] $= \emptyset$.
+
+```svg
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 315' width='540' height='315'><rect width='540' height='315' fill='#ffffff'/><defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#374151'/></marker></defs><text x='250' y='16' text-anchor='middle' font-size='12' fill='#6b7280' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>ENTRY</text><rect x='180' y='30' width='140' height='46' rx='6' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='250.0' y='48' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>B1</text><text x='250.0' y='66' text-anchor='middle' font-size='12' fill='#1f2937' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>a = b + c</text><rect x='60' y='130' width='140' height='46' rx='6' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='130.0' y='148' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>B2</text><text x='130.0' y='166' text-anchor='middle' font-size='12' fill='#1f2937' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>d = a + e</text><rect x='300' y='130' width='140' height='46' rx='6' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='370.0' y='148' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>B3</text><text x='370.0' y='166' text-anchor='middle' font-size='12' fill='#1f2937' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>e = a + f</text><rect x='60' y='230' width='140' height='46' rx='6' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='130.0' y='248' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>B4</text><text x='130.0' y='266' text-anchor='middle' font-size='12' fill='#1f2937' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>g = d + e</text><text x='130' y='306' text-anchor='middle' font-size='12' fill='#6b7280' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>EXIT</text><path d='M250,20 L250,30' fill='none' stroke='#374151' stroke-width='1.8' marker-end='url(#ah)'/><path d='M215,76 L140,130' fill='none' stroke='#374151' stroke-width='1.8' marker-end='url(#ah)'/><path d='M285,76 L360,130' fill='none' stroke='#374151' stroke-width='1.8' marker-end='url(#ah)'/><path d='M440,150 C500,150 500,53 320,53' fill='none' stroke='#b45309' stroke-width='1.8' marker-end='url(#ah)'/><path d='M130,176 L130,230' fill='none' stroke='#374151' stroke-width='1.8' marker-end='url(#ah)'/><path d='M130,276 L130,292' fill='none' stroke='#374151' stroke-width='1.8' marker-end='url(#ah)'/><text x='520' y='232' text-anchor='end' font-size='13' fill='#065f46' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>live-out sets</text><text x='520' y='250' text-anchor='end' font-size='12' fill='#065f46' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>B1: {a, b, c, e, f}</text><text x='520' y='266' text-anchor='end' font-size='12' fill='#065f46' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>B2: {d, e}</text><text x='520' y='282' text-anchor='end' font-size='12' fill='#065f46' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>B3: {b, c, e, f}</text><text x='520' y='298' text-anchor='end' font-size='12' fill='#065f46' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>B4: {} (empty)</text></svg>
+```
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Matches the fixed point exactly: B1: {a, b, c, e, f}; B2: {d, e}; B3: {b, c, e, f}; B4: $\emptyset$.
+@@ option B | incorrect
+It gives OUT[B1] $= \emptyset$, but B1's successors B2 and B3 use $a$, $e$ and $f$ before redefining them, so these are live out of B1. It also wrongly puts $a$ in OUT[B3]: $a$ is redefined in B1 before any later use.
+@@ option C | incorrect
+Its sets for B1, B2, B4 are right but OUT[B3] misses $b$. After B3 control returns to B1, which *uses* $b$ (in $a = b + c$), so $b$ is live at the exit of B3. This is the loop effect.
+@@ option D | incorrect
+It gives OUT[B1] $= \emptyset$ (wrong, as $a$, $e$, $f$ are used in B2/B3), OUT[B2] $= \{d,e,f\}$ (wrong: $f$ is not used after B2 on the path to B4) and OUT[B3] containing $a$ (wrong: $a$ is overwritten in B1).
+@@ mistakes | Common mistakes
+- Ignoring the back edge B3 $\to$ B1, which makes $b$ and $c$ live around the loop.
+- Computing a single pass instead of iterating to a fixed point.
+@@ takeaways | GATE takeaway
+Live variables: backward analysis; IN = use $\cup$ (OUT $-$ def); OUT = union of successors' IN. Repeat until no set changes, especially when there are loops.
+@@ related | Related ideas
+Live-variable information drives register allocation and dead-code elimination: a definition whose variable is not live-out is dead.
+
+=== 2026 | CS-2 | 4 | CS-2 | 46
+status: verified
+derived: A
+@@ concept | Concept: dense and sparse indexes
+- **Dense index:** one index entry for every search-key value present in the file.
+- **Sparse index:** index entries for only *some* search-key values (typically one per block); it requires the file to be **sorted** on the search key, so a lookup finds the closest preceding entry and scans from there.
+
+A **hash index** places each record in the bucket $h(\text{key})$; there is no key order inside the structure.
+@@ understanding | Understanding the question
+S1: a hash index must be dense. S2: a B+ tree index can be sparse. Decide the truth of each.
+@@ solution | Step-by-step solution
+1. **S1 (hash index must be dense):** to find a record, we compute $h(k)$ and look in that bucket for an entry with key $k$. If a key had no entry, the search would fail, and because the buckets are not ordered we cannot reach a key that has no entry by scanning from a neighbour. So every search-key value needs its own entry: a hash index is necessarily dense. **True.**
+2. **S2 (B+ tree can be sparse):** a B+ tree can be built as a **sparse clustered index** over a sorted data file, with leaf entries for only one key per data block (the first key of each block). The search finds the largest entry $\le k$ and then scans the block. (A secondary, unclustered B+ tree index must be dense, but a clustered one need not be.) So a B+ tree index *can* be sparse. **True.**
+3. Both statements are true.
+
+| Index | Dense required? | Why |
+|---|---|---|
+| Hash | yes | no ordering, so a missing entry cannot be recovered by scanning |
+| B+ tree (clustered) | no | sorted data file lets a sparse entry lead to the right block |
+| B+ tree (secondary) | yes | records are not in key order |
+@@ final | Final answer
+**Option A - both S1 and S2 are true.**
+@@ option A | correct
+S1 is true because hashing can locate a key only through its own entry, so a hash index is dense; S2 is true because a clustered B+ tree can keep one entry per data block.
+@@ option B | incorrect
+It says both are false. S1 is true (no ordering in a hash structure means no sparse hash index) and S2 is true (a sparse clustered B+ tree is a standard design), so both cannot be false.
+@@ option C | incorrect
+It says S2 is false. But a B+ tree built over a file that is already sorted on the search key can index just the first key of each block, which is by definition a sparse index.
+@@ option D | incorrect
+It says S1 is false, i.e. that a hash index may be sparse. A hash index has no key order, so there is no way to find a key without its own entry; it must be dense.
+@@ mistakes | Common mistakes
+- Assuming every B+ tree index is dense because the leaves usually hold all keys.
+@@ takeaways | GATE takeaway
+Sparse indexes need sorted (clustered) data. Hash indexes are always dense; secondary indexes are always dense; a clustered index may be sparse.
+
+=== 2026 | CS-2 | 4 | CS-2 | 47
+status: verified
+derived: C,D
+@@ concept | Concept: reading finite automata as sets of strings
+Trace paths from the start state back to an accepting state. When every cycle through the start state has the same length, the language is a star of that fixed set of "loops": $L = (w_1 + w_2 + \dots)^*$. Concatenating two such languages, unions and stars of **equal-length** blocks keep a simple length structure.
+@@ understanding | Understanding the question
+Two automata $D_1$ and $D_2$ over $\{0,1\}$ have a single start state that is also the only accepting state. We must decide four statements about $L(D_1)$, $L(D_2)$ and their combinations.
+@@ solution | Step-by-step solution
+1. **Read the diagrams.** In each machine every path leaving the start state returns to it after exactly **three symbols**.
+   - $D_1$ (name the start state $q_0$): $q_0 \xrightarrow{0} a$; from $a$, a $0$ leads to $b$ and a $1$ leads to $c$; from $b$ both $0$ and $1$ return to $q_0$; from $c$ a $0$ returns to $q_0$; also $q_0 \xrightarrow{1} d \xrightarrow{0} e \xrightarrow{1} q_0$. The loops are therefore $000,\ 001$ (via $b$), $010$ (via $c$) and $101$ (via $d, e$):
+     $$L(D_1) = (000 + 001 + 010 + 101)^*.$$
+   - $D_2$: $q_0 \xrightarrow{0} p \xrightarrow{1} r \xrightarrow{1} q_0$ gives $011$; $q_0 \xrightarrow{1} s$, and from $s$ a $1$ leads to $r$ (then $1$ back to $q_0$) giving $111$, while from $s$ a $0$ or a $1$ leads to $t$, and $t \xrightarrow{0} q_0$, giving $100$ and $110$. (From $s$ the symbol $1$ has two targets, so $D_2$ is a non-deterministic automaton, which is allowed in the question.)
+     $$L(D_2) = (011 + 111 + 100 + 110)^*.$$
+2. The two sets of 3-bit loops are **disjoint** and together they contain **all eight** 3-bit strings.
+
+| 3-bit string | in $D_1$ | in $D_2$ |
+|---|---|---|
+| 000 | yes | |
+| 001 | yes | |
+| 010 | yes | |
+| 011 | | yes |
+| 100 | | yes |
+| 101 | yes | |
+| 110 | | yes |
+| 111 | | yes |
+
+```svg
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 430 145' width='430' height='145'><rect width='430' height='145' fill='#ffffff'/><text x='100' y='20' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>L(D1) loops of length 3</text><rect x='10' y='32' width='85' height='26' rx='5' fill='#2563eb' opacity='0.18' stroke='#2563eb'/><text x='52' y='50' text-anchor='middle' font-size='14' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>000</text><rect x='105' y='32' width='85' height='26' rx='5' fill='#2563eb' opacity='0.18' stroke='#2563eb'/><text x='147' y='50' text-anchor='middle' font-size='14' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>001</text><rect x='10' y='66' width='85' height='26' rx='5' fill='#2563eb' opacity='0.18' stroke='#2563eb'/><text x='52' y='84' text-anchor='middle' font-size='14' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>010</text><rect x='105' y='66' width='85' height='26' rx='5' fill='#2563eb' opacity='0.18' stroke='#2563eb'/><text x='147' y='84' text-anchor='middle' font-size='14' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>101</text><text x='320' y='20' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>L(D2) loops of length 3</text><rect x='230' y='32' width='85' height='26' rx='5' fill='#dc2626' opacity='0.18' stroke='#dc2626'/><text x='272' y='50' text-anchor='middle' font-size='14' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>011</text><rect x='325' y='32' width='85' height='26' rx='5' fill='#dc2626' opacity='0.18' stroke='#dc2626'/><text x='367' y='50' text-anchor='middle' font-size='14' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>111</text><rect x='230' y='66' width='85' height='26' rx='5' fill='#dc2626' opacity='0.18' stroke='#dc2626'/><text x='272' y='84' text-anchor='middle' font-size='14' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>100</text><rect x='325' y='66' width='85' height='26' rx='5' fill='#dc2626' opacity='0.18' stroke='#dc2626'/><text x='367' y='84' text-anchor='middle' font-size='14' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>110</text><text x='215' y='130' text-anchor='middle' font-size='12' fill='#374151' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>together: all eight 3-bit strings, no overlap</text></svg>
+```
+3. **(A) $L(D_1) = L(D_2)$:** false, for example $000 \in L(D_1)$ but $000 \notin L(D_2)$.
+4. **(B) $L(D_1) \subset L(D_2)$:** false for the same reason ($000$ is in $D_1$ only).
+5. **(C) $L(D_1) \cap L(D_2) = \{\varepsilon\}$:** every non-empty string in either language splits uniquely into 3-bit blocks, and each block must belong to both block sets, which are disjoint. Only the empty string (zero blocks) is common. **True.**
+6. **(D) $(L(D_1) \cup L(D_2))^*$:** the union of the two languages contains all eight 3-bit blocks, so its star is $(\{0,1\}^3)^*$, exactly the set of strings whose length is a multiple of 3. **True.**
+@@ final | Final answer
+**Options C and D.**
+@@ option A | incorrect
+The languages are different: $000 \in L(D_1)$ (the loop $0\,0\,0$ returns to the start) but no path of $D_2$ reads $000$ from the start state back to it. Their three-bit loop sets are complementary, not equal.
+@@ option B | incorrect
+$L(D_1)$ is not contained in $L(D_2)$: the string $000$ (and also $001$, $010$, $101$) is accepted by $D_1$ but rejected by $D_2$.
+@@ option C | correct
+The non-empty strings of the two languages are built from disjoint sets of 3-bit blocks, and the block decomposition of a string is unique, so no non-empty string is in both. Only $\varepsilon$ (accepted by both start states) is common.
+@@ option D | correct
+Together the loop sets of $D_1$ and $D_2$ contain all 8 strings of length 3, so $(L(D_1)\cup L(D_2))^* = (\{0,1\}^3)^*$: exactly the strings whose length is divisible by 3.
+@@ mistakes | Common mistakes
+- Concluding that the machines are equivalent because they look similar.
+- Forgetting that $\varepsilon$ is accepted (the start state is accepting), which is why the intersection is $\{\varepsilon\}$ and not empty.
+@@ takeaways | GATE takeaway
+For automata with a single start/accept state, list the loops through that state, then compare the sets of loops. Unique decomposition into fixed-length blocks makes intersections easy.
+@@ related | Related ideas
+$(\{0,1\}^3)^*$ is the language "length divisible by 3", recognised by a 3-state counter DFA.
+
+=== 2026 | CS-2 | 4 | CS-2 | 48
+status: verified
+derived: A,C,D
+@@ concept | Concept: which counting constraints give a context-free language?
+A PDA has one stack, so it can keep track of **one** count at a time (or several counts only when they are nested). Pattern guide for $a^i b^j c^k d^l$:
+- **nested** dependencies ($i = l$ and $j = k$) are context-free;
+- **sum** relations such as $i + j = k + l$ or $i + k = j + l$ can be handled by a single signed counter;
+- **crossing** (interleaved) dependencies such as $i = k$ **and** $j = l$ need two independent counters and make the language **non-context-free** (provable by the pumping lemma).
+@@ understanding | Understanding the question
+Start from $L = \{a^ib^jc^kd^l\}$ and impose one of four constraints. Which constraint(s) guarantee that the resulting language is context-free?
+@@ solution | Step-by-step solution
+1. **(A) $i + k = j + l$**, equivalently $i - j + k - l = 0$. Use one stack as a signed counter: read $a$: $+1$; read $b$: $-1$; read $c$: $+1$; read $d$: $-1$; accept when the counter is zero. A counter that can be positive or negative is simulated by a stack holding either "positive" or "negative" symbols (pop the same kind, push the opposite kind when the stack is empty or of the opposite sign). So $L_A$ is context-free ✔.
+2. **(B) $i = k$ and $j = l$**: the language $\{a^i b^j c^i d^j\}$ has **crossing** dependencies. The stack would have to remember $i$ across the $b$'s and then $j$ across the $c$'s, which a single stack cannot do. Pumping-lemma proof: take $w = a^pb^pc^pd^p$; any pumpable substring of length at most $p$ lies within at most two adjacent blocks, and pumping breaks one of the two equalities. Not context-free ✘.
+3. **(C) $i = l$ and $j = k$**: $a^i b^j c^j d^i$ is **nested**: push $a$'s, push $b$'s, pop with $c$'s, pop with $d$'s. A grammar: $S \to aSd \mid T$, $T \to bTc \mid \varepsilon$. Context-free ✔.
+4. **(D) $i + j = k + l$**: push one symbol per $a$ and per $b$, pop one per $c$ and per $d$, accept with an empty stack. Context-free ✔ (the stack height is $i + j$ after the $b$'s and drops by one per $c$ or $d$).
+
+| Constraint | Dependency pattern | Context-free? |
+|---|---|---|
+| A: $i+k = j+l$ | one signed counter | yes |
+| B: $i=k$ and $j=l$ | crossing | **no** |
+| C: $i=l$ and $j=k$ | nested | yes |
+| D: $i+j = k+l$ | one counter | yes |
+@@ final | Final answer
+**Options A, C and D.**
+@@ option A | correct
+A single counter that goes up on $a$ and $c$ and down on $b$ and $d$ must end at 0; a stack can simulate such a signed counter, so the language is accepted by a PDA.
+@@ option B | incorrect
+$\{a^ib^jc^id^j\}$ needs two independent comparisons that cross each other ($a$ with $c$, $b$ with $d$). A single stack cannot serve both, and the pumping lemma for CFLs shows that the language is not context-free.
+@@ option C | correct
+$a^ib^jc^jd^i$ is perfectly nested: $S \to aSd \mid T$, $T \to bTc \mid \varepsilon$. A PDA pushes the $a$'s and $b$'s and pops them in reverse order with the $c$'s and $d$'s.
+@@ option D | correct
+A PDA pushes a marker for each $a$ and each $b$, pops one marker for each $c$ and each $d$, and accepts if the stack becomes empty exactly at the end. This is a single-counter comparison, hence context-free.
+@@ mistakes | Common mistakes
+- Assuming that two equality constraints are always fine; crossing equalities such as $i = k$, $j = l$ are the standard non-CFL.
+@@ takeaways | GATE takeaway
+Nested equalities (outermost with outermost) and sum constraints are CFL; crossing equalities need two counters and are not CFL.
+@@ related | Related ideas
+$\{a^nb^nc^n\}$ and $\{ww\}$ are the other classic non-context-free languages proved by the same pumping argument.
+
+=== 2026 | CS-2 | 4 | CS-2 | 49
+status: verified
+derived: A,C
+@@ concept | Concept: inorder successor of a leaf in a BST
+In a BST the **inorder successor** of a node $V$ with no right subtree is the lowest ancestor whose **left** subtree contains $V$. A **leaf** has no right subtree, so its successor (if any) is an ancestor. Consecutive keys of the inorder sequence are exactly the (key, successor) pairs, and the open intervals between consecutive keys are disjoint.
+@@ understanding | Understanding the question
+For every leaf $L_i$ that has a successor, insert a new key $k_i$ with $\text{Val}(L_i) < k_i < \text{Val}(\text{Suc}(L_i))$. Decide which of four statements about the list $K$ and the resulting tree are true.
+@@ solution | Step-by-step solution
+1. **Where does $k_i$ go?** No existing key lies strictly between $\text{Val}(L_i)$ and its successor, so searching for $k_i$ follows exactly the path to $L_i$ and then, since $k_i > \text{Val}(L_i)$, goes to the **right** of $L_i$, which is empty. So $k_i$ becomes the **right child of $L_i$** (a new leaf). Inserting keys of other leaves does not disturb this, because they attach below *different* leaves.
+2. **(A) no duplicates in $K$:** distinct leaves $L_i \neq L_j$ have distinct successor intervals $(\text{Val}(L_i), \text{Val}(\text{Suc}(L_i)))$ that are disjoint gaps of the inorder sequence, so $k_i \ne k_j$. True ✔.
+3. **(B) $K$ has at least one element:** false. If $n = 1$ the tree is a single node, the only leaf is the root and it has no successor, so $K = \emptyset$.
+4. **(C) the height increases by at most one:** every leaf receives at most one new child, so any root-to-leaf path becomes longer by at most one edge. True ✔.
+5. **(D) the number of nodes doubles:** the number of inserted keys is at most the number of **leaves** $n$, and the tree has at least $n$ leaves plus internal nodes. Doubling needs as many new keys as existing nodes, which would require every node to be a leaf; this happens only for $n = 1$, where no key is inserted at all. False.
+
+| Statement | Verdict | Reason |
+|---|---|---|
+| A | true | disjoint inorder gaps |
+| B | false | single-node tree gives $K=\emptyset$ |
+| C | true | each leaf gets one new right child |
+| D | false | $\lvert K\rvert \le n <$ number of nodes (for $n\ge2$) |
+@@ final | Final answer
+**Options A and C.**
+@@ option A | correct
+Each new key lies in its own gap between two consecutive inorder keys, and different leaves have different gaps. So all $k_i$ are distinct.
+@@ option B | incorrect
+For a BST with a single node ($n = 1$) the only leaf is the maximum node and has no inorder successor, so no key is generated and $K$ is empty.
+@@ option C | correct
+Each $k_i$ becomes the right child of a former leaf, so no path grows by more than one level: the height rises by at most one.
+@@ option D | incorrect
+Only one key is inserted per leaf (at most $n$ keys), while the tree has more than $n$ nodes whenever it has an internal node. The node count therefore increases by less than the original size, not doubling it.
+@@ mistakes | Common mistakes
+- Forgetting the single-node case in (B).
+- Thinking the new keys could be placed as left children or deeper, which would raise the height by more than one.
+@@ takeaways | GATE takeaway
+For a leaf, successor = lowest ancestor whose left subtree contains it. A key chosen between a leaf and its successor always hangs as the leaf's right child.
+
+=== 2026 | CS-2 | 4 | CS-2 | 50
+status: verified
+derived: A,B
+@@ concept | Concept: stack (LIFO) followed by queue (FIFO)
+Elements arrive in order $1, 2, 3, 4, 5$ and each goes to the stack $S$ or the queue $Q$. Output: first **pop the entire stack** (last pushed comes out first), then **dequeue the entire queue** (first enqueued comes out first). So the output is
+$$\underbrace{\text{(stack elements in decreasing order)}}_{\text{popped first}}\ \underbrace{\text{(queue elements in increasing order)}}_{\text{dequeued next}}.$$
+@@ understanding | Understanding the question
+The output is $4\,3\,1\,2\,5$. Which of the given assignments of the elements to $S$ and $Q$ produce this output?
+@@ solution | Step-by-step solution
+1. For each option compute the output: stack elements come out in **decreasing** order; queue elements in **increasing** order.
+
+| Option | Stack contents | Pops | Queue contents | Dequeues | Output | Matches 43125? |
+|---|---|---|---|---|---|---|
+| A | 1, 3, 4 | 4 3 1 | 2, 5 | 2 5 | 4 3 1 2 5 | **yes** |
+| B | 3, 4 | 4 3 | 1, 2, 5 | 1 2 5 | 4 3 1 2 5 | **yes** |
+| C | 4, 5 | 5 4 | 1, 2, 3 | 1 2 3 | 5 4 1 2 3 | no |
+| D | 1, 2, 3 | 3 2 1 | 4, 5 | 4 5 | 3 2 1 4 5 | no |
+
+2. Completeness check: the output $4\,3\,1\,2\,5$ must be (a decreasing run) followed by (an increasing run). The decreasing prefix can be $4\,3$, $4\,3\,1$, but not $4\,3\,1\,2$ (since $1 < 2$). So there are exactly two possibilities: stack $\{3, 4\}$ with queue $\{1, 2, 5\}$ (option B), or stack $\{1, 3, 4\}$ with queue $\{2, 5\}$ (option A). Both are listed.
+@@ final | Final answer
+**Options A and B.**
+@@ option A | correct
+Stack $\{1,3,4\}$ pops $4, 3, 1$; queue $\{2, 5\}$ dequeues $2, 5$. Output $43125$ ✔.
+@@ option B | correct
+Stack $\{3, 4\}$ pops $4, 3$; queue $\{1, 2, 5\}$ dequeues $1, 2, 5$. Output $43125$ ✔.
+@@ option C | incorrect
+Stack $\{4, 5\}$ pops $5$ first, so the output starts with $5$ instead of $4$: $5\,4\,1\,2\,3$.
+@@ option D | incorrect
+Stack $\{1,2,3\}$ pops $3, 2, 1$ first, so the output starts with $3$: $3\,2\,1\,4\,5$.
+@@ mistakes | Common mistakes
+- Reading the stack output in arrival order instead of reverse order.
+- Forgetting that queue elements stay in arrival order.
+@@ takeaways | GATE takeaway
+Output = (stack elements, largest arrival first) then (queue elements, smallest arrival first). Look at where the sequence stops decreasing to find the split.

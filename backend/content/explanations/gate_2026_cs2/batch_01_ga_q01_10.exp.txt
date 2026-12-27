@@ -1,0 +1,403 @@
+# GATE 2026, paper CS-2 (session 4) - General Aptitude Q1-10.
+
+=== 2026 | CS-2 | 4 | GA | 1
+status: verified
+derived: A
+@@ concept | Concept: synonym completion (word families)
+A synonym question gives you a *family* of words that share one core meaning and asks for one more member of that family. The method is: (1) pin down the single shared meaning of the given words, (2) test each option against that meaning, (3) reject antonyms and unrelated words.
+@@ understanding | Understanding the question
+The three given words are **expedite, hasten, hurry**. All of them mean *to make something happen faster or sooner*. We must choose the option that belongs to the same family.
+@@ solution | Step-by-step solution
+1. Extract the shared meaning of the given words:
+   - **expedite** = to speed up a process or make it happen sooner;
+   - **hasten** = to cause something to happen sooner or to move quickly;
+   - **hurry** = to move or act quickly.
+   Core meaning: **speed things up**.
+2. Test every option against the core meaning:
+
+| Option | Word | Meaning | Same family? |
+|---|---|---|---|
+| A | Accelerate | to increase speed | yes |
+| B | Retard | to slow down or delay | no, the opposite |
+| C | Provide | to supply or give | no, unrelated |
+| D | Disable | to make unable to function | no, unrelated |
+
+3. Only *accelerate* means the same as the three given words, so it is the answer.
+@@ final | Final answer
+**Option A - Accelerate.**
+@@ option A | correct
+*Accelerate* means to increase the speed or rate of something, which is exactly the core idea of expedite, hasten and hurry. It is the only word in the list that belongs to the same family.
+@@ option B | incorrect
+*Retard* means to slow down or delay progress. It is the **antonym** of the given words, a classic trap: the test-setter includes the opposite word to catch candidates who read the question too fast.
+@@ option C | incorrect
+*Provide* means to supply or make something available. It has nothing to do with speed, so it cannot be a synonym of expedite, hasten or hurry.
+@@ option D | incorrect
+*Disable* means to make something unable to work or function. It is unrelated to speed. Note that disabling something could *stop* a process, which again points away from hastening it.
+@@ mistakes | Common mistakes
+- Choosing the antonym (*Retard*) because it "looks related" to the topic of speed.
+- Matching on sound or shape of the word rather than meaning.
+@@ takeaways | GATE takeaway
+For synonym or antonym questions, first write the core meaning of the given words in a few words, then eliminate antonyms and unrelated words. Read the instruction line: "similar meaning" versus "opposite meaning" decides the answer.
+@@ related | Related ideas
+Other verbs in this family: quicken, speed up, precipitate, dispatch. Antonyms: delay, hinder, retard, impede.
+
+=== 2026 | CS-2 | 4 | GA | 2
+status: verified
+derived: C
+@@ concept | Concept: shape completion on a grid
+A square that has been cut into two parts must satisfy a simple **area and boundary constraint**: the two parts together fill the square exactly, with no gap and no overlap. If you lay the figure on a grid, the second part is the set of cells that the first part leaves empty. Counting cells is the fastest and most reliable check.
+@@ understanding | Understanding the question
+Panel I shows the black part of square PQRS: a black frame with an irregular white region cut out of its interior. One of the four shapes in Panel II is the black piece that exactly fills that white region. We need to find which one.
+@@ solution | Step-by-step solution
+1. Overlay a **6 x 6 grid** on the square. Because every piece in Panel II measures 4 x 5 cells, the white region must fit inside the 4 x 5 interior of the black frame.
+2. Read Panel I cell by cell (1 = black, 0 = white):
+
+| row | c1 | c2 | c3 | c4 | c5 | c6 |
+|---|---|---|---|---|---|---|
+| 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| 2 | 1 | 0 | 1 | 1 | 0 | 0 |
+| 3 | 1 | 0 | 0 | 0 | 0 | 1 |
+| 4 | 1 | 1 | 1 | 0 | 1 | 1 |
+| 5 | 1 | 0 | 0 | 0 | 1 | 1 |
+| 6 | 1 | 1 | 1 | 1 | 1 | 1 |
+
+3. Count the white cells: row 2 has 3, row 3 has 4, row 4 has 1, row 5 has 3, so there are **11 white cells**. The missing part must therefore have **exactly 11 black cells**, and the white region reads (rows 2 to 5, columns 2 to 6):
+
+| | c2 | c3 | c4 | c5 | c6 |
+|---|---|---|---|---|---|
+| row 2 | 1 | 0 | 0 | 1 | 1 |
+| row 3 | 1 | 1 | 1 | 1 | 0 |
+| row 4 | 0 | 0 | 1 | 0 | 0 |
+| row 5 | 1 | 1 | 1 | 0 | 0 |
+
+4. Compare with the four candidates. The candidates share the same top two rows; they differ in the lower rows and in the total cell count:
+   - (i) has 12 cells: its bottom row is `1 1 1 1 0` instead of `1 1 1 0 0`;
+   - (ii) has 11 cells but its bottom row is `0 1 1 1 0` (shifted one column);
+   - (iii) has 11 cells with rows `10011 / 11110 / 00100 / 11100`, **identical to the white region**;
+   - (iv) has 11 cells but its third row is `0 0 1 1 0` and bottom row `0 1 1 0 0`.
+
+```svg
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 660 235' width='660' height='235'><rect width='660' height='235' fill='#ffffff'/><text x='100' y='18' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>Panel I part (given)</text><rect x='10' y='30' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='38' y='30' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='66' y='30' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='94' y='30' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='122' y='30' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='150' y='30' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='10' y='58' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='38' y='58' width='28' height='28' fill='#ffffff' stroke='#9ca3af'/><rect x='66' y='58' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='94' y='58' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='122' y='58' width='28' height='28' fill='#ffffff' stroke='#9ca3af'/><rect x='150' y='58' width='28' height='28' fill='#ffffff' stroke='#9ca3af'/><rect x='10' y='86' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='38' y='86' width='28' height='28' fill='#ffffff' stroke='#9ca3af'/><rect x='66' y='86' width='28' height='28' fill='#ffffff' stroke='#9ca3af'/><rect x='94' y='86' width='28' height='28' fill='#ffffff' stroke='#9ca3af'/><rect x='122' y='86' width='28' height='28' fill='#ffffff' stroke='#9ca3af'/><rect x='150' y='86' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='10' y='114' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='38' y='114' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='66' y='114' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='94' y='114' width='28' height='28' fill='#ffffff' stroke='#9ca3af'/><rect x='122' y='114' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='150' y='114' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='10' y='142' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='38' y='142' width='28' height='28' fill='#ffffff' stroke='#9ca3af'/><rect x='66' y='142' width='28' height='28' fill='#ffffff' stroke='#9ca3af'/><rect x='94' y='142' width='28' height='28' fill='#ffffff' stroke='#9ca3af'/><rect x='122' y='142' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='150' y='142' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='10' y='170' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='38' y='170' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='66' y='170' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='94' y='170' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='122' y='170' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='150' y='170' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><text x='330' y='18' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>Other part = option (iii)</text><rect x='262' y='58' width='28' height='28' fill='#2563eb' stroke='#9ca3af'/><rect x='290' y='58' width='28' height='28' fill='#ffffff' stroke='#9ca3af'/><rect x='318' y='58' width='28' height='28' fill='#ffffff' stroke='#9ca3af'/><rect x='346' y='58' width='28' height='28' fill='#2563eb' stroke='#9ca3af'/><rect x='374' y='58' width='28' height='28' fill='#2563eb' stroke='#9ca3af'/><rect x='262' y='86' width='28' height='28' fill='#2563eb' stroke='#9ca3af'/><rect x='290' y='86' width='28' height='28' fill='#2563eb' stroke='#9ca3af'/><rect x='318' y='86' width='28' height='28' fill='#2563eb' stroke='#9ca3af'/><rect x='346' y='86' width='28' height='28' fill='#2563eb' stroke='#9ca3af'/><rect x='374' y='86' width='28' height='28' fill='#ffffff' stroke='#9ca3af'/><rect x='262' y='114' width='28' height='28' fill='#ffffff' stroke='#9ca3af'/><rect x='290' y='114' width='28' height='28' fill='#ffffff' stroke='#9ca3af'/><rect x='318' y='114' width='28' height='28' fill='#2563eb' stroke='#9ca3af'/><rect x='346' y='114' width='28' height='28' fill='#ffffff' stroke='#9ca3af'/><rect x='374' y='114' width='28' height='28' fill='#ffffff' stroke='#9ca3af'/><rect x='262' y='142' width='28' height='28' fill='#2563eb' stroke='#9ca3af'/><rect x='290' y='142' width='28' height='28' fill='#2563eb' stroke='#9ca3af'/><rect x='318' y='142' width='28' height='28' fill='#2563eb' stroke='#9ca3af'/><rect x='346' y='142' width='28' height='28' fill='#ffffff' stroke='#9ca3af'/><rect x='374' y='142' width='28' height='28' fill='#ffffff' stroke='#9ca3af'/><text x='100' y='222' text-anchor='middle' font-size='12' fill='#4b5563' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>cells: 25 black</text><text x='330' y='222' text-anchor='middle' font-size='12' fill='#4b5563' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>cells: 11 (the white region)</text><text x='560' y='18' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>Both parts together</text><rect x='480' y='30' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='508' y='30' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='536' y='30' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='564' y='30' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='592' y='30' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='620' y='30' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='480' y='58' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='508' y='58' width='28' height='28' fill='#2563eb' stroke='#9ca3af'/><rect x='536' y='58' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='564' y='58' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='592' y='58' width='28' height='28' fill='#2563eb' stroke='#9ca3af'/><rect x='620' y='58' width='28' height='28' fill='#2563eb' stroke='#9ca3af'/><rect x='480' y='86' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='508' y='86' width='28' height='28' fill='#2563eb' stroke='#9ca3af'/><rect x='536' y='86' width='28' height='28' fill='#2563eb' stroke='#9ca3af'/><rect x='564' y='86' width='28' height='28' fill='#2563eb' stroke='#9ca3af'/><rect x='592' y='86' width='28' height='28' fill='#2563eb' stroke='#9ca3af'/><rect x='620' y='86' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='480' y='114' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='508' y='114' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='536' y='114' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='564' y='114' width='28' height='28' fill='#2563eb' stroke='#9ca3af'/><rect x='592' y='114' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='620' y='114' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='480' y='142' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='508' y='142' width='28' height='28' fill='#2563eb' stroke='#9ca3af'/><rect x='536' y='142' width='28' height='28' fill='#2563eb' stroke='#9ca3af'/><rect x='564' y='142' width='28' height='28' fill='#2563eb' stroke='#9ca3af'/><rect x='592' y='142' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='620' y='142' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='480' y='170' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='508' y='170' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='536' y='170' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='564' y='170' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='592' y='170' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><rect x='620' y='170' width='28' height='28' fill='#1f2937' stroke='#9ca3af'/><text x='560' y='222' text-anchor='middle' font-size='12' fill='#4b5563' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>6 x 6 = 36 = 25 + 11</text></svg>
+```
+@@ final | Final answer
+**Option C - shape (iii)**; it fills the white region exactly (11 cells, same layout).
+@@ option A | incorrect
+Shape (i) has **12** cells (its bottom row has four black cells), but the white region has only 11. It would overflow into the frame, so the two parts could not form a clean square.
+@@ option B | incorrect
+Shape (ii) has the right count of 11 cells, but its bottom row is shifted one cell to the right (`0 1 1 1 0` instead of `1 1 1 0 0`). Its right-most cell would land on a cell that is already black in Panel I, while the white cell at the left end of that row would stay uncovered.
+@@ option C | correct
+Shape (iii) has 11 cells and its row pattern `10011 / 11110 / 00100 / 11100` matches the white region of Panel I cell for cell. Placing it into the cut-out completes a perfect 6 x 6 black square.
+@@ option D | incorrect
+Shape (iv) has 11 cells but the lower part is different: its third row is `0 0 1 1 0` (an extra cell next to the stem, which would overlap a black cell of Panel I) and its fourth row is `0 1 1 0 0` (leaving the first white cell of that row uncovered).
+@@ mistakes | Common mistakes
+- Judging by the overall silhouette: all four options look almost the same at a glance. The difference lives in the bottom two rows.
+- Forgetting the area check: the number of cells already rules out (i).
+@@ takeaways | GATE takeaway
+For "other part of the square" questions: (1) put the figure on a grid, (2) count the cells of the empty region, (3) eliminate options with a different count, (4) compare the remaining ones row by row. A systematic row-by-row comparison beats visual intuition.
+@@ related | Related ideas
+Tiling and jigsaw questions, paper folding and cutting, and area-conservation arguments all use the same count-first strategy.
+
+=== 2026 | CS-2 | 4 | GA | 3
+status: verified
+derived: A
+@@ concept | Concept: binomial probability for independent trials
+When each trial is independent and has two outcomes with fixed probabilities, the number of "successes" in $n$ trials follows a **binomial distribution**:
+$$P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}.$$
+@@ understanding | Understanding the question
+Each day is cloudy with probability $0.5$ and sunny with probability $0.5$, independently. We look at four days and want exactly **three cloudy days and one sunny day**, in any order.
+@@ solution | Step-by-step solution
+1. Treat "cloudy" as a success: $n = 4$, $k = 3$, $p = 0.5$.
+2. Number of ways to choose which three of the four days are cloudy: $\binom{4}{3} = 4$.
+3. Probability of any one specific arrangement (for example CCCS): $(0.5)^3 \times (0.5)^1 = (0.5)^4 = \dfrac{1}{16}$.
+4. Total probability $= 4 \times \dfrac{1}{16} = \dfrac{4}{16} = \dfrac14$.
+
+Check by listing: the favourable patterns are SCCC, CSCC, CCSC, CCCS, so there are 4 favourable outcomes out of $2^4 = 16$ equally likely outcomes, giving $4/16 = 1/4$.
+@@ final | Final answer
+**Option A - $\dfrac14$.**
+@@ option A | correct
+$\binom43 (1/2)^4 = 4/16 = 1/4$. Four of the sixteen equally likely weather sequences have exactly one sunny day.
+@@ option B | incorrect
+$3/4$ is far too large. It looks like "three out of four days", but that is a *fraction of days*, not the probability of the event. Since only 4 of the 16 sequences qualify, the probability cannot exceed $1/4$.
+@@ option C | incorrect
+$2/3$ does not arise from any calculation here. Every probability in this problem is a multiple of $1/16$, and $2/3$ is not.
+@@ option D | incorrect
+$3/8 = 6/16$ is the probability of exactly **two** cloudy days, $\binom42/16 = 6/16$. It would be the answer if the question asked for two cloudy and two sunny days.
+@@ mistakes | Common mistakes
+- Forgetting the factor $\binom{4}{3}$ and answering $1/16$.
+- Confusing "exactly 3" with "at least 3" (which would give $5/16$).
+@@ takeaways | GATE takeaway
+For coin-like independent trials with $p = 1/2$, $P(\text{exactly } k) = \binom{n}{k}/2^n$. The binomial row $1, 4, 6, 4, 1$ for $n = 4$ gives probabilities $\tfrac1{16}, \tfrac4{16}, \tfrac6{16}, \tfrac4{16}, \tfrac1{16}$.
+
+=== 2026 | CS-2 | 4 | GA | 4
+status: verified
+derived: A
+@@ concept | Concept: profit and loss on a portfolio
+Profit $=$ (total selling value) $-$ (total cost). Money invested in a stock buys **(money invested) / (price per unit)** units, and each unit later sells at the new price. Compute each stock separately, then add the results (losses are negative).
+@@ understanding | Understanding the question
+Stock A costs Rs. 50 and Stock B costs Rs. 80. The investor puts Rs. 100 into A and Rs. 80 into B. Next day A is Rs. 55 and B is Rs. 70. Find the overall profit.
+@@ solution | Step-by-step solution
+1. **Stock A:** units bought $= 100/50 = 2$. Sale value $= 2 \times 55 = 110$. Profit on A $= 110 - 100 = +10$.
+2. **Stock B:** units bought $= 80/80 = 1$. Sale value $= 1 \times 70 = 70$. Result on B $= 70 - 80 = -10$.
+3. **Total** investment $= 100 + 80 = 180$; total sale $= 110 + 70 = 180$.
+4. Net profit $= 180 - 180 = 0$.
+
+| Stock | Units | Cost | Sale | Gain/Loss |
+|---|---|---|---|---|
+| A | 2 | 100 | 110 | +10 |
+| B | 1 | 80 | 70 | -10 |
+| Total | | 180 | 180 | **0** |
+@@ final | Final answer
+**Option A - Rs. 0.**
+@@ option A | correct
+The gain of Rs. 10 on Stock A exactly cancels the loss of Rs. 10 on Stock B, so the net profit is zero (total cost 180, total sale 180).
+@@ option B | incorrect
+Rs. 5 is just the per-unit rise of Stock A (from 50 to 55). It ignores that the investor bought 2 units of A and also ignores the loss on B.
+@@ option C | incorrect
+Rs. 10 is the profit on Stock A alone. The question asks for the total profit of the investor, and Stock B lost Rs. 10, so the net is not Rs. 10.
+@@ option D | incorrect
+Rs. 20 comes from adding the two magnitudes (10 gain + 10 loss) instead of taking the loss with a negative sign. A loss must be subtracted, not added.
+@@ mistakes | Common mistakes
+- Treating the Rs. 100 as the number of shares or using price change without multiplying by units.
+- Forgetting that a price drop on Stock B is a loss.
+@@ takeaways | GATE takeaway
+Convert rupees invested into units first, then compute value change per stock with sign, then sum. Always compare total sale with total cost as a final check.
+
+=== 2026 | CS-2 | 4 | GA | 5
+status: verified
+derived: C
+@@ concept | Concept: conditionals, converse, inverse and contrapositive
+For a statement "if P then Q" (P implies Q):
+
+| Form | Statement | Logically equivalent to the original? |
+|---|---|---|
+| Converse | if Q then P | no |
+| Inverse | if not P then not Q | no |
+| **Contrapositive** | **if not Q then not P** | **yes** |
+
+Only the contrapositive is *necessarily* true whenever the original statement is true.
+@@ understanding | Understanding the question
+"When it is raining, peacocks dance" is $R \Rightarrow D$ where $R$ = it rains and $D$ = peacocks dance. We must pick the option that is necessarily true using only this sentence.
+@@ solution | Step-by-step solution
+1. Write the given statement: $R \Rightarrow D$.
+2. Translate each option:
+   - (A) "Peacocks dance **only when** it is raining" is $D \Rightarrow R$, the **converse**.
+   - (B) "When peacocks dance, it is raining" is $D \Rightarrow R$, again the **converse**.
+   - (C) "When peacocks are not dancing, it is not raining" is $\lnot D \Rightarrow \lnot R$, the **contrapositive**.
+   - (D) "When it is not raining, peacocks do not dance" is $\lnot R \Rightarrow \lnot D$, the **inverse**.
+3. Only the contrapositive is logically equivalent to the original, so (C) is the only necessarily true statement.
+
+Sanity check: suppose the peacocks are not dancing. If it were raining, they would dance (given). So it cannot be raining.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+"Peacocks dance only when it is raining" means $D \Rightarrow R$ (dancing requires rain). The given sentence never says peacocks cannot dance on a dry day, so this is the converse and need not be true.
+@@ option B | incorrect
+"When peacocks dance, it is raining" is again $D \Rightarrow R$. Peacocks may dance for other reasons (for example, courtship in dry weather), and the sentence does not exclude that.
+@@ option C | correct
+$\lnot D \Rightarrow \lnot R$ is the contrapositive of $R \Rightarrow D$. A statement and its contrapositive always have the same truth value, so (C) must be true whenever the given statement is true.
+@@ option D | incorrect
+$\lnot R \Rightarrow \lnot D$ is the inverse. The sentence only describes what happens when it rains; it says nothing about dry days, so peacocks may still dance when it is not raining.
+@@ mistakes | Common mistakes
+- Reading "when" as "if and only if", which silently turns the statement into a biconditional.
+- Confusing the inverse with the contrapositive because both contain two negations.
+@@ takeaways | GATE takeaway
+"If P then Q" $\equiv$ "if not Q then not P". The converse and inverse are **not** equivalent to it. In a "necessarily true" question, look for the contrapositive.
+@@ related | Related ideas
+This is the same logical law used in proof by contraposition in Discrete Mathematics: $(P \rightarrow Q) \equiv (\lnot Q \rightarrow \lnot P)$.
+
+=== 2026 | CS-2 | 4 | GA | 6
+status: verified
+derived: A
+@@ concept | Concept: analogy by function (need and its fulfilment)
+An analogy $A : B :: C : D$ asks you to find the **relationship** between the first pair and then apply it to the second pair. Always state the relationship as a sentence before testing the options.
+@@ understanding | Understanding the question
+"Water : P :: Food : Q". Water is related to P in the same way Food is related to Q. We need the pair (P, Q).
+@@ solution | Step-by-step solution
+1. Find the relation: **water quenches thirst**; thirst is the *need* that water *satisfies*.
+2. Apply it to food: **food satisfies hunger**, so Q is **Hunger**.
+3. So (P, Q) = (Thirst, Hunger). Check each option:
+
+| Option | P | Q | Relationship preserved? |
+|---|---|---|---|
+| A | Thirst | Hunger | yes: need fulfilled by water / by food |
+| B | Drink | Hunger | no: water and drink are near-synonyms, a different relation |
+| C | Thirst | Satiated | no: satiated is a *state after eating*, not the need |
+| D | Wet | Critic | no: unrelated pair |
+@@ final | Final answer
+**Option A - P = Thirst, Q = Hunger.**
+@@ option A | correct
+Water is what satisfies thirst, and food is what satisfies hunger. Both pairs have the same relationship (a thing and the need it fulfils), so the analogy is meaningful and consistent.
+@@ option B | incorrect
+"Drink" is nearly a synonym of water (it is a category containing water), whereas "Hunger" is a need. Using one pair as synonym and the other as need-and-fulfilment breaks the parallel.
+@@ option C | incorrect
+"Thirst" is right for P, but "Satiated" describes the **state after** eating, not the need that food satisfies. The two pairs would then express different kinds of relationships.
+@@ option D | incorrect
+"Wet" and "Critic" have no relationship with water and food. Water does not equal wet in the sense of a need, and food is not related to a critic in the way required.
+@@ mistakes | Common mistakes
+- Picking a pair where only *one* of the two words fits (e.g. Thirst and Satiated).
+- Not stating the relation in words before checking the options.
+@@ takeaways | GATE takeaway
+Write the relation as "X satisfies/causes/is part of Y" first. Then eliminate options where the *type* of relation changes between the two pairs.
+
+=== 2026 | CS-2 | 4 | GA | 7
+status: verified
+derived: A
+@@ concept | Concept: hidden numeric rule in a pattern grid (magic square)
+In pattern-completion puzzles with tiles of dots, look for a **numeric property of each tile**, such as the number of black dots. If the counts form a known structure, such as a **magic square** (all rows, columns and diagonals have the same sum), the missing tiles follow.
+@@ understanding | Understanding the question
+The 3 x 3 array of tiles (each tile is a 3 x 3 grid of black and white circles) has two vertically adjacent tiles missing in the right column, rows 2 and 3. We must choose the pair from Panel II that completes the pattern.
+@@ solution | Step-by-step solution
+1. Count the **black circles** in each visible tile of Panel I:
+
+| | col 1 | col 2 | col 3 |
+|---|---|---|---|
+| row 1 | 8 | 1 | 6 |
+| row 2 | 3 | 5 | ? |
+| row 3 | 4 | 9 | ? |
+
+   (For example the top-left tile has 8 black circles and 1 white circle; the top-middle tile has only one black circle.)
+2. These numbers are the digits of the **Lo Shu magic square**, in which every row, column and both diagonals sum to **15**.
+3. Complete the magic square: row 1 sums to $8+1+6 = 15$; row 2 needs $3+5+x = 15 \Rightarrow x = 7$; row 3 needs $4+9+y = 15 \Rightarrow y = 2$.
+4. Verify with the right column: $6 + 7 + 2 = 15$ ✔, and the diagonals $8+5+2 = 15$ and $6+5+4 = 15$ ✔.
+5. So the missing top tile has **7 black circles** and the missing bottom tile has **2 black circles**. Check the options in Panel II (top tile / bottom tile):
+
+| Option | Top tile blacks | Bottom tile blacks | Matches (7, 2)? |
+|---|---|---|---|
+| (i) | 7 | 2 | yes |
+| (ii) | 6 | 2 | no |
+| (iii) | 7 | 3 | no |
+| (iv) | 6 | 4 | no |
+
+Option (i) is the only one with 7 black dots on top and 2 on the bottom.
+@@ final | Final answer
+**Option A - (i).**
+@@ option A | correct
+Its top tile has 7 black circles and its bottom tile has 2, which completes the magic square: column 3 becomes $6+7+2 = 15$ and row 2 becomes $3+5+7 = 15$.
+@@ option B | incorrect
+The top tile in (ii) has only 6 black circles. With 6 in the middle of the right column the row total would be $3 + 5 + 6 = 14 \neq 15$.
+@@ option C | incorrect
+The top tile (7) is right but the bottom tile has 3 black circles. Then row 3 would sum to $4 + 9 + 3 = 16$ instead of 15.
+@@ option D | incorrect
+Both tiles are wrong: 6 black circles on top give row 2 a sum of $3+5+6 = 14$, and 4 at the bottom give row 3 a sum of $4+9+4 = 17$.
+@@ mistakes | Common mistakes
+- Trying to see a geometric rule (rotation, reflection) of the dot positions instead of counting.
+- Counting white circles rather than black, which still works but needs the complement magic square (9 - each count).
+@@ takeaways | GATE takeaway
+When tiles contain dots, count them first: if the counts are the numbers 1 to 9, suspect a magic square (every line sums to 15) or a Latin-square rule.
+@@ related | Related ideas
+The Lo Shu square also has a fixed centre value 5 and opposite pairs summing to 10 (8 and 2, 1 and 9, 6 and 4, 3 and 7), which gives another quick check.
+
+=== 2026 | CS-2 | 4 | GA | 8
+status: verified
+derived: A
+@@ concept | Concept: Hamiltonian cycle
+A **Hamiltonian cycle** visits every vertex exactly once and returns to the start. In graph terms, the salesperson's trip is exactly a Hamiltonian cycle. Two useful tests:
+- a vertex of degree 1 (or a cut vertex structure) rules it out;
+- in a **bipartite** graph with parts of sizes $a \ne b$ there is no Hamiltonian cycle, because a cycle alternates between the two parts and so needs equal counts.
+@@ understanding | Understanding the question
+Figure (i) is a 4 x 4 grid of cities (16 vertices) and figure (ii) is a five-city graph. The salesperson wants a trip visiting each city once and returning home. Decide for each figure whether such a trip exists.
+@@ solution | Step-by-step solution
+1. **Figure (i), 4 x 4 grid.** Walk around as follows (rows and columns numbered 0 to 3):
+   $(0,0)\to(0,1)\to(0,2)\to(0,3)\to(1,3)\to(2,3)\to(3,3)\to(3,2)\to(2,2)\to(1,2)\to(1,1)\to(2,1)\to(3,1)\to(3,0)\to(2,0)\to(1,0)\to(0,0)$.
+   All 16 vertices appear exactly once and the last step returns to the start, so a trip **is possible**.
+2. **Figure (ii).** The five cities split into two cities (call them $T_1, T_2$) that are each joined to the other three cities ($B_1, B_2, B_3$), and there are no roads among the $B$ cities or between $T_1$ and $T_2$. This is the complete bipartite graph $K_{2,3}$.
+3. A closed tour alternates between the two sides, so it must use as many $T$ cities as $B$ cities. Here there are 2 and 3, so such a tour **cannot exist**. (Also, each $B$ city has degree 2, so a tour would be forced to use both of its edges, which would put $T_1$ and $T_2$ on a closed 4-cycle and leave one $B$ city out.)
+4. Conclusion: possible for (i) but not for (ii).
+
+```svg
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 225' width='520' height='225'><rect width='520' height='225' fill='#ffffff'/><text x='95' y='18' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>(i) 4 x 4 grid: Hamiltonian cycle</text><line x1='30' y1='40' x2='80' y2='40' stroke='#d1d5db' stroke-width='1' /><line x1='30' y1='40' x2='30' y2='90' stroke='#d1d5db' stroke-width='1' /><line x1='80' y1='40' x2='130' y2='40' stroke='#d1d5db' stroke-width='1' /><line x1='80' y1='40' x2='80' y2='90' stroke='#d1d5db' stroke-width='1' /><line x1='130' y1='40' x2='180' y2='40' stroke='#d1d5db' stroke-width='1' /><line x1='130' y1='40' x2='130' y2='90' stroke='#d1d5db' stroke-width='1' /><line x1='180' y1='40' x2='180' y2='90' stroke='#d1d5db' stroke-width='1' /><line x1='30' y1='90' x2='80' y2='90' stroke='#d1d5db' stroke-width='1' /><line x1='30' y1='90' x2='30' y2='140' stroke='#d1d5db' stroke-width='1' /><line x1='80' y1='90' x2='130' y2='90' stroke='#d1d5db' stroke-width='1' /><line x1='80' y1='90' x2='80' y2='140' stroke='#d1d5db' stroke-width='1' /><line x1='130' y1='90' x2='180' y2='90' stroke='#d1d5db' stroke-width='1' /><line x1='130' y1='90' x2='130' y2='140' stroke='#d1d5db' stroke-width='1' /><line x1='180' y1='90' x2='180' y2='140' stroke='#d1d5db' stroke-width='1' /><line x1='30' y1='140' x2='80' y2='140' stroke='#d1d5db' stroke-width='1' /><line x1='30' y1='140' x2='30' y2='190' stroke='#d1d5db' stroke-width='1' /><line x1='80' y1='140' x2='130' y2='140' stroke='#d1d5db' stroke-width='1' /><line x1='80' y1='140' x2='80' y2='190' stroke='#d1d5db' stroke-width='1' /><line x1='130' y1='140' x2='180' y2='140' stroke='#d1d5db' stroke-width='1' /><line x1='130' y1='140' x2='130' y2='190' stroke='#d1d5db' stroke-width='1' /><line x1='180' y1='140' x2='180' y2='190' stroke='#d1d5db' stroke-width='1' /><line x1='30' y1='190' x2='80' y2='190' stroke='#d1d5db' stroke-width='1' /><line x1='80' y1='190' x2='130' y2='190' stroke='#d1d5db' stroke-width='1' /><line x1='130' y1='190' x2='180' y2='190' stroke='#d1d5db' stroke-width='1' /><line x1='30' y1='40' x2='80' y2='40' stroke='#2563eb' stroke-width='3' /><line x1='80' y1='40' x2='130' y2='40' stroke='#2563eb' stroke-width='3' /><line x1='130' y1='40' x2='180' y2='40' stroke='#2563eb' stroke-width='3' /><line x1='180' y1='40' x2='180' y2='90' stroke='#2563eb' stroke-width='3' /><line x1='180' y1='90' x2='180' y2='140' stroke='#2563eb' stroke-width='3' /><line x1='180' y1='140' x2='180' y2='190' stroke='#2563eb' stroke-width='3' /><line x1='180' y1='190' x2='130' y2='190' stroke='#2563eb' stroke-width='3' /><line x1='130' y1='190' x2='130' y2='140' stroke='#2563eb' stroke-width='3' /><line x1='130' y1='140' x2='130' y2='90' stroke='#2563eb' stroke-width='3' /><line x1='130' y1='90' x2='80' y2='90' stroke='#2563eb' stroke-width='3' /><line x1='80' y1='90' x2='80' y2='140' stroke='#2563eb' stroke-width='3' /><line x1='80' y1='140' x2='80' y2='190' stroke='#2563eb' stroke-width='3' /><line x1='80' y1='190' x2='30' y2='190' stroke='#2563eb' stroke-width='3' /><line x1='30' y1='190' x2='30' y2='140' stroke='#2563eb' stroke-width='3' /><line x1='30' y1='140' x2='30' y2='90' stroke='#2563eb' stroke-width='3' /><line x1='30' y1='90' x2='30' y2='40' stroke='#2563eb' stroke-width='3' /><circle cx='30' cy='40' r='6' fill='#111827' stroke='none'/><circle cx='80' cy='40' r='6' fill='#111827' stroke='none'/><circle cx='130' cy='40' r='6' fill='#111827' stroke='none'/><circle cx='180' cy='40' r='6' fill='#111827' stroke='none'/><circle cx='30' cy='90' r='6' fill='#111827' stroke='none'/><circle cx='80' cy='90' r='6' fill='#111827' stroke='none'/><circle cx='130' cy='90' r='6' fill='#111827' stroke='none'/><circle cx='180' cy='90' r='6' fill='#111827' stroke='none'/><circle cx='30' cy='140' r='6' fill='#111827' stroke='none'/><circle cx='80' cy='140' r='6' fill='#111827' stroke='none'/><circle cx='130' cy='140' r='6' fill='#111827' stroke='none'/><circle cx='180' cy='140' r='6' fill='#111827' stroke='none'/><circle cx='30' cy='190' r='6' fill='#111827' stroke='none'/><circle cx='80' cy='190' r='6' fill='#111827' stroke='none'/><circle cx='130' cy='190' r='6' fill='#111827' stroke='none'/><circle cx='180' cy='190' r='6' fill='#111827' stroke='none'/><text x='390' y='18' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>(ii) K2,3: no such cycle</text><line x1='340' y1='70' x2='320' y2='170' stroke='#374151' stroke-width='2' /><line x1='340' y1='70' x2='390' y2='170' stroke='#374151' stroke-width='2' /><line x1='340' y1='70' x2='460' y2='170' stroke='#374151' stroke-width='2' /><line x1='440' y1='70' x2='320' y2='170' stroke='#374151' stroke-width='2' /><line x1='440' y1='70' x2='390' y2='170' stroke='#374151' stroke-width='2' /><line x1='440' y1='70' x2='460' y2='170' stroke='#374151' stroke-width='2' /><circle cx='340' cy='70' r='8' fill='#b91c1c' stroke='none'/><circle cx='440' cy='70' r='8' fill='#b91c1c' stroke='none'/><circle cx='320' cy='170' r='8' fill='#111827' stroke='none'/><circle cx='390' cy='170' r='8' fill='#111827' stroke='none'/><circle cx='460' cy='170' r='8' fill='#111827' stroke='none'/><text x='390' y='205' text-anchor='middle' font-size='11' fill='#4b5563' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>red side has 2 vertices, black side has 3</text></svg>
+```
+@@ final | Final answer
+**Option A - possible for (i), not possible for (ii).**
+@@ option A | correct
+Figure (i) has the explicit Hamiltonian cycle shown above. Figure (ii) is $K_{2,3}$, a bipartite graph with unequal parts (2 and 3), so it has no Hamiltonian cycle.
+@@ option B | incorrect
+This reverses the truth. The smaller, sparse-looking graph (ii) is exactly the one that fails, because its two sides contain different numbers of cities; the large grid (i) is well connected enough to have a tour.
+@@ option C | incorrect
+Figure (ii) is $K_{2,3}$: any closed tour alternates between sides, which needs equal numbers on each side. With sides of size 2 and 3, the tour would have to skip one city, so (ii) fails.
+@@ option D | incorrect
+Figure (i) does have a Hamiltonian cycle (a snake pattern that closes up as given in the solution), so "neither" is false.
+@@ mistakes | Common mistakes
+- Looking for a Hamiltonian *path* instead of a *cycle* (a path exists in $K_{2,3}$: $B_1 T_1 B_2 T_2 B_3$ but it does not return to start).
+- Confusing an Eulerian circuit (every edge once) with a Hamiltonian cycle (every vertex once).
+@@ takeaways | GATE takeaway
+Grid graphs $m \times n$ have a Hamiltonian cycle iff $mn$ is even (and both dimensions at least 2). $K_{a,b}$ has one iff $a = b \ge 2$.
+@@ related | Related ideas
+Travelling Salesman Problem (TSP) is the weighted version; deciding whether a Hamiltonian cycle exists is NP-complete in general.
+
+=== 2026 | CS-2 | 4 | GA | 9
+status: verified
+derived: B
+@@ concept | Concept: constraint satisfaction with row and column counts
+In a shading puzzle the numbers on the top and left give the **count of shaded cells** in each column and row. The correct option must satisfy *all* eight constraints at once. Checking row sums first usually eliminates most options quickly.
+@@ understanding | Understanding the question
+A 4 x 4 grid has column targets $2, 2, 2, 2$ and row targets $3, 1, 2, 2$. Choose the shaded grid in Panel II that satisfies every target.
+@@ solution | Step-by-step solution
+1. Targets: rows $(3, 1, 2, 2)$, columns $(2, 2, 2, 2)$. Total shaded cells $= 3+1+2+2 = 8 = 2+2+2+2$, so the totals are consistent.
+2. Read each option (S = shaded, . = white) and count rows:
+
+| Option | Row 1 | Row 2 | Row 3 | Row 4 | Row counts | Need (3,1,2,2) |
+|---|---|---|---|---|---|---|
+| (i) | S . S S | . S . S | . . S . | S S . . | 3, 2, 1, 2 | fails (row 2) |
+| (ii) | S . S S | . S . . | . . S S | S S . . | 3, 1, 2, 2 | passes |
+| (iii) | S . S S | . S S . | . . S . | S S . . | 3, 2, 1, 2 | fails (row 2) |
+| (iv) | S . S S | . S . . | . . S . | S S . S | 3, 1, 1, 3 | fails (rows 3 and 4) |
+
+3. Only option (ii) passes the row test. Verify its columns: column 1 has rows 1 and 4 shaded $= 2$; column 2 has rows 2 and 4 $= 2$; column 3 has rows 1 and 3 $= 2$; column 4 has rows 1 and 3 $= 2$. All columns equal 2 ✔.
+
+```svg
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 235' width='300' height='235'><rect width='300' height='235' fill='#ffffff'/><text x='80.0' y='22' text-anchor='middle' font-size='15' fill='#b91c1c' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>2</text><text x='120.0' y='22' text-anchor='middle' font-size='15' fill='#b91c1c' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>2</text><text x='160.0' y='22' text-anchor='middle' font-size='15' fill='#b91c1c' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>2</text><text x='200.0' y='22' text-anchor='middle' font-size='15' fill='#b91c1c' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>2</text><text x='36' y='55.0' text-anchor='middle' font-size='15' fill='#b91c1c' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>3</text><text x='36' y='95.0' text-anchor='middle' font-size='15' fill='#b91c1c' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>1</text><text x='36' y='135.0' text-anchor='middle' font-size='15' fill='#b91c1c' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>2</text><text x='36' y='175.0' text-anchor='middle' font-size='15' fill='#b91c1c' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>2</text><rect x='60' y='30' width='40' height='40' fill='#6b7280' stroke='#9ca3af'/><rect x='100' y='30' width='40' height='40' fill='#ffffff' stroke='#9ca3af'/><rect x='140' y='30' width='40' height='40' fill='#6b7280' stroke='#9ca3af'/><rect x='180' y='30' width='40' height='40' fill='#6b7280' stroke='#9ca3af'/><rect x='60' y='70' width='40' height='40' fill='#ffffff' stroke='#9ca3af'/><rect x='100' y='70' width='40' height='40' fill='#6b7280' stroke='#9ca3af'/><rect x='140' y='70' width='40' height='40' fill='#ffffff' stroke='#9ca3af'/><rect x='180' y='70' width='40' height='40' fill='#ffffff' stroke='#9ca3af'/><rect x='60' y='110' width='40' height='40' fill='#ffffff' stroke='#9ca3af'/><rect x='100' y='110' width='40' height='40' fill='#ffffff' stroke='#9ca3af'/><rect x='140' y='110' width='40' height='40' fill='#6b7280' stroke='#9ca3af'/><rect x='180' y='110' width='40' height='40' fill='#6b7280' stroke='#9ca3af'/><rect x='60' y='150' width='40' height='40' fill='#6b7280' stroke='#9ca3af'/><rect x='100' y='150' width='40' height='40' fill='#6b7280' stroke='#9ca3af'/><rect x='140' y='150' width='40' height='40' fill='#ffffff' stroke='#9ca3af'/><rect x='180' y='150' width='40' height='40' fill='#ffffff' stroke='#9ca3af'/><text x='140' y='222' text-anchor='middle' font-size='12' fill='#4b5563' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>Option (ii): every row and column count is met</text></svg>
+```
+@@ final | Final answer
+**Option B - (ii).**
+@@ option A | incorrect
+In (i) the second row has two shaded cells (columns 2 and 4) but the target for that row is 1. Rows also come out as 3, 2, 1, 2 rather than 3, 1, 2, 2.
+@@ option B | correct
+Rows give $3, 1, 2, 2$ and every column has exactly 2 shaded cells. This is the only option satisfying all eight constraints.
+@@ option C | incorrect
+In (iii) the second row has two shaded cells (columns 2 and 3) against a target of 1, and the third row has only one against a target of 2. Column 3 also ends up with 3 shaded cells.
+@@ option D | incorrect
+In (iv) the rows come out as $3, 1, 1, 3$: row 3 has only one shaded cell (target 2) and row 4 has three (target 2). Its column counts all happen to be 2, so only the row check exposes the error.
+@@ mistakes | Common mistakes
+- Checking only the columns (which several options pass) and not the rows.
+- Miscounting a row because of the grey-on-white contrast.
+@@ takeaways | GATE takeaway
+Check the most restrictive constraint first (here the row with target 1) and eliminate options one constraint at a time instead of studying each grid in full.
+
+=== 2026 | CS-2 | 4 | GA | 10
+status: verified
+derived: C
+@@ concept | Concept: probability by counting favourable outcomes
+For equally likely outcomes, $P(E) = \dfrac{\text{number of favourable outcomes}}{\text{total outcomes}}$. For two dice there are $6 \times 6 = 36$ ordered outcomes. The possible sums are $2$ to $12$, and the **primes** in that range are $2, 3, 5, 7, 11$.
+@@ understanding | Understanding the question
+A fair die is rolled twice and the two numbers are added. We want the probability that the sum is a prime number.
+@@ solution | Step-by-step solution
+1. Count ordered pairs $(a, b)$ for each prime sum:
+
+| Prime sum | Pairs | Count |
+|---|---|---|
+| 2 | (1,1) | 1 |
+| 3 | (1,2), (2,1) | 2 |
+| 5 | (1,4), (2,3), (3,2), (4,1) | 4 |
+| 7 | (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) | 6 |
+| 11 | (5,6), (6,5) | 2 |
+
+2. Total favourable $= 1 + 2 + 4 + 6 + 2 = 15$.
+3. Probability $= \dfrac{15}{36}$.
+
+Cross-check using the standard distribution of sums (1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1 for sums 2 to 12): primes 2, 3, 5, 7, 11 give $1 + 2 + 4 + 6 + 2 = 15$ ✔.
+@@ final | Final answer
+**Option C - $\dfrac{15}{36}$** (which simplifies to $\dfrac{5}{12}$).
+@@ option A | incorrect
+$3/36$ would correspond to only 3 favourable outcomes. That is the count for sums 2 and 3 alone (1 + 2); it leaves out the sums 5, 7 and 11.
+@@ option B | incorrect
+$13/36$ would need 13 favourable outcomes, 2 fewer than the 15 in the table. For example, forgetting the two outcomes with sum 11, (5,6) and (6,5), gives exactly 13. All five prime sums must be counted.
+@@ option C | correct
+There are 15 favourable ordered outcomes (1 for sum 2, 2 for sum 3, 4 for sum 5, 6 for sum 7, 2 for sum 11) out of 36, giving $15/36$.
+@@ option D | incorrect
+$19/36$ needs 4 more favourable outcomes than the 15 that exist. Wrongly treating the sum 9 as prime (it has 4 outcomes) gives $15 + 4 = 19$, but 9 = 3 x 3 is composite.
+@@ mistakes | Common mistakes
+- Treating 1 as a prime (it is not) or forgetting that 2 is prime.
+- Counting unordered pairs only, which undercounts sums such as 5 and 7.
+@@ takeaways | GATE takeaway
+List the possible sums, mark the primes, and use the triangular distribution 1-2-3-4-5-6-5-4-3-2-1 to count quickly.

@@ -10,6 +10,7 @@ import fs from 'fs';
 import dotenv from 'dotenv';
 import { PrismaClient } from '@prisma/client';
 import { getAdapter } from './schema-adapters';
+import { loadDatasetFile } from './load-dataset';
 
 dotenv.config();
 const arg = (n: string) => { const i = process.argv.indexOf(`--${n}`); return i > -1 ? process.argv[i + 1] : undefined; };
@@ -22,7 +23,7 @@ async function main() {
   const totals = { checked: 0, mcqMissingOptions: 0, optionsRestored: 0, missingAnswerKeys: 0, keysRestored: 0, notInDatabase: 0, textMismatch: 0 };
   try {
     for (const file of files) {
-      const rows: any[] = JSON.parse(fs.readFileSync(file, 'utf8'));
+      const rows: any[] = loadDatasetFile(file);
       for (const raw of rows) {
         const n = getAdapter(raw).normalize(raw);
         totals.checked++;

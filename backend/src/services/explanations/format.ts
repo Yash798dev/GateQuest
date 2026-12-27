@@ -186,7 +186,9 @@ export function validateEntry(entry: AuthoredEntry, q: DatasetQuestion | undefin
   }
   for (const s of entry.sections) {
     if (s.body.trim() === '') p.push(`${tag} section "${s.key}" is empty`);
-    const dollars = (s.body.replace(/\\\$/g, '').match(/\$/g) ?? []).length;
+    // `$` inside fenced code or inline code is literal text and must not count as a math delimiter.
+    const mathOnly = s.body.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]+`/g, '').replace(/\\\$/g, '');
+    const dollars = (mathOnly.match(/\$/g) ?? []).length;
     if (dollars % 2 !== 0) p.push(`${tag} unbalanced $ math delimiters in "${s.key}"`);
     for (const m of s.body.matchAll(/```svg\n([\s\S]*?)```/g)) {
       const svg = m[1];

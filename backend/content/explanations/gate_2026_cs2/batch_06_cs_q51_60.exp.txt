@@ -1,0 +1,325 @@
+# GATE 2026, paper CS-2 (session 4) - Computer Science Q51-60.
+
+=== 2026 | CS-2 | 4 | CS-2 | 51
+status: verified
+derived: A,B,C
+@@ concept | Concept: binary semaphores, mutual exclusion and signalling
+A **binary semaphore** has value 0 or 1. $\text{Wait}(S)$ blocks while $S = 0$, then sets $S = 0$; $\text{Signal}(S)$ sets $S = 1$.
+- With initial value 1 it works as a **mutex** around a critical section (here semaphore $A$).
+- With initial value 0 it works as a **gate / signal**: processes calling $\text{Wait}$ are blocked until some process calls $\text{Signal}$ (here semaphore $B$). Because each passing process executes $\text{Signal}(B)$ again after printing, the gate "stays open" and lets the waiting processes through **one at a time**.
+@@ understanding | Understanding the question
+Three processes $P_1, P_2, P_3$ run the same code. $A = 1$, $B = 0$, $X = 0$. Each line is atomic and the schedule is arbitrary. Which of the output patterns can occur?
+@@ solution | Step-by-step solution
+1. **Part 1 (mutex region).** `Wait(A); Print(*); X=X+1; If (X==2) {Print($); Signal(B);} Signal(A);` is a critical section protected by $A$. Hence the three processes enter it **one at a time**, each printing one `*`.
+2. The process that makes $X = 2$ (the **second** to enter) prints `$` immediately after its own `*` (no other process can be inside the critical section) and executes $\text{Signal}(B)$. So the output always starts with `*`, `*`, `$`: the `$` always comes right after the second `*`.
+3. **Part 2 (gate).** `Wait(B); Print(#); Signal(B);` Because $B = 0$ initially, no `#` can appear before `$`. After `Signal(B)` the processes that have finished Part 1 can print `#`, one at a time, each re-opening the gate. A process prints its `#` only **after** its own `*`.
+4. The third `*` (printed by the third process to enter its critical section) can therefore appear at different places relative to the `#`s: before any `#`, after one `#`, or after two `#`s. It cannot appear after the third `#`, since the third `#` belongs to a process whose `*` must already have been printed. It also cannot appear before `$`, because `$` follows the second `*` immediately.
+5. All valid outputs:
+
+| Schedule idea | Output |
+|---|---|
+| $P_1,P_2$ run Part 1; $P_3$ also runs Part 1 before any `#` | `**$*###` |
+| one `#` printed before $P_3$ enters | `**$#*##` |
+| two `#` printed before $P_3$ enters | `**$##*#` |
+| the third `*` before `$` | impossible: `$` is printed as soon as the second `*` appears, so `***$###` cannot occur |
+
+6. An exhaustive search over all interleavings of the three processes (with every line atomic) gives exactly the three outputs `**$*###`, `**$#*##`, `**$##*#`, which confirms the analysis.
+@@ final | Final answer
+**Options A, B and C.**
+@@ option A | correct
+`**$*###`: $P_1$ and $P_2$ pass Part 1, $P_3$ also completes its critical section (third `*`), and then all three `#` are printed.
+@@ option B | correct
+`**$#*##`: after `$` and `Signal(B)`, the first process waiting prints `#` and signals $B$ again; then $P_3$ enters its critical section and prints the third `*`; the remaining two `#` follow.
+@@ option C | correct
+`**$##*#`: two processes print `#` before $P_3$ gets the mutex $A$ and prints the third `*`; its own `#` comes last.
+@@ option D | incorrect
+`***$###` needs three `*` before the `$`, but the `$` is printed by the process that makes $X = 2$ and that process holds $A$ the whole time between its `*` and `$`. The third `*` cannot slip in between them.
+@@ mistakes | Common mistakes
+- Thinking `#` can be printed before `$`: it cannot, since $B$ starts at 0 and only the process that makes $X = 2$ raises it.
+- Forgetting that a third `*` may come after one or two `#`s, since the processes are only synchronised by the semaphores.
+@@ takeaways | GATE takeaway
+Identify each semaphore's role: initial 1 = mutex; initial 0 = signal/gate. Then reason about which outputs the ordering constraints allow. When the state space is small, enumerate the interleavings.
+@@ related | Related ideas
+Re-signalling a semaphore after passing it ("turnstile" pattern) lets all waiting processes through in turn.
+
+=== 2026 | CS-2 | 4 | CS-2 | 52
+status: verified
+derived: A,B
+@@ concept | Concept: direct-mapped cache addressing
+Split a physical address into **tag | index | offset**:
+- offset bits $= \log_2(\text{block size})$,
+- index bits $= \log_2(\text{number of cache lines})$, with lines $=$ cache size / block size,
+- tag bits $=$ address bits $-$ index $-$ offset.
+Two addresses *conflict* when they have the same index but different tags (the later access evicts the earlier block). Two addresses in the same block (same tag and index) share one cache line.
+@@ understanding | Understanding the question
+Cache 4 KB, block 16 B, memory 16 MB (24-bit addresses). Access sequence P, Q, R, S repeated 10 times. Decide which statements about hits and misses are true.
+@@ solution | Step-by-step solution
+1. Parameters: block 16 B $\Rightarrow$ **4 offset bits**; lines $= 4096/16 = 256 \Rightarrow$ **8 index bits**; tag $= 24 - 8 - 4 = $ **12 bits**.
+2. Split each address (hex digits: tag = top 3 digits, index = next 2, offset = last digit):
+
+| Word | Address | Tag | Index | Offset |
+|---|---|---|---|---|
+| P | 0x845B32 | 0x845 | 0xB3 | 0x2 |
+| Q | 0x845B26 | 0x845 | 0xB2 | 0x6 |
+| R | 0x845B36 | 0x845 | 0xB3 | 0x6 |
+| S | 0x846B32 | 0x846 | 0xB3 | 0x2 |
+
+3. Observations:
+   - **P and R lie in the same block** (same tag 0x845 and index 0xB3).
+   - **Q** uses a different line (index 0xB2) and conflicts with nobody.
+   - **S** has the **same index 0xB3 as P and R but a different tag**, so S and P/R conflict on line 0xB3.
+4. Simulate round 1 (cache empty):
+   - P: miss, loads block (845, B3).
+   - Q: miss, loads line B2.
+   - R: **hit** (same block as P).
+   - S: miss; evicts (845, B3) and loads (846, B3).
+5. Round 2 onwards: P: miss (line B3 holds S's block) and reloads (845, B3); Q: hit; R: hit; S: miss (evicts P's block again). The pattern repeats for all 10 rounds.
+
+| Word | Round 1 | Rounds 2-10 | Every access |
+|---|---|---|---|
+| P | miss | miss | **miss** |
+| Q | miss | hit | not all misses |
+| R | hit | hit | **hit** |
+| S | miss | miss | miss (including after the first) |
+@@ final | Final answer
+**Options A and B.**
+@@ option A | correct
+Every time $P$ is accessed, line 0xB3 contains the block of $S$ (tag 0x846) or is empty, so $P$ always misses.
+@@ option B | correct
+$R$ is in the same block as $P$. $P$ has just loaded that block immediately before $R$ in each round, so $R$ always hits.
+@@ option C | incorrect
+$Q$ misses only on its very first access. Its line (0xB2) is never touched by $P$, $R$ or $S$, so all later accesses to $Q$ are hits.
+@@ option D | incorrect
+$S$ conflicts with $P$ on line 0xB3: $P$ brings its block back in every round, so $S$ misses on **every** access, not only the first. The statement "all subsequent accesses hit" is false.
+@@ mistakes | Common mistakes
+- Looking at only the offsets (2 and 6) and thinking all four words are in different blocks.
+- Missing that $S$ differs from $P$ only in the tag digit (0x846 vs 0x845), which gives a conflict miss every round.
+@@ takeaways | GATE takeaway
+Compute the index of every access. Same index and same tag = same block; same index and different tag = conflict miss in a direct-mapped cache.
+
+=== 2026 | CS-2 | 4 | CS-2 | 53
+status: verified
+derived: 16417
+@@ concept | Concept: linked-list free space management
+A file system can track free blocks with a **bit map** or with a **linked list of free-block numbers**. In the linked-list scheme the free-block numbers are stored inside disk blocks themselves; each such block holds as many free-block numbers as fit, **minus one slot for the pointer to the next block of the list**.
+@@ understanding | Understanding the question
+Disk size 16 GB, block size 2 KB, block numbers 32 bits (4 bytes), one 4-byte pointer per list block. Assuming the entire disk is free, how many list blocks are needed to store all the free block numbers?
+@@ solution | Step-by-step solution
+1. Number of disk blocks: $\dfrac{16\,\text{GB}}{2\,\text{KB}} = \dfrac{2^{34}}{2^{11}} = 2^{23} = 8{,}388{,}608$ blocks.
+2. A list block has $2\,\text{KB} = 2048$ bytes. One 4-byte slot is the next-pointer, so the space for block numbers is $2048 - 4 = 2044$ bytes.
+3. Each block number takes 4 bytes, so a list block holds $\dfrac{2044}{4} = 511$ block numbers.
+4. Number of list blocks $= \left\lceil \dfrac{2^{23}}{511} \right\rceil = \left\lceil 16416.06\ldots \right\rceil = 16417$.
+5. Check: $511 \times 16416 = 8{,}388{,}576$, which is 32 short of $2^{23}$, so one more block is needed: $16416 + 1 = 16417$.
+@@ final | Final answer
+**16417.**
+@@ mistakes | Common mistakes
+- Using 512 numbers per block (forgetting the pointer): $2^{23}/512 = 16384$.
+- Forgetting the ceiling.
+@@ takeaways | GATE takeaway
+Entries per block $= (\text{block size} - \text{pointer size}) / \text{entry size}$; blocks needed $= \lceil N / \text{entries per block}\rceil$.
+
+=== 2026 | CS-2 | 4 | CS-2 | 54
+status: verified
+derived: 1536
+@@ concept | Concept: TLB reach and TLB entry size
+- **TLB reach** $=$ (number of entries) $\times$ (page size).
+- Each TLB entry stores the *virtual page number* (as tag), the *frame number*, a process id (ASID) and control bits. Entry size $=$ (pid bits) $+$ (VPN bits) $+$ (frame number bits) $+$ (control bits).
+@@ understanding | Understanding the question
+TLB reach $= 1\,\text{MB}$, page size $4\,\text{KB}$, virtual address space $64\,\text{GB}$, physical address space $1\,\text{GB}$; each entry has a 4-bit process id, page number, frame number and 2 control bits. Find the TLB size in bytes.
+@@ solution | Step-by-step solution
+1. **Number of entries:** reach $/$ page size $= \dfrac{2^{20}}{2^{12}} = 2^8 = 256$ entries.
+2. **Virtual page number (VPN):** virtual address $= \log_2(64\,\text{GB}) = 36$ bits; offset $= \log_2 4\,\text{KB} = 12$ bits; so VPN $= 36 - 12 = 24$ bits.
+3. **Frame number:** physical address $= \log_2 (1\,\text{GB}) = 30$ bits; so frame number $= 30 - 12 = 18$ bits.
+4. **Entry size** $= 4 + 24 + 18 + 2 = 48$ bits $= 6$ bytes.
+5. **TLB size** $= 256 \times 6 = 1536$ bytes.
+
+| Field | Bits |
+|---|---|
+| process id | 4 |
+| page number | 24 |
+| frame number | 18 |
+| control | 2 |
+| **total** | **48 = 6 bytes** |
+@@ final | Final answer
+**1536 bytes.**
+@@ mistakes | Common mistakes
+- Using the full address widths (36 and 30 bits) instead of page and frame numbers.
+- Mixing up virtual and physical address sizes.
+@@ takeaways | GATE takeaway
+Entries = reach / page size. Page number bits = virtual address bits $-$ offset bits; frame number bits = physical address bits $-$ offset bits. Entry bits = sum of the stored fields.
+
+=== 2026 | CS-2 | 4 | CS-2 | 55
+status: verified
+derived: 3
+@@ concept | Concept: best-fit allocation
+**Best fit** places a request into the **smallest hole that is large enough**. Allocation splits the hole: the remainder (hole size $-$ request) stays as a smaller hole; if the remainder is 0, the hole disappears.
+@@ understanding | Understanding the question
+Holes (KB): 20, 4, 25, 18, 7, 9, 15, 12. P1 (16 KB) arrives, then P2 (9 KB), both placed with best fit. After both allocations, count the holes smaller than 8 KB.
+@@ solution | Step-by-step solution
+1. **P1 = 16 KB:** the holes at least 16 KB are 20, 25, 18. The smallest is **18**, leaving $18 - 16 = 2$ KB.
+   Holes now: 20, 4, 25, **2**, 7, 9, 15, 12.
+2. **P2 = 9 KB:** the holes at least 9 KB are 20, 25, 9, 15, 12. The smallest is **9** (an exact fit), leaving 0, so the hole vanishes.
+   Holes now: 20, 4, 25, 2, 7, 15, 12.
+3. Holes smaller than 8 KB: **4, 2, 7**, so the count is 3.
+
+| After | Holes (KB) |
+|---|---|
+| start | 20, 4, 25, 18, 7, 9, 15, 12 |
+| P1 (16) in the 18 hole | 20, 4, 25, 2, 7, 9, 15, 12 |
+| P2 (9) in the 9 hole | 20, 4, 25, 2, 7, 15, 12 |
+@@ final | Final answer
+**3.**
+@@ mistakes | Common mistakes
+- Using first fit (P1 would go in the 20 KB hole).
+- Forgetting that an exact fit removes the hole entirely.
+@@ takeaways | GATE takeaway
+Best fit: choose the minimum hole $\ge$ request. Update the list after each allocation, because the leftover fragment changes the later choices.
+
+=== 2026 | CS-2 | 4 | CS-2 | 56
+status: verified
+derived: 128
+@@ concept | Concept: direct-mapped cache block number from an address
+For a direct-mapped cache with $2^k$ lines and $2^o$-byte blocks, an address $a$ maps to line number
+$$\text{line} = \left\lfloor \frac{a}{2^o} \right\rfloor \bmod 2^k,$$
+that is, the $k$ bits just above the $o$ offset bits. The cache size is $2^{o + k}$ bytes, and the physical address has 20 bits (1 MB).
+@@ understanding | Understanding the question
+Physical memory is 1 MB (20-bit addresses). The word at $\texttt{0xA2C28}$ maps to cache block number $176$. What is the **largest** cache size consistent with this information?
+@@ solution | Step-by-step solution
+1. Write the address in binary (20 bits):
+   $\texttt{0xA2C28} = 1010\ 0010\ 1100\ 0010\ 1000_2$. Number the bits 19 down to 0:
+
+| bit | 19 | 18 | 17 | 16 | 15 | 14 | 13 | 12 | 11 | 10 | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| value | 1 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 0 |
+
+2. The block number is the bit field $[o + k - 1 : o]$. We need this field to equal $176 = 10110000_2$ (8 bits).
+3. Search the address for the pattern $1\,0\,1\,1\,0\,0\,0\,0$ (read from the higher bit to the lower): bits $13, 12, 11, 10, 9, 8, 7, 6$ hold $1, 0, 1, 1, 0, 0, 0, 0$ ✔. So the field ends at $o = 6$ (block size $2^6 = 64$ bytes).
+4. The field may be widened upwards with leading zeros (the value stays 176): bits 14, 15, 16 are all $0$, but bit 17 is $1$. So the largest field is bits $16$ down to $6$, which has $k = 11$ bits.
+5. Number of cache blocks $= 2^{11} = 2048$; block size $= 2^6 = 64$ B. Cache size $= 2048 \times 64 = 2^{17}$ bytes $= 128$ KB.
+6. No other placement of the pattern works (the pattern $10110000$ occurs only at bits 13 to 6), and widening further would require bit 17 $= 0$, which it is not. So 128 KB is the maximum.
+@@ final | Final answer
+**128 KB.**
+@@ mistakes | Common mistakes
+- Assuming that block number 176 requires exactly 8 index bits and concluding a 256-line cache.
+- Forgetting that a *larger* cache is possible if the extra high-order index bits are zero.
+@@ takeaways | GATE takeaway
+For "maximum cache size" questions, find the longest run of zeros directly above the pattern of the given block number inside the address; each extra zero doubles the number of lines.
+
+=== 2026 | CS-2 | 4 | CS-2 | 57
+status: verified
+derived: 2.34
+@@ concept | Concept: pipeline speed-up with stalls
+Execution time per instruction $=$ CPI $\times$ clock period. Speed-up $= \dfrac{\text{time per instruction (non-pipelined)}}{\text{time per instruction (pipelined)}}$. With stalls, the pipelined CPI is $1 + (\text{fraction stalled}) \times (\text{stall cycles})$.
+@@ understanding | Understanding the question
+Non-pipelined: 1.6 GHz, 5 cycles per instruction. Pipelined: 1.2 GHz, ideal CPI 1, but 30% of the instructions stall for 2 cycles. Find the speed-up.
+@@ solution | Step-by-step solution
+1. Non-pipelined time per instruction $= \dfrac{5}{1.6\ \text{GHz}} = \dfrac{5}{1.6}\ \text{ns} = 3.125$ ns.
+2. Pipelined CPI $= 1 + 0.3 \times 2 = 1.6$.
+3. Pipelined time per instruction $= \dfrac{1.6}{1.2\ \text{GHz}} = 1.3333$ ns.
+4. Speed-up $= \dfrac{3.125}{1.3333} = 2.34375 \approx$ **2.34**.
+
+| Design | Frequency | CPI | Time per instruction |
+|---|---|---|---|
+| non-pipelined | 1.6 GHz | 5 | 3.125 ns |
+| pipelined | 1.2 GHz | 1.6 | 1.3333 ns |
+@@ final | Final answer
+**2.34** (accepted range 2.3 to 2.4).
+@@ mistakes | Common mistakes
+- Ignoring the frequency change and giving $5/1.6 = 3.125$.
+- Adding the stall as 0.3 or 2 cycles per instruction instead of $0.3\times 2 = 0.6$.
+@@ takeaways | GATE takeaway
+Compare **time per instruction**, not just cycle counts: Speed-up $= \dfrac{\text{CPI}_1/f_1}{\text{CPI}_2/f_2}$.
+
+=== 2026 | CS-2 | 4 | CS-2 | 58
+status: verified
+derived: 4
+@@ concept | Concept: TCP slow start
+In **slow start**, the congestion window $cwnd$ starts at 1 MSS and **doubles every round** (each ACK increases it by 1 MSS). Once $cwnd$ reaches the **slow-start threshold** $ssthresh$, TCP switches to **congestion avoidance** (additive increase, +1 MSS per round). The sender's window is $\min(cwnd,\ rwnd)$.
+@@ understanding | Understanding the question
+Receiver window 48 KB, MSS 2 KB, $ssthresh = 16$ KB, no losses. How many rounds of transmission does it take to reach congestion avoidance?
+@@ solution | Step-by-step solution
+1. Convert to segments: $ssthresh = 16/2 = 8$ MSS; receiver window $= 48/2 = 24$ MSS (not a limit here, because the threshold is reached first).
+2. Start with $cwnd = 1$ MSS and track the rounds:
+
+| Round | cwnd (MSS) | cwnd (KB) | Phase |
+|---|---|---|---|
+| 1 | 1 | 2 | slow start |
+| 2 | 2 | 4 | slow start |
+| 3 | 4 | 8 | slow start |
+| 4 | 8 | 16 | reaches ssthresh |
+| 5 | 9 | 18 | **congestion avoidance** |
+
+3. After the fourth round the window has grown to $16$ KB $= ssthresh$, and slow start ends. Four rounds of transmission were needed (1, 2, 4, 8 segments) to reach congestion avoidance.
+
+```svg
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 235' width='520' height='235'><rect width='520' height='235' fill='#ffffff'/><rect x='40' y='182' width='46' height='18' fill='#2563eb' opacity='0.85'/><text x='63.0' y='177' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>1 MSS</text><text x='63.0' y='216' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>round 1</text><rect x='104' y='164' width='46' height='36' fill='#2563eb' opacity='0.85'/><text x='127.0' y='159' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>2 MSS</text><text x='127.0' y='216' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>round 2</text><rect x='168' y='128' width='46' height='72' fill='#2563eb' opacity='0.85'/><text x='191.0' y='123' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>4 MSS</text><text x='191.0' y='216' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>round 3</text><rect x='232' y='56' width='46' height='144' fill='#2563eb' opacity='0.85'/><text x='255.0' y='51' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>8 MSS</text><text x='255.0' y='216' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>round 4</text><rect x='296' y='38' width='46' height='162' fill='#059669' opacity='0.85'/><text x='319.0' y='33' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>9 MSS</text><text x='319.0' y='216' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>round 5</text><line x1='30' y1='56' x2='400' y2='56' stroke='#b91c1c' stroke-width='1.5' stroke-dasharray='5,4'/><text x='402' y='60' text-anchor='start' font-size='11' fill='#b91c1c' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>ssthresh = 8 MSS</text><line x1='30' y1='200' x2='400' y2='200' stroke='#6b7280' stroke-width='1.2' /><text x='120' y='20' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>Slow start: cwnd doubles each round</text><text x='440' y='120' text-anchor='middle' font-size='11' fill='#059669' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>round 5:</text><text x='440' y='134' text-anchor='middle' font-size='11' fill='#059669' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>congestion avoidance</text></svg>
+```
+@@ final | Final answer
+**4.**
+@@ mistakes | Common mistakes
+- Counting 3 doublings (1 $\to$ 2 $\to$ 4 $\to$ 8) instead of 4 rounds of transmissions (the sender transmits in round 1 with $cwnd = 1$).
+- Letting the receiver window (48 KB) decide when slow start ends: it is only a ceiling on the window.
+@@ takeaways | GATE takeaway
+Window sequence in slow start: $1, 2, 4, 8, \ldots$ MSS. Slow start ends when $cwnd \ge ssthresh$; here $2^3 = 8$ so the 4th round.
+
+=== 2026 | CS-2 | 4 | CS-2 | 59
+status: verified
+derived: 6
+@@ concept | Concept: decoder driving a multiplexer
+- An **active-high 2:4 decoder** with inputs $A, B$ has exactly one output equal to 1: $D_k = 1$ when $(A, B)$ encodes $k$. So $D_0 = A'B'$ and $D_3 = AB$.
+- A **4-to-1 multiplexer** with selects $S_1 S_0$ passes input $I_{S_1S_0}$ to the output $Y$.
+@@ understanding | Understanding the question
+From the figure: mux inputs are $I_0 = D_0$, $I_1 = 0$ (tied to logic 0), $I_2 = 1$ (tied to logic 1) and $I_3 = D_3$. There are 16 input combinations $[A\,B\,S_1\,S_0]$. Count those with $Y = 1$.
+@@ solution | Step-by-step solution
+1. Work through the four select values:
+
+| $S_1S_0$ | Mux passes | $Y = 1$ when | Combinations of $(A,B)$ | Count |
+|---|---|---|---|---|
+| 00 | $D_0 = A'B'$ | $AB = 00$ | 1 | 1 |
+| 01 | constant 0 | never | 0 | 0 |
+| 10 | constant 1 | always | 4 | 4 |
+| 11 | $D_3 = AB$ | $AB = 11$ | 1 | 1 |
+
+2. Total $= 1 + 0 + 4 + 1 = 6$ combinations out of 16.
+3. Boolean form: $Y = S_1'S_0'\,A'B' + S_1S_0'\ + S_1S_0\,AB$, giving $1 + 4 + 1 = 6$ minterms.
+
+```svg
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 235' width='480' height='235'><rect width='480' height='235' fill='#ffffff'/><defs><marker id='ah2' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#374151'/></marker></defs><rect x='110' y='40' width='90' height='140' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='155' y='112' text-anchor='middle' font-size='18' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>Q</text><text x='155' y='198' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>active-high 2:4 decoder</text><text x='60' y='85' text-anchor='middle' font-size='14' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>A</text><text x='60' y='150' text-anchor='middle' font-size='14' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>B</text><line x1='70' y1='80' x2='110' y2='80' stroke='#374151' stroke-width='1.8' marker-end='url(#ah2)'/><line x1='70' y1='145' x2='110' y2='145' stroke='#374151' stroke-width='1.8' marker-end='url(#ah2)'/><text x='188' y='64' text-anchor='end' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>D0</text><text x='188' y='99' text-anchor='end' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>D1</text><text x='188' y='134' text-anchor='end' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>D2</text><text x='188' y='169' text-anchor='end' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>D3</text><rect x='300' y='40' width='90' height='140' fill='#fef3c7' stroke='#b45309' stroke-width='1.5'/><text x='345' y='112' text-anchor='middle' font-size='18' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>M</text><text x='345' y='198' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>4-to-1 multiplexer</text><line x1='200' y1='60' x2='300' y2='60' stroke='#374151' stroke-width='1.8' marker-end='url(#ah2)'/><text x='308' y='64' text-anchor='start' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>I0</text><text x='240' y='99' text-anchor='middle' font-size='13' fill='#b91c1c' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>0</text><line x1='255' y1='95' x2='300' y2='95' stroke='#374151' stroke-width='1.8' marker-end='url(#ah2)'/><text x='308' y='99' text-anchor='start' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>I1</text><text x='240' y='134' text-anchor='middle' font-size='13' fill='#b91c1c' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>1</text><line x1='255' y1='130' x2='300' y2='130' stroke='#374151' stroke-width='1.8' marker-end='url(#ah2)'/><text x='308' y='134' text-anchor='start' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>I2</text><line x1='200' y1='165' x2='300' y2='165' stroke='#374151' stroke-width='1.8' marker-end='url(#ah2)'/><text x='308' y='169' text-anchor='start' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>I3</text><text x='330' y='28' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>S1</text><text x='362' y='28' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>S0</text><line x1='330' y1='32' x2='330' y2='40' stroke='#374151' stroke-width='1.8' /><line x1='362' y1='32' x2='362' y2='40' stroke='#374151' stroke-width='1.8' /><line x1='390' y1='110' x2='440' y2='110' stroke='#374151' stroke-width='1.8' marker-end='url(#ah2)'/><text x='452' y='114' text-anchor='middle' font-size='14' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>Y</text><text x='250' y='220' text-anchor='middle' font-size='12' fill='#374151' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>Y = D0 (S=00), 0 (S=01), 1 (S=10), D3 (S=11)</text></svg>
+```
+@@ final | Final answer
+**6.**
+@@ mistakes | Common mistakes
+- Treating $D_0$ and $D_3$ as always 1 or ignoring that only one decoder output is active at a time.
+- Counting only $(S_1S_0)$ combinations rather than all 16 combinations of $A, B, S_1, S_0$.
+@@ takeaways | GATE takeaway
+For a mux, write $Y$ for each select value, count the satisfying $(A, B)$ assignments, and sum over the four select values.
+
+=== 2026 | CS-2 | 4 | CS-2 | 60
+status: verified
+derived: 9
+@@ concept | Concept: pointers, address-of and dereference
+- `&x` is the address of `x`; `*p` is the object that `p` points to.
+- Assigning through a pointer (`*p = v`) changes the variable the pointer currently points at.
+- `*(&b)` is just `b` (dereference undoes address-of).
+@@ understanding | Understanding the question
+`int *ptr, a, b, c;` then `a=5; b=11; c=20; ptr=&a; *ptr=c; ptr=&c; a=*(&b); c=*ptr-a;` and finally the value of `c` is printed.
+@@ solution | Step-by-step solution
+Trace the statements one at a time:
+
+| Statement | Effect | $a$ | $b$ | $c$ | `ptr` points to |
+|---|---|---|---|---|---|
+| `a=5; b=11; c=20;` | initialise | 5 | 11 | 20 | - |
+| `ptr=&a;` | point to `a` | 5 | 11 | 20 | `a` |
+| `*ptr=c;` | `a = c` | 20 | 11 | 20 | `a` |
+| `ptr=&c;` | point to `c` | 20 | 11 | 20 | `c` |
+| `a=*(&b);` | `a = b` | 11 | 11 | 20 | `c` |
+| `c=*ptr-a;` | `c = c - a = 20 - 11` | 11 | 11 | 9 | `c` |
+
+The program prints **9**.
+@@ final | Final answer
+**9.**
+@@ mistakes | Common mistakes
+- Using the old value of $a$ (20) in the last line instead of the updated value 11.
+- Forgetting that `*ptr` on the right side of the last assignment reads `c` itself (before it is overwritten).
+@@ takeaways | GATE takeaway
+Keep a table of variable values and the current target of each pointer; update after each statement.

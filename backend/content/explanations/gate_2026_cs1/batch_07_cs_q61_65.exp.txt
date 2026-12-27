@@ -1,0 +1,164 @@
+# GATE 2026, paper CS-1 (session 3) - Computer Science Q61-65.
+
+=== 2026 | CS-1 | 3 | CS-1 | 61
+status: verified
+derived: 65536
+@@ concept | Concept: recursion that computes an integer logarithm
+`bar(n)` halves $n$ until it reaches 1 and counts the halvings, so for a positive integer $n$ (with integer division)
+$$\text{bar}(n) = \lfloor \log_2 n \rfloor.$$
+`foo(n)` applies `bar` and recurses on the result, so it counts how many times $\lfloor \log_2 \cdot \rfloor$ has to be applied before the value reaches 1 (plus one). This is the **iterated logarithm** $\log^* $ in disguise.
+@@ understanding | Understanding the question
+$\text{bar}(1) = 0$, $\text{bar}(n) = 1 + \text{bar}(n/2)$. $\text{foo}(1) = 1$, $\text{foo}(n) = 1 + \text{foo}(\text{bar}(n))$. Find the **smallest** positive $n$ with $\text{foo}(n) = 5$.
+@@ solution | Step-by-step solution
+1. Work **backwards**. Let $m_k$ be the smallest $n$ with $\text{foo}(n) = k$.
+2. $\text{foo}(1) = 1$, so $m_1 = 1$.
+3. $\text{foo}(n) = 1 + \text{foo}(\lfloor\log_2 n\rfloor)$. To get $\text{foo}(n) = k$ we need $\lfloor \log_2 n \rfloor$ to be a number whose foo-value is $k-1$. The smallest such $n$ comes from the smallest argument $m_{k-1}$: $n = 2^{m_{k-1}}$ (this is the smallest $n$ with $\lfloor\log_2 n\rfloor = m_{k-1}$).
+4. Compute step by step:
+
+| $k$ | $m_k$ | Check |
+|---|---|---|
+| 1 | 1 | $\text{foo}(1) = 1$ |
+| 2 | $2^{1} = 2$ | $\text{foo}(2) = 1 + \text{foo}(1) = 2$ |
+| 3 | $2^{2} = 4$ | $\text{foo}(4) = 1 + \text{foo}(2) = 3$ |
+| 4 | $2^{4} = 16$ | $\text{foo}(16) = 1 + \text{foo}(4) = 4$ |
+| 5 | $2^{16} = 65536$ | $\text{foo}(65536) = 1 + \text{foo}(16) = 5$ |
+
+5. Nothing smaller works: for $n < 65536$ we have $\text{bar}(n) \le 15 < 16$, and $16$ is the smallest value with foo $= 4$, so $\text{foo}(n) \le 4$.
+@@ final | Final answer
+**65536**
+@@ mistakes | Common mistakes
+- Stopping at 16 or confusing $2^{16} = 65536$ with $2^{15} = 32768$.
+- Forgetting that $\text{foo}(1) = 1$ (not 0), which shifts the whole chain by one.
+@@ takeaways | GATE takeaway
+Each extra level of "$\log$ recursion" turns the threshold into a power of two of the previous one: 1, 2, 4, 16, 65536, $2^{65536}$, a tower of twos.
+
+=== 2026 | CS-1 | 3 | CS-1 | 62
+status: verified
+derived: 7
+@@ concept | Concept: rebuilding a BST from its preorder traversal
+In a binary search tree the preorder traversal starts with the root, followed by the whole left subtree (all keys smaller than the root), then the whole right subtree (all keys larger). So the first key is the root, and the sequence splits at the first key that is larger than the root. Repeat recursively. The **postorder** traversal then visits left subtree, right subtree, root.
+@@ understanding | Understanding the question
+Preorder: $50, 25, 13, 40, 30, 47, 75, 60, 70, 80, 77$. Find the position (starting from 1) of 60 in the postorder traversal.
+@@ solution | Step-by-step solution
+1. **Root:** 50. Keys smaller than 50 come first: $25, 13, 40, 30, 47$ (left subtree). Keys larger than 50: $75, 60, 70, 80, 77$ (right subtree).
+2. **Left subtree** (preorder $25, 13, 40, 30, 47$): root 25; left child 13; right part $40, 30, 47$: root 40 with left child 30 and right child 47.
+3. **Right subtree** (preorder $75, 60, 70, 80, 77$): root 75; keys below 75: $60, 70$ (left); keys above: $80, 77$ (right). Left: root 60 with right child 70. Right: root 80 with left child 77.
+4. **Postorder** (left, right, root):
+   - left subtree of 50: $13, 30, 47, 40, 25$,
+   - right subtree of 50: left of 75 is $70, 60$; right of 75 is $77, 80$; then 75: $70, 60, 77, 80, 75$,
+   - root: $50$.
+
+   Full postorder: $13, 30, 47, 40, 25, 70, 60, 77, 80, 75, 50$.
+5. Number the positions: 13 (1), 30 (2), 47 (3), 40 (4), 25 (5), 70 (6), **60 (7)**.
+
+```svg
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 258' width='500' height='258'><rect width='500' height='258' fill='#ffffff'/><line x1='250' y1='30' x2='120' y2='90' stroke='#6b7280' stroke-width='1.6' /><line x1='250' y1='30' x2='380' y2='90' stroke='#6b7280' stroke-width='1.6' /><line x1='120' y1='90' x2='60' y2='150' stroke='#6b7280' stroke-width='1.6' /><line x1='120' y1='90' x2='180' y2='150' stroke='#6b7280' stroke-width='1.6' /><line x1='180' y1='150' x2='140' y2='210' stroke='#6b7280' stroke-width='1.6' /><line x1='180' y1='150' x2='220' y2='210' stroke='#6b7280' stroke-width='1.6' /><line x1='380' y1='90' x2='320' y2='150' stroke='#6b7280' stroke-width='1.6' /><line x1='380' y1='90' x2='440' y2='150' stroke='#6b7280' stroke-width='1.6' /><line x1='320' y1='150' x2='350' y2='210' stroke='#6b7280' stroke-width='1.6' /><line x1='440' y1='150' x2='410' y2='210' stroke='#6b7280' stroke-width='1.6' /><circle cx='250' cy='30' r='16' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='250' y='34' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>50</text><text x='269' y='16' text-anchor='start' font-size='10' fill='#059669' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>#11</text><circle cx='120' cy='90' r='16' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='120' y='94' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>25</text><text x='139' y='76' text-anchor='start' font-size='10' fill='#059669' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>#5</text><circle cx='380' cy='90' r='16' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='380' y='94' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>75</text><text x='399' y='76' text-anchor='start' font-size='10' fill='#059669' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>#10</text><circle cx='60' cy='150' r='16' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='60' y='154' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>13</text><text x='79' y='136' text-anchor='start' font-size='10' fill='#059669' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>#1</text><circle cx='180' cy='150' r='16' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='180' y='154' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>40</text><text x='199' y='136' text-anchor='start' font-size='10' fill='#059669' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>#4</text><circle cx='320' cy='150' r='16' fill='#fecaca' stroke='#1d4ed8' stroke-width='1.5'/><text x='320' y='154' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>60</text><text x='339' y='136' text-anchor='start' font-size='10' fill='#059669' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>#7</text><circle cx='440' cy='150' r='16' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='440' y='154' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>80</text><text x='459' y='136' text-anchor='start' font-size='10' fill='#059669' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>#9</text><circle cx='140' cy='210' r='16' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='140' y='214' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>30</text><text x='159' y='196' text-anchor='start' font-size='10' fill='#059669' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>#2</text><circle cx='220' cy='210' r='16' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='220' y='214' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>47</text><text x='239' y='196' text-anchor='start' font-size='10' fill='#059669' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>#3</text><circle cx='350' cy='210' r='16' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='350' y='214' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>70</text><text x='369' y='196' text-anchor='start' font-size='10' fill='#059669' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>#6</text><circle cx='410' cy='210' r='16' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='410' y='214' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>77</text><text x='429' y='196' text-anchor='start' font-size='10' fill='#059669' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>#8</text><text x='240' y='247' text-anchor='middle' font-size='12' fill='#065f46' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>green numbers = position in the postorder traversal; 60 is 7th</text></svg>
+```
+@@ final | Final answer
+**7**
+@@ mistakes | Common mistakes
+- Writing 70 as the left child of 60 (70 is greater than 60, so it is the **right** child).
+- Mixing up preorder and postorder when reading the tree.
+@@ takeaways | GATE takeaway
+Preorder of a BST: root, then the smaller keys, then the larger keys. Split at the first key larger than the root and recurse; then write postorder as left, right, root.
+
+=== 2026 | CS-1 | 3 | CS-1 | 63
+status: verified
+derived: 4
+@@ concept | Concept: fork() inside a loop
+`fork()` creates a child that continues from the same point. It returns **0 in the child** and the child's pid (non-zero) in the **parent**. Each process that survives to a statement executes it, so we must follow every process through the loop.
+@@ understanding | Understanding the question
+The loop `for (i = 0; i < 3; i++)` contains `if (fork() == 0) continue; else break;`, and `printf("Hello!")` is executed after the loop by every process that leaves it (the question counts how many times it executes in total). Count how many times it executes in total.
+@@ solution | Step-by-step solution
+1. **Iteration $i = 0$:** the original process $P_0$ calls `fork()`. The child $C_1$ gets 0 and executes `continue` (goes on to $i = 1$). The parent $P_0$ gets a non-zero value and executes `break`, so it leaves the loop and reaches the `printf`.
+2. **Iteration $i = 1$:** only $C_1$ is still in the loop. It forks $C_2$: $C_2$ continues to $i = 2$, and $C_1$ breaks and reaches `printf`.
+3. **Iteration $i = 2$:** $C_2$ forks $C_3$: $C_3$ continues, and $C_2$ breaks and reaches `printf`.
+4. $C_3$ goes on to $i = 3$, the loop condition fails, and it too reaches the `printf`.
+5. So the processes that print are $P_0, C_1, C_2, C_3$, once each.
+
+| Process | Leaves the loop by | Prints |
+|---|---|---|
+| $P_0$ | `break` at $i = 0$ | once |
+| $C_1$ | `break` at $i = 1$ | once |
+| $C_2$ | `break` at $i = 2$ | once |
+| $C_3$ | loop condition false | once |
+| **Total** | | **4** |
+
+```svg
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 430 185' width='430' height='185'><rect width='430' height='185' fill='#ffffff'/><defs><marker id='ahc' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#374151'/></marker></defs><text x='215' y='16' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>Every process prints once, after it leaves the loop</text><circle cx='60' cy='60' r='20' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='60' y='64' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>P0</text><text x='60' y='102' text-anchor='middle' font-size='11' fill='#065f46' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>prints Hello</text><circle cx='160' cy='60' r='20' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='160' y='64' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>C1</text><path d='M80,60 L140,60' stroke='#374151' stroke-width='2' fill='none' marker-end='url(#ahc)'/><text x='160' y='102' text-anchor='middle' font-size='11' fill='#065f46' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>prints Hello</text><circle cx='260' cy='60' r='20' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='260' y='64' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>C2</text><path d='M180,60 L240,60' stroke='#374151' stroke-width='2' fill='none' marker-end='url(#ahc)'/><text x='260' y='102' text-anchor='middle' font-size='11' fill='#065f46' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>prints Hello</text><circle cx='360' cy='60' r='20' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='360' y='64' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>C3</text><path d='M280,60 L340,60' stroke='#374151' stroke-width='2' fill='none' marker-end='url(#ahc)'/><text x='360' y='102' text-anchor='middle' font-size='11' fill='#065f46' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>prints Hello</text><text x='210' y='130' text-anchor='middle' font-size='11' fill='#4b5563' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>fork at i=0 creates C1, at i=1 creates C2, at i=2 creates C3.</text><text x='210' y='146' text-anchor='middle' font-size='11' fill='#4b5563' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>Parents break out of the loop after their fork; C3 finishes the loop.</text><text x='210' y='170' text-anchor='middle' font-size='13' fill='#065f46' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>Total: P0, C1, C2, C3 each print: total 4</text></svg>
+```
+@@ final | Final answer
+**4**
+@@ mistakes | Common mistakes
+- Using the formula $2^3 = 8$ for fork in a loop. That applies when **both** processes continue looping; here the parent breaks, so the number of processes grows only by one per iteration.
+@@ takeaways | GATE takeaway
+In `fork` loops, track which side continues. If the parent breaks (or the child exits), the total is $n + 1$ processes, not $2^n$.
+
+=== 2026 | CS-1 | 3 | CS-1 | 64
+status: verified
+derived: 9.5
+@@ concept | Concept: FCFS scheduling and waiting time
+**First Come First Served** runs processes in order of arrival without preemption. For each process
+$$\text{waiting time} = \text{start time} - \text{arrival time},\qquad \text{start} = \max(\text{arrival},\ \text{finish of the previous process}).$$
+@@ understanding | Understanding the question
+Actuators A: burst 6 s, arrivals 10, 20, 30, 40, 50. Controllers C: burst 8 s, arrivals 11, 22, 33, 44, 55. The first A starts at $t = 10$. Find the average waiting time of all 10 processes.
+@@ solution | Step-by-step solution
+1. Arrival order: $A_1(10), C_1(11), A_2(20), C_2(22), A_3(30), C_3(33), A_4(40), C_4(44), A_5(50), C_5(55)$.
+2. Simulate:
+
+| Process | Arrival | Start | Finish | Waiting |
+|---|---|---|---|---|
+| $A_1$ | 10 | 10 | 16 | 0 |
+| $C_1$ | 11 | 16 | 24 | 5 |
+| $A_2$ | 20 | 24 | 30 | 4 |
+| $C_2$ | 22 | 30 | 38 | 8 |
+| $A_3$ | 30 | 38 | 44 | 8 |
+| $C_3$ | 33 | 44 | 52 | 11 |
+| $A_4$ | 40 | 52 | 58 | 12 |
+| $C_4$ | 44 | 58 | 66 | 14 |
+| $A_5$ | 50 | 66 | 72 | 16 |
+| $C_5$ | 55 | 72 | 80 | 17 |
+
+3. Total waiting time $= 0 + 5 + 4 + 8 + 8 + 11 + 12 + 14 + 16 + 17 = 95$.
+4. Average $= 95 / 10 = 9.5$ s.
+
+```svg
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 140' width='520' height='140'><rect width='520' height='140' fill='#ffffff'/><text x='260' y='16' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>FCFS schedule (A = actuator 6 s, C = controller 8 s)</text><rect x='20.0' y='40' width='38.400000000000006' height='34' fill='#bfdbfe' stroke='#374151'/><text x='39.2' y='62' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>A1</text><text x='20.0' y='92' text-anchor='middle' font-size='10' fill='#6b7280' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>10</text><rect x='58.400000000000006' y='40' width='51.2' height='34' fill='#fde68a' stroke='#374151'/><text x='84.0' y='62' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>C1</text><text x='58.400000000000006' y='92' text-anchor='middle' font-size='10' fill='#6b7280' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>16</text><rect x='109.60000000000001' y='40' width='38.400000000000006' height='34' fill='#bfdbfe' stroke='#374151'/><text x='128.8' y='62' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>A2</text><text x='109.60000000000001' y='92' text-anchor='middle' font-size='10' fill='#6b7280' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>24</text><rect x='148.0' y='40' width='51.2' height='34' fill='#fde68a' stroke='#374151'/><text x='173.6' y='62' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>C2</text><text x='148.0' y='92' text-anchor='middle' font-size='10' fill='#6b7280' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>30</text><rect x='199.20000000000002' y='40' width='38.400000000000006' height='34' fill='#bfdbfe' stroke='#374151'/><text x='218.40000000000003' y='62' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>A3</text><text x='199.20000000000002' y='92' text-anchor='middle' font-size='10' fill='#6b7280' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>38</text><rect x='237.60000000000002' y='40' width='51.2' height='34' fill='#fde68a' stroke='#374151'/><text x='263.20000000000005' y='62' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>C3</text><text x='237.60000000000002' y='92' text-anchor='middle' font-size='10' fill='#6b7280' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>44</text><rect x='288.8' y='40' width='38.400000000000006' height='34' fill='#bfdbfe' stroke='#374151'/><text x='308.0' y='62' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>A4</text><text x='288.8' y='92' text-anchor='middle' font-size='10' fill='#6b7280' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>52</text><rect x='327.20000000000005' y='40' width='51.2' height='34' fill='#fde68a' stroke='#374151'/><text x='352.80000000000007' y='62' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>C4</text><text x='327.20000000000005' y='92' text-anchor='middle' font-size='10' fill='#6b7280' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>58</text><rect x='378.40000000000003' y='40' width='38.400000000000006' height='34' fill='#bfdbfe' stroke='#374151'/><text x='397.6' y='62' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>A5</text><text x='378.40000000000003' y='92' text-anchor='middle' font-size='10' fill='#6b7280' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>66</text><rect x='416.8' y='40' width='51.2' height='34' fill='#fde68a' stroke='#374151'/><text x='442.40000000000003' y='62' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>C5</text><text x='416.8' y='92' text-anchor='middle' font-size='10' fill='#6b7280' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>72</text><text x='468.0' y='92' text-anchor='middle' font-size='10' fill='#6b7280' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>80</text><text x='260' y='125' text-anchor='middle' font-size='12' fill='#065f46' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>waiting times: 0, 5, 4, 8, 8, 11, 12, 14, 16, 17  (sum 95, mean 9.5)</text></svg>
+```
+@@ final | Final answer
+**9.5**
+@@ mistakes | Common mistakes
+- Using the finish time instead of the start time minus arrival time.
+- Ordering the processes by type (all A then all C) rather than by arrival time.
+@@ takeaways | GATE takeaway
+For FCFS, sort by arrival, then keep a running "CPU free at" time: start $=\max(\text{arrival}, \text{free})$. Waiting grows steadily here because each pair of arrivals brings 14 s of work about every 10 s.
+
+=== 2026 | CS-1 | 3 | CS-1 | 65
+status: verified
+derived: 6
+@@ concept | Concept: superkeys and candidate keys
+A **superkey** is any set of attributes that uniquely identifies a tuple. A **candidate key** is a minimal superkey. Therefore a set of attributes is a superkey **iff it contains at least one candidate key**.
+@@ understanding | Understanding the question
+$R(A, B, C, D)$ has exactly two candidate keys: $\{A, B\}$ and $\{A, C\}$. Count the superkeys.
+@@ solution | Step-by-step solution
+1. Count the sets that contain $\{A, B\}$: the other attributes $C, D$ are free, so $2^2 = 4$ sets: $AB,\ ABC,\ ABD,\ ABCD$.
+2. Count the sets that contain $\{A, C\}$: the free attributes are $B, D$, so $2^2 = 4$ sets: $AC,\ ABC,\ ACD,\ ABCD$.
+3. Sets containing **both** keys must contain $\{A, B, C\}$: only $D$ is free, $2$ sets: $ABC,\ ABCD$.
+4. By inclusion-exclusion: $4 + 4 - 2 = 6$.
+5. The six superkeys: $AB,\ AC,\ ABC,\ ABD,\ ACD,\ ABCD$.
+
+| Superkey | Contains |
+|---|---|
+| $AB$ | $AB$ |
+| $AC$ | $AC$ |
+| $ABC$ | both |
+| $ABD$ | $AB$ |
+| $ACD$ | $AC$ |
+| $ABCD$ | both |
+@@ final | Final answer
+**6**
+@@ mistakes | Common mistakes
+- Adding $4 + 4 = 8$ and double counting $ABC$ and $ABCD$.
+- Counting only the candidate keys themselves.
+@@ takeaways | GATE takeaway
+Number of superkeys = number of attribute sets containing at least one candidate key. Use inclusion-exclusion when candidate keys overlap.

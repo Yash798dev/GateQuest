@@ -1,0 +1,145 @@
+# GATE 2026, paper CS-2 (session 4) - Computer Science Q61-65.
+
+=== 2026 | CS-2 | 4 | CS-2 | 61
+status: verified
+derived: 1
+@@ concept | Concept: tracing recursion by reducing to a function of one variable
+When a recursive function depends on its arguments only through a derived quantity (here $\text{length} = \text{end} + 1 - \text{start}$), rewrite it as a function of that quantity and tabulate small values. Patterns in the table prove the answer for all inputs.
+@@ understanding | Understanding the question
+`func(start, end)` returns 0 if $\text{length} < 1$ or either index is negative. Otherwise it branches on $\text{length} \bmod 3$. We want the **maximum** value it can return over all valid inputs.
+@@ solution | Step-by-step solution
+1. Let $L = \text{end} + 1 - \text{start}$ and $f(L)$ the return value (for non-negative indices; if an index is negative the function returns 0 immediately).
+2. Each branch changes $L$ as follows:
+   - $L \bmod 3 = 0$: `func(start+1, end)` has length $L - 1$, so $f(L) = f(L-1)$;
+   - $L \bmod 3 = 1$: `1 + func(start, end-1)` has length $L - 1$, so $f(L) = 1 + f(L-1)$;
+   - $L \bmod 3 = 2$: `func(start+2, end)` has length $L - 2$, so $f(L) = f(L-2)$;
+   - $L < 1$: $f(L) = 0$.
+3. Tabulate:
+
+| $L$ | rule | $f(L)$ |
+|---|---|---|
+| $\le 0$ | base case | 0 |
+| 1 | $1 + f(0)$ | 1 |
+| 2 | $f(0)$ | 0 |
+| 3 | $f(2)$ | 0 |
+| 4 | $1 + f(3)$ | 1 |
+| 5 | $f(3)$ | 0 |
+| 6 | $f(5)$ | 0 |
+| 7 | $1 + f(6)$ | 1 |
+| 8 | $f(6)$ | 0 |
+| 9 | $f(8)$ | 0 |
+
+4. **Proof for all $L$** by induction: assume $f(3k) = 0$. Then $f(3k+1) = 1 + f(3k) = 1$; $f(3k+2) = f(3k) = 0$; $f(3k+3) = f(3k+2) = 0$. So $f(L) = 1$ when $L \equiv 1 \pmod 3$ and $0$ otherwise.
+5. The maximum value ever returned is **1**. (A brute-force run of the function over all $0 \le \text{start}, \text{end} < 80$ also gives a maximum of 1.)
+@@ final | Final answer
+**1.**
+@@ mistakes | Common mistakes
+- Assuming the `1 + ...` branch accumulates: after it, the length is a multiple of 3 and the recursion can never take the `1 + ...` branch again (the length cycles $0 \bmod 3 \to 2 \bmod 3 \to 0 \bmod 3$).
+@@ takeaways | GATE takeaway
+Find the invariant quantity (here the length mod 3), write the recurrence on it, and look at the transition cycle: the `+1` branch is on the cycle at most once.
+
+=== 2026 | CS-2 | 4 | CS-2 | 62
+status: verified
+derived: 48
+@@ concept | Concept: scalar multiplication and determinants
+For an $n \times n$ matrix $A$ and a scalar $c$: $\det(cA) = c^{n}\det(A)$, because each of the $n$ rows (or columns) is multiplied by $c$, and the determinant is linear in each row.
+@@ understanding | Understanding the question
+$A$ is $4 \times 4$ with $\det A = 3$. Find $\det(2A)$.
+@@ solution | Step-by-step solution
+1. $\det(2A) = 2^{4}\det(A)$ since $n = 4$.
+2. $= 16 \times 3 = 48$.
+
+Sanity check with $A = \operatorname{diag}(3, 1, 1, 1)$ (determinant 3): $2A = \operatorname{diag}(6, 2, 2, 2)$ with determinant $6\cdot2\cdot2\cdot2 = 48$ ✔.
+@@ final | Final answer
+**48.**
+@@ mistakes | Common mistakes
+- Writing $\det(2A) = 2\det(A) = 6$.
+@@ takeaways | GATE takeaway
+$\det(cA) = c^n \det A$: the exponent is the order of the matrix, not 1.
+
+=== 2026 | CS-2 | 4 | CS-2 | 63
+status: verified
+derived: 0.5
+@@ concept | Concept: conditional probability with a shared toss
+$P(E_1 \mid E_2) = \dfrac{P(E_1 \cap E_2)}{P(E_2)}$. Events depending on **disjoint** sets of independent tosses are independent, but here the two events **share toss 2**, so we must condition carefully on that toss.
+@@ understanding | Understanding the question
+Six fair tosses. $E_1$: among tosses 2, 4, 6 there are at least two heads. $E_2$: among tosses 1, 2, 3, 5 there are exactly two heads and two tails. Find $P(E_1 \mid E_2)$.
+@@ solution | Step-by-step solution
+1. $E_2$ involves tosses $\{1, 2, 3, 5\}$: exactly 2 heads out of 4, so $|E_2| = \binom42 = 6$ of 16 outcomes of those tosses, $P(E_2) = \dfrac{6}{16} = \dfrac38$.
+2. Given $E_2$, what is the chance that toss 2 is a head? Of the 6 favourable outcomes, those with toss 2 = H need exactly one more head among tosses 1, 3, 5: $\binom31 = 3$ outcomes. So $P(T_2 = H \mid E_2) = 3/6 = \tfrac12$.
+3. Tosses 4 and 6 do not appear in $E_2$, so given $E_2$ they are still fair and independent.
+4. Condition on toss 2:
+   - if $T_2 = H$ (probability $\tfrac12$): $E_1$ needs **at least one** head among tosses 4 and 6: probability $1 - \tfrac14 = \tfrac34$;
+   - if $T_2 = T$ (probability $\tfrac12$): $E_1$ needs **both** tosses 4 and 6 to be heads: probability $\tfrac14$.
+5. $P(E_1 \mid E_2) = \tfrac12 \cdot \tfrac34 + \tfrac12 \cdot \tfrac14 = \tfrac38 + \tfrac18 = \tfrac12 = 0.5.$
+6. Check by listing: of the 24 outcomes (6 for $E_2$ times 4 for tosses 4, 6), exactly 12 satisfy $E_1$, so $12/24 = 0.5$ ✔.
+
+| Toss 2 | $P(T_2 \mid E_2)$ | $P(E_1 \mid T_2, E_2)$ | Contribution |
+|---|---|---|---|
+| H | 1/2 | 3/4 | 3/8 |
+| T | 1/2 | 1/4 | 1/8 |
+| total | | | **1/2** |
+@@ final | Final answer
+**0.5.**
+@@ mistakes | Common mistakes
+- Treating $E_1$ and $E_2$ as independent and answering $P(E_1) = 1/2$, which is accidentally the same number here but for the wrong reason (the shared toss makes them dependent in general).
+- Forgetting that conditioning on $E_2$ leaves toss 2 as a fair coin only because exactly half of the favourable outcomes have a head there.
+@@ takeaways | GATE takeaway
+When events share a variable, condition on that variable (law of total probability) and treat the unshared tosses as fresh independent coins.
+
+=== 2026 | CS-2 | 4 | CS-2 | 64
+status: verified
+derived: 40
+@@ concept | Concept: discontinuities of a step function
+A function that takes only the values 0 and 1 is continuous at a point exactly when it is **constant on a small neighbourhood** of that point. It is discontinuous at the points where the value jumps between 0 and 1.
+@@ understanding | Understanding the question
+For $r \in (0,1)$, $f(r) = 1$ if the second digit after the decimal point is $2, 3, 6$ or $7$, otherwise $f(r) = 0$. Count the points where $f$ is discontinuous.
+@@ solution | Step-by-step solution
+1. For a fixed first digit $e \in \{0, \dots, 9\}$ the numbers $0.e\,d\ldots$ with second digit $d$ form the interval $[0.ed,\ 0.e(d+1))$. On each such interval $f$ is **constant**: $1$ if $d \in \{2,3,6,7\}$, else $0$.
+2. Within one "tenth" $[0.e, 0.e + 0.1)$ the values for $d = 0, 1, \dots, 9$ are:
+
+| $d$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| $f$ | 0 | 0 | 1 | 1 | 0 | 0 | 1 | 1 | 0 | 0 |
+
+3. The value changes between $d = 1 \to 2$ (0 to 1), $3 \to 4$ (1 to 0), $5 \to 6$ (0 to 1) and $7 \to 8$ (1 to 0): **4 jumps** per tenth, at the points $0.e2,\ 0.e4,\ 0.e6,\ 0.e8$.
+4. Across tenths: the last digit $d = 9$ has $f = 0$ and the next tenth starts with $d = 0$, $f = 0$. There is no change, so the points $0.1, 0.2, \dots, 0.9$ are points of continuity.
+5. There are 10 tenths, each with 4 jump points: $10 \times 4 = 40$ points of discontinuity, namely $0.02, 0.04, 0.06, 0.08, 0.12, 0.14, \dots, 0.96, 0.98$.
+6. At each such point, e.g. $r = 0.02$: $f(0.02) = 1$ (second digit 2) but numbers slightly smaller, like $0.0199\ldots$, have second digit $1$ and $f = 0$. So $f$ is discontinuous there.
+@@ final | Final answer
+**40.**
+@@ mistakes | Common mistakes
+- Counting the jumps between $d=9$ and the next $d=0$ as discontinuities (the function is 0 on both sides).
+- Counting the *intervals* where $f = 1$ (2 per tenth, 20 in all) instead of their *boundary points* (2 per interval, 4 per tenth, 40 in all).
+@@ takeaways | GATE takeaway
+A 0-1 valued function is discontinuous exactly at its boundary points. Count the boundaries of the pieces where the value actually changes.
+
+=== 2026 | CS-2 | 4 | CS-2 | 65
+status: verified
+derived: 30
+@@ concept | Concept: sequence-number space, bandwidth-delay product and wrap-around
+- **Bandwidth-delay product:** to keep the link fully utilised, the sender must be able to have $\text{bandwidth} \times \text{RTT}$ bytes in flight before the first acknowledgement returns.
+- **Sequence numbers** (one per byte) must not repeat within the lifetime considered: if data is sent at rate $R$ bytes/s, the number space must be at least $R \cdot T$ for a wrap-around time $T$.
+- With $N$ bits there are $2^N$ distinct numbers; the minimum $N$ is $\lceil \log_2(\text{required count}) \rceil$.
+@@ understanding | Understanding the question
+Link: 3000 km, bandwidth $10^8$ bps, propagation delay 5 ns per metre, lossless, one sequence number per byte. Find the minimum number of sequence-number bits $N$ such that (i) numbers do not wrap around within 60 seconds and (ii) the link can be used at maximum utilisation.
+@@ solution | Step-by-step solution
+1. **Data rate in bytes:** $10^8 / 8 = 1.25 \times 10^7$ bytes/s.
+2. **Propagation delay:** $3000\ \text{km} = 3 \times 10^6$ m, so $T_p = 3 \times 10^6 \times 5\ \text{ns} = 15$ ms, and $\text{RTT} = 30$ ms.
+3. **Condition (ii), maximum utilisation:** the window must cover the bandwidth-delay product: $1.25 \times 10^7 \times 0.03 = 375{,}000$ bytes in flight. This needs roughly $\log_2 375{,}000 \approx 18.5$, so 19 bits (and about one extra bit if the sequence space must be twice the window): a bit count in the range 19-20.
+4. **Condition (i), no wrap-around within 60 s:** at full rate the sender transmits $1.25 \times 10^7 \times 60 = 7.5 \times 10^8$ bytes in 60 s, so at least $7.5 \times 10^8$ distinct sequence numbers are needed: $2^N \ge 7.5 \times 10^8$.
+5. Since $2^{29} = 536{,}870{,}912 < 7.5 \times 10^8 < 1{,}073{,}741{,}824 = 2^{30}$, we need $N \ge 30$.
+6. The 60-second requirement is far stronger than the window requirement (30 bits versus about 20), so it decides the answer: $N = 30$. Because $N = 30$ also provides a sequence space of $2^{30} \gg 2 \times 375{,}000$, condition (ii) is satisfied too.
+
+| Requirement | Count of numbers needed | Bits |
+|---|---|---|
+| (ii) full utilisation (window $\approx$ 375,000 B, doubled for safety) | $\approx 7.5 \times 10^5$ | about 20 |
+| (i) no wrap in 60 s ($7.5 \times 10^8$ bytes) | $7.5 \times 10^8$ | **30** |
+@@ final | Final answer
+**30.**
+@@ mistakes | Common mistakes
+- Using only the bandwidth-delay product (about 19-20 bits) and ignoring the 60-second wrap-around requirement.
+- Counting bits instead of bytes: $10^8 \times 60$ bits would give $6 \times 10^9$ and 33 bits; sequence numbers here are per **byte**.
+- Using one-way delay (15 ms) in place of the round-trip time.
+@@ takeaways | GATE takeaway
+Compute both requirements separately and take the larger: window size needs $\text{bandwidth} \times \text{RTT}$, wrap-around needs $\text{rate} \times \text{time}$. With per-byte numbering convert bits per second to bytes per second first.

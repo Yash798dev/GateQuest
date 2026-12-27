@@ -1,0 +1,340 @@
+# GATE 2026, paper CS-1 (session 3) - Computer Science Q11-20.
+
+=== 2026 | CS-1 | 3 | CS-1 | 11
+status: verified
+derived: B
+@@ concept | Concept: Polya's urn and the law of total probability
+In **Polya's urn**, after each draw the chosen ball is returned together with one extra ball of the same colour, so the urn grows by one ball and the chances change after every step. Use a **tree diagram**: multiply probabilities along each branch and add the branches that end in the required event.
+@@ understanding | Understanding the question
+The urn starts with 1 red (R) and 1 blue (B) ball. At each step a ball is drawn at random and put back with another ball of its colour. After two steps there are 4 balls. We want the probability of **2 red and 2 blue**.
+@@ solution | Step-by-step solution
+1. **Step 1** (urn $\{R, B\}$): draw R with probability $\tfrac12$, giving $\{R, R, B\}$; draw B with probability $\tfrac12$, giving $\{R, B, B\}$.
+2. **Step 2:** to finish with 2 R and 2 B we must add a ball of the **minority** colour.
+   - From $\{R,R,B\}$ (2 R, 1 B): draw B with probability $\tfrac13$, giving 2 R and 2 B.
+   - From $\{R,B,B\}$ (1 R, 2 B): draw R with probability $\tfrac13$, giving 2 R and 2 B.
+3. Total probability:
+$$P = \tfrac12\cdot\tfrac13 + \tfrac12\cdot\tfrac13 = \tfrac16 + \tfrac16 = \tfrac13.$$
+
+| Path | Probability | Final | Equal? |
+|---|---|---|---|
+| R then R | $\tfrac12\cdot\tfrac23 = \tfrac13$ | 3R, 1B | no |
+| R then B | $\tfrac12\cdot\tfrac13 = \tfrac16$ | 2R, 2B | **yes** |
+| B then R | $\tfrac12\cdot\tfrac13 = \tfrac16$ | 2R, 2B | **yes** |
+| B then B | $\tfrac12\cdot\tfrac23 = \tfrac13$ | 1R, 3B | no |
+@@ final | Final answer
+**Option B - $\dfrac13$.**
+@@ option A | incorrect
+$1/4$ would be the answer for four equally likely colour sequences, but the draws are not equally likely: after the first step the majority colour is more likely to be drawn.
+@@ option B | correct
+The two favourable paths (red then blue, blue then red) each have probability $\tfrac16$, adding to $\tfrac13$.
+@@ option C | incorrect
+$1/2$ would result from forgetting that the urn changes: a naive "blue after red with probability $\tfrac12$" would give $\tfrac12$. After the first step the urn has 3 balls, so the chance of the minority colour is only $\tfrac13$.
+@@ option D | incorrect
+$2/3$ is the probability that the two draws have the **same** colour (red-red or blue-blue, $\tfrac13 + \tfrac13$). That leaves a 3-1 urn, so $2/3$ is the complement of the required event, not the event itself.
+@@ mistakes | Common mistakes
+- Using $\tfrac12$ on the second step as if the urn did not change.
+@@ takeaways | GATE takeaway
+For urn problems draw the tree and update the composition after each step. In Polya's urn with one ball of each colour, the number of red balls after $n$ steps is uniformly distributed over $1, \dots, n+1$.
+@@ related | Related ideas
+After two steps the red count is 1, 2 or 3 with probability $\tfrac13$ each, which is why the answer is exactly $\tfrac13$.
+
+=== 2026 | CS-1 | 3 | CS-1 | 12
+status: verified
+derived: A
+@@ concept | Concept: counting binary matrices with parity constraints
+A row or column has **even parity** if it contains an even number of 1s. For a binary vector, the last entry is **determined** by the others once the parity is fixed (it must make the total even). So parity constraints remove one degree of freedom per independent constraint.
+@@ understanding | Understanding the question
+Count $4 \times 4$ matrices over $\{0, 1\}$ in which every row and every column has an even number of 1s.
+@@ solution | Step-by-step solution
+1. Choose the **top-left $3 \times 3$ block** freely: $2^9 = 512$ ways.
+2. **Last column:** for each of the first three rows, the entry in column 4 is forced to make the row sum even. (3 entries, no freedom.)
+3. **Last row:** for each of the first three columns, the entry in row 4 is forced to make the column sum even. (3 entries, no freedom.)
+4. **Corner entry (4,4):** it is forced by the parity of row 4. We must check that column 4 is then also even. The total number of 1s in the matrix equals the sum of the row sums, which is even (each row even). It also equals the sum of the column sums. The first three columns are even, so column 4 must have an even sum as well ✔. So the corner is consistent: no extra constraint arises and no freedom is lost.
+5. Every choice of the $3\times3$ block therefore gives exactly one valid matrix, so the count is $2^9 = 512$.
+6. This also equals $2^{(n-1)^2}$ for $n = 4$. A brute-force check of all $2^{16}$ matrices gives 512 as well.
+
+| Free cells | Forced cells | Count |
+|---|---|---|
+| top-left 3 x 3 (9 cells) | last column (3), last row (3), corner (1) | $2^9 = 512$ |
+@@ final | Final answer
+**Option A - 512.**
+@@ option A | correct
+$2^{(4-1)^2} = 2^9 = 512$: the $3\times3$ block is free and all remaining cells are determined by parity; the corner is automatically consistent.
+@@ option B | incorrect
+1025 is not even a power of 2 and exceeds the count $2^9$. The number of valid matrices must equal the number of free choices, a power of two.
+@@ option C | incorrect
+1023 $= 2^{10} - 1$ is not the count: the solutions form a vector space over $\mathbb{F}_2$ of dimension 9, so their number is exactly $2^9$, a power of two (including the zero matrix).
+@@ option D | incorrect
+255 $= 2^8 - 1$ is not a power of two. The valid matrices form a linear subspace, so the count is a power of two, here $2^9$.
+@@ mistakes | Common mistakes
+- Counting $2^{8}$ (treating both a row and a column of freedom as lost) or $2^{12}$ (only the row constraints).
+@@ takeaways | GATE takeaway
+For an $n \times n$ binary matrix with all row and column parities fixed, the number of solutions is $2^{(n-1)^2}$. The set of solutions is a vector space, so the count is a power of 2.
+
+=== 2026 | CS-1 | 3 | CS-1 | 13
+status: verified
+derived: A
+@@ concept | Concept: algebraic multiplicity of eigenvalues
+The eigenvalues of an $n \times n$ matrix are the roots of its **characteristic polynomial** $\det(A - \lambda I)$, which has **degree $n$**. The **multiplicity** of an eigenvalue is its multiplicity as a root. A degree-$n$ polynomial has at most $n$ roots counted with multiplicity, so a single eigenvalue can have multiplicity at most $n$.
+@@ understanding | Understanding the question
+For $n > 1$, what is the largest multiplicity any eigenvalue can have in an $n \times n$ real matrix?
+@@ solution | Step-by-step solution
+1. **Upper bound:** the characteristic polynomial has degree $n$, so a root has multiplicity at most $n$.
+2. **Attainable:** the identity matrix $I_n$ has characteristic polynomial $(1 - \lambda)^n$, so the eigenvalue 1 has algebraic multiplicity $n$ (and also geometric multiplicity $n$, since $I - I = 0$ has an $n$-dimensional null space). The zero matrix gives eigenvalue 0 with multiplicity $n$ too.
+3. Therefore the maximum is exactly $n$.
+
+| Matrix | Eigenvalue | Multiplicity |
+|---|---|---|
+| $I_n$ | 1 | $n$ |
+| zero matrix | 0 | $n$ |
+| diagonal $\operatorname{diag}(1,1,2)$ | 1 | 2 |
+@@ final | Final answer
+**Option A - $n$.**
+@@ option A | correct
+The characteristic polynomial has degree $n$, and $I_n$ attains multiplicity $n$, so the maximum is $n$.
+@@ option B | incorrect
+$n - 1$ is attainable (for example $\operatorname{diag}(1, \dots, 1, 2)$) but it is not the maximum, because $I_n$ gives multiplicity $n$.
+@@ option C | incorrect
+Multiplicity 1 is the *minimum*; it holds when all eigenvalues are distinct. Many matrices (such as the identity) have repeated eigenvalues.
+@@ option D | incorrect
+$n + 1$ is impossible: it would require $n+1$ roots of a polynomial of degree $n$.
+@@ mistakes | Common mistakes
+- Confusing multiplicity with the number of distinct eigenvalues.
+@@ takeaways | GATE takeaway
+The sum of algebraic multiplicities equals $n$ (over $\mathbb{C}$). So any one eigenvalue has multiplicity between 1 and $n$.
+
+=== 2026 | CS-1 | 3 | CS-1 | 14
+status: verified
+derived: B
+@@ concept | Concept: addressing modes and what they implement in high-level code
+| Addressing mode | How the operand is found | Typical high-level use |
+|---|---|---|
+| **Immediate** | operand is in the instruction | constant |
+| **Direct / absolute** | instruction holds the address | global variable |
+| **Indirect** | instruction (or register) holds the address of the address of the operand | **pointer** dereference |
+| **Base + index** | address = base register + index register (scaled) | **array element** $A[i]$ |
+| **Base + displacement (offset)** | address = base register + constant offset | **field of a record/struct** |
+@@ understanding | Understanding the question
+Match P (immediate), Q (indirect), R (base with index), S (base with offset) with 1 (element of an array), 2 (pointer), 3 (element of a record), 4 (constant).
+@@ solution | Step-by-step solution
+1. **P, Immediate:** the value is part of the instruction, so it represents a **constant**: P - 4.
+2. **Q, Indirect:** the operand's address is obtained from a location that holds an address, exactly what **pointer** access does: Q - 2.
+3. **R, Base with index:** base register holds the start of the array and the index register selects the element: **array element**: R - 1.
+4. **S, Base with offset:** the base points to the start of a structure and a fixed displacement selects a **field of a record**: S - 3.
+5. The match P-4, Q-2, R-1, S-3 is option (B).
+@@ final | Final answer
+**Option B:** P-4, Q-2, R-1, S-3.
+@@ option A | incorrect
+It maps indirect addressing to a record element (Q-3) and displacement addressing to a pointer (S-2). Record fields are reached with a fixed offset (base + displacement), and pointers with indirect addressing, so both of those pairs are swapped.
+@@ option B | correct
+Immediate = constant, indirect = pointer, base+index = array element, base+displacement = record field.
+@@ option C | incorrect
+It maps immediate addressing to an array element (P-1) and indirect addressing to a constant (Q-4). An immediate operand is itself a constant; an indirect operand is reached through an address, which is a pointer.
+@@ option D | incorrect
+It maps immediate addressing to a pointer (P-2) and displacement addressing to a constant (S-4). A pointer needs an address-holding operand (indirect mode), not an immediate value, and a displacement mode is used for record fields rather than constants.
+@@ mistakes | Common mistakes
+- Swapping array (needs a variable index) and record (fixed offset).
+@@ takeaways | GATE takeaway
+Variable index $\rightarrow$ indexed mode; fixed offset $\rightarrow$ displacement; address in a location $\rightarrow$ indirect; value in the instruction $\rightarrow$ immediate.
+
+=== 2026 | CS-1 | 3 | CS-1 | 15
+status: verified
+derived: D
+@@ concept | Concept: load-store architecture
+In a **load-store (RISC)** architecture:
+- only `LOAD` and `STORE` instructions access memory;
+- all arithmetic and logic instructions take **register** operands only.
+Hence an operation on memory variables needs the sequence: load operands into registers, operate, store the result.
+@@ understanding | Understanding the question
+Processor P is a load-store machine, with the **destination as the first operand** of every instruction. Which sequence implements $Z = X + Y$ for memory operands $X, Y, Z$ using registers R0, R1, R2?
+@@ solution | Step-by-step solution
+1. The addition must be performed on registers, so first bring both operands into registers:
+   - `LOAD R0, X` (R0 $\leftarrow$ X)
+   - `LOAD R1, Y` (R1 $\leftarrow$ Y)
+2. Add them in registers: `ADD R2, R0, R1` (R2 $\leftarrow$ R0 + R1).
+3. Write the result back: `STORE Z, R2` (Z $\leftarrow$ R2, destination first).
+4. Options A, B and C each use a memory operand in an `ADD` instruction, which a load-store architecture does not allow. Only option (D) uses `ADD` on registers only.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+`ADD Z, X, Y` has three memory operands in an arithmetic instruction. In a load-store architecture arithmetic instructions may use only registers.
+@@ option B | incorrect
+`LOAD R0, X; ADD Z, R0, Y` still uses memory operands (`Z` as destination and `Y` as source) in `ADD`. Both must be registers.
+@@ option C | incorrect
+`ADD R0, X, Y; STORE Z, R0` has memory source operands `X` and `Y` inside `ADD`; they should have been loaded into registers first.
+@@ option D | correct
+Two loads, one register-only add and one store: every memory access is by `LOAD` or `STORE` and the `ADD` uses registers only.
+@@ mistakes | Common mistakes
+- Assuming the CISC-style three-operand `ADD Z, X, Y` is allowed.
+@@ takeaways | GATE takeaway
+Load-store machine: `LOAD` operands, compute in registers, `STORE` the result. $Z = X + Y$ needs 4 instructions.
+
+=== 2026 | CS-1 | 3 | CS-1 | 16
+status: verified
+derived: B
+@@ concept | Concept: data hazards in a pipeline
+Instructions $I_1$ (earlier) and $I_2$ (later) can depend on the same register in three ways:
+
+| Name | Pattern | Meaning |
+|---|---|---|
+| **RAW** (read after write) | $I_1$ writes $R$, $I_2$ reads $R$ | true (flow) dependence: $I_2$ needs the value $I_1$ produces |
+| **WAR** (write after read) | $I_1$ reads $R$, $I_2$ writes $R$ | anti-dependence (name dependence) |
+| **WAW** (write after write) | $I_1$ writes $R$, $I_2$ writes $R$ | output dependence (name dependence) |
+
+(RAR, read after read, is **not** a dependence at all.)
+In the classic in-order five-stage pipeline, registers are read early (ID) and written late (WB), and instructions keep their order, so only **RAW** can deliver a stale value. WAR and WAW hazards need out-of-order execution or completion.
+@@ understanding | Understanding the question
+Which dependency between register operands of different instructions causes a data hazard in a (standard) pipelined processor?
+@@ solution | Step-by-step solution
+1. **RAR:** two reads of the same register never interfere. No hazard.
+2. **RAW:** a later instruction reads a register before an earlier instruction has written its result back. The reader would use the **old value**: a real data hazard, fixed by forwarding or stalling.
+
+```
+ADD R1, R2, R3     ; writes R1 in WB (cycle 5)
+SUB R4, R1, R5     ; reads R1 in ID (cycle 3): needs forwarding or 2 stall cycles
+```
+3. **WAR:** the later instruction's write happens in WB, after the earlier instruction has long since read its operands in ID, so the order is preserved automatically in an in-order pipeline.
+4. **WAW:** both write in WB, in program order, so the final value is correct.
+5. Hence the dependency that can cause a hazard in the standard pipeline is **read after write**.
+@@ final | Final answer
+**Option B - read-after-write.**
+@@ option A | incorrect
+Read-after-read is not a dependency: neither instruction changes the register, so the order of the reads does not matter and no hazard arises.
+@@ option B | correct
+RAW is the true dependence: the reader needs the value that the earlier instruction has not yet written back, so the pipeline must forward the result or stall.
+@@ option C | incorrect
+Write-after-read cannot produce a hazard in an in-order pipeline, because reads happen in the ID stage before any later instruction's write in WB. It becomes a problem only when instructions can be reordered (out-of-order execution), which is not the standard setting.
+@@ option D | incorrect
+Write-after-write keeps its order in an in-order pipeline that has a single write-back stage, so the later write is always the last. It matters only with out-of-order completion, for example with multi-cycle functional units of different latencies.
+@@ mistakes | Common mistakes
+- Naming all three dependences as hazards in the simple pipeline: only RAW causes a hazard there.
+@@ takeaways | GATE takeaway
+RAW = real hazard (solved by forwarding, stalls). WAR and WAW = name dependences, solved by register renaming when they matter at all (out-of-order machines).
+
+=== 2026 | CS-1 | 3 | CS-1 | 17
+status: verified
+derived: A
+@@ concept | Concept: coupled recurrences and the master theorem
+Solve the inner recurrence first, then substitute its solution as the "work" term $f(n)$ of the outer one. **Master theorem** for $T(n) = aT(n/b) + f(n)$ with critical exponent $c = \log_b a$:
+- $f(n) = O(n^{c-\epsilon})$ $\Rightarrow$ $T(n) = \Theta(n^c)$;
+- $f(n) = \Theta(n^c)$ $\Rightarrow$ $T(n) = \Theta(n^c \log n)$;
+- $f(n) = \Omega(n^{c+\epsilon})$ (+ regularity) $\Rightarrow$ $T(n) = \Theta(f(n))$.
+@@ understanding | Understanding the question
+$T_1(n) = 4T_1(n/2) + T_2(n)$ and $T_2(n) = 5T_2(n/4) + \Theta(\log_2 n)$. Find the asymptotic behaviour of $T_1$.
+@@ solution | Step-by-step solution
+1. **Solve $T_2$.** Here $a = 5$, $b = 4$, so $c_2 = \log_4 5 \approx 1.161$. The work term is $\Theta(\log n) = O(n^{c_2 - \epsilon})$ (any positive power of $n$ beats a logarithm). Case 1: $T_2(n) = \Theta(n^{\log_4 5})$.
+2. **Substitute into $T_1$.** $T_1(n) = 4T_1(n/2) + \Theta(n^{\log_4 5})$. For $T_1$: $a = 4$, $b = 2$, so the critical exponent is $c_1 = \log_2 4 = 2$.
+3. Compare $f(n) = \Theta(n^{1.161})$ with $n^{2}$: $1.161 < 2$, so $f(n) = O(n^{2-\epsilon})$ (take $\epsilon = 0.8$). Case 1 again: $T_1(n) = \Theta(n^2)$.
+
+| Recurrence | $a$ | $b$ | $n^{\log_b a}$ | work term | Result |
+|---|---|---|---|---|---|
+| $T_2$ | 5 | 4 | $n^{1.161}$ | $\log n$ | $\Theta(n^{\log_4 5})$ |
+| $T_1$ | 4 | 2 | $n^{2}$ | $n^{1.161}$ | $\Theta(n^2)$ |
+@@ final | Final answer
+**Option A - $\Theta(n^2)$.**
+@@ option A | correct
+The dominant term is the recursion tree's leaf cost $n^{\log_2 4} = n^2$; the extra work $T_2(n) = \Theta(n^{1.161})$ is polynomially smaller, so $T_1(n) = \Theta(n^2)$.
+@@ option B | incorrect
+$\Theta(n^2 \log n)$ would need the work term to be $\Theta(n^2)$ (case 2). But $T_2(n) = \Theta(n^{1.161})$ is smaller than $n^2$, so there is no extra logarithmic factor.
+@@ option C | incorrect
+$\Theta(n^{\log_4 5})$ is the solution of $T_2$, not $T_1$. It would apply only if $T_2$ dominated, i.e. if $\log_4 5 > 2$, but $1.161 < 2$.
+@@ option D | incorrect
+$\Theta(n^{\log_4 5}\log n)$ mixes the exponent of $T_2$ with a logarithm that no case of the master theorem produces here. Neither recurrence has a work term equal to its critical exponent.
+@@ mistakes | Common mistakes
+- Treating $T_2(n)$ as $\Theta(\log n)$ (the work term only) instead of solving the recurrence for $T_2$ first.
+@@ takeaways | GATE takeaway
+Solve nested recurrences from the inside out, then compare the substituted work term with $n^{\log_b a}$ of the outer one.
+
+=== 2026 | CS-1 | 3 | CS-1 | 18
+status: verified
+derived: D
+@@ concept | Concept: TCP connection management
+- **Connection establishment:** three-way handshake (SYN, SYN-ACK, ACK).
+- **Data transfer:** **full duplex**: both sides can send at the same time.
+- **Connection termination:** each direction is closed separately with a FIN and an ACK (four segments). **Either side** may send the first FIN, and both may do so simultaneously ("simultaneous close", through the CLOSING state).
+@@ understanding | Understanding the question
+Which statement about a TCP connection between a client and a server is true?
+@@ solution | Step-by-step solution
+1. **(A) Two-way handshake:** false. TCP uses the **three-way** handshake so that both sides agree on initial sequence numbers and confirm each other's reachability.
+2. **(B) Server cannot close first:** false. Closing is symmetric; the server may send FIN first (for example, HTTP/1.0 servers close after sending the response).
+3. **(C) Half-duplex:** false. TCP is **full duplex**; data flows in both directions simultaneously.
+4. **(D) Both can initiate closing at the same time:** true. If both send FIN before receiving the other's FIN, both go to FIN-WAIT-1 and then CLOSING and the connection closes cleanly (simultaneous close).
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+TCP establishes connections with a **three-way** handshake (SYN, SYN+ACK, ACK). A two-way exchange would not let the server confirm that the client has received its initial sequence number.
+@@ option B | incorrect
+Either endpoint may call close first. If the server closes first it sends the first FIN and the client acknowledges, so the claim that the server must wait for the client is false.
+@@ option C | incorrect
+TCP is full duplex: each connection carries two independent byte streams, one per direction. It is not half-duplex.
+@@ option D | correct
+Both endpoints may send FIN at the same time. Each moves to FIN-WAIT-1, then to CLOSING after receiving the peer's FIN, and the connection closes after the ACKs (simultaneous close).
+@@ mistakes | Common mistakes
+- Remembering the usual client-initiated close and assuming it is the only possible one.
+@@ takeaways | GATE takeaway
+TCP: 3-way open, full-duplex data, symmetric close (4-way, or 3-way if the FIN and ACK combine), simultaneous close allowed.
+
+=== 2026 | CS-1 | 3 | CS-1 | 19
+status: verified
+derived: A,C,D
+@@ concept | Concept: HTTP/1.1 persistent connections and pipelining
+HTTP/1.0 opened a new TCP connection for every object. **HTTP/1.1** made two key changes:
+- **Persistent connections** (the default): a TCP connection stays open after a response, so several requests to the **same server** can reuse it (even for different pages).
+- **Pipelining:** the client may send several requests **without waiting** for the previous responses (responses come back in order).
+A TCP connection links **exactly one pair of endpoints** (one client socket, one server socket), so objects from a *different* server need a different connection.
+@@ understanding | Understanding the question
+Select all true statements about a browser talking to a web server with HTTP/1.1.
+@@ solution | Step-by-step solution
+1. **(A)** Multiple objects of the same page from the same server can use one TCP connection (persistent connection). **True.**
+2. **(B)** Objects stored on **different servers** cannot share one TCP connection, since a TCP connection is between two specific endpoints. **False.**
+3. **(C)** Pipelining allows sending a new request before the previous object has been completely received. **True.**
+4. **(D)** Because the connection is persistent, further webpages from the same server can also be fetched over the same connection. **True.**
+@@ final | Final answer
+**Options A, C and D.**
+@@ option A | correct
+HTTP/1.1 keeps the TCP connection open by default, so several objects (images, scripts) of a page from the same server travel over one connection.
+@@ option B | incorrect
+A TCP connection joins a single client and a single server. If an object lives on another server, the browser has to open a separate TCP connection to that server.
+@@ option C | correct
+This is pipelining: the browser may issue the next request while earlier responses are still being transferred (responses arrive in request order).
+@@ option D | correct
+A persistent connection is not tied to one webpage: after finishing one page, further pages from the same server can reuse the same connection.
+@@ mistakes | Common mistakes
+- Thinking a persistent connection can serve other hosts (it cannot).
+@@ takeaways | GATE takeaway
+HTTP/1.1: persistent by default + optional pipelining, always per-server connections. Persistent connections save one RTT of TCP setup per object.
+@@ related | Related ideas
+HTTP/2 goes further with multiplexing over a single connection, but still one connection per server.
+
+=== 2026 | CS-1 | 3 | CS-1 | 20
+status: verified
+derived: B,D
+@@ concept | Concept: null space, rank and determinant
+For an $n \times n$ matrix $M$:
+- the **null space** is $\{x : Mx = 0\}$, a **subspace** (closed under scalar multiples and sums);
+- **rank-nullity:** $\operatorname{rank}(M) + \dim \operatorname{null}(M) = n$;
+- $\det M = 0$ **iff** the null space contains a non-zero vector (iff $M$ is singular).
+@@ understanding | Understanding the question
+$M$ is $n \times n$ ($n > 1$) and the vector $e_2 = (0, 1, 0, \dots, 0)$ lies in the null space of $M$. Which statements are **always** correct?
+@@ solution | Step-by-step solution
+1. $e_2 \neq 0$ and $Me_2 = 0$. So the null space contains a non-zero vector: $\dim \operatorname{null}(M) \ge 1$.
+2. **(B) $\det M = 0$:** a matrix with a non-trivial null space is singular. Always true ✔.
+3. **(A) $\det M = 1$:** contradicts (B). False.
+4. **(C) $\operatorname{rank}(M) = 1$:** rank-nullity gives $\operatorname{rank}(M) \le n - 1$, but it could be 0, 1, $\dots$, $n - 1$. For $n = 3$ with $M$ = diag(1, 0, 1), the rank is 2. So not always. False.
+5. **(D) at least two non-zero vectors in the null space:** the null space is a subspace, so it contains $e_2$, $2e_2$, $3e_2$, $\dots$ (infinitely many non-zero vectors). True ✔.
+
+Counter-example check for (C): $M = \begin{pmatrix}1&0&0\\0&0&0\\0&0&1\end{pmatrix}$ has $Me_2 = 0$ and rank 2.
+@@ final | Final answer
+**Options B and D.**
+@@ option A | incorrect
+A matrix with a non-zero null vector is singular, so its determinant is $0$, not $1$. The determinant is $1$ only for some invertible matrices.
+@@ option B | correct
+$Me_2 = 0$ with $e_2 \ne 0$ means $M$ is not invertible, hence $\det M = 0$.
+@@ option C | incorrect
+The rank can be anything from 0 to $n-1$. The matrix $\operatorname{diag}(1, 0, 1)$ has $e_2$ in its null space and rank 2, so "rank $= 1$" is not always true.
+@@ option D | correct
+Since the null space is a subspace, all scalar multiples $c\,e_2$ ($c \ne 0$) are non-zero null vectors, giving infinitely many, in particular at least two.
+@@ mistakes | Common mistakes
+- Reading "belongs to the null space" as "the null space is spanned by this vector alone" (that would only follow if the nullity were exactly 1).
+@@ takeaways | GATE takeaway
+A non-zero vector in the null space $\Rightarrow$ singular, $\det = 0$, nullity $\ge 1$, and infinitely many null vectors over $\mathbb{R}$.

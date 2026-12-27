@@ -1,0 +1,380 @@
+# GATE 2026, paper CS-2 (session 4) - Computer Science Q11-20.
+
+=== 2026 | CS-2 | 4 | CS-2 | 11
+status: verified
+derived: A
+@@ concept | Concept: translating English into first-order logic
+Two habits make these translations safe:
+1. **Quantifier choice**: "there is a person who ..." is $\exists$; "everyone ..." is $\forall$.
+2. **Restricting with implication**: a $\forall x$ statement about *other* people must be written $\forall x\,(x \ne y \rightarrow \dots)$. Never use $\wedge$ after a $\forall$ here (it would force the claim on $x = y$ too), and never use $\rightarrow$ after an $\exists$ in a way that lets the antecedent be false trivially.
+@@ theory | Reading the predicate and the statement
+$M(x, y)$ means "$x$ knows $y$". The statement has three parts about one special person, call it $y$:
+- $y$ is **known by everyone else**: for all $x \ne y$, $M(x, y)$;
+- $y$ **does not know anyone else**: for all $x \ne y$, $\lnot M(y, x)$;
+- such a $y$ **exists**.
+@@ understanding | Understanding the question
+We must choose the formula whose meaning is exactly: *there exists $y$ such that every other person $x$ knows $y$ and $y$ does not know $x$.*
+@@ solution | Step-by-step solution
+1. Start with the outer quantifier: one special person $y$ exists, so $(\exists y)$.
+2. For this $y$, every other person $x$ is involved: $(\forall x)\,(x \ne y \rightarrow \dots)$.
+3. The condition for each other person $x$ is a conjunction of the two facts: $M(x, y)$ (x knows y) $\wedge$ $\lnot M(y, x)$ (y does not know x).
+4. Putting it together:
+$$(\exists y)(\forall x)\big((x \ne y) \rightarrow (M(x, y) \wedge \lnot M(y, x))\big).$$
+5. This is option (A). Check the other three by their *meaning* (below): they either say something much weaker (trivially true by taking $x = y$) or something contradictory.
+
+Quick sanity test on a model: people $\{1, 2, 3\}$ where $2$ and $3$ know $1$ and $1$ knows nobody. Then $y = 1$ satisfies (A). In this model (D) is false (it would need $1$ to know $2$ as well).
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+$\exists y \forall x\,(x \ne y \rightarrow (M(x,y) \wedge \lnot M(y,x)))$ says: there is a $y$ such that for every other $x$, $x$ knows $y$ and $y$ does not know $x$. That is exactly "someone who knows no one else but is known by everyone else".
+@@ option B | incorrect
+$\forall y \exists x\,(\dots)$ has the quantifiers swapped. It claims that **every** person $y$ has some $x$ that satisfies the implication, and the implication is trivially true by choosing $x = y$ (the antecedent $x \ne y$ is false). So (B) is satisfied by every model and says nothing about a special person.
+@@ option C | incorrect
+$\exists y \exists x\,(x \ne y \rightarrow \dots)$ is true as soon as the domain is non-empty: choose $x = y$ and the implication holds vacuously. It does not force anyone to know the special person or not to know anyone.
+@@ option D | incorrect
+$\forall y \forall x\,(x \ne y \rightarrow (M(x,y) \wedge \lnot M(y,x)))$ requires *every pair* to satisfy "x knows y and y does not know x". Swapping $x$ and $y$ gives "y knows x" and "y does not know x" simultaneously, a contradiction. It is unsatisfiable whenever there are at least two people.
+@@ mistakes | Common mistakes
+- Using $\wedge$ with $\forall$, or $\rightarrow$ with $\exists$, in the wrong way. The safe patterns are $\forall x (P \rightarrow Q)$ and $\exists x (P \wedge Q)$.
+- Writing the quantifiers in the wrong order: $\exists y\forall x$ is not the same as $\forall x \exists y$.
+@@ takeaways | GATE takeaway
+"There is a $y$ such that for all others ..." is $\exists y \forall x\,(x \ne y \rightarrow \dots)$. Always test a formula by choosing $x = y$ to detect vacuous truth.
+@@ related | Related ideas
+Celebrity problem (find the person known by all who knows nobody) is the algorithmic version of this statement and can be solved in $O(n)$ questions.
+
+=== 2026 | CS-2 | 4 | CS-2 | 12
+status: verified
+derived: A
+@@ concept | Concept: depth-first traversals of a binary tree
+A traversal differs only in **when the node itself is visited** relative to its two subtrees (the left subtree is always visited before the right):
+
+| Traversal | Order | Mnemonic |
+|---|---|---|
+| Preorder | node, left, right | node **pre**-fixed (first) |
+| Inorder | left, node, right | node **in** the middle |
+| Postorder | left, right, node | node **post** (last) |
+@@ understanding | Understanding the question
+Set T lists the three traversals (Inorder, Preorder, Postorder) and set S lists three visiting orders L, M, N. We must pair each traversal with its order.
+@@ solution | Step-by-step solution
+1. Identify each order in S:
+   - **L**: left subtree, node, right subtree $\Rightarrow$ the node is in the middle $\Rightarrow$ **Inorder**.
+   - **M**: node, left subtree, right subtree $\Rightarrow$ the node comes first $\Rightarrow$ **Preorder**.
+   - **N**: left subtree, right subtree, node $\Rightarrow$ the node comes last $\Rightarrow$ **Postorder**.
+2. So the match is I $\rightarrow$ L, II $\rightarrow$ M, III $\rightarrow$ N.
+
+Example for the tree with root 2, left child 1, right child 3: inorder $1, 2, 3$; preorder $2, 1, 3$; postorder $1, 3, 2$.
+@@ final | Final answer
+**Option A:** I - L, II - M, III - N.
+@@ option A | correct
+Inorder visits the node between the subtrees (L), preorder visits the node before them (M), and postorder visits it after them (N). This is exactly the standard definition.
+@@ option B | incorrect
+It pairs Inorder with M (node first) and Preorder with L (node in the middle). These two are swapped relative to the definitions, so I - M and II - L are wrong.
+@@ option C | incorrect
+It pairs Inorder with N and Postorder with L, again exchanging the positions of the node. Inorder visits the left subtree first and the node second, so it cannot be N (where the node is last).
+@@ option D | incorrect
+It pairs Preorder with N (node last) and Postorder with M (node first). Pre- and postorder are exchanged, and Inorder-L is the only correct pair here.
+@@ mistakes | Common mistakes
+- Mixing up preorder and postorder because both visit the left subtree before the right one.
+@@ takeaways | GATE takeaway
+The prefix tells the position of the node: **pre** = before the subtrees, **in** = between, **post** = after. The left subtree is always traversed before the right.
+@@ related | Related ideas
+Preorder and postorder use a stack (or recursion); level-order uses a queue. Inorder traversal of a BST gives sorted order.
+
+=== 2026 | CS-2 | 4 | CS-2 | 13
+status: verified
+derived: D
+@@ concept | Concept: deciding versus recognizing
+For a language $L \subseteq \{0,1\}^*$:
+- A TM **recognizes** (semi-decides) $L$ if it accepts exactly the strings in $L$. On strings not in $L$ it may reject **or loop forever**.
+- A TM **decides** $L$ if it halts on every input, accepting every string in $L$ and rejecting every string not in $L$.
+
+A language is **decidable (recursive)** iff some TM decides it, and recognizable (recursively enumerable) iff some TM recognizes it.
+@@ understanding | Understanding the question
+Which of the statements is equivalent to "the Turing machine $M$ decides $L$"? Equivalent means: true exactly when $M$ decides $L$.
+@@ solution | Step-by-step solution
+1. Write the definition as two requirements: (a) $M$ accepts every $w \in L$; (b) $M$ **rejects** (halts in a rejecting state) every $w \notin L$. Condition (b) forces $M$ to halt on all inputs.
+2. Test the options:
+
+| Option | What it says | Why not equivalent |
+|---|---|---|
+| A | halts on all inputs | does not say which strings are accepted: $M$ might halt on everything but accept the wrong set |
+| B | accepts every string of $L$ | only recognition; $M$ may loop on strings outside $L$ |
+| C | rejects every string of $\Sigma^* - L$ | says nothing about strings in $L$ (M might loop or reject them) |
+| D | accepts all of $L$ **and** rejects all of $\Sigma^* - L$ | exactly the definition |
+
+3. Only (D) states both requirements and therefore is equivalent.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+Halting on all inputs is necessary for deciding but not sufficient. A machine that halts on every string but accepts a different set than $L$ halts yet does not decide $L$.
+@@ option B | incorrect
+Accepting all strings of $L$ only gives a **recognizer**. Such a machine could accept every string of $L$ and loop forever on strings outside $L$ (for instance, a machine for the halting problem's language), so it need not decide $L$.
+@@ option C | incorrect
+Rejecting all strings outside $L$ is a condition on the complement only. The machine could loop or reject strings that are in $L$, in which case it does not decide $L$.
+@@ option D | correct
+This is the textbook definition of a decider: accept each member of $L$ and reject each non-member. Together these imply that $M$ always halts.
+@@ mistakes | Common mistakes
+- Choosing (A) because "decidable means halts". Halting is part of it but acceptance must also match $L$.
+@@ takeaways | GATE takeaway
+**Decide** = always halt, with the correct accept/reject answer. **Recognize** = accept exactly $L$, no promise on non-members. $L$ is decidable iff both $L$ and $\overline{L}$ are recognizable.
+@@ related | Related ideas
+Halting problem: recognizable but not decidable. Its complement is not even recognizable.
+
+=== 2026 | CS-2 | 4 | CS-2 | 14
+status: verified
+derived: B
+@@ concept | Concept: recognising the normal density
+The **normal (Gaussian) distribution** with mean $\mu$ and variance $\sigma^2$ has density
+$$f(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right), \quad x \in (-\infty, \infty).$$
+Other standard densities: exponential $\lambda e^{-\lambda x}$ on $x \ge 0$; uniform constant on an interval; Poisson is a *discrete* distribution (a probability mass function, not a density).
+@@ understanding | Understanding the question
+Given $f(x) = \dfrac{1}{3\sqrt{2\pi}} e^{-x^2/18}$ for all real $x$, identify which standard distribution $X$ follows.
+@@ solution | Step-by-step solution
+1. Compare with the normal form: the exponent is $-\dfrac{x^2}{18}$, so $\mu = 0$ and $2\sigma^2 = 18$, giving $\sigma^2 = 9$ and $\sigma = 3$.
+2. The normalising constant should then be $\dfrac{1}{\sigma\sqrt{2\pi}} = \dfrac{1}{3\sqrt{2\pi}}$, which matches the given $f$ exactly.
+3. Therefore $X \sim N(0, 9)$: a normal random variable with mean 0 and standard deviation 3.
+4. Why the others fail: the density is defined on the whole real line and is bell shaped and symmetric, so it is neither exponential (only $x \ge 0$), nor uniform (not constant), nor Poisson (discrete).
+@@ final | Final answer
+**Option B - $X$ is a normal random variable** ($\mu = 0$, $\sigma = 3$).
+@@ option A | incorrect
+An exponential density is $\lambda e^{-\lambda x}$ for $x \ge 0$ and is zero for negative $x$. Here $f$ is positive for every real $x$ and contains $x^2$ in the exponent, so it is not exponential.
+@@ option B | correct
+The density matches $N(\mu = 0, \sigma^2 = 9)$ term by term, including the constant $1/(3\sqrt{2\pi})$.
+@@ option C | incorrect
+Poisson is a discrete distribution on $0, 1, 2, \dots$ with a probability mass function. The given function is a continuous density over all real numbers, so $X$ cannot be Poisson.
+@@ option D | incorrect
+A uniform density is constant on a finite interval. This $f(x)$ varies with $x$ (largest at $0$, decaying on both sides), so it is not uniform.
+@@ mistakes | Common mistakes
+- Misreading $x^2/18$ as giving $\sigma = 18$ (it is $2\sigma^2 = 18$).
+@@ takeaways | GATE takeaway
+Compare the exponent with $x^2/(2\sigma^2)$. Whenever $e^{-x^2/c}$ appears, the distribution is normal with variance $c/2$.
+@@ related | Related ideas
+68-95-99.7 rule: for $N(0, 3^2)$, about 68% of the probability lies in $(-3, 3)$.
+
+=== 2026 | CS-2 | 4 | CS-2 | 15
+status: verified
+derived: C
+@@ concept | Concept: three-schema architecture of a DBMS
+A DBMS separates a database description into three levels so that changes at one level do not disturb the others (**data independence**):
+
+| Level | Schema | What it describes |
+|---|---|---|
+| Top | **External (view) schema** | how each user group sees the data: **views** |
+| Middle | **Logical (conceptual) schema** | the whole database as **relations** (tables, attributes, keys) |
+| Bottom | **Physical (internal) schema** | how data is stored: **file organization, indexes** |
+@@ understanding | Understanding the question
+Match three schema names (I, II, III) with their descriptions (L: views, M: file organization and indexes, N: relations).
+@@ solution | Step-by-step solution
+1. Logical schema $\to$ describes tables/relations $\Rightarrow$ I - N.
+2. Physical schema $\to$ describes storage structures such as heap files, B+ trees, hash indexes $\Rightarrow$ II - M.
+3. External schema $\to$ describes user views $\Rightarrow$ III - L.
+4. The set of matches {I-N, II-M, III-L} is option (C).
+@@ final | Final answer
+**Option C:** I - N, II - M, III - L.
+@@ option A | incorrect
+It matches Logical with Views and External with Relations. Views belong to the external level, and relations belong to the logical level, so both of those pairs are swapped.
+@@ option B | incorrect
+It pairs Logical with file organization/indexes, which are physical details, and Physical with Views. Every pair in this option is wrong: Logical is not about storage, Physical is not about views, and External is about views, not relations.
+@@ option C | correct
+Logical = relations, Physical = file organization and indexes, External = views. All three matches are right.
+@@ option D | incorrect
+It pairs Logical with Relations (correct) but then maps Physical to Views and External to file organization, which is backwards: views are user-level and storage is physical-level.
+@@ mistakes | Common mistakes
+- Confusing "conceptual schema" (relations) with "external schema" (views).
+@@ takeaways | GATE takeaway
+Remember the order top to bottom: **views (external) - relations (logical) - files and indexes (physical)**. Physical data independence = logical schema unaffected by physical changes; logical data independence = external views unaffected by logical changes.
+
+=== 2026 | CS-2 | 4 | CS-2 | 16
+status: verified
+derived: B
+@@ concept | Concept: laws of Boolean algebra
+In a Boolean algebra with operations $+$ (OR), $\cdot$ (AND) and $'$ (NOT) the basic laws include:
+
+| Law | OR form | AND form |
+|---|---|---|
+| Commutative | $a + b = b + a$ | $a \cdot b = b \cdot a$ |
+| Complement | $a + a' = 1$ | $a \cdot a' = 0$ |
+| Identity | $a + 0 = a$ | $a \cdot 1 = a$ |
+| Annihilation | $a + 1 = 1$ | $a \cdot 0 = 0$ |
+
+The OR-form and AND-form of each law are **duals**: swap $+ \leftrightarrow \cdot$ and $0 \leftrightarrow 1$.
+@@ understanding | Understanding the question
+Four equations are given; three are laws of Boolean algebra and one is false. We must find the one that is **not** a property.
+@@ solution | Step-by-step solution
+1. (A) $a + b = b + a$: commutativity of OR $\Rightarrow$ valid.
+2. (C) $a + a' = 1$: complement law for OR $\Rightarrow$ valid.
+3. (D) $a \cdot b = b \cdot a$: commutativity of AND $\Rightarrow$ valid.
+4. (B) $a \cdot a' = 1$: the complement law for AND is $a \cdot a' = \mathbf{0}$. Check with truth table:
+
+| $a$ | $a'$ | $a \cdot a'$ |
+|---|---|---|
+| 0 | 1 | 0 |
+| 1 | 0 | 0 |
+
+   The product is always 0, never 1, so (B) is false.
+@@ final | Final answer
+**Option B** is not a property of Boolean algebra.
+@@ option A | incorrect
+$a + b = b + a$ is the commutative law of OR: the truth table of OR is symmetric in its inputs. It is a valid property, so it is not the answer.
+@@ option B | correct
+$a \cdot a' = 1$ is false: a variable and its complement can never both be 1, so $a \cdot a' = 0$ for every value of $a$. It is the dual of $a + a' = 1$, with $1$ replaced by $0$.
+@@ option C | incorrect
+$a + a' = 1$ is the complement law of OR: exactly one of $a$ and $a'$ is 1, so their OR is always 1. It is a valid property.
+@@ option D | incorrect
+$a \cdot b = b \cdot a$ is the commutative law of AND, true since AND is symmetric. It is a valid property.
+@@ mistakes | Common mistakes
+- Applying duality incorrectly: when taking the dual of $a + a' = 1$ you must also change $1$ to $0$.
+@@ takeaways | GATE takeaway
+$a + a' = 1$ and $a \cdot a' = 0$. A quick check: substitute $a = 0$ and $a = 1$ into any proposed identity.
+
+=== 2026 | CS-2 | 4 | CS-2 | 17
+status: verified
+derived: C
+@@ concept | Concept: memory layout of a C program
+A running C program has several regions:
+
+| Region | Holds | Lifetime |
+|---|---|---|
+| **Code (text)** | machine instructions | whole run |
+| **Data / BSS** | global and `static` variables | whole run |
+| **Heap** | memory obtained with `malloc`, `calloc`, `realloc` | until `free` |
+| **Stack** | local (automatic) variables, function arguments, return addresses, saved registers | until the function returns |
+@@ understanding | Understanding the question
+Which of the four items lives in the **heap**?
+@@ solution | Step-by-step solution
+1. (A) A `static` variable declared inside a function has static storage duration, so it lives in the **data/BSS segment**, not on the heap.
+2. (B) An array declared inside a function (e.g. `int a[10];`) is an automatic variable, allocated on the **stack** frame of that function.
+3. (C) An array obtained by `malloc` is allocated by the run-time allocator from the **heap**. The pointer variable itself may be on the stack, but the array's memory is on the heap.
+4. (D) The return address is pushed on the **stack** at a call and popped at return.
+
+```
+high addresses   | stack   (locals, return addresses)   | grows down
+                 |   ...                                 |
+                 | heap    (malloc)                      | grows up
+                 | data / bss (globals, statics)         |
+low addresses    | code (text)                           |
+```
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+A function-local `static` variable keeps its value across calls, so it cannot live in a stack frame; it is stored in the initialised data (or BSS) segment together with global variables.
+@@ option B | incorrect
+`int a[10];` inside a function is an automatic variable. Its storage is part of the stack frame and disappears when the function returns. Only `malloc`-style allocation uses the heap.
+@@ option C | correct
+`malloc()` requests memory from the heap at run time and it remains valid until `free()`. So a dynamically allocated array of integers lives in the heap.
+@@ option D | incorrect
+The return address is saved on the call stack when a function is called and used when it returns. It is control information of the stack frame, never stored in the heap.
+@@ mistakes | Common mistakes
+- Saying that a pointer to heap memory is in the heap: the pointer is a normal variable (stack), the *pointed-to* block is on the heap.
+@@ takeaways | GATE takeaway
+Local = stack; global/static = data; `malloc` = heap; instructions = code. Stack grows automatically with calls; heap needs explicit `free`.
+
+=== 2026 | CS-2 | 4 | CS-2 | 18
+status: verified
+derived: C
+@@ concept | Concept: vectored, non-vectored and daisy-chain interrupts
+- **Vectored interrupt:** the interrupting device supplies (or the hardware generates) the address/vector of its ISR, so the CPU jumps straight to the right routine.
+- **Non-vectored interrupt:** all devices share one fixed ISR entry point; the ISR must first **find out which device interrupted** (usually by polling status registers) and then dispatch, so the start of the *device-specific* service takes longer.
+- **Daisy chain:** devices are wired in series on the interrupt-acknowledge line. This is a **hardware priority mechanism**: the acknowledge signal travels along the chain, and the first requesting device blocks it and supplies its vector. The CPU does **not** poll devices individually.
+@@ understanding | Understanding the question
+Decide the truth of two statements, S1 about non-vectored versus vectored interrupts and S2 about daisy chain, then choose the matching combination.
+@@ solution | Step-by-step solution
+1. **S1:** in a non-vectored scheme the ISR must identify the source before servicing, which adds time compared with a vectored scheme where the vector goes directly to the right routine. So S1 is **true**.
+2. **S2:** in daisy chaining, the CPU sends an interrupt-acknowledge signal that passes device to device in hardware; the first device that requested the interrupt responds with its vector. The CPU is **not** polling all devices one by one (that is the *software polling* method). So S2 is **false**.
+3. Truth table of the options:
+
+| Option | S1 | S2 | Correct pair? |
+|---|---|---|---|
+| A | T | T | no (S2 is false) |
+| B | F | F | no (S1 is true) |
+| C | T | F | yes |
+| D | F | T | no |
+@@ final | Final answer
+**Option C - S1 is true and S2 is false.**
+@@ option A | incorrect
+It claims S2 is true, but daisy chain is a hardware priority chain; the CPU does not poll each device. Polling is a different (software) method.
+@@ option B | incorrect
+It claims S1 is false. In reality a non-vectored scheme needs extra work (polling) to find the source before the right ISR runs, so it is slower to start the device-specific ISR than a vectored scheme.
+@@ option C | correct
+S1 is true (identification by polling adds delay) and S2 is false (daisy chain uses an acknowledge signal that propagates through the devices, not CPU polling).
+@@ option D | incorrect
+Both truth values are reversed: S1 is actually true and S2 is actually false, so this combination is the exact opposite of the facts.
+@@ mistakes | Common mistakes
+- Confusing "daisy chain" (hardware priority resolution) with "polling" (software priority resolution).
+@@ takeaways | GATE takeaway
+Vectored = fast, device gives vector. Non-vectored = single ISR + identification step. Daisy chain = hardware priority, device nearest the CPU has the highest priority.
+
+=== 2026 | CS-2 | 4 | CS-2 | 19
+status: verified
+derived: A
+@@ concept | Concept: scope and redeclaration in C
+In C, a name may be declared only **once per scope**. A declaration in an **inner block** (a different scope) legally **shadows** an outer declaration of the same name. Declaring the same identifier twice in the *same* block is a compile-time error, even if the types differ.
+@@ understanding | Understanding the question
+Three programs declare `a` more than once: P1 has a global `a` and a local `a` inside `main`; P2 declares `int a` twice inside `main`; P3 declares `int a` and `float a` inside `main`. Which compile?
+@@ solution | Step-by-step solution
+1. **P1:** `int a = 5;` is at **file scope** (global). `int a = 7;` is inside `main`, a **block scope**. They are in different scopes, so the inner `a` shadows the global one. Legal: compiles.
+2. **P2:** both `int a = 5;` and `int a = 7;` are in the same block (the body of `main`). The compiler reports *redeclaration of 'a'* (an error).
+3. **P3:** `int a = 5;` and `float a = 7;` are again in the same block. Having different types does not help: C has no overloading, so this is also a redeclaration error.
+4. Therefore **only P1** compiles.
+
+| Program | Scopes of the two declarations | Compiles? |
+|---|---|---|
+| P1 | file scope and block scope | yes |
+| P2 | same block | no |
+| P3 | same block | no |
+@@ final | Final answer
+**Option A - only P1 compiles.**
+@@ option A | correct
+P1 shadows a global with a local variable of the same name in a nested scope, which C permits. P2 and P3 both redeclare `a` in the same scope and fail.
+@@ option B | incorrect
+P2 declares `int a` twice in the body of `main`. A second declaration of the same name in the same block is an error, so P2 cannot compile.
+@@ option C | incorrect
+P3 declares `a` twice in the same block, once as `int` and once as `float`. C has no function or variable overloading, so the type difference does not make it legal; it fails to compile.
+@@ option D | incorrect
+Only P1 is legal. Since P2 and P3 each contain a redeclaration in the same scope, "all three compile" is false.
+@@ mistakes | Common mistakes
+- Believing that a different type allows the same name in the same scope (that is C++ overloading for functions only, and even there it does not apply to variables).
+- Treating the global/local pair as a redeclaration error.
+@@ takeaways | GATE takeaway
+Same scope + same name = error. Nested scope + same name = shadowing (allowed). Types do not matter for variable names.
+@@ related | Related ideas
+Inside `main` of P1 the name `a` refers to the local variable (7); the global `a = 5` is hidden there. C has no `::a` operator (that is C++), so shadowing is the reason such code is usually discouraged.
+
+=== 2026 | CS-2 | 4 | CS-2 | 20
+status: verified
+derived: A
+@@ concept | Concept: conflicting operations in concurrency control
+Two operations **conflict** when they:
+1. belong to **different** transactions,
+2. access the **same** data item, and
+3. **at least one of them is a write**.
+
+Conflicting pairs are read-write (RW), write-read (WR) and write-write (WW). The order of conflicting operations matters for serializability; the order of two reads does not.
+@@ understanding | Understanding the question
+Two transactions T1, T2 run concurrently and access the same object $A$. Which situation guarantees that they do **not** conflict on $A$?
+@@ solution | Step-by-step solution
+1. Test each option against the definition of a conflict:
+
+| Option | T1 on A | T2 on A | Contains a write? | Conflict? |
+|---|---|---|---|---|
+| A | read | read | no | **no conflict** |
+| B | read | write | yes | conflict (RW) |
+| C | write | read | yes | conflict (WR) |
+| D | write | write | yes | conflict (WW) |
+
+2. Only when **both transactions only read** $A$ is there no write, so the order of their operations does not matter and they do not conflict.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Two reads of the same item commute: either order returns the same values and leaves $A$ unchanged. With no write involved there is no conflict.
+@@ option B | incorrect
+T1 reads and T2 writes $A$: a read-write conflict. Reading before or after the write returns different values (a non-repeatable read can result), so the order matters.
+@@ option C | incorrect
+T1 writes and T2 reads $A$: a write-read conflict. T2 may read the new value or the old one depending on order (and a read before commit is a dirty read), so these operations conflict.
+@@ option D | incorrect
+Both transactions write $A$: a write-write conflict. The final value depends on which write happens last, and a lost update can occur.
+@@ mistakes | Common mistakes
+- Forgetting that a read-write pair conflicts even though neither writes after the other.
+@@ takeaways | GATE takeaway
+Conflict = same item + different transactions + at least one write. Only read-read is safe. This definition is the basis of the **precedence graph** test for conflict serializability.
+@@ related | Related ideas
+Shared (read) locks are compatible with each other; exclusive (write) locks are compatible with nothing. This mirrors the conflict table exactly.

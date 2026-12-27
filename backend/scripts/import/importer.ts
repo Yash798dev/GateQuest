@@ -3,6 +3,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import prisma from '../../src/config/database';
 import { getAdapter, generateHash, getDepartmentName, getPaperName, NormalizedQuestion } from './schema-adapters';
+import { parseDatasetText } from './load-dataset';
 import { validateFile, validateNormalized, validateQuestionType, validateAnswers } from './validator';
 
 interface ImportResult {
@@ -240,8 +241,8 @@ async function importFile(filePath: string, options: any): Promise<void> {
 
   // Step 1: Validate file
   const content = await fs.promises.readFile(filePath, 'utf-8');
-  const json = JSON.parse(content);
-  
+  const json = parseDatasetText(content);
+
   const fileValidation = validateFile(json);
   if (!fileValidation.valid) {
     console.error(`File validation failed: ${fileValidation.error}`);
@@ -291,7 +292,7 @@ async function main(): Promise<void> {
   if (options.all) {
     const dataDir = path.join(process.cwd(), '..', 'Data');
     const files = (await fs.promises.readdir(dataDir))
-      .filter((f: string) => f.endsWith('.json'))
+      .filter((f: string) => f.endsWith('.json') || /_dataset_enriched\.txt$/.test(f))
       .map((f: string) => path.join(dataDir, f));
 
     for (const file of files) {
