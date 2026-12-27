@@ -1,11 +1,16 @@
-import { Request, Response } from 'express';
+import { Response } from 'express';
 import prisma from '../config/database';
+import { AuthRequest } from '../middleware/auth';
+import { departmentOf, inDepartment } from '../services/department';
 
 // Returns the full content hierarchy: year -> department -> paper -> session,
 // plus subject/topic question counts for browsing and coverage displays.
-export const getCatalog = async (_req: Request, res: Response) => {
+export const getCatalog = async (req: AuthRequest, res: Response) => {
   try {
+    const department = departmentOf(req);
+    const scope = inDepartment(department);
     const exams = await prisma.exam.findMany({
+      where: { departmentCode: department },
       orderBy: [{ year: 'desc' }, { departmentCode: 'asc' }],
       include: {
         papers: {
@@ -24,18 +29,24 @@ export const getCatalog = async (_req: Request, res: Response) => {
     const [subjectCounts, topicCounts] = await Promise.all([
       prisma.question.groupBy({
         by: ['subjectId'],
+        where: scope,
         _count: { _all: true }
       }),
       prisma.question.groupBy({
         by: ['topicId'],
+        where: scope,
         _count: { _all: true }
       })
     ]);
 
+    // Subject and topic rows can be shared (General Aptitude, Engineering Mathematics); list only the
+    // ones this department has questions in.
     const subjects = await prisma.subject.findMany({
+      where: { questions: { some: scope } },
       select: { id: true, subjectCode: true, subjectName: true }
     });
     const topics = await prisma.topic.findMany({
+      where: { questions: { some: scope } },
       select: { id: true, topicCode: true, topicName: true, subjectId: true }
     });
 

@@ -1,0 +1,114 @@
+#Q 36 | Engineering Mathematics | Complex Analysis | Medium | 21
+Consider the integral $\oint_C\frac{\sin(x)}{x^2(x^2+4)}dx$, where C is a counter-clockwise oriented circle defined as $|x-i|=2$. The value of the integral is
+(A) $-\frac{\pi}{8}\sin(2i)$
+(B) $\frac{\pi}{8}\sin(2i)$
+(C) $-\frac{\pi}{4}\sin(2i)$
+(D) $\frac{\pi}{4}\sin(2i)$
+#Q 37 | Engineering Mathematics | Probability and Statistics | Medium | 21
+A box contains the following three coins. I. A fair coin with head on one face and tail on the other face. II. A coin with heads on both the faces. III. A coin with tails on both the faces.
+A coin is picked randomly from the box and tossed. Out of the two remaining coins in the box, one coin is then picked randomly and tossed. If the first toss results in a head, the probability of getting a head in the second toss is
+(A) $\frac25$
+(B) $\frac13$
+(C) $\frac12$
+(D) $\frac23$
+#Q 38 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 22
+The switch in the circuit in the figure is in position P for a long time and then moved to position Q at time t = 0. The value of $\frac{dv(t)}{dt}$ at $t=0^+$ is
+(A) 0 V/s
+(B) 3 V/s
+(C) −3 V/s
+(D) −5 V/s
+#FIG 22 0.24 0.184 0.84 0.338 | 20 V source circuit with switch between P and Q, 5 kOhm, 1 mF capacitor and a 10 kOhm with 0.1 mH branch
+#Q 39 | Networks, Signals and Systems | Circuit Analysis | Medium | 23
+Consider the two-port network shown in the figure. The admittance parameters, in siemens, are
+(A) $y_{11}=2,\ y_{12}=-4,\ y_{21}=-4,\ y_{22}=2$
+(B) $y_{11}=1,\ y_{12}=-2,\ y_{21}=-1,\ y_{22}=3$
+(C) $y_{11}=2,\ y_{12}=-4,\ y_{21}=-1,\ y_{22}=2$
+(D) $y_{11}=2,\ y_{12}=-4,\ y_{21}=-4,\ y_{22}=3$
+#FIG 23 0.24 0.153 0.84 0.316 | Two-port with 1 Ohm shunt resistors at both ports, a 1 Ohm series resistor and a dependent current source 3V2 at port 1
+#Q 40 | Electronic Devices | MOS Capacitor and MOSFET | Hard | 23
+For an n-channel silicon MOSFET with 10 nm gate oxide thickness, the substrate sensitivity $(\partial V_T/\partial|V_{BS}|)$ is found to be 50 mV/V at a substrate voltage $|V_{BS}|=2$ V, where $V_T$ is the threshold voltage of the MOSFET. Assume that $|V_{BS}|\gg2\Phi_B$, where $q\Phi_B$ is the separation between the Fermi energy level $E_F$ and the intrinsic level $E_i$ in the bulk. Parameters given are: $q=1.6\times10^{-19}$ C, $\varepsilon_0=8.85\times10^{-12}$ F/m, $\varepsilon_{Si}=12$, $\varepsilon_{ox}=4$. The doping concentration of the substrate is
+(A) $7.37\times10^{15}$ cm$^{-3}$
+(B) $4.37\times10^{15}$ cm$^{-3}$
+(C) $2.37\times10^{15}$ cm$^{-3}$
+(D) $9.37\times10^{15}$ cm$^{-3}$
+#Q 41 | Digital Circuits | Combinational Circuits | Medium | 24
+The propagation delays of the XOR gate, AND gate and multiplexer (MUX) in the circuit shown in the figure are 4 ns, 2 ns and 1 ns, respectively. If all the inputs P, Q, R, S and T are applied simultaneously and held constant, the maximum propagation delay of the circuit is
+(A) 3 ns
+(B) 5 ns
+(C) 6 ns
+(D) 7 ns
+#FIG 24 0.24 0.186 0.84 0.360 | AND, XOR and AND gates feeding a first multiplexer, another AND gate and a second multiplexer, both selected by T
+#Q 42 | Digital Circuits | Computer Organization | Easy | 25
+The content of the registers are R1 = 25H, R2 = 30H and R3 = 40H. The following machine instructions are executed: PUSH{R1}, PUSH{R2}, PUSH{R3}, POP{R1}, POP{R2}, POP{R3}. After execution, the content of registers R1, R2, R3 are
+(A) R1 = 40H, R2 = 30H, R3 = 25H
+(B) R1 = 25H, R2 = 30H, R3 = 40H
+(C) R1 = 30H, R2 = 40H, R3 = 25H
+(D) R1 = 40H, R2 = 25H, R3 = 30H
+#Q 43 | Control Systems | State Variable Analysis | Medium | 26
+The electrical system shown in the figure converts input source current $i_s(t)$ to output voltage $v_o(t)$. Current $i_L(t)$ in the inductor and voltage $v_C(t)$ across the capacitor are taken as the state variables, both assumed to be initially equal to zero. The system is
+(A) completely state controllable as well as completely observable
+(B) completely state controllable but not observable
+(C) completely observable but not state controllable
+(D) neither state controllable nor observable
+#FIG 26 0.24 0.200 0.84 0.446 | Current source feeding a 1 H inductor in parallel with 1 Ohm, followed by 1 F and 1 Ohm to ground
+#Q 44 | Communications | Information Theory | Medium | 27
+A digital transmission system uses a (7, 4) systematic linear Hamming code for transmitting data over a noisy channel. If three of the message-codeword pairs in this code $(m_i;c_i)$, where $c_i$ is the codeword corresponding to the $i$th message $m_i$, are known to be (1100; 0101100), (1110; 0011110) and (0110; 1000110), then which of the following is a valid codeword in this code?
+(A) 1101001
+(B) 1011010
+(C) 0001011
+(D) 0110100
+#Q 45 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 28
+The impedance matching network shown in the figure is to match a lossless line having characteristic impedance $Z_0=50$ Ω with a load impedance $Z_L$. A quarter-wave line having a characteristic impedance $Z_1=75$ Ω is connected to $Z_L$. Two stubs having characteristic impedance of 75 Ω each are connected to this quarter-wave line. One is a short-circuited (S.C.) stub of length 0.25λ connected across PQ and the other one is an open-circuited (O.C.) stub of length 0.5λ connected across RS. The impedance matching is achieved when the real part of $Z_L$ is
+(A) 112.5 Ω
+(B) 75.0 Ω
+(C) 50.0 Ω
+(D) 33.3 Ω
+#FIG 28 0.24 0.270 0.84 0.560 | 50 Ohm line, quarter wave 75 Ohm section to Z_L, short circuited quarter wave stub at PQ and open circuited half wave stub at RS
+#Q 46 | Engineering Mathematics | Linear Algebra | Easy | 29
+A real 2 × 2 non-singular matrix A with repeated eigenvalue is given as $A=\begin{bmatrix}x&-3.0\\3.0&4.0\end{bmatrix}$ where x is a real positive number. The value of x (rounded off to one decimal place) is _________
+#Q 47 | Engineering Mathematics | Vector Analysis | Medium | 29
+For a vector field $D=\rho\cos^2\varphi\,a_\rho+z^2\sin^2\varphi\,a_\varphi$ in a cylindrical coordinate system (ρ, φ, z) with unit vectors $a_\rho, a_\varphi$ and $a_z$, the net flux of D leaving the closed surface of the cylinder (ρ = 3, 0 ≤ z ≤ 2) (rounded off to two decimal places) is _________
+#Q 48 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 29
+In the circuit shown in the figure, the switch is closed at time t = 0, while the capacitor is initially charged to −5 V (i.e., $v_c(0)=-5$ V). The time after which the voltage across the capacitor becomes zero (rounded off to three decimal places) is _________ ms.
+#FIG 29 0.24 0.528 0.84 0.700 | 5 V source with 250 Ohm, dependent current source V_R/500, 250 Ohm shunt and a switched 0.6 uF capacitor
+#Q 49 | Networks, Signals and Systems | Continuous-time Signals | Easy | 30
+The exponential Fourier series representation of a continuous-time periodic signal x(t) is defined as $x(t)=\sum_{k=-\infty}^{\infty}a_ke^{jk\omega_0t}$ where $\omega_0$ is the fundamental angular frequency of x(t) and the coefficients of the series are $a_k$. The following information is given about x(t) and $a_k$. I. x(t) is real and even, having a fundamental period of 6. II. The average value of x(t) is 2. III. $a_k=k$ for $1\le k\le3$ and $a_k=0$ for $k>3$. The average power of the signal x(t) (rounded off to one decimal place) is _________
+#Q 50 | Networks, Signals and Systems | LTI Systems | Medium | 30
+For a unit step input u[n], a discrete-time LTI system produces an output signal $(2\delta[n+1]+\delta[n]+\delta[n-1])$. Let y[n] be the output of the system for an input $\left(\left(\frac12\right)^nu[n]\right)$. The value of y[0] is _________
+#Q 51 | Networks, Signals and Systems | Discrete-time Signals | Medium | 30
+Consider the signals $x[n]=2^{n-1}u[-n+2]$ and $y[n]=2^{-n+2}u[n+1]$, where u[n] is the unit step sequence. Let $X(e^{j\omega})$ and $Y(e^{j\omega})$ be the discrete-time Fourier transform of x[n] and y[n], respectively. The value of the integral $\frac{1}{2\pi}\int_0^{2\pi}X(e^{j\omega})Y(e^{-j\omega})d\omega$ (rounded off to one decimal place) is _________
+#Q 52 | Electronic Devices | P-N Junction and Zener Diode | Medium | 31
+A silicon P-N junction is shown in the figure. The doping in the P region is $5\times10^{16}$ cm$^{-3}$ and doping in the N region is $10\times10^{16}$ cm$^{-3}$. The parameters given are: built-in voltage $\Phi_{bi}=0.8$ V, $q=1.6\times10^{-19}$ C, $\varepsilon_0=8.85\times10^{-12}$ F/m, $\varepsilon_{Si}=12$. The magnitude of reverse bias voltage that would completely deplete one of the two regions (P or N) prior to the other (rounded off to one decimal place) is _________ V.
+#FIG 31 0.24 0.258 0.84 0.387 | P region of length 1.2 um and N region of length 0.2 um
+#Q 53 | Analog Circuits | Diode Circuits | Easy | 31
+An asymmetrical periodic pulse train $v_{in}$ of 10 V amplitude with on-time $T_{ON}=1$ ms and off-time $T_{OFF}=1$ μs is applied to the circuit shown in the figure. The diode $D_1$ is ideal. The difference between the maximum voltage and minimum voltage of the output waveform $v_o$ (in integer) is _________ V.
+#FIG 31 0.24 0.584 0.84 0.758 | Clamper with series 20 nF capacitor, 500 kOhm and ideal diode to ground
+#Q 54 | Analog Circuits | BJT and MOSFET Amplifiers | Easy | 32
+For the transistor $M_1$ in the circuit shown in the figure, $\mu_nC_{ox}=100$ μA/V$^2$ and (W/L) = 10. The channel length modulation coefficient is ignored. If the gate-to-source voltage $V_{GS}$ is 1 V to keep the transistor at the edge of saturation, then the threshold voltage of the transistor (rounded off to one decimal place) is _________ V.
+#FIG 32 0.24 0.219 0.84 0.420 | Common source nMOS with 3 V supply and 20 kOhm drain resistor
+#Q 55 | Analog Circuits | Op-amp Circuits | Easy | 33
+A circuit with an ideal OPAMP is shown in the figure. A pulse $V_{IN}$ of 20 ms duration is applied to the input. The capacitors are initially uncharged. The output voltage $V_{OUT}$ of this circuit at $t=0^+$ (in integer) is _________ V.
+#FIG 33 0.24 0.173 0.84 0.364 | Op-amp differentiator with two parallel 1 uF capacitors at the input, 10 kOhm feedback and 12 V rails; 5 V pulse input
+#Q 56 | Digital Circuits | Sequential Circuits | Hard | 33
+The propagation delay of the exclusive-OR (XOR) gate in the circuit in the figure is 3 ns. The propagation delay of all the flip-flops is assumed to be zero. The clock (Clk) frequency provided to the circuit is 500 MHz. Starting from the initial value of the flip-flop outputs $Q_2Q_1Q_0=111$ with $D_2=1$, the minimum number of triggering clock edges after which the flip-flop outputs $Q_2Q_1Q_0$ becomes 100 (in integer) is _________
+#FIG 33 0.24 0.525 0.84 0.632 | Three D flip-flops in a ring with D2 = Q2 XOR Q0
+#Q 57 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 34
+The circuit in the figure contains a current source driving a load having an inductor and a resistor in series, with a shunt capacitor across the load. The ammeter is assumed to have zero resistance. The switch is closed at time t = 0. Initially, when the switch is open, the capacitor is discharged and the ammeter reads zero ampere. After the switch is closed, the ammeter reading keeps fluctuating for some time till it settles to a final steady value. The maximum ammeter reading that one will observe after the switch is closed (rounded off to two decimal places) is _________ A.
+#FIG 34 0.24 0.226 0.84 0.427 | 1 A current source, switch, 100 pF shunt capacitor, ammeter and a load of 10 mH in series with 5 kOhm
+#Q 58 | Control Systems | Compensators and PID Controllers | Medium | 35
+A unity feedback system that uses proportional-integral (PI) control is shown in the figure, with controller $K_P+\frac{K_I}{s}$ and plant $\frac{2}{s^3+4s^2+5s+2}$. The stability of the overall system is controlled by tuning the PI control parameters $K_P$ and $K_I$. The maximum value of $K_I$ that can be chosen so as to keep the overall system stable or, in the worst case, marginally stable (rounded off to three decimal places) is _________
+#FIG 35 0.24 0.188 0.84 0.302 | Unity feedback loop with PI controller and third order plant
+#Q 59 | Communications | Analog Communications | Easy | 35
+A sinusoidal message signal having root mean square value of 4 V and frequency of 1 kHz is fed to a phase modulator with phase deviation constant 2 rad/volt. If the carrier signal is $c(t)=2\cos(2\pi10^6t)$, the maximum instantaneous frequency of the phase modulated signal (rounded off to one decimal place) is _________ Hz.
+#Q 60 | Communications | Analog Communications | Easy | 35
+Consider a superheterodyne receiver tuned to 600 kHz. If the local oscillator feeds a 1000 kHz signal to the mixer, the image frequency (in integer) is _________ kHz.
+#Q 61 | Communications | Information Theory | Medium | 35
+In a high school having equal number of boy students and girl students, 75% of the students study Science and the remaining 25% students study Commerce. Commerce students are two times more likely to be a boy than are Science students. The amount of information gained in knowing that a randomly selected girl student studies Commerce (rounded off to three decimal places) is _________ bits.
+#Q 62 | Communications | Digital Communications | Medium | 36
+A message signal having peak-to-peak value of 2 V, root mean square value of 0.1 V and bandwidth of 5 kHz is sampled and fed to a pulse code modulation (PCM) system that uses a uniform quantizer. The PCM output is transmitted over a channel that can support a maximum transmission rate of 50 kbps. Assuming that the quantization error is uniformly distributed, the maximum signal to quantization noise ratio that can be obtained by the PCM system (rounded off to two decimal places) is _________
+#Q 63 | Communications | Digital Communications | Medium | 36
+Consider a polar non-return to zero (NRZ) waveform, using +2 V and −2 V for representing binary '1' and '0' respectively, is transmitted in the presence of additive zero-mean white Gaussian noise with variance 0.4 V$^2$. If the a priori probability of transmission of a binary '1' is 0.4, the optimum threshold voltage for a maximum a posteriori (MAP) receiver (rounded off to two decimal places) is _________ V.
+#Q 64 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 36
+A standard air-filled rectangular waveguide with dimensions a = 8 cm, b = 4 cm, operates at 3.4 GHz. For the dominant mode of wave propagation, the phase velocity of the signal is $v_p$. The value (rounded off to two decimal places) of $v_p/c$, where c denotes the velocity of light, is _________
+#Q 65 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 36
+An antenna with a directive gain of 6 dB is radiating a total power of 16 kW. The amplitude of the electric field in free space at a distance of 8 km from the antenna in the direction of 6 dB gain (rounded off to three decimal places) is _________ V/m.

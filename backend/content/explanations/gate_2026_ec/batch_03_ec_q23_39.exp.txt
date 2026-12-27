@@ -1,0 +1,405 @@
+# GATE 2026 EC (session 7) - Q23-39.
+
+=== 2026 | EC | 7 | EC | 23
+status: verified
+derived: A
+@@ concept | Concept: an impulse changes the initial condition
+A current impulse of strength $q$ deposits charge $q$ on the capacitor instantaneously, so its voltage jumps by $q/C$.
+@@ understanding | Understanding the question
+$C\,dV/dt=q\delta(t)-m(t)$ with $V(0^-)=V_0$. Replace the impulse by an equivalent initial condition.
+@@ solution | Step-by-step solution
+1. Integrate from $0^-$ to $0^+$: $C[V(0^+)-V(0^-)]=q-\int_{0^-}^{0^+}m\,dt=q$.
+2. So $V(0^+)=V_0+q/C$.
+3. For $t>0$ the impulse is over: $C\,dV/dt=-m(t)$, starting from $V_0+q/C$.
+4. The options write this starting value as $V(0^-)$ of the impulse-free system.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+No impulse remains in the equation and its effect, a jump of $q/C$, is added to the initial voltage.
+@@ option B | incorrect
+$m(0^-)$ is a current-like forcing term; adding it to a voltage is dimensionally wrong and $m$ causes no jump.
+@@ option C | incorrect
+The sign of the jump is reversed (positive current charges the capacitor) and $m(0^-)$ does not belong in a voltage.
+@@ option D | incorrect
+This discards the stored voltage $V_0$, which is only valid if the capacitor was initially uncharged.
+@@ takeaways | GATE takeaway
+Impulse of current $q\delta(t)$ on a capacitor: $\Delta V=q/C$. Impulse of voltage on an inductor: $\Delta I=\Phi/L$.
+
+=== 2026 | EC | 7 | EC | 24
+status: verified
+derived: A
+@@ concept | Concept: sense of circular polarisation
+Equal orthogonal amplitudes with 90° phase difference give circular polarisation. IEEE convention: point the right thumb along propagation; if the fingers follow the rotation of $\vec E$, it is right-handed.
+@@ understanding | Understanding the question
+The wave travels along $+z$ with $E_x=E_0\cos\phi$, $E_y=E_0\sin\phi$, $\phi=\omega t-kz$.
+@@ solution | Step-by-step solution
+1. Amplitudes are equal and the components are in quadrature: circular.
+2. At $z=0$: at $\omega t=0$, $\vec E$ is along $\hat x$; at $\omega t=90^\circ$ it is along $\hat y$.
+3. Rotation from $\hat x$ to $\hat y$ follows the right hand with the thumb along $+\hat z$.
+4. Hence right-handed circular polarisation.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The field rotates from x towards y while the wave advances along z, a right-hand sense.
+@@ option B | incorrect
+Left-handed rotation would require $E_y=-E_0\sin(\omega t-kz)$.
+@@ option C | incorrect
+Linear polarisation needs the two components in phase or in antiphase, not 90° apart.
+@@ option D | incorrect
+A -45° linear polarisation corresponds to $E_y=-E_x$ at all times, which is not the case here.
+@@ takeaways | GATE takeaway
+For propagation along $+z$: ($\cos$, $+\sin$) is RHCP and ($\cos$, $-\sin$) is LHCP.
+
+=== 2026 | EC | 7 | EC | 25
+status: verified
+derived: A
+@@ concept | Concept: quasi-Fermi level splitting under bias
+An applied forward voltage $V$ separates the quasi-Fermi levels by $E_{fn}-E_{fp}=qV$, which is an energy.
+@@ understanding | Understanding the question
+Forward bias $V=2$ V. Give the magnitude of the energy splitting.
+@@ solution | Step-by-step solution
+1. $E_{fn}-E_{fp}=qV$.
+2. $q\times 2\text{ V}=2$ eV.
+3. The unit must be an energy unit, so "2 V" is not an energy difference.
+@@ final | Final answer
+**Option A - 2 eV.**
+@@ option A | correct
+$qV$ for 2 V is exactly 2 electron-volts. It is the separation $E_{fn}-E_{fp}$.
+@@ option B | incorrect
+1 eV would correspond to a 1 V forward bias, not 2 V.
+@@ option C | incorrect
+2 V is the applied potential; the question asks for an energy, measured in eV or joules.
+@@ option D | incorrect
+1 V is both the wrong magnitude and a unit of potential instead of energy.
+@@ takeaways | GATE takeaway
+Splitting of quasi-Fermi levels equals $qV_{applied}$; watch the units.
+
+=== 2026 | EC | 7 | EC | 26
+status: verified
+derived: B,D
+@@ concept | Concept: determinant of a 3×3 matrix
+$\det M\neq 0$ exactly when $M$ is invertible.
+@@ understanding | Understanding the question
+Find which pairs $(a,b)$ keep the determinant non-zero.
+@@ solution | Step-by-step solution
+1. Expand along the first row: $\det M=2(3b-0)-1(b-0)+1(a+3)$.
+2. $\det M=5b+a+3$.
+3. Evaluate each pair:
+
+| option | $5b+a+3$ |
+|---|---|
+| A | $-2.5-0.5+3=0$ |
+| B | $2.5+0.5+3=6$ |
+| C | $0-3+3=0$ |
+| D | $-15+0.5+3=-11.5$ |
+@@ final | Final answer
+**Options B and D.**
+@@ option A | incorrect
+The determinant is exactly zero, so the matrix is singular for this pair.
+@@ option B | correct
+The determinant equals 6, which is non-zero. The matrix is therefore invertible.
+@@ option C | incorrect
+$5(0)+(-3)+3=0$: the matrix is singular. The determinant vanishes, so this pair is not allowed.
+@@ option D | correct
+The determinant equals $-11.5$; a negative value is still non-zero.
+@@ takeaways | GATE takeaway
+Derive one expression in $a,b$ first, then test every option.
+
+=== 2026 | EC | 7 | EC | 27
+status: verified
+derived: B
+@@ concept | Concept: number of flip-flops
+An $n$-bit counter has at most $2^n$ states, so we need the smallest $n$ with $2^n\ge$ number of states.
+@@ understanding | Understanding the question
+Counting 0 to 64 inclusive means 65 distinct states.
+@@ solution | Step-by-step solution
+1. States $=64-0+1=65$.
+2. $2^6=64<65$ and $2^7=128\ge 65$.
+3. Also $64=1000000_2$ is a 7-bit number.
+4. So 7 flip-flops.
+@@ final | Final answer
+**Option B - 7.**
+@@ option A | incorrect
+Six flip-flops count only 0 to 63 and cannot represent 64.
+@@ option B | correct
+Seven bits can hold every value from 0 to 64. The register range is 0 to 127.
+@@ option C | incorrect
+Four flip-flops reach only 15. That is only 16 states, far fewer than 65.
+@@ option D | incorrect
+Five flip-flops reach only 31. That is only 32 states, fewer than the 65 needed.
+@@ mistakes | Common mistakes
+- Taking $\log_2 64=6$ and forgetting that 0 to 64 has 65 states.
+@@ takeaways | GATE takeaway
+Count states inclusively, then take the ceiling of $\log_2$.
+
+=== 2026 | EC | 7 | EC | 28
+status: verified
+derived: A,B
+@@ concept | Concept: loss tangent
+In a lossy dielectric $\nabla\times\vec H=(\sigma+\omega\epsilon'')\vec E+j\omega\epsilon'\vec E$. The first term is in phase with $\vec E$ (loss), the second is in quadrature (storage). $\tan\delta$ is their ratio.
+@@ understanding | Understanding the question
+Pick every expression that equals the dielectric loss tangent.
+@@ solution | Step-by-step solution
+1. With $\epsilon=\epsilon'-j\epsilon''$, the total (conduction plus displacement) current phasor is $J=(\sigma+\omega\epsilon'')E+j\omega\epsilon' E$.
+2. $\tan\delta=\dfrac{\text{Re}(J)}{\text{Im}(J)}=\dfrac{\omega\epsilon''+\sigma}{\omega\epsilon'}$.
+@@ final | Final answer
+**Options A and B.**
+@@ option A | correct
+The real (in-phase) part divided by the imaginary (reactive) part of the total current is the definition of $\tan\delta$.
+@@ option B | correct
+It is the standard formula including both conduction loss and dielectric damping.
+@@ option C | incorrect
+$\chi_e/\epsilon$ measures polarisability relative to permittivity; it says nothing about dissipation.
+@@ option D | incorrect
+$P/D=1-1/\epsilon_r$ in a linear medium, again a storage property, not a loss measure.
+@@ takeaways | GATE takeaway
+Loss tangent = loss current / charging current.
+
+=== 2026 | EC | 7 | EC | 29
+status: verified
+derived: C,D
+@@ concept | Concept: Early effect
+$I_C=I_{C0}\left(1+\dfrac{V_{CE}}{V_A}\right)$, so the slope in the active region is about $I_{C0}/V_A$: a steeper curve means a smaller Early voltage.
+@@ understanding | Understanding the question
+Both curves share the same $I_B$ and knee current; BJT 1 rises more steeply than BJT 2.
+@@ solution | Step-by-step solution
+1. Extrapolate each active-region line back to the $V_{CE}$ axis; the intercept is $-V_A$.
+2. The steeper line (BJT 1) meets the axis closer to the origin: $|V_{A1}|<|V_{A2}|$.
+3. BJT 2 still has a non-zero slope, so its intercept is at a finite distance.
+
+```svg
+<svg viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+<rect width="320" height="170" fill="white"/>
+<line x1="10" y1="130" x2="310" y2="130" stroke="black"/><line x1="170" y1="10" x2="170" y2="130" stroke="black"/>
+<line x1="120" y1="130" x2="300" y2="30" stroke="#2563eb" stroke-width="2"/>
+<line x1="30" y1="130" x2="300" y2="60" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="100" y="148">-VA1</text><text x="15" y="148">-VA2</text><text x="285" y="148">VCE</text><text x="176" y="18">IC</text>
+<text x="255" y="35">BJT 1</text><text x="262" y="84">BJT 2</text>
+</svg>
+```
+@@ final | Final answer
+**Options C and D.**
+@@ option A | incorrect
+It has the relation reversed: the larger slope of BJT 1 means the smaller Early voltage.
+@@ option B | incorrect
+An infinite Early voltage gives a perfectly flat curve, but BJT 1 is the steepest one.
+@@ option C | correct
+BJT 1 has the larger output conductance, hence the smaller $|V_A|$.
+@@ option D | correct
+A non-zero slope gives a finite intercept on the voltage axis.
+@@ takeaways | GATE takeaway
+$r_o=V_A/I_C$: flat curves mean large $V_A$ and large $r_o$.
+
+=== 2026 | EC | 7 | EC | 30
+status: verified
+derived: 1
+@@ concept | Concept: superposition and symmetry
+The circuit is a balanced bridge with respect to the current source terminals, so the battery does not affect $V_o$.
+@@ understanding | Understanding the question
+Two identical 1 kΩ / 1 kΩ branches between the top node and bottom node, their midpoints joined through a 6 V source; a 1 mA source feeds the top node.
+@@ solution | Step-by-step solution
+1. **6 V source alone** (current source open): the top node sits between two equal resistors across the battery, so it is at the average of the two midpoint voltages. The bottom node is too. Contribution to $V_o=0$.
+2. **1 mA alone** (battery shorted): the midpoints merge. Resistance $=(1\|1)+(1\|1)=1$ kΩ.
+3. $V_o=1\text{ mA}\times1\text{ k}\Omega=1$ V.
+@@ final | Final answer
+**$V_o = 1.00$ V.**
+@@ mistakes | Common mistakes
+- Adding part of the 6 V to the output; by symmetry it cancels exactly.
+@@ takeaways | GATE takeaway
+Look for symmetry before writing nodal equations.
+
+=== 2026 | EC | 7 | EC | 31
+status: verified
+derived: 72
+@@ concept | Concept: elements in parallel with an ideal voltage source
+Every parallel element sees the full source voltage, whatever the other branches do.
+@@ understanding | Understanding the question
+A 12 V peak sinusoid feeds C, L and a 1 kΩ load in parallel. Find the average load power at resonance.
+@@ solution | Step-by-step solution
+1. The load voltage is $v_i(t)=12\sin\omega t$, so $V_{rms}=12/\sqrt2$.
+2. $P=V_{rms}^2/R=\dfrac{72}{1000}$ W $=72$ mW.
+3. At resonance the L and C currents cancel, so the source supplies only the resistor current; the load power is the same.
+@@ final | Final answer
+**72.00 mW.**
+@@ mistakes | Common mistakes
+- Using the peak voltage in $V^2/R$, which gives 144 mW.
+@@ takeaways | GATE takeaway
+For a sinusoid, $P=V_{peak}^2/(2R)$.
+
+=== 2026 | EC | 7 | EC | 32
+status: verified
+derived: 1
+@@ concept | Concept: bandwidth of M-ary QAM
+Symbol rate $R_s=R_b/\log_2 M$. The minimum passband bandwidth for zero-ISI QAM is $B=R_s$.
+@@ understanding | Understanding the question
+16-QAM, $R_b=4$ Mbps. We need the passband bandwidth of the modulated signal.
+@@ solution | Step-by-step solution
+1. $\log_2 16=4$ bits per symbol.
+2. $R_s=4\times10^6/4=10^6$ symbols/s.
+3. Baseband Nyquist bandwidth is $R_s/2=0.5$ MHz; modulating onto a carrier doubles it.
+4. $B=1$ MHz.
+@@ final | Final answer
+**1.00 MHz.**
+@@ mistakes | Common mistakes
+- Answering 0.5 MHz, which is the baseband value.
+@@ takeaways | GATE takeaway
+Passband QAM/PSK minimum bandwidth $=R_b/\log_2 M$.
+
+=== 2026 | EC | 7 | EC | 33
+status: verified
+derived: 21.09
+@@ concept | Concept: TE10 cutoff
+$f_c=\dfrac{c}{2a}$ for the dominant mode, $a$ being the broad dimension.
+@@ understanding | Understanding the question
+$a=0.28$ inch, air filled. The dominant mode depends only on this dimension.
+@@ solution | Step-by-step solution
+1. $a=0.28\times2.54=0.7112$ cm $=7.112\times10^{-3}$ m.
+2. $f_c=\dfrac{3\times10^8}{2\times7.112\times10^{-3}}=2.109\times10^{10}$ Hz.
+3. $f_c=21.09$ GHz.
+@@ final | Final answer
+**21.09 GHz** (accepted range 20.50 to 21.50).
+@@ mistakes | Common mistakes
+- Forgetting to convert inches to metres, or using the narrow side $b$.
+@@ takeaways | GATE takeaway
+1 inch = 2.54 cm; TE10 cutoff depends only on the broad wall.
+
+=== 2026 | EC | 7 | EC | 34
+status: verified
+derived: 20.38
+@@ concept | Concept: power balance with S-parameters
+With port 1 driven and port 2 matched, reflected fraction $=|S_{11}|^2$, transmitted $=|S_{21}|^2$, dissipated $=1-|S_{11}|^2-|S_{21}|^2$.
+@@ understanding | Understanding the question
+For the lossy network both magnitudes are $-4$ dB at the crossing frequency.
+@@ solution | Step-by-step solution
+1. A dB value of an S-parameter is $20\log|S|$, so $|S|^2=10^{-4/10}=0.3981$.
+2. Reflected plus transmitted $=0.7962$.
+3. Dissipated $=1-0.7962=0.2038$, i.e. $20.38\%$.
+4. Sanity check: at -3 dB each, $0.5+0.5=1$, lossless.
+@@ final | Final answer
+**20.38 %** (accepted range 20.00 to 21.00).
+@@ takeaways | GATE takeaway
+dB of $|S|$ divided by 10 gives the power ratio directly.
+
+=== 2026 | EC | 7 | EC | 35
+status: verified
+derived: 5
+@@ concept | Concept: JK flip-flop in toggle mode
+With $J=K=1$ the output complements on every active clock edge.
+@@ understanding | Understanding the question
+Negative-edge triggered flip-flop, 10 Hz clock.
+@@ solution | Step-by-step solution
+1. One falling edge occurs per clock period, so Q toggles 10 times per second.
+2. A full output cycle needs two toggles.
+3. $f_Q=10/2=5$ Hz.
+@@ final | Final answer
+**5.00 cycles per second.**
+@@ mistakes | Common mistakes
+- Counting both clock edges and answering 10 Hz.
+@@ takeaways | GATE takeaway
+A toggling flip-flop divides the clock frequency by 2.
+
+=== 2026 | EC | 7 | EC | 36
+status: verified
+derived: A
+@@ concept | Concept: ratio test and geometric series
+The ratio test shows convergence when $\lim|a_{n+1}/a_n|<1$. A positive series bounded term by term by a convergent series also converges.
+@@ understanding | Understanding the question
+$S_A=\sum n^2/2^n$. $S_B$ uses the powers $2^0,2^1,2^3,2^4,2^6,2^7,\dots$
+@@ solution | Step-by-step solution
+1. $S_A$: ratio $=\dfrac{(n+1)^2}{2n^2}\to\dfrac12<1$, converges (to 6).
+2. $S_B$: group in pairs: $(1+\tfrac12)(1+\tfrac18+\tfrac1{64}+\cdots)=\tfrac32\times\tfrac87=\tfrac{12}{7}$.
+3. Both converge.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+$S_A$ passes the ratio test and $S_B$ is the sum of two geometric series, equal to 12/7.
+@@ option B | incorrect
+Both have terms shrinking geometrically, so neither diverges.
+@@ option C | incorrect
+$S_B$ is bounded by $\sum 1/2^n=2$, so it cannot diverge.
+@@ option D | incorrect
+The factor $n^2$ grows far more slowly than $2^n$, so $S_A$ converges.
+@@ takeaways | GATE takeaway
+Polynomial times a decaying exponential always gives a convergent series.
+
+=== 2026 | EC | 7 | EC | 37
+status: verified
+derived: A
+@@ concept | Concept: half-wave symmetry
+If $x(t-T/2)=-x(t)$, only odd harmonics are present.
+@@ derivation | Derivation
+The coefficients of $x(t-T/2)$ are $a_ne^{-jn\pi}=(-1)^na_n$. Equating them with those of $-x(t)$ gives $(-1)^na_n=-a_n$.
+@@ understanding | Understanding the question
+Find the property of the even-indexed coefficients.
+@@ solution | Step-by-step solution
+1. $(-1)^n a_n=-a_n$.
+2. For even $n=2m$: $a_{2m}=-a_{2m}$.
+3. Therefore $a_{2m}=0$, including the DC term $a_0$.
+
+Only the odd coefficients can be non-zero.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The symmetry forces every even harmonic, and the average value, to vanish.
+@@ option B | incorrect
+Nothing fixes an even coefficient to 1; the symmetry requires it to equal its own negative.
+@@ option C | incorrect
+This would force the odd coefficients to be zero as well, giving only the zero signal.
+@@ option D | incorrect
+$a_{2m}=-1$ does not satisfy $a_{2m}=-a_{2m}$. Adding $a_{2m}$ to both sides gives $2a_{2m}=0$.
+@@ takeaways | GATE takeaway
+Half-wave symmetry: odd harmonics only.
+
+=== 2026 | EC | 7 | EC | 38
+status: verified
+derived: A
+@@ concept | Concept: correlation of random variables
+Here correlation means $E[XY]$. Independence gives $E[XN]=E[X]E[N]=0$.
+@@ formulas | Formulas
+For $X\sim U(-1,1)$: $E[X]=0$, $E[X^2]=\tfrac13$, $E[X^3]=0$.
+@@ understanding | Understanding the question
+Compute $E[XY]$ and $E[XZ]$. Both are cross-moments involving the zero-mean variables $X$ and $N$.
+@@ solution | Step-by-step solution
+1. $E[XY]=E[X^2]+E[XN]=\tfrac13+0=\tfrac13$.
+2. $E[XZ]=E[X^3]+E[XN]=0+0=0$.
+3. $X$ and $Z$ are dependent yet uncorrelated.
+
+Note: the normalised correlation coefficient of $X,Y$ would be $\frac{1/3}{\sqrt{1/3}\sqrt{4/3}}=0.5$; the options show the paper means $E[XY]$.
+@@ final | Final answer
+**Option A - 1/3 and 0.**
+@@ option A | correct
+$E[X^2]=1/3$ and the odd moment $E[X^3]=0$. This matches both computed moments.
+@@ option B | incorrect
+$1/9$ is $(E[X^2])^2$, which does not appear in $E[XZ]$.
+@@ option C | incorrect
+It wrongly treats $E[X\cdot X^2]$ like $E[X^2]$; the third moment of a symmetric variable is zero.
+@@ option D | incorrect
+$E[XY]=1$ would need $E[X^2]=1$, but the uniform variable on (-1,1) has second moment 1/3.
+@@ takeaways | GATE takeaway
+Odd moments of a zero-mean symmetric distribution vanish.
+
+=== 2026 | EC | 7 | EC | 39
+status: verified
+derived: B
+@@ concept | Concept: branch current phase angles
+In an RC branch the current leads by $\theta_1=\tan^{-1}(X_C/R_C)$; in an RL branch it lags by $\theta_2=\tan^{-1}(X_L/R_L)$.
+@@ understanding | Understanding the question
+$\theta_1+\theta_2=90^\circ$ at $f=159.15$ kHz.
+@@ solution | Step-by-step solution
+1. $\omega=2\pi\times159.15\times10^3=10^6$ rad/s.
+2. $X_C=1/(\omega C)=1\ \Omega$ and $X_L=\omega L=1\ \Omega$.
+3. $\tan^{-1}(1/R_C)+\tan^{-1}(1/R_L)=90^\circ$.
+4. Two arctangents add to 90° when the arguments are reciprocal: $\dfrac1{R_C}\cdot\dfrac1{R_L}=1$.
+5. $R_CR_L=1\ \Omega^2$.
+@@ final | Final answer
+**Option B - 1.**
+@@ option A | incorrect
+A zero product needs a zero resistance; then one angle is 90° and the other must be 0°, which requires an infinite resistance.
+@@ option B | correct
+The complementary-angle condition gives $R_CR_L=X_CX_L=L/C=1$.
+@@ option C | incorrect
+With product 2 the angle sum is less than 90°. The condition for 90° is that the product equals exactly 1.
+@@ option D | incorrect
+With product 10 the two currents are nearly in phase with V, far from a 90° separation.
+@@ takeaways | GATE takeaway
+The branch currents are in quadrature when $R_CR_L=L/C$.

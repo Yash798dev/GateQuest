@@ -1,0 +1,390 @@
+# GATE 2025 EC (session 6) - Q13-28.
+
+=== 2025 | EC | 6 | EC | 13
+status: verified
+derived: A
+@@ concept | Concept: drawing without replacement
+The second draw is made from the remaining balls, so its probability depends on the first.
+@@ understanding | Understanding the question
+Two red and two blue balls; find the chance the two drawn differ in colour.
+@@ solution | Step-by-step solution
+1. Whatever the first colour, 3 balls remain.
+2. Of those, 2 are of the other colour.
+3. So the probability is $2/3$.
+4. Check by counting: $\binom21\binom21/\binom42=4/6=2/3$.
+@@ final | Final answer
+**Option A - 2/3.**
+@@ option A | correct
+Four of the six equally likely pairs contain one ball of each colour.
+@@ option B | incorrect
+1/3 is the probability that the two balls have the **same** colour.
+@@ option C | incorrect
+1/2 would be right only when drawing with replacement.
+@@ option D | incorrect
+Probability 1 is impossible because both balls can be red or both blue.
+@@ takeaways | GATE takeaway
+Condition on the first draw to solve two-draw problems quickly.
+
+=== 2025 | EC | 6 | EC | 14
+status: verified
+derived: A
+@@ concept | Concept: instantaneous frequency of FM
+$f_i=\frac{1}{2\pi}\frac{d\phi}{dt}$; the deviation is $f_i-f_c$.
+@@ understanding | Understanding the question
+The phase carries two tones, at $f_1$ and $3f_1$. Find the largest deviation.
+@@ solution | Step-by-step solution
+1. $\Delta f(t)=\frac{1}{2\pi}\frac{d}{dt}[3\sin2\pi f_1t+4\sin6\pi f_1t]$.
+2. $\Delta f(t)=3f_1\cos2\pi f_1t+12f_1\cos6\pi f_1t$.
+3. Both cosines equal 1 at $t=0$, so the peak is $3f_1+12f_1=15f_1$.
+@@ final | Final answer
+**Option A - $15f_1$.**
+@@ option A | correct
+The two deviation terms reach their maxima at the same instant and add to $15f_1$.
+@@ option B | incorrect
+$12f_1$ is the contribution of the $3f_1$ tone alone and ignores the first tone.
+@@ option C | incorrect
+4 is a phase amplitude in radians; it must be multiplied by the tone frequency $3f_1$.
+@@ option D | incorrect
+$2f_1$ does not arise from either term of the derivative.
+@@ takeaways | GATE takeaway
+Each phase term $\beta\sin2\pi ft$ contributes a peak deviation $\beta f$.
+
+=== 2025 | EC | 6 | EC | 15
+status: verified
+derived: A
+@@ concept | Concept: capacity versus bandwidth
+$C=W\log_2\left(1+\frac{P_{av}}{N_0W}\right)$.
+@@ understanding | Understanding the question
+Describe how $C$ varies with $W$ at fixed power and noise density.
+@@ solution | Step-by-step solution
+1. At $W\to0$, $C\to0$.
+2. $C$ increases monotonically with $W$.
+3. As $W\to\infty$, $\ln(1+x)\approx x$, so $C\to\frac{P_{av}}{N_0\ln2}\approx1.44\,P_{av}/N_0$.
+4. The curve therefore rises and saturates.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It starts at zero, increases and levels off at the finite limit $1.44P_{av}/N_0$.
+@@ option B | incorrect
+A straight line ignores that the noise power $N_0W$ also grows with bandwidth.
+@@ option C | incorrect
+An accelerating curve would mean unbounded capacity growth, which is impossible with finite power.
+@@ option D | incorrect
+Capacity never decreases when bandwidth is added; the extra band can always be left unused.
+@@ takeaways | GATE takeaway
+Infinite bandwidth does not give infinite capacity.
+
+=== 2025 | EC | 6 | EC | 16
+status: verified
+derived: D
+@@ concept | Concept: crossover frequencies on a Nyquist plot
+Gain crossover: $|G(j\omega)|=1$ (crosses the unit circle). Phase crossover: $\angle G=-180^\circ$ (crosses the negative real axis).
+@@ understanding | Understanding the question
+Identify which labelled points satisfy these two conditions for positive frequencies.
+@@ solution | Step-by-step solution
+1. The unit circle is drawn dash-dotted; point **S** lies on it.
+2. Point **Q** lies on the negative real axis.
+3. So $\omega_S$ is the gain crossover and $\omega_Q$ the phase crossover.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+P is at an angle of $135^\circ$, not on the negative real axis, so it is not a phase crossover.
+@@ option B | incorrect
+Q has magnitude well below 1 and R is at $-135^\circ$; both assignments are wrong.
+@@ option C | incorrect
+The two definitions have been swapped: Q is on the axis, S on the unit circle.
+@@ option D | correct
+S has unit magnitude and Q has phase $-180^\circ$.
+@@ takeaways | GATE takeaway
+Unit circle gives gain crossover; negative real axis gives phase crossover.
+
+=== 2025 | EC | 6 | EC | 17
+status: verified
+derived: D
+@@ concept | Concept: added constant signals destroy linearity
+A system whose output is non-zero for zero input is not linear; if that residue is fixed in time, it also breaks time invariance.
+@@ understanding | Understanding the question
+An impulse $b\delta$ is added between the subsystems and subtracted at the end.
+@@ solution | Step-by-step solution
+1. $y=h_2*(h_1*x+b\delta)-b\delta$.
+2. $y=h_2*h_1*x+b(h_2-\delta)$.
+3. With $x=0$, $y=b(h_2[n]-\delta[n])\ne0$: nonlinear.
+4. Delaying $x$ does not delay the term $b(h_2-\delta)$: time variant.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+It would require $h_2=\delta$, which the question excludes.
+@@ option B | incorrect
+The non-zero response to zero input already violates linearity.
+@@ option C | incorrect
+The extra term is anchored at fixed instants, so shifting the input does not shift the output.
+@@ option D | correct
+Both zero-input linearity and shift invariance fail because of $b(h_2-\delta)$.
+@@ takeaways | GATE takeaway
+Zero input must give zero output for a linear system.
+
+=== 2025 | EC | 6 | EC | 18
+status: verified
+derived: A
+@@ concept | Concept: triangle inequality for integrals
+$\left|\int g\,dt\right|\le\int|g|\,dt$.
+@@ understanding | Understanding the question
+Find the bound on $|F(\omega)|$ that always holds.
+@@ solution | Step-by-step solution
+1. $|F(\omega)|=\left|\int f(t)e^{-j\omega t}dt\right|$.
+2. $\le\int|f(t)|\,|e^{-j\omega t}|\,dt$.
+3. Since $|e^{-j\omega t}|=1$, $|F(\omega)|\le\int|f(t)|dt$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It is the triangle inequality and holds for every frequency.
+@@ option B | incorrect
+It reverses the inequality; for a positive pulse $F(0)$ equals the integral, never exceeds it.
+@@ option C | incorrect
+For a signal with negative area the right side is negative, while $|F|$ cannot be.
+@@ option D | incorrect
+$F(\omega)\to0$ at high frequencies, so it can be smaller than the area of $f$.
+@@ takeaways | GATE takeaway
+The spectrum magnitude is bounded by the absolute area of the signal.
+
+=== 2025 | EC | 6 | EC | 19
+status: verified
+derived: A
+@@ concept | Concept: series current between known voltages
+Find the junction voltage from the known current, then use the series path to X.
+@@ understanding | Understanding the question
+1 A flows down through 3 Ω from the 9 V node; X lies between 2 Ω (to 8 V) and 1 Ω (to the junction).
+@@ solution | Step-by-step solution
+1. Junction voltage $=9-1\times3=6$ V.
+2. Node X connects only the 2 Ω and 1 Ω resistors, so they carry the same current: $(8-6)/3=2/3$ A.
+3. $V_X=8-2\times\frac23=\frac{20}{3}$ V.
+4. The network to the right does not matter once the junction voltage is known.
+@@ final | Final answer
+**Option A - 20/3 V.**
+@@ option A | correct
+It equals $6+1\times2/3$, consistent from both ends of the series path.
+@@ option B | incorrect
+32/3 V exceeds both source voltages, impossible for a node on a passive path between 8 V and 6 V.
+@@ option C | incorrect
+22/3 V would need the current in the 2 Ω resistor to be 1/3 A and in the 1 Ω to be 4/3 A, violating KCL.
+@@ option D | incorrect
+2/3 is the branch current in amperes, not the node voltage.
+@@ takeaways | GATE takeaway
+Ignore the part of a network that is screened by a known node voltage.
+
+=== 2025 | EC | 6 | EC | 20
+status: verified
+derived: A
+@@ concept | Concept: branch current $I=YV$
+In a parallel circuit each branch current is its admittance times the common voltage.
+@@ understanding | Understanding the question
+$V=1\angle90^\circ$ V; $Y_C=j0.25$, $Y_L=-j0.1$, $Y_R=0.2$ S.
+@@ solution | Step-by-step solution
+1. $i_C=0.25\angle90^\circ\times1\angle90^\circ=0.25\angle180^\circ$ A.
+2. $i_L=0.1\angle-90^\circ\times1\angle90^\circ=0.1\angle0^\circ$ A.
+3. $i_R=0.2\times1\angle90^\circ=0.2\angle90^\circ$ A.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Magnitudes equal the admittances and each phase adds $90^\circ$ from the source.
+@@ option B | incorrect
+It divides by the admittance, treating the values as impedances.
+@@ option C | incorrect
+The capacitor and inductor phases are wrong: $90+90=180$ and $-90+90=0$.
+@@ option D | incorrect
+Magnitudes are inverted and the source phase has been left out.
+@@ takeaways | GATE takeaway
+Multiply by admittance, divide by impedance.
+
+=== 2025 | EC | 6 | EC | 21
+status: verified
+derived: A
+@@ concept | Concept: small-signal common-emitter gain
+$v_o=-\beta i_bR_L$ and $i_b=v_s/(R_S+r_\pi)$.
+@@ understanding | Understanding the question
+Source resistance $R_S$ drives $r_\pi$; the controlled source pulls current out of the output node.
+@@ solution | Step-by-step solution
+1. Input loop: $i_b=\dfrac{v_s}{R_S+r_\pi}$.
+2. Output node: the current $\beta i_b$ flows from the node to ground through the source, so $v_o=-\beta i_bR_L$.
+3. $\dfrac{v_o}{v_s}=\dfrac{-\beta R_L}{R_S+r_\pi}$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It includes both series resistances and the inversion.
+@@ option B | incorrect
+The sign is positive and $r_\pi$ is missing from the input loop.
+@@ option C | incorrect
+The sign is right but $r_\pi$, in series with $R_S$, has been omitted.
+@@ option D | incorrect
+The denominator is right but a common-emitter stage inverts.
+@@ takeaways | GATE takeaway
+Write the base current first, then the output voltage.
+
+=== 2025 | EC | 6 | EC | 22
+status: verified
+derived: C
+@@ concept | Concept: collector-to-base feedback bias
+The collector resistor carries $I_C+I_B$, which equals $I_E$.
+@@ understanding | Understanding the question
+$V_{CC}=10$ V, $R_C=5$ kΩ, $R_E=3$ kΩ, $I_B=10$ μA, $\beta=100$.
+@@ solution | Step-by-step solution
+1. $I_C=1$ mA and $I_E=1.01$ mA.
+2. $V_C=10-5\text{k}\times1.01\text{ mA}=4.95$ V.
+3. $V_E=3\text{k}\times1.01\text{ mA}=3.03$ V.
+4. $V_{CE}=4.95-3.03=1.92$ V.
+@@ final | Final answer
+**Option C - 1.92 V.**
+@@ option A | incorrect
+4.95 V is the collector voltage with respect to ground, not $V_{CE}$.
+@@ option B | incorrect
+3.03 V is the emitter voltage, not the collector-emitter voltage.
+@@ option C | correct
+It is the difference of the collector and emitter node voltages.
+@@ option D | incorrect
+3.73 V would correspond to an emitter near 0.7 V plus $V_{CE}$; it does not follow from the node equations.
+@@ takeaways | GATE takeaway
+In this bias circuit the collector resistor current is the emitter current.
+
+=== 2025 | EC | 6 | EC | 23
+status: verified
+derived: A
+@@ concept | Concept: majority function
+The output is 1 when at least two of three inputs are 1.
+@@ understanding | Understanding the question
+Write the Boolean expression for the three-input majority gate.
+@@ solution | Step-by-step solution
+1. Minterms with two or more ones: 3, 5, 6, 7.
+2. A K-map groups them into three pairs: $XY$, $YZ$, $ZX$.
+3. $F=XY+YZ+ZX$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Each product detects one pair of inputs being high, which is exactly the majority condition.
+@@ option B | incorrect
+XOR is 1 for an odd number of ones, so it outputs 1 for a single high input.
+@@ option C | incorrect
+OR outputs 1 when only one input is high, which is not a majority.
+@@ option D | incorrect
+AND requires all three inputs and misses the two-of-three cases.
+@@ takeaways | GATE takeaway
+Majority of three equals the carry of a full adder.
+
+=== 2025 | EC | 6 | EC | 24
+status: verified
+derived: B
+@@ concept | Concept: adder-subtractor
+With $Y\oplus M$ as the second operand and $C_{in}=M$, the adder computes $X+Y$ for $M=0$ and $X-Y$ for $M=1$.
+@@ understanding | Understanding the question
+Here $Z$ plays the role of the mode bit $M$.
+@@ solution | Step-by-step solution
+1. $Z=1$: XOR output $=\overline{Y}$.
+2. Adder computes $X+\overline{Y}+1$.
+3. $\overline{Y}+1$ is the two's complement of $Y$, so the result is $X-Y$.
+@@ final | Final answer
+**Option B - a subtractor.**
+@@ option A | incorrect
+It acts as an adder only when $Z=0$. For the other value of Z the circuit does not add, so this description is incomplete.
+@@ option B | correct
+Complementing $Y$ and adding 1 performs two's-complement subtraction.
+@@ option C | incorrect
+One full adder with an XOR gate cannot form products of the inputs in general.
+@@ option D | incorrect
+A binary-to-Gray converter uses XOR of adjacent bits and no carry-in.
+@@ takeaways | GATE takeaway
+XOR with a control bit is a programmable inverter.
+
+=== 2025 | EC | 6 | EC | 25
+status: verified
+derived: A,B
+@@ concept | Concept: extrema of a cubic
+An odd-degree polynomial is unbounded above and below. Local extrema are found from $f'$ and $f''$.
+@@ understanding | Understanding the question
+$f(x)=2x^3-3x^2-12x+1$. Classify the behaviour and extrema of this cubic.
+@@ solution | Step-by-step solution
+1. $f\to\pm\infty$ as $x\to\pm\infty$: no global maximum or minimum.
+2. $f'(x)=6(x-2)(x+1)$.
+3. $f''(x)=12x-6$: $f''(-1)<0$ (local max), $f''(2)>0$ (local min).
+@@ final | Final answer
+**Options A and B.**
+@@ option A | correct
+$f$ grows without bound as $x\to\infty$. Hence it has no finite maximum value over the real line.
+@@ option B | correct
+$f$ decreases without bound as $x\to-\infty$. Hence it has no finite minimum value over the real line.
+@@ option C | incorrect
+$f''(-1)=-18<0$, so $x=-1$ is a local **maximiser**.
+@@ option D | incorrect
+$f''(2)=18>0$, so $x=2$ is a local **minimiser**. A positive second derivative means the curve is concave upward there, not a maximum.
+@@ takeaways | GATE takeaway
+A cubic never has global extrema on the real line.
+
+=== 2025 | EC | 6 | EC | 26
+status: verified
+derived: C
+@@ concept | Concept: angle condition of root locus
+A point is a closed-loop pole for some $K>0$ only if $\angle G(s)=180^\circ$.
+@@ understanding | Understanding the question
+From the plot: poles at $-1,-2$, zeros at $-3,-4$. Test $s=-1+j$.
+@@ solution | Step-by-step solution
+1. $G(s)=\dfrac{(s+3)(s+4)}{(s+1)(s+2)}$.
+2. At $s=-1+j$: $\dfrac{(2+j)(3+j)}{(j)(1+j)}=\dfrac{5+5j}{-1+j}=-5j$.
+3. Angle $=-90^\circ\ne180^\circ$, so the point is not on the locus.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+With $K=5$, $1+KG=1-25j\ne0$, so there is no pole there.
+@@ option B | incorrect
+$|G|=5$ makes $K=1/5$ satisfy the magnitude condition only; the angle condition fails.
+@@ option C | correct
+The angle condition fails, so no positive gain places a pole at $-1+j$.
+@@ option D | incorrect
+A given point can be a root for at most one value of $K$.
+@@ takeaways | GATE takeaway
+Check the angle first; magnitude only fixes $K$.
+
+=== 2025 | EC | 6 | EC | 27
+status: verified
+derived: C,D
+@@ concept | Concept: region of convergence
+The DTFT is the z-transform on $|z|=1$. The RoC never contains poles.
+@@ understanding | Understanding the question
+Judge four general statements about the z-transform.
+@@ solution | Step-by-step solution
+1. Signals like $2^nu[n]$ have no DTFT.
+2. Zeros may lie inside the RoC.
+3. If the unit circle is in the RoC, the sum converges absolutely there.
+4. $\alpha\delta[n]$ has $X(z)=\alpha$, finite for every $z$.
+@@ final | Final answer
+**Options C and D.**
+@@ option A | incorrect
+$x[n]=2^nu[n]$ is a counterexample: its RoC $|z|>2$ excludes the unit circle.
+@@ option B | incorrect
+The RoC excludes poles, but $X(z)$ may well be zero at points inside it.
+@@ option C | correct
+Convergence on the unit circle is exactly the existence of the DTFT.
+@@ option D | correct
+A constant transform converges everywhere in the z-plane.
+@@ takeaways | GATE takeaway
+RoC: no poles, zeros allowed. This always holds.
+
+=== 2025 | EC | 6 | EC | 28
+status: verified
+derived: A,D
+@@ concept | Concept: envelope detection
+An envelope detector recovers $|$amplitude$|$, which equals the message only if the amplitude never changes sign.
+@@ understanding | Understanding the question
+Test DSB-SC with a positive message, and the "only if" claim for AM.
+@@ solution | Step-by-step solution
+1. DSB-SC envelope is $A_c|m(t)|=A_cm(t)$ when $m>0$: (i) true.
+2. AM works when $1+\mu m(t)\ge0$, which allows negative $m$: (ii) false.
+@@ final | Final answer
+**Options A and D.**
+@@ option A | correct
+With $m>0$ there is no phase reversal, so the envelope is proportional to $m(t)$.
+@@ option B | incorrect
+Statement (i) holds; calling it false ignores that the envelope is $A_cm(t)$.
+@@ option C | incorrect
+Positivity of $m$ is not necessary for AM; $\mu|m|\le1$ is enough.
+@@ option D | correct
+A sinusoidal message with $\mu<1$ is negative half the time and is still detected.
+@@ takeaways | GATE takeaway
+The condition for envelope detection is a non-negative envelope, not a positive message.

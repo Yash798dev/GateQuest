@@ -1,0 +1,783 @@
+# GATE 2022 EC - b01
+
+=== 2022 | EC | 3 | GA | 1
+status: verified
+derived: C
+@@ concept | Concept: correlative conjunctions
+Correlative conjunctions come in fixed pairs: either ... or, neither ... nor, not only ... but also.
+@@ understanding | Understanding the question
+Pick the pair of words that correctly links the two languages in one sentence.
+@@ solution | Step-by-step solution
+"Neither" always pairs with "nor" and "either" always pairs with "or". The pair "neither ... nor" gives "Mr. X speaks neither Japanese nor Chinese", meaning that Mr. X speaks neither of the two. The other pairs are mismatched or ungrammatical in these two blanks.
+@@ final | Final answer
+**Option C - neither / nor.**
+@@ option A | incorrect
+"Neither" must be followed by "nor", never by "or", so this pairing is grammatically mismatched.
+@@ option B | incorrect
+"Either" must be followed by "or"; combining it with "nor" mixes a positive and a negative form.
+@@ option C | correct
+This is the standard negative correlative pair and it joins the two languages correctly.
+@@ option D | incorrect
+"Speaks also Japanese but Chinese" is not a meaningful construction; the pattern would need "not only ... but also".
+@@ takeaways | GATE takeaway
+Learn correlative pairs as single units: either/or, neither/nor, not only/but also.
+
+=== 2022 | EC | 3 | GA | 2
+status: verified
+derived: D
+@@ concept | Concept: shares in a ratio
+In a ratio each share is (ratio number) × (one common part).
+@@ understanding | Understanding the question
+Use the given difference between R and S to find the value of one part, then find Q's share.
+@@ solution | Step-by-step solution
+1. Let the shares be $5k, 2k, 4k, 3k$.
+2. R exceeds S by $4k-3k=k$, and this equals ₹1000, so $k=1000$.
+3. Q's share is $2k=2000$.
+@@ final | Final answer
+**Option D - ₹2000.**
+@@ option A | incorrect
+₹500 would correspond to one part being 250, but the R − S difference fixes one part at ₹1000.
+@@ option B | incorrect
+₹1000 is the value of one part (the R − S difference), not Q's share of two parts.
+@@ option C | incorrect
+₹1500 is one and a half parts; no member of the ratio 5:2:4:3 has that share.
+@@ option D | correct
+Q holds 2 parts of ₹1000 each, which is ₹2000, so this is the required share.
+@@ takeaways | GATE takeaway
+Convert the given difference into "number of parts" first; everything else follows.
+
+=== 2022 | EC | 3 | GA | 3
+status: verified
+derived: B
+@@ concept | Concept: height of a trapezium from its four sides
+Shifting one slant side parallel to itself turns the trapezium into a parallelogram plus a triangle with the same height.
+@@ understanding | Understanding the question
+The shortest distance between the parallel sides is the height of the trapezium.
+@@ solution | Step-by-step solution
+1. Through S draw a line parallel to RQ, meeting PQ at T. Then $TQ=SR=6$ and $ST=RQ=4$.
+2. The remaining triangle PTS has sides $PT=11-6=5$, $ST=4$ and $SP=3$.
+3. Since $3^2+4^2=5^2$, the triangle is right-angled at S.
+4. Its height on the hypotenuse PT is $h=\frac{3\times4}{5}=2.4$ cm, which is also the height of the trapezium.
+@@ final | Final answer
+**Option B - 2.40 cm.**
+@@ option A | incorrect
+1.80 cm is the projection of the 3 cm side on the base ($3^2/5$), not the perpendicular height.
+@@ option B | correct
+The area of the 3-4-5 triangle gives $h=12/5=2.4$ cm, which is the distance between PQ and SR.
+@@ option C | incorrect
+4.20 cm exceeds the slant side SP = 3 cm, and a perpendicular height can never be longer than a slant side.
+@@ option D | incorrect
+5.76 cm is $2.4^2$ and is longer than both slant sides, so it cannot be the height.
+@@ takeaways | GATE takeaway
+For a trapezium with known sides, subtract the parallel sides and solve the leftover triangle.
+
+=== 2022 | EC | 3 | GA | 4
+status: verified
+derived: B
+@@ concept | Concept: counting squares in a grid
+Count squares size by size and discard those that contain the hole.
+@@ understanding | Understanding the question
+Count all axis-aligned squares of sides 1 to 4 that do not include the missing unit square.
+@@ solution | Step-by-step solution
+The hole is in row 2, column 2.
+1. Side 1: $16-1=15$ squares.
+2. Side 2: there are 9 positions; the 4 positions covering rows 1-2 or 2-3 together with columns 1-2 or 2-3 contain the hole, leaving 5.
+3. Side 3: all 4 positions contain cell (2,2), so none remain.
+4. Side 4: the whole grid contains the hole, so none.
+
+Total $=15+5=20$.
+@@ final | Final answer
+**Option B - 20.**
+@@ option A | incorrect
+15 counts only the unit squares and misses the five 2 × 2 squares that avoid the hole.
+@@ option B | correct
+The 15 unit squares plus the 5 hole-free 2 × 2 squares give exactly 20.
+@@ option C | incorrect
+21 would need one more hole-free square, but every 3 × 3 and 4 × 4 square covers the hole.
+@@ option D | incorrect
+26 includes squares that contain the hole, such as some 2 × 2 and 3 × 3 squares, which are not allowed.
+@@ takeaways | GATE takeaway
+A cell next to the centre lies inside every 3 × 3 square of a 4 × 4 grid.
+
+=== 2022 | EC | 3 | GA | 5
+status: verified
+derived: C
+@@ concept | Concept: visibility kernel of a polygon
+A point sees the whole polygon only if it lies on the inner side of the lines through every wall, including the extended walls at a reflex corner.
+@@ understanding | Understanding the question
+The gallery is V-shaped, so find which of the marked points can see into both arms.
+@@ solution | Step-by-step solution
+The only reflex corner is the notch at the top. Extend the two notch walls downwards past that corner. The region lying below both extended lines, near the bottom tip, can see the whole floor. Q and S lie in this region. P is inside the left arm and cannot see into the upper part of the right arm, because the notch blocks the line of sight. R has the mirror-image problem.
+@@ final | Final answer
+**Option C - Q and S.**
+@@ option A | incorrect
+P sits high in the left arm, so the notch hides the upper part of the right arm from it.
+@@ option B | incorrect
+Q works, but S, which is even deeper in the bottom wedge, also sees everything, so the set is incomplete.
+@@ option C | correct
+Both Q and S lie below the extensions of the two notch walls and therefore see the whole gallery.
+@@ option D | incorrect
+R is inside the right arm and cannot see the far part of the left arm past the notch.
+@@ takeaways | GATE takeaway
+Extend the walls meeting at a reflex corner to find where a single guard can stand.
+
+=== 2022 | EC | 3 | GA | 6
+status: verified
+derived: D
+@@ concept | Concept: logical inference from a passage
+A valid inference may not claim more certainty than the passage gives.
+@@ understanding | Understanding the question
+Choose the statement that follows from the passage without adding any new claim.
+@@ solution | Step-by-step solution
+The passage says two things about consequences: chemicals "may have" undesired consequences, and for the genetically modified approach it "remains to be seen". Only option D preserves exactly this level of certainty. Each of the other options adds a comparison or a definite claim that the passage never makes.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+The passage never ranks the two methods and never states that genetic engineering is dangerous.
+@@ option B | incorrect
+"Do not have any side effects" contradicts the statement that unforeseen consequences are still unknown.
+@@ option C | incorrect
+The passage does not say that genetically modified mosquitoes have undesired consequences; that is left open.
+@@ option D | correct
+It restates both claims with the same uncertainty as the passage, so it is a valid inference.
+@@ takeaways | GATE takeaway
+Reject options that turn "may" or "remains to be seen" into certainty.
+
+=== 2022 | EC | 3 | GA | 7
+status: verified
+derived: C
+@@ concept | Concept: simultaneous linear inequalities
+Solve each inequality separately and intersect the solution sets.
+@@ understanding | Understanding the question
+Find the range of x that satisfies both inequalities at the same time.
+@@ solution | Step-by-step solution
+From (i): $2x>8$, so $x>4$. From (ii): $2x<10$, so $x<5$. The intersection of the two solution sets is $4<x<5$. A quick test with $x=4.5$ gives $8>7$ and $0<1$, both true.
+@@ final | Final answer
+**Option C - 4 < x < 5.**
+@@ option A | incorrect
+Values up to −4 make $2x-1$ negative, so inequality (i) fails for every such x.
+@@ option B | incorrect
+All x ≤ 4 give $2x-1\le7$, which violates the strict inequality (i).
+@@ option C | correct
+This is exactly the overlap of x > 4 and x < 5, so both inequalities hold.
+@@ option D | incorrect
+For x ≥ 5 we get $2x-9\ge1$, which violates inequality (ii).
+@@ takeaways | GATE takeaway
+Keep track of strict and non-strict end points when intersecting ranges.
+
+=== 2022 | EC | 3 | GA | 8
+status: verified
+derived: C
+@@ concept | Concept: area from perpendicular diagonals
+A quadrilateral with perpendicular diagonals $d_1$ and $d_2$ has area $\tfrac12 d_1 d_2$.
+@@ understanding | Understanding the question
+Identify the diagonals of the figure formed by the four points and compute the area.
+@@ solution | Step-by-step solution
+1. PQ lies on the line $x=0$ and has length $1-(-3)=4$.
+2. RS lies on the line $y=-1$ and has length $2-(-2)=4$.
+3. The two segments are perpendicular and cross at $(0,-1)$, so they are the diagonals.
+4. Area $=\tfrac12\times4\times4=8$. (The figure is a square of side $2\sqrt2$.)
+@@ final | Final answer
+**Option C - 8.**
+@@ option A | incorrect
+4 is half of the correct area; it would result from halving the product of the diagonals twice.
+@@ option B | incorrect
+$4\sqrt2$ is not the area of this square: its side is $2\sqrt2$, so the area is $(2\sqrt2)^2=8$.
+@@ option C | correct
+The half-product of the two perpendicular diagonals of length 4 gives an area of 8.
+@@ option D | incorrect
+$8\sqrt2$ is the perimeter of the square (4 × 2√2), not its area.
+@@ takeaways | GATE takeaway
+Plot the points first; vertex order in the question need not be the order around the figure.
+
+=== 2022 | EC | 3 | GA | 9
+status: verified
+derived: B
+@@ concept | Concept: truth teller puzzles
+Start from the statement known to be true and deduce the truth values of all others.
+@@ understanding | Understanding the question
+Since S is always truthful, use S's statement to decide who else is lying.
+@@ solution | Step-by-step solution
+1. S is truthful, so exactly one statement among the five is true, and it is S's own.
+2. So P, Q, R and T are all lying.
+3. R's statement "P did not copy" is false, therefore P did copy.
+4. Consistency check: P's "R copied" is false, Q's "S copied" is false and T's "R is truthful" is false, all as required.
+@@ final | Final answer
+**Option B - P.**
+@@ option A | incorrect
+If R had copied, P would be telling the truth, giving two truth tellers and contradicting S.
+@@ option B | correct
+With P as the copier, only S speaks the truth, which satisfies every condition.
+@@ option C | incorrect
+If Q had copied, R's statement that P did not copy would be true, which is impossible.
+@@ option D | incorrect
+If T had copied, R's statement would again be true, so S's claim would be violated.
+@@ takeaways | GATE takeaway
+One guaranteed truthful statement about the number of truth tellers usually fixes everything.
+
+=== 2022 | EC | 3 | GA | 10
+status: verified
+derived: B
+@@ concept | Concept: symmetries of a square
+Two flips about perpendicular diagonals equal a 180 degree in-plane rotation.
+@@ understanding | Understanding the question
+Work out the final position of the corners after each sequence and compare.
+@@ solution | Step-by-step solution
+1. X flips about diagonal SQ, which swaps P and R. Y flips about diagonal PR, which swaps Q and S.
+2. So XY swaps both pairs: a $180^\circ$ rotation about T.
+3. ZZ is also a $180^\circ$ rotation, so XYZZ is $360^\circ$, the identity.
+4. ZZZZ is $4\times90^\circ=360^\circ$, also the identity.
+
+Hence (1) and (3) are equivalent, while (2) is a half turn.
+@@ final | Final answer
+**Option B - (1) and (3) are equivalent.**
+@@ option A | incorrect
+Sequence (1) returns the square to its start but (2) leaves it rotated by 180°, so they differ.
+@@ option B | correct
+Both (1) and (3) amount to a full turn, leaving every corner where it began.
+@@ option C | incorrect
+Sequence (2) is a half turn whereas (3) is a full turn, so they cannot be equivalent.
+@@ option D | incorrect
+Because (2) differs from the identity, all three sequences cannot be equivalent.
+@@ takeaways | GATE takeaway
+Track just two adjacent corners: their positions determine the whole orientation.
+
+=== 2022 | EC | 3 | EC | 11
+status: verified
+derived: A
+@@ concept | Concept: conservative vector fields
+If $\vec F=\nabla\phi$, the line integral of F around any closed path is zero.
+@@ understanding | Understanding the question
+Evaluate the circulation of the radial field around the closed contour.
+@@ solution | Step-by-step solution
+The field is $\vec F=\nabla\left(\frac{x^2+y^2}{2}\right)$, the gradient of a single-valued scalar, so its circulation around any closed loop vanishes. Green's theorem gives the same result: $\partial F_y/\partial x-\partial F_x/\partial y=0-0=0$, so the area integral over the enclosed region is zero whatever its shape.
+@@ final | Final answer
+**Option A - 0.**
+@@ option A | correct
+The curl of the field is zero everywhere, so the closed line integral is exactly zero.
+@@ option B | incorrect
+A value of 1 would require a non-zero curl inside the contour, but the curl of this field vanishes.
+@@ option C | incorrect
+$8+2\pi$ is the length of the contour (two sides of 4 and two semicircles), not the circulation of F.
+@@ option D | incorrect
+A negative value cannot arise from the traversal direction, since the integral is zero either way.
+@@ takeaways | GATE takeaway
+Check the curl before parametrising any closed contour.
+
+=== 2022 | EC | 3 | EC | 12
+status: verified
+derived: C
+@@ concept | Concept: consistency of linear systems
+A system is consistent only if rank(A) equals rank of the augmented matrix [A | b].
+@@ understanding | Understanding the question
+Decide how many vectors x satisfy both equations.
+@@ solution | Step-by-step solution
+The second row of A is the negative of the first, so rank(A) = 1. The same operation on b gives $b_2+b_1=3+1=4\neq0$. Adding the two equations yields $0=4$, a contradiction. Hence rank$[A|b]=2>$ rank$(A)$ and the system is inconsistent.
+@@ final | Final answer
+**Option C - no solutions.**
+@@ option A | incorrect
+A unique solution would need rank 3 for three unknowns, impossible with only two dependent rows.
+@@ option B | incorrect
+Infinitely many solutions would require $b_2=-b_1=-1$, but here $b_2=3$.
+@@ option C | correct
+The equations require the same expression to equal both 1 and −3, so no x satisfies them.
+@@ option D | incorrect
+A linear system can have zero, one or infinitely many solutions, never exactly two.
+@@ takeaways | GATE takeaway
+Apply to b the same row operation that reveals the dependency in A.
+
+=== 2022 | EC | 3 | EC | 13
+status: verified
+derived: B
+@@ concept | Concept: nodal analysis
+Apply KCL at the unknown node, treating a current source as a known branch current.
+@@ understanding | Understanding the question
+Find the current drawn from the 5 V source when a 1 mA source also feeds the middle node.
+@@ solution | Step-by-step solution
+Let V be the voltage at the top middle node. The 2 kΩ resistor in series with the current source does not change the 1 mA it delivers.
+1. KCL: $\frac{V-5}{2\,k\Omega}+\frac{V}{2\,k\Omega}-1\text{ mA}=0$.
+2. $2V-5=2$, so $V=3.5$ V.
+3. $I=\frac{5-3.5}{2\,k\Omega}=0.75$ mA.
+@@ final | Final answer
+**Option B - 0.75 mA.**
+@@ option A | incorrect
+1.25 mA is obtained with the current source turned off, ignoring the 1 mA it injects into the node.
+@@ option B | correct
+Nodal analysis gives V = 3.5 V and therefore I = 1.5 V / 2 kΩ = 0.75 mA.
+@@ option C | incorrect
+−0.5 mA is only the contribution of the current source to I, without the part driven by the 5 V source.
+@@ option D | incorrect
+1.16 mA does not satisfy KCL: it would imply a node voltage that leaves the currents unbalanced.
+@@ takeaways | GATE takeaway
+A resistor in series with an ideal current source has no effect on the rest of the circuit.
+
+=== 2022 | EC | 3 | EC | 14
+status: verified
+derived: B
+@@ concept | Concept: KCL on a single connecting branch
+Current can flow only around a closed path; a lone branch joining two sub-circuits carries none.
+@@ understanding | Understanding the question
+Determine whether the 10 Ω resistor is part of any closed loop.
+@@ solution | Step-by-step solution
+The left sub-circuit (3 V, 1 Ω, 2 Ω) and the right sub-circuit (3 V, 2 Ω, 1 Ω) are joined only through the 10 Ω resistor; their bottom wires are not connected to each other. Draw a closed surface around the right sub-circuit: the only wire crossing it is the 10 Ω branch. By KCL the net current through that surface is zero, so $I=0$.
+@@ final | Final answer
+**Option B - 0 A.**
+@@ option A | incorrect
+1 A would require a return path back to the left loop, and the figure provides none.
+@@ option B | correct
+With only one connection between the two parts there is no return path, so I is exactly zero.
+@@ option C | incorrect
+0.1 A would follow from wrongly assuming a common ground on the right side and a 1 V difference.
+@@ option D | incorrect
+The sign is irrelevant here because the branch cannot carry current in either direction.
+@@ takeaways | GATE takeaway
+Before writing mesh equations, check that the branch actually belongs to a loop.
+
+=== 2022 | EC | 3 | EC | 15
+status: verified
+derived: A
+@@ concept | Concept: duality and differentiation properties
+$e^{-|t|}\leftrightarrow\frac{2}{1+\omega^2}$ and $\frac{dx}{dt}\leftrightarrow j\omega X(j\omega)$.
+@@ understanding | Understanding the question
+Obtain the transform by recognising x(t) as the derivative of a simpler signal.
+@@ solution | Step-by-step solution
+1. From $e^{-|t|}\leftrightarrow\frac{2}{1+\omega^2}$, duality gives $\frac{1}{1+t^2}\leftrightarrow\pi e^{-|\omega|}$.
+2. Differentiate: $\frac{d}{dt}\frac{1}{1+t^2}=\frac{-2t}{(1+t^2)^2}$, so $x(t)=-\frac12\frac{d}{dt}\frac{1}{1+t^2}$.
+3. Therefore $X(j\omega)=-\frac12(j\omega)\pi e^{-|\omega|}=\frac{\pi}{2j}\omega e^{-|\omega|}$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It follows from duality and the derivative property, and it is imaginary and odd as required for a real odd signal.
+@@ option B | incorrect
+This transform is real, but a real and odd signal such as x(t) must have a purely imaginary transform.
+@@ option C | incorrect
+It lacks the factor ω, so it is even in ω, whereas the transform of an odd signal must be odd.
+@@ option D | incorrect
+It is real and even, which is the transform type of an even signal like $1/(1+t^2)$, not of x(t).
+@@ takeaways | GATE takeaway
+Use symmetry first: real odd signals have imaginary odd transforms.
+
+=== 2022 | EC | 3 | EC | 16
+status: verified
+derived: A
+@@ concept | Concept: minority carrier diffusion in a long bar
+In steady state with no field, excess minority carriers decay as $\Delta n(x)=\Delta n(0)e^{-x/L_n}$.
+@@ understanding | Understanding the question
+Electrons are the minority carriers in p-type material; find their density one diffusion length from the illuminated face.
+@@ solution | Step-by-step solution
+1. Equilibrium electron density $n_0=n_i^2/p_0=10^{20}/10^{17}=10^3$ cm$^{-3}$, negligible against $10^{14}$.
+2. So $\Delta n(0)\approx10^{14}$ cm$^{-3}$.
+3. At $x=2$ μm $=L_n$: $n=n_0+10^{14}e^{-1}\approx0.37\times10^{14}$ cm$^{-3}$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+One electron diffusion length reduces the excess density to 1/e of its surface value, about 0.37 × 10¹⁴.
+@@ option B | incorrect
+$0.63\times10^{13}$ does not correspond to $e^{-1}$; 0.63 is $1-e^{-1}$, the fraction that has recombined.
+@@ option C | incorrect
+A density larger than the value at the illuminated face is impossible when carriers only recombine further in.
+@@ option D | incorrect
+$10^3$ cm⁻³ is the equilibrium value, reached only many diffusion lengths away from the light.
+@@ takeaways | GATE takeaway
+Use the diffusion length of the minority carrier, here the electron, not that of the majority.
+
+=== 2022 | EC | 3 | EC | 17
+status: verified
+derived: C
+@@ concept | Concept: Boltzmann relation for carrier density
+$n=N_C\exp\left(-\frac{E_C-E_F}{kT}\right)$.
+@@ understanding | Understanding the question
+Halving the electron density moves the Fermi level; find the new separation from the conduction band.
+@@ solution | Step-by-step solution
+Taking the ratio of the Boltzmann relation at the two densities removes $N_C$:
+$(E_C-E_F)_2=(E_C-E_F)_1+kT\ln\frac{n_1}{n_2}=200+26\ln2$.
+Since $26\times0.693=18$ meV, the result is $218$ meV. Fewer electrons means the Fermi level lies further below $E_C$. The value of $n_i$ is not needed.
+@@ final | Final answer
+**Option C - 218 meV.**
+@@ option A | incorrect
+226 meV corresponds to adding a full thermal voltage of 26 meV, which would need the density to fall by a factor of e.
+@@ option B | incorrect
+174 meV subtracts 26 meV, moving the Fermi level towards the band although the electron density has decreased.
+@@ option C | correct
+The separation increases by kT ln 2 ≈ 18 meV, giving 218 meV.
+@@ option D | incorrect
+182 meV subtracts kT ln 2, which is the result for doubling the density rather than halving it.
+@@ takeaways | GATE takeaway
+Fermi level shift equals kT times the natural log of the density ratio; check the direction.
+
+=== 2022 | EC | 3 | EC | 18
+status: verified
+derived: C
+@@ concept | Concept: CMOS inverter switching point
+With input tied to output, both transistors are in saturation and carry equal current.
+@@ understanding | Understanding the question
+Find the self-biased voltage of an inverter whose input and output are shorted.
+@@ solution | Step-by-step solution
+Both devices have $V_{DS}=V_{GS}$, so each is saturated. Device strengths: $k_p\propto40\times5=200$ and $k_n\propto300\times1=300$.
+1. Equate currents: $200(4-V_O-1)^2=300(V_O-1)^2$.
+2. $\sqrt2(3-V_O)=\sqrt3(V_O-1)$.
+3. $V_O=\frac{3\sqrt2+\sqrt3}{\sqrt2+\sqrt3}=1.90$ V, which is below 2 V.
+@@ final | Final answer
+**Option C - less than 2 V.**
+@@ option A | incorrect
+At 0 V the nMOSFET would be off while the pMOSFET conducts strongly, so the output could not stay at 0 V.
+@@ option B | incorrect
+Above 2 V would require the pMOSFET to be the stronger device, but its strength 200 is below 300.
+@@ option C | correct
+The nMOSFET is stronger, pulling the balance point to about 1.9 V, just under half the supply.
+@@ option D | incorrect
+Exactly 2 V occurs only for matched strengths, that is when the two μW/L products are equal.
+@@ takeaways | GATE takeaway
+Compare μ(W/L) of the two devices: the stronger one pulls the switching point towards its rail.
+
+=== 2022 | EC | 3 | EC | 19
+status: verified
+derived: C
+@@ concept | Concept: multiplexer as a function generator
+With the variables on the select lines, the data inputs are simply the truth table.
+@@ understanding | Understanding the question
+Choose the data inputs so that the multiplexer output follows the XOR truth table.
+@@ solution | Step-by-step solution
+Here $S_1=C$ and $S_0=D$, so input $A_i$ is selected when $(CD)_2=i$. The XOR output is 1 only when C and D differ, i.e. for $CD=01$ and $10$. Hence $A_1=A_2=1$ and $A_0=A_3=0$.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+These inputs give OUTPUT = C, because the output is 1 whenever the upper select bit is 1.
+@@ option B | incorrect
+These inputs give OUTPUT = D̄, since the output is 1 exactly for the even-numbered inputs.
+@@ option C | correct
+The output is 1 only for CD = 01 and 10, which is precisely the XOR function.
+@@ option D | incorrect
+These inputs give OUTPUT = C̄, because the output is 1 whenever C is 0.
+@@ takeaways | GATE takeaway
+Read the data inputs straight off the truth table in select-line order.
+
+=== 2022 | EC | 3 | EC | 20
+status: verified
+derived: C
+@@ concept | Concept: pass transistor voltage levels
+An nMOS passes a high level only up to $V_G-V_T$; a pMOS passes a high level fully.
+@@ understanding | Understanding the question
+Find the final voltage to which each capacitor charges.
+@@ solution | Step-by-step solution
+nMOS: it conducts while $V_{GS}=5-V_1>1$. Charging stops when $V_1=4$ V.
+pMOS: the input side (5 V) is the source. $V_{SG}=5-(-5)=10$ V stays well above $|V_T|=1$ V throughout, so the channel stays on until $V_2$ equals the input, $V_2=5$ V.
+@@ final | Final answer
+**Option C - V1 = 4 V and V2 = 5 V.**
+@@ option A | incorrect
+V1 cannot reach 5 V because the nMOSFET turns off once its gate-to-source voltage falls to 1 V.
+@@ option B | incorrect
+This interchanges the two behaviours: the threshold drop belongs to the nMOSFET output, not the pMOSFET.
+@@ option C | correct
+The nMOSFET loses one threshold voltage while the pMOSFET transfers the full 5 V.
+@@ option D | incorrect
+The capacitor behind the pMOSFET charges towards the 5 V input, not towards the −5 V gate voltage.
+@@ takeaways | GATE takeaway
+nMOS gives a weak one, pMOS gives a strong one.
+
+=== 2022 | EC | 3 | EC | 21
+status: verified
+derived: C
+@@ concept | Concept: Nyquist stability criterion
+$Z=N+P$, where N is the number of clockwise encirclements of $-1/K$ and P the number of open-loop RHP poles.
+@@ understanding | Understanding the question
+Count encirclements of the critical point of G(s) for K = 2.
+@@ solution | Step-by-step solution
+For $KG(s)$ encircling $-1$, count encirclements of $-1/K=-0.5$ by $G(s)$. The point $-0.5$ lies between $-0.8$ and $-0.4$.
+1. The large circle (radius 0.8) encircles it once clockwise.
+2. The small loop between $-0.8$ and $-0.4$ also contains it and is traversed clockwise.
+3. The loop between $-0.4$ and 0 does not contain it.
+
+So $N=2$, $P=0$ and $Z=2$.
+@@ final | Final answer
+**Option C - 2.**
+@@ option A | incorrect
+Zero would mean −0.5 is not encircled, but it lies well inside the outer circle of radius 0.8.
+@@ option B | incorrect
+Counting only the outer circle misses the second clockwise encirclement made by the left inner loop.
+@@ option C | correct
+Both the outer circle and the left inner loop wind clockwise around −0.5, giving two closed-loop poles.
+@@ option D | incorrect
+Three would require the right inner loop to enclose −0.5, but it spans only from −0.4 to 0.
+@@ takeaways | GATE takeaway
+Move the critical point to −1/K instead of rescaling the whole plot.
+
+=== 2022 | EC | 3 | EC | 22
+status: verified
+derived: A
+@@ concept | Concept: root locus of a repeated pole
+n coincident poles with no zeros give n straight branches at angles $(2k+1)180^\circ/n$.
+@@ understanding | Understanding the question
+Identify the open-loop poles and zeros that produce five rays from s = −1.
+@@ solution | Step-by-step solution
+All five branches start at the single point $s=-1$ and go to infinity along straight lines, so there are five poles at $-1$ and no finite zeros. The characteristic equation $(s+1)^5+K=0$ gives $s=-1+K^{1/5}e^{j(2k+1)\pi/5}$, with angles $36^\circ,108^\circ,180^\circ,252^\circ,324^\circ$, matching the figure.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Five poles at −1 and no zeros give exactly the five rays at 36°, 108°, 180°, 252° and 324°.
+@@ option B | incorrect
+The poles of $1/(s^5+1)$ are the five distinct fifth roots of −1, so branches would start at different points.
+@@ option C | incorrect
+This has six poles and a zero at +1, so it would have a branch ending at s = 1, which the plot does not show.
+@@ option D | incorrect
+The six poles of $s^6+1$ are spread around the unit circle and there is a zero at −1, unlike the plot.
+@@ takeaways | GATE takeaway
+The point where branches originate at K = 0 is the open-loop pole location.
+
+=== 2022 | EC | 3 | EC | 23
+status: verified
+derived: C
+@@ concept | Concept: magnitude response and PSD
+$S_Y(f)=|H(f)|^2S_X(f)$, while distortionless transmission also needs linear phase.
+@@ understanding | Understanding the question
+Only the magnitude of H(f) is given; decide what follows from it.
+@@ solution | Step-by-step solution
+A pure delay requires $H(f)=e^{-j2\pi ft_0}$: unit magnitude and linear phase. The phase is not specified, so for example an all-pass with non-linear phase has the same magnitude but distorts the waveform. Statement I is therefore false. The output PSD depends only on $|H(f)|^2=1$ in the band, so $S_Y=S_X$ there and Statement II is true.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+Statement I fails because a flat magnitude says nothing about phase linearity.
+@@ option B | incorrect
+This reverses the truth values: the delay claim is unproven while the PSD relation always holds.
+@@ option C | correct
+The phase may be non-linear, yet |H|² = 1 in band keeps the power spectral density unchanged.
+@@ option D | incorrect
+Statement II is correct since the PSD relation involves only the magnitude of the response.
+@@ takeaways | GATE takeaway
+Power spectra are blind to phase; waveforms are not.
+
+=== 2022 | EC | 3 | EC | 24
+status: verified
+derived: C
+@@ concept | Concept: continuity of total current
+The displacement current between capacitor plates equals the conduction current in the connecting wires.
+@@ understanding | Understanding the question
+Relate the displacement current in the capacitor to the current in the series resistor.
+@@ solution | Step-by-step solution
+Elements in series carry the same current. Maxwell's correction to Ampère's law, $\nabla\times H=J+\partial D/\partial t$, ensures that total current is continuous: inside the capacitor the conduction current is zero and $\int\frac{\partial D}{\partial t}\cdot dS$ takes over with the same instantaneous value, $2\sin(t+\pi/2)$ A.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+This lags the resistor current by 90°, but the same series current cannot differ in phase between elements.
+@@ option B | incorrect
+This has the wrong phase; a 90° relation exists between capacitor voltage and current, not between the two currents.
+@@ option C | correct
+Continuity of current makes the displacement current identical in magnitude and phase to the conduction current.
+@@ option D | incorrect
+The displacement current is zero only for a constant electric field, but here the field varies with time.
+@@ takeaways | GATE takeaway
+Displacement current is what keeps Kirchhoff's current law valid across a capacitor.
+
+=== 2022 | EC | 3 | EC | 25
+status: verified
+derived: A,B
+@@ concept | Concept: exponential trial solutions
+Substituting an exponential into a constant coefficient PDE gives an algebraic characteristic condition.
+@@ understanding | Understanding the question
+Find which parameter pairs make the exponential satisfy the equation.
+@@ solution | Step-by-step solution
+Substituting $f=e^{\xi x+\eta y}$ gives $(a\xi^2+b\eta^2)f=f$. Since $f\neq0$, the condition is $a\xi^2+b\eta^2=1$, an ellipse in the $(\xi,\eta)$ plane. Test each pair: A gives $\tfrac12+\tfrac12=1$; B gives $1+0=1$; C gives $0$; D gives $1+1=2$.
+@@ final | Final answer
+**Options A and B.**
+@@ option A | correct
+Here $a\xi^2+b\eta^2=\frac12+\frac12=1$, so the exponential satisfies the PDE.
+@@ option B | correct
+Here $a\xi^2+b\eta^2=1+0=1$, so this solution, independent of y, is valid.
+@@ option C | incorrect
+With both parameters zero f = 1, whose second derivatives vanish while the right side is 1.
+@@ option D | incorrect
+Here the left side equals 2f, not f, because each term contributes a full unit.
+@@ takeaways | GATE takeaway
+For linear constant coefficient PDEs, reduce to the algebraic condition and simply test the options.
+
+=== 2022 | EC | 3 | EC | 26
+status: verified
+derived: B,C
+@@ concept | Concept: first order active filter
+For an inverting amplifier the gain is $-Z_f/Z_{in}$.
+@@ understanding | Understanding the question
+Determine the filter type and cutoff frequency from the input and feedback impedances.
+@@ solution | Step-by-step solution
+$\frac{V_o}{V_{in}}=-\frac{2000}{1000+\frac{1}{j\omega C}}=-\frac{2j\omega RC}{1+j\omega RC}$ with $R=1$ kΩ, $C=1$ μF.
+At $\omega\to0$ the gain is 0 and at $\omega\to\infty$ it tends to 2, so it is high pass. The cutoff is $\omega_c=1/(RC)=1/(10^3\times10^{-6})=1000$ rad/s. The feedback resistor sets only the gain.
+@@ final | Final answer
+**Options B and C.**
+@@ option A | incorrect
+A low pass filter would pass DC, but the series input capacitor blocks DC completely.
+@@ option B | correct
+The gain rises from zero at DC to 2 at high frequency, which is a high pass response.
+@@ option C | correct
+The corner is set by the input R and C: 1/(1 kΩ × 1 μF) = 1000 rad/s.
+@@ option D | incorrect
+1000/3 rad/s would use the sum 1 kΩ + 2 kΩ, but the feedback resistor does not affect the pole.
+@@ takeaways | GATE takeaway
+The input series R and C fix the pole because the virtual ground isolates them from the feedback path.
+
+=== 2022 | EC | 3 | EC | 27
+status: verified
+derived: B,C
+@@ concept | Concept: Boolean identities
+Absorption $x+xy=x$ and distribution $x+yz=(x+y)(x+z)$.
+@@ understanding | Understanding the question
+Simplify each expression and compare it with x + yz.
+@@ solution | Step-by-step solution
+Apply the identities: A reduces to $x+z$ (absorbing $xy$). B is the dual distributive law and equals $x+yz$. C reduces to $x+yz$ by absorption. D reduces to $x$. A distinguishing input such as $x=0,y=0,z=1$ confirms that A is different, and $x=0,y=z=1$ shows that D is different.
+@@ final | Final answer
+**Options B and C.**
+@@ option A | incorrect
+It simplifies to x + z, which is 1 for x = 0, y = 0, z = 1 where x + yz is 0.
+@@ option B | correct
+Expanding gives x + xz + xy + yz = x + yz, so it is equivalent.
+@@ option C | correct
+The term xy is absorbed by x, leaving x + yz exactly.
+@@ option D | incorrect
+Both product terms are absorbed, leaving only x, which misses the case y = z = 1.
+@@ takeaways | GATE takeaway
+Absorb every product containing a variable that already appears alone.
+
+=== 2022 | EC | 3 | EC | 28
+status: verified
+derived: C
+@@ concept | Concept: CMOS inverter characteristics
+Noise margins, power and delay depend on device sizing, mobility and load capacitance.
+@@ understanding | Understanding the question
+Check each statement about the CMOS inverter.
+@@ solution | Step-by-step solution
+With input high, the nMOSFET has $V_{GS}=V_{DD}$ and pulls the output to about 0 V, so $V_{DS}\approx0<V_{GS}-V_T$: it is in the linear (triode) region. The pMOSFET is off. The other statements fail: margins depend on sizing, switching consumes $CV_{DD}^2f$, and discharge current is proportional to electron mobility.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+The switching threshold shifts with the W/L ratios, so the two noise margins are equal only for matched devices.
+@@ option B | incorrect
+Charging and discharging the load capacitance dissipates a dynamic power of C V² f.
+@@ option C | correct
+The output is near 0 V, so the nMOSFET has a very small drain voltage and operates in the linear region.
+@@ option D | incorrect
+The high-to-low delay depends on the nMOSFET current, which is directly proportional to electron mobility.
+@@ takeaways | GATE takeaway
+In a settled CMOS gate the conducting device is always in the linear region.
+
+=== 2022 | EC | 3 | EC | 29
+status: verified
+derived: A,B,D
+@@ concept | Concept: entropy of a function of a random variable
+$H(g(X))\le H(X)$, with equality when g is one-to-one on the values of X.
+@@ understanding | Understanding the question
+Decide which inequalities hold for every distribution of X.
+@@ solution | Step-by-step solution
+1. The maximum entropy of a K-ary variable is $\log_2K$, reached for the uniform distribution.
+2. $g(x)=2x$ and $g(x)=2^x$ are one-to-one on the reals, so $H(2X)=H(X)=H(2^X)$ and the inequalities hold with equality.
+3. $g(x)=x^2$ is not one-to-one: for $X=\pm1$ equally likely, $H(X)=1$ but $H(X^2)=0$.
+@@ final | Final answer
+**Options A, B and D.**
+@@ option A | correct
+The uniform distribution maximises entropy, so no K-valued variable can exceed log₂K bits.
+@@ option B | correct
+Doubling relabels the values without merging any, so H(2X) equals H(X) and the inequality holds.
+@@ option C | incorrect
+Squaring can merge +v and −v into one value, which lowers the entropy below H(X).
+@@ option D | correct
+The exponential map is strictly increasing, hence one-to-one, so the entropy is preserved.
+@@ takeaways | GATE takeaway
+Entropy ignores the actual values; only merging of outcomes changes it.
+
+=== 2022 | EC | 3 | EC | 30
+status: verified
+derived: A,C
+@@ concept | Concept: d'Alembert solution
+Any $g(x-vt)+h(x+vt)$ solves $f_{tt}=v^2f_{xx}$.
+@@ understanding | Understanding the question
+Find which functions depend on x and t only through x ∓ 100t.
+@@ solution | Step-by-step solution
+Here $v^2=10000$, so $v=100$. A and C are sums of functions of $x-100t$ and $x+100t$, so they are solutions. B contains $x+1000t$, a speed of 1000. D has arguments $t\mp100x$, a speed of $1/100$: there $f_{tt}=f_{xx}/10^4$, the reciprocal relation.
+@@ final | Final answer
+**Options A and C.**
+@@ option A | correct
+Two Gaussian pulses travelling in opposite directions at speed 100 satisfy the equation.
+@@ option B | incorrect
+The second term travels at speed 1000, so its time derivative is 100 times too large.
+@@ option C | correct
+An exponential in x − 100t plus a sinusoid in x + 100t is a valid d'Alembert solution.
+@@ option D | incorrect
+These waves travel at speed 0.01, not 100, because x carries the large coefficient instead of t.
+@@ takeaways | GATE takeaway
+Read the speed as (coefficient of t) divided by (coefficient of x).
+
+=== 2022 | EC | 3 | EC | 31
+status: verified
+derived: 4.0
+@@ concept | Concept: median of a frequency distribution
+The median is the middle value of the ordered data, located through cumulative frequencies.
+@@ understanding | Understanding the question
+Find the middle observation of all the matches.
+@@ solution | Step-by-step solution
+1. Total matches: $5+7+8+25+20+17+8+4+3+2+1=100$.
+2. The median is the average of the 50th and 51st ordered values.
+3. Cumulative frequencies: 5, 12, 20, 45, 65, ...
+4. Observations 46 to 65 are all 4 wickets, so both middle values are 4.
+
+Median $=4.0$.
+@@ final | Final answer
+**4.0**
+@@ takeaways | GATE takeaway
+With an even total, average the two middle observations located by cumulative frequency.
+
+=== 2022 | EC | 3 | EC | 32
+status: verified
+derived: 0.50
+@@ concept | Concept: residue theorem
+$\oint_C f(z)dz=2\pi i\sum \text{Res}$ over poles inside a counter-clockwise contour.
+@@ understanding | Understanding the question
+Identify the enclosed pole and evaluate the integral.
+@@ solution | Step-by-step solution
+The poles are $z=\pm1$. The contour encloses $z=-1$ but passes to the left of $z=1$, and is counter-clockwise.
+1. Residue at $-1$: $\lim_{z\to-1}\frac{2^z}{z-1}=\frac{1/2}{-2}=-\frac14$.
+2. Integral $=2\pi i\left(-\tfrac14\right)=-\frac{i\pi}{2}$.
+3. Comparing with $-i\pi A$ gives $A=0.5$.
+@@ final | Final answer
+**0.50**
+@@ takeaways | GATE takeaway
+Check which poles are inside and the direction of traversal before applying residues.
+
+=== 2022 | EC | 3 | EC | 33
+status: verified
+derived: 0.0
+@@ concept | Concept: convolution with a finite pulse
+Convolving with a pulse of width 2 integrates the other signal over a sliding window of length 2.
+@@ understanding | Understanding the question
+Find the value the convolution approaches for very large t.
+@@ solution | Step-by-step solution
+For $t>2$, $y(t)=\int_0^2 x_1(t-\tau)d\tau=\int_0^2e^{-(t-\tau)}d\tau=e^{-t}(e^2-1)$. As $t\to\infty$ this tends to 0, since the sliding window moves into the region where the exponential has died out.
+@@ final | Final answer
+**0.0**
+@@ takeaways | GATE takeaway
+The final value of a convolution of a decaying signal with a finite pulse is zero.
+
+=== 2022 | EC | 3 | EC | 34
+status: verified
+derived: 5.5
+@@ concept | Concept: inversion charge above threshold
+In strong inversion $Q_{IN}=C_{OX}(V_G-V_T)$, so extra gate voltage adds charge $C_{OX}\Delta V_G$.
+@@ understanding | Understanding the question
+Find the new inversion charge after the gate voltage rises by 2 V.
+@@ solution | Step-by-step solution
+Once strong inversion is reached, the surface potential stays almost fixed and all additional gate voltage drops across the oxide. Hence
+$Q_{IN}(4)=Q_{IN}(2)+C_{OX}(4-2)=2.2+1.7\times2=5.6$ μC/cm$^2$.
+@@ final | Final answer
+**5.6 μC/cm²**
+@@ takeaways | GATE takeaway
+Differences of gate voltage avoid the need to know the threshold voltage.
+
+=== 2022 | EC | 3 | EC | 35
+status: verified
+derived: 2.99
+@@ concept | Concept: bits per symbol
+An M-ary symbol carries $\log_2M$ bits.
+@@ understanding | Understanding the question
+Compute the average number of bits per symbol in the mixed stream.
+@@ solution | Step-by-step solution
+QPSK carries $\log_24=2$ bits and 16-QAM carries $\log_216=4$ bits. Because the symbols alternate, the average is $(2+4)/2=3$ bits per symbol. At $10^6$ symbols per second the data rate is $3\times10^6$ bits per second.
+@@ final | Final answer
+**3.0 Mbps**
+@@ takeaways | GATE takeaway
+For alternating formats, average the bits per symbol, not the constellation sizes.

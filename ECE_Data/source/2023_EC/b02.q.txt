@@ -1,0 +1,152 @@
+#Q 36 | Engineering Mathematics | Probability and Statistics | Easy | 24
+A random variable X, distributed normally as $N(0,1)$, undergoes the transformation $Y=h(X)$, given in the figure. The form of the probability density function of $Y$ is (in the options, $a,b,c$ are non-zero constants and $g(y)$ is a piece-wise continuous function)
+(A) $a\delta(y-1)+b\delta(y+1)+g(y)$
+(B) $a\delta(y+1)+b\delta(y)+c\delta(y-1)+g(y)$
+(C) $a\delta(y+2)+b\delta(y)+c\delta(y-2)+g(y)$
+(D) $a\delta(y+2)+b\delta(y-2)+g(y)$
+#FIG 24 0.195 0.230 0.868 0.400 | Transfer curve with a dead zone and saturation at ±1.
+#Q 37 | Engineering Mathematics | Vector Analysis | Easy | 25
+The value of the line integral $\int_P^Q(z^2dx+3y^2dy+2xz\,dz)$ along the straight line joining the points $P(1,1,2)$ and $Q(2,3,1)$ is
+(A) 20
+(B) 24
+(C) 29
+(D) −5
+#Q 38 | Engineering Mathematics | Linear Algebra | Easy | 25
+Let $x$ be an $n\times1$ real column vector with length $l=\sqrt{x^Tx}$. The trace of the matrix $P=xx^T$ is
+(A) $l^2$
+(B) $\frac{l^2}{4}$
+(C) $l$
+(D) $\frac{l^2}{2}$
+#Q 39 | Analog Circuits | Op-amp Circuits | Easy | 26
+The $\frac{V_{OUT}}{V_{IN}}$ of the circuit shown below is
+(A) $-\frac{R_4}{R_3}$
+(B) $\frac{R_4}{R_3}$
+(C) $1+\frac{R_4}{R_3}$
+(D) $1-\frac{R_4}{R_3}$
+#FIG 26 0.195 0.146 0.868 0.425 | Inverting and non-inverting stages feeding a summing amplifier.
+#Q 40 | Analog Circuits | Diode Circuits | Medium | 27
+In the circuit shown below, $D_1$ and $D_2$ are silicon diodes with cut-in voltage of 0.7 V. $V_{IN}$ and $V_{OUT}$ are input and output voltages in volts. The transfer characteristic is
+(A) Characteristic (A) in the figure
+(B) Characteristic (B) in the figure
+(C) Characteristic (C) in the figure
+(D) Characteristic (D) in the figure
+#FIG 27 0.195 0.152 0.868 0.870 | Anti-parallel diode circuit with 1 kΩ to a 1 V source, and characteristics (A) to (D).
+#Q 41 | Control Systems | Transient and Steady-state Analysis | Easy | 28
+A closed loop system is shown in the figure where $k>0$ and $\alpha>0$. The steady state error due to a ramp input $(R(s)=\alpha/s^2)$ is given by
+(A) $\frac{2\alpha}{k}$
+(B) $\frac{\alpha}{k}$
+(C) $\frac{\alpha}{2k}$
+(D) $\frac{\alpha}{4k}$
+#FIG 28 0.195 0.151 0.868 0.285 | Unity feedback loop with plant k/(s(s+2)).
+#Q 42 | Control Systems | Transfer Function, Block Diagram and Signal Flow Graph | Easy | 29
+In the following block diagram, $R(s)$ and $D(s)$ are two inputs. The output $Y(s)$ is expressed as $Y(s)=G_1(s)R(s)+G_2(s)D(s)$. $G_1(s)$ and $G_2(s)$ are given by
+(A) $G_1=\frac{G}{1+G+GH}$ and $G_2=\frac{G}{1+G+GH}$
+(B) $G_1=\frac{G}{1+G+H}$ and $G_2=\frac{G}{1+G+H}$
+(C) $G_1=\frac{G}{1+G+H}$ and $G_2=\frac{G}{1+G+GH}$
+(D) $G_1=\frac{G}{1+G+GH}$ and $G_2=\frac{G}{1+G+H}$
+#FIG 29 0.195 0.187 0.868 0.378 | Two summing junctions, forward block G and feedback block H.
+#Q 43 | Control Systems | State Variable Analysis | Easy | 30
+The state equation of a second order system is $\dot x(t)=Ax(t)$, $x(0)$ is the initial condition. Suppose $\lambda_1$ and $\lambda_2$ are two distinct eigenvalues of $A$ and $v_1$ and $v_2$ are the corresponding eigenvectors. For constants $\alpha_1$ and $\alpha_2$, the solution, $x(t)$, of the state equation is
+(A) $\sum_{i=1}^2\alpha_ie^{\lambda_it}v_i$
+(B) $\sum_{i=1}^2\alpha_ie^{2\lambda_it}v_i$
+(C) $\sum_{i=1}^2\alpha_ie^{3\lambda_it}v_i$
+(D) $\sum_{i=1}^2\alpha_ie^{4\lambda_it}v_i$
+#Q 44 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 31
+The switch $S_1$ was closed and $S_2$ was open for a long time. At $t=0$, switch $S_1$ is opened and $S_2$ is closed, simultaneously. The value of $i_c(0^+)$, in amperes, is
+(A) 1
+(B) −1
+(C) 0.2
+(D) 0.8
+#FIG 31 0.195 0.153 0.868 0.327 | 1 A source, 0.01 F capacitor, 100 Ω with 1 H, switch S2 across the resistor and 25 Ω.
+#Q 45 | Communications | Analog Communications | Hard | 32
+Let a frequency modulated (FM) signal $x(t)=A\cos\left(\omega_ct+k_f\int_{-\infty}^tm(\lambda)d\lambda\right)$, where $m(t)$ is a message signal of bandwidth W. It is passed through a non-linear system with output $y(t)=2x(t)+5(x(t))^2$. Let $B_T$ denote the FM bandwidth. The minimum value of $\omega_c$ required to recover $x(t)$ from $y(t)$ is
+(A) $B_T+W$
+(B) $\frac32B_T$
+(C) $2B_T+W$
+(D) $\frac52B_T$
+#Q 46 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 33
+The h-parameters of a two port network are shown below. The condition for the maximum small signal voltage gain $\frac{V_{out}}{V_s}$ is
+(A) $h_{11}=0$, $h_{12}=0$, $h_{21}$ = very high and $h_{22}=0$
+(B) $h_{11}$ = very high, $h_{12}=0$, $h_{21}$ = very high and $h_{22}=0$
+(C) $h_{11}=0$, $h_{12}$ = very high, $h_{21}$ = very high and $h_{22}=0$
+(D) $h_{11}=0$, $h_{12}=0$, $h_{21}$ = very high and $h_{22}$ = very high
+#FIG 33 0.195 0.155 0.868 0.323 | h-parameter model driven by Vs with load RL.
+#Q 47 | Networks, Signals and Systems | Discrete-time Signals | Medium | 34
+Consider a discrete-time periodic signal with period $N=5$. Let the discrete-time Fourier series representation be $x[n]=\sum_{k=0}^4a_ke^{jk2\pi n/5}$, where $a_0=1$, $a_1=3j$, $a_2=2j$, $a_3=-2j$ and $a_4=-3j$. The value of the sum $\sum_{n=0}^4x[n]\sin\frac{4\pi n}{5}$ is
+(A) −10
+(B) 10
+(C) −2
+(D) 2
+#Q 48 | Networks, Signals and Systems | Discrete-time Signals | Easy | 34
+Let an input $x[n]$ having discrete time Fourier transform $X(e^{j\Omega})=1-e^{-j\Omega}+2e^{-3j\Omega}$ be passed through an LTI system. The frequency response of the LTI system is $H(e^{j\Omega})=1-\frac12e^{-j2\Omega}$. The output $y[n]$ of the system is
+(A) $\delta[n]+\delta[n-1]-\frac12\delta[n-2]-\frac52\delta[n-3]+\delta[n-5]$
+(B) $\delta[n]-\delta[n-1]-\frac12\delta[n-2]-\frac52\delta[n-3]+\delta[n-5]$
+(C) $\delta[n]-\delta[n-1]-\frac12\delta[n-2]+\frac52\delta[n-3]-\delta[n-5]$
+(D) $\delta[n]+\delta[n-1]+\frac12\delta[n-2]+\frac52\delta[n-3]+\delta[n-5]$
+#Q 49 | Networks, Signals and Systems | LTI Systems | Medium | 35
+Let $x(t)=10\cos(10.5Wt)$ be passed through an LTI system having impulse response $h(t)=\pi\left(\frac{\sin Wt}{\pi t}\right)^2\cos10Wt$. The output of the system is
+(A) $\left(\frac{15W}{4}\right)\cos(10.5Wt)$
+(B) $\left(\frac{15W}{2}\right)\cos(10.5Wt)$
+(C) $\left(\frac{15W}{8}\right)\cos(10.5Wt)$
+(D) $(15W)\cos(10.5Wt)$
+#Q 50 | Communications | Analog Communications | Easy | 36
+Let $x_1(t)$ and $x_2(t)$ be two band-limited signals having bandwidth $B=4\pi\times10^3$ rad/s each. In the figure below, the Nyquist sampling frequency, in rad/s, required to sample $y(t)$, is
+(A) $20\pi\times10^3$
+(B) $40\pi\times10^3$
+(C) $8\pi\times10^3$
+(D) $32\pi\times10^3$
+#FIG 36 0.195 0.187 0.868 0.415 | Two product modulators followed by an adder.
+#Q 51 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 37
+The S-parameters of a two port network is given as $[S]=\begin{bmatrix}S_{11}&S_{12}\\S_{21}&S_{22}\end{bmatrix}$ with reference to $Z_0$. Two lossless transmission line sections of electrical lengths $\theta_1=\beta l_1$ and $\theta_2=\beta l_2$ are added to the input and output ports for measurement purposes, respectively. The S-parameters $[S']$ of the resultant two port network is
+(A) $\begin{bmatrix}S_{11}e^{-j2\theta_1}&S_{12}e^{-j(\theta_1+\theta_2)}\\S_{21}e^{-j(\theta_1+\theta_2)}&S_{22}e^{-j2\theta_2}\end{bmatrix}$
+(B) $\begin{bmatrix}S_{11}e^{j2\theta_1}&S_{12}e^{-j(\theta_1+\theta_2)}\\S_{21}e^{-j(\theta_1+\theta_2)}&S_{22}e^{j2\theta_2}\end{bmatrix}$
+(C) $\begin{bmatrix}S_{11}e^{j2\theta_1}&S_{12}e^{j(\theta_1+\theta_2)}\\S_{21}e^{j(\theta_1+\theta_2)}&S_{22}e^{j2\theta_2}\end{bmatrix}$
+(D) $\begin{bmatrix}S_{11}e^{-j2\theta_1}&S_{12}e^{j(\theta_1+\theta_2)}\\S_{21}e^{j(\theta_1+\theta_2)}&S_{22}e^{-j2\theta_2}\end{bmatrix}$
+#FIG 37 0.195 0.262 0.868 0.470 | Two-port with line sections added at both ports.
+#Q 52 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 38
+The standing wave ratio on a 50 Ω lossless transmission line terminated in an unknown load impedance is found to be 2.0. The distance between successive voltage minima is 30 cm and the first minimum is located at 10 cm from the load. $Z_L$ can be replaced by an equivalent length $l_m$ and terminating resistance $R_m$ of the same line. The value of $R_m$ and $l_m$, respectively, are
+(A) $R_m=100$ Ω, $l_m=20$ cm
+(B) $R_m=25$ Ω, $l_m=20$ cm
+(C) $R_m=100$ Ω, $l_m=5$ cm
+(D) $R_m=25$ Ω, $l_m=5$ cm
+#FIG 38 0.195 0.203 0.868 0.462 | Line with load ZL and its equivalent line terminated in Rm.
+#Q 53 | Electromagnetics | Plane Waves and Properties | Medium | 39
+The electric field of a plane electromagnetic wave is $E=a_xC_{1x}\cos(\omega t-\beta z)+a_yC_{1y}\cos(\omega t-\beta z+\theta)$ V/m. Which of the following combination(s) will give rise to a left handed elliptically polarized (LHEP) wave?
+(A) $C_{1x}=1$, $C_{1y}=1$, $\theta=\pi/4$
+(B) $C_{1x}=2$, $C_{1y}=1$, $\theta=\pi/2$
+(C) $C_{1x}=1$, $C_{1y}=2$, $\theta=3\pi/2$
+(D) $C_{1x}=2$, $C_{1y}=1$, $\theta=3\pi/4$
+#Q 54 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 40
+The following circuit(s) representing a lumped element equivalent of an infinitesimal section of a transmission line is/are
+(A) Circuit (A) in the figure
+(B) Circuit (B) in the figure
+(C) Circuit (C) in the figure
+(D) Circuit (D) in the figure
+#FIG 40 0.195 0.200 0.868 0.630 | Candidate lumped models (A) to (D).
+#Q 55 | Engineering Mathematics | Calculus | Easy | 41
+The value of the integral $\iint_R xy\,dx\,dy$ over the region R, given in the figure, is _______ (rounded off to the nearest integer).
+#FIG 41 0.195 0.162 0.868 0.371 | Diamond-shaped region bounded by y = x, y = -x, y = x+2 and y = -x+2.
+#Q 56 | Electronic Devices | Carrier Transport | Easy | 41
+In an extrinsic semiconductor, the hole concentration is given to be $1.5n_i$ where $n_i$ is the intrinsic carrier concentration of $1\times10^{10}$ cm$^{-3}$. The ratio of electron to hole mobility for equal hole and electron drift current is given as __________ (rounded off to two decimal places).
+#Q 57 | Control Systems | Frequency Response, Bode and Nyquist Plots | Easy | 41
+The asymptotic magnitude Bode plot of a minimum phase system is shown in the figure. The transfer function of the system is $G(s)=\frac{k(s+z)^a}{s^b(s+p)^c}$, where $k,z,p,a,b$ and $c$ are positive constants. The value of $(a+b+c)$ is __________ (rounded off to the nearest integer).
+#FIG 41 0.195 0.673 0.868 0.836 | Asymptotic magnitude plot with slopes -20, 0 and -40 dB/decade.
+#Q 58 | Networks, Signals and Systems | LTI Systems | Easy | 42
+Let $x_1(t)=u(t+1.5)-u(t-1.5)$ and $x_2(t)$ is shown in the figure below. For $y(t)=x_1(t)*x_2(t)$, the $\int_{-\infty}^{\infty}y(t)dt$ is ______ (rounded off to the nearest integer).
+#FIG 42 0.195 0.175 0.868 0.293 | x2(t): impulses of strength 1 at -3 and 2 at t = 2, and a unit pulse from -1 to 1.
+#Q 59 | Communications | Random Processes | Easy | 42
+Let $X(t)$ be a white Gaussian noise with power spectral density $\frac12$ W/Hz. If $X(t)$ is input to an LTI system with impulse response $e^{-t}u(t)$, the average power of the system output is ___________ W (rounded off to two decimal places).
+#Q 60 | Electromagnetics | Plane Waves and Properties | Easy | 42
+A transparent dielectric coating is applied to glass ($\epsilon_r=4$, $\mu_r=1$) to eliminate the reflection of red light ($\lambda_0=0.75$ μm). The minimum thickness of the dielectric coating, in μm, that can be used is _________ (rounded off to two decimal places).
+#Q 61 | Electronic Devices | Energy Bands and Semiconductors | Medium | 42
+In a semiconductor device, the Fermi-energy level is 0.35 eV above the valence band energy. The effective density of states in the valence band at T = 300 K is $1\times10^{19}$ cm$^{-3}$. The thermal equilibrium hole concentration in silicon at 400 K is ____________ $\times10^{13}$ cm$^{-3}$ (rounded off to two decimal places). Given kT at 300 K is 0.026 eV.
+#Q 62 | Digital Circuits | Data Converters | Easy | 42
+A sample and hold circuit is implemented using a resistive switch and a capacitor with a time constant of 1 μs. The time for the sampling switch to stay closed to charge a capacitor adequately to a full scale voltage of 1 V with 12-bit accuracy is _______ μs (rounded off to two decimal places).
+#Q 63 | Digital Circuits | Sequential Circuits | Easy | 43
+In a given sequential circuit, initial states are $Q_1=1$ and $Q_2=0$. For a clock frequency of 1 MHz, the frequency of signal $Q_2$ in kHz, is ___________ (rounded off to the nearest integer).
+#FIG 43 0.195 0.168 0.868 0.323 | Two D flip-flops with D1 = Q2 and D2 = not Q1.
+#Q 64 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 43
+In the circuit below, the voltage $V_L$ is ____________ V (rounded off to two decimal places).
+#FIG 43 0.195 0.441 0.868 0.636 | PMOS and NMOS current mirrors driving a 1 kΩ load.
+#Q 65 | Communications | Information Theory | Easy | 44
+The frequency of occurrence of 8 symbols (a-h) is: a 1/2, b 1/4, c 1/8, d 1/16, e 1/32, f 1/64, g 1/128, h 1/128. A symbol is chosen and it is determined by asking a series of "yes/no" questions which are assumed to be truthfully answered. The average number of questions when asked in the most efficient sequence, to determine the chosen symbol, is _______ (rounded off to two decimal places).

@@ -3,6 +3,7 @@ import prisma from '../config/database';
 import { AuthRequest } from '../middleware/auth';
 import { canUse } from '../middleware/access';
 import { FEATURE_KEYS } from '../services/access/featureRegistry';
+import { departmentOf, inDepartment } from '../services/department';
 import type { ExplanationContent } from '../services/explanations/format';
 
 /**
@@ -12,8 +13,8 @@ import type { ExplanationContent } from '../services/explanations/format';
  */
 export const getQuestionExplanation = async (req: AuthRequest, res: Response) => {
   try {
-    const row = await prisma.questionExplanation.findUnique({
-      where: { questionId: req.params.id },
+    const row = await prisma.questionExplanation.findFirst({
+      where: { questionId: req.params.id, question: inDepartment(departmentOf(req)) },
       select: { questionId: true, status: true, content: true, updatedAt: true }
     });
     if (!row || row.status === 'PENDING' || row.status === 'IN_PROGRESS' || row.status === 'FAILED') {

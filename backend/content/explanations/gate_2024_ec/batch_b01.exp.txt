@@ -1,0 +1,755 @@
+# GATE 2024 EC - b01
+
+=== 2024 | EC | 7 | GA | 1
+status: verified
+derived: A
+@@ concept | Concept: word intensity analogy
+The three words in a chain describe the same feeling with steadily rising strength.
+@@ understanding | Understanding the question
+Find a word that sits between "bored" and "weary" on a scale of tiredness of interest.
+@@ solution | Step-by-step solution
+"Charm", "enamor" and "bewitch" are increasingly strong forms of attraction. In the same way the missing word must be stronger than "bored" and belong to the family of losing interest. "Jaded" means dulled and tired through excess, which leads on to "weary".
+@@ final | Final answer
+**Option A - jaded.**
+@@ option A | correct
+Jaded means tired and lacking interest, which lies between bored and weary.
+@@ option B | incorrect
+Baffled means puzzled, which is a different feeling and not a degree of boredom.
+@@ option C | incorrect
+Dead is not a stage of boredom and would not lead on to the milder word weary.
+@@ option D | incorrect
+Worsted means defeated in a contest, which has nothing to do with loss of interest.
+@@ takeaways | GATE takeaway
+Keep the same type of relation and the same direction of intensity.
+
+=== 2024 | EC | 7 | GA | 2
+status: verified
+derived: A
+@@ concept | Concept: elimination from constraints
+Any two people who share a room in an accepted allocation cannot be the siblings.
+@@ understanding | Understanding the question
+Use both accepted allocations and the fact that S and Q have no siblings to find the pair.
+@@ solution | Step-by-step solution
+1. Pairs that share a room are PR, TS, PQ and RT, so none of these is the sibling pair.
+2. S and Q are single children, so the siblings come from P, R and T.
+3. PR and RT are ruled out, leaving only P and T.
+@@ final | Final answer
+**Option A - P and T.**
+@@ option A | correct
+P and T never share a room and neither of them is a single child.
+@@ option B | incorrect
+S is stated to be a single child, so S cannot be one of the siblings.
+@@ option C | incorrect
+Q is stated to be a single child, so Q cannot be one of the siblings.
+@@ option D | incorrect
+T and R share a room in the second allocation, which siblings must not do.
+@@ takeaways | GATE takeaway
+List the excluded pairs first and then see which pair survives.
+
+=== 2024 | EC | 7 | GA | 3
+status: verified
+derived: B
+@@ concept | Concept: linear equations on ages
+The difference between two ages stays constant over time.
+@@ understanding | Understanding the question
+Two ratios at two different times give two equations in the present ages.
+@@ solution | Step-by-step solution
+1. $(a-5)/(f-5)=1/4$ gives $f=4a-15$.
+2. $(a+5)/(f+5)=2/5$ gives $5a+25=2f+10$.
+3. Substituting, $5a+25=8a-20$, so $a=15$ and $f=45$.
+4. At Aman's birth the father was $45-15=30$.
+@@ final | Final answer
+**Option B - 30 years.**
+@@ option A | incorrect
+A difference of 28 years does not satisfy both of the given ratios.
+@@ option B | correct
+With ages 15 and 45 the ratios are 10:40 and 20:50, as required.
+@@ option C | incorrect
+A difference of 35 years does not satisfy both of the given ratios.
+@@ option D | incorrect
+A difference of 32 years does not satisfy both of the given ratios.
+@@ takeaways | GATE takeaway
+The father's age at the child's birth equals the constant age difference.
+
+=== 2024 | EC | 7 | GA | 4
+status: verified
+derived: C
+@@ concept | Concept: change of base
+$1/\log_a x=\log_x a$.
+@@ understanding | Understanding the question
+Rewrite each reciprocal logarithm with the common base x and add them.
+@@ solution | Step-by-step solution
+1. The equation becomes $\log_x2+\log_x3+\log_x4=1$.
+2. Logs of the same base add: $\log_x(2\times3\times4)=1$.
+3. Therefore $x=24$, which satisfies $x>1$.
+@@ final | Final answer
+**Option C - 24.**
+@@ option A | incorrect
+For x = 4 the left side is $\log_4 24$, which is greater than 1.
+@@ option B | incorrect
+For x = 12 the left side is $\log_{12}24$, which is greater than 1.
+@@ option C | correct
+$\log_{24}24=1$, so the equation is satisfied exactly.
+@@ option D | incorrect
+For x = 36 the left side is $\log_{36}24$, which is less than 1.
+@@ takeaways | GATE takeaway
+Flip reciprocal logs before adding them.
+
+=== 2024 | EC | 7 | GA | 5
+status: verified
+derived: A
+@@ concept | Concept: factoring powers
+Take out the smallest power as a common factor.
+@@ understanding | Understanding the question
+Factorise the difference of two powers of three and read off its prime factors.
+@@ solution | Step-by-step solution
+1. $3^{199}-3^{196}=3^{196}(3^3-1)$.
+2. $3^3-1=26=2\times13$.
+3. The prime factors are 2, 3 and 13, so the greatest is 13.
+@@ final | Final answer
+**Option A - 13.**
+@@ option A | correct
+13 divides 26 and is the largest of the primes 2, 3 and 13.
+@@ option B | incorrect
+17 does not divide either $3^{196}$ or 26, so it is not a factor.
+@@ option C | incorrect
+3 is a prime factor, but it is smaller than the factor 13.
+@@ option D | incorrect
+11 does not divide either $3^{196}$ or 26, so it is not a factor.
+@@ takeaways | GATE takeaway
+Factor before attempting to evaluate large powers.
+
+=== 2024 | EC | 7 | GA | 6
+status: verified
+derived: C
+@@ concept | Concept: narrative order
+Set up the claim, then the event, then the challenge and finally the reply.
+@@ understanding | Understanding the question
+Arrange the four sentences so that each one follows logically from the earlier ones.
+@@ solution | Step-by-step solution
+R introduces Shifu's belief. S then tests it with a charging bull. P is the student's challenge to his running, which only makes sense after S. Q is Shifu's answer and closes the story, giving R-S-P-Q.
+@@ final | Final answer
+**Option C - RSPQ.**
+@@ option A | incorrect
+It starts with the chase before the belief that gives the story its point.
+@@ option B | incorrect
+It places the proclamation between the chase and the student's question.
+@@ option C | correct
+Belief, event, question and reply follow in a natural order.
+@@ option D | incorrect
+The student asks about running before the chase has been described.
+@@ takeaways | GATE takeaway
+A reply comes after its question, and a question after the event it concerns.
+
+=== 2024 | EC | 7 | GA | 7
+status: verified
+derived: D
+@@ concept | Concept: belt length around circles
+The tape is made of straight runs between centres plus arcs that add to one full circle.
+@@ understanding | Understanding the question
+Find the perimeter of the cross-section of four circles packed in a 2 by 2 square.
+@@ solution | Step-by-step solution
+1. There are four straight portions, each equal to the centre distance $2r=1$ cm.
+2. The four quarter-circle arcs add to $2\pi r=\pi$ cm.
+3. Perimeter $=4+\pi$ cm, so area $=10(4+\pi)$ cm$^2$.
+@@ final | Final answer
+**Option D - $10(4+\pi)$.**
+@@ option A | incorrect
+This is twice the required area, as if the tape were wrapped two times.
+@@ option B | incorrect
+It uses straight runs of length 2 cm and also doubles the arcs.
+@@ option C | incorrect
+It takes each straight run as 2 cm, which is twice the centre distance.
+@@ option D | correct
+Perimeter $4+\pi$ multiplied by the 10 cm width gives this area.
+@@ takeaways | GATE takeaway
+For equal circles, belt length is the polygon of centres plus one circumference.
+
+=== 2024 | EC | 7 | GA | 8
+status: verified
+derived: C
+@@ concept | Concept: comparing ratios
+Compute each ratio for both years and compare.
+@@ understanding | Understanding the question
+Read the bars and find the one statement that the data contradicts.
+@@ solution | Step-by-step solution
+| category | 2003 | 2023 |
+|---|---|---|
+| underweight | 10 | 5 |
+| normal | 50 | 30 |
+| overweight | 25 | 40 |
+| obese | 15 | 25 |
+
+Obese to normal goes from 0.30 to 0.83, which is an increase.
+@@ final | Final answer
+**Option C is the incorrect statement.**
+@@ option A | incorrect
+The ratio rises from 0.50 to 1.33, so the statement is true and is not the answer.
+@@ option B | incorrect
+The ratio falls from 0.20 to 0.17, so the statement is true and is not the answer.
+@@ option C | correct
+The ratio rises from 0.30 to 0.83, so the claimed decrease is false.
+@@ option D | incorrect
+The normal share falls from 50% to 30%, so the statement is true.
+@@ takeaways | GATE takeaway
+Note whether the question asks for the correct or the incorrect statement.
+
+=== 2024 | EC | 7 | GA | 9
+status: verified
+derived: A
+@@ concept | Concept: composition of reflections
+A left-right flip followed by a top-bottom flip equals a rotation through 180 degrees.
+@@ understanding | Understanding the question
+Undo both reflections of the displayed image to recover the original object.
+@@ solution | Step-by-step solution
+The two reflections together rotate the object by 180°, and the same rotation undoes them. Rotating the image "5:24" reverses the order of the symbols and turns each one upside down: the 4 becomes an h-like shape, 2 and 5 are unchanged, and the colon stays between the 2 and the 5. The result is "h2:5".
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It is exactly the image turned through 180 degrees.
+@@ option B | incorrect
+Here the order and the shape of the last symbol do not match a half turn.
+@@ option C | incorrect
+The colon and the digits are placed differently from the rotated image.
+@@ option D | incorrect
+The colon sits between the first two symbols instead of between 2 and 5.
+@@ takeaways | GATE takeaway
+Mirror plus water reflection is a half turn.
+
+=== 2024 | EC | 7 | GA | 10
+status: verified
+derived: A
+@@ concept | Concept: halving a rectangle
+Folding parallel to an edge halves the dimension perpendicular to that edge.
+@@ understanding | Understanding the question
+Find the final dimensions of each sheet after two folds and compare perimeters.
+@@ solution | Step-by-step solution
+1. A: folding parallel to the 24 cm edge halves 16 twice, giving 24 cm × 4 cm, perimeter 56 cm.
+2. B: folding parallel to the 16 cm edge halves 24 twice, giving 6 cm × 16 cm, perimeter 44 cm.
+3. Ratio $=56:44=14:11$.
+@@ final | Final answer
+**Option A - 14:11.**
+@@ option A | correct
+The perimeters 56 cm and 44 cm are in the ratio 14 to 11.
+@@ option B | incorrect
+This is the ratio of B to A, which is the reverse of what is asked.
+@@ option C | incorrect
+A perimeter ratio of 18 to 11 does not follow from two folds of each sheet.
+@@ option D | incorrect
+This inverts an already wrong ratio and matches neither folding.
+@@ takeaways | GATE takeaway
+Decide which dimension is halved before computing anything.
+
+=== 2024 | EC | 7 | EC | 11
+status: verified
+derived: A
+@@ concept | Concept: repeated roots
+A double root $m$ gives $(At+B)e^{mt}$.
+@@ understanding | Understanding the question
+Work backwards from the complementary function to the characteristic equation.
+@@ solution | Step-by-step solution
+The factor $t$ shows that $m=-2$ is a repeated root. The characteristic equation is $(m+2)^2=m^2+4m+4=0$, which corresponds to $y''+4y'+4y=f(t)$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Its characteristic equation has the double root −2.
+@@ option B | incorrect
+Its roots are $\pm 2j$, which give sinusoids instead of exponentials.
+@@ option C | incorrect
+Its roots are −1 and −2, giving two different exponentials.
+@@ option D | incorrect
+Its roots are −2 and −3, so no factor of t appears.
+@@ takeaways | GATE takeaway
+A factor of t in the complementary function signals a repeated root.
+
+=== 2024 | EC | 7 | EC | 12
+status: verified
+derived: A
+@@ concept | Concept: decade and octave slopes
+A slope of $20n$ dB/decade equals about $6n$ dB/octave.
+@@ understanding | Understanding the question
+Convert a slope given per decade into a slope per octave.
+@@ solution | Step-by-step solution
+An octave is a doubling of frequency, which is $\log_{10}2=0.301$ decade. Hence $40\times0.301=12.04$ dB per octave, taken as 12 dB/octave.
+@@ final | Final answer
+**Option A - 12 dB/octave.**
+@@ option A | correct
+It equals 40 multiplied by 0.301, the number of decades in an octave.
+@@ option B | incorrect
+6 dB/octave corresponds to only 20 dB/decade, a first-order slope.
+@@ option C | incorrect
+20 dB/octave would be about 66 dB/decade, far too steep.
+@@ option D | incorrect
+10 dB/octave would be about 33 dB/decade, not 40. That is not the value here.
+@@ takeaways | GATE takeaway
+20 dB/decade = 6 dB/octave for each pole or zero.
+
+=== 2024 | EC | 7 | EC | 13
+status: verified
+derived: D
+@@ concept | Concept: check stability before the final value theorem
+The theorem applies only when all poles of $sE(s)$ are in the left half plane.
+@@ understanding | Understanding the question
+Find the closed-loop poles first and then decide the behaviour of the error.
+@@ solution | Step-by-step solution
+1. Characteristic equation: $s^3+3s^2+2s+6=0$.
+2. It factors as $(s+3)(s^2+2)=0$.
+3. The poles $\pm j\sqrt2$ lie on the imaginary axis, so the error keeps oscillating and has no limit.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+This is what the final value theorem suggests for a type-1 system, but the loop is not asymptotically stable.
+@@ option B | incorrect
+The error does not settle at one third because undamped oscillations persist.
+@@ option C | incorrect
+The error does not settle at one quarter because undamped oscillations persist.
+@@ option D | correct
+The imaginary-axis pole pair produces a sustained sinusoid in the error.
+@@ takeaways | GATE takeaway
+Never apply the final value theorem without a stability check.
+
+=== 2024 | EC | 7 | EC | 14
+status: review
+derived: A
+note: Official key is MTA (marks to all). With the usual normalisation x(0)=1 the Nyquist criterion is option A; the question does not state x(0).
+@@ concept | Concept: Nyquist zero-ISI criterion
+$x(mT)=\delta[m]$ is equivalent to a flat folded spectrum.
+@@ understanding | Understanding the question
+State the frequency-domain condition for samples of one pulse to vanish at other symbol instants.
+@@ solution | Step-by-step solution
+1. Require $x(0)=1$ and $x(mT)=0$ for $m\ne0$.
+2. Sampling in time repeats the spectrum: $\sum_n x(nT)\delta(t-nT)$ has transform $\frac1T\sum_m X(f+m/T)$.
+3. The left side transforms to 1, so $\sum_m X(f+m/T)=T$.
+@@ final | Final answer
+**Marks to all (official key).** The standard criterion is option A.
+@@ option A | incorrect
+This is the standard criterion when x(0)=1. It is not credited alone because the key awards marks to all.
+@@ option B | incorrect
+The constant would be 1/T only for a pulse normalised with x(0) equal to $1/T^2$, which is not the convention.
+@@ option C | incorrect
+The spectral copies are spaced by the symbol rate 1/T, not by the symbol period T.
+@@ option D | incorrect
+It has the wrong spacing of the copies and also the unusual constant.
+@@ takeaways | GATE takeaway
+Zero ISI means the spectrum folded at the symbol rate is constant.
+
+=== 2024 | EC | 7 | EC | 15
+status: verified
+derived: A
+@@ concept | Concept: shorted line
+$z_{in}=j\tan\beta l$.
+@@ understanding | Understanding the question
+Evaluate the normalised input impedance at distances of λ/8, λ/4, 3λ/8 and λ/2.
+@@ solution | Step-by-step solution
+The electrical lengths $\beta l$ are 45°, 90°, 135° and 180°. Their tangents are 1, infinite, −1 and 0, so $z_{inA}=j1$, $z_{inB}=\infty$, $z_{inC}=-j1$ and $z_{inD}=0$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+All four values agree with j tan(βl) at the marked planes.
+@@ option B | incorrect
+It places an open circuit at λ/8, where the impedance is purely inductive with value 1.
+@@ option C | incorrect
+It starts with a capacitive value, which a short gives only between λ/4 and λ/2.
+@@ option D | incorrect
+The magnitude at λ/8 must be tan 45°, which is 1 and not 0.4.
+@@ takeaways | GATE takeaway
+A shorted line repeats every λ/2 and is open at λ/4.
+
+=== 2024 | EC | 7 | EC | 16
+status: verified
+derived: B
+@@ concept | Concept: conservative fields
+An electrostatic field has zero curl.
+@@ understanding | Understanding the question
+Compute the curl of each field and see which of them can be an electrostatic field.
+@@ solution | Step-by-step solution
+1. $(\nabla\times F_1)_z=A(\partial x/\partial x-\partial y/\partial y)=0$.
+2. $(\nabla\times F_2)_z=A(-1-1)=-2A\ne0$.
+3. Only $F_1$ can be written as the gradient of a potential, namely of $Axy$.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The second field has a non-zero curl, so it cannot be electrostatic.
+@@ option B | correct
+The first field is curl free and the second is not.
+@@ option C | incorrect
+It has the two fields the wrong way round. This is therefore wrong.
+@@ option D | incorrect
+The first field is the gradient of Axy and is therefore a valid electrostatic field.
+@@ takeaways | GATE takeaway
+Electrostatic fields are irrotational.
+
+=== 2024 | EC | 7 | EC | 17
+status: verified
+derived: A
+@@ concept | Concept: test-current analysis
+Apply an input current, find the gate voltage and take the ratio.
+@@ understanding | Understanding the question
+The drain is grounded, C1 joins gate and source, and CL loads the source.
+@@ solution | Step-by-step solution
+1. The input current $i$ flows through $C_1$, so $v_{gs}=i/(j\omega C_1)$.
+2. KCL at the source: $i+g_mv_{gs}=j\omega C_Lv_s$.
+3. $v_g=v_s+v_{gs}$ gives $Z_{in}=\frac{1}{j\omega C_1}+\frac{1}{j\omega C_L}+\frac{g_m}{(j\omega)^2C_1C_L}$.
+4. Since $(j\omega)^2=-\omega^2$, the last term is negative.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It contains both capacitor impedances and a negative resistance term from the transistor.
+@@ option B | incorrect
+The sign of the resistive term is wrong because $j^2$ equals −1.
+@@ option C | incorrect
+It is the series pair of capacitors alone and ignores the transistor current.
+@@ option D | incorrect
+The two capacitors are in series for the input current, not added in parallel.
+@@ takeaways | GATE takeaway
+A follower with capacitive load presents negative resistance, the basis of Colpitts oscillators.
+
+=== 2024 | EC | 7 | EC | 18
+status: verified
+derived: A
+@@ concept | Concept: unity-gain buffer with finite gain
+$A_{CL}=A/(1+A)$.
+@@ understanding | Understanding the question
+The whole output is fed back to the second input of the differential pair.
+@@ solution | Step-by-step solution
+The feedback factor is 1 because $v_{out}$ drives the other gate directly. Therefore $A_{CL}=\frac{A}{1+A}=\frac{40}{41}=0.9756$, which rounds to 0.976.
+@@ final | Final answer
+**Option A - 0.976.**
+@@ option A | correct
+It equals 40 divided by 41, the closed-loop gain of a buffer.
+@@ option B | incorrect
+Exactly unity would need an infinite open-loop gain.
+@@ option C | incorrect
+A negative feedback buffer cannot have a gain above one.
+@@ option D | incorrect
+This is about half the correct value and would need a much smaller loop gain.
+@@ takeaways | GATE takeaway
+Unity feedback leaves a gain error of about 1/A.
+
+=== 2024 | EC | 7 | EC | 19
+status: verified
+derived: A
+@@ concept | Concept: essential prime implicants
+A prime implicant is essential if it alone covers some minterm.
+@@ understanding | Understanding the question
+Group the minterms on a K-map and find the groups that cannot be replaced.
+@@ solution | Step-by-step solution
+1. $\bar B\bar D$ covers 0, 2, 8, 10 and is the only cover of 0 and 2.
+2. $BD$ covers 5, 7, 13, 15 and is the only cover of 5 and 7.
+3. The rest, 12 and 14, can be covered by $AB$ or by $A\bar D$, so neither is essential.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+These two groups each contain minterms that no other prime implicant covers.
+@@ option B | incorrect
+AB is not essential and the essential group of corner cells is left out.
+@@ option C | incorrect
+AB is not essential and the essential group BD is left out.
+@@ option D | incorrect
+AB is a prime implicant but its minterms are all covered by other choices.
+@@ takeaways | GATE takeaway
+Essential means owning at least one minterm exclusively.
+
+=== 2024 | EC | 7 | EC | 20
+status: verified
+derived: A
+@@ concept | Concept: noise through a filter
+Output variance is $\frac{N_0}{2}\int h^2(t)\,dt$.
+@@ understanding | Understanding the question
+Find the mean square value of white noise after a first-order RC filter.
+@@ solution | Step-by-step solution
+1. $h(t)=\frac{1}{RC}e^{-t/RC}u(t)$.
+2. $\int h^2 dt=\frac{1}{2RC}$.
+3. Variance $=\frac{N_0}{2}\cdot\frac{1}{2RC}=\frac{N_0}{4RC}$, the same at every instant since the process is stationary.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It equals the input density times the filter energy 1/(2RC).
+@@ option B | incorrect
+This forgets the factor one half from the energy of the impulse response.
+@@ option C | incorrect
+This is four times too large and ignores both factors of one half.
+@@ option D | incorrect
+This is eight times the correct variance and has no basis in the integral.
+@@ takeaways | GATE takeaway
+The noise bandwidth of an RC low-pass filter is 1/(4RC).
+
+=== 2024 | EC | 7 | EC | 21
+status: verified
+derived: A
+@@ concept | Concept: scaling property of convolution
+$x(at)*h(at)=\frac{1}{|a|}y(at)$.
+@@ understanding | Understanding the question
+Both the input and the impulse response are stretched by the same factor.
+@@ solution | Step-by-step solution
+Substituting $\tau'=0.5\tau$ in $\int x(0.5\tau)h(0.5(t-\tau))d\tau$ gives $d\tau=2d\tau'$, so the output is $2\int x(\tau')h(0.5t-\tau')d\tau'=2y(0.5t)$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The substitution produces a factor of two and the same time stretch.
+@@ option B | incorrect
+The factor 1/a appears only once, not twice. So the gain of 4 is wrong.
+@@ option C | incorrect
+Stretched inputs give a stretched output, not a compressed one.
+@@ option D | incorrect
+Time is scaled by one half, not by one quarter, and the gain is 2.
+@@ takeaways | GATE takeaway
+Time-scaling both signals scales the convolution by 1/|a|.
+
+=== 2024 | EC | 7 | EC | 22
+status: verified
+derived: A
+@@ concept | Concept: three temperature regimes
+Freeze-out, extrinsic saturation and intrinsic behaviour.
+@@ understanding | Understanding the question
+The horizontal axis is 1/T, so high temperature is on the left.
+@@ solution | Step-by-step solution
+At very high $T$ (small $1/T$) intrinsic carriers dominate and $n$ rises steeply. At moderate $T$ all donors are ionised and $n\approx N_D$ is flat. At low $T$ donors freeze out and $n$ falls.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It shows the intrinsic rise, the flat extrinsic region and freeze-out in the right order.
+@@ option B | incorrect
+A constant concentration ignores both intrinsic generation and freeze-out.
+@@ option C | incorrect
+It includes freeze-out but misses the intrinsic rise at high temperature.
+@@ option D | incorrect
+A single straight line describes only one thermally activated regime.
+@@ takeaways | GATE takeaway
+Read the direction of a 1/T axis before judging the curve.
+
+=== 2024 | EC | 7 | EC | 23
+status: verified
+derived: A
+@@ concept | Concept: centre-tapped full-wave rectifier
+$V_{avg}=2V_m/\pi$, where $V_m$ is the peak of each half winding.
+@@ understanding | Understanding the question
+The n:1 ratio refers to the whole secondary winding, which is split by the centre tap.
+@@ solution | Step-by-step solution
+1. Whole secondary peak $=10/n$, so each half has peak $5/n$.
+2. $V_{avg}=\frac{2(5/n)}{\pi}=\frac{10}{n\pi}$.
+3. $\frac{10}{n\pi}=\frac{2.5}{\pi}$ gives $n=4$.
+@@ final | Final answer
+**Option A - 4.**
+@@ option A | correct
+With n = 4 each half winding peaks at 1.25 V, giving an average of 2.5/π.
+@@ option B | incorrect
+With n = 8 the average would be only 1.25/π, half the given value.
+@@ option C | incorrect
+With n = 12 the average would be about 0.83/π, far below the given value.
+@@ option D | incorrect
+With n = 16 the average would be 0.625/π, a quarter of the given value.
+@@ takeaways | GATE takeaway
+Halve the secondary voltage for a centre-tapped rectifier.
+
+=== 2024 | EC | 7 | EC | 24
+status: verified
+derived: A,C,D
+@@ concept | Concept: poles, zeros and value theorems
+Stability needs poles inside the unit circle; minimum phase also needs zeros inside it.
+@@ understanding | Understanding the question
+Locate the poles and zeros and apply the initial and final value theorems.
+@@ solution | Step-by-step solution
+1. Poles $\pm1/3$ are inside the unit circle: stable.
+2. Zeros $z=\pm j\sqrt{1.5}$ have magnitude 1.22, outside the circle.
+3. $h[0]=\lim_{z\to\infty}H(z)=2$.
+4. A stable causal system has $h[n]\to0$.
+@@ final | Final answer
+**Options A, C and D.**
+@@ option A | correct
+Both poles have magnitude one third, inside the unit circle.
+@@ option B | incorrect
+The zeros have magnitude about 1.22, so the system is not minimum phase.
+@@ option C | correct
+The ratio of the leading coefficients gives h[0] equal to 2.
+@@ option D | correct
+The impulse response of a stable system decays to zero.
+@@ takeaways | GATE takeaway
+Check zeros as well as poles for minimum phase.
+
+=== 2024 | EC | 7 | EC | 25
+status: verified
+derived: A,C
+@@ concept | Concept: continuity equation
+Integrate over an arbitrary volume and use the divergence theorem.
+@@ understanding | Understanding the question
+Convert the differential form of the conservation law into integral forms.
+@@ solution | Step-by-step solution
+Integrating gives $\int_V\partial\rho/\partial t\,dv=-\int_V\nabla\cdot(\rho u)\,dv$. The divergence theorem turns the right side into $-\oint_S\rho u\cdot\hat n\,ds$. Since $V$ is arbitrary, the steps reverse.
+@@ final | Final answer
+**Options A and C.**
+@@ option A | correct
+The mass inside decreases at the rate at which it flows outward through the surface.
+@@ option B | incorrect
+The sign is wrong: outward flow cannot increase the mass inside.
+@@ option C | correct
+It is the direct volume integral of the differential equation.
+@@ option D | incorrect
+It drops the minus sign that appears when the divergence term is moved across.
+@@ takeaways | GATE takeaway
+Outward flux is balanced by a loss of the enclosed quantity.
+
+=== 2024 | EC | 7 | EC | 26
+status: verified
+derived: A,B,C
+@@ concept | Concept: drift and diffusion balance
+At equilibrium the two electron current components cancel.
+@@ understanding | Understanding the question
+The concentration is highest at B and falls towards both A and C.
+@@ solution | Step-by-step solution
+1. Between B and C electrons diffuse towards C, so the conventional diffusion current is from C to B.
+2. Drift current is opposite: B to C, and the field points the same way.
+3. Between B and A the diffusion current is A to B, so drift current and field are from B to A.
+@@ final | Final answer
+**Options A, B and C.**
+@@ option A | correct
+Electrons move from B to C, so the current they carry points from C to B.
+@@ option B | correct
+Drift cancels diffusion, which points from A to B, so drift points from B to A.
+@@ option C | correct
+The field is along the drift current, from B towards C.
+@@ option D | incorrect
+The field between B and A points from B to A, not from A to B.
+@@ takeaways | GATE takeaway
+Electron diffusion current points towards increasing concentration.
+
+=== 2024 | EC | 7 | EC | 27
+status: verified
+derived: 2047
+@@ concept | Concept: instruction field widths
+A field for $N$ choices needs $\lceil\log_2N\rceil$ bits.
+@@ understanding | Understanding the question
+Subtract the opcode and register fields from the 32-bit word to size the immediate.
+@@ solution | Step-by-step solution
+1. Opcode for 40 instructions: 6 bits.
+2. Each of three register fields for 24 registers: 5 bits, 15 in total.
+3. Immediate: $32-6-15=11$ bits.
+4. Largest unsigned value: $2^{11}-1=2047$.
+@@ final | Final answer
+**2047.**
+@@ takeaways | GATE takeaway
+Round each field width up to a whole number of bits.
+
+=== 2024 | EC | 7 | EC | 28
+status: verified
+derived: 2.49
+@@ concept | Concept: AM power
+A sinusoid of amplitude $V$ carries $V^2/2$ into 1 Ω.
+@@ understanding | Understanding the question
+Use the carrier power and the sideband fraction to find the sideband amplitude.
+@@ solution | Step-by-step solution
+1. $A^2/2=50$, so $A=10$ V.
+2. Two sidebands carry $2\times B^2/2=B^2$.
+3. $\frac{B^2}{50+B^2}=\frac19$ gives $8B^2=50$, so $B=2.5$ V.
+@@ final | Final answer
+**2.50 V.**
+@@ takeaways | GATE takeaway
+Total power is carrier power plus both sidebands.
+
+=== 2024 | EC | 7 | EC | 29
+status: verified
+derived: 11
+@@ concept | Concept: positional notation
+$(12)_r=r+2$ and $(37)_r=3r+7$.
+@@ understanding | Understanding the question
+Convert the coefficients to decimal in terms of r and substitute the root.
+@@ solution | Step-by-step solution
+1. Substituting gives $64-8(r+2)+(3r+7)=0$.
+2. This simplifies to $55-5r=0$.
+3. Hence $r=11$, which is larger than the digits used and than 8.
+@@ final | Final answer
+**11.**
+@@ takeaways | GATE takeaway
+The coefficients are in base r, and so must be expanded before solving.
+
+=== 2024 | EC | 7 | EC | 30
+status: verified
+derived: 5
+@@ concept | Concept: linear dependence
+Three vectors fail to be a basis when their determinant is zero.
+@@ understanding | Understanding the question
+Set the determinant of the matrix formed by the three vectors to zero.
+@@ solution | Step-by-step solution
+Expanding along the first row: $2(-7+15)-(-3)(21-3)+\alpha(-15+1)=16+54-14\alpha$. Setting this to zero gives $\alpha=5$.
+@@ final | Final answer
+**α = 5.**
+@@ takeaways | GATE takeaway
+Basis in n dimensions means n vectors with a non-zero determinant.
+
+=== 2024 | EC | 7 | EC | 31
+status: verified
+derived: 2
+@@ concept | Concept: supernode analysis
+A voltage source between two nodes links their voltages and combines their KCL equations.
+@@ understanding | Understanding the question
+Relate the two top node voltages through the dependent source and apply KCL.
+@@ solution | Step-by-step solution
+1. $I_0=V_1/1k$ and $V_2=V_1+1000I_0=2V_1$.
+2. So $I_x=V_2/1k=2I_0$.
+3. Supernode: $5=I_0+2+I_x$ mA, giving $I_0=1$ mA.
+4. $I_x=2$ mA.
+@@ final | Final answer
+**2 mA.**
+@@ takeaways | GATE takeaway
+The 1 kΩ in series with a current source does not affect the current.
+
+=== 2024 | EC | 7 | EC | 32
+status: verified
+derived: 0.75
+@@ concept | Concept: RL time constant
+$\tau=L/R_{eq}$ with independent sources switched off.
+@@ understanding | Understanding the question
+Find the resistance seen by the inductor after the switch is closed.
+@@ solution | Step-by-step solution
+1. Open the current source.
+2. The two 4 Ω resistors are in parallel: 2 Ω.
+3. In series with the 2 Ω on the source side, $R_{eq}=4$ Ω.
+4. $\tau=3/4=0.75$ s.
+@@ final | Final answer
+**0.75 s.**
+@@ takeaways | GATE takeaway
+Initial conditions do not affect the time constant.
+
+=== 2024 | EC | 7 | EC | 33
+status: verified
+derived: 0.50
+@@ concept | Concept: symmetry
+For continuous i.i.d. variables, neither ordering is favoured.
+@@ understanding | Understanding the question
+Find the probability that one uniform variable is at least as large as another.
+@@ solution | Step-by-step solution
+By symmetry $P(X>Y)=P(Y>X)$. The event $X=Y$ has probability zero for continuous variables. The two equal probabilities therefore add to one, so $P(X\ge Y)=0.5$.
+@@ final | Final answer
+**0.50.**
+@@ takeaways | GATE takeaway
+Use symmetry before integrating.
+
+=== 2024 | EC | 7 | EC | 34
+status: verified
+derived: 4
+@@ concept | Concept: maximum entropy
+Entropy is largest for equiprobable symbols and equals $\log_2M$.
+@@ understanding | Understanding the question
+Find the upper limit of the entropy of a sixteen-symbol source.
+@@ solution | Step-by-step solution
+With $M=16$ equally likely symbols each has probability $1/16$. Then $H=\sum\frac1{16}\log_2 16=\log_2 16=4$ bits per symbol.
+@@ final | Final answer
+**4 bits.**
+@@ takeaways | GATE takeaway
+The maximum entropy of M symbols is log2 of M.
+
+=== 2024 | EC | 7 | EC | 35
+status: verified
+derived: 0.250
+@@ concept | Concept: energy in a constant-voltage element
+$W=V_Z\,\Delta Q$.
+@@ understanding | Understanding the question
+The capacitor discharges until the Zener stops conducting.
+@@ solution | Step-by-step solution
+1. Current flows while the capacitor voltage exceeds 5 V, so it ends at 5 V.
+2. Charge moved: $10\,\mu F\times5\,V=50$ μC.
+3. The Zener holds 5 V while this charge passes: $W=5\times50=250$ μJ $=0.25$ mJ.
+@@ final | Final answer
+**0.250 mJ.**
+@@ takeaways | GATE takeaway
+For a constant voltage drop, energy is voltage times charge.

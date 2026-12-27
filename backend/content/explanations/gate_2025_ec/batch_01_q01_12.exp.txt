@@ -1,0 +1,296 @@
+# GATE 2025 EC (session 6) - Q1-12.
+
+=== 2025 | EC | 6 | GA | 1
+status: verified
+derived: A
+@@ concept | Concept: words ordered by intensity
+In each group the first word is the strongest form of the idea and the last is the mildest.
+@@ understanding | Understanding the question
+Group-I runs from strongest to mildest criticism. Find the strongest form of "praise" for Group-II.
+@@ solution | Step-by-step solution
+1. Abuse is harsher than insult, which is harsher than ridicule.
+2. Group-II is the positive counterpart: appreciate is mild, praise is stronger.
+3. The word meaning "to praise very highly" is **extol**.
+@@ final | Final answer
+**Option A - Extol.**
+@@ option A | correct
+To extol is to praise enthusiastically, the strongest term in the chain.
+@@ option B | incorrect
+To prize means to value highly; it describes an attitude rather than an intense form of praising.
+@@ option C | incorrect
+To appropriate means to take something for one's own use, unrelated to praise.
+@@ option D | incorrect
+To espouse means to adopt or support a cause, not to praise intensely.
+@@ takeaways | GATE takeaway
+In analogy chains, fix the direction of intensity from the complete group first.
+
+=== 2025 | EC | 6 | GA | 2
+status: verified
+derived: D
+@@ concept | Concept: third conditional
+An unreal past condition takes "had + past participle" in the if-clause and "would/could have + past participle" in the result.
+@@ understanding | Understanding the question
+"Had I learnt acting as a child" is an inverted form of "If I had learnt acting".
+@@ solution | Step-by-step solution
+1. The condition refers to the past and did not happen.
+2. The result clause therefore needs a modal perfect.
+3. Only **could have been** fits.
+@@ final | Final answer
+**Option D - could have been.**
+@@ option A | incorrect
+"Will be" is a simple future and cannot follow an unreal past condition.
+@@ option B | incorrect
+"Can be" expresses present possibility, which clashes with the past condition.
+@@ option C | incorrect
+"Am going to be" states a present intention about the future, not a missed past outcome.
+@@ option D | correct
+It expresses a possibility that was lost because the past condition was not met.
+@@ takeaways | GATE takeaway
+"Had + subject + participle" signals the third conditional.
+
+=== 2025 | EC | 6 | GA | 3
+status: verified
+derived: B
+@@ concept | Concept: geometric progression of frequencies
+Each semitone multiplies frequency by $2^{1/12}$, so $k$ semitones multiply it by $2^{k/12}$.
+@@ understanding | Understanding the question
+Count the steps from C to F# and raise the common ratio to that power.
+@@ solution | Step-by-step solution
+1. Steps: C#, D, D#, E, F, F# make 6 steps.
+2. Ratio $=2^{6/12}=2^{1/2}=\sqrt2$.
+3. The value 130.8 Hz is not needed, since it cancels in the ratio.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+$\sqrt[6]{2}=2^{2/12}$ is only two semitones (C to D).
+@@ option B | correct
+Six semitones give $2^{6/12}=\sqrt2$. This is the ratio of the frequencies six semitone steps apart, as computed above.
+@@ option C | incorrect
+$\sqrt[4]{2}=2^{3/12}$ corresponds to three semitones (C to D#).
+@@ option D | incorrect
+A ratio of 2 needs twelve semitones, a full octave.
+@@ takeaways | GATE takeaway
+Count the intervals, not the notes.
+
+=== 2025 | EC | 6 | GA | 4
+status: verified
+derived: B
+@@ concept | Concept: self-similar curves
+If every iteration replaces each segment by $m$ segments of $1/r$ the length, the total length is multiplied by $m/r$.
+@@ understanding | Understanding the question
+Each segment is replaced by 5 segments, each one third as long.
+@@ solution | Step-by-step solution
+1. Iteration 0 has length 1.
+2. Iteration 1 has 5 segments of length $1/3$: total $5/3$.
+3. The same replacement applies to every segment, so after $n$ iterations the length is $(5/3)^n$.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+$(5/3)^{n/2}$ gives $\sqrt{5/3}$ after one iteration instead of $5/3$.
+@@ option B | correct
+The length is multiplied by 5/3 at each step, starting from 1.
+@@ option C | incorrect
+$(5/3)^{2n}$ gives $25/9$ after the first iteration, which is too long.
+@@ option D | incorrect
+It matches at $n=1$ but predicts an exponent of 6 at $n=2$, although the factor per step is constant.
+@@ takeaways | GATE takeaway
+Fractal length = (pieces × scale)$^n$.
+
+=== 2025 | EC | 6 | GA | 5
+status: verified
+derived: A
+@@ concept | Concept: the signum function
+$|x|/x$ equals $+1$ for $x>0$ and $-1$ for $x<0$; it is undefined at 0.
+@@ understanding | Understanding the question
+Find the graph of the negative of the signum function.
+@@ solution | Step-by-step solution
+1. For $x>0$: $f(x)=-1$.
+2. For $x<0$: $f(x)=-(-x)/x=+1$.
+3. The graph is a horizontal line at $+1$ on the left and at $-1$ on the right.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It shows +1 for negative x and -1 for positive x. The function asked for must be -1 for negative x and +1 for positive x, so this is the mirror image.
+@@ option B | incorrect
+This is the graph of $+|x|/x$; the leading minus sign has been ignored.
+@@ option C | incorrect
+These are spikes at $x=\pm1$, but the function is constant on each side.
+@@ option D | incorrect
+This resembles $-1/x$-type curves whose magnitude changes with x, while $|f(x)|$ is always 1.
+@@ takeaways | GATE takeaway
+Test one positive and one negative value to select a graph.
+
+=== 2025 | EC | 6 | GA | 6
+status: verified
+derived: B
+@@ concept | Concept: paragraph ordering
+Start with the sentence that introduces the topic; then follow referring words such as "this" and "such".
+@@ understanding | Understanding the question
+Arrange P, Q, R, S into a coherent paragraph about adaptation.
+@@ solution | Step-by-step solution
+1. Q introduces the idea that organisms adapt: it is the opener.
+2. S develops it: those able to adapt are more likely to survive.
+3. R says "this process of adaptation is driven by natural selection".
+4. P closes with the long-term result: "over time, such adaptations lead to" new species.
+@@ final | Final answer
+**Option B - Q → S → R → P.**
+@@ option A | incorrect
+P cannot open the paragraph because "such adaptations" has nothing to refer to.
+@@ option B | correct
+Introduction, elaboration, mechanism and long-term consequence follow in order.
+@@ option C | incorrect
+R begins with "This process", which needs adaptation to have been mentioned before.
+@@ option D | incorrect
+S followed by P then R then Q places the general introduction last.
+@@ takeaways | GATE takeaway
+Sentences with "this/such" are never openers.
+
+=== 2025 | EC | 6 | GA | 7
+status: verified
+derived: D
+@@ concept | Concept: triangle inequality for a broken stick
+Three lengths adding to 1 form a triangle exactly when every one is less than $0.5$.
+@@ understanding | Understanding the question
+Pieces are $b_1$, $b_2-b_1$, $1-b_2$. Find the condition that is not required.
+@@ solution | Step-by-step solution
+1. $b_1<0.5$.
+2. $1-b_2<0.5\Rightarrow b_2>0.5$.
+3. $b_2-b_1<0.5\Rightarrow b_2<b_1+0.5$.
+4. $b_1+b_2<1$ is not implied: $b_1=0.3$, $b_2=0.75$ forms a triangle (0.3, 0.45, 0.25) yet $b_1+b_2=1.05$.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+It is necessary, since the first piece must be shorter than half the stick.
+@@ option B | incorrect
+It is necessary, since the last piece $1-b_2$ must be shorter than 0.5.
+@@ option C | incorrect
+It is necessary, since the middle piece $b_2-b_1$ must be shorter than 0.5.
+@@ option D | correct
+A valid triangle can have $b_1+b_2$ greater than 1, so this is not a necessary condition.
+@@ takeaways | GATE takeaway
+"Not necessary" is proved by one counterexample that still works.
+
+=== 2025 | EC | 6 | GA | 8
+status: review
+derived: A
+note: Official key is MTA (marks to all). After round 2 the player U has already left, so "4th student behind U" in round 4 is undefined and no option follows.
+@@ concept | Concept: elimination on a circle
+"Behind" means counter-clockwise when the players move clockwise.
+@@ understanding | Understanding the question
+Clockwise order: P, R, T, Q, S, V, U, W. Apply the four eliminations in turn.
+@@ solution | Step-by-step solution
+1. 4th behind P (W, U, V, S): **S** leaves.
+2. 5th behind Q (T, R, P, W, U): **U** leaves.
+3. 3rd behind V (Q, T, R): **R** leaves.
+4. Round 4 counts from U, who is no longer in the game, so the instruction cannot be carried out.
+5. The official key therefore awards marks to all. If one counted from U's old seat (between V and W), the 4th behind would be P, leaving T, Q, V, W.
+@@ final | Final answer
+**Marks to all (official key).** The nearest intended answer is Q, T, V, W.
+@@ option A | incorrect
+It contains S, who is removed in the very first round.
+@@ option B | incorrect
+It keeps P and drops W; this does not follow from the stated rules.
+@@ option C | incorrect
+It contains R, who is removed in the third round. A player already eliminated cannot appear in the list of those remaining.
+@@ option D | incorrect
+Q, T, V, W is obtained only by assuming U's empty seat for round 4, so the key does not credit it alone.
+@@ takeaways | GATE takeaway
+Track who has already left before applying the next rule.
+
+=== 2025 | EC | 6 | GA | 9
+status: verified
+derived: C
+@@ concept | Concept: reading totals from a table
+Total medals = gold + silver + bronze for each nation.
+@@ understanding | Understanding the question
+Find the statement that the data contradict.
+@@ solution | Step-by-step solution
+1. Totals: USA 125, Canada 90, Japan 45, Australia 52, France 64.
+2. Sum of all five $=376$.
+3. USA + Canada $=215$, which is $57\%$ of 376, not less than 50%.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+The statement is true: France has 64, third after USA (125) and Canada (90).
+@@ option B | incorrect
+The statement is true: USA and Canada remain first and second by total.
+@@ option C | correct
+It is the incorrect statement, because the two nations hold 57% of the medals.
+@@ option D | incorrect
+The statement is true: Canada's 90 is exactly twice Japan's 45.
+@@ takeaways | GATE takeaway
+Compute all totals once, then test each statement.
+
+=== 2025 | EC | 6 | GA | 10
+status: verified
+derived: B
+@@ concept | Concept: slab charges followed by tax
+Find which slab applies, write the billed amount as a linear function of the fee, and set it to the limit.
+@@ understanding | Understanding the question
+Billed amount $=1.18\times(\text{fee}+\text{overhead})\le 10{,}00{,}000$.
+@@ solution | Step-by-step solution
+1. Fee $F>5{,}00{,}000$: overhead $=1{,}00{,}000+0.1(F-5{,}00{,}000)=50{,}000+0.1F$.
+2. $1.18(1.1F+50{,}000)=10{,}00{,}000$.
+3. $1.1F+50{,}000=8{,}47{,}457.6$.
+4. $F=7{,}24{,}961$.
+@@ final | Final answer
+**Option B - ₹ 7,24,961.**
+@@ option A | incorrect
+₹7,01,438 gives a bill of about ₹9,69,000, below the maximum allowed.
+@@ option B | correct
+It makes the bill exactly ₹10,00,000, which is the largest amount the client can pay, so no higher fee is affordable.
+@@ option C | incorrect
+₹7,51,232 gives a bill above ₹10,34,000, exceeding the limit.
+@@ option D | incorrect
+₹7,75,784 pushes the bill well above ₹10,00,000. So it overshoots the amount allowed by the question.
+@@ takeaways | GATE takeaway
+Check the assumed slab against the answer.
+
+=== 2025 | EC | 6 | EC | 11
+status: verified
+derived: A
+@@ concept | Concept: rank of an upper triangular matrix
+Rank is the number of linearly independent rows.
+@@ understanding | Understanding the question
+Rows 1 and 2 are always independent. At least one of the last two rows must add a new direction.
+@@ solution | Step-by-step solution
+1. (i) Rows 3 and 4 are both $(0,0,0,\beta)$ with $\beta\ne0$: one new direction, rank 3.
+2. (ii) Rows 3 and 4 are zero: rank 2.
+3. (iii) Row 3 is $(0,0,\alpha,0)$, row 4 zero: rank 3.
+4. (iv) All diagonal entries non-zero: rank 4.
+@@ final | Final answer
+**Option A - (i), (iii) and (iv).**
+@@ option A | correct
+These three cases give ranks 3, 3 and 4, all at least three.
+@@ option B | incorrect
+Case (iv) works, but so do (i) and (iii). So an option naming only case (iv) leaves out other valid cases.
+@@ option C | incorrect
+Case (ii) gives only rank 2, so it is the one that fails.
+@@ option D | incorrect
+It leaves out (iv), where the rank is 4, which is also at least three.
+@@ takeaways | GATE takeaway
+A zero on the diagonal of a triangular matrix does not by itself fix the rank; look at the rows.
+
+=== 2025 | EC | 6 | EC | 12
+status: verified
+derived: B
+@@ concept | Concept: convergence tests
+The p-series $\sum n^{-p}$ converges only for $p>1$; telescoping and factorial series converge.
+@@ understanding | Understanding the question
+Test three positive-term series. Decide which of them converge.
+@@ solution | Step-by-step solution
+1. (i) p-series with $p=1/2$: diverges.
+2. (ii) $\frac{1}{n(n+1)}=\frac1n-\frac1{n+1}$: telescopes to 1.
+3. (iii) $\sum 1/n!=e-1$: converges.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+Series (iii) also converges, to $e-1$. So an option that leaves series (iii) out is incomplete.
+@@ option B | correct
+(ii) sums to 1 and (iii) to $e-1$, while (i) diverges.
+@@ option C | incorrect
+Series (ii) converges too, since it telescopes. Any option that excludes series (ii) is therefore wrong.
+@@ option D | incorrect
+Series (i) diverges because its terms decay more slowly than $1/n$.
+@@ takeaways | GATE takeaway
+Terms tending to zero do not guarantee convergence.

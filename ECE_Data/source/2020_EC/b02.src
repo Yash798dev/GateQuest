@@ -1,0 +1,383 @@
+@Q 36 | Engineering Mathematics | Linear Algebra | Medium | 9
+Consider the following system of linear equations. $x_1+2x_2=b_1$; $2x_1+4x_2=b_2$; $3x_1+7x_2=b_3$; $3x_1+9x_2=b_4$. Which one of the following conditions ensures that a solution exists for the above system?
+(A) $b_2=2b_1$ and $6b_1-3b_3+b_4=0$
+(B) $b_3=2b_1$ and $6b_1-3b_3+b_4=0$
+(C) $b_2=2b_1$ and $3b_1-6b_3+b_4=0$
+(D) $b_3=2b_1$ and $3b_1-6b_3+b_4=0$
+%C consistency conditions :: Every linear dependency among the left sides must also hold for the right sides.
+%U Find the dependencies among the four equations.
+%S The second equation's left side is twice the first, so $b_2=2b_1$. Write row 4 as $a(\text{row }1)+c(\text{row }3)$: $a+3c=3$, $2a+7c=9$, giving $a=-6$, $c=3$. So $b_4=-6b_1+3b_3$, that is $6b_1-3b_3+b_4=0$.
+%F **Option A.**
+%oA Both conditions reproduce the two dependencies of the coefficient matrix.
+%oB b3 = 2b1 is not required, since row 3 is not a multiple of row 1.
+%oC The second condition has the wrong coefficients: row 4 is −6 row 1 plus 3 row 3.
+%oD Both conditions are wrong: they do not correspond to any dependency among the rows.
+%T Four equations in two unknowns with rank two need two compatibility conditions.
+@Q 37 | Engineering Mathematics | Differential Equations | Easy | 9
+Which one of the following options contains two solutions of the differential equation $\frac{dy}{dx}=(y-1)x$?
+(A) $\ln|y-1|=0.5x^2+C$ and $y=1$
+(B) $\ln|y-1|=2x^2+C$ and $y=1$
+(C) $\ln|y-1|=0.5x^2+C$ and $y=-1$
+(D) $\ln|y-1|=2x^2+C$ and $y=-1$
+%C separable equations :: Separating variables may lose constant solutions that make the divisor zero.
+%U Find the general family and any constant solution.
+%S For $y\ne1$: $\frac{dy}{y-1}=x\,dx$ gives $\ln|y-1|=\frac{x^2}{2}+C$. Also $y=1$ makes both sides zero, so it is a solution lost by dividing by $y-1$.
+%F **Option A.**
+%oA It contains the integrated family and the constant solution y = 1.
+%oB Differentiating 2x² gives 4x, which does not match the factor x in the equation.
+%oC y = −1 gives dy/dx = 0 but (y − 1)x = −2x, so it is not a solution.
+%oD Both parts are wrong: the coefficient of x² and the constant solution.
+%T Check separately the values that make the separated denominator vanish.
+@Q 38 | Networks, Signals and Systems | Circuit Analysis | Medium | 9
+The current I in the given network is
+(A) 0 A.
+(B) $2.38\angle-96.37^\circ$ A.
+(C) $2.38\angle143.63^\circ$ A.
+(D) $2.38\angle-23.63^\circ$ A.
+#FIG 9 0.16 0.674 0.73 0.877 | Two series sources 120 at -90 degrees and 120 at -30 degrees with three equal impedances Z = 80 - j35
+%C KCL with phasors :: The middle wire carries the difference of the currents in the two impedances connected to it.
+%U Find the current in the wire joining the two midpoints.
+%S The midpoints are at one potential. Upper Z has voltage $V_1=120\angle-90^\circ$ and lower Z has $-V_2$, with $V_2=120\angle-30^\circ$. At the middle junction $I+\frac{V_1}{Z}=\frac{-V_2}{Z}$, so
+$I=-\frac{V_1+V_2}{Z}=-\frac{207.85\angle-60^\circ}{87.32\angle-23.63^\circ}=2.38\angle143.63^\circ$ A.
+%F **Option C.**
+%oA The two sources differ in phase and are not balanced about the midpoint, so the current is not zero.
+%oB This angle does not result from the phasor sum at −60 degrees divided by Z.
+%oC The sum of the source voltages divided by Z, with the sign reversed, gives this phasor.
+%oD The magnitude is right but this has the opposite direction to the marked current.
+%T Fix the reference direction before adding phasor currents.
+@Q 39 | Networks, Signals and Systems | Discrete-time Signals | Easy | 10
+A finite duration discrete-time signal x[n] is obtained by sampling the continuous-time signal x(t) = cos(200πt) at sampling instants t = n/400, n = 0, 1, ..., 7. The 8-point discrete Fourier transform (DFT) of x[n] is defined as $X[k]=\sum_{n=0}^7x[n]e^{-j\pi kn/4}$, k = 0, 1, ..., 7. Which one of the following statements is TRUE?
+(A) All X[k] are non-zero.
+(B) Only X[4] is non-zero.
+(C) Only X[2] and X[6] are non-zero.
+(D) Only X[3] and X[5] are non-zero.
+%C DFT of a periodic sinusoid :: A sinusoid with an integer number of cycles in the window occupies two bins.
+%U Find the digital frequency and the corresponding DFT bins.
+%S $x[n]=\cos(200\pi n/400)=\cos(\pi n/2)$. The bin spacing is $2\pi/8=\pi/4$, so $\pi/2$ is bin 2 and $-\pi/2$ is bin 6. The record holds exactly two cycles, so there is no leakage.
+%F **Option C.**
+%oA With an integer number of cycles there is no spectral leakage into other bins.
+%oB X[4] corresponds to frequency π, which the signal does not contain.
+%oC The two exponentials of the cosine fall exactly on bins 2 and 6.
+%oD Bins 3 and 5 correspond to 3π/4 and 5π/4, which are not present.
+%T Bin number equals the number of cycles in the record.
+@Q 40 | Control Systems | State Variable Analysis | Medium | 10
+For the given circuit, which one of the following is the correct state equation?
+(A) $\frac{d}{dt}\begin{bmatrix}v\\i\end{bmatrix}=\begin{bmatrix}-4&4\\-2&-4\end{bmatrix}\begin{bmatrix}v\\i\end{bmatrix}+\begin{bmatrix}0&4\\4&0\end{bmatrix}\begin{bmatrix}i_1\\i_2\end{bmatrix}$
+(B) $\frac{d}{dt}\begin{bmatrix}v\\i\end{bmatrix}=\begin{bmatrix}-4&-4\\-2&4\end{bmatrix}\begin{bmatrix}v\\i\end{bmatrix}+\begin{bmatrix}4&4\\4&0\end{bmatrix}\begin{bmatrix}i_1\\i_2\end{bmatrix}$
+(C) $\frac{d}{dt}\begin{bmatrix}v\\i\end{bmatrix}=\begin{bmatrix}4&-4\\-2&-4\end{bmatrix}\begin{bmatrix}v\\i\end{bmatrix}+\begin{bmatrix}0&4\\4&4\end{bmatrix}\begin{bmatrix}i_1\\i_2\end{bmatrix}$
+(D) $\frac{d}{dt}\begin{bmatrix}v\\i\end{bmatrix}=\begin{bmatrix}-4&-4\\-2&-4\end{bmatrix}\begin{bmatrix}v\\i\end{bmatrix}+\begin{bmatrix}4&0\\0&4\end{bmatrix}\begin{bmatrix}i_1\\i_2\end{bmatrix}$
+#FIG 10 0.24 0.339 0.60 0.472 | Circuit with sources i1 and i2, 2 Ohm and 1 Ohm resistors, a 0.5 H inductor and a 0.25 F capacitor
+%C state equations of a circuit :: Write KCL for the capacitor and KVL for the inductor.
+%U Express dv/dt and di/dt in terms of the states and sources.
+%S Capacitor node: $0.25\dot v=i+i_2-\frac v1$, so $\dot v=-4v+4i+4i_2$.
+Inductor: left node voltage is $2(i_1-i)$, so $0.5\dot i=2(i_1-i)-v$, giving $\dot i=-2v-4i+4i_1$.
+%F **Option A.**
+%oA Both rows match the capacitor and inductor equations term by term.
+%oB It has the wrong signs for i in the first row and in the second diagonal entry.
+%oC A positive coefficient of v in the capacitor equation would make the circuit unstable.
+%oD The source matrix is interchanged: i2 feeds the capacitor node and i1 the inductor equation.
+%T Check that diagonal entries of a passive circuit are negative.
+@Q 41 | Electronic Devices | P-N Junction and Zener Diode | Medium | 10
+A one-sided abrupt pn junction diode has a depletion capacitance $C_D$ of 50 pF at a reverse bias of 0.2 V. The plot of $1/C_D^2$ versus the applied voltage V for this diode is a straight line as shown in the figure below. The slope of the plot is _______ $\times10^{20}$ F$^{-2}$V$^{-1}$.
+(A) −5.7
+(B) −3.8
+(C) −1.2
+(D) −0.4
+#FIG 10 0.28 0.764 0.55 0.893 | Plot of 1/C_D^2 against V: a straight line with negative slope, extrapolated to the positive V axis
+%C C-V characteristic :: $\frac1{C_D^2}=\frac{2(V_{bi}-V)}{q\varepsilon NA^2}$.
+%U Determine the slope from one capacitance value and the shape of the plot.
+%S $1/C_D^2=4\times10^{20}$ F$^{-2}$ at $V=-0.2$ V. The line reaches zero at $V=V_{bi}$, so the slope is $-\frac{4\times10^{20}}{V_{bi}+0.2}$. The question gives no value for $V_{bi}$ and the figure has no numerical intercept, so the slope cannot be fixed. The official key awarded marks to all (MTA). For example $V_{bi}=0.85$ V would give −3.8.
+%F **Marks to All (official).** The built-in voltage is missing, so no unique slope exists.
+%oA It would require a built-in voltage of about 0.5 V, which is not stated anywhere in the question.
+%oB It would require a built-in voltage of about 0.85 V, which the question does not provide.
+%oC It would require a built-in voltage above 3 V, which is also not supplied by the data.
+%oD It would require an unrealistically large built-in voltage of about 9.8 V.
+%T A straight line needs two points; here only one is given.
+@Q 42 | Electronic Devices | MOS Capacitor and MOSFET | Medium | 11
+The band diagram of a p-type semiconductor with a band-gap of 1 eV is shown. Using this semiconductor, a MOS capacitor having $V_{TH}$ of −0.16 V, $C'_{ox}$ of 100 nF/cm$^2$ and a metal work function of 3.87 eV is fabricated. There is no charge within the oxide. If the voltage across the capacitor is $V_{TH}$, the magnitude of depletion charge per unit area (in C/cm$^2$) is
+(A) $1.70\times10^{-8}$
+(B) $0.52\times10^{-8}$
+(C) $1.41\times10^{-8}$
+(D) $0.93\times10^{-8}$
+#FIG 11 0.30 0.166 0.57 0.389 | Band diagram: electron affinity 4 eV, Ec to Ei 0.5 eV and Fermi level 0.2 eV above Ev
+%C MOS threshold voltage :: $V_{TH}=\phi_{ms}+2\phi_F+\frac{|Q_d|}{C'_{ox}}$.
+%U Compute the work function difference and solve for the depletion charge.
+%S $\phi_F=0.5-0.2=0.3$ V. Semiconductor work function $=4+0.5+0.3=4.8$ eV, so $\phi_{ms}=3.87-4.8=-0.93$ V.
+$-0.16=-0.93+0.6+|Q_d|/C'_{ox}$ gives $|Q_d|/C'_{ox}=0.17$ V and $|Q_d|=1.7\times10^{-8}$ C/cm$^2$.
+%F **Option A.**
+%oA It follows from 0.17 V across an oxide capacitance of 100 nF/cm².
+%oB This value does not satisfy the threshold equation with φms = −0.93 V and 2φF = 0.6 V.
+%oC It would correspond to an oxide drop of 0.141 V, not the 0.17 V required.
+%oD It would correspond to using the work function difference itself in place of the oxide drop.
+%T The semiconductor work function is measured from vacuum level to its Fermi level.
+@Q 43 | Electronic Devices | BJT | Medium | 11
+The base of an npn BJT T1 has a linear doping profile $N_B(x)$ as shown below. The base of another npn BJT T2 has a uniform doping $N_B$ of $10^{17}$ cm$^{-3}$. All other parameters are identical for both the devices. Assuming that the hole density profile is the same as that of doping, the common-emitter current gain of T2 is
+(A) approximately 2.0 times that of T1.
+(B) approximately 0.3 times that of T1.
+(C) approximately 2.5 times that of T1.
+(D) approximately 0.7 times that of T1.
+#FIG 11 0.23 0.571 0.64 0.718 | Base doping falling linearly from 1e17 at the emitter side to 1e14 at the collector side
+%C Gummel number :: The current gain is inversely proportional to the integrated base doping $\int_0^WN_B\,dx$.
+%U Compare the Gummel numbers of the two base profiles.
+%S T1: $\int N_B\,dx=\frac{10^{17}+10^{14}}{2}W\approx0.5\times10^{17}W$. T2: $10^{17}W$. With β inversely proportional to this number, $\beta_2/\beta_1\approx0.5$. None of the options equals 0.5, and the official key awarded marks to all (MTA).
+%F **Marks to All (official).** The simple Gummel number estimate is β2 ≈ 0.5 β1, which is not listed.
+%oA A factor of 2 is the reciprocal of the estimate; T2 has more base charge and so lower gain.
+%oB A factor of 0.3 does not follow from the ratio of the integrated doping values.
+%oC A factor of 2.5 would mean the uniformly and more heavily doped base has the higher gain.
+%oD A factor of 0.7 is not obtained from the Gummel numbers, whose ratio is one half.
+%T More integrated base charge means lower current gain.
+@Q 44 | Electronic Devices | Optoelectronic Devices | Medium | 11
+A pn junction solar cell of area 1.0 cm$^2$, illuminated uniformly with 100 mW cm$^{-2}$, has the following parameters: Efficiency = 15%, open circuit voltage = 0.7 V, fill factor = 0.8, and thickness = 200 μm. The charge of an electron is $1.6\times10^{-19}$ C. The average optical generation rate (in cm$^{-3}$s$^{-1}$) is
+(A) $0.84\times10^{19}$.
+(B) $5.57\times10^{19}$.
+(C) $1.04\times10^{19}$.
+(D) $83.60\times10^{19}$.
+%C solar cell photocurrent :: $\eta P_{in}=V_{oc}I_{sc}FF$ and $I_{sc}=qGAt$.
+%U Obtain the short circuit current and convert it into a generation rate per unit volume.
+%S Maximum output $=15$ mW, so $I_{sc}=\frac{0.015}{0.7\times0.8}=26.8$ mA. Volume $=1\times0.02=0.02$ cm$^3$. $G=\frac{0.0268}{1.6\times10^{-19}\times0.02}=0.84\times10^{19}$ cm$^{-3}$s$^{-1}$.
+%F **Option A.**
+%oA It is the short circuit current divided by charge and cell volume.
+%oB This would follow from using the incident power instead of the delivered power.
+%oC 1.04 × 10¹⁹ corresponds to omitting the fill factor or voltage correctly in the current.
+%oD This is two orders too large and would follow from using the thickness in the wrong unit.
+%T Convert 200 micrometres to 0.02 cm before dividing.
+@Q 45 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 12
+For the BJT in the amplifier shown below, $V_{BE}=0.7$ V, kT/q = 26 mV. Assume that BJT output resistance ($r_o$) is very high and the base current is negligible. The capacitors are also assumed to be short circuited at signal frequencies. The input $v_i$ is direct coupled. The low frequency voltage gain $v_o/v_i$ of the amplifier is
+(A) −89.42
+(B) −128.21
+(C) −178.85
+(D) −256.42
+#FIG 12 0.20 0.170 0.63 0.430 | Common emitter amplifier with Rc 10 k, RL 10 k, bypassed RE 20 k and supplies of +10 V and -10 V
+%C common emitter gain :: $A_v=-g_m(R_C\|R_L)$ with $g_m=I_C/V_T$.
+%U Find the bias current and then the small signal gain.
+%S The base is at 0 V DC, so the emitter is at −0.7 V and $I_E=\frac{-0.7+10}{20k}=0.465$ mA. $g_m=0.465/26=17.88$ mS. $R_C\|R_L=5$ kΩ. $A_v=-17.88\times5=-89.42$.
+%F **Option A.**
+%oA It uses the bias current of 0.465 mA and the 5 kΩ parallel load.
+%oB −128.21 does not correspond to the computed transconductance and load.
+%oC −178.85 uses the 10 kΩ collector resistor alone, ignoring the coupled load.
+%oD −256.42 comes from an incorrect bias current combined with the unloaded resistance.
+%T The bypassed emitter resistor sets the bias but not the AC gain.
+@Q 46 | Electronic Devices | MOS Capacitor and MOSFET | Easy | 12
+An enhancement MOSFET of threshold voltage 3 V is being used in the sample and hold circuit given below. Assume that the substrate of the MOS device is connected to −10 V. If the input voltage $V_I$ lies between ±10 V, the minimum and the maximum values of $V_G$ required for proper sampling and holding respectively, are
+(A) 3 V and −3 V.
+(B) 10 V and −10 V.
+(C) 13 V and −7 V.
+(D) 10 V and −13 V.
+#FIG 12 0.23 0.624 0.62 0.734 | MOSFET switch between Vi and a hold capacitor with a pulsed gate voltage
+%C analog switch gate levels :: To pass the whole signal range the switch needs $V_{GS}>V_T$; to block it, $V_{GS}<V_T$ for every signal value.
+%U Find the gate voltage for reliable turn-on and turn-off.
+%S Sampling: the device must conduct even for $V_I=+10$ V, so $V_G\ge10+3=13$ V. Holding: it must stay off even for the lowest signal $-10$ V, so $V_G\le-10+3=-7$ V.
+%F **Option C - 13 V and −7 V.**
+%oA These levels could not turn the switch on for inputs above 0 V.
+%oB 10 V cannot pass inputs above 7 V because of the threshold drop.
+%oC 13 V keeps the channel on at the highest input and −7 V keeps it off at the lowest.
+%oD The on level of 10 V is insufficient to sample a +10 V input.
+%T Design the on level for the highest input and the off level for the lowest.
+@Q 47 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 13
+Using the incremental low frequency small-signal model of the MOS device, the Norton equivalent resistance of the following circuit is
+(A) $r_{ds}+R+g_mr_{ds}R$
+(B) $\frac{r_{ds}+R}{1+g_mr_{ds}}$
+(C) $r_{ds}+\frac1{g_m}+R$
+(D) $r_{ds}+R$
+#FIG 13 0.34 0.089 0.53 0.196 | MOSFET with grounded gate, drain resistor R to VDD and output taken at the source
+%C resistance looking into the source :: For a common gate stage, $R_{in}=\frac{r_{ds}+R}{1+g_mr_{ds}}$.
+%U Apply a test voltage at the source and find the resulting current.
+%S Apply $v_x$ at the source with the gate at AC ground, so $v_{gs}=-v_x$. Current drawn $i_x=g_mv_x+\frac{v_x-i_xR}{r_{ds}}$. So $i_x(r_{ds}+R)=v_x(1+g_mr_{ds})$ and $R_N=\frac{r_{ds}+R}{1+g_mr_{ds}}$.
+%F **Option B.**
+%oA This is the resistance seen looking into the drain of a source degenerated transistor.
+%oB The drain side resistance is divided by the intrinsic gain factor when seen from the source.
+%oC Resistances cannot simply be added in series for an active device in this way.
+%oD It ignores the controlled current source, which greatly lowers the resistance at the source.
+%T Looking into a source divides resistance by (1 + gm ro).
+@Q 48 | Digital Circuits | Number Representations | Easy | 13
+P, Q, and R are the decimal integers corresponding to the 4-bit binary number 1100 considered in signed magnitude, 1's complement, and 2's complement representations, respectively. The 6-bit 2's complement representation of (P + Q + R) is
+(A) 110101
+(B) 110010
+(C) 111101
+(D) 111001
+%C signed number formats :: The same bit pattern has different values in different signed representations.
+%U Decode 1100 three ways, add, and re-encode in six bits.
+%S Signed magnitude: $-4$. 1's complement: $-(0011)=-3$. 2's complement: $-(0100)=-4$. Sum $=-11$. $+11=001011$; invert and add one: $110101$.
+%F **Option A - 110101.**
+%oA This is the 6-bit 2's complement of $+11=001011$, so it represents $-11=P+Q+R$.
+%oB 110010 represents −14, which is not the sum of the three values.
+%oC 111101 represents −3, only one of the three terms.
+%oD 111001 represents −7, the sum of only two of the three values.
+%T Verify the answer by converting it back to decimal.
+@Q 49 | Digital Circuits | Sequential Circuits | Medium | 13
+The state diagram of a sequence detector is shown below. State $S_0$ is the initial state of the sequence detector. If the output is 1, then
+(A) the sequence 01010 is detected.
+(B) the sequence 01011 is detected.
+(C) the sequence 01110 is detected.
+(D) the sequence 01001 is detected.
+#FIG 13 0.18 0.544 0.70 0.785 | Mealy state diagram with states S0 to S4 and edge labels input/output
+%C Mealy sequence detector :: Trace the path from the initial state to the transition that outputs 1.
+%U Find the input string leading to the only transition with output 1.
+%S The only transition with output 1 is $S_4\to S_3$ on input 0. The path to S4 from S0 is: 0 (to S1), 1 (to S2), 0 (to S3), 1 (to S4). Adding the final 0 gives 01010. Returning to S3 allows overlapping detection.
+%F **Option A - 01010.**
+%oA Following inputs 0, 1, 0, 1, 0 ends on the output-1 transition.
+%oB The fifth input 1 takes the machine from S4 to S0 with output 0.
+%oC After 0, 1 an input 1 returns from S2 to S0, so this sequence never reaches S4.
+%oD After 0, 1, 0 an input 0 returns from S3 to S1, so S4 is not reached.
+%T Trace backwards from the output-producing edge.
+@Q 50 | Control Systems | Routh-Hurwitz Stability and Root Locus | Medium | 14
+The characteristic equation of a system is $s^3+3s^2+(K+2)s+3K=0$. In the root locus plot for the given system, as K varies from 0 to ∞, the break-away or break-in point(s) lie within
+(A) (−1, 0).
+(B) (−2, −1).
+(C) (−3, −2).
+(D) (−∞, −3).
+%C real axis root locus :: Rewrite as $1+KG(s)=0$; a break-away lies on a locus segment joining two poles.
+%U Identify the open loop poles and zero and locate the break-away segment.
+%S $s(s+1)(s+2)+K(s+3)=0$, so $G(s)=\frac{s+3}{s(s+1)(s+2)}$. Real axis locus exists on $[-1,0]$ and $[-3,-2]$. The segment between the two poles 0 and −1 must contain a break-away point. The segment from −2 to −3 joins a pole to a zero and needs none.
+%F **Option A.**
+%oA Two branches starting at 0 and −1 meet in this interval and leave the real axis.
+%oB No part of the root locus lies between −2 and −1, because an even number of poles and zeros is to the right.
+%oC One branch simply moves from the pole at −2 to the zero at −3.
+%oD No part of the real axis to the left of −3 belongs to the locus.
+%T A segment between two adjacent poles always contains a break-away point.
+@Q 51 | Analog Circuits | Op-amp Circuits | Easy | 14
+The components in the circuit given below are ideal. If R = 2 kΩ and C = 1 μF, the −3 dB cut-off frequency of the circuit in Hz is
+(A) 14.92
+(B) 34.46
+(C) 59.68
+(D) 79.58
+#FIG 14 0.21 0.283 0.62 0.444 | Inverting op-amp low pass with R and C in feedback and 2C, 2R from the inverting node to ground
+%C virtual ground :: Elements connected from the virtual ground to ground carry no current.
+%U Find the pole of the inverting amplifier.
+%S The inverting input is a virtual ground, so 2C and 2R have zero voltage across them and can be removed. The gain is $-\frac{R\|\frac1{sC}}{R}=\frac{-1}{1+sRC}$. $f_c=\frac1{2\pi RC}=\frac1{2\pi\times2\times10^{-3}}=79.58$ Hz.
+%F **Option D - 79.58 Hz.**
+%oA 14.92 Hz comes from wrongly combining all the resistors and capacitors.
+%oB 34.46 Hz does not correspond to the feedback time constant of 2 ms.
+%oC 59.68 Hz results from an incorrect equivalent time constant that includes 2C.
+%oD It equals 1/(2πRC) for the feedback elements alone.
+%T Ignore components that are across a virtual ground and ground.
+@Q 52 | Communications | Analog Communications | Easy | 14
+For the modulated signal $x(t)=m(t)\cos(2\pi f_ct)$, the message signal $m(t)=4\cos(1000\pi t)$ and the carrier frequency $f_c$ is 1 MHz. The signal x(t) is passed through a demodulator, as shown in the figure below. The output y(t) of the demodulator is
+(A) cos(460πt).
+(B) cos(920πt).
+(C) cos(1000πt).
+(D) cos(540πt).
+#FIG 14 0.19 0.625 0.69 0.750 | Multiplier with cos(2 pi (fc + 40) t) followed by an ideal low pass filter of cut-off 510 Hz
+%C coherent demodulation with frequency offset :: The offset splits the message into two sidebands at $f_m\pm\Delta f$.
+%U Multiply, discard high frequency terms and apply the filter.
+%S After multiplication the low frequency part is $\frac{4}{2}\cos(1000\pi t)\cos(80\pi t)=\cos(1080\pi t)+\cos(920\pi t)$. These are 540 Hz and 460 Hz. The 510 Hz filter passes only 460 Hz: $y=\cos(920\pi t)$.
+%F **Option B.**
+%oA cos(460πt) has a frequency of 230 Hz, confusing the Hz value with the angular coefficient.
+%oB It is the 460 Hz component, the only one inside the passband.
+%oC The exact message frequency would appear only if the local carrier had no offset.
+%oD cos(540πt) is a 270 Hz tone, which is not produced by the multiplication.
+%T Convert between angular frequency and hertz carefully.
+@Q 53 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Hard | 15
+For an infinitesimally small dipole in free space, the electric field $E_\theta$ in the far field is proportional to $(e^{-jkr}/r)\sin\theta$, where k = 2π/λ. A vertical infinitesimally small electric dipole (δl ≪ λ) is placed at a distance h (h > 0) above an infinite ideal conducting plane, as shown in the figure. The minimum value of h, for which one of the maxima in the far field radiation pattern occurs at θ = 60°, is
+(A) λ
+(B) 0.5λ
+(C) 0.25λ
+(D) 0.75λ
+#FIG 15 0.28 0.180 0.59 0.374 | Vertical short dipole at height h above an infinite conducting plane
+%C image theory :: A vertical dipole has an image of the same direction, giving the array factor $2\cos(kh\cos\theta)$.
+%U Find the height that places an array factor maximum at 60 degrees.
+%S The total field is proportional to $\sin\theta\cos(kh\cos\theta)$. The array factor has maxima when $kh\cos\theta=n\pi$. For the first non-trivial one at $\theta=60^\circ$: $\frac{2\pi}{\lambda}h\cdot\frac12=\pi$, so $h=\lambda$. Including the $\sin\theta$ factor moves the exact maximum slightly (h ≈ 0.97λ); the intended answer is λ.
+%F **Option A - λ.**
+%oA The array factor reaches its first off-axis maximum at 60 degrees when h equals one wavelength.
+%oB For h = 0.5λ the array factor is zero at 60 degrees, giving a null there.
+%oC For h = 0.25λ the only maximum is along the plane at 90 degrees.
+%oD For h = 0.75λ the array factor at 60 degrees is small and no maximum occurs there.
+%T Multiply the element pattern by the array factor of source and image.
+@Q 54 | Analog Circuits | Diode Circuits | Easy | 15
+In the voltage regulator shown below, $V_I$ is the unregulated input at 15 V. Assume $V_{BE}=0.7$ V and the base current is negligible for both the BJTs. If the regulated output $V_O$ is 9 V, the value of $R_2$ is __________ Ω.
+#FIG 15 0.14 0.532 0.71 0.831 | Series pass transistor regulator with error transistor, 3.3 V zener and divider R1, R2
+%C series voltage regulator :: The sense transistor holds the divider voltage at $V_Z+V_{BE}$.
+%U Use the fixed base voltage of the error amplifier to find the divider ratio.
+%S The base of the lower transistor is at $3.3+0.7=4.0$ V. With negligible base current: $9\times\frac{R_2}{1000+R_2}=4$, so $5R_2=4000$ and $R_2=800$ Ω.
+%F **800 Ω**
+%T The feedback node voltage is the reference plus one diode drop.
+@Q 55 | Electromagnetics | Plane Waves and Properties | Easy | 15
+The magnetic field of a uniform plane wave in vacuum is given by $\vec H(x,y,z,t)=(\hat a_x+2\hat a_y+b\hat a_z)\cos(\omega t+3x-y-z)$. The value of b is ________.
+%C transverse nature of plane waves :: $\vec k\cdot\vec H=0$.
+%U Make the field perpendicular to the propagation direction.
+%S The phase is $\omega t+3x-y-z=\omega t-\vec k\cdot\vec r$, so $\vec k=(-3,1,1)$.
+
+A uniform plane wave in vacuum is transverse, so $\vec k\cdot\vec H_0=0$ with $\vec H_0=(1,2,b)$. This gives $-3+2+b=0$, so $b=1$.
+%F **1**
+%T Read the wave vector from the phase, including signs.
+@Q 56 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 16
+For a 2-port network consisting of an ideal lossless transformer, the parameter $S_{21}$ (rounded off to two decimal places) for a reference impedance of 10 Ω, is _______.
+#FIG 16 0.30 0.108 0.58 0.235 | Ideal 2:1 transformer as a two-port between Port 1 and Port 2
+%C S-parameters of an ideal transformer :: For turns ratio $n=N_2/N_1$ with equal port impedances, $S_{21}=\frac{2n}{1+n^2}$.
+%U Compute the forward transmission coefficient of the 2:1 transformer.
+%S With the other port terminated in 10 Ω, port 1 sees $4\times10=40$ Ω. $S_{21}=2V_2/V_s$: $V_1=V_s\frac{40}{50}=0.8V_s$, $V_2=0.4V_s$, so $S_{21}=0.8$.
+%F **0.80**
+%T S21 = 2 V2/Vs when both ports use the same reference impedance.
+@Q 57 | Communications | Analog Communications | Medium | 16
+$S_{PM}(t)=\cos(1000\pi t+K_pm(t))$ and $S_{FM}(t)=\cos\left(1000\pi t+K_f\int_{-\infty}^tm(\tau)d\tau\right)$ are the phase modulated and the frequency modulated waveforms corresponding to the message signal m(t) shown in the figure. $K_p$ is in radians/volt and $K_f$ in radians/second/volt. If the highest instantaneous frequencies of $S_{PM}(t)$ and $S_{FM}(t)$ are same, then the value of the ratio $K_p/K_f$ is _______ seconds.
+#FIG 16 0.27 0.535 0.61 0.687 | Trapezoidal message rising from 0 to 10 V between 1 s and 3 s, flat to 6 s, falling to 0 at 7 s
+%C instantaneous frequency :: PM deviates with the slope of m(t), FM with its value.
+%U Equate the largest positive frequency deviations.
+%S PM: $\Delta\omega_{max}=K_p\max m'(t)=K_p\times5$ (the rising slope; the falling slope is negative). FM: $\Delta\omega_{max}=K_f\max m(t)=10K_f$. So $5K_p=10K_f$ and $K_p/K_f=2$ s.
+%F **2**
+%T Highest frequency uses the largest positive slope, not the largest slope magnitude.
+@Q 58 | Communications | Digital Communications | Medium | 16
+A symbol S randomly chosen from $\{s_1,s_2,s_3,s_4\}$ is transmitted, with $s_1=-3$, $s_2=-1$, $s_3=+1$ and $s_4=+2$. The received symbol is Y = S + W, where W is a zero-mean unit-variance Gaussian random variable independent of S. $P_i$ is the conditional probability of symbol error for maximum likelihood (ML) decoding when the transmitted symbol is $S=s_i$. The index i for which $P_i$ is the highest is _______.
+%C ML decision regions :: Boundaries lie midway between adjacent symbols.
+%U Compare the error probabilities from the distances to the boundaries.
+%S Boundaries: $-2,\ 0,\ 1.5$.
+$P_1=Q(1)$, $P_2=2Q(1)=0.317$, $P_3=Q(1)+Q(0.5)=0.159+0.309=0.467$, $P_4=Q(0.5)=0.309$. The largest is $P_3$.
+%F **3**
+%T The symbol with the closest neighbours on both sides errs most.
+@Q 59 | Control Systems | Frequency Response, Bode and Nyquist Plots | Medium | 17
+A system with transfer function $G(s)=\frac1{(s+1)(s+a)}$, a > 0 is subjected to an input 5 cos 3t. The steady state output of the system is $\frac1{\sqrt{10}}\cos(3t-1.892)$. The value of a is _____.
+%C sinusoidal steady state :: The output amplitude is $|G(j\omega)|$ times the input amplitude.
+%U Use the output amplitude at ω = 3 to find a.
+%S $5|G(j3)|=\frac{5}{\sqrt{10}\sqrt{9+a^2}}=\frac1{\sqrt{10}}$, so $\sqrt{9+a^2}=5$ and $a=4$. Phase check: $\tan^{-1}3+\tan^{-1}\frac34=1.892$ rad.
+%F **4**
+%T Use the phase as an independent check on the answer.
+@Q 60 | Digital Circuits | Sequential Circuits | Medium | 17
+For the components in the sequential circuit shown below, $t_{pd}$ is the propagation delay, $t_{setup}$ is the setup time, and $t_{hold}$ is the hold time. The maximum clock frequency (rounded off to the nearest integer), at which the given circuit can operate reliably, is ________ MHz.
+#FIG 17 0.21 0.250 0.71 0.518 | Two flip-flops with an XOR and a NAND gate between Flip Flop 1 and Flip Flop 2
+%C timing of sequential circuits :: $T_{clk}\ge t_{pd,FF}+t_{logic}+t_{setup}$ for every register-to-register path.
+%U Find the longest path between flip-flops.
+%S Path FF1 → XOR → NAND → FF2: $3+2+2+4=11$ ns.
+Path FF2 → FF1: $8+5=13$ ns.
+The minimum period is 13 ns, so $f_{max}=1/13\text{ ns}=76.9$ MHz, which rounds to 77 MHz.
+%F **77 MHz**
+%T Check every loop path, including the one without gates.
+@Q 61 | Engineering Mathematics | Calculus | Easy | 17
+For the solid S shown below, the value of $\iiint_Sx\,dx\,dy\,dz$ (rounded off to two decimal places) is ___________.
+#FIG 17 0.28 0.613 0.60 0.820 | Triangular prism along x from 0 to 3 with cross-section vertices (y,z) = (0,0), (1,0), (0,1)
+%C volume integral over a prism :: With constant cross-section of area A, the integral is $A\int x\,dx$.
+%U Integrate x over the triangular prism that runs from $x=0$ to $x=3$.
+%S The cross-section is a right triangle of area $\frac12$, independent of x. So $\iiint x\,dV=\frac12\int_0^3x\,dx=\frac12\times4.5=2.25$.
+%F **2.25**
+%T Integrate over the constant cross-section first.
+@Q 62 | Networks, Signals and Systems | Continuous-time Signals | Medium | 18
+X(ω) is the Fourier transform of x(t) shown below. The value of $\int_{-\infty}^{\infty}|X(\omega)|^2d\omega$ (rounded off to two decimal places) is _____________.
+#FIG 18 0.30 0.100 0.58 0.262 | Piecewise linear pulse from t = -1 to 3 with values 0, 1, 3, 1, 0
+%C Parseval's theorem :: $\int|X(\omega)|^2d\omega=2\pi\int|x(t)|^2dt$.
+%U Compute the signal energy from the graph.
+%S On each unit segment with end values p and q, $\int x^2=\frac{p^2+pq+q^2}{3}$. The segments give $\frac13,\ \frac{13}3,\ \frac{13}3,\ \frac13$, a total of $\frac{28}3$. Multiply by $2\pi$: $58.64$.
+%F **58.64**
+%T Do not forget the factor 2π when integrating over ω.
+@Q 63 | Networks, Signals and Systems | Discrete-time Signals | Easy | 18
+The transfer function of a stable discrete-time LTI system is $H(z)=\frac{K(z-\alpha)}{z+0.5}$, where K and α are real numbers. The value of α (rounded off to one decimal place) with |α| > 1, for which the magnitude response of the system is constant over all frequencies, is ________.
+%C all-pass filter :: The zero is the reciprocal conjugate of the pole.
+%U Choose the zero $\alpha$ so that the stable first-order system is all-pass, with the same gain at every frequency.
+%S The pole is at $p=-0.5$, inside the unit circle. A constant magnitude response needs the zero at the conjugate reciprocal of the pole, $1/p^*=-2$, so $\alpha=-2.0$.
+
+Check: $|e^{j\omega}+2|^2=5+4\cos\omega=4\,|e^{j\omega}+0.5|^2$, so $|H(e^{j\omega})|=2|K|$ for every $\omega$.
+%F **−2.0**
+%T All-pass: poles and zeros are mirror images in the unit circle.
+@Q 64 | Engineering Mathematics | Probability and Statistics | Easy | 18
+X is a random variable with uniform probability density function in the interval [−2, 10]. For Y = 2X − 6, the conditional probability P(Y ≤ 7 | X ≥ 5) (rounded off to three decimal places) is ________.
+%C conditional probability for a uniform variable :: The probability is a ratio of interval lengths.
+%U Rewrite the event $Y\le 7$ in terms of X, then condition on $X\ge 5$.
+%S $Y\le7$ means $X\le6.5$. Given $X\ge5$, X is uniform on $[5,10]$ (length 5). The favourable part is $[5,6.5]$ (length 1.5). So the probability is $1.5/5=0.3$.
+%F **0.300**
+%T Conditioning on an interval keeps a uniform variable uniform.
+@Q 65 | Control Systems | Transient and Steady-state Analysis | Easy | 18
+Consider the closed loop control system shown, where $G(s)=\frac1{s(s+1)}$ and $C(s)=K\frac{s+1}{s+3}$. If the steady state error for a unit ramp input is 0.1, then the value of K is ___________.
+#FIG 18 0.18 0.502 0.70 0.590 | Unity negative feedback loop with compensator C(s) and plant G(s)
+%C velocity error constant :: $e_{ss}=1/K_v$ with $K_v=\lim_{s\to0}sC(s)G(s)$.
+%U Find the gain giving the required ramp error.
+%S $C(s)G(s)=\frac{K}{s(s+3)}$ after cancelling $(s+1)$. $K_v=K/3$, so $e_{ss}=3/K=0.1$ and $K=30$. The loop $s^2+3s+30$ is stable.
+%F **30**
+%T Confirm stability before applying error constants.

@@ -175,12 +175,14 @@ async function importDataset(normalizedQuestions: NormalizedQuestion[]): Promise
         }
 
         // Create diagram if exists
-        if (question.diagram && (question.diagram.description || question.diagram.sourcePage)) {
+        if (question.diagram && (question.diagram.description || question.diagram.sourcePage || question.diagram.filePath)) {
           await tx.diagram.create({
             data: {
               questionId: createdQuestion.id,
               description: question.diagram.description,
-              sourcePage: question.diagram.sourcePage || question.diagram.originalPdfPage
+              sourcePage: question.diagram.sourcePage || question.diagram.originalPdfPage,
+              filePath: question.diagram.filePath ?? null,
+              fileType: question.diagram.filePath ? 'image/png' : null
             }
           });
         }

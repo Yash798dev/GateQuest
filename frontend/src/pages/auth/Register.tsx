@@ -7,6 +7,7 @@ import { AuthLayout, PasswordStrength } from './AuthLayout';
 import { Button } from '../../components/ui/Button';
 import { Field, Input, Select } from '../../components/ui/Input';
 import { AuthErrorNotice } from './AuthErrors';
+import { DEPARTMENTS } from '../../lib/departments';
 
 const YEARS = [2027, 2028, 2029, 2030];
 
@@ -18,7 +19,7 @@ export default function Register() {
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [targetYear, setTargetYear] = useState('2027');
-  const [department, setDepartment] = useState('CS');
+  const [department, setDepartment] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<unknown>(null);
   const [loading, setLoading] = useState(false);
@@ -33,6 +34,10 @@ export default function Register() {
     }
     if (password !== confirm) {
       setError(new Error('The two passwords do not match.'));
+      return;
+    }
+    if (!department) {
+      setError(new Error('Please select your department.'));
       return;
     }
     setLoading(true);
@@ -130,7 +135,7 @@ export default function Register() {
           />
         </Field>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid gap-3 sm:grid-cols-2">
           <Field label="Target year" htmlFor="year">
             <Select id="year" value={targetYear} onChange={(e) => setTargetYear(e.target.value)}>
               {YEARS.map((year) => (
@@ -140,9 +145,16 @@ export default function Register() {
               ))}
             </Select>
           </Field>
-          <Field label="Department" htmlFor="department">
-            <Select id="department" value={department} onChange={(e) => setDepartment(e.target.value)}>
-              <option value="CS">Computer Science</option>
+          <Field label="Department" htmlFor="department" required>
+            <Select id="department" required value={department} onChange={(e) => setDepartment(e.target.value)}>
+              <option value="" disabled>
+                Select your department
+              </option>
+              {DEPARTMENTS.map((d) => (
+                <option key={d.code} value={d.code}>
+                  {d.name}
+                </option>
+              ))}
             </Select>
           </Field>
         </div>

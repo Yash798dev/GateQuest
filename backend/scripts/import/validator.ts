@@ -7,7 +7,7 @@ const questionSchema = z.object({
   paperCode: z.string(),
   session: z.number().int().positive(),
   questionNumber: z.number().int().positive(),
-  section: z.enum(['GA', 'CS', 'CS-1', 'CS-2']),
+  section: z.enum(['GA', 'CS', 'CS-1', 'CS-2', 'EC']),
   type: z.enum(['MCQ', 'MSQ', 'NAT']),
   marks: z.union([z.literal(1), z.literal(2)]),
   questionText: z.string().min(1),
@@ -22,7 +22,8 @@ const questionSchema = z.object({
   diagram: z.object({
     description: z.string().nullable(),
     sourcePage: z.number().nullable(),
-    originalPdfPage: z.number().nullable()
+    originalPdfPage: z.number().nullable(),
+    filePath: z.string().nullable().optional()
   }).nullable(),
   sourcePage: z.number().int().positive().nullable(),
   verification: z.string(),

@@ -27,6 +27,7 @@ import {
   X,
   Zap
 } from 'lucide-react';
+import { departmentLabel } from '../lib/departments';
 import { useAuthStore } from '../store/authStore';
 import { useThemeStore } from '../store/themeStore';
 import { getInitials, formatNumber } from '../lib/format';
@@ -84,6 +85,7 @@ const SECTIONS: Array<{ title: string; items: NavItem[] }> = [
 ];
 
 function BrandMark({ compact }: { compact?: boolean }) {
+  const department = useAuthStore((s) => s.user?.targetDepartment);
   return (
     <Link to="/app" className="flex items-center gap-2.5">
       <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-[0_8px_24px_-10px_hsl(var(--primary)/0.9)]">
@@ -93,7 +95,7 @@ function BrandMark({ compact }: { compact?: boolean }) {
         <span className="leading-none">
           <span className="block font-display text-[15px] font-extrabold tracking-tight text-foreground">GATE QUEST</span>
           <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
-            CS · Level up
+            {departmentLabel(department)} · Level up
           </span>
         </span>
       ) : null}

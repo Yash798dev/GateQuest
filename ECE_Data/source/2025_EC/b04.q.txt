@@ -1,0 +1,94 @@
+#Q 50 | Electronic Devices | Carrier Transport | Easy | 45
+An electric field of 0.01 V/m is applied along the length of a copper wire of circular cross-section with diameter 1 mm. Copper has a conductivity of $5.8\times10^7$ S/m.
+The current (in Amperes, rounded off to two decimal places) flowing through the wire is _________.
+(A) 0.46
+(B) 1.82
+(C) 0.58
+(D) 1.12
+#Q 51 | Engineering Mathematics | Calculus | Easy | 45
+Consider a non-negative function $f(x)$ which is continuous and bounded over the interval $[2,8]$. Let $M$ and $m$ denote, respectively, the maximum and the minimum values of $f(x)$ over the interval.
+Among the combinations of $\alpha$ and $\beta$ given below, choose the one(s) for which the inequality
+$$\beta\le\int_2^8 f(x)\,dx\le\alpha$$
+is guaranteed to hold.
+(A) $\beta=5m$, $\alpha=7M$
+(B) $\beta=6m$, $\alpha=5M$
+(C) $\beta=7m$, $\alpha=6M$
+(D) $\beta=7m$, $\alpha=5M$
+#Q 52 | Engineering Mathematics | Complex Analysis | Easy | 46
+Which of the following statements involving contour integrals (evaluated counter-clockwise) on the unit circle $C$ in the complex plane is/are TRUE?
+(A) $\oint_C e^z\,dz=0$
+(B) $\oint_C z^n\,dz=0$, where $n$ is an even integer
+(C) $\oint_C \cos z\,dz\ne0$
+(D) $\oint_C \sec z\,dz\ne0$
+#Q 53 | Control Systems | State Variable Analysis | Medium | 46
+Consider a system where $x_1(t)$, $x_2(t)$, and $x_3(t)$ are three internal state signals and $u(t)$ is the input signal. The differential equations governing the system are given by
+$$\frac{d}{dt}\begin{bmatrix}x_1(t)\\x_2(t)\\x_3(t)\end{bmatrix}=\begin{bmatrix}2&0&0\\0&-2&0\\0&0&0\end{bmatrix}\begin{bmatrix}x_1(t)\\x_2(t)\\x_3(t)\end{bmatrix}+\begin{bmatrix}1\\1\\1\end{bmatrix}u(t).$$
+Which of the following statements is/are TRUE?
+(A) The signals $x_1(t)$, $x_2(t)$, and $x_3(t)$ are bounded for all bounded inputs
+(B) There exists a bounded input such that at least one of the signals $x_1(t)$, $x_2(t)$, and $x_3(t)$ is unbounded
+(C) There exists a bounded input such that the signals $x_1(t)$, $x_2(t)$, and $x_3(t)$ are unbounded
+(D) The signals $x_1(t)$, $x_2(t)$, and $x_3(t)$ are unbounded for all bounded inputs
+#Q 54 | Communications | Information Theory | Medium | 47
+The random variable $X$ takes values in $\{-1,0,1\}$ with probabilities $P(X=-1)=P(X=1)=\alpha$ and $P(X=0)=1-2\alpha$, where $0<\alpha<1/2$.
+Let $g(\alpha)$ denote the entropy of $X$ (in bits), parameterized by $\alpha$.
+Which of the following statements is/are TRUE?
+(A) $g(0.4)>g(0.3)$
+(B) $g(0.3)>g(0.4)$
+(C) $g(0.3)>g(0.25)$
+(D) $g(0.25)>g(0.3)$
+#Q 55 | Networks, Signals and Systems | Continuous-time Signals | Easy | 47
+Let $f(t)$ be a periodic signal with fundamental period $T_0>0$. Consider the signal $y(t)=f(\alpha t)$, where $\alpha>1$.
+The Fourier series expansions of $f(t)$ and $y(t)$ are given by
+$$f(t)=\sum_{k=-\infty}^{\infty}c_k\,e^{j\frac{2\pi}{T_0}kt}\quad\text{and}\quad y(t)=\sum_{k=-\infty}^{\infty}d_k\,e^{j\frac{2\pi}{T_0}\alpha kt}.$$
+Which of the following statements is/are TRUE?
+(A) $c_k=d_k$ for all $k$
+(B) $y(t)$ is periodic with a fundamental period $\alpha T_0$
+(C) $c_k=d_k/\alpha$ for all $k$
+(D) $y(t)$ is periodic with a fundamental period $T_0/\alpha$
+#Q 56 | Control Systems | Transfer Function, Block Diagram and Signal Flow Graph | Medium | 48
+Consider a system represented by the block diagram shown below. Which of the following signal flow graphs represent(s) this system? Choose the correct option(s).
+(A) Signal flow graph (A) in the figure
+(B) Signal flow graph (B) in the figure
+(C) Signal flow graph (C) in the figure
+(D) Signal flow graph (D) in the figure
+#FIG 48 0.200 0.100 0.875 0.900 | Block diagram with G1, G2 and unity negative feedback, followed by signal flow graph options (A) to (D).
+#Q 57 | Analog Circuits | Diode Circuits | Medium | 49
+All the diodes in the circuit given below are ideal.
+Which of the following plots is/are correct when $V_I$ (in Volts) is swept from $-M$ to $M$?
+(A) Plot (A) in the figure: $V_O$ versus $V_I$, V-shaped
+(B) Plot (B) in the figure: $V_O$ versus $V_I$, straight line
+(C) Plot (C) in the figure: $I_I$ versus $V_I$, V-shaped
+(D) Plot (D) in the figure: $I_I$ versus $V_I$, straight line
+#FIG 49 0.200 0.100 0.875 0.900 | Diode bridge with load resistor R, followed by plot options (A) to (D).
+#Q 58 | Engineering Mathematics | Probability and Statistics | Easy | 50
+Two fair dice (with faces labeled 1, 2, 3, 4, 5, and 6) are rolled. Let the random variable $X$ denote the sum of the outcomes obtained.
+The expectation of $X$ is ______ (rounded off to two decimal places).
+#Q 59 | Engineering Mathematics | Linear Algebra | Easy | 50
+Consider the vectors $a=\begin{bmatrix}1\\1\end{bmatrix}$, $b=\begin{bmatrix}0\\3\sqrt2\end{bmatrix}$.
+For real-valued scalar variable $x$, the value of
+$$\min_x\|ax-b\|_2$$
+is ____________ (rounded off to two decimal places).
+$\|\cdot\|_2$ denotes the Euclidean norm.
+#Q 60 | Communications | Information Theory | Easy | 50
+$X$ and $Y$ are Bernoulli random variables taking values in $\{0,1\}$. The joint probability mass function of the random variables is given by:
+$P(X=0,Y=0)=0.06$, $P(X=0,Y=1)=0.14$, $P(X=1,Y=0)=0.24$, $P(X=1,Y=1)=0.56$.
+The mutual information $I(X;Y)$ is _________ (rounded off to two decimal places).
+#Q 61 | Analog Circuits | Diode Circuits | Easy | 51
+The diode in the circuit shown below is ideal. The input voltage (in Volts) is given by $V_I=10\sin100\pi t$, where time $t$ is in seconds.
+The time duration (in ms, rounded off to two decimal places) for which the diode is forward biased during one period of the input is ___________.
+#FIG 51 0.200 0.198 0.875 0.362 | Series resistor R, ideal diode and 5 V battery driven by VI.
+#Q 62 | Digital Circuits | Sequential Circuits | Easy | 51
+In the circuit shown below, the AND gate has a propagation delay of 1 ns. The edge-triggered flip-flops have a set-up time of 2 ns, a hold-time of 0 ns, and a clock-to-Q delay of 2 ns.
+The maximum clock frequency (in MHz, rounded off to the nearest integer) such that there are no setup violations is ________.
+#FIG 51 0.200 0.550 0.875 0.725 | Two D flip-flops with an AND gate in the feedback path.
+#Q 63 | Electronic Devices | P-N Junction and Zener Diode | Easy | 52
+An ideal p-n junction germanium diode has a reverse saturation current of 10 μA at 300 K.
+The voltage (in Volts, rounded off to two decimal places) to be applied across the junction to get a forward bias current of 100 mA at 300 K is _____.
+(Consider the Boltzmann constant $k_B=1.38\times10^{-23}$ J/K and the charge of an electron $e=1.6\times10^{-19}$ C.)
+#Q 64 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 52
+A 50 Ω lossless transmission line is terminated with a load $Z_L$ of $(50-j75)$ Ω.
+If the average incident power on the line is 10 mW, then the average power delivered to the load (in mW, rounded off to one decimal place) is __________.
+#Q 65 | Electromagnetics | Maxwell's Equations | Easy | 52
+Two resistors are connected in a circuit loop of area 5 m$^2$, as shown in the figure below. The circuit loop is placed on the x-y plane.
+When a time-varying magnetic flux, with flux-density $B(t)=0.5t$ (in Tesla), is applied along the positive z-axis, the magnitude of current $I$ (in Amperes, rounded off to two decimal places) in the loop is ________.
+#FIG 52 0.200 0.515 0.875 0.748 | Rectangular loop with two 2 Ω resistors on the x-y plane.

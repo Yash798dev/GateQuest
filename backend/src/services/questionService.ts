@@ -1,4 +1,5 @@
 import prisma from '../config/database';
+import { DepartmentCode, inDepartment } from './department';
 
 export const questionListInclude: any = {
   subject: true,
@@ -136,9 +137,9 @@ export async function getQuestionStates(userId: string | undefined, questionIds:
 }
 
 /** Returns the most recent (non-skipped) attempt per question for a user. */
-export async function getLatestAttemptsByQuestion(userId: string) {
+export async function getLatestAttemptsByQuestion(userId: string, department: DepartmentCode) {
   const attempts = await prisma.userQuestionAttempt.findMany({
-    where: { userId, isSkipped: false },
+    where: { userId, isSkipped: false, question: inDepartment(department) },
     orderBy: { attemptedAt: 'desc' },
     select: { questionId: true, isCorrect: true, attemptedAt: true, practiceMode: true, marksObtained: true }
   });
@@ -161,8 +162,8 @@ export function extractKeys(answerKeys: Array<{ answer: string; isAlternate: boo
   };
 }
 
-export function buildQuestionFilters(filters: Record<string, any>) {
-  const and: any[] = [];
+export function buildQuestionFilters(filters: Record<string, any>, department: DepartmentCode) {
+  const and: any[] = [inDepartment(department)];
   const asArray = (value: any): string[] => {
     if (Array.isArray(value)) return value.filter(v => v !== undefined && v !== null && v !== '');
     if (value === undefined || value === null || value === '') return [];
@@ -198,5 +199,5 @@ export function buildQuestionFilters(filters: Record<string, any>) {
     and.push({ OR: or });
   }
 
-  return and.length > 0 ? { AND: and } : {};
+  return { AND: and };
 }

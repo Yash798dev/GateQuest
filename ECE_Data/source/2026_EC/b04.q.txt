@@ -1,0 +1,95 @@
+#Q 40 | Control Systems | Compensators and PID Controllers | Easy | 37
+For the control system shown in the Figure, the transfer function of a plant, $G(s)=\frac{1}{(s+1)(s+2)}$ is connected in cascade with a compensator $C(s)=K(s+\alpha)$, where $K$ and $\alpha$ are positive real valued constants.
+Which of the following pairs $(K,\alpha)$ represent the correct values for the closed loop system to have poles at $(-3\pm j\sqrt5)$?
+(A) 2, 3
+(B) 3, 4
+(C) 2, 4
+(D) 3, 3
+#FIG 37 0.200 0.343 0.875 0.428 | Unity feedback loop with compensator C(s) and plant G(s).
+#Q 41 | Control Systems | State Variable Analysis | Easy | 38
+The state and output equations for a control system are:
+$$\dot{x}=\begin{bmatrix}-4&-1.5\\4&0\end{bmatrix}x+\begin{bmatrix}2\\0\end{bmatrix}u$$
+$$y=\begin{bmatrix}1.5&0.625\end{bmatrix}x$$
+Which of the following expressions correctly represents the transfer function $\frac{Y(s)}{U(s)}$ of the system with zero initial conditions?
+(A) $\frac{3s}{s^2+4s-6}$
+(B) $\frac{3s+5}{s^2+4s-6}$
+(C) $\frac{3s+5}{s^2+4s+6}$
+(D) $\frac{3s}{s^2+4s+6}$
+#Q 42 | Digital Circuits | Semiconductor Memories | Easy | 39
+The address of the first location of a 256 kilo byte (KB) memory is $(2500)_H$.
+Choose the correct address of the last location of the memory.
+(A) $(2FFF)_H$
+(B) $(124FF)_H$
+(C) $(424FF)_H$
+(D) $(324FF)_H$
+#Q 43 | Networks, Signals and Systems | Continuous-time Signals | Easy | 40
+Consider a real signal $x(t)$, $-\infty<t<\infty$, such that $x(t)=0$ for $t<0$, $x(t)=2$ for $0\le t<1$ and $x(t)=0$ for $t\ge1$.
+Let $E[x(t)]=\int_{-\infty}^{\infty}[x(t)]^2dt$.
+Which of the following options correctly represents the ratio, $E[x(t)]/E[3\,x(-3t+5)]$?
+(A) 3
+(B) 1
+(C) 1/3
+(D) 1/9
+#Q 44 | Communications | Digital Communications | Medium | 41
+A QPSK modulated signal from an additive white Gaussian noise (AWGN) channel is received with an $E_b/N_o=8.4$ dB at the input of a coherent QPSK demodulator. A maximum-likelihood reception method is used in the demodulator.
+Assume the complimentary error function
+$$\mathrm{erfc}(u)\cong\left[1/(u\sqrt{\pi})\right]\exp(-u^2).$$
+Which is the nearest bit error rate (BER) at the output of the demodulator?
+(A) $10^{-3}$
+(B) $10^{-4}$
+(C) $10^{-5}$
+(D) $10^{-6}$
+#Q 45 | Digital Circuits | Number Representations | Easy | 42
+What is the 10's complement of $(47)_{10}$?
+(A) 52
+(B) 53
+(C) 54
+(D) 55
+#Q 46 | Networks, Signals and Systems | Continuous-time Signals | Medium | 43
+Consider a real baseband signal $x(t)=e^{-2t}$, for $t$ (in seconds) $\ge 0$.
+If 99% of energy of $x(t)$ lies within $B$ Hz, then which of the following options is TRUE for the value of $B$?
+(A) $B>1$ kHz
+(B) $63/\pi$ Hz $<B<64/\pi$ Hz
+(C) $126/\pi$ Hz $<B<128/\pi$ Hz
+(D) $B<1$ Hz
+#Q 47 | Networks, Signals and Systems | LTI Systems | Medium | 44
+Consider the discrete time system (S) with input $x[n]$ and output $y[n]$ as shown in the Figure. The two sub-systems represented by their impulse responses $h_1[n]$ and $h_2[n]$ are linear and time invariant.
+Which of the following statements is necessarily TRUE?
+(A) $S$ is causal.
+(B) $S$ is linear and time invariant.
+(C) $S$ is linear and time varying.
+(D) $S$ is non-linear.
+#FIG 44 0.200 0.293 0.875 0.416 | Discrete-time system built from h1[n], h2[n], unit delays and summers.
+#Q 48 | Digital Circuits | Combinational Circuits | Easy | 45
+A Boolean function, $f(x,y,z)$ with $x$ as MSB and $z$ as LSB is realized by 4:1 multiplexer (MUX) with select lines, $S_1$ and $S_0$ ($S_1$ is MSB, $S_0$ is LSB) and inputs, $I_0, I_1, I_2, I_3$ as shown in the Figure.
+Which of the following options is the correct expression of $f(x,y,z)$?
+(A) $xz+y$
+(B) $x\bar{y}+z$
+(C) $xy+\bar{z}$
+(D) $\bar{x}y+\bar{z}$
+#FIG 45 0.200 0.281 0.875 0.510 | 4:1 multiplexer with inputs 1, 0, 1, y and select lines x, z.
+#Q 49 | Digital Circuits | Sequential Circuits | Medium | 46
+A shift-left Shift Register (SR) and a D flip-flop are connected to a synchronized clock as shown in the Figure. Assume that the SR and D flip-flops are initially cleared and the XOR gate has no propagation delay.
+Which of the following options gives the correct binary representation ($b_7b_6b_5b_4b_3b_2b_1b_0$) of the content of the shift register immediately after the 5th clock transition (positive edge)?
+(A) 00011111
+(B) 10111111
+(C) 00111111
+(D) 11000011
+#FIG 46 0.200 0.352 0.875 0.590 | 8-bit shift-left register, D flip-flop and XOR gate with common clock.
+#Q 50 | Analog Circuits | BJT and MOSFET Amplifiers | Hard | 47
+A small signal source, $V_i(t)=A\cos(10^5t)+B\sin(10^7t)$ is applied to a BJT circuit as shown in the Figure.
+Assume zero source resistance, $V_{BE}=0.7$ V, $\beta_{dc}=99$, Early voltage = 100 V and Thermal voltage = 25 mV. Effect of internal parasitic capacitances of the BJT may be neglected.
+Which expression is the best approximation of the output voltage $V_o(t)$?
+(A) $-9.1[A\cos(10^5t)+B\sin(10^7t)]$
+(B) $9.1[A\cos(10^5t)-B\sin(10^7t)]$
+(C) $-190.4[A\cos(10^5t)+B\sin(10^7t)]$
+(D) $190.4[A\cos(10^5t)-B\sin(10^7t)]$
+#FIG 47 0.200 0.279 0.875 0.504 | BJT common-emitter amplifier with voltage-divider bias.
+#Q 51 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Easy | 48
+Consider the two-port network as shown in the Figure.
+Which of the following options provides the correct set of values of A, B, C and D parameters?
+(A) $A=1/2$, $B=3\times10^3\ \Omega$, $C=10^{-3}\ \Omega^{-1}$, $D=1/2$
+(B) $A=2$, $B=3\ \Omega$, $C=1\ \Omega^{-1}$, $D=2$
+(C) $A=2$, $B=6\times10^3\ \Omega$, $C=2\times10^{-3}\ \Omega^{-1}$, $D=2$
+(D) $A=2$, $B=3\times10^3\ \Omega$, $C=10^{-3}\ \Omega^{-1}$, $D=2$
+#FIG 48 0.200 0.276 0.875 0.383 | T network of three 1 kΩ resistors between ports P1 and P2.

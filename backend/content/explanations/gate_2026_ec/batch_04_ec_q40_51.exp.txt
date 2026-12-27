@@ -1,0 +1,310 @@
+# GATE 2026 EC (session 7) - Q40-51.
+
+=== 2026 | EC | 7 | EC | 40
+status: verified
+derived: B
+@@ concept | Concept: pole placement by coefficient matching
+The closed-loop poles are the roots of $1+C(s)G(s)=0$.
+@@ understanding | Understanding the question
+Unity negative feedback; choose $K,\alpha$ so that the poles are $-3\pm j\sqrt5$.
+@@ solution | Step-by-step solution
+1. $1+\dfrac{K(s+\alpha)}{(s+1)(s+2)}=0\Rightarrow s^2+(3+K)s+(2+K\alpha)=0$.
+2. Desired polynomial: $(s+3)^2+5=s^2+6s+14$.
+3. $3+K=6\Rightarrow K=3$.
+4. $2+3\alpha=14\Rightarrow\alpha=4$.
+@@ final | Final answer
+**Option B - (3, 4).**
+@@ option A | incorrect
+$(2,3)$ gives $s^2+5s+8$, whose poles are $-2.5\pm j1.32$.
+@@ option B | correct
+It gives $s^2+6s+14$, exactly the desired polynomial.
+@@ option C | incorrect
+$(2,4)$ gives $s^2+5s+10$: the real part is -2.5 instead of -3.
+@@ option D | incorrect
+$(3,3)$ gives $s^2+6s+11$, poles $-3\pm j\sqrt2$: right real part, wrong imaginary part.
+@@ takeaways | GATE takeaway
+Fix $K$ from the sum of poles, then $\alpha$ from their product.
+
+=== 2026 | EC | 7 | EC | 41
+status: verified
+derived: C
+@@ concept | Concept: transfer function from state space
+$\dfrac{Y}{U}=C(sI-A)^{-1}B+D$.
+@@ understanding | Understanding the question
+Second-order system with $D=0$. We need $Y(s)/U(s)$ with zero initial state.
+@@ solution | Step-by-step solution
+1. $sI-A=\begin{bmatrix}s+4&1.5\\-4&s\end{bmatrix}$, determinant $=s^2+4s+6$.
+2. $(sI-A)^{-1}B=\dfrac{1}{\Delta}\begin{bmatrix}s&-1.5\\4&s+4\end{bmatrix}\begin{bmatrix}2\\0\end{bmatrix}=\dfrac1\Delta\begin{bmatrix}2s\\8\end{bmatrix}$.
+3. $C\cdot$ this $=\dfrac{1.5(2s)+0.625(8)}{\Delta}=\dfrac{3s+5}{s^2+4s+6}$.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+It loses the $0.625x_2$ contribution and has the wrong sign of the constant term in the determinant.
+@@ option B | incorrect
+The numerator is right, but the determinant is $s(s+4)+(1.5)(4)$, giving +6, not -6.
+@@ option C | correct
+Both numerator $3s+5$ and characteristic polynomial $s^2+4s+6$ follow from the matrices.
+@@ option D | incorrect
+The denominator is right but the term $0.625\times 8=5$ from the second state is missing.
+@@ takeaways | GATE takeaway
+For 2×2 matrices the characteristic polynomial is $s^2-\text{tr}(A)s+\det A$.
+
+=== 2026 | EC | 7 | EC | 42
+status: verified
+derived: C
+@@ concept | Concept: address range
+Last address = first address + (number of locations - 1).
+@@ understanding | Understanding the question
+256 KB of byte-addressable memory starting at 2500H.
+@@ solution | Step-by-step solution
+1. $256\text{ K}=2^{18}=40000_H$ locations.
+2. Offset of the last location $=3FFFF_H$.
+3. $3FFFF_H+02500_H=424FF_H$.
+
+The block therefore spans 02500H to 424FFH.
+@@ final | Final answer
+**Option C - 424FF H.**
+@@ option A | incorrect
+$2FFF_H$ covers only about 2.8 KB beyond the start.
+@@ option B | incorrect
+$124FF_H-2500_H+1=10000_H$, which is just 64 KB. It is a quarter of the required size.
+@@ option C | correct
+$424FF_H-02500_H+1=40000_H=256$ KB. This matches the size of the chip exactly.
+@@ option D | incorrect
+$324FF_H$ spans $30000_H=192$ KB. It is 64 KB short of the required size.
+@@ takeaways | GATE takeaway
+$1K=400_H$, $64K=10000_H$, $256K=40000_H$.
+
+=== 2026 | EC | 7 | EC | 43
+status: verified
+derived: C
+@@ concept | Concept: energy under scaling and shifting
+If $x$ has energy $E$, then $A\,x(at+b)$ has energy $A^2E/|a|$.
+@@ understanding | Understanding the question
+A unit-width pulse of height 2. Compare its energy with that of $3x(-3t+5)$.
+@@ solution | Step-by-step solution
+1. $E_x=2^2\times1=4$.
+2. New energy $=3^2\times 4/|-3|=12$. (Shift and reversal do not change energy.)
+3. Ratio $=4/12=1/3$.
+@@ final | Final answer
+**Option C - 1/3.**
+@@ option A | incorrect
+3 is the inverse ratio, new energy divided by original.
+@@ option B | incorrect
+A ratio of 1 ignores both the amplitude factor and the compression.
+@@ option C | correct
+Amplitude gives a factor of 9 and compression a factor of 1/3, so the new energy is three times larger.
+@@ option D | incorrect
+$1/9$ accounts for the amplitude but forgets the time compression by 3.
+@@ takeaways | GATE takeaway
+Amplitude enters energy squared; time scaling enters as $1/|a|$.
+
+=== 2026 | EC | 7 | EC | 44
+status: verified
+derived: B
+@@ concept | Concept: BER of coherent QPSK
+$P_b=\tfrac12\,\text{erfc}\!\left(\sqrt{E_b/N_0}\right)$, the same as BPSK.
+@@ understanding | Understanding the question
+$E_b/N_0=8.4$ dB; use the given approximation.
+@@ solution | Step-by-step solution
+1. $E_b/N_0=10^{0.84}=6.92$, so $u=\sqrt{6.92}=2.63$.
+2. $\text{erfc}(u)\approx\dfrac{e^{-6.92}}{2.63\sqrt\pi}=\dfrac{9.9\times10^{-4}}{4.66}=2.12\times10^{-4}$.
+3. $P_b=\tfrac12\times2.12\times10^{-4}\approx1.06\times10^{-4}$.
+@@ final | Final answer
+**Option B - about $10^{-4}$.**
+@@ option A | incorrect
+$10^{-3}$ is about $e^{-u^2}$ alone, without dividing by $u\sqrt\pi$ and by 2.
+@@ option B | correct
+The computed $1.06\times10^{-4}$ is closest to $10^{-4}$.
+@@ option C | incorrect
+$10^{-5}$ would need $E_b/N_0$ of about 9.6 dB. That is ten times smaller than the computed value.
+@@ option D | incorrect
+$10^{-6}$ corresponds to roughly 10.5 dB. This is a hundred times smaller than the computed value.
+@@ takeaways | GATE takeaway
+Remember: $10^{-5}$ BER needs about 9.6 dB for BPSK/QPSK; 8.4 dB gives about $10^{-4}$.
+
+=== 2026 | EC | 7 | EC | 45
+status: verified
+derived: B
+@@ concept | Concept: radix complement
+The $r$'s complement of an $n$-digit number $N$ is $r^n-N$.
+@@ understanding | Understanding the question
+$N=47$, radix 10, two digits. This is the decimal analogue of the two's complement.
+@@ solution | Step-by-step solution
+1. 9's complement: $99-47=52$.
+2. 10's complement: $52+1=53$.
+3. Check: $47+53=100$.
+
+4. Equivalently, subtract the units digit from 10 (10 − 7 = 3) and the remaining digit from 9 (9 − 4 = 5).
+@@ final | Final answer
+**Option B - 53.**
+@@ option A | incorrect
+52 is the 9's complement, one less than required. For the 10's complement we must still add 1 to it.
+@@ option B | correct
+$100-47=53$. The number and its complement add to exactly $10^2$.
+@@ option C | incorrect
+54 adds 2 to the 9's complement; $47+54=101$. A number and its 10's complement must add to 100.
+@@ option D | incorrect
+55 gives $47+55=102$, not 100. It therefore cannot be the radix complement of 47.
+@@ takeaways | GATE takeaway
+$r$'s complement = $(r-1)$'s complement + 1.
+
+=== 2026 | EC | 7 | EC | 46
+status: verified
+derived: B
+@@ concept | Concept: energy spectral density and Parseval
+$x(t)=e^{-2t}u(t)$ has $|X(\omega)|^2=1/(4+\omega^2)$.
+@@ understanding | Understanding the question
+Find the bandwidth containing 99 % of the energy.
+@@ solution | Step-by-step solution
+1. Total energy $=\int_0^\infty e^{-4t}dt=\tfrac14$.
+2. Energy inside $|\omega|<W$: $\dfrac1\pi\int_0^W\dfrac{d\omega}{4+\omega^2}=\dfrac{1}{2\pi}\tan^{-1}(W/2)$.
+3. Fraction $=\dfrac{2}{\pi}\tan^{-1}(W/2)=0.99\Rightarrow W/2=\tan(89.1^\circ)=63.66$.
+4. $W=2\pi B$, so $\pi B=63.66$ and $B=63.66/\pi$ Hz.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+$B$ is about 20 Hz, far below 1 kHz. The energy of an exponential is concentrated at low frequencies.
+@@ option B | correct
+$63.66/\pi$ lies between $63/\pi$ and $64/\pi$. The computed value is about 20.3 Hz.
+@@ option C | incorrect
+This is twice the value: it confuses $W/2$ with $\pi B$.
+@@ option D | incorrect
+Within 1 Hz the fraction is $\frac2\pi\tan^{-1}(\pi)=80\%$, less than 99 %.
+@@ takeaways | GATE takeaway
+For $e^{-at}u(t)$ the energy fraction up to $W$ rad/s is $\frac{2}{\pi}\tan^{-1}(W/a)$.
+
+=== 2026 | EC | 7 | EC | 47
+status: verified
+derived: B
+@@ concept | Concept: interconnections of LTI systems
+Series, parallel, delay and summation (without nonlinear elements) of LTI blocks give an LTI system.
+@@ understanding | Understanding the question
+A feed-forward structure built from $h_1$, $h_2$, two delays and two summers.
+@@ solution | Step-by-step solution
+1. Upper path: $H_1X$.
+2. Input of $h_2$: $X-z^{-1}H_1X$.
+3. $Y=H_1X-z^{-1}H_2(1-z^{-1}H_1)X$.
+4. So $H=H_1-z^{-1}H_2+z^{-2}H_1H_2$: a single LTI transfer function.
+5. Causality is not guaranteed since $h_1,h_2$ may be non-causal.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+Nothing says $h_1$ and $h_2$ are causal; if one is non-causal, S can be too.
+@@ option B | correct
+Every element is linear and time invariant, so the overall connection is as well.
+@@ option C | incorrect
+No element depends explicitly on time (a delay is time invariant).
+@@ option D | incorrect
+There is no multiplication of signals or other nonlinear operation.
+@@ takeaways | GATE takeaway
+"Necessarily true": LTI is preserved by interconnection, causality only if each block is causal.
+
+=== 2026 | EC | 7 | EC | 48
+status: verified
+derived: C
+@@ concept | Concept: multiplexer expansion
+$f=\bar S_1\bar S_0I_0+\bar S_1S_0I_1+S_1\bar S_0I_2+S_1S_0I_3$.
+@@ understanding | Understanding the question
+$S_1=x$, $S_0=z$, $I_0=1$, $I_1=0$, $I_2=1$, $I_3=y$.
+@@ solution | Step-by-step solution
+1. $f=\bar x\bar z+x\bar z+xzy$.
+2. $\bar x\bar z+x\bar z=\bar z$.
+3. $f=\bar z+xyz=\bar z+xy$.
+
+4. The last step uses the absorption identity $\bar z+xyz=\bar z+xy$.
+@@ final | Final answer
+**Option C - $xy+\bar z$.**
+@@ option A | incorrect
+$xz+y$ is 0 for $x=y=z=0$, but the MUX outputs $I_0=1$ there.
+@@ option B | incorrect
+$x\bar y+z$ is 1 for $x=0,z=1$, but then the MUX selects $I_1=0$.
+@@ option C | correct
+It matches all four selections: 1, 0, 1 and $y$. No other option satisfies all four cases.
+@@ option D | incorrect
+$\bar xy+\bar z$ gives 1 for $x=0,y=1,z=1$, where the MUX outputs 0.
+@@ takeaways | GATE takeaway
+Note which variable drives which select line; here $z$, not $y$, is $S_0$.
+
+=== 2026 | EC | 7 | EC | 49
+status: verified
+derived: A
+@@ concept | Concept: synchronous shift with feedback
+All flip-flops sample their inputs from the values present **before** the clock edge.
+@@ understanding | Understanding the question
+D takes $b_7$; the serial input of $b_0$ is $Q\oplus1=\bar Q$.
+@@ solution | Step-by-step solution
+| edge | Q before | bit entering $b_0$ | register after |
+|---|---|---|---|
+| 1 | 0 | 1 | 00000001 |
+| 2 | 0 | 1 | 00000011 |
+| 3 | 0 | 1 | 00000111 |
+| 4 | 0 | 1 | 00001111 |
+| 5 | 0 | 1 | 00011111 |
+
+Q stays 0 throughout because $b_7$ is still 0 before each of these edges.
+@@ final | Final answer
+**Option A - 00011111.**
+@@ option A | correct
+Five ones have been shifted in from the right. The three most significant bits are still zero.
+@@ option B | incorrect
+$b_7$ cannot be 1 after only five shifts of an initially cleared register.
+@@ option C | incorrect
+Six ones would require six clock edges. After five edges only five bits can be set.
+@@ option D | incorrect
+Ones at $b_7b_6$ are impossible after five shifts from all zeros.
+@@ takeaways | GATE takeaway
+Feedback from $b_7$ cannot act until a 1 has travelled the whole register.
+
+=== 2026 | EC | 7 | EC | 50
+status: verified
+derived: A
+@@ concept | Concept: common-emitter amplifier with partial emitter degeneration
+The bypassed resistor vanishes at signal frequencies; the unbypassed one sets the gain: $A_v\approx-\dfrac{\alpha (R_C\|r_o)}{r_e+R_{E1}}$.
+@@ understanding | Understanding the question
+Both signal frequencies must be checked against the capacitors, then the midband gain found.
+@@ solution | Step-by-step solution
+1. Bias: $V_{Th}=12\times\frac{25}{125}=2.4$ V, $R_{Th}=20$ kΩ.
+2. $I_E=\dfrac{2.4-0.7}{1.5\text{k}+20\text{k}/100}=1$ mA; $r_e=25\ \Omega$, $r_o=100/0.99\text{ mA}\approx101$ kΩ.
+3. At $10^5$ rad/s: $1/\omega C$ is 1 Ω for 10 μF and 100 Ω for 100 nF, both negligible; even more so at $10^7$.
+4. $A_v\approx-\dfrac{R_C\|r_o}{r_e+500}=-\dfrac{4.76\text{k}}{525}=-9.1$.
+5. Including $\alpha$ and the exact effect of $r_o$ with degeneration gives about $-9.4$; the listed value -9.1 is the intended approximation.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Gain of magnitude about 9.1 with inversion, the same for both frequencies.
+@@ option B | incorrect
+A common-emitter stage inverts both components; it cannot invert only one of them.
+@@ option C | incorrect
+$190$ is the gain with the whole emitter bypassed, $-4.76\text{k}/25$, but 500 Ω is not bypassed.
+@@ option D | incorrect
+Both the magnitude and the signs are wrong for this inverting, degenerated stage.
+@@ takeaways | GATE takeaway
+Unbypassed emitter resistance dominates $r_e$ and fixes the gain near $-R_C/R_E$.
+
+=== 2026 | EC | 7 | EC | 51
+status: verified
+derived: D
+@@ concept | Concept: ABCD parameters of a T network
+For series arms $Z_1,Z_2$ and shunt arm $Z_3$: $A=1+\frac{Z_1}{Z_3}$, $B=Z_1+Z_2+\frac{Z_1Z_2}{Z_3}$, $C=\frac1{Z_3}$, $D=1+\frac{Z_2}{Z_3}$.
+@@ understanding | Understanding the question
+All three resistors are 1 kΩ. We need the transmission (chain) parameters of this symmetric T section.
+@@ solution | Step-by-step solution
+1. $A=1+1=2$.
+2. $B=1\text{k}+1\text{k}+1\text{k}=3$ kΩ.
+3. $C=1/1\text{k}=10^{-3}$ S.
+4. $D=2$; check $AD-BC=4-3=1$.
+
+Symmetry of the network also shows that $A$ must equal $D$.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+$A=D=1/2$ is the inverse; then $AD-BC\neq1$ for a reciprocal network.
+@@ option B | incorrect
+It drops the kilo prefix: $B$ is 3000 Ω, not 3 Ω. The value of $C$ is wrong by the same factor of 1000.
+@@ option C | incorrect
+$AD-BC=4-12=-8$, violating reciprocity. A passive resistive network must satisfy this identity.
+@@ option D | correct
+All four values follow from the T formulas and satisfy $AD-BC=1$.
+@@ takeaways | GATE takeaway
+Use $AD-BC=1$ to check a reciprocal two-port answer.

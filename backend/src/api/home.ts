@@ -1,6 +1,7 @@
 import { Response } from 'express';
 import prisma from '../config/database';
 import { AuthRequest } from '../middleware/auth';
+import { departmentOf, inDepartment } from '../services/department';
 import { getLevelProgress } from '../services/gamification';
 import { computeDailyQuestStatus, serializeProgress } from '../services/userStats';
 import { getLatestAttemptsByQuestion } from '../services/questionService';
@@ -10,12 +11,13 @@ import { istDayKey } from '../utils/dates';
 export const getHomeOverview = async (req: AuthRequest, res: Response) => {
   try {
     const userId = req.userId!;
+    const department = departmentOf(req);
+    const scope = inDepartment(department);
 
     const [
       progress,
       quests,
       attempts,
-      bookmarkedCount,
       notesCount,
       mistakes,
       mockTests,
@@ -26,7 +28,7 @@ export const getHomeOverview = async (req: AuthRequest, res: Response) => {
       prisma.userProgress.findUnique({ where: { userId } }),
       computeDailyQuestStatus(userId),
       prisma.userQuestionAttempt.findMany({
-        where: { userId, isSkipped: false },
+        where: { userId, isSkipped: false, question: scope },
         orderBy: { attemptedAt: 'desc' },
         select: {
           id: true,
@@ -39,11 +41,10 @@ export const getHomeOverview = async (req: AuthRequest, res: Response) => {
           attemptedAt: true
         }
       }),
-      prisma.userBookmark.count({ where: { userId } }),
       prisma.userNote.count({ where: { userId } }),
       prisma.userMistake.findMany({ where: { userId }, select: { questionId: true, revisedAt: true } }),
       prisma.mockTest.findMany({
-        where: { userId },
+        where: { userId, answers: { some: { question: scope } } },
         orderBy: { startedAt: 'desc' },
         select: {
           id: true,
@@ -59,8 +60,9 @@ export const getHomeOverview = async (req: AuthRequest, res: Response) => {
         }
       }),
       prisma.userAchievement.findMany({ where: { userId }, orderBy: { earnedAt: 'desc' } }),
-      prisma.subject.findMany({ select: { id: true, subjectCode: true, subjectName: true } }),
+      prisma.subject.findMany({ where: { questions: { some: scope } }, select: { id: true, subjectCode: true, subjectName: true } }),
       prisma.question.findMany({
+        where: scope,
         select: {
           id: true,
           subjectId: true,
@@ -79,10 +81,13 @@ export const getHomeOverview = async (req: AuthRequest, res: Response) => {
       })
     ]);
 
-    const latest = await getLatestAttemptsByQuestion(userId);
+    const latest = await getLatestAttemptsByQuestion(userId, department);
     const questionMap = new Map(questions.map(q => [q.id, q]));
+    // Bookmarks and mistakes are stored per account; show only this department's.
+    const ownMistakes = mistakes.filter(m => questionMap.has(m.questionId));
+    const bookmarks = await prisma.userBookmark.findMany({ where: { userId }, select: { questionId: true } });
     const subjectById = new Map(subjects.map(s => [s.id, s]));
-    const mistakesByQuestion = new Map(mistakes.map(m => [m.questionId, m]));
+    const mistakesByQuestion = new Map(ownMistakes.map(m => [m.questionId, m]));
 
     // ---- Subject coverage from actual latest attempts ----
     const subjectAgg = new Map<string, { available: number; attempted: number; correct: number }>();
@@ -218,10 +223,10 @@ export const getHomeOverview = async (req: AuthRequest, res: Response) => {
             : 0,
         coverage: totalQuestions > 0 ? Math.round((uniqueAttempted / questions.length) * 10000) / 100 : 0,
         totalQuestions,
-        bookmarkedCount,
+        bookmarkedCount: bookmarks.filter(b => questionMap.has(b.questionId)).length,
         notesCount,
-        mistakesToRevise: mistakes.filter(m => !m.revisedAt).length,
-        mistakesTotal: mistakes.length,
+        mistakesToRevise: ownMistakes.filter(m => !m.revisedAt).length,
+        mistakesTotal: ownMistakes.length,
         distinctSessionsPracticed: new Set(
           attempts
             .map(a => {

@@ -33,3 +33,8 @@ Thumbs.db
 # Temp
 *.tmp
 .cache/
+
+# Raw question paper & syllabus PDFs (not needed on Render)
+ECE_Data/**/*.pdf
+ECE_Data/*.pdf
+

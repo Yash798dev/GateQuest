@@ -2,6 +2,7 @@ import { Response } from 'express';
 import prisma from '../config/database';
 import { AuthRequest } from '../middleware/auth';
 import { canUse } from '../middleware/access';
+import { departmentOf, inDepartment } from '../services/department';
 import { FEATURE_KEYS } from '../services/access/featureRegistry';
 import { acceptedAnswerList, evaluateAnswer } from '../services/evaluation';
 import {
@@ -51,7 +52,7 @@ export const getQuestions = async (req: AuthRequest, res: Response) => {
       marks,
       section,
       query: query ?? search
-    });
+    }, departmentOf(req));
 
     const and: any[] = where.AND ? [...where.AND] : [];
     if (department) {
@@ -70,7 +71,7 @@ export const getQuestions = async (req: AuthRequest, res: Response) => {
           select: { questionId: true }
         }),
         prisma.userBookmark.findMany({ where: { userId }, select: { questionId: true } }),
-        getLatestAttemptsByQuestion(userId)
+        getLatestAttemptsByQuestion(userId, departmentOf(req))
       ]);
       const attemptedIds = new Set(attempts.map(a => a.questionId));
       const bookmarkedIds = new Set(bookmarks.map(b => b.questionId));
@@ -146,8 +147,9 @@ export const getQuestions = async (req: AuthRequest, res: Response) => {
 export const getQuestionById = async (req: AuthRequest, res: Response) => {
   try {
     const { id } = req.params;
-    const question = await prisma.question.findUnique({
-      where: { id },
+    const scope = inDepartment(departmentOf(req));
+    const question = await prisma.question.findFirst({
+      where: { id, ...scope },
       include: questionDetailInclude
     });
     if (!question) return res.status(404).json({ error: 'Question not found' });
@@ -155,7 +157,7 @@ export const getQuestionById = async (req: AuthRequest, res: Response) => {
     const [states, related] = await Promise.all([
       getQuestionStates(req.userId, [id]),
       prisma.question.findMany({
-        where: { topicId: question.topicId, id: { not: id } },
+        where: { topicId: question.topicId, id: { not: id }, ...scope },
         include: questionListInclude,
         orderBy: [{ session: { paper: { exam: { year: 'desc' } } } }, { questionNumber: 'asc' }],
         take: 4
@@ -176,7 +178,7 @@ export const getQuestionById = async (req: AuthRequest, res: Response) => {
 export const getRandomQuestion = async (req: AuthRequest, res: Response) => {
   try {
     const { subject, topic, difficulty, type, year } = req.query;
-    const where = buildQuestionFilters({ subject, topic, difficulty, type, year });
+    const where = buildQuestionFilters({ subject, topic, difficulty, type, year }, departmentOf(req));
     const count = await prisma.question.count({ where });
     if (count === 0) return res.status(404).json({ error: 'No questions found' });
     const randomIndex = Math.floor(Math.random() * count);
@@ -208,8 +210,8 @@ export const submitAnswer = async (req: AuthRequest, res: Response) => {
     const { id } = req.params;
     const { answer } = req.body;
 
-    const question = await prisma.question.findUnique({
-      where: { id },
+    const question = await prisma.question.findFirst({
+      where: { id, ...inDepartment(departmentOf(req)) },
       include: {
         answerKeys: true,
         options: true,
@@ -262,20 +264,24 @@ export const submitAnswer = async (req: AuthRequest, res: Response) => {
   }
 };
 
-export const getFilters = async (_req: AuthRequest, res: Response) => {
+export const getFilters = async (req: AuthRequest, res: Response) => {
   try {
+    const department = departmentOf(req);
+    const scope = inDepartment(department);
     const [years, subjects, topics, typeRows, difficultyRows, markRows, sectionRows, paperRows, totalQuestions] = await Promise.all([
-      prisma.exam.findMany({ select: { year: true }, orderBy: { year: 'desc' } }),
-      prisma.subject.findMany({ select: { subjectCode: true, subjectName: true }, orderBy: { subjectName: 'asc' } }),
+      prisma.exam.findMany({ where: { departmentCode: department }, select: { year: true }, orderBy: { year: 'desc' } }),
+      prisma.subject.findMany({ where: { questions: { some: scope } }, select: { subjectCode: true, subjectName: true }, orderBy: { subjectName: 'asc' } }),
       prisma.topic.findMany({
+        where: { questions: { some: scope } },
         select: { topicCode: true, topicName: true, subject: { select: { subjectCode: true, subjectName: true } } },
         orderBy: { topicName: 'asc' }
       }),
-      prisma.question.groupBy({ by: ['type'], _count: { _all: true } }),
-      prisma.question.groupBy({ by: ['difficulty'], _count: { _all: true } }),
-      prisma.question.groupBy({ by: ['marks'], _count: { _all: true } }),
-      prisma.question.groupBy({ by: ['section'], _count: { _all: true } }),
+      prisma.question.groupBy({ where: scope, by: ['type'], _count: { _all: true } }),
+      prisma.question.groupBy({ where: scope, by: ['difficulty'], _count: { _all: true } }),
+      prisma.question.groupBy({ where: scope, by: ['marks'], _count: { _all: true } }),
+      prisma.question.groupBy({ where: scope, by: ['section'], _count: { _all: true } }),
       prisma.paper.findMany({
+        where: { exam: { departmentCode: department } },
         select: {
           paperCode: true,
           paperName: true,
@@ -284,7 +290,7 @@ export const getFilters = async (_req: AuthRequest, res: Response) => {
         },
         orderBy: [{ exam: { year: 'desc' } }, { paperCode: 'asc' }]
       }),
-      prisma.question.count()
+      prisma.question.count({ where: scope })
     ]);
 
     return res.json({
@@ -314,7 +320,7 @@ export const getFilters = async (_req: AuthRequest, res: Response) => {
 export const getPaperProgress = async (req: AuthRequest, res: Response) => {
   try {
     const userId = req.userId!;
-    const latest = await getLatestAttemptsByQuestion(userId);
+    const latest = await getLatestAttemptsByQuestion(userId, departmentOf(req));
     const ids = Array.from(latest.keys());
     const years: Record<string, { tried: number; right: number; wrong: number }> = {};
     if (ids.length > 0) {
@@ -343,7 +349,7 @@ export const getPaperProgress = async (req: AuthRequest, res: Response) => {
 export const getSubjectProgress = async (req: AuthRequest, res: Response) => {
   try {
     const userId = req.userId!;
-    const latest = await getLatestAttemptsByQuestion(userId);
+    const latest = await getLatestAttemptsByQuestion(userId, departmentOf(req));
     const ids = Array.from(latest.keys());
     const subjects: Record<string, { tried: number; right: number; wrong: number }> = {};
     const types: Record<string, { tried: number; right: number }> = {};

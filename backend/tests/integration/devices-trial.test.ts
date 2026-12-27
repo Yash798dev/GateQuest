@@ -53,7 +53,7 @@ describeDb('trial lifecycle', () => {
   it('a client-sent timestamp cannot extend the trial', async () => {
     const d = new TestDevice();
     const res = await request(app).post('/api/auth/register').send({
-      email: EMAIL, password: 'Password123!', fullName: 'X Y', device: await d.proof(EMAIL, 'register'),
+      email: EMAIL, password: 'Password123!', fullName: 'X Y', targetDepartment: 'CS', device: await d.proof(EMAIL, 'register'),
       trialEndsAt: '2099-01-01T00:00:00Z', trialDays: 9999, trialStartedAt: '2099-01-01T00:00:00Z'
     });
     expect(res.status).toBe(201);

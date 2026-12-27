@@ -1,0 +1,720 @@
+# GATE 2021 EC - b01
+
+=== 2021 | EC | 4 | GA | 1
+status: verified
+derived: C
+@@ concept | Concept: compound growth
+A quantity growing at rate r for n years is multiplied by $(1+r)^n$.
+@@ understanding | Understanding the question
+Work backwards two years from the present population.
+@@ solution | Step-by-step solution
+Let the population two years ago be P. Then $P(1.05)^2=1102500$. Since $1.05^2=1.1025$, $P=1102500/1.1025=1000000$, that is 10,00,000. Check: 10,00,000 grows to 10,50,000 and then to 11,02,500.
+@@ final | Final answer
+**Option C - 10,00,000.**
+@@ option A | incorrect
+9,92,500 is obtained by subtracting 10% of the present value, which is not how compound growth reverses.
+@@ option B | incorrect
+9,95,006 results from reducing the present population by 5% twice instead of dividing by 1.05 twice.
+@@ option C | correct
+Growing 10,00,000 by 5% twice gives exactly 11,02,500, so this is correct.
+@@ option D | incorrect
+12,51,506 is larger than today's population, which is impossible for a city that has been growing.
+@@ takeaways | GATE takeaway
+To go back in time divide by the growth factor; do not subtract the percentage.
+
+=== 2021 | EC | 4 | GA | 2
+status: verified
+derived: B
+@@ concept | Concept: squaring a reciprocal sum
+$\left(t+\frac1t\right)^2=t^2+\frac1{t^2}+2$.
+@@ understanding | Understanding the question
+Find the sum of the squares from the given sum of a ratio and its reciprocal.
+@@ solution | Step-by-step solution
+Put $t=p/q$, so $t+1/t=3$. Squaring gives $t^2+2+1/t^2=9$, hence $t^2+1/t^2=7$. (Strictly, the t satisfying this is irrational, so no integers p and q exist; the question's intent is the algebraic identity, and the answer is unaffected.)
+@@ final | Final answer
+**Option B - 7.**
+@@ option A | incorrect
+3 is the value of the first-power sum given in the question, not of the sum of squares.
+@@ option B | correct
+Squaring gives 9, and removing the cross term 2 leaves 7.
+@@ option C | incorrect
+9 is the square of 3 before subtracting the cross term 2 t (1/t) = 2.
+@@ option D | incorrect
+11 would result from adding the cross term 2 to 9 instead of subtracting it.
+@@ takeaways | GATE takeaway
+Remember the cross term is the constant 2.
+
+=== 2021 | EC | 4 | GA | 3
+status: verified
+derived: C
+@@ concept | Concept: reflection symmetry
+Every shaded square needs a shaded mirror image at the same height and distance on the other side of the axis.
+@@ understanding | Understanding the question
+Count the mirror images that are currently missing.
+@@ solution | Step-by-step solution
+Number the rows from the top and count columns outward from P-Q. The shaded squares are: row 1 right-1, row 2 right-2, row 3 left-1, row 4 left-2 and right-1, row 5 left-1. None of the six squares has its mirror partner already shaded (in row 4 the squares are left-2 and right-1, which do not match). So six new squares are needed: left-1 (row 1), left-2 (row 2), right-1 (row 3), right-2 and left-1 (row 4), right-1 (row 5).
+@@ final | Final answer
+**Option C - 6.**
+@@ option A | incorrect
+Four additions would leave at least two shaded squares without a mirror image across P-Q.
+@@ option B | incorrect
+Three additions cannot work, since six squares currently lack their reflected partners.
+@@ option C | correct
+Each of the six existing squares needs its own reflected square, giving exactly six.
+@@ option D | incorrect
+Seven would include an unnecessary square, but the question asks for the least number.
+@@ takeaways | GATE takeaway
+Check each row separately; squares at different distances from the axis are not mirror images.
+
+=== 2021 | EC | 4 | GA | 4
+status: verified
+derived: C
+@@ concept | Concept: relation between word pairs
+Identify what each word refers to and keep the same order.
+@@ understanding | Understanding the question
+Nostalgia and anticipation are feelings tied to particular times.
+@@ solution | Step-by-step solution
+Nostalgia is a longing for the past, while anticipation is looking forward to the future. So the matching pair, in the same order, is past : future.
+@@ final | Final answer
+**Option C - Past, future.**
+@@ option A | incorrect
+Present and past do not match the time associated with anticipation, which is the future.
+@@ option B | incorrect
+This has the right two times in the reverse order: nostalgia goes with the past, not the future.
+@@ option C | correct
+Nostalgia refers to the past and anticipation to the future, preserving both meaning and order.
+@@ option D | incorrect
+Nostalgia is not about the future and anticipation is not about the present.
+@@ takeaways | GATE takeaway
+In analogies the order of the pair matters.
+
+=== 2021 | EC | 4 | GA | 5
+status: verified
+derived: B
+@@ concept | Concept: irregular verb forms
+The verb wake has past tense woke and past participle woken.
+@@ understanding | Understanding the question
+Decide which sentences use a real form of the verb wake correctly.
+@@ solution | Step-by-step solution
+The principal parts are wake, woke, woken. Sentence (i) uses the simple past "woke" correctly. Sentence (iii) is the passive "was woken up", correctly using the past participle. "Woked" in (ii) and "wokened" in (iv) are not words.
+@@ final | Final answer
+**Option B - (i) and (iii).**
+@@ option A | incorrect
+Sentence (ii) uses "woked", which adds a regular -ed ending to an already past form.
+@@ option B | correct
+Both use standard forms: the simple past in the active and the participle in the passive.
+@@ option C | incorrect
+Sentence (ii) is wrong for using the non-existent form "woked".
+@@ option D | incorrect
+Sentence (iv) is wrong because "wokened" is not a form of the verb wake.
+@@ takeaways | GATE takeaway
+Passive voice needs the past participle; simple past does not take an auxiliary.
+
+=== 2021 | EC | 4 | GA | 6
+status: verified
+derived: C
+@@ concept | Concept: complementary conclusions
+"Some A are B" and "No A is B" are contradictories, so exactly one of them must be true.
+@@ understanding | Understanding the question
+Determine what can be concluded about the overlap of black and purple.
+@@ solution | Step-by-step solution
+Both purple and black lie inside green, but the statements say nothing about how they overlap each other: they may intersect or be disjoint. So neither conclusion follows on its own. However, the two conclusions are exact negations of one another, so in every possible arrangement exactly one holds. Therefore "either I or II" is correct.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+Conclusion I is not forced, because the black and purple regions may be completely separate inside green.
+@@ option B | incorrect
+Conclusion II is not forced, because the two regions may overlap inside green.
+@@ option C | correct
+The conclusions are contradictories, so one of them is necessarily true in every case.
+@@ option D | incorrect
+Both cannot be true together, since one states an overlap and the other denies it.
+@@ takeaways | GATE takeaway
+When two undetermined conclusions are contradictories, answer "either-or".
+
+=== 2021 | EC | 4 | GA | 7
+status: verified
+derived: D
+@@ concept | Concept: deduction from a passage
+A statement is deducible only if the passage supports it.
+@@ understanding | Understanding the question
+Test each of the four statements against the text.
+@@ solution | Step-by-step solution
+(i) follows from "computers are ubiquitous". (ii) contradicts their use in almost all fields. (iii) follows: improved efficiency is positive and health issues are negative. (iv) contradicts "given enough training data". So only (i) and (iii) follow.
+@@ final | Final answer
+**Option D - (i) and (iii).**
+@@ option A | incorrect
+Statement (ii) is contradicted by the passage, which says computers improve efficiency in almost all fields.
+@@ option B | incorrect
+Both (ii) and (iv) contradict the passage, so neither can be deduced from it.
+@@ option C | incorrect
+Statement (iv) is false according to the passage, because AI learning needs training data.
+@@ option D | correct
+Ubiquity supports (i), and the efficiency gain together with health issues supports (iii).
+@@ takeaways | GATE takeaway
+One false statement is enough to eliminate an option.
+
+=== 2021 | EC | 4 | GA | 8
+status: verified
+derived: A
+@@ concept | Concept: solid of revolution
+Revolving a right triangle about a leg gives a cone with $V=\frac13\pi r^2h$.
+@@ understanding | Understanding the question
+Identify the radius and height of the cone formed from half of a unit square.
+@@ solution | Step-by-step solution
+Cutting along the diagonal gives a right isosceles triangle with two legs of length 1 and hypotenuse $\sqrt2$. The short edge is a leg. Revolving about it makes that leg the height ($h=1$) and the other leg the radius ($r=1$). So $V=\frac13\pi(1)^2(1)=\frac\pi3$.
+@@ final | Final answer
+**Option A - π/3.**
+@@ option A | correct
+With radius 1 and height 1 the cone volume is one third of π.
+@@ option B | incorrect
+2π/3 is the volume of a hemisphere of radius 1, or of two such cones, not of one cone.
+@@ option C | incorrect
+3π/2 exceeds even the volume π of the enclosing cylinder, so it is impossible.
+@@ option D | incorrect
+3π is three times the enclosing cylinder's volume and cannot be a cone of this size.
+@@ takeaways | GATE takeaway
+A cone has one third of the volume of its enclosing cylinder.
+
+=== 2021 | EC | 4 | GA | 9
+status: verified
+derived: C
+@@ concept | Concept: percentage comparison
+"At least 10% more" means larger value ≥ 1.1 × smaller value.
+@@ understanding | Understanding the question
+Compare the two bars for each day.
+
+The bars must be compared day by day, taking the smaller value as the base for the percentage.
+@@ solution | Step-by-step solution
+Ratios of larger to smaller: Mon $70/45=1.56$, Tue $65/55=1.18$, Wed $60/50=1.20$, Thu $60/55=1.09$, Fri $35/20=1.75$, Sat $60/50=1.20$, Sun $65/55=1.18$. Only Thursday falls below 1.10. So six days qualify.
+@@ final | Final answer
+**Option C - 6.**
+@@ option A | incorrect
+Four undercounts; six of the seven days have a difference of at least ten percent.
+@@ option B | incorrect
+Five would require a second day with a ratio below 1.1, but only Thursday has one.
+@@ option C | correct
+All days except Thursday (ratio about 1.09) meet the 10% condition.
+@@ option D | incorrect
+Seven wrongly includes Thursday, where 60 is only 9.1% more than 55.
+@@ takeaways | GATE takeaway
+Compute the percentage on the smaller value, and check borderline days carefully.
+
+=== 2021 | EC | 4 | GA | 10
+status: verified
+derived: A
+@@ concept | Concept: similar triangles
+Areas of similar figures scale as the square of their sides.
+@@ understanding | Understanding the question
+Find how large each removed corner triangle is compared with the original.
+@@ solution | Step-by-step solution
+For the hexagon to be regular, each cut side must equal the remaining middle part of the triangle's side, so each side is split into three equal parts. Each removed corner is an equilateral triangle of side $a/3$ with area $1/9$ of the whole. Remaining area $=1-3/9=2/3$.
+@@ final | Final answer
+**Option A - 2 : 3.**
+@@ option A | correct
+Three corners of one ninth each leave six ninths, which is the ratio 2 : 3.
+@@ option B | incorrect
+3 : 4 corresponds to removing one quarter, the case of cutting at half sides for one triangle.
+@@ option C | incorrect
+4 : 5 does not arise, since the removed pieces are exact ninths of the triangle.
+@@ option D | incorrect
+5 : 6 would mean each corner is only 1/18 of the area, which would not give equal hexagon sides.
+@@ takeaways | GATE takeaway
+A regular hexagon in a triangle uses the trisection points of the sides.
+
+=== 2021 | EC | 4 | EC | 11
+status: verified
+derived: A
+@@ concept | Concept: line integral of a gradient field
+If $F=\nabla\phi$, then $\int_CF\cdot dr=\phi(\text{end})-\phi(\text{start})$.
+@@ understanding | Understanding the question
+Integrate the field along the unit arc from 0 to 45 degrees.
+@@ solution | Step-by-step solution
+$F=\nabla\phi$ with $\phi=\frac{y^2-x^2}{2}$. The arc starts at $(1,0)$ and ends at $(\frac1{\sqrt2},\frac1{\sqrt2})$.
+$\phi_{end}=0$ and $\phi_{start}=-\frac12$, so the integral is $0-(-\frac12)=\frac12$.
+@@ final | Final answer
+**Option A - 1/2.**
+@@ option A | correct
+The potential difference between the end points of the arc is exactly one half.
+@@ option B | incorrect
+1/4 would result from an extra factor of one half when integrating sin 2θ over the arc.
+@@ option C | incorrect
+1/6 does not arise from any step, since the integrand is simply sin 2θ on the unit circle.
+@@ option D | incorrect
+1/3 would come from a cubic integrand, which this linear field does not produce.
+@@ takeaways | GATE takeaway
+Check for a potential function before parametrising the path.
+
+=== 2021 | EC | 4 | EC | 12
+status: verified
+derived: B
+@@ concept | Concept: Bernoulli equations
+For $y'+P(x)y=Q(x)y^n$, substitute $v=y^{1-n}$ to obtain a linear equation.
+@@ understanding | Understanding the question
+Linearise the equation and then find its integrating factor.
+@@ solution | Step-by-step solution
+Here $n=\frac12$, so let $v=\sqrt y$, giving $v'=\frac{y'}{2\sqrt y}$. Dividing the equation by $2\sqrt y$:
+$v'+\frac{x}{2(1-x^2)}v=\frac x2$.
+$IF=\exp\int\frac{x}{2(1-x^2)}dx=\exp\left(-\frac14\ln(1-x^2)\right)=(1-x^2)^{-1/4}$.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The exponent −3/4 does not follow: the coefficient of v is half of P(x), giving exactly −1/4.
+@@ option B | correct
+After the substitution the coefficient x/(2(1−x²)) integrates to −(1/4) ln(1−x²).
+@@ option C | incorrect
+The exponent −3/2 would need a coefficient three times that of the original P(x).
+@@ option D | incorrect
+−1/2 is the integrating factor of y' + P y before the Bernoulli substitution is applied.
+@@ takeaways | GATE takeaway
+Linearise a Bernoulli equation before computing the integrating factor.
+
+=== 2021 | EC | 4 | EC | 13
+status: verified
+derived: B
+@@ concept | Concept: variance of a linear transformation
+$\mathrm{Var}(aX+b)=a^2\,\mathrm{Var}(X)$.
+@@ understanding | Understanding the question
+Find how scaling and shifting affect the variance.
+@@ solution | Step-by-step solution
+Adding a constant only shifts the distribution and leaves its spread unchanged. Scaling by 2 scales deviations from the mean by 2 and squared deviations by 4. So $\sigma_Y^2=4\sigma_X^2$.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The factor 2 applies to the standard deviation; the variance scales with its square.
+@@ option B | correct
+The scale factor 2 is squared and the offset 3 has no effect on the variance.
+@@ option C | incorrect
+5 comes from adding the constants 2 and 3, which has no basis in the definition of variance.
+@@ option D | incorrect
+25 squares the sum 2 + 3, wrongly treating the shift as part of the scale factor.
+@@ takeaways | GATE takeaway
+Shifts move the mean; only scaling changes the variance.
+
+=== 2021 | EC | 4 | EC | 14
+status: verified
+derived: B
+@@ concept | Concept: bandwidth under time scaling and multiplication
+$x(at)$ has bandwidth $|a|B$, and a product of signals has the sum of their bandwidths.
+@@ understanding | Understanding the question
+Find the highest frequency in y(t) and double it.
+@@ solution | Step-by-step solution
+$x(1+t/2)$ is x stretched by a factor of 2 (the shift changes only the phase), so its bandwidth is 5 kHz. Multiplication in time is convolution in frequency, giving bandwidth $10+5=15$ kHz. The Nyquist rate is $2\times15=30$ kHz.
+@@ final | Final answer
+**Option B - 30 kHz.**
+@@ option A | incorrect
+15 kHz is the highest frequency of y(t), not the sampling rate, which must be twice that.
+@@ option B | correct
+Twice the total bandwidth of 10 + 5 kHz gives 30 kHz.
+@@ option C | incorrect
+60 kHz would follow if the time argument t/2 doubled the bandwidth and the result were doubled again.
+@@ option D | incorrect
+20 kHz is the Nyquist rate of x(t) alone and ignores the multiplication by the second signal.
+@@ takeaways | GATE takeaway
+Time expansion compresses the spectrum; multiplication adds bandwidths.
+
+=== 2021 | EC | 4 | EC | 15
+status: verified
+derived: C
+@@ concept | Concept: circular versus linear convolution
+N-point circular convolution is the linear convolution aliased modulo N: $z[k]=y[k]+y[k+N]$.
+@@ understanding | Understanding the question
+Find which output samples of the circular convolution are free of aliasing.
+@@ solution | Step-by-step solution
+The linear convolution has $16+16-1=31$ samples, $k=0..30$. Then $z[k]=y[k]+y[k+16]$ for $0\le k\le15$. The aliased term $y[k+16]$ exists for $k+16\le30$, that is $k\le14$. Only $k=15$ has no overlap, so $z[15]=y[15]$.
+@@ final | Final answer
+**Option C - k = 15.**
+@@ option A | incorrect
+Circular convolution equals linear convolution everywhere only if the DFT length is at least 31.
+@@ option B | incorrect
+At k = 0 the sample y[16] wraps around and adds to y[0], so they are not equal in general.
+@@ option C | correct
+Index 31 does not exist in y, so z[15] receives no aliased contribution.
+@@ option D | incorrect
+The k = 0 sample is affected by wrap-around, so only k = 15 qualifies.
+@@ takeaways | GATE takeaway
+Samples from index L − N − 1 onwards, up to N − 1, are alias free, where L is the linear length.
+
+=== 2021 | EC | 4 | EC | 16
+status: verified
+derived: D
+@@ concept | Concept: steady state excess carriers
+$\Delta n=\Delta p=G\tau$.
+@@ understanding | Understanding the question
+Add the optically generated carriers to the equilibrium densities and multiply.
+@@ solution | Step-by-step solution
+1. $\Delta n=\Delta p=10^{20}\times10^{-4}=10^{16}$ cm$^{-3}$.
+2. Equilibrium: $p_0=10^{16}$, $n_0=10^{20}/10^{16}=10^4$.
+3. Totals: $n\approx10^{16}$, $p=2\times10^{16}$.
+4. $np=2\times10^{32}$ cm$^{-6}$.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+10²⁰ is the equilibrium product nᵢ², which no longer holds when light is generating carriers.
+@@ option B | incorrect
+This is twice nᵢ², ignoring that the electron density rises by twelve orders of magnitude.
+@@ option C | incorrect
+10³² uses p = 10¹⁶ and forgets that the excess holes add to the doping holes.
+@@ option D | correct
+The electron density is 10¹⁶ and the hole density is 2 × 10¹⁶, giving 2 × 10³².
+@@ takeaways | GATE takeaway
+Under illumination np exceeds the intrinsic value; here the injection is not low level.
+
+=== 2021 | EC | 4 | EC | 17
+status: verified
+derived: A
+@@ concept | Concept: built-in field from band bending
+$E=\frac1q\frac{dE_V}{dz}$.
+@@ understanding | Understanding the question
+Obtain the electric field from the slope of the valence band.
+@@ solution | Step-by-step solution
+Band edges follow the negative of the electrostatic potential scaled by q. The valence band changes linearly by Δ over the length L, so its slope is $\Delta/L$ and the field magnitude is $\frac{\Delta}{qL}$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The field is the band slope divided by the electronic charge, namely Δ/(qL).
+@@ option B | incorrect
+A factor of 2 has no origin, since the slope is uniform over the entire length L.
+@@ option C | incorrect
+Δ/(2qL) would apply to an average potential, but the field is given by the local slope.
+@@ option D | incorrect
+The factor 3/2 does not arise from any property of a linearly varying band.
+@@ takeaways | GATE takeaway
+Field equals the gradient of any band edge divided by q.
+
+=== 2021 | EC | 4 | EC | 18
+status: verified
+derived: D
+@@ concept | Concept: common source stage with diode connected load
+Gain equals $-g_m$ of the driver times the total resistance at the output node.
+@@ understanding | Understanding the question
+Identify the driver and the load and find the output resistance.
+@@ solution | Step-by-step solution
+$M_2$ receives the input and is the driver. $M_1$ has both gate and drain grounded, so it is diode connected: looking into its source gives $\frac1{g_{m1}}\|r_{01}$. In parallel with $r_{02}$ of the driver,
+$A_v=-g_{m2}\left(\frac1{g_{m1}}\|r_{01}\|r_{02}\right)$.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+This treats M1 as a current source load, ignoring that its grounded gate and drain make it diode connected.
+@@ option B | incorrect
+It omits r01, although the channel length modulation of M1 is stated to be non-zero.
+@@ option C | incorrect
+It takes M1 as the amplifying device, but the input is applied to the gate of M2.
+@@ option D | correct
+The driver gm2 multiplies the parallel combination of the diode resistance and both output resistances.
+@@ takeaways | GATE takeaway
+A diode connected MOSFET looks like 1/gm in parallel with its ro.
+
+=== 2021 | EC | 4 | EC | 19
+status: verified
+derived: MTA
+@@ concept | Concept: superposition in an op-amp circuit
+$V_{OUT}=-\frac{R_F}{R_{IN}}V_{IN}+\left(1+\frac{R_F}{R_{IN}}\right)V_+$.
+@@ understanding | Understanding the question
+Use the two measurements to find the resistance ratio.
+@@ solution | Step-by-step solution
+With $k=R_F/R_{IN}$, $V_+$ is fixed, so subtracting the two cases: $\Delta V_{OUT}=-k\,\Delta V_{IN}$.
+$6-1=-k(1-0.1)$ gives $k=-5.555$.
+The magnitude 5.555 matches option D, but the sign is impossible: $V_{IN}$ drives the inverting input, so $V_{OUT}$ must fall when $V_{IN}$ rises. The data are inconsistent with the circuit, which is why the official key awarded marks to all (MTA).
+@@ final | Final answer
+**Marks to All (official).** The data give a negative ratio; only the magnitude 5.555 matches an option.
+@@ option A | incorrect
+3.285 does not satisfy the difference equation from the two measurements in either sign convention.
+@@ option B | incorrect
+2.860 is not consistent with an output change of 5 V for an input change of 0.9 V.
+@@ option C | incorrect
+3.825 also fails to reproduce the measured change in output for the given change in input.
+@@ option D | incorrect
+The magnitude 5.555 equals the measured slope, but the circuit would need a negative resistance ratio, so the key treats the question as flawed.
+@@ takeaways | GATE takeaway
+Check the sign of the slope against the input terminal used.
+
+=== 2021 | EC | 4 | EC | 20
+status: verified
+derived: A
+@@ concept | Concept: inverting summer
+$V_{OUT}=-R_F\sum\frac{V_i}{R_i}$.
+@@ understanding | Understanding the question
+Find the input that makes the two currents into the virtual ground cancel.
+@@ solution | Step-by-step solution
+The reference source is drawn with its negative terminal on top, so it applies $-V_{REF}$ to the second resistor. Then
+$V_{OUT}=-\frac{R_F}{R}(V_{IN}-V_{REF})$,
+which is zero when $V_{IN}=V_{REF}$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Equal resistors and opposite polarities make the two input currents cancel when the voltages are equal.
+@@ option B | incorrect
+Half the reference leaves a net current into the summing node, so the output is not zero.
+@@ option C | incorrect
+Twice the reference would be needed only if the input resistor were twice the reference resistor.
+@@ option D | incorrect
+Adding a fixed 2 V is dimensionally arbitrary and has no basis in the circuit.
+@@ takeaways | GATE takeaway
+Read the source polarity carefully before writing the summer equation.
+
+=== 2021 | EC | 4 | EC | 21
+status: verified
+derived: B
+@@ concept | Concept: positional number systems
+A number $(d_3d_2d_1d_0)_b$ equals $\sum d_ib^i$.
+@@ understanding | Understanding the question
+Find the pair of bases for which both numbers have the same decimal value.
+@@ solution | Step-by-step solution
+$(1235)_x=x^3+2x^2+3x+5$ and $(3033)_y=3y^3+3y+3$. For $x=8,y=6$: $512+128+24+5=669$ and $648+18+3=669$. The values agree. The other pairs give 461 vs 393, 311 vs 207, and 923 vs 1053.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+For x = 7 and y = 5 the values are 467 and 393, which are not equal.
+@@ option B | correct
+Both expressions evaluate to 669 in decimal, so this pair satisfies the equation.
+@@ option C | incorrect
+For x = 6 and y = 4 the values are 311 and 207, which are not equal.
+@@ option D | incorrect
+For x = 9 and y = 7 the values are 923 and 1053, which are not equal.
+@@ takeaways | GATE takeaway
+Evaluate both sides for each option; digits also bound the base from below.
+
+=== 2021 | EC | 4 | EC | 22
+status: verified
+derived: C
+@@ concept | Concept: address decoding
+A decoder needs one AND gate (one output line) per addressable word.
+@@ understanding | Understanding the question
+Determine the number of words in the memory.
+@@ solution | Step-by-step solution
+$32K=2^5\times2^{10}=2^{15}$ words, each 16 bits wide. A single level decoder takes 15 address lines and has $2^{15}$ outputs, one AND gate each. The word width does not affect the decoder.
+@@ final | Final answer
+**Option C - 2¹⁵.**
+@@ option A | incorrect
+2⁸ gates could select only 256 words, far fewer than the 32K words required.
+@@ option B | incorrect
+2³² would address about four billion locations, which is unrelated to this memory.
+@@ option C | correct
+One gate for each of the 32K = 2¹⁵ words gives the minimum decoder.
+@@ option D | incorrect
+2¹⁹ is the total number of bits (32K × 16), but the bits of a word are selected together.
+@@ takeaways | GATE takeaway
+Decoder size depends on the number of words, not the number of bits.
+
+=== 2021 | EC | 4 | EC | 23
+status: verified
+derived: C
+@@ concept | Concept: block diagram reduction
+Write the signal at each node and eliminate the internal variables.
+@@ understanding | Understanding the question
+Note that G2 is fed from the error signal, not from the input.
+@@ solution | Step-by-step solution
+Let E be the output of the first summing junction. Then $E=X-HG_1E$, so $E=\frac{X}{1+G_1H}$. The output is $Y=G_1E+G_2E$. Hence $\frac YX=\frac{G_1+G_2}{1+G_1H}$.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+This would be the result if G2 were fed directly from the input X instead of from the summing junction.
+@@ option B | incorrect
+G2 lies outside the feedback loop, so G2H cannot appear in the loop gain.
+@@ option C | correct
+The error signal is 1/(1 + G1H) times X and feeds two parallel paths G1 and G2.
+@@ option D | incorrect
+Both the extra numerator term and G2H are spurious, since only G1 and H form the loop.
+@@ takeaways | GATE takeaway
+Locate the take-off point of every forward branch before reducing.
+
+=== 2021 | EC | 4 | EC | 24
+status: review
+derived: A
+note: Plot gives net N=0 so Z=P; open-loop RHP poles are not stated (only a zero), so the key value 3 cannot be derived. Official key kept.
+@@ concept | Concept: Nyquist criterion
+$Z=N+P$, with N the net clockwise encirclements of −1 and P the open-loop RHP poles.
+@@ understanding | Understanding the question
+Count the net encirclements of −1 and relate them to the closed-loop RHP poles.
+@@ solution | Step-by-step solution
+1. The large outer circle encircles $(-1,0)$ once clockwise.
+2. The middle loop, which contains $-1$, is traversed counter-clockwise (leftward on top, rightward below).
+3. The other loops do not contain $-1$.
+So $N=1-1=0$ and $Z=P$. The zeros of $G(s)H(s)$ do not enter the criterion, and the number of open-loop RHP poles is not stated. With the usual assumption $P=0$ the answer would be 0. The official key gives 3, which would require $P=3$, a value the question does not provide.
+@@ final | Final answer
+**Official key: D (3).** From the information printed, N = 0, so Z = P; the value 3 cannot be derived. Flagged for review.
+@@ option A | incorrect
+This would be correct if the open-loop function had no right-half-plane poles, but the question does not state that.
+@@ option B | incorrect
+One would follow only if the word "zero" were meant to be "pole", which the printed question does not say.
+@@ option C | incorrect
+Four closed-loop poles in the right half plane cannot be derived from N = 0 and the stated data.
+@@ option D | correct
+Marked correct by the official key; it requires three open-loop right-half-plane poles, which are not given.
+@@ takeaways | GATE takeaway
+Zeros of GH never appear in Z = N + P; only its poles do.
+
+=== 2021 | EC | 4 | EC | 25
+status: verified
+derived: A
+@@ concept | Concept: normal incidence reflection
+$\Gamma=\frac{\eta_2-\eta_1}{\eta_2+\eta_1}$ with $\eta=\sqrt{\mu/\varepsilon}$.
+@@ understanding | Understanding the question
+Compare the intrinsic impedances of the two media.
+@@ solution | Step-by-step solution
+The phase $\omega t+\beta z$ shows the wave travels towards $-z$, from free space into the second medium. $\eta_1=\eta_0$ and $\eta_2=\sqrt{4\mu_0/\varepsilon_0}=2\eta_0$.
+$\Gamma=\frac{2\eta_0-\eta_0}{2\eta_0+\eta_0}=\frac13$.
+@@ final | Final answer
+**Option A - 1/3.**
+@@ option A | correct
+With the second impedance twice the first, the reflection coefficient is one third.
+@@ option B | incorrect
+3/5 would correspond to an impedance ratio of 4, forgetting the square root in η.
+@@ option C | incorrect
+2/5 does not result from any impedance ratio consistent with μ = 4μ0 and ε = ε0.
+@@ option D | incorrect
+2/3 would be the magnitude for a ratio of 5, and it is half of the transmission coefficient 4/3.
+@@ takeaways | GATE takeaway
+Impedance goes as the square root of μ/ε.
+
+=== 2021 | EC | 4 | EC | 26
+status: verified
+derived: 8.0
+@@ concept | Concept: linear dependence
+Three vectors in $\mathbb R^3$ are dependent exactly when their determinant is zero.
+@@ understanding | Understanding the question
+Set the determinant of the three vectors to zero and solve for x.
+@@ solution | Step-by-step solution
+$\det\begin{bmatrix}1&-1&2\\7&3&x\\2&3&1\end{bmatrix}=1(3-3x)+1(7-2x)+2(21-6)=40-5x$.
+Setting it to zero gives $x=8$.
+
+Equivalently, x = 8 makes the three vectors lie in a single plane.
+@@ final | Final answer
+**8**
+@@ takeaways | GATE takeaway
+Expand along the row that does not contain the unknown to reduce sign errors.
+
+=== 2021 | EC | 4 | EC | 27
+status: verified
+derived: 0
+@@ concept | Concept: irrotational field
+A conservative field has $\nabla\times F=0$.
+@@ understanding | Understanding the question
+Choose the constant that makes every component of the curl vanish.
+@@ solution | Step-by-step solution
+x-component: $\partial F_z/\partial y-\partial F_y/\partial z=2-2=0$. z-component: $\partial F_y/\partial x-\partial F_x/\partial y=4-4=0$. y-component: $\partial F_x/\partial z-\partial F_z/\partial x=-c_1-0=0$. Therefore $c_1=0$.
+@@ final | Final answer
+**0**
+@@ takeaways | GATE takeaway
+Only the curl component containing the unknown constant needs solving, but check the others are zero.
+
+=== 2021 | EC | 4 | EC | 28
+status: verified
+derived: 0.5
+@@ concept | Concept: series parallel reduction and current division
+A wire merges two nodes, after which the network reduces to parallel branches.
+@@ understanding | Understanding the question
+Simplify the network seen by the 5 A source and find the share through 7 Ω.
+@@ solution | Step-by-step solution
+The top and bottom nodes are joined by a wire (call it T). The source drives 5 A from Q into T. Between T and Q there are: the 2 Ω and 2 Ω resistors in parallel (1 Ω), and the branch $3\|6=2$ Ω in series with 7 Ω (9 Ω). By current division the 9 Ω branch carries $5\times\frac{1}{1+9}=0.5$ A, flowing from T through P to Q.
+@@ final | Final answer
+**0.5 A**
+@@ takeaways | GATE takeaway
+Redraw the circuit with shorted nodes merged before combining resistors.
+
+=== 2021 | EC | 4 | EC | 29
+status: verified
+derived: 1.0
+@@ concept | Concept: nodal analysis
+Write KCL at each unknown node, with source currents entered directly.
+@@ understanding | Understanding the question
+Find the voltage across the middle 1 kΩ resistor.
+@@ solution | Step-by-step solution
+The left node and middle node are joined by a wire, so both are at $v_0$. Let the right node be $v_b$. Work in V and mA with resistors in kΩ.
+Right node: $(v_b-v_0)+2+6=0$, so $v_b=v_0-8$.
+Middle node: $(v_0-4)+v_0+(v_0-v_b)-6=0$.
+Substituting: $2v_0+8-10=0$, so $v_0=1$ V.
+@@ final | Final answer
+**1.0 V**
+@@ takeaways | GATE takeaway
+A current source leaving one node and entering another appears in both KCL equations.
+
+=== 2021 | EC | 4 | EC | 30
+status: verified
+derived: 4.5
+@@ concept | Concept: DAC transfer characteristic
+Output = decimal value of the code × step size.
+@@ understanding | Understanding the question
+Convert the code to decimal and multiply by the voltage step.
+@@ solution | Step-by-step solution
+The code $10010110_2=128+16+4+2=150$. With a 7.68 V range and $2^8=256$ levels the step is $7.68/256=30$ mV. So $V_o=150\times0.03=4.5$ V. (Taking 7.68 V as the output at code 255 gives 4.52 V, which also rounds to 4.5.)
+@@ final | Final answer
+**4.5 V**
+@@ takeaways | GATE takeaway
+State the step-size convention; here both common ones give the same rounded answer.
+
+=== 2021 | EC | 4 | EC | 31
+status: verified
+derived: 2.0
+@@ concept | Concept: average power of a WSS process
+$P=E[X^2(t)]=R_X(0)$.
+@@ understanding | Understanding the question
+Read the required value from the autocorrelation plot.
+@@ solution | Step-by-step solution
+By definition $R_X(\tau)=E[X(t)X(t+\tau)]$, so at $\tau=0$ it equals the mean square value. The triangle has peak value 2 at the origin, so the average power is 2.
+@@ final | Final answer
+**2**
+@@ takeaways | GATE takeaway
+Power is the value at zero lag, not the area under the autocorrelation.
+
+=== 2021 | EC | 4 | EC | 32
+status: verified
+derived: 94.2
+@@ concept | Concept: power in AM
+$P_t=P_c\left(1+\frac{\mu^2}{2}\right)$, and each sideband carries $P_c\mu^2/4$.
+@@ understanding | Understanding the question
+Compare the single sideband power with the total AM power.
+@@ solution | Step-by-step solution
+For $\mu=0.5$: total $=1.125P_c$ and one sideband $=0.0625P_c$. Power saved $=\frac{1.125-0.0625}{1.125}\times100=94.4\%$.
+@@ final | Final answer
+**94.4**
+@@ takeaways | GATE takeaway
+SSB-SC keeps only one sideband, a small fraction of AM power at low modulation index.
+
+=== 2021 | EC | 4 | EC | 33
+status: verified
+derived: 9.24
+@@ concept | Concept: Shannon capacity
+Reliable transmission needs $R\le B\log_2(1+S/N)$.
+@@ understanding | Understanding the question
+Compute the bit rate and find the smallest bandwidth whose capacity equals it.
+@@ solution | Step-by-step solution
+1. $f_s=1.25\times8=10$ kHz.
+2. $R=10\times8=80$ kbps (uniform samples in a uniform quantizer give 8 bits of information each).
+3. $S/N=10^{2.6}=398.1$, so $\log_2(399.1)=8.64$.
+4. $B=80/8.64=9.26$ kHz.
+@@ final | Final answer
+**9.26 kHz**
+@@ takeaways | GATE takeaway
+Convert the SNR from decibels to a ratio before using the capacity formula.
+
+=== 2021 | EC | 4 | EC | 34
+status: verified
+derived: 2.80
+@@ concept | Concept: slope overload condition
+$\Delta f_s\ge\max\left|\frac{dm(t)}{dt}\right|=2\pi f_mA_m$.
+@@ understanding | Understanding the question
+Find the smallest step that lets the staircase follow the steepest part of the sinusoid.
+@@ solution | Step-by-step solution
+$\Delta_{min}=\frac{2\pi f_mA_m}{f_s}=\frac{2\pi\times4000\times4}{32000}=\pi\approx3.14$ V.
+
+Using a larger step would avoid overload too, but it would raise the granular noise.
+@@ final | Final answer
+**3.14 V**
+@@ takeaways | GATE takeaway
+The steepest slope of a sinusoid occurs at its zero crossing.
+
+=== 2021 | EC | 4 | EC | 35
+status: verified
+derived: 9.30
+@@ concept | Concept: critical propagation angle
+Measured from the axis, $\cos\theta_p=n_2/n_1$.
+@@ understanding | Understanding the question
+Relate the critical angle at the core-cladding boundary to the angle with the fibre axis.
+@@ solution | Step-by-step solution
+Total internal reflection needs the angle with the normal to exceed $\sin^{-1}(n_2/n_1)$. The angle with the axis is its complement, so $\theta_p=\cos^{-1}(1.48/1.50)=\cos^{-1}(0.98667)=9.37^\circ$.
+@@ final | Final answer
+**9.37°**
+@@ takeaways | GATE takeaway
+Propagation angle and critical angle are complementary.

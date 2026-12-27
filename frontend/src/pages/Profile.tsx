@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   CheckCircle2,
@@ -8,7 +8,7 @@ import {
   User as UserIcon
 } from 'lucide-react';
 import { api, getErrorMessage } from '../lib/api';
-import type { Catalog, HomeResponse, User } from '../lib/types';
+import type { HomeResponse, User } from '../lib/types';
 import { getInitials } from '../lib/format';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Card, CardBody, CardHeader } from '../components/ui/Card';
@@ -18,6 +18,7 @@ import { Field, Input, Select } from '../components/ui/Input';
 import { ErrorState, PageSkeleton } from '../components/ui/Feedback';
 import { useAuthStore } from '../store/authStore';
 import { toast } from '../store/toastStore';
+import { DEPARTMENTS } from '../lib/departments';
 
 export default function Profile() {
   const navigate = useNavigate();
@@ -26,7 +27,6 @@ export default function Profile() {
   const logout = useAuthStore((s) => s.logout);
 
   const [home, setHome] = useState<HomeResponse | null>(null);
-  const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -47,20 +47,18 @@ export default function Profile() {
     setLoading(true);
     setError(null);
     try {
-      const [me, homeData, catalogData] = await Promise.all([
+      const [me, homeData] = await Promise.all([
         api.get<User>('/auth/me'),
-        api.get<HomeResponse>('/home'),
-        api.get<Catalog>('/catalog').catch(() => null)
+        api.get<HomeResponse>('/home')
       ]);
       setUser(me);
       setHome(homeData);
-      setCatalog(catalogData);
       setForm({
         fullName: me.fullName,
         displayName: me.displayName,
         avatarUrl: me.avatarUrl ?? '',
         targetExamYear: me.targetExamYear ? String(me.targetExamYear) : '',
-        targetDepartment: me.targetDepartment ?? ''
+        targetDepartment: me.targetDepartment === 'EC' ? 'EC' : 'CS'
       });
     } catch (err) {
       setError(getErrorMessage(err, 'Could not load your profile.'));
@@ -72,15 +70,6 @@ export default function Profile() {
   useEffect(() => {
     void load();
   }, [load]);
-
-  const departmentOptions = useMemo(() => {
-    if (!catalog) return [] as Array<{ code: string; name: string }>;
-    const seen = new Map<string, string>();
-    for (const exam of catalog.exams) {
-      if (exam.departmentCode) seen.set(exam.departmentCode, exam.departmentName || exam.departmentCode);
-    }
-    return Array.from(seen.entries()).map(([code, name]) => ({ code, name })).sort((a, b) => a.name.localeCompare(b.name));
-  }, [catalog]);
 
   const saveProfile = async () => {
     if (form.fullName.trim().length < 2) {
@@ -236,13 +225,9 @@ export default function Profile() {
                 </Field>
                 <Field label="Target department">
                   <Select value={form.targetDepartment} onChange={(e) => setForm((f) => ({ ...f, targetDepartment: e.target.value }))}>
-                    <option value="">Not set</option>
-                    {departmentOptions.map((dept) => (
-                      <option key={dept.code} value={dept.code}>{dept.code} · {dept.name}</option>
+                    {DEPARTMENTS.map((dept) => (
+                      <option key={dept.code} value={dept.code}>{dept.name}</option>
                     ))}
-                    {form.targetDepartment && !departmentOptions.some((d) => d.code === form.targetDepartment) ? (
-                      <option value={form.targetDepartment}>{form.targetDepartment}</option>
-                    ) : null}
                   </Select>
                 </Field>
               </div>

@@ -1,6 +1,7 @@
 import { Response } from 'express';
 import prisma from '../config/database';
 import { AuthRequest } from '../middleware/auth';
+import { departmentOf, inDepartment } from '../services/department';
 import { getLatestAttemptsByQuestion } from '../services/questionService';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -170,19 +171,23 @@ export const deleteTask = async (req: AuthRequest, res: Response) => {
 export const getSuggestions = async (req: AuthRequest, res: Response) => {
   try {
     const userId = req.userId!;
-    const [subjects, topics, questions, attempts, bookmarksCount, progress] = await Promise.all([
-      prisma.subject.findMany({ select: { id: true, subjectCode: true, subjectName: true } }),
-      prisma.topic.findMany({ select: { id: true, topicCode: true, topicName: true, subjectId: true } }),
-      prisma.question.findMany({ select: { id: true, subjectId: true, topicId: true } }),
+    const department = departmentOf(req);
+    const scope = inDepartment(department);
+    const [subjects, topics, questions, attempts, bookmarks, progress] = await Promise.all([
+      prisma.subject.findMany({ where: { questions: { some: scope } }, select: { id: true, subjectCode: true, subjectName: true } }),
+      prisma.topic.findMany({ where: { questions: { some: scope } }, select: { id: true, topicCode: true, topicName: true, subjectId: true } }),
+      prisma.question.findMany({ where: scope, select: { id: true, subjectId: true, topicId: true } }),
       prisma.userQuestionAttempt.findMany({
-        where: { userId, isSkipped: false },
+        where: { userId, isSkipped: false, question: scope },
         select: { questionId: true, isCorrect: true, practiceMode: true }
       }),
-      prisma.userBookmark.count({ where: { userId } }),
+      prisma.userBookmark.findMany({ where: { userId }, select: { questionId: true } }),
       prisma.userProgress.findUnique({ where: { userId } })
     ]);
 
-    const latest = await getLatestAttemptsByQuestion(userId);
+    const latest = await getLatestAttemptsByQuestion(userId, department);
+    const ownIds = new Set(questions.map(q => q.id));
+    const bookmarksCount = bookmarks.filter(b => ownIds.has(b.questionId)).length;
     const subjectNameById = new Map(subjects.map(s => [s.id, s.subjectName]));
     const topicById = new Map(topics.map(t => [t.id, t]));
 

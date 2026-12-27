@@ -1,0 +1,273 @@
+# GATE 2026 EC (session 7) - General Aptitude Q1-10.
+
+=== 2026 | EC | 7 | GA | 1
+status: verified
+derived: B
+@@ concept | Concept: antonyms
+An **antonym** is a word of opposite meaning. "Nocturnal" (Latin *nox*, night) describes something active or occurring at night.
+@@ understanding | Understanding the question
+Find the word that means the opposite of "nocturnal", that is, "active by day".
+@@ solution | Step-by-step solution
+1. Nocturnal = of or active during the night (owls, bats).
+2. Its opposite is "active during the day".
+3. The word with exactly that meaning is **diurnal** (Latin *dies*, day).
+@@ final | Final answer
+**Option B - diurnal.**
+@@ option A | incorrect
+"Normal" means usual or standard. It says nothing about day or night, so it cannot be the opposite of nocturnal.
+@@ option B | correct
+"Diurnal" means active or occurring in the daytime, the direct opposite of "nocturnal".
+@@ option C | incorrect
+"Abnormal" is the antonym of "normal", not of "nocturnal"; it describes deviation from what is usual.
+@@ option D | incorrect
+"Exceptional" means unusually good or rare. It has no connection with the time of activity.
+@@ takeaways | GATE takeaway
+Learn pairs built on roots: nocturnal/diurnal, nox (night) versus dies (day).
+
+=== 2026 | EC | 7 | GA | 2
+status: verified
+derived: A
+@@ concept | Concept: necessary consequence
+"X and Y together imply Z" means that in **every** situation where X and Y hold, Z must hold. One counterexample is enough to reject an implication.
+@@ understanding | Understanding the question
+S1: highest score is 100. S2: fourth highest is 76. S3: some four students have scores within 25 of each other. Which implication is always valid?
+@@ solution | Step-by-step solution
+1. Assume S1 and S2. The four highest scores all lie between the fourth highest (76) and the highest (100).
+2. Their spread is at most $100 - 76 = 24$.
+3. $24 \le 25$, so these four students are within 25 of each other: S3 holds.
+4. Hence S1 and S2 together imply S3.
+@@ final | Final answer
+**Option A - (S1) and (S2) together imply (S3).**
+@@ option A | correct
+The top four scores are squeezed into the interval from 76 to 100, whose width 24 is within 25, so S3 is forced.
+@@ option B | incorrect
+Scores 100, 99, 98, 97 satisfy S1 and S3, but the fourth highest is 97, not 76, so S2 does not follow.
+@@ option C | incorrect
+Scores 90, 80, 78, 76 satisfy S2 and S3 while the highest score is 90, so S1 does not follow.
+@@ option D | incorrect
+With scores 100, 60, 30, 0 the highest is 100 but no four students are within 25, so S1 alone does not imply S3.
+@@ mistakes | Common mistakes
+- Testing only whether the statements can be true together instead of whether one **forces** the other.
+@@ takeaways | GATE takeaway
+To disprove "necessarily true", construct one small counterexample.
+
+=== 2026 | EC | 7 | GA | 3
+status: verified
+derived: D
+@@ concept | Concept: continuing straight lines
+A straight segment keeps its direction through the hidden window, so its entry and exit points on the boundary are fixed by the visible pieces.
+@@ understanding | Understanding the question
+Three lines enter the rectangle WXYZ. Choose the piece whose lines join exactly with the outside portions.
+@@ solution | Step-by-step solution
+Measure positions as fractions of the width (from W) or height (from WX).
+1. Line 1 (falling to the right) enters the top edge at about $0.3$ of the width and leaves the right edge near the bottom.
+2. Line 2 (rising to the right) enters the top edge at about $0.57$ and leaves the bottom edge at about $0.1$.
+3. Line 3 (nearly horizontal) crosses from about $0.72$ of the height on the left to about $0.55$ on the right.
+4. Only piece **S** has all three of these.
+@@ final | Final answer
+**Option D - S.**
+@@ option A | incorrect
+P has no line matching the nearly horizontal segment: its shallow line falls to the right, whereas the outside segment rises to the right.
+@@ option B | incorrect
+Q has no line falling from the top edge to the lower right, so the upper-left outer segment would not continue.
+@@ option C | incorrect
+In R the rising line ends on the right edge instead of starting near 0.57 on the top edge, so it cannot join the upper-right segment.
+@@ option D | correct
+S has the falling line from 0.3 on top to the lower right, the rising line from 0.1 at the bottom to 0.57 on top, and the gently rising line.
+@@ takeaways | GATE takeaway
+In completion puzzles, match boundary points and slopes one line at a time and eliminate.
+
+=== 2026 | EC | 7 | GA | 4
+status: verified
+derived: B
+@@ concept | Concept: logarithm with a power in the base
+$\log_{a^{k}} b = \frac{1}{k}\log_a b$ and $\log_a b \cdot \log_b a = 1$.
+@@ understanding | Understanding the question
+Given $\left(\log_{p^{1/n}} y\right)\left(\log_{y^{1/n}} p\right) = 16$ with all numbers greater than 1, find $n$.
+@@ solution | Step-by-step solution
+1. $\log_{p^{1/n}} y = n \log_p y$.
+2. $\log_{y^{1/n}} p = n \log_y p$.
+3. Product: $n^2 (\log_p y)(\log_y p) = n^2$.
+4. $n^2 = 16$ and $n > 1$, so $n = 4$.
+@@ final | Final answer
+**Option B - 4.**
+@@ option A | incorrect
+With $n = 2$ the product equals $n^2 = 4$, not 16.
+@@ option B | correct
+With $n = 4$ the two factors multiply to $4^2 = 16$, exactly as required.
+@@ option C | incorrect
+With $n = 8$ the product would be $64$; this comes from treating the product as $2n$.
+@@ option D | incorrect
+$n = 16$ forgets that the factor $n$ appears twice; the product would be $256$.
+@@ takeaways | GATE takeaway
+A power in the base comes out as its reciprocal: $\log_{a^k} b = (1/k)\log_a b$.
+
+=== 2026 | EC | 7 | GA | 5
+status: verified
+derived: B
+@@ concept | Concept: negating quantifiers
+$\lnot(\forall x\, \exists y\, P(x,y)) \equiv \exists x\, \forall y\, \lnot P(x,y)$.
+@@ understanding | Understanding the question
+The statement "every student has another student within ten marks" is false. State what must then be true.
+@@ solution | Step-by-step solution
+1. Original: for every student $x$ there exists another student $y$ with $|s_x - s_y| \le 10$.
+2. Negate: "for every" becomes "there exists", "there exists" becomes "for every", and $\le 10$ becomes $> 10$.
+3. Result: there exists a student whose score is more than 10 marks away from **all** other students.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+This claims every student is isolated, which is much stronger than needed; a single isolated student already makes the statement false.
+@@ option B | correct
+It is the exact logical negation: at least one student has all other scores more than 10 marks away.
+@@ option C | incorrect
+"Exactly one" is not implied, since several students may be isolated; "some students are far" is also weaker than "all others are far".
+@@ option D | incorrect
+Having exactly one other student far away says nothing about the absence of a near neighbour, so it is not the negation.
+@@ takeaways | GATE takeaway
+Negate from outside in: swap each quantifier and negate the final condition.
+
+=== 2026 | EC | 7 | GA | 6
+status: verified
+derived: A
+@@ concept | Concept: word completion
+Solve each clue, then collect the first letters and test which option uses exactly those letters.
+@@ understanding | Understanding the question
+Four partly filled words; their initials can be rearranged into one of the listed four-letter words.
+@@ solution | Step-by-step solution
+1. Synonym of recognize, 8 letters: **IDENTIFY** (initial I).
+2. Book-length story, 5 letters: **NOVEL** (N).
+3. Two of something, 6 letters: **COUPLE** (C).
+4. One of two equal parts, 4 letters: **HALF** (H).
+5. Letters {I, N, C, H} rearrange to **CHIN**.
+@@ final | Final answer
+**Option A - CHIN.**
+@@ option A | correct
+CHIN uses C, H, I, N, exactly the four initials of Couple, Half, Identify and Novel.
+@@ option B | incorrect
+COIN needs an O and has no H, but none of the four keywords begins with O.
+@@ option C | incorrect
+ITCH needs a T and has no N, but no keyword starts with T.
+@@ option D | incorrect
+NOSE needs O, S and E, none of which is an initial of the keywords.
+@@ takeaways | GATE takeaway
+Fix the certain clues first; then only option letters need checking.
+
+=== 2026 | EC | 7 | GA | 7
+status: verified
+derived: C
+@@ concept | Concept: elimination with constraints
+A pair on the same team is impossible as parent and child, and no match may contain two parent-child pairs.
+@@ understanding | Understanding the question
+X and Y each have a different child among P, Q, R. Find who has no parent playing.
+@@ solution | Step-by-step solution
+1. Teammates cannot be parent and child: from P&X, R&X and Q&Y we get that X's child is not P or R, and Y's child is not Q.
+2. So X's child is **Q**.
+3. Match 3 (R&X versus Q&Y) already contains the pair X-Q, so R cannot be Y's child.
+4. Hence Y's child is **P**.
+5. Check match 2 (P&R versus X&Y): only the pair Y-P, on opposite teams. Valid.
+6. So **R** has no parent playing.
+
+| Parent | Child |
+|---|---|
+| X | Q |
+| Y | P |
+| none | R |
+@@ final | Final answer
+**Option C - R does not have any parent playing.**
+@@ option A | incorrect
+P is Y's child: Q is taken by X, and R is ruled out by match 3, so P does have a parent playing.
+@@ option B | incorrect
+Q must be X's child because X partners P in match 1 and R in match 3.
+@@ option C | correct
+X-Q and Y-P account for both parents, leaving R as the child without a parent in the tournament.
+@@ option D | incorrect
+The question states that X is a parent of one of the children playing, so X certainly has a child there.
+@@ takeaways | GATE takeaway
+Use "cannot be teammates" first, then the "at most one pair per match" rule.
+
+=== 2026 | EC | 7 | GA | 8
+status: verified
+derived: C
+@@ concept | Concept: sum of the first n natural numbers
+$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$, and a square of side $k$ has perimeter $4k$.
+@@ understanding | Understanding the question
+Add the perimeters of squares with sides 1, 2, ..., 10.
+@@ solution | Step-by-step solution
+1. $P_k = 4k$.
+2. $\sum_{k=1}^{10} P_k = 4\sum_{k=1}^{10} k = 4 \times \frac{10 \times 11}{2}$.
+3. $= 4 \times 55 = 220$.
+@@ final | Final answer
+**Option C - 220.**
+@@ option A | incorrect
+55 is only the sum of the side lengths; each perimeter is four times its side.
+@@ option B | incorrect
+110 multiplies the side sum by 2, but a square has four sides, not two.
+@@ option C | correct
+Four times the side sum 55 gives 220. This equals $4(1+2+\cdots+10)$.
+@@ option D | incorrect
+440 multiplies by 8, double counting every side. Perimeter is $4k$, not $8k$.
+@@ takeaways | GATE takeaway
+Factor the constant out of a sum before adding.
+
+=== 2026 | EC | 7 | GA | 9
+status: verified
+derived: C
+@@ concept | Concept: areas of annuli
+The ring between radii $r_1 < r_2$ has area $\pi(r_2^2 - r_1^2)$; $\pi$ cancels in a ratio.
+@@ understanding | Understanding the question
+Build the radii from the widths, classify each region as land or water, and take land : water.
+@@ solution | Step-by-step solution
+Radii: A $=2.5$, B $=3.5$, C $=5.5$, D $=7.5$, E $=10.5$, F $=13.5$.
+
+| Region | Type | $(r_2^2 - r_1^2)$ |
+|---|---|---|
+| 0 to A | land | 6.25 |
+| A to B | water | 6 |
+| B to C | land | 18 |
+| C to D | water | 26 |
+| D to E | land | 54 |
+| E to F | water | 72 |
+
+1. Land $= 6.25 + 18 + 54 = 78.25$.
+2. Water $= 6 + 26 + 72 = 104$.
+3. Ratio $= 78.25/104 = 0.752 \approx 0.75$.
+@@ final | Final answer
+**Option C - 0.75.**
+@@ option A | incorrect
+0.45 is far below $78.25/104$; it would need the land area to be about 47, which omits most of the outer land ring.
+@@ option B | incorrect
+0.60 does not arise from these radii; leaving out the inner island would give $72/104 = 0.69$, still not 0.60.
+@@ option C | correct
+$78.25\pi$ of land against $104\pi$ of water gives 0.752, which rounds to 0.75.
+@@ option D | incorrect
+0.90 would need about 94 units of land, more than the three shaded regions provide.
+@@ mistakes | Common mistakes
+- Subtracting radii before squaring: the area is $r_2^2 - r_1^2$, not $(r_2 - r_1)^2$.
+- Forgetting that the inner island is land.
+@@ takeaways | GATE takeaway
+Check the total: $78.25 + 104 = 182.25 = 13.5^2$.
+
+=== 2026 | EC | 7 | GA | 10
+status: verified
+derived: C
+@@ concept | Concept: reflection about a horizontal mirror
+A water image reverses the **top-bottom** order and flips every character upside down, while left-right order is unchanged.
+@@ understanding | Understanding the question
+"Ref Fig / 12 34" turns into its water image. Apply the same operation to "GATE - 2026 / Aptitude Test".
+@@ solution | Step-by-step solution
+1. In the example the second line moves to the top and each line is mirrored vertically.
+2. So "Aptitude Test" (mirrored) comes on top and "GATE - 2026" (mirrored) below.
+3. Within each line the left-to-right word order is preserved.
+4. This is figure **R**.
+@@ final | Final answer
+**Option C - R.**
+@@ option A | incorrect
+P shows "Test Aptitude" on top: the word order has been reversed, which a horizontal mirror never does.
+@@ option B | incorrect
+Q reads "2026- GATE" in the lower line, reversing the order of the two parts, so it is not a pure vertical flip.
+@@ option C | correct
+R keeps "Aptitude Test" and "GATE - 2026" in their original left-to-right order and only swaps and flips the lines.
+@@ option D | incorrect
+S reverses the word order in both lines, which corresponds to a different transformation.
+@@ takeaways | GATE takeaway
+Horizontal mirror: lines swap, order inside a line stays.

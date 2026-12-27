@@ -1,6 +1,7 @@
 import { Response } from 'express';
 import prisma from '../config/database';
 import { AuthRequest } from '../middleware/auth';
+import { departmentOf, inDepartment } from '../services/department';
 import { questionListInclude, sanitizeQuestion } from '../services/questionService';
 
 function cleanCollection(value: any): string {
@@ -17,7 +18,7 @@ export const getBookmarks = async (req: AuthRequest, res: Response) => {
     });
     const questionIds = bookmarks.map(b => b.questionId);
     const questions = questionIds.length
-      ? await prisma.question.findMany({ where: { id: { in: questionIds } }, include: questionListInclude })
+      ? await prisma.question.findMany({ where: { id: { in: questionIds }, ...inDepartment(departmentOf(req)) }, include: questionListInclude })
       : [];
     const map = new Map(questions.map(q => [q.id, sanitizeQuestion(q)]));
 
@@ -48,7 +49,7 @@ export const addBookmark = async (req: AuthRequest, res: Response) => {
     const { questionId, notes, collection } = req.body || {};
     if (!questionId) return res.status(400).json({ error: 'questionId is required' });
 
-    const question = await prisma.question.findUnique({ where: { id: String(questionId) }, select: { id: true } });
+    const question = await prisma.question.findFirst({ where: { id: String(questionId), ...inDepartment(departmentOf(req)) }, select: { id: true } });
     if (!question) return res.status(404).json({ error: 'Question not found' });
 
     const noteValue = notes === undefined || notes === null ? undefined : String(notes).slice(0, 5000);

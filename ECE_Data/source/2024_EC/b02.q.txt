@@ -1,0 +1,168 @@
+#Q 36 | Engineering Mathematics | Calculus | Easy | 27
+Consider the Earth to be a perfect sphere of radius $R$. Then the surface area of the region, enclosed by the 60°N latitude circle, that contains the north pole in its interior is _______.
+(A) $(2-\sqrt3)\pi R^2$
+(B) $\frac{(\sqrt2-1)\pi R^2}{2}$
+(C) $\frac{2\pi R^2}{3}$
+(D) $\frac{(2+\sqrt3)\pi R^2}{8\sqrt2}$
+#Q 37 | Control Systems | Routh-Hurwitz Stability and Root Locus | Medium | 28
+Consider a unity negative feedback control system with forward path gain $G(s)=\frac{K}{(s+1)(s+2)(s+3)}$ as shown.
+The impulse response of the closed-loop system decays faster than $e^{-t}$ if _______.
+(A) $1\le K\le5$
+(B) $7\le K\le21$
+(C) $-4\le K\le-1$
+(D) $-24\le K\le-6$
+#FIG 28 0.080 0.220 0.950 0.343 | Unity negative feedback loop with third-order plant.
+#Q 38 | Control Systems | Compensators and PID Controllers | Easy | 29
+A satellite attitude control system, as shown below, has a plant with transfer function $G(s)=\frac{1}{s^2}$ cascaded with a compensator $C(s)=\frac{K(s+\alpha)}{s+4}$, where $K$ and $\alpha$ are positive real constants.
+In order for the closed-loop system to have poles at $-1\pm j\sqrt3$, the value of $\alpha$ must be _______.
+(A) 0
+(B) 1
+(C) 2
+(D) 3
+#FIG 29 0.080 0.184 0.950 0.291 | Unity feedback loop with compensator C(s) and plant 1/s^2.
+#Q 39 | Electromagnetics | Plane Waves and Properties | Medium | 30
+A uniform plane wave with electric field $\vec E(x)=A_y\hat a_y e^{-j\frac{2\pi x}{3}}$ V/m is travelling in the air (relative permittivity $\epsilon_r=1$ and relative permeability $\mu_r=1$) in the $+x$ direction ($A_y$ is a positive constant, $\hat a_y$ is the unit vector along the $y$ axis). It is incident normally on an ideal electric conductor (conductivity $\sigma=\infty$) at $x=0$. The position of the first null of the total magnetic field in the air (measured from $x=0$, in metres) is _______.
+(A) $-\frac34$
+(B) $-\frac32$
+(C) $-6$
+(D) $-3$
+#Q 40 | Digital Circuits | Combinational Circuits | Easy | 30
+A 4-bit priority encoder has inputs $D_3$, $D_2$, $D_1$, and $D_0$ in descending order of priority. The two-bit output $AB$ is generated as 00, 01, 10, and 11 corresponding to inputs $D_3$, $D_2$, $D_1$, and $D_0$, respectively. The Boolean expression of the output bit $B$ is _______.
+(A) $\overline{D_3}\,\overline{D_2}$
+(B) $\overline{D_3}D_2+\overline{D_3}\,\overline{D_1}$
+(C) $D_3\overline{D_2}+\overline{D_3}D_1$
+(D) $\overline{D_3}\,\overline{D_1}$
+#Q 41 | Digital Circuits | Combinational Circuits | Easy | 31
+The propagation delay of the 2×1 MUX shown in the circuit is 10 ns. Consider the propagation delay of the inverter as 0 ns.
+If S is set to 1 then the output Y is _______.
+(A) a square wave of frequency 100 MHz
+(B) a square wave of frequency 50 MHz
+(C) constant at 0
+(D) constant at 1
+#FIG 31 0.080 0.145 0.950 0.330 | 2x1 multiplexer with feedback from Y through an inverter.
+#Q 42 | Digital Circuits | Sequential Circuits | Medium | 32
+The sequence of states ($Q_1Q_0$) of the given synchronous sequential circuit is _______.
+(A) 00 → 10 → 11 → 00
+(B) 11 → 00 → 10 → 01 → 00
+(C) 01 → 10 → 11 → 00 → 01
+(D) 00 → 01 → 10 → 00
+#FIG 32 0.080 0.162 0.950 0.376 | Two T flip-flops with OR gates at their T inputs.
+#Q 43 | Engineering Mathematics | Complex Analysis | Medium | 33
+Let $z$ be a complex variable. If $f(z)=\frac{\sin(\pi z)}{z^2(z-2)}$ and $C$ is the circle in the complex plane with $|z|=3$ then $\oint_C f(z)\,dz$ is _______.
+(A) $\pi^2j$
+(B) $j\pi\left(\frac12-\pi\right)$
+(C) $j\pi\left(\frac12+\pi\right)$
+(D) $-\pi^2j$
+#Q 44 | Networks, Signals and Systems | Continuous-time Signals | Medium | 34
+Consider two continuous time signals $x(t)$ and $y(t)$ as shown.
+If $X(f)$ denotes the Fourier transform of $x(t)$, then the Fourier transform of $y(t)$ is _______.
+(A) $-4X(4f)e^{-j\pi f}$
+(B) $-4X(4f)e^{-j4\pi f}$
+(C) $-\frac14X(f/4)e^{-j\pi f}$
+(D) $-\frac14X(f/4)e^{-j4\pi f}$
+#FIG 34 0.080 0.124 0.950 0.283 | Triangular pulses x(t) and y(t).
+#Q 45 | Communications | Digital Communications | Medium | 35
+A source transmits a symbol $s$, taken from $\{-4,0,4\}$ with equal probability, over an additive white Gaussian noise channel. The received noisy symbol $r$ is given by $r=s+w$, where the noise $w$ is zero mean with variance 4 and is independent of $s$. Using $Q(x)=\frac{1}{\sqrt{2\pi}}\int_x^\infty e^{-t^2/2}dt$, the optimum symbol error probability is _______.
+(A) $\frac23Q(2)$
+(B) $\frac43Q(1)$
+(C) $\frac23Q(1)$
+(D) $\frac43Q(2)$
+#Q 46 | Digital Circuits | Data Converters | Easy | 35
+A full scale sinusoidal signal is applied to a 10-bit ADC. The fundamental signal component in the ADC output has a normalized power of 1 W, and the total noise and distortion normalized power is 10 μW. The effective number of bits (rounded off to the nearest integer) of the ADC is _______.
+(A) 7
+(B) 8
+(C) 9
+(D) 10
+#Q 47 | Communications | Digital Communications | Medium | 36
+The information bit sequence {1 1 1 0 1 0 1 0 1} is to be transmitted by encoding with Cyclic Redundancy Check 4 (CRC-4) code, for which the generator polynomial is $C(x)=x^4+x+1$. The encoded sequence of bits is ________.
+(A) {1 1 1 0 1 0 1 0 1 1 1 0 0}
+(B) {1 1 1 0 1 0 1 0 1 1 1 0 1}
+(C) {1 1 1 0 1 0 1 0 1 1 1 1 0}
+(D) {1 1 1 0 1 0 1 0 1 0 1 0 0}
+#Q 48 | Networks, Signals and Systems | Continuous-time Signals | Hard | 36
+A continuous time signal $x(t)=2\cos(8\pi t+\pi/3)$ is sampled at a rate of 15 Hz. The sampled signal $x_s(t)$ when passed through an LTI system with impulse response
+$$h(t)=\left(\frac{\sin2\pi t}{\pi t}\right)\cos(38\pi t-\pi/2)$$
+produces an output $x_o(t)$. The expression for $x_o(t)$ is _____.
+(A) $15\sin(38\pi t+\pi/3)$
+(B) $15\sin(38\pi t-\pi/3)$
+(C) $15\cos(38\pi t-\pi/6)$
+(D) $15\cos(38\pi t+\pi/6)$
+#Q 49 | Analog Circuits | Op-amp Circuits | Medium | 37
+The opamps in the circuit shown are ideal, but have saturation voltages of ±10 V.
+Assume that the initial inductor current is 0 A. The input voltage ($V_i$) is a triangular signal with peak voltages of ±2 V and time period of 8 μs. Which one of the following statements is true?
+(A) $V_{01}$ is delayed by 2 μs relative to $V_i$, and $V_{02}$ is a triangular waveform.
+(B) $V_{01}$ is not delayed relative to $V_i$, and $V_{02}$ is a trapezoidal waveform.
+(C) $V_{01}$ is not delayed relative to $V_i$, and $V_{02}$ is a triangular waveform.
+(D) $V_{01}$ is delayed by 1 μs relative to $V_i$, and $V_{02}$ is a trapezoidal waveform.
+#FIG 37 0.080 0.134 0.950 0.335 | Non-inverting Schmitt trigger followed by an inverting integrator with a series inductor.
+#Q 50 | Analog Circuits | Op-amp Circuits | Medium | 38
+In the circuit below, the opamp is ideal.
+If the circuit is to show sustained oscillations, the respective values of $R_1$ and the corresponding frequency of oscillation are _____.
+(A) $29R$ and $1/(2\pi\sqrt6RC)$
+(B) $2R$ and $1/(2\pi RC)$
+(C) $29R$ and $1/(2\pi RC)$
+(D) $2R$ and $1/(2\pi\sqrt6RC)$
+#FIG 38 0.080 0.132 0.950 0.333 | Wien-type oscillator with series C, shunt R, series R and shunt C.
+#Q 51 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 39
+In the circuit shown below, the transistors $M_1$ and $M_2$ are biased in saturation. Their small signal transconductances are $g_{m1}$ and $g_{m2}$ respectively. Neglect body effect, channel length modulation and intrinsic device capacitances.
+Assuming that capacitor $C_1$ is a short circuit for AC analysis, the exact magnitude of small signal voltage gain $\left|\frac{v_{out}}{v_{in}}\right|$ is ______.
+(A) $g_{m2}R_D$
+(B) $\frac{g_{m2}R_D\left(R_B+\frac{1}{g_{m1}}\right)}{R_B+\frac{1}{g_{m1}}+R_s}$
+(C) $\frac{g_{m2}R_D\left(R_B+\frac{1}{g_{m1}}+R_s\right)}{R_B+\frac{1}{g_{m1}}}$
+(D) $\frac{g_{m2}R_D\left(\frac{1}{g_{m1}}\right)}{\frac{1}{g_{m1}}+R_s}$
+#FIG 39 0.080 0.176 0.950 0.384 | Current-mirror biased common-source amplifier with RB and source resistance Rs.
+#Q 52 | Electronic Devices | BJT | Medium | 40
+Which of the following statements is/are true for a BJT with respect to its DC current gain $\beta$?
+(A) Under high-level injection condition in forward active mode, $\beta$ will decrease with increase in the magnitude of collector current.
+(B) Under low-level injection condition in forward active mode, where the current at the emitter-base junction is dominated by recombination-generation process, $\beta$ will decrease with increase in the magnitude of collector current.
+(C) $\beta$ will be lower when the BJT is in saturation region compared to when it is in active region.
+(D) A higher value of $\beta$ will lead to a lower value of the collector-to-emitter breakdown voltage.
+#Q 53 | Control Systems | State Variable Analysis | Medium | 41
+Consider a system $S$ represented in state space as
+$$\frac{dx}{dt}=\begin{bmatrix}0&-2\\1&-3\end{bmatrix}x+\begin{bmatrix}1\\0\end{bmatrix}r,\quad y=\begin{bmatrix}2&-5\end{bmatrix}x.$$
+Which of the state space representations given below has/have the same transfer function as that of $S$?
+(A) $\frac{dx}{dt}=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}x+\begin{bmatrix}0\\1\end{bmatrix}r,\ y=\begin{bmatrix}1&2\end{bmatrix}x$
+(B) $\frac{dx}{dt}=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}x+\begin{bmatrix}1\\0\end{bmatrix}r,\ y=\begin{bmatrix}0&2\end{bmatrix}x$
+(C) $\frac{dx}{dt}=\begin{bmatrix}-1&0\\0&-2\end{bmatrix}x+\begin{bmatrix}-1\\3\end{bmatrix}r,\ y=\begin{bmatrix}1&1\end{bmatrix}x$
+(D) $\frac{dx}{dt}=\begin{bmatrix}-1&0\\0&-2\end{bmatrix}x+\begin{bmatrix}1\\1\end{bmatrix}r,\ y=\begin{bmatrix}1&2\end{bmatrix}x$
+#Q 54 | Engineering Mathematics | Vector Analysis | Easy | 42
+Let $F_1$, $F_2$, and $F_3$ be functions of $(x,y,z)$. Suppose that for every given pair of points A and B in space, the line integral $\int_C(F_1dx+F_2dy+F_3dz)$ evaluates to the same value along any path $C$ that starts at A and ends at B. Then which of the following is/are true?
+(A) For every closed path $\Gamma$, we have $\oint_\Gamma(F_1dx+F_2dy+F_3dz)=0$.
+(B) There exists a differentiable scalar function $f(x,y,z)$ such that $F_1=\frac{\partial f}{\partial x}$, $F_2=\frac{\partial f}{\partial y}$, $F_3=\frac{\partial f}{\partial z}$.
+(C) $\frac{\partial F_1}{\partial x}+\frac{\partial F_2}{\partial y}+\frac{\partial F_3}{\partial z}=0$.
+(D) $\frac{\partial F_3}{\partial y}=\frac{\partial F_2}{\partial z}$, $\frac{\partial F_1}{\partial z}=\frac{\partial F_3}{\partial x}$, $\frac{\partial F_2}{\partial x}=\frac{\partial F_1}{\partial y}$.
+#Q 55 | Engineering Mathematics | Linear Algebra | Easy | 43
+Consider the matrix $\begin{bmatrix}1&k\\2&1\end{bmatrix}$, where $k$ is a positive real number. Which of the following vectors is/are eigenvector(s) of this matrix?
+(A) $\begin{bmatrix}1\\-\sqrt{2/k}\end{bmatrix}$
+(B) $\begin{bmatrix}1\\\sqrt{2/k}\end{bmatrix}$
+(C) $\begin{bmatrix}\sqrt{2k}\\1\end{bmatrix}$
+(D) $\begin{bmatrix}\sqrt{2k}\\-1\end{bmatrix}$
+#Q 56 | Networks, Signals and Systems | Discrete-time Signals | Medium | 43
+The radian frequency value(s) for which the discrete time sinusoidal signal $x[n]=A\cos(\Omega n+\pi/3)$ has a period of 40 is/are ______.
+(A) $0.15\pi$
+(B) $0.225\pi$
+(C) $0.3\pi$
+(D) $0.45\pi$
+#Q 57 | Communications | Digital Communications | Medium | 44
+Let $X(t)=A\cos(2\pi f_0t+\theta)$ be a random process, where amplitude $A$ and phase $\theta$ are independent of each other, and are uniformly distributed in the intervals $[-2,2]$ and $[0,2\pi]$, respectively. $X(t)$ is fed to an 8-bit uniform mid-rise type quantizer. Given that the autocorrelation of $X(t)$ is $R_X(\tau)=\frac23\cos(2\pi f_0\tau)$, the signal to quantization noise ratio (in dB, rounded off to two decimal places) at the output of the quantizer is __________.
+#Q 58 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 44
+A lossless transmission line with characteristic impedance $Z_0=50$ Ω is terminated with an unknown load. The magnitude of the reflection co-efficient is $|\Gamma|=0.6$. As one moves towards the generator from the load, the maximum value of the input impedance magnitude looking towards the load (in Ω) is _______.
+#Q 59 | Networks, Signals and Systems | Discrete-time Signals | Medium | 44
+The relationship between any N-length sequence $x[n]$ and its corresponding N-point discrete Fourier transform $X[k]$ is defined as $X[k]=\mathcal F\{x[n]\}$. Another sequence $y[n]$ is formed as below
+$$y[n]=\mathcal F\{\mathcal F\{\mathcal F\{\mathcal F\{x[n]\}\}\}\}.$$
+For the sequence $x[n]=\{1,2,1,3\}$, the value of $Y[0]$ is _______.
+#Q 60 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 45
+For the two port network shown below, the value of the $Y_{21}$ parameter (in Siemens) is ______.
+#FIG 45 0.080 0.198 0.950 0.374 | Two-port with 2 Ω series resistor, 4 Ω shunt branch and a dependent source 8V1.
+#Q 61 | Electronic Devices | MOS Capacitor and MOSFET | Medium | 45
+Consider a MOS capacitor made with p-type silicon. It has an oxide thickness of 100 nm, a fixed positive oxide charge of $10^{-8}$ C/cm$^2$ at the oxide-silicon interface, and a metal work function of 4.6 eV. Assume that the relative permittivity of the oxide is 4 and the absolute permittivity of free space is $8.85\times10^{-14}$ F/cm. If the flatband voltage is 0 V, the work function of the p-type silicon (in eV, rounded off to two decimal places) is ______.
+#Q 62 | Networks, Signals and Systems | Circuit Analysis | Medium | 45
+In the network shown below, maximum power is to be transferred to the load $R_L$.
+The value of $R_L$ (in Ω) is ________.
+#FIG 45 0.080 0.650 0.950 0.805 | 50 V source, resistive network with a voltage-controlled source Vx and load RL.
+#Q 63 | Electronic Devices | Energy Bands and Semiconductors | Hard | 46
+A non-degenerate n-type semiconductor has 5 % neutral dopant atoms. Its Fermi level is located at 0.25 eV below the conduction band ($E_C$) and the donor energy level ($E_D$) has a degeneracy of 2. Assuming the thermal voltage to be 20 mV, the difference between $E_C$ and $E_D$ (in eV, rounded off to two decimal places) is _________.
+#Q 64 | Electronic Devices | MOS Capacitor and MOSFET | Easy | 46
+An NMOS transistor operating in the linear region has $I_{DS}$ of 5 μA at $V_{DS}$ of 0.1 V. Keeping $V_{GS}$ constant, the $V_{DS}$ is increased to 1.5 V. Given that $\mu_nC_{ox}\frac WL=50$ μA/V$^2$, the transconductance at the new operating point (in μA/V, rounded off to two decimal places) is _______.
+#Q 65 | Electronic Devices | Optoelectronic Devices | Hard | 46
+The photocurrent of a PN junction diode solar cell is 1 mA. The voltage corresponding to its maximum power point is 0.3 V. If the thermal voltage is 30 mV, the reverse saturation current of the diode (in nA, rounded off to two decimal places) is _____.

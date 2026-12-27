@@ -3,6 +3,7 @@ import prisma from '../config/database';
 import config from '../config/env';
 import { AuthRequest } from '../middleware/auth';
 import { extractKeys } from '../services/questionService';
+import { DEPARTMENTS, DepartmentCode, departmentOf, inDepartment } from '../services/department';
 
 const STOPWORDS = new Set([
   'the', 'and', 'for', 'with', 'that', 'this', 'from', 'what', 'which', 'how', 'why', 'are', 'is', 'was', 'were',
@@ -13,6 +14,11 @@ const STOPWORDS = new Set([
 
 const MAX_SOURCES = 4;
 const OPENAI_MODEL = process.env.OPENAI_MODEL || 'gpt-4o-mini';
+
+const KEYWORD_EXAMPLES: Record<DepartmentCode, string> = {
+  CS: '"cache", "normalization", "semaphore", "Turing machine" or "eigenvalue"',
+  EC: '"MOSFET", "Nyquist", "op-amp", "flip-flop" or "eigenvalue"'
+};
 
 function isLlmConfigured(): boolean {
   const key = (config.openaiApiKey || '').trim();
@@ -95,7 +101,7 @@ function scoreQuestion(q: any, terms: string[]): number {
   return score;
 }
 
-async function findRelevantSources(message: string, questionId?: string) {
+async function findRelevantSources(message: string, department: DepartmentCode, questionId?: string) {
   const terms = tokenize(message);
   const orClauses: any[] = [];
   for (const term of terms) {
@@ -106,10 +112,10 @@ async function findRelevantSources(message: string, questionId?: string) {
 
   const [direct, candidates] = await Promise.all([
     questionId
-      ? prisma.question.findUnique({ where: { id: questionId }, include: sourceInclude })
+      ? prisma.question.findFirst({ where: { id: questionId, ...inDepartment(department) }, include: sourceInclude })
       : Promise.resolve(null),
     orClauses.length > 0
-      ? prisma.question.findMany({ where: { OR: orClauses }, include: sourceInclude, take: 40 })
+      ? prisma.question.findMany({ where: { OR: orClauses, ...inDepartment(department) }, include: sourceInclude, take: 40 })
       : Promise.resolve([])
   ]);
 
@@ -134,12 +140,12 @@ async function findRelevantSources(message: string, questionId?: string) {
   return { terms, sources: chosen.slice(0, MAX_SOURCES).map(item => shapeSource(item.q, item.score)) };
 }
 
-function buildRetrievalAnswer(sources: ReturnType<typeof shapeSource>[], terms: string[]): string {
+function buildRetrievalAnswer(sources: ReturnType<typeof shapeSource>[], terms: string[], department: DepartmentCode): string {
   if (sources.length === 0) {
     return [
-      'I could not find matching questions in the GATE CS question bank for that query.',
+      `I could not find matching questions in the GATE ${department} question bank for that query.`,
       '',
-      'Try including a specific technical keyword (for example "cache", "normalization", "semaphore", "Turing machine" or "eigenvalue"), or ask from a question page so I can ground the response in that exact question.'
+      `Try including a specific technical keyword (for example ${KEYWORD_EXAMPLES[department]}), or ask from a question page so I can ground the response in that exact question.`
     ].join('\n');
   }
 
@@ -198,7 +204,7 @@ function buildRetrievalAnswer(sources: ReturnType<typeof shapeSource>[], terms: 
   return lines.join('\n');
 }
 
-async function generateWithLLM(message: string, sources: ReturnType<typeof shapeSource>[], history: Array<{ role: string; content: string }>) {
+async function generateWithLLM(message: string, sources: ReturnType<typeof shapeSource>[], history: Array<{ role: string; content: string }>, department: DepartmentCode) {
   const sourceContext = sources
     .map((s, i) => {
       const parts = [
@@ -219,7 +225,7 @@ async function generateWithLLM(message: string, sources: ReturnType<typeof shape
     .join('\n\n');
 
   const systemPrompt = [
-    'You are GATE QUEST AI Tutor, a study assistant for GATE Computer Science preparation.',
+    `You are GATE QUEST AI Tutor, a study assistant for GATE ${DEPARTMENTS[department]} preparation.`,
     'You are given verified source excerpts retrieved from the question bank. Follow these rules strictly:',
     '1. When explaining a source question, its official answer key and verification status must match the provided source exactly. Never invent or alter an official answer key.',
     '2. Clearly separate content taken from the verified source from any general conceptual explanation you add. Prefix general knowledge with "Concept note:" and make clear it is not from the official source.',
@@ -277,12 +283,13 @@ export const askAITutor = async (req: AuthRequest, res: Response) => {
     const questionId = typeof req.body?.questionId === 'string' && req.body.questionId.trim() ? req.body.questionId.trim() : undefined;
     const history: Array<{ role: string; content: string }> = Array.isArray(req.body?.history) ? req.body.history : [];
 
-    const { terms, sources } = await findRelevantSources(message, questionId);
+    const department = departmentOf(req);
+    const { terms, sources } = await findRelevantSources(message, department, questionId);
     const llmConfigured = isLlmConfigured();
 
     if (llmConfigured) {
       try {
-        const answer = await generateWithLLM(message, sources, history);
+        const answer = await generateWithLLM(message, sources, history, department);
         return res.json({
           mode: 'llm',
           answer,
@@ -296,7 +303,7 @@ export const askAITutor = async (req: AuthRequest, res: Response) => {
         console.error('AI Tutor LLM call failed, falling back to retrieval:', error);
         return res.json({
           mode: 'retrieval',
-          answer: buildRetrievalAnswer(sources, terms),
+          answer: buildRetrievalAnswer(sources, terms, department),
           answerSource: 'verified_source',
           llmConfigured: true,
           llmFallback: true,
@@ -309,7 +316,7 @@ export const askAITutor = async (req: AuthRequest, res: Response) => {
 
     return res.json({
       mode: 'retrieval',
-      answer: buildRetrievalAnswer(sources, terms),
+      answer: buildRetrievalAnswer(sources, terms, department),
       answerSource: 'verified_source',
       llmConfigured: false,
       sources,

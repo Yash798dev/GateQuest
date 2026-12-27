@@ -98,7 +98,7 @@ try {
   // Throwaway admin: register a unique smoke_admin_* account, promote it directly in the DB, then sign in.
   // This never touches a real ADMIN_EMAIL account.
   const adminEmail = `smoke_admin_${stamp}@example.com`;
-  r = await req('POST', '/api/auth/register', { body: { email: adminEmail, password: 'AdminPass123!', fullName: 'Admin User' } });
+  r = await req('POST', '/api/auth/register', { body: { email: adminEmail, password: 'AdminPass123!', fullName: 'Admin User', targetDepartment: 'CS' } });
   const adminRegistered = r.status === 201;
   adminId = r.data?.user?.id;
   await prisma.user.update({ where: { id: adminId }, data: { isAdmin: true } });
@@ -107,11 +107,11 @@ try {
   adminToken = r.data.token;
   check('admin flag', r.data.user.isAdmin === true, r.data.user);
 
-  r = await req('POST', '/api/auth/register', { body: { email: `smoke_${stamp}@example.com`, password: 'TestPass123!', fullName: 'Smoke Tester', targetExamYear: 2027 } });
+  r = await req('POST', '/api/auth/register', { body: { email: `smoke_${stamp}@example.com`, password: 'TestPass123!', fullName: 'Smoke Tester', targetDepartment: 'CS', targetExamYear: 2027 } });
   check('user register', r.status === 201 && r.data.user.isAdmin === false, r);
   userToken = r.data.token; userId = r.data.user.id;
 
-  r = await req('POST', '/api/auth/register', { body: { email: `smoke2_${stamp}@example.com`, password: 'TestPass123!', fullName: 'Second Tester' } });
+  r = await req('POST', '/api/auth/register', { body: { email: `smoke2_${stamp}@example.com`, password: 'TestPass123!', fullName: 'Second Tester', targetDepartment: 'CS' } });
   check('user2 register', r.status === 201, r);
   user2Token = r.data.token; user2Id = r.data.user.id;
 

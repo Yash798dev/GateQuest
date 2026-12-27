@@ -1,0 +1,492 @@
+@Q 1 | General Aptitude | Quantitative Aptitude - Percentages | Easy | 1
+The current population of a city is 11,02,500. If it has been increasing at the rate of 5% per annum, what was its population 2 years ago?
+(A) 9,92,500
+(B) 9,95,006
+(C) 10,00,000
+(D) 12,51,506
+%C compound growth :: A quantity growing at rate r for n years is multiplied by $(1+r)^n$.
+%U Work backwards two years from the present population.
+%S Let the population two years ago be P. Then $P(1.05)^2=1102500$. Since $1.05^2=1.1025$, $P=1102500/1.1025=1000000$, that is 10,00,000. Check: 10,00,000 grows to 10,50,000 and then to 11,02,500.
+%F **Option C - 10,00,000.**
+%oA 9,92,500 is obtained by subtracting 10% of the present value, which is not how compound growth reverses.
+%oB 9,95,006 results from reducing the present population by 5% twice instead of dividing by 1.05 twice.
+%oC Growing 10,00,000 by 5% twice gives exactly 11,02,500, so this is correct.
+%oD 12,51,506 is larger than today's population, which is impossible for a city that has been growing.
+%T To go back in time divide by the growth factor; do not subtract the percentage.
+@Q 2 | General Aptitude | Quantitative Aptitude - Algebra | Easy | 1
+p and q are positive integers and $\frac pq+\frac qp=3$, then $\frac{p^2}{q^2}+\frac{q^2}{p^2}=$
+(A) 3
+(B) 7
+(C) 9
+(D) 11
+%C squaring a reciprocal sum :: $\left(t+\frac1t\right)^2=t^2+\frac1{t^2}+2$.
+%U Find the sum of the squares from the given sum of a ratio and its reciprocal.
+%S Put $t=p/q$, so $t+1/t=3$. Squaring gives $t^2+2+1/t^2=9$, hence $t^2+1/t^2=7$. (Strictly, the t satisfying this is irrational, so no integers p and q exist; the question's intent is the algebraic identity, and the answer is unaffected.)
+%F **Option B - 7.**
+%oA 3 is the value of the first-power sum given in the question, not of the sum of squares.
+%oB Squaring gives 9, and removing the cross term 2 leaves 7.
+%oC 9 is the square of 3 before subtracting the cross term 2 t (1/t) = 2.
+%oD 11 would result from adding the cross term 2 to 9 instead of subtracting it.
+%T Remember the cross term is the constant 2.
+@Q 3 | General Aptitude | Analytical Aptitude - Spatial Reasoning | Easy | 2
+The least number of squares that must be added so that the line P-Q becomes the line of symmetry is ________
+(A) 4
+(B) 3
+(C) 6
+(D) 7
+#FIG 2 0.24 0.125 0.84 0.362 | Six shaded unit squares arranged on both sides of the vertical dashed line P-Q
+%C reflection symmetry :: Every shaded square needs a shaded mirror image at the same height and distance on the other side of the axis.
+%U Count the mirror images that are currently missing.
+%S Number the rows from the top and count columns outward from P-Q. The shaded squares are: row 1 right-1, row 2 right-2, row 3 left-1, row 4 left-2 and right-1, row 5 left-1. None of the six squares has its mirror partner already shaded (in row 4 the squares are left-2 and right-1, which do not match). So six new squares are needed: left-1 (row 1), left-2 (row 2), right-1 (row 3), right-2 and left-1 (row 4), right-1 (row 5).
+%F **Option C - 6.**
+%oA Four additions would leave at least two shaded squares without a mirror image across P-Q.
+%oB Three additions cannot work, since six squares currently lack their reflected partners.
+%oC Each of the six existing squares needs its own reflected square, giving exactly six.
+%oD Seven would include an unnecessary square, but the question asks for the least number.
+%T Check each row separately; squares at different distances from the axis are not mirror images.
+@Q 4 | General Aptitude | Verbal Aptitude - Analogy | Easy | 2
+Nostalgia is to anticipation as _______ is to ________
+Which one of the following options maintains a similar logical relation in the above sentence?
+(A) Present, past
+(B) Future, past
+(C) Past, future
+(D) Future, present
+%C relation between word pairs :: Identify what each word refers to and keep the same order.
+%U Nostalgia and anticipation are feelings tied to particular times.
+%S Nostalgia is a longing for the past, while anticipation is looking forward to the future. So the matching pair, in the same order, is past : future.
+%F **Option C - Past, future.**
+%oA Present and past do not match the time associated with anticipation, which is the future.
+%oB This has the right two times in the reverse order: nostalgia goes with the past, not the future.
+%oC Nostalgia refers to the past and anticipation to the future, preserving both meaning and order.
+%oD Nostalgia is not about the future and anticipation is not about the present.
+%T In analogies the order of the pair matters.
+@Q 5 | General Aptitude | Verbal Aptitude - Grammar | Easy | 3
+Consider the following sentences: (i) I woke up from sleep. (ii) I woked up from sleep. (iii) I was woken up from sleep. (iv) I was wokened up from sleep.
+Which of the above sentences are grammatically CORRECT?
+(A) (i) and (ii)
+(B) (i) and (iii)
+(C) (ii) and (iii)
+(D) (i) and (iv)
+%C irregular verb forms :: The verb wake has past tense woke and past participle woken.
+%U Decide which sentences use a real form of the verb wake correctly.
+%S The principal parts are wake, woke, woken. Sentence (i) uses the simple past "woke" correctly. Sentence (iii) is the passive "was woken up", correctly using the past participle. "Woked" in (ii) and "wokened" in (iv) are not words.
+%F **Option B - (i) and (iii).**
+%oA Sentence (ii) uses "woked", which adds a regular -ed ending to an already past form.
+%oB Both use standard forms: the simple past in the active and the participle in the passive.
+%oC Sentence (ii) is wrong for using the non-existent form "woked".
+%oD Sentence (iv) is wrong because "wokened" is not a form of the verb wake.
+%T Passive voice needs the past participle; simple past does not take an auxiliary.
+@Q 6 | General Aptitude | Analytical Aptitude - Syllogisms | Medium | 4
+Given below are two statements and two conclusions. Statement 1: All purple are green. Statement 2: All black are green. Conclusion I: Some black are purple. Conclusion II: No black is purple.
+Based on the above statements and conclusions, which one of the following options is logically CORRECT?
+(A) Only conclusion I is correct.
+(B) Only conclusion II is correct.
+(C) Either conclusion I or II is correct.
+(D) Both conclusion I and II are correct.
+%C complementary conclusions :: "Some A are B" and "No A is B" are contradictories, so exactly one of them must be true.
+%U Determine what can be concluded about the overlap of black and purple.
+%S Both purple and black lie inside green, but the statements say nothing about how they overlap each other: they may intersect or be disjoint. So neither conclusion follows on its own. However, the two conclusions are exact negations of one another, so in every possible arrangement exactly one holds. Therefore "either I or II" is correct.
+%F **Option C.**
+%oA Conclusion I is not forced, because the black and purple regions may be completely separate inside green.
+%oB Conclusion II is not forced, because the two regions may overlap inside green.
+%oC The conclusions are contradictories, so one of them is necessarily true in every case.
+%oD Both cannot be true together, since one states an overlap and the other denies it.
+%T When two undetermined conclusions are contradictories, answer "either-or".
+@Q 7 | General Aptitude | Verbal Aptitude - Reading Comprehension | Easy | 5
+Computers are ubiquitous. They are used to improve efficiency in almost all fields from agriculture to space exploration. Artificial intelligence (AI) is currently a hot topic. AI enables computers to learn, given enough training data. For humans, sitting in front of a computer for long hours can lead to health issues.
+Which of the following can be deduced from the above passage? (i) Nowadays, computers are present in almost all places. (ii) Computers cannot be used for solving problems in engineering. (iii) For humans, there are both positive and negative effects of using computers. (iv) Artificial intelligence can be done without data.
+(A) (ii) and (iii)
+(B) (ii) and (iv)
+(C) (i), (iii) and (iv)
+(D) (i) and (iii)
+%C deduction from a passage :: A statement is deducible only if the passage supports it.
+%U Test each of the four statements against the text.
+%S (i) follows from "computers are ubiquitous". (ii) contradicts their use in almost all fields. (iii) follows: improved efficiency is positive and health issues are negative. (iv) contradicts "given enough training data". So only (i) and (iii) follow.
+%F **Option D - (i) and (iii).**
+%oA Statement (ii) is contradicted by the passage, which says computers improve efficiency in almost all fields.
+%oB Both (ii) and (iv) contradict the passage, so neither can be deduced from it.
+%oC Statement (iv) is false according to the passage, because AI learning needs training data.
+%oD Ubiquity supports (i), and the efficiency gain together with health issues supports (iii).
+%T One false statement is enough to eliminate an option.
+@Q 8 | General Aptitude | Quantitative Aptitude - Mensuration | Easy | 5
+Consider a square sheet of side 1 unit. In the first step, it is cut along the main diagonal to get two triangles. In the next step, one of the cut triangles is revolved about its short edge to form a solid cone. The volume of the resulting cone, in cubic units, is ________
+(A) $\frac{\pi}{3}$
+(B) $\frac{2\pi}{3}$
+(C) $\frac{3\pi}{2}$
+(D) $3\pi$
+%C solid of revolution :: Revolving a right triangle about a leg gives a cone with $V=\frac13\pi r^2h$.
+%U Identify the radius and height of the cone formed from half of a unit square.
+%S Cutting along the diagonal gives a right isosceles triangle with two legs of length 1 and hypotenuse $\sqrt2$. The short edge is a leg. Revolving about it makes that leg the height ($h=1$) and the other leg the radius ($r=1$). So $V=\frac13\pi(1)^2(1)=\frac\pi3$.
+%F **Option A - π/3.**
+%oA With radius 1 and height 1 the cone volume is one third of π.
+%oB 2π/3 is the volume of a hemisphere of radius 1, or of two such cones, not of one cone.
+%oC 3π/2 exceeds even the volume π of the enclosing cylinder, so it is impossible.
+%oD 3π is three times the enclosing cylinder's volume and cannot be a cone of this size.
+%T A cone has one third of the volume of its enclosing cylinder.
+@Q 9 | General Aptitude | Quantitative Aptitude - Data Interpretation | Easy | 6
+The number of minutes spent by two students, X and Y, exercising every day in a given week are shown in the bar chart. The number of days in the given week in which one of the students spent a minimum of 10% more than the other student, on a given day, is
+(A) 4
+(B) 5
+(C) 6
+(D) 7
+#FIG 6 0.24 0.123 0.84 0.455 | Horizontal bar chart of daily exercise minutes of students Y and X from Monday to Sunday
+%C percentage comparison :: "At least 10% more" means larger value ≥ 1.1 × smaller value.
+%U Compare the two bars for each day.
+
+The bars must be compared day by day, taking the smaller value as the base for the percentage.
+%S Ratios of larger to smaller: Mon $70/45=1.56$, Tue $65/55=1.18$, Wed $60/50=1.20$, Thu $60/55=1.09$, Fri $35/20=1.75$, Sat $60/50=1.20$, Sun $65/55=1.18$. Only Thursday falls below 1.10. So six days qualify.
+%F **Option C - 6.**
+%oA Four undercounts; six of the seven days have a difference of at least ten percent.
+%oB Five would require a second day with a ratio below 1.1, but only Thursday has one.
+%oC All days except Thursday (ratio about 1.09) meet the 10% condition.
+%oD Seven wrongly includes Thursday, where 60 is only 9.1% more than 55.
+%T Compute the percentage on the smaller value, and check borderline days carefully.
+@Q 10 | General Aptitude | Quantitative Aptitude - Geometry | Easy | 7
+Corners are cut from an equilateral triangle to produce a regular convex hexagon as shown in the figure. The ratio of the area of the regular convex hexagon to the area of the original equilateral triangle is
+(A) 2 : 3
+(B) 3 : 4
+(C) 4 : 5
+(D) 5 : 6
+#FIG 7 0.24 0.123 0.84 0.336 | Equilateral triangle with its three corners cut off to leave a shaded regular hexagon
+%C similar triangles :: Areas of similar figures scale as the square of their sides.
+%U Find how large each removed corner triangle is compared with the original.
+%S For the hexagon to be regular, each cut side must equal the remaining middle part of the triangle's side, so each side is split into three equal parts. Each removed corner is an equilateral triangle of side $a/3$ with area $1/9$ of the whole. Remaining area $=1-3/9=2/3$.
+%F **Option A - 2 : 3.**
+%oA Three corners of one ninth each leave six ninths, which is the ratio 2 : 3.
+%oB 3 : 4 corresponds to removing one quarter, the case of cutting at half sides for one triangle.
+%oC 4 : 5 does not arise, since the removed pieces are exact ninths of the triangle.
+%oD 5 : 6 would mean each corner is only 1/18 of the area, which would not give equal hexagon sides.
+%T A regular hexagon in a triangle uses the trisection points of the sides.
+@Q 11 | Engineering Mathematics | Vector Analysis | Easy | 8
+The vector function $F(r)=-x\hat i+y\hat j$ is defined over a circular arc C shown in the figure. The line integral of $\int_C F(r)\cdot dr$ is
+(A) $\frac12$
+(B) $\frac14$
+(C) $\frac16$
+(D) $\frac13$
+#FIG 8 0.24 0.330 0.84 0.500 | Circular arc C of radius 1 from the x-axis counter-clockwise up to the 45 degree line
+%C line integral of a gradient field :: If $F=\nabla\phi$, then $\int_CF\cdot dr=\phi(\text{end})-\phi(\text{start})$.
+%U Integrate the field along the unit arc from 0 to 45 degrees.
+%S $F=\nabla\phi$ with $\phi=\frac{y^2-x^2}{2}$. The arc starts at $(1,0)$ and ends at $(\frac1{\sqrt2},\frac1{\sqrt2})$.
+$\phi_{end}=0$ and $\phi_{start}=-\frac12$, so the integral is $0-(-\frac12)=\frac12$.
+%F **Option A - 1/2.**
+%oA The potential difference between the end points of the arc is exactly one half.
+%oB 1/4 would result from an extra factor of one half when integrating sin 2θ over the arc.
+%oC 1/6 does not arise from any step, since the integrand is simply sin 2θ on the unit circle.
+%oD 1/3 would come from a cubic integrand, which this linear field does not produce.
+%T Check for a potential function before parametrising the path.
+@Q 12 | Engineering Mathematics | Differential Equations | Medium | 9
+Consider the differential equation $\frac{dy}{dx}+\frac{x}{1-x^2}y=x\sqrt y$. The integrating factor of the differential equation is
+(A) $(1-x^2)^{-3/4}$
+(B) $(1-x^2)^{-1/4}$
+(C) $(1-x^2)^{-3/2}$
+(D) $(1-x^2)^{-1/2}$
+%C Bernoulli equations :: For $y'+P(x)y=Q(x)y^n$, substitute $v=y^{1-n}$ to obtain a linear equation.
+%U Linearise the equation and then find its integrating factor.
+%S Here $n=\frac12$, so let $v=\sqrt y$, giving $v'=\frac{y'}{2\sqrt y}$. Dividing the equation by $2\sqrt y$:
+$v'+\frac{x}{2(1-x^2)}v=\frac x2$.
+$IF=\exp\int\frac{x}{2(1-x^2)}dx=\exp\left(-\frac14\ln(1-x^2)\right)=(1-x^2)^{-1/4}$.
+%F **Option B.**
+%oA The exponent −3/4 does not follow: the coefficient of v is half of P(x), giving exactly −1/4.
+%oB After the substitution the coefficient x/(2(1−x²)) integrates to −(1/4) ln(1−x²).
+%oC The exponent −3/2 would need a coefficient three times that of the original P(x).
+%oD −1/2 is the integrating factor of y' + P y before the Bernoulli substitution is applied.
+%T Linearise a Bernoulli equation before computing the integrating factor.
+@Q 13 | Engineering Mathematics | Probability and Statistics | Easy | 9
+Two continuous random variables X and Y are related as $Y=2X+3$. Let $\sigma_X^2$ and $\sigma_Y^2$ denote the variances of X and Y, respectively. The variances are related as
+(A) $\sigma_Y^2=2\sigma_X^2$
+(B) $\sigma_Y^2=4\sigma_X^2$
+(C) $\sigma_Y^2=5\sigma_X^2$
+(D) $\sigma_Y^2=25\sigma_X^2$
+%C variance of a linear transformation :: $\mathrm{Var}(aX+b)=a^2\,\mathrm{Var}(X)$.
+%U Find how scaling and shifting affect the variance.
+%S Adding a constant only shifts the distribution and leaves its spread unchanged. Scaling by 2 scales deviations from the mean by 2 and squared deviations by 4. So $\sigma_Y^2=4\sigma_X^2$.
+%F **Option B.**
+%oA The factor 2 applies to the standard deviation; the variance scales with its square.
+%oB The scale factor 2 is squared and the offset 3 has no effect on the variance.
+%oC 5 comes from adding the constants 2 and 3, which has no basis in the definition of variance.
+%oD 25 squares the sum 2 + 3, wrongly treating the shift as part of the scale factor.
+%T Shifts move the mean; only scaling changes the variance.
+@Q 14 | Networks, Signals and Systems | Continuous-time Signals | Medium | 9
+Consider a real-valued base-band signal x(t), band limited to 10 kHz. The Nyquist rate for the signal $y(t)=x(t)\,x\left(1+\frac t2\right)$ is
+(A) 15 kHz
+(B) 30 kHz
+(C) 60 kHz
+(D) 20 kHz
+%C bandwidth under time scaling and multiplication :: $x(at)$ has bandwidth $|a|B$, and a product of signals has the sum of their bandwidths.
+%U Find the highest frequency in y(t) and double it.
+%S $x(1+t/2)$ is x stretched by a factor of 2 (the shift changes only the phase), so its bandwidth is 5 kHz. Multiplication in time is convolution in frequency, giving bandwidth $10+5=15$ kHz. The Nyquist rate is $2\times15=30$ kHz.
+%F **Option B - 30 kHz.**
+%oA 15 kHz is the highest frequency of y(t), not the sampling rate, which must be twice that.
+%oB Twice the total bandwidth of 10 + 5 kHz gives 30 kHz.
+%oC 60 kHz would follow if the time argument t/2 doubled the bandwidth and the result were doubled again.
+%oD 20 kHz is the Nyquist rate of x(t) alone and ignores the multiplication by the second signal.
+%T Time expansion compresses the spectrum; multiplication adds bandwidths.
+@Q 15 | Networks, Signals and Systems | Discrete-time Signals | Medium | 10
+Consider two 16-point sequences x[n] and h[n]. Let the linear convolution of x[n] and h[n] be denoted by y[n], while z[n] denotes the 16-point inverse discrete Fourier transform (IDFT) of the product of the 16-point DFTs of x[n] and h[n]. The value(s) of k for which z[k] = y[k] is/are
+(A) k = 0, 1, 2, ..., 15
+(B) k = 0
+(C) k = 15
+(D) k = 0 and k = 15
+%C circular versus linear convolution :: N-point circular convolution is the linear convolution aliased modulo N: $z[k]=y[k]+y[k+N]$.
+%U Find which output samples of the circular convolution are free of aliasing.
+%S The linear convolution has $16+16-1=31$ samples, $k=0..30$. Then $z[k]=y[k]+y[k+16]$ for $0\le k\le15$. The aliased term $y[k+16]$ exists for $k+16\le30$, that is $k\le14$. Only $k=15$ has no overlap, so $z[15]=y[15]$.
+%F **Option C - k = 15.**
+%oA Circular convolution equals linear convolution everywhere only if the DFT length is at least 31.
+%oB At k = 0 the sample y[16] wraps around and adds to y[0], so they are not equal in general.
+%oC Index 31 does not exist in y, so z[15] receives no aliased contribution.
+%oD The k = 0 sample is affected by wrap-around, so only k = 15 qualifies.
+%T Samples from index L − N − 1 onwards, up to N − 1, are alias free, where L is the linear length.
+@Q 16 | Electronic Devices | Carrier Transport | Medium | 10
+A bar of silicon is doped with boron concentration of $10^{16}$ cm$^{-3}$ and assumed to be fully ionized. It is exposed to light such that electron-hole pairs are generated throughout the volume of the bar at the rate of $10^{20}$ cm$^{-3}$s$^{-1}$. If the recombination lifetime is 100 μs, intrinsic carrier concentration of silicon is $10^{10}$ cm$^{-3}$ and assuming 100% ionization of boron, then the approximate product of steady-state electron and hole concentrations due to this light exposure is
+(A) $10^{20}$ cm$^{-6}$
+(B) $2\times10^{20}$ cm$^{-6}$
+(C) $10^{32}$ cm$^{-6}$
+(D) $2\times10^{32}$ cm$^{-6}$
+%C steady state excess carriers :: $\Delta n=\Delta p=G\tau$.
+%U Add the optically generated carriers to the equilibrium densities and multiply.
+%S 1. $\Delta n=\Delta p=10^{20}\times10^{-4}=10^{16}$ cm$^{-3}$.
+2. Equilibrium: $p_0=10^{16}$, $n_0=10^{20}/10^{16}=10^4$.
+3. Totals: $n\approx10^{16}$, $p=2\times10^{16}$.
+4. $np=2\times10^{32}$ cm$^{-6}$.
+%F **Option D.**
+%oA 10²⁰ is the equilibrium product nᵢ², which no longer holds when light is generating carriers.
+%oB This is twice nᵢ², ignoring that the electron density rises by twelve orders of magnitude.
+%oC 10³² uses p = 10¹⁶ and forgets that the excess holes add to the doping holes.
+%oD The electron density is 10¹⁶ and the hole density is 2 × 10¹⁶, giving 2 × 10³².
+%T Under illumination np exceeds the intrinsic value; here the injection is not low level.
+@Q 17 | Electronic Devices | Carrier Transport | Easy | 11
+The energy band diagram of a p-type semiconductor bar of length L under equilibrium condition (i.e., the Fermi energy level $E_F$ is constant) is shown in the figure. The valance band $E_V$ is sloped since doping is non-uniform along the bar. The difference between the energy levels of the valence band at the two edges of the bar is Δ. If the charge of an electron is q, then the magnitude of the electric field developed inside this semiconductor bar is
+(A) $\frac{\Delta}{qL}$
+(B) $\frac{2\Delta}{qL}$
+(C) $\frac{\Delta}{2qL}$
+(D) $\frac{3\Delta}{2qL}$
+#FIG 11 0.24 0.224 0.84 0.438 | p-type bar with constant Fermi level and a linearly sloped valence band differing by Delta between z = 0 and z = L
+%C built-in field from band bending :: $E=\frac1q\frac{dE_V}{dz}$.
+%U Obtain the electric field from the slope of the valence band.
+%S Band edges follow the negative of the electrostatic potential scaled by q. The valence band changes linearly by Δ over the length L, so its slope is $\Delta/L$ and the field magnitude is $\frac{\Delta}{qL}$.
+%F **Option A.**
+%oA The field is the band slope divided by the electronic charge, namely Δ/(qL).
+%oB A factor of 2 has no origin, since the slope is uniform over the entire length L.
+%oC Δ/(2qL) would apply to an average potential, but the field is given by the local slope.
+%oD The factor 3/2 does not arise from any property of a linearly varying band.
+%T Field equals the gradient of any band edge divided by q.
+@Q 18 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 12
+In the circuit shown in the figure, the transistors $M_1$ and $M_2$ are operating in saturation. The channel length modulation coefficients of both the transistors are non-zero. The transconductance of the MOSFETs $M_1$ and $M_2$ are $g_{m1}$ and $g_{m2}$, respectively, and the internal resistance of the MOSFETs $M_1$ and $M_2$ are $r_{01}$ and $r_{02}$, respectively. Ignoring the body effect, the ac small signal voltage gain $(\partial V_{out}/\partial V_{in})$ of the circuit is
+(A) $-g_{m2}(r_{01}\|r_{02})$
+(B) $-g_{m2}\left(\frac1{g_{m1}}\|r_{02}\right)$
+(C) $-g_{m1}\left(\frac1{g_{m2}}\|r_{01}\|r_{02}\right)$
+(D) $-g_{m2}\left(\frac1{g_{m1}}\|r_{01}\|r_{02}\right)$
+#FIG 12 0.24 0.248 0.84 0.484 | Common source PMOS M2 driven by Vin with a diode connected PMOS M1 as load
+%C common source stage with diode connected load :: Gain equals $-g_m$ of the driver times the total resistance at the output node.
+%U Identify the driver and the load and find the output resistance.
+%S $M_2$ receives the input and is the driver. $M_1$ has both gate and drain grounded, so it is diode connected: looking into its source gives $\frac1{g_{m1}}\|r_{01}$. In parallel with $r_{02}$ of the driver,
+$A_v=-g_{m2}\left(\frac1{g_{m1}}\|r_{01}\|r_{02}\right)$.
+%F **Option D.**
+%oA This treats M1 as a current source load, ignoring that its grounded gate and drain make it diode connected.
+%oB It omits r01, although the channel length modulation of M1 is stated to be non-zero.
+%oC It takes M1 as the amplifying device, but the input is applied to the gate of M2.
+%oD The driver gm2 multiplies the parallel combination of the diode resistance and both output resistances.
+%T A diode connected MOSFET looks like 1/gm in parallel with its ro.
+@Q 19 | Analog Circuits | Op-amp Circuits | Medium | 13
+For the circuit with an ideal OPAMP shown in the figure, $V_{REF}$ is fixed. If $V_{OUT}=1$ volt for $V_{IN}=0.1$ volt and $V_{OUT}=6$ volt for $V_{IN}=1$ volt, where $V_{OUT}$ is measured across $R_L$ connected at the output of this OPAMP, the value of $R_F/R_{IN}$ is
+(A) 3.285
+(B) 2.860
+(C) 3.825
+(D) 5.555
+#FIG 13 0.24 0.175 0.84 0.418 | Op-amp with Vin through Rin to the inverting input, feedback Rf, and a divider from Vref to the non-inverting input
+%C superposition in an op-amp circuit :: $V_{OUT}=-\frac{R_F}{R_{IN}}V_{IN}+\left(1+\frac{R_F}{R_{IN}}\right)V_+$.
+%U Use the two measurements to find the resistance ratio.
+%S With $k=R_F/R_{IN}$, $V_+$ is fixed, so subtracting the two cases: $\Delta V_{OUT}=-k\,\Delta V_{IN}$.
+$6-1=-k(1-0.1)$ gives $k=-5.555$.
+The magnitude 5.555 matches option D, but the sign is impossible: $V_{IN}$ drives the inverting input, so $V_{OUT}$ must fall when $V_{IN}$ rises. The data are inconsistent with the circuit, which is why the official key awarded marks to all (MTA).
+%F **Marks to All (official).** The data give a negative ratio; only the magnitude 5.555 matches an option.
+%oA 3.285 does not satisfy the difference equation from the two measurements in either sign convention.
+%oB 2.860 is not consistent with an output change of 5 V for an input change of 0.9 V.
+%oC 3.825 also fails to reproduce the measured change in output for the given change in input.
+%oD The magnitude 5.555 equals the measured slope, but the circuit would need a negative resistance ratio, so the key treats the question as flawed.
+%T Check the sign of the slope against the input terminal used.
+@Q 20 | Analog Circuits | Op-amp Circuits | Easy | 14
+Consider the circuit with an ideal OPAMP shown in the figure. Assuming $|V_{IN}|\ll|V_{CC}|$ and $|V_{REF}|\ll|V_{CC}|$, the condition at which $V_{OUT}$ equals to zero is
+(A) $V_{IN}=V_{REF}$
+(B) $V_{IN}=0.5\,V_{REF}$
+(C) $V_{IN}=2\,V_{REF}$
+(D) $V_{IN}=2+V_{REF}$
+#FIG 14 0.24 0.167 0.84 0.364 | Inverting summing amplifier with equal resistors R from Vin and from a reversed-polarity Vref source
+%C inverting summer :: $V_{OUT}=-R_F\sum\frac{V_i}{R_i}$.
+%U Find the input that makes the two currents into the virtual ground cancel.
+%S The reference source is drawn with its negative terminal on top, so it applies $-V_{REF}$ to the second resistor. Then
+$V_{OUT}=-\frac{R_F}{R}(V_{IN}-V_{REF})$,
+which is zero when $V_{IN}=V_{REF}$.
+%F **Option A.**
+%oA Equal resistors and opposite polarities make the two input currents cancel when the voltages are equal.
+%oB Half the reference leaves a net current into the summing node, so the output is not zero.
+%oC Twice the reference would be needed only if the input resistor were twice the reference resistor.
+%oD Adding a fixed 2 V is dimensionally arbitrary and has no basis in the circuit.
+%T Read the source polarity carefully before writing the summer equation.
+@Q 21 | Digital Circuits | Number Representations | Easy | 14
+If $(1235)_x=(3033)_y$, where x and y indicate the bases of the corresponding numbers, then
+(A) x = 7 and y = 5
+(B) x = 8 and y = 6
+(C) x = 6 and y = 4
+(D) x = 9 and y = 7
+%C positional number systems :: A number $(d_3d_2d_1d_0)_b$ equals $\sum d_ib^i$.
+%U Find the pair of bases for which both numbers have the same decimal value.
+%S $(1235)_x=x^3+2x^2+3x+5$ and $(3033)_y=3y^3+3y+3$. For $x=8,y=6$: $512+128+24+5=669$ and $648+18+3=669$. The values agree. The other pairs give 461 vs 393, 311 vs 207, and 923 vs 1053.
+%F **Option B.**
+%oA For x = 7 and y = 5 the values are 467 and 393, which are not equal.
+%oB Both expressions evaluate to 669 in decimal, so this pair satisfies the equation.
+%oC For x = 6 and y = 4 the values are 311 and 207, which are not equal.
+%oD For x = 9 and y = 7 the values are 923 and 1053, which are not equal.
+%T Evaluate both sides for each option; digits also bound the base from below.
+@Q 22 | Digital Circuits | Semiconductor Memories | Easy | 15
+Addressing of a 32K × 16 memory is realized using a single decoder. The minimum number of AND gates required for the decoder is
+(A) $2^8$
+(B) $2^{32}$
+(C) $2^{15}$
+(D) $2^{19}$
+%C address decoding :: A decoder needs one AND gate (one output line) per addressable word.
+%U Determine the number of words in the memory.
+%S $32K=2^5\times2^{10}=2^{15}$ words, each 16 bits wide. A single level decoder takes 15 address lines and has $2^{15}$ outputs, one AND gate each. The word width does not affect the decoder.
+%F **Option C - 2¹⁵.**
+%oA 2⁸ gates could select only 256 words, far fewer than the 32K words required.
+%oB 2³² would address about four billion locations, which is unrelated to this memory.
+%oC One gate for each of the 32K = 2¹⁵ words gives the minimum decoder.
+%oD 2¹⁹ is the total number of bits (32K × 16), but the bits of a word are selected together.
+%T Decoder size depends on the number of words, not the number of bits.
+@Q 23 | Control Systems | Transfer Function, Block Diagram and Signal Flow Graph | Easy | 15
+The block diagram of a feedback control system is shown in the figure. The transfer function $\frac{Y(s)}{X(s)}$ of the system is
+(A) $\frac{G_1+G_2+G_1G_2H}{1+G_1H}$
+(B) $\frac{G_1+G_2}{1+G_1H+G_2H}$
+(C) $\frac{G_1+G_2}{1+G_1H}$
+(D) $\frac{G_1+G_2+G_1G_2H}{1+G_1H+G_2H}$
+#FIG 15 0.24 0.395 0.84 0.630 | Feedback loop G1 with H, and a parallel path G2 taken from the output of the first summing junction
+%C block diagram reduction :: Write the signal at each node and eliminate the internal variables.
+%U Note that G2 is fed from the error signal, not from the input.
+%S Let E be the output of the first summing junction. Then $E=X-HG_1E$, so $E=\frac{X}{1+G_1H}$. The output is $Y=G_1E+G_2E$. Hence $\frac YX=\frac{G_1+G_2}{1+G_1H}$.
+%F **Option C.**
+%oA This would be the result if G2 were fed directly from the input X instead of from the summing junction.
+%oB G2 lies outside the feedback loop, so G2H cannot appear in the loop gain.
+%oC The error signal is 1/(1 + G1H) times X and feeds two parallel paths G1 and G2.
+%oD Both the extra numerator term and G2H are spurious, since only G1 and H form the loop.
+%T Locate the take-off point of every forward branch before reducing.
+@Q 24 | Control Systems | Frequency Response, Bode and Nyquist Plots | Medium | 16
+The complete Nyquist plot of the open-loop transfer function G(s)H(s) of a feedback control system is shown in the figure. If G(s)H(s) has one zero in the right-half of the s-plane, the number of poles that the closed-loop system will have in the right-half of the s-plane is
+(A) 0
+(B) 1
+(C) 4
+(D) 3
+#FIG 16 0.24 0.185 0.84 0.465 | Nyquist plot with a large clockwise circle, two inner loops and a small loop at the origin; (-1, j0) lies inside the middle loop
+%V A
+%C Nyquist criterion :: $Z=N+P$, with N the net clockwise encirclements of −1 and P the open-loop RHP poles.
+%U Count the net encirclements of −1 and relate them to the closed-loop RHP poles.
+%S 1. The large outer circle encircles $(-1,0)$ once clockwise.
+2. The middle loop, which contains $-1$, is traversed counter-clockwise (leftward on top, rightward below).
+3. The other loops do not contain $-1$.
+So $N=1-1=0$ and $Z=P$. The zeros of $G(s)H(s)$ do not enter the criterion, and the number of open-loop RHP poles is not stated. With the usual assumption $P=0$ the answer would be 0. The official key gives 3, which would require $P=3$, a value the question does not provide.
+%F **Official key: D (3).** From the information printed, N = 0, so Z = P; the value 3 cannot be derived. Flagged for review.
+%R Plot gives net N=0 so Z=P; open-loop RHP poles are not stated (only a zero), so the key value 3 cannot be derived. Official key kept.
+%oA This would be correct if the open-loop function had no right-half-plane poles, but the question does not state that.
+%oB One would follow only if the word "zero" were meant to be "pole", which the printed question does not say.
+%oC Four closed-loop poles in the right half plane cannot be derived from N = 0 and the stated data.
+%oD Marked correct by the official key; it requires three open-loop right-half-plane poles, which are not given.
+%T Zeros of GH never appear in Z = N + P; only its poles do.
+@Q 25 | Electromagnetics | Plane Waves and Properties | Medium | 17
+Consider a rectangular coordinate system (x, y, z) with unit vectors $a_x, a_y$, and $a_z$. A plane wave traveling in the region z ≥ 0 with electric field vector $E=10\cos(2\times10^8t+\beta z)a_y$ is incident normally on the plane at z = 0, where β is the phase constant. The region z ≥ 0 is in free space and the region z < 0 is filled with a lossless medium (permittivity $\varepsilon=\varepsilon_0$, permeability $\mu=4\mu_0$, where $\varepsilon_0=8.85\times10^{-12}$ F/m and $\mu_0=4\pi\times10^{-7}$ H/m). The value of the reflection coefficient is
+(A) $\frac13$
+(B) $\frac35$
+(C) $\frac25$
+(D) $\frac23$
+%C normal incidence reflection :: $\Gamma=\frac{\eta_2-\eta_1}{\eta_2+\eta_1}$ with $\eta=\sqrt{\mu/\varepsilon}$.
+%U Compare the intrinsic impedances of the two media.
+%S The phase $\omega t+\beta z$ shows the wave travels towards $-z$, from free space into the second medium. $\eta_1=\eta_0$ and $\eta_2=\sqrt{4\mu_0/\varepsilon_0}=2\eta_0$.
+$\Gamma=\frac{2\eta_0-\eta_0}{2\eta_0+\eta_0}=\frac13$.
+%F **Option A - 1/3.**
+%oA With the second impedance twice the first, the reflection coefficient is one third.
+%oB 3/5 would correspond to an impedance ratio of 4, forgetting the square root in η.
+%oC 2/5 does not result from any impedance ratio consistent with μ = 4μ0 and ε = ε0.
+%oD 2/3 would be the magnitude for a ratio of 5, and it is half of the transmission coefficient 4/3.
+%T Impedance goes as the square root of μ/ε.
+@Q 26 | Engineering Mathematics | Linear Algebra | Easy | 18
+If the vectors (1.0, −1.0, 2.0), (7.0, 3.0, x) and (2.0, 3.0, 1.0) in $\mathbb R^3$ are linearly dependent, the value of x is _________
+%C linear dependence :: Three vectors in $\mathbb R^3$ are dependent exactly when their determinant is zero.
+%U Set the determinant of the three vectors to zero and solve for x.
+%S $\det\begin{bmatrix}1&-1&2\\7&3&x\\2&3&1\end{bmatrix}=1(3-3x)+1(7-2x)+2(21-6)=40-5x$.
+Setting it to zero gives $x=8$.
+
+Equivalently, x = 8 makes the three vectors lie in a single plane.
+%F **8**
+%T Expand along the row that does not contain the unknown to reduce sign errors.
+@Q 27 | Engineering Mathematics | Vector Analysis | Easy | 18
+Consider the vector field $F=a_x(4y-c_1z)+a_y(4x+2z)+a_z(2y+z)$ in a rectangular coordinate system (x, y, z) with unit vectors $a_x, a_y$, and $a_z$. If the field F is irrotational (conservative), then the constant $c_1$ (in integer) is _________
+%C irrotational field :: A conservative field has $\nabla\times F=0$.
+%U Choose the constant that makes every component of the curl vanish.
+%S x-component: $\partial F_z/\partial y-\partial F_y/\partial z=2-2=0$. z-component: $\partial F_y/\partial x-\partial F_x/\partial y=4-4=0$. y-component: $\partial F_x/\partial z-\partial F_z/\partial x=-c_1-0=0$. Therefore $c_1=0$.
+%F **0**
+%T Only the curl component containing the unknown constant needs solving, but check the others are zero.
+@Q 28 | Networks, Signals and Systems | Circuit Analysis | Medium | 18
+Consider the circuit shown in the figure. The current I flowing through the 7 Ω resistor between P and Q (rounded off to one decimal place) is _________ A.
+#FIG 18 0.24 0.461 0.84 0.640 | Diamond shaped resistor network with 3, 2, 6, 2 and 7 Ohm resistors, a wire joining the top and bottom nodes and a 5 A current source
+%C series parallel reduction and current division :: A wire merges two nodes, after which the network reduces to parallel branches.
+%U Simplify the network seen by the 5 A source and find the share through 7 Ω.
+%S The top and bottom nodes are joined by a wire (call it T). The source drives 5 A from Q into T. Between T and Q there are: the 2 Ω and 2 Ω resistors in parallel (1 Ω), and the branch $3\|6=2$ Ω in series with 7 Ω (9 Ω). By current division the 9 Ω branch carries $5\times\frac{1}{1+9}=0.5$ A, flowing from T through P to Q.
+%F **0.5 A**
+%T Redraw the circuit with shorted nodes merged before combining resistors.
+@Q 29 | Networks, Signals and Systems | Circuit Analysis | Medium | 19
+Consider the circuit shown in the figure. The value of $v_0$ (rounded off to one decimal place) is _________ V.
+#FIG 19 0.24 0.167 0.84 0.366 | Circuit with a 4 V source and 1 kOhm, two further 1 kOhm resistors, a 6 mA current source and a 2 mA current source
+%C nodal analysis :: Write KCL at each unknown node, with source currents entered directly.
+%U Find the voltage across the middle 1 kΩ resistor.
+%S The left node and middle node are joined by a wire, so both are at $v_0$. Let the right node be $v_b$. Work in V and mA with resistors in kΩ.
+Right node: $(v_b-v_0)+2+6=0$, so $v_b=v_0-8$.
+Middle node: $(v_0-4)+v_0+(v_0-v_b)-6=0$.
+Substituting: $2v_0+8-10=0$, so $v_0=1$ V.
+%F **1.0 V**
+%T A current source leaving one node and entering another appears in both KCL equations.
+@Q 30 | Digital Circuits | Data Converters | Easy | 19
+An 8-bit unipolar (all analog output values are positive) digital-to-analog converter (DAC) has a full-scale voltage range from 0 V to 7.68 V. If the digital input code is 10010110 (the leftmost bit is MSB), then the analog output voltage of the DAC (rounded off to one decimal place) is _________ V.
+%C DAC transfer characteristic :: Output = decimal value of the code × step size.
+%U Convert the code to decimal and multiply by the voltage step.
+%S The code $10010110_2=128+16+4+2=150$. With a 7.68 V range and $2^8=256$ levels the step is $7.68/256=30$ mV. So $V_o=150\times0.03=4.5$ V. (Taking 7.68 V as the output at code 255 gives 4.52 V, which also rounds to 4.5.)
+%F **4.5 V**
+%T State the step-size convention; here both common ones give the same rounded answer.
+@Q 31 | Communications | Random Processes | Easy | 20
+The autocorrelation function $R_X(\tau)$ of a wide-sense stationary random process X(t) is shown in the figure. The average power of X(t) is _________
+#FIG 20 0.24 0.186 0.84 0.318 | Triangular autocorrelation function with peak value 2 at tau = 0 and zero beyond |tau| = 2
+%C average power of a WSS process :: $P=E[X^2(t)]=R_X(0)$.
+%U Read the required value from the autocorrelation plot.
+%S By definition $R_X(\tau)=E[X(t)X(t+\tau)]$, so at $\tau=0$ it equals the mean square value. The triangle has peak value 2 at the origin, so the average power is 2.
+%F **2**
+%T Power is the value at zero lag, not the area under the autocorrelation.
+@Q 32 | Communications | Analog Communications | Easy | 20
+Consider a carrier signal which is amplitude modulated by a single-tone sinusoidal message signal with a modulation index of 50%. If the carrier and one of the sidebands are suppressed in the modulated signal, the percentage of power saved (rounded off to one decimal place) is _________
+%C power in AM :: $P_t=P_c\left(1+\frac{\mu^2}{2}\right)$, and each sideband carries $P_c\mu^2/4$.
+%U Compare the single sideband power with the total AM power.
+%S For $\mu=0.5$: total $=1.125P_c$ and one sideband $=0.0625P_c$. Power saved $=\frac{1.125-0.0625}{1.125}\times100=94.4\%$.
+%F **94.4**
+%T SSB-SC keeps only one sideband, a small fraction of AM power at low modulation index.
+@Q 33 | Communications | Information Theory | Medium | 20
+A speech signal, band limited to 4 kHz, is sampled at 1.25 times the Nyquist rate. The speech samples, assumed to be statistically independent and uniformly distributed in the range −5 V to +5 V, are subsequently quantized in an 8-bit uniform quantizer and then transmitted over a voice-grade AWGN telephone channel. If the ratio of transmitted signal power to channel noise power is 26 dB, the minimum channel bandwidth required to ensure reliable transmission of the signal with arbitrarily small probability of transmission error (rounded off to two decimal places) is _________ kHz.
+%C Shannon capacity :: Reliable transmission needs $R\le B\log_2(1+S/N)$.
+%U Compute the bit rate and find the smallest bandwidth whose capacity equals it.
+%S 1. $f_s=1.25\times8=10$ kHz.
+2. $R=10\times8=80$ kbps (uniform samples in a uniform quantizer give 8 bits of information each).
+3. $S/N=10^{2.6}=398.1$, so $\log_2(399.1)=8.64$.
+4. $B=80/8.64=9.26$ kHz.
+%F **9.26 kHz**
+%T Convert the SNR from decibels to a ratio before using the capacity formula.
+@Q 34 | Communications | Digital Communications | Easy | 20
+A 4 kHz sinusoidal message signal having amplitude 4 V is fed to a delta modulator (DM) operating at a sampling rate of 32 kHz. The minimum step size required to avoid slope overload noise in the DM (rounded off to two decimal places) is _________ V.
+%C slope overload condition :: $\Delta f_s\ge\max\left|\frac{dm(t)}{dt}\right|=2\pi f_mA_m$.
+%U Find the smallest step that lets the staircase follow the steepest part of the sinusoid.
+%S $\Delta_{min}=\frac{2\pi f_mA_m}{f_s}=\frac{2\pi\times4000\times4}{32000}=\pi\approx3.14$ V.
+
+Using a larger step would avoid overload too, but it would raise the granular noise.
+%F **3.14 V**
+%T The steepest slope of a sinusoid occurs at its zero crossing.
+@Q 35 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 20
+The refractive indices of the core and cladding of an optical fiber are 1.50 and 1.48, respectively. The critical propagation angle, which is defined as the maximum angle that the light beam makes with the axis of the optical fiber to achieve the total internal reflection (rounded off to two decimal places), is _________ degree.
+%C critical propagation angle :: Measured from the axis, $\cos\theta_p=n_2/n_1$.
+%U Relate the critical angle at the core-cladding boundary to the angle with the fibre axis.
+%S Total internal reflection needs the angle with the normal to exceed $\sin^{-1}(n_2/n_1)$. The angle with the axis is its complement, so $\theta_p=\cos^{-1}(1.48/1.50)=\cos^{-1}(0.98667)=9.37^\circ$.
+%F **9.37°**
+%T Propagation angle and critical angle are complementary.

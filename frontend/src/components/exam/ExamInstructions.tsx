@@ -195,7 +195,7 @@ export function ExamInstructions({
             { label: 'Questions', value: String(meta.questions) },
             {
               label: meta.totalMarks ? 'Total marks' : 'Pattern',
-              value: meta.totalMarks ? String(meta.totalMarks) : 'GATE CS'
+              value: meta.totalMarks ? String(meta.totalMarks) : 'GATE'
             }
           ].map((item) => (
             <div key={item.label} className="rounded-lg border border-border bg-card px-3 py-2">

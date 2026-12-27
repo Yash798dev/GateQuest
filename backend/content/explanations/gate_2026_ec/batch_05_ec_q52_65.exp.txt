@@ -1,0 +1,308 @@
+# GATE 2026 EC (session 7) - Q52-65.
+
+=== 2026 | EC | 7 | EC | 52
+status: verified
+derived: B
+@@ concept | Concept: diametrically opposite points on the Smith chart
+Rotating by 180° on a constant $|\Gamma|$ circle (a quarter-wave line) changes $\Gamma$ to $-\Gamma$.
+@@ understanding | Understanding the question
+$\Gamma_L=0.5\angle30^\circ$; the cable moves it to $0.5\angle210^\circ$. Find $Z_{in}$ with $Z_0=50$ Ω.
+@@ solution | Step-by-step solution
+1. $\Gamma_{in}=-\Gamma_L=-0.433-j0.25$.
+2. $z=\dfrac{1+\Gamma_{in}}{1-\Gamma_{in}}=\dfrac{0.567-j0.25}{1.433+j0.25}=0.354-j0.236$.
+3. $Z_{in}=50z=17.7-j11.8$ Ω.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+$20.7-j5.1$ gives $|\Gamma|$ of about 0.42, so it does not lie on the 0.5 circle.
+@@ option B | correct
+It corresponds to $\Gamma=0.5\angle210^\circ$, the point opposite the load.
+@@ option C | incorrect
+$97.5-j65$ has a positive real part of $\Gamma$, placing it on the load's side of the chart, not opposite to it.
+@@ option D | incorrect
+$97.5+j65$ is approximately the load impedance itself ($\Gamma=0.5\angle30^\circ$), before rotation.
+@@ takeaways | GATE takeaway
+A quarter-wave line inverts the normalised impedance: $z_{in}=1/z_L$.
+
+=== 2026 | EC | 7 | EC | 53
+status: verified
+derived: C
+@@ concept | Concept: virtual ground and KCL
+With the non-inverting input grounded, the inverting input is at 0 V and draws no current.
+@@ understanding | Understanding the question
+Find the current flowing from the node after the feedback resistor, through 2 kΩ, into the op-amp output.
+@@ solution | Step-by-step solution
+1. Input current $=2/1\text{k}=2$ mA; it continues through the 1 kΩ feedback resistor.
+2. Node voltage $=0-2\text{mA}\times1\text{k}=-2$ V.
+3. Current from ground through the lower 2 kΩ into the node $=2/2\text{k}=1$ mA.
+4. KCL: $I_X=2+1=3$ mA.
+@@ final | Final answer
+**Option C - 3.0 mA.**
+@@ option A | incorrect
+2 mA is only the feedback current; the load resistor to ground also feeds the node.
+@@ option B | incorrect
+1.5 mA does not satisfy KCL with 2 mA and 1 mA entering the node.
+@@ option C | correct
+The sum of the feedback current and the load current.
+@@ option D | incorrect
+Zero would require the node to be fed by no current, but 3 mA enters it.
+@@ takeaways | GATE takeaway
+The op-amp output sinks or sources whatever KCL requires, including the load current.
+
+=== 2026 | EC | 7 | EC | 54
+status: verified
+derived: A,B,D
+@@ concept | Concept: emission wavelength of an LED
+Photons come from band-to-band recombination, so $\lambda\approx hc/E_g$ with only a small spread of order $kT$.
+@@ understanding | Understanding the question
+$E_g=1.3$ eV. Select the ranges in which it does **not** emit.
+@@ solution | Step-by-step solution
+1. $\lambda=\dfrac{6.63\times10^{-34}\times3\times10^{8}}{1.3\times1.6\times10^{-19}}=9.56\times10^{-7}$ m.
+2. So emission is around 950 to 956 nm.
+3. The ranges around 1410, 1090 and 510 nm are excluded.
+@@ final | Final answer
+**Options A, B and D.**
+@@ option A | correct
+1410 nm corresponds to 0.88 eV, well below the gap; no such transitions occur.
+@@ option B | correct
+1090 nm is 1.14 eV, still below the band gap. No electron-hole pair can emit this photon here.
+@@ option C | incorrect
+950 ± 20 nm contains $hc/E_g$, so the LED does emit there and this is not a "will NOT emit" range.
+@@ option D | correct
+510 nm is 2.43 eV, far above the gap; carriers thermalise to the band edges before recombining.
+@@ takeaways | GATE takeaway
+$\lambda(\mu m)\approx1.24/E_g(eV)$.
+
+=== 2026 | EC | 7 | EC | 55
+status: verified
+derived: C
+@@ concept | Concept: Shannon-Hartley theorem
+$C=B\log_2(1+S/N)$ with $N=kTB$.
+@@ understanding | Understanding the question
+$B=1$ MHz, noise density -174 dBm/Hz, signal -80 dBm.
+@@ solution | Step-by-step solution
+1. $N=-174+10\log_{10}10^6=-114$ dBm.
+2. SNR $=-80-(-114)=34$ dB $=2512$.
+3. $C=B\log_2(2513)\approx11.3B$.
+4. Therefore $C>3B$.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+$C=B$ would require an SNR of 1 (0 dB), while the SNR here is 34 dB.
+@@ option B | incorrect
+$C=2B$ would require SNR $=3$, about 4.8 dB. The actual SNR is far larger than that.
+@@ option C | correct
+$C\approx11.3B$ is greater than $3B$. The exact ratio is $\log_2 2513$.
+@@ option D | incorrect
+$C<B$ would mean a negative SNR in dB. Here the signal is far stronger than the noise.
+@@ takeaways | GATE takeaway
+For high SNR, $C/B\approx\text{SNR(dB)}/3$.
+
+=== 2026 | EC | 7 | EC | 56
+status: verified
+derived: A,D
+@@ concept | Concept: verifying expressions against the minterm list
+A form is valid only if it covers all listed minterms and no others.
+@@ understanding | Understanding the question
+ON-set: 0, 2, 5, 7, 8, 10, 13, 14, 15. Check each sum of products against it.
+@@ solution | Step-by-step solution
+1. $\bar x\bar z$ covers 0, 2, 8, 10. $xz$ covers 5, 7, 13, 15.
+2. Only 14 remains; it is covered by $wxy$ (14, 15) or by $wy\bar z$ (10, 14).
+3. So A and D are both valid.
+4. $\bar wxy\bar z$ is minterm 6, which is not in the list, so B and C are wrong.
+
+| wx \ yz | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| 00 | 1 | 0 | 0 | 1 |
+| 01 | 0 | 1 | 1 | 0 |
+| 11 | 0 | 1 | 1 | 1 |
+| 10 | 1 | 0 | 0 | 1 |
+@@ final | Final answer
+**Options A and D.**
+@@ option A | correct
+The three products cover exactly the nine minterms.
+@@ option B | incorrect
+It includes $m_6$ through $\bar wxy\bar z$ and misses minterms 0 and 2.
+@@ option C | incorrect
+The term $\bar wxy\bar z$ adds minterm 6 and no term covers 5, 7 or 13.
+@@ option D | correct
+$wy\bar z$ supplies minterm 14 and overlaps 10, which is already in the set.
+@@ takeaways | GATE takeaway
+A single extra minterm is enough to reject an expression.
+
+=== 2026 | EC | 7 | EC | 57
+status: verified
+derived: A,B,C
+@@ concept | Concept: envelope-phase representation of bandpass signals
+Any narrowband signal can be written as $A(t)\cos[2\pi f_ct+\theta(t)]$; special choices of $A$ and $\theta$ give particular modulations.
+@@ understanding | Understanding the question
+Decide which signal types this form can describe. The statement about "maximum frequency of $\theta(t)$ being $f_c$" is read as the carrier being $f_c=1000f_M$.
+@@ solution | Step-by-step solution
+1. PSK: constant $A$, $\theta(t)$ takes discrete phase values.
+2. AM: $\theta$ constant, $A(t)=A_c[1+\mu m(t)]$.
+3. Bandlimited Gaussian noise: Rayleigh envelope $A(t)$ and uniform phase $\theta(t)$.
+4. NBFM: constant $A$, $\theta(t)=2\pi k_f\int m(t)\,dt$ with small deviation, so D is false.
+@@ final | Final answer
+**Options A, B and C.**
+@@ option A | correct
+Keeping the amplitude constant and switching the phase gives PSK.
+@@ option B | correct
+Varying only the envelope with the message gives AM.
+@@ option C | correct
+Narrowband Gaussian noise has exactly this envelope and phase form.
+@@ option D | incorrect
+NBFM is obtained with a small integral-of-message phase, so "never" is false.
+@@ takeaways | GATE takeaway
+Envelope-phase form is completely general for bandpass signals.
+
+=== 2026 | EC | 7 | EC | 58
+status: verified
+derived: A,C,D
+@@ concept | Concept: orthogonality and harmonics
+Signals are orthogonal over an interval if $\int x_1x_2\,dt=0$; orthonormal if each also has unit energy.
+@@ understanding | Understanding the question
+Frequencies $n$ and $2n$ Hz; intervals of one period and half a period of $x_1$.
+@@ solution | Step-by-step solution
+1. Over $[0,1/n]$: harmonically related sinusoids integrate to zero, so orthogonal.
+2. Energy of $x_1$ there is $1/(2n)\neq1$, so not orthonormal.
+3. $2n=2\times n$: $x_2$ is the second harmonic.
+4. Over $[0,1/(2n)]$ with $a=2\pi n$: $\int 2\sin2at\cos at\,dt=\int(\sin3at+\sin at)\,dt=\dfrac{2}{3a}+\dfrac{2}{a}\neq0$.
+@@ final | Final answer
+**Options A, C and D.**
+@@ option A | correct
+The integral over a full fundamental period vanishes.
+@@ option B | incorrect
+The energies are $1/(2n)$ and $2/n$, not 1, so the pair is not orthonormal.
+@@ option C | correct
+Its frequency is an integer multiple (2) of the fundamental.
+@@ option D | correct
+Over half a period the integral is $8/(3a)$, which is non-zero.
+@@ takeaways | GATE takeaway
+Orthogonality depends on the interval, not only on the signals.
+
+=== 2026 | EC | 7 | EC | 59
+status: verified
+derived: 1386
+@@ concept | Concept: Routh condition for a cubic
+$s^3+a_2s^2+a_1s+a_0$ is marginally stable when $a_2a_1=a_0$.
+@@ understanding | Understanding the question
+$G(s)=K/[s(s+7)(s+11)]$ with unity feedback.
+@@ solution | Step-by-step solution
+1. Characteristic equation: $s^3+18s^2+77s+K=0$.
+2. Marginal stability: $18\times77=K$.
+3. $K=1386$; the roots on the axis are at $\pm j\sqrt{77}$.
+@@ final | Final answer
+**K = 1386.**
+@@ takeaways | GATE takeaway
+For a cubic, compare the product of the inner coefficients with that of the outer ones.
+
+=== 2026 | EC | 7 | EC | 60
+status: verified
+derived: 2.56
+@@ concept | Concept: diode-connected MOSFET
+Gate tied to drain gives $V_{DS}=V_{GS}>V_{GS}-V_T$, so it is always in saturation when on.
+@@ understanding | Understanding the question
+Drain and gate at $V_G$, fed through 1 kΩ from 5 V.
+@@ solution | Step-by-step solution
+1. $I_D=\tfrac12(2)(V_G-1)^2=(V_G-1)^2$ mA.
+2. Resistor: $I_D=(5-V_G)/1$ k$\Omega$.
+3. $(V_G-1)^2=5-V_G\Rightarrow V_G^2-V_G-4=0$.
+4. $V_G=\dfrac{1+\sqrt{17}}{2}=2.56$ V (the other root is below $V_T$).
+@@ final | Final answer
+**2.56 V.**
+@@ mistakes | Common mistakes
+- Forgetting the factor $\frac12$ in the square law.
+@@ takeaways | GATE takeaway
+Reject the root with $V_{GS}<V_T$.
+
+=== 2026 | EC | 7 | EC | 61
+status: verified
+derived: 0.67
+@@ concept | Concept: shifting to the centre of symmetry
+Move the origin to the centre of the square so odd terms integrate to zero.
+@@ understanding | Understanding the question
+$R$ is $|x-1|+|y|\le1$, of area 2. Integrate $x^2+y^2-1$ over this diamond.
+@@ solution | Step-by-step solution
+1. Let $u=x-1$. Then $x^2+y^2-1=u^2+y^2+2u$.
+2. $\iint 2u=0$ by symmetry.
+3. $\iint u^2=\int_{-1}^{1}u^2\cdot2(1-|u|)\,du=4\left(\tfrac13-\tfrac14\right)=\tfrac13$.
+4. $\iint y^2=\tfrac13$ similarly. Total $=2/3=0.67$.
+@@ final | Final answer
+**0.67.**
+@@ takeaways | GATE takeaway
+Use symmetry to discard odd terms before integrating.
+
+=== 2026 | EC | 7 | EC | 62
+status: verified
+derived: 3
+@@ concept | Concept: inverting amplifier with T-network feedback
+The T network gives $\dfrac{v_o}{v_i}=-\dfrac{R_2+R_3+R_2R_3/R_4}{R_1}$.
+@@ understanding | Understanding the question
+All four resistors are 50 kΩ. Find $|v_o/v_i|$ with $R_4$ to ground at the T node.
+@@ solution | Step-by-step solution
+1. Current $v_i/R$ flows through $R_1$ and $R_2$, so the T node is at $-v_i$.
+2. $R_4$ draws another $v_i/R$ from ground into the node.
+3. $R_3$ carries $2v_i/R$, so $v_o=-v_i-2v_i=-3v_i$.
+4. Magnitude of gain $=3$.
+@@ final | Final answer
+**3.00.**
+@@ takeaways | GATE takeaway
+With equal resistors the T-network inverting gain is -3.
+
+=== 2026 | EC | 7 | EC | 63
+status: verified
+derived: 0.15
+@@ concept | Concept: single-error-correcting code
+A (7,4) Hamming code has $d_{min}=3$ and corrects one error; two or more errors cause failure.
+@@ understanding | Understanding the question
+Bit error probability $p=0.1$ over 7 bits.
+@@ solution | Step-by-step solution
+1. $P(0)=0.9^7=0.4783$.
+2. $P(1)=7(0.1)(0.9)^6=0.3720$.
+3. $P_{fail}=1-0.4783-0.3720=0.1497\approx0.15$.
+
+4. Rounded to two decimals this is 0.15, within the key range.
+@@ final | Final answer
+**0.15.**
+@@ mistakes | Common mistakes
+- Treating any error as a failure, which gives 0.52.
+@@ takeaways | GATE takeaway
+Block failure for a $t$-error-correcting code is the probability of more than $t$ errors.
+
+=== 2026 | EC | 7 | EC | 64
+status: verified
+derived: -35.47
+@@ concept | Concept: electron diffusion current
+$J_n=qD_n\dfrac{dn}{dx}$ with the Einstein relation $D_n=\mu_nV_T$.
+@@ understanding | Understanding the question
+Linear profile falling from $2\times10^{17}$ to $10^{16}$ cm$^{-3}$ over 3 μm.
+@@ solution | Step-by-step solution
+1. $D_n=1400\times0.025=35$ cm²/s.
+2. $\dfrac{dn}{dx}=\dfrac{10^{16}-2\times10^{17}}{3\times10^{-4}}=-6.33\times10^{20}$ cm$^{-4}$.
+3. $J_n=1.6\times10^{-19}\times35\times(-6.33\times10^{20})=-3547$ A/cm².
+4. Since 1 cm² = 100 mm², $J_n=-35.47$ A/mm². The sign shows current along $-x$; the key accepts the magnitude too.
+@@ final | Final answer
+**-35.47 A/mm²** (magnitude 35.47).
+@@ mistakes | Common mistakes
+- Converting A/cm² to A/mm² by multiplying instead of dividing by 100.
+@@ takeaways | GATE takeaway
+Electron diffusion current points towards increasing concentration.
+
+=== 2026 | EC | 7 | EC | 65
+status: verified
+derived: 4
+@@ concept | Concept: biased clipper with a resistor in the diode branch
+When the diode conducts, the output is set by the divider between the two resistors and the battery, not clamped flat.
+@@ understanding | Understanding the question
+$v_i=6\sin\omega t$. D1 with 10 kΩ and a 2 V source acts on the positive half; D2 with 4 V acts on the negative half.
+@@ solution | Step-by-step solution
+1. For $v_o>2$ V, D1 conducts and D2 is off.
+2. Node equation: $\dfrac{v_i-v_o}{10k}=\dfrac{v_o-2}{10k}\Rightarrow v_o=\dfrac{v_i+2}{2}$.
+3. Maximum at $v_i=6$: $v_o=4$ V.
+4. On the negative side D2 limits the output to -4 V, which does not affect the maximum.
+@@ final | Final answer
+**4.00 V.**
+@@ mistakes | Common mistakes
+- Answering 2 V by ignoring the 10 kΩ in series with D1.
+@@ takeaways | GATE takeaway
+Series resistance in a clipper branch turns a flat clip into a reduced slope.

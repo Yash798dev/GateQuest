@@ -326,7 +326,7 @@ export default function Tutor() {
                 <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/12 text-brand dark:text-primary">
                   <Bot className="h-7 w-7" />
                 </div>
-                <h3 className="text-[15px] font-semibold text-foreground">Ask a GATE CS question</h3>
+                <h3 className="text-[15px] font-semibold text-foreground">Ask a GATE question</h3>
                 <p className="mt-1 max-w-md text-[12.5px] leading-5 text-muted-foreground">
                   The tutor searches the real question bank first. It never invents an official answer, and it flags
                   questions whose stored key needs review.

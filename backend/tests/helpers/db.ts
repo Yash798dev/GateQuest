@@ -56,7 +56,7 @@ export class TestDevice {
   }
 
   async register(email: string, password = 'Password123!', extra: Record<string, unknown> = {}) {
-    const res = await request(app).post('/api/auth/register').send({ email, password, fullName: 'Test Student', ...extra, device: await this.proof(email, 'register') });
+    const res = await request(app).post('/api/auth/register').send({ email, password, fullName: 'Test Student', targetDepartment: 'CS', ...extra, device: await this.proof(email, 'register') });
     if (res.status === 201) this.token = res.body.token;
     return res;
   }

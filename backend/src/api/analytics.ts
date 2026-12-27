@@ -1,10 +1,14 @@
 import { Response } from 'express';
 import prisma from '../config/database';
 import { AuthRequest } from '../middleware/auth';
+import { departmentOf, inDepartment } from '../services/department';
 import { getLevelProgress } from '../services/gamification';
 import { addDaysToKey, istDayKey } from '../utils/dates';
 
 const HEATMAP_DAYS = 91;
+
+const countOwnQuestions = (rows: Array<{ questionId: string }>, own: Map<string, unknown>) =>
+  rows.filter(r => own.has(r.questionId)).length;
 
 function round2(n: number): number {
   return Math.round(n * 100) / 100;
@@ -14,11 +18,12 @@ export const getMyAnalytics = async (req: AuthRequest, res: Response) => {
   try {
     const userId = req.userId!;
     const todayKey = istDayKey();
+    const scope = inDepartment(departmentOf(req));
 
     const [progress, attempts, skippedCount, allQuestions, subjects, topics, questions] = await Promise.all([
       prisma.userProgress.findUnique({ where: { userId } }),
       prisma.userQuestionAttempt.findMany({
-        where: { userId, isSkipped: false },
+        where: { userId, isSkipped: false, question: scope },
         orderBy: { attemptedAt: 'asc' },
         select: {
           id: true,
@@ -32,11 +37,12 @@ export const getMyAnalytics = async (req: AuthRequest, res: Response) => {
           attemptedAt: true
         }
       }),
-      prisma.userQuestionAttempt.count({ where: { userId, isSkipped: true } }),
-      prisma.question.groupBy({ by: ['subjectId'], _count: { _all: true } }),
-      prisma.subject.findMany({ select: { id: true, subjectCode: true, subjectName: true, _count: { select: { topics: true } } } }),
-      prisma.topic.findMany({ select: { id: true, topicCode: true, topicName: true, subjectId: true, _count: { select: { questions: true } } } }),
+      prisma.userQuestionAttempt.count({ where: { userId, isSkipped: true, question: scope } }),
+      prisma.question.groupBy({ where: scope, by: ['subjectId'], _count: { _all: true } }),
+      prisma.subject.findMany({ where: { questions: { some: scope } }, select: { id: true, subjectCode: true, subjectName: true, _count: { select: { topics: { where: { questions: { some: scope } } } } } } }),
+      prisma.topic.findMany({ where: { questions: { some: scope } }, select: { id: true, topicCode: true, topicName: true, subjectId: true, _count: { select: { questions: { where: scope } } } } }),
       prisma.question.findMany({
+        where: scope,
         select: {
           id: true,
           questionText: true,
@@ -354,7 +360,7 @@ export const getMyAnalytics = async (req: AuthRequest, res: Response) => {
         currentStreak: progress?.currentStreak ?? 0,
         longestStreak: progress?.longestStreak ?? 0,
         mockTestsTaken: progress?.mockTestsTaken ?? 0,
-        revisedQuestions: await prisma.userMistake.count({ where: { userId, revisedAt: { not: null } } }),
+        revisedQuestions: await countOwnQuestions(await prisma.userMistake.findMany({ where: { userId, revisedAt: { not: null } }, select: { questionId: true } }), questionMap),
         activeDays,
         currentActivityStreak,
         latestIncorrectQuestions,

@@ -1,0 +1,417 @@
+@Q 36 | Engineering Mathematics | Probability and Statistics | Easy | 24
+A random variable X, distributed normally as $N(0,1)$, undergoes the transformation $Y=h(X)$, given in the figure. The form of the probability density function of $Y$ is (in the options, $a,b,c$ are non-zero constants and $g(y)$ is a piece-wise continuous function)
+(A) $a\delta(y-1)+b\delta(y+1)+g(y)$
+(B) $a\delta(y+1)+b\delta(y)+c\delta(y-1)+g(y)$
+(C) $a\delta(y+2)+b\delta(y)+c\delta(y-2)+g(y)$
+(D) $a\delta(y+2)+b\delta(y-2)+g(y)$
+#FIG 24 0.195 0.230 0.868 0.400 | Transfer curve with a dead zone and saturation at ±1.
+%C impulses in a transformed density :: A flat segment of $h$ creates a probability mass.
+%U Locate every interval of X that maps to a single value of Y.
+%S The function is flat for $|x|<1$ (value 0), for $x>2$ (value 1) and for $x<-2$ (value $-1$). Each interval has non-zero probability, giving impulses at $0$, $1$ and $-1$. The sloped parts give $g(y)$.
+%F **Option B.**
+%oA It misses the impulse at zero produced by the dead zone.
+%oB It has impulses at all three flat levels and a continuous part.
+%oC The saturation levels are plus and minus one, not plus and minus two.
+%oD It puts impulses at input breakpoints and omits the dead zone.
+%T Impulses sit at output values, not at input breakpoints.
+@Q 37 | Engineering Mathematics | Vector Analysis | Easy | 25
+The value of the line integral $\int_P^Q(z^2dx+3y^2dy+2xz\,dz)$ along the straight line joining the points $P(1,1,2)$ and $Q(2,3,1)$ is
+(A) 20
+(B) 24
+(C) 29
+(D) −5
+%C exact differential :: If $F=\nabla\phi$ the integral is $\phi(Q)-\phi(P)$.
+%U Look for a potential function of the integrand.
+%S The integrand is $d(xz^2+y^3)$. At $Q$: $2\cdot1+27=29$. At $P$: $1\cdot4+1=5$. The integral is $29-5=24$.
+
+The path taken therefore does not matter.
+%F **Option B - 24.**
+%oA 20 results from an arithmetic slip in evaluating the potential.
+%oB The difference of the potential at the two end points is 24.
+%oC 29 is the potential at Q alone, without subtracting the value at P.
+%oD A negative result would need the potential to decrease from P to Q.
+%T Test for a potential before parametrising the line.
+@Q 38 | Engineering Mathematics | Linear Algebra | Easy | 25
+Let $x$ be an $n\times1$ real column vector with length $l=\sqrt{x^Tx}$. The trace of the matrix $P=xx^T$ is
+(A) $l^2$
+(B) $\frac{l^2}{4}$
+(C) $l$
+(D) $\frac{l^2}{2}$
+%C trace of an outer product :: $\text{tr}(AB)=\text{tr}(BA)$.
+%U Express the trace of the outer product in terms of the length.
+%S $\text{tr}(xx^T)=\text{tr}(x^Tx)=x^Tx=l^2$. Equivalently the diagonal entries are $x_i^2$, whose sum is the squared length.
+%F **Option A.**
+%oA The diagonal entries are the squares of the components and add to the squared length.
+%oB No factor of one quarter arises from summing the diagonal entries.
+%oC The trace is the squared length, not the length itself.
+%oD No factor of one half arises from summing the diagonal entries.
+%T An outer product has rank one and trace equal to the squared norm.
+@Q 39 | Analog Circuits | Op-amp Circuits | Easy | 26
+The $\frac{V_{OUT}}{V_{IN}}$ of the circuit shown below is
+(A) $-\frac{R_4}{R_3}$
+(B) $\frac{R_4}{R_3}$
+(C) $1+\frac{R_4}{R_3}$
+(D) $1-\frac{R_4}{R_3}$
+#FIG 26 0.195 0.146 0.868 0.425 | Inverting and non-inverting stages feeding a summing amplifier.
+%C superposition of op-amp stages :: Find each stage output and add them in the summer.
+%U Compute the outputs of the two first-stage amplifiers.
+%S 1. Upper: $-\frac{R_2}{R_1}v_{in}$.
+2. Lower: $(1+\frac{R_2}{R_1})v_{in}$.
+3. Their sum is $v_{in}$.
+4. Summer: $v_{out}=-\frac{R_4}{R_3}v_{in}$.
+%F **Option A.**
+%oA The two stage outputs add to the input, which the summer inverts.
+%oB The final stage is inverting, so the gain must be negative.
+%oC This is a non-inverting gain form, which no stage presents to the output.
+%oD It mixes a unity term with the summer gain and does not follow from the circuit.
+%T Add the stage gains before applying the summer.
+@Q 40 | Analog Circuits | Diode Circuits | Medium | 27
+In the circuit shown below, $D_1$ and $D_2$ are silicon diodes with cut-in voltage of 0.7 V. $V_{IN}$ and $V_{OUT}$ are input and output voltages in volts. The transfer characteristic is
+(A) Characteristic (A) in the figure
+(B) Characteristic (B) in the figure
+(C) Characteristic (C) in the figure
+(D) Characteristic (D) in the figure
+#FIG 27 0.195 0.152 0.868 0.870 | Anti-parallel diode circuit with 1 kΩ to a 1 V source, and characteristics (A) to (D).
+%C piecewise-linear diode circuit :: Each diode conducts only when its forward drop reaches 0.7 V.
+%U Find the input ranges where each diode conducts.
+%S 1. With both off no current flows, so $V_{OUT}=1$ V.
+2. $D_1$ conducts for $V_{IN}>1.7$ V: $V_{OUT}=V_{IN}-0.7$.
+3. $D_2$ conducts for $V_{IN}<0.3$ V: $V_{OUT}=V_{IN}+0.7$.
+%F **Option A.**
+%oA It is flat at 1 V between 0.3 V and 1.7 V with unit slope outside.
+%oB It ignores the 1 V source in series with the resistor.
+%oC The flat region must span 0.3 to 1.7 volts, not be symmetric about zero.
+%oD The output in the flat region is 1 V, not zero. So it cannot be correct.
+%T Offset the dead zone by the bias source.
+@Q 41 | Control Systems | Transient and Steady-state Analysis | Easy | 28
+A closed loop system is shown in the figure where $k>0$ and $\alpha>0$. The steady state error due to a ramp input $(R(s)=\alpha/s^2)$ is given by
+(A) $\frac{2\alpha}{k}$
+(B) $\frac{\alpha}{k}$
+(C) $\frac{\alpha}{2k}$
+(D) $\frac{\alpha}{4k}$
+#FIG 28 0.195 0.151 0.868 0.285 | Unity feedback loop with plant k/(s(s+2)).
+%C ramp error :: $e_{ss}=\text{slope}/K_v$ with $K_v=\lim_{s\to0}sG(s)$.
+%U Find the velocity error constant of this type-1 loop.
+%S $K_v=\lim s\cdot\frac{k}{s(s+2)}=k/2$. The ramp has slope $\alpha$, so $e_{ss}=\alpha/(k/2)=2\alpha/k$. The loop is stable for all positive $k$.
+%F **Option A.**
+%oA The velocity constant is k/2, which gives an error of 2α/k.
+%oB This forgets the factor two from the pole at minus two.
+%oC The factor of two has been placed on the wrong side of the fraction.
+%oD This does not follow from the velocity error constant.
+%T Evaluate the non-integrator factors at s = 0.
+@Q 42 | Control Systems | Transfer Function, Block Diagram and Signal Flow Graph | Easy | 29
+In the following block diagram, $R(s)$ and $D(s)$ are two inputs. The output $Y(s)$ is expressed as $Y(s)=G_1(s)R(s)+G_2(s)D(s)$. $G_1(s)$ and $G_2(s)$ are given by
+(A) $G_1=\frac{G}{1+G+GH}$ and $G_2=\frac{G}{1+G+GH}$
+(B) $G_1=\frac{G}{1+G+H}$ and $G_2=\frac{G}{1+G+H}$
+(C) $G_1=\frac{G}{1+G+H}$ and $G_2=\frac{G}{1+G+GH}$
+(D) $G_1=\frac{G}{1+G+GH}$ and $G_2=\frac{G}{1+G+H}$
+#FIG 29 0.195 0.187 0.868 0.378 | Two summing junctions, forward block G and feedback block H.
+%C superposition in block diagrams :: Write the single equation for the output.
+%U Sum all signals that enter the forward block.
+%S The input to $G$ is $R-Y+D-HY$. So $Y=G(R+D-Y-HY)$, giving $Y=\dfrac{G}{1+G+GH}(R+D)$. Both transfer functions are the same.
+%F **Option A.**
+%oA Both inputs enter ahead of G with the same feedback, so the functions are equal.
+%oB The denominator must contain the product GH, not H alone.
+%oC Its first function has a denominator that is dimensionally inconsistent with the loop.
+%oD The second function misses that H is in series with G in its loop.
+%T Inputs entering at adjacent summers share the same transfer function.
+@Q 43 | Control Systems | State Variable Analysis | Easy | 30
+The state equation of a second order system is $\dot x(t)=Ax(t)$, $x(0)$ is the initial condition. Suppose $\lambda_1$ and $\lambda_2$ are two distinct eigenvalues of $A$ and $v_1$ and $v_2$ are the corresponding eigenvectors. For constants $\alpha_1$ and $\alpha_2$, the solution, $x(t)$, of the state equation is
+(A) $\sum_{i=1}^2\alpha_ie^{\lambda_it}v_i$
+(B) $\sum_{i=1}^2\alpha_ie^{2\lambda_it}v_i$
+(C) $\sum_{i=1}^2\alpha_ie^{3\lambda_it}v_i$
+(D) $\sum_{i=1}^2\alpha_ie^{4\lambda_it}v_i$
+%C modal solution :: Each eigenvector evolves as $e^{\lambda t}$.
+%U Write the general solution using the eigenvalues and eigenvectors.
+%S For $x=e^{\lambda t}v$, $\dot x=\lambda e^{\lambda t}v$ and $Ax=e^{\lambda t}Av=\lambda e^{\lambda t}v$, so it satisfies the equation. By linearity the general solution is the sum of the two modes.
+%F **Option A.**
+%oA Differentiating it reproduces A times x exactly. So it solves the system.
+%oB Its derivative carries a factor of two times the eigenvalue and fails the equation.
+%oC Its derivative carries a factor of three times the eigenvalue and fails the equation.
+%oD Its derivative carries a factor of four times the eigenvalue and fails the equation.
+%T Substitute a trial mode back into the state equation.
+@Q 44 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 31
+The switch $S_1$ was closed and $S_2$ was open for a long time. At $t=0$, switch $S_1$ is opened and $S_2$ is closed, simultaneously. The value of $i_c(0^+)$, in amperes, is
+(A) 1
+(B) −1
+(C) 0.2
+(D) 0.8
+#FIG 31 0.195 0.153 0.868 0.327 | 1 A source, 0.01 F capacitor, 100 Ω with 1 H, switch S2 across the resistor and 25 Ω.
+%C switching conditions :: Capacitor voltage and inductor current cannot jump.
+%U Find the state before switching and apply KCL just after.
+%S 1. Before: $i_L=1\times\frac{25}{125}=0.2$ A and $v_C=0.8\times25=20$ V.
+2. After: the source is removed and the 100 Ω is shorted.
+3. $i_c+i_L+v_C/25=0$, so $i_c=-0.2-0.8=-1$ A.
+%F **Option B - −1.**
+%oA The magnitude is right but the capacitor is discharging, so the sign is negative.
+%oB The capacitor supplies both the inductor current and the 25 Ω current.
+%oC 0.2 A is the initial inductor current only. It is not the capacitor current.
+%oD 0.8 A is the current in the 25 Ω resistor only. It is not the capacitor current.
+%T Mind the reference direction of the capacitor current.
+@Q 45 | Communications | Analog Communications | Hard | 32
+Let a frequency modulated (FM) signal $x(t)=A\cos\left(\omega_ct+k_f\int_{-\infty}^tm(\lambda)d\lambda\right)$, where $m(t)$ is a message signal of bandwidth W. It is passed through a non-linear system with output $y(t)=2x(t)+5(x(t))^2$. Let $B_T$ denote the FM bandwidth. The minimum value of $\omega_c$ required to recover $x(t)$ from $y(t)$ is
+(A) $B_T+W$
+(B) $\frac32B_T$
+(C) $2B_T+W$
+(D) $\frac52B_T$
+%C spectra after a square law :: The squared term gives FM at $2\omega_c$ with doubled deviation.
+%U The wanted band around the carrier must not overlap the band around twice the carrier.
+%S 1. $y=2x+\frac{5A^2}{2}[1+\cos(2\phi(t))]$.
+2. The component at $2\omega_c$ has bandwidth about $2B_T$.
+3. No overlap: $\omega_c+\frac{B_T}{2}<2\omega_c-B_T$, so $\omega_c>\frac32B_T$.
+%F **Option B.**
+%oA This would allow the two bands to overlap when the deviation is large.
+%oB It separates the edges of the two bands, taking the second bandwidth as twice the first.
+%oC It is more than is needed to separate the two spectra.
+%oD This overestimates the required carrier frequency.
+%T Squaring an FM wave doubles both carrier and deviation.
+@Q 46 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 33
+The h-parameters of a two port network are shown below. The condition for the maximum small signal voltage gain $\frac{V_{out}}{V_s}$ is
+(A) $h_{11}=0$, $h_{12}=0$, $h_{21}$ = very high and $h_{22}=0$
+(B) $h_{11}$ = very high, $h_{12}=0$, $h_{21}$ = very high and $h_{22}=0$
+(C) $h_{11}=0$, $h_{12}$ = very high, $h_{21}$ = very high and $h_{22}=0$
+(D) $h_{11}=0$, $h_{12}=0$, $h_{21}$ = very high and $h_{22}$ = very high
+#FIG 33 0.195 0.155 0.868 0.323 | h-parameter model driven by Vs with load RL.
+%R Official key is MTA (marks to all). The figure labels the output source h21 v1 instead of h21 i1, so h11 and h12 do not affect the gain and several options qualify.
+%V A
+%C voltage gain of an h-model :: With the standard source $h_{21}i_1$, gain needs small $h_{11}$, $h_{12}$, $h_{22}$ and large $h_{21}$.
+%U Decide which parameter values maximise the voltage gain.
+%S 1. In the figure the source is $h_{21}v_1$ with $v_1=V_s$.
+2. So $V_{out}/V_s=-h_{21}(R_L\parallel 1/h_{22})$.
+3. It needs large $h_{21}$ and $h_{22}=0$; A, B and C all satisfy this.
+%F **Marks to all (official key).** The intended answer is option A.
+%oA This is the intended answer for the standard h-parameter model.
+%oB As drawn it gives the same gain, though in the standard model a large h11 would reduce it.
+%oC As drawn h12 has no effect, though in the standard model it would disturb the input.
+%oD A very large h22 shorts the output and destroys the gain.
+%T Check that the model in a figure is dimensionally consistent.
+@Q 47 | Networks, Signals and Systems | Discrete-time Signals | Medium | 34
+Consider a discrete-time periodic signal with period $N=5$. Let the discrete-time Fourier series representation be $x[n]=\sum_{k=0}^4a_ke^{jk2\pi n/5}$, where $a_0=1$, $a_1=3j$, $a_2=2j$, $a_3=-2j$ and $a_4=-3j$. The value of the sum $\sum_{n=0}^4x[n]\sin\frac{4\pi n}{5}$ is
+(A) −10
+(B) 10
+(C) −2
+(D) 2
+%C orthogonality of complex exponentials :: $\sum_{n}x[n]e^{-jk2\pi n/N}=Na_k$.
+%U Write the sine as exponentials of harmonic number two.
+%S 1. $\sin\frac{4\pi n}{5}=\frac{e^{j4\pi n/5}-e^{-j4\pi n/5}}{2j}$.
+2. The two sums are $5a_{-2}=5a_3$ and $5a_2$.
+3. Sum $=\frac{5(a_3-a_2)}{2j}=\frac{5(-4j)}{2j}=-10$.
+%F **Option A - −10.**
+%oA The coefficients a3 and a2 give exactly minus ten.
+%oB The sign is reversed by exchanging the two coefficients.
+%oC This omits the factor of the period in the orthogonality sum.
+%oD Both the sign and the factor of five are wrong. It does not match.
+%T Negative harmonic −k is the same as N − k.
+@Q 48 | Networks, Signals and Systems | Discrete-time Signals | Easy | 34
+Let an input $x[n]$ having discrete time Fourier transform $X(e^{j\Omega})=1-e^{-j\Omega}+2e^{-3j\Omega}$ be passed through an LTI system. The frequency response of the LTI system is $H(e^{j\Omega})=1-\frac12e^{-j2\Omega}$. The output $y[n]$ of the system is
+(A) $\delta[n]+\delta[n-1]-\frac12\delta[n-2]-\frac52\delta[n-3]+\delta[n-5]$
+(B) $\delta[n]-\delta[n-1]-\frac12\delta[n-2]-\frac52\delta[n-3]+\delta[n-5]$
+(C) $\delta[n]-\delta[n-1]-\frac12\delta[n-2]+\frac52\delta[n-3]-\delta[n-5]$
+(D) $\delta[n]+\delta[n-1]+\frac12\delta[n-2]+\frac52\delta[n-3]+\delta[n-5]$
+%C convolution theorem :: Multiply the two transforms and read off the coefficients.
+%U Expand the product of X and H as powers of the delay.
+%S With $D=e^{-j\Omega}$: $(1-D+2D^3)(1-\tfrac12D^2)=1-D-\tfrac12D^2+\tfrac52D^3-D^5$. Each power of $D$ is a delayed impulse.
+%F **Option C.**
+%oA The sign of the first delayed term and of two later terms is wrong.
+%oB The coefficients of the third and fifth delays have the wrong sign.
+%oC It matches every coefficient of the expanded product.
+%oD All terms are taken as positive, which ignores the signs in X and H.
+%T The third-delay term collects 2D³ and +½D³.
+@Q 49 | Networks, Signals and Systems | LTI Systems | Medium | 35
+Let $x(t)=10\cos(10.5Wt)$ be passed through an LTI system having impulse response $h(t)=\pi\left(\frac{\sin Wt}{\pi t}\right)^2\cos10Wt$. The output of the system is
+(A) $\left(\frac{15W}{4}\right)\cos(10.5Wt)$
+(B) $\left(\frac{15W}{2}\right)\cos(10.5Wt)$
+(C) $\left(\frac{15W}{8}\right)\cos(10.5Wt)$
+(D) $(15W)\cos(10.5Wt)$
+%C triangular frequency response :: A squared sinc has a triangular transform.
+%U Evaluate the modulated frequency response at 10.5W.
+%S 1. $\pi(\sin Wt/\pi t)^2$ has a triangular transform with peak $W$ and base $\pm2W$.
+2. Modulation puts half-height copies at $\pm10W$.
+3. At $10.5W$: $\frac W2(1-\tfrac14)=\frac{3W}{8}$.
+4. Output $=10\times\frac{3W}{8}=\frac{15W}{4}$.
+%F **Option A.**
+%oA The response at 10.5W is 3W/8, and ten times that is 15W/4.
+%oB This forgets that modulation halves the height of the triangle.
+%oC It halves the response once too often. So it is too small.
+%oD It takes the response as 3W/2, four times too large.
+%T Evaluate the response magnitude and phase at the input frequency.
+@Q 50 | Communications | Analog Communications | Easy | 36
+Let $x_1(t)$ and $x_2(t)$ be two band-limited signals having bandwidth $B=4\pi\times10^3$ rad/s each. In the figure below, the Nyquist sampling frequency, in rad/s, required to sample $y(t)$, is
+(A) $20\pi\times10^3$
+(B) $40\pi\times10^3$
+(C) $8\pi\times10^3$
+(D) $32\pi\times10^3$
+#FIG 36 0.195 0.187 0.868 0.415 | Two product modulators followed by an adder.
+%C Nyquist rate after modulation :: Modulation shifts the highest frequency to carrier plus bandwidth.
+%U Find the highest frequency present in y(t).
+%S The upper branch reaches $4\pi\times10^3+4\pi\times10^3=8\pi\times10^3$. The lower branch reaches $12\pi\times10^3+4\pi\times10^3=16\pi\times10^3$. The Nyquist rate is twice the larger: $32\pi\times10^3$ rad/s.
+%F **Option D.**
+%oA This is not twice the highest frequency present in the sum.
+%oB It overestimates the highest frequency of the lower branch.
+%oC This is the Nyquist rate of one of the message signals alone.
+%oD Twice the highest frequency of sixteen thousand pi gives this rate.
+%T The sum keeps the larger of the two highest frequencies.
+@Q 51 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 37
+The S-parameters of a two port network is given as $[S]=\begin{bmatrix}S_{11}&S_{12}\\S_{21}&S_{22}\end{bmatrix}$ with reference to $Z_0$. Two lossless transmission line sections of electrical lengths $\theta_1=\beta l_1$ and $\theta_2=\beta l_2$ are added to the input and output ports for measurement purposes, respectively. The S-parameters $[S']$ of the resultant two port network is
+(A) $\begin{bmatrix}S_{11}e^{-j2\theta_1}&S_{12}e^{-j(\theta_1+\theta_2)}\\S_{21}e^{-j(\theta_1+\theta_2)}&S_{22}e^{-j2\theta_2}\end{bmatrix}$
+(B) $\begin{bmatrix}S_{11}e^{j2\theta_1}&S_{12}e^{-j(\theta_1+\theta_2)}\\S_{21}e^{-j(\theta_1+\theta_2)}&S_{22}e^{j2\theta_2}\end{bmatrix}$
+(C) $\begin{bmatrix}S_{11}e^{j2\theta_1}&S_{12}e^{j(\theta_1+\theta_2)}\\S_{21}e^{j(\theta_1+\theta_2)}&S_{22}e^{j2\theta_2}\end{bmatrix}$
+(D) $\begin{bmatrix}S_{11}e^{-j2\theta_1}&S_{12}e^{j(\theta_1+\theta_2)}\\S_{21}e^{j(\theta_1+\theta_2)}&S_{22}e^{-j2\theta_2}\end{bmatrix}$
+#FIG 37 0.195 0.262 0.868 0.470 | Two-port with line sections added at both ports.
+%C shifting reference planes :: A wave crossing a line of length $\theta$ is delayed by $e^{-j\theta}$.
+%U Count the line lengths travelled by each S-parameter path.
+%S A reflection at port 1 goes through line 1 twice, giving $e^{-j2\theta_1}$; similarly $e^{-j2\theta_2}$ at port 2. A transmission goes once through each line: $e^{-j(\theta_1+\theta_2)}$.
+%F **Option A.**
+%oA Every term has a phase delay equal to the total line length travelled.
+%oB Reflections would be advanced in phase, which a longer path cannot do.
+%oC All phases are advances, corresponding to moving the reference planes inward.
+%oD Transmission through added lines cannot advance the phase.
+%T Longer path means more negative phase.
+@Q 52 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 38
+The standing wave ratio on a 50 Ω lossless transmission line terminated in an unknown load impedance is found to be 2.0. The distance between successive voltage minima is 30 cm and the first minimum is located at 10 cm from the load. $Z_L$ can be replaced by an equivalent length $l_m$ and terminating resistance $R_m$ of the same line. The value of $R_m$ and $l_m$, respectively, are
+(A) $R_m=100$ Ω, $l_m=20$ cm
+(B) $R_m=25$ Ω, $l_m=20$ cm
+(C) $R_m=100$ Ω, $l_m=5$ cm
+(D) $R_m=25$ Ω, $l_m=5$ cm
+#FIG 38 0.195 0.203 0.868 0.462 | Line with load ZL and its equivalent line terminated in Rm.
+%C voltage minima and resistive loads :: A minimum lies at a load with $R<Z_0$, and $\lambda/4$ from a load with $R>Z_0$.
+%U Choose a resistance with VSWR 2 and place it so that a minimum falls 10 cm from the load plane.
+%S 1. $\lambda=60$ cm and $R_m=25$ or $100$ Ω.
+2. For 25 Ω the minima are at 0, 30 cm from $R_m$: $30-l_m=10$, $l_m=20$ cm.
+3. For 100 Ω they are at 15 cm: $15-l_m=10$, $l_m=5$ cm.
+%F **Options B and C.**
+%oA A 100 Ω load with 20 cm would put the minimum on the wrong side of the load.
+%oB A 25 Ω resistance 20 cm beyond the load plane puts a minimum at 10 cm.
+%oC A 100 Ω resistance 5 cm beyond the load plane also puts a minimum at 10 cm.
+%oD With 25 Ω and 5 cm the first minimum would be 25 cm from the load plane.
+%T Two resistive equivalents exist, a quarter wavelength apart.
+@Q 53 | Electromagnetics | Plane Waves and Properties | Medium | 39
+The electric field of a plane electromagnetic wave is $E=a_xC_{1x}\cos(\omega t-\beta z)+a_yC_{1y}\cos(\omega t-\beta z+\theta)$ V/m. Which of the following combination(s) will give rise to a left handed elliptically polarized (LHEP) wave?
+(A) $C_{1x}=1$, $C_{1y}=1$, $\theta=\pi/4$
+(B) $C_{1x}=2$, $C_{1y}=1$, $\theta=\pi/2$
+(C) $C_{1x}=1$, $C_{1y}=2$, $\theta=3\pi/2$
+(D) $C_{1x}=2$, $C_{1y}=1$, $\theta=3\pi/4$
+%C sense of polarisation :: For a $+z$ wave, $E_y$ leading $E_x$ by $0<\theta<\pi$ is left handed.
+%U Check the phase lead and the amplitude and phase combination of each choice.
+%S The wave travels along $+z$. For $0<\theta<\pi$ the field rotates in the left-hand sense. It is elliptical unless the amplitudes are equal and $\theta=\pi/2$. A, B and D qualify; C has $\theta=3\pi/2$, which is right handed.
+%F **Options A, B and D.**
+%oA Equal amplitudes with a 45 degree lead give a left-handed ellipse.
+%oB A 90 degree lead with unequal amplitudes gives a left-handed ellipse.
+%oC A lead of 270 degrees is a lag of 90 degrees, giving right-handed rotation.
+%oD A 135 degree lead is within the left-handed range and gives an ellipse.
+%T Circular needs equal amplitudes and ±90°.
+@Q 54 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 40
+The following circuit(s) representing a lumped element equivalent of an infinitesimal section of a transmission line is/are
+(A) Circuit (A) in the figure
+(B) Circuit (B) in the figure
+(C) Circuit (C) in the figure
+(D) Circuit (D) in the figure
+#FIG 40 0.195 0.200 0.868 0.630 | Candidate lumped models (A) to (D).
+%C distributed line model :: A section $\Delta z$ must contain total series $R\Delta z$, $L\Delta z$ and total shunt $G\Delta z$, $C\Delta z$.
+%U Add up the element values in each circuit.
+%S L-section (B), π-section (C) and T-section (D) all contain the full series and shunt values. Circuit (A) has only $C\Delta z/2$ and $G\Delta z/2$, and they are at opposite ends, so the shunt admittance is incomplete.
+%F **Options B, C and D.**
+%oA It has only half the capacitance and half the conductance per section.
+%oB The L-section includes all four elements with their full values.
+%oC The pi-section splits the shunt elements equally between both ends.
+%oD The T-section splits the series elements equally on both sides.
+%T In the limit Δz → 0, L, π and T forms give the same telegrapher equations.
+@Q 55 | Engineering Mathematics | Calculus | Easy | 41
+The value of the integral $\iint_R xy\,dx\,dy$ over the region R, given in the figure, is _______ (rounded off to the nearest integer).
+#FIG 41 0.195 0.162 0.868 0.371 | Diamond-shaped region bounded by y = x, y = -x, y = x+2 and y = -x+2.
+%C odd symmetry :: An integrand odd in $x$ integrates to zero over a region symmetric in $x$.
+%U Use the symmetry of the region about the y axis.
+%S The region is a square with vertices $(0,0)$, $(1,1)$, $(0,2)$, $(-1,1)$, symmetric about $x=0$. The integrand $xy$ changes sign when $x$ does, so the two halves cancel.
+%F **0.**
+%T Check symmetry before integrating.
+@Q 56 | Electronic Devices | Carrier Transport | Easy | 41
+In an extrinsic semiconductor, the hole concentration is given to be $1.5n_i$ where $n_i$ is the intrinsic carrier concentration of $1\times10^{10}$ cm$^{-3}$. The ratio of electron to hole mobility for equal hole and electron drift current is given as __________ (rounded off to two decimal places).
+%C mass action and drift current :: $np=n_i^2$ and $J=q(n\mu_n+p\mu_p)E$.
+%U Equate the two drift current components.
+%S 1. $n=n_i^2/p=n_i/1.5$.
+2. Equal currents: $n\mu_n=p\mu_p$.
+3. $\mu_n/\mu_p=p/n=1.5^2=2.25$.
+
+The hole concentration exceeds the electron concentration, so electrons must be more mobile.
+%F **2.25.**
+%T The ratio is independent of the value of ni.
+@Q 57 | Control Systems | Frequency Response, Bode and Nyquist Plots | Easy | 41
+The asymptotic magnitude Bode plot of a minimum phase system is shown in the figure. The transfer function of the system is $G(s)=\frac{k(s+z)^a}{s^b(s+p)^c}$, where $k,z,p,a,b$ and $c$ are positive constants. The value of $(a+b+c)$ is __________ (rounded off to the nearest integer).
+#FIG 41 0.195 0.673 0.868 0.836 | Asymptotic magnitude plot with slopes -20, 0 and -40 dB/decade.
+%C slope changes :: Each zero adds +20 dB/decade and each pole −20 dB/decade.
+%U Read the initial slope and the change of slope at each corner.
+%S 1. Initial slope −20: $b=1$.
+2. At $\omega_1$ the slope becomes 0: $a=1$.
+3. At $\omega_2$ it becomes −40: $c=2$.
+4. $a+b+c=4$.
+%F **4.**
+%T Look at changes of slope, not the slopes themselves.
+@Q 58 | Networks, Signals and Systems | LTI Systems | Easy | 42
+Let $x_1(t)=u(t+1.5)-u(t-1.5)$ and $x_2(t)$ is shown in the figure below. For $y(t)=x_1(t)*x_2(t)$, the $\int_{-\infty}^{\infty}y(t)dt$ is ______ (rounded off to the nearest integer).
+#FIG 42 0.195 0.175 0.868 0.293 | x2(t): impulses of strength 1 at -3 and 2 at t = 2, and a unit pulse from -1 to 1.
+%C area property of convolution :: Area of $x_1*x_2$ equals the product of the areas.
+%U Find the area of each signal.
+
+Only the total area of the output is needed.
+%S The area of $x_1$ is 3. The area of $x_2$ is the impulse strengths $1+2$ plus the pulse area 2, a total of 5. So the integral of $y$ is $3\times5=15$.
+%F **15.**
+%T There is no need to perform the convolution.
+@Q 59 | Communications | Random Processes | Easy | 42
+Let $X(t)$ be a white Gaussian noise with power spectral density $\frac12$ W/Hz. If $X(t)$ is input to an LTI system with impulse response $e^{-t}u(t)$, the average power of the system output is ___________ W (rounded off to two decimal places).
+%C output noise power :: $P=S_0\int h^2(t)\,dt$ for two-sided density $S_0$.
+%U Compute the energy of the impulse response and scale by the noise density.
+%S $\int_0^\infty e^{-2t}dt=\frac12$. The output power is $\frac12\times\frac12=0.25$ W. The density given is the two-sided value used with all frequencies.
+%F **0.25 W.**
+%T Parseval avoids integrating in the frequency domain.
+@Q 60 | Electromagnetics | Plane Waves and Properties | Easy | 42
+A transparent dielectric coating is applied to glass ($\epsilon_r=4$, $\mu_r=1$) to eliminate the reflection of red light ($\lambda_0=0.75$ μm). The minimum thickness of the dielectric coating, in μm, that can be used is _________ (rounded off to two decimal places).
+%C quarter-wave matching :: $n_c=\sqrt{n_{glass}}$ and thickness $=\lambda_0/(4n_c)$.
+%U Design a quarter-wave layer between air and glass.
+%S 1. $n_{glass}=2$, so $n_c=\sqrt2$.
+2. Wavelength in the coating $=0.75/1.414=0.530$ μm.
+3. Thickness $=0.530/4=0.13$ μm.
+%F **0.13 μm.**
+%T Use the wavelength inside the coating, not in air.
+@Q 61 | Electronic Devices | Energy Bands and Semiconductors | Medium | 42
+In a semiconductor device, the Fermi-energy level is 0.35 eV above the valence band energy. The effective density of states in the valence band at T = 300 K is $1\times10^{19}$ cm$^{-3}$. The thermal equilibrium hole concentration in silicon at 400 K is ____________ $\times10^{13}$ cm$^{-3}$ (rounded off to two decimal places). Given kT at 300 K is 0.026 eV.
+%C hole concentration :: $p=N_v e^{-(E_F-E_v)/kT}$ with $N_v\propto T^{3/2}$.
+%U Scale both the density of states and kT to 400 K.
+%S 1. $N_v(400)=10^{19}(4/3)^{1.5}=1.54\times10^{19}$.
+2. $kT=0.034667$ eV.
+3. $p=1.54\times10^{19}e^{-10.096}=6.35\times10^{14}=63.5\times10^{13}$.
+%F **63.5 ×10¹³ cm⁻³.**
+%T Do not forget the T^(3/2) dependence of Nv.
+@Q 62 | Digital Circuits | Data Converters | Easy | 42
+A sample and hold circuit is implemented using a resistive switch and a capacitor with a time constant of 1 μs. The time for the sampling switch to stay closed to charge a capacitor adequately to a full scale voltage of 1 V with 12-bit accuracy is _______ μs (rounded off to two decimal places).
+%C settling to N bits :: The error $e^{-t/\tau}$ must not exceed $2^{-N}$.
+%U Find the charging time needed for the residual error to be below one LSB.
+%S $e^{-t/\tau}=2^{-12}$ gives $t=12\tau\ln2=12\times0.693=8.32$ μs.
+
+Since 12-bit accuracy means an error of one part in 4096, ln 4096 = 8.32 time constants are required.
+%F **8.32 μs.**
+%T Each extra bit costs 0.69 time constants.
+@Q 63 | Digital Circuits | Sequential Circuits | Easy | 43
+In a given sequential circuit, initial states are $Q_1=1$ and $Q_2=0$. For a clock frequency of 1 MHz, the frequency of signal $Q_2$ in kHz, is ___________ (rounded off to the nearest integer).
+#FIG 43 0.195 0.168 0.868 0.323 | Two D flip-flops with D1 = Q2 and D2 = not Q1.
+%C Johnson counter :: An inverted feedback ring of $n$ stages has period $2n$ clocks.
+%U Trace the state sequence from the initial state.
+%S $D_1=Q_2$ and $D_2=\bar Q_1$. States $(Q_1Q_2)$: $10\to00\to01\to11\to10$. The period is 4 clocks, so $Q_2$ has frequency $1000/4=250$ kHz. The official key also accepts 500.
+%F **250 kHz.**
+%T Count the clocks needed to return to the starting state.
+@Q 64 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 43
+In the circuit below, the voltage $V_L$ is ____________ V (rounded off to two decimal places).
+#FIG 43 0.195 0.441 0.868 0.636 | PMOS and NMOS current mirrors driving a 1 kΩ load.
+%C current mirrors :: Output current scales with the W/L ratio.
+%U Follow the reference current through both mirrors and apply KCL at the output.
+%S 1. PMOS mirror: $10$ mA and $7$ mA from a 1 mA reference.
+2. NMOS mirror: the output sinks $10\times\frac{5}{10}=5$ mA.
+3. Load current $=7-5=2$ mA, so $V_L=2$ V.
+%F **2.00 V.**
+%T The load takes the difference of the sourced and sunk currents.
+@Q 65 | Communications | Information Theory | Easy | 44
+The frequency of occurrence of 8 symbols (a-h) is: a 1/2, b 1/4, c 1/8, d 1/16, e 1/32, f 1/64, g 1/128, h 1/128. A symbol is chosen and it is determined by asking a series of "yes/no" questions which are assumed to be truthfully answered. The average number of questions when asked in the most efficient sequence, to determine the chosen symbol, is _______ (rounded off to two decimal places).
+%C optimal questioning and Huffman coding :: For dyadic probabilities the average equals the entropy.
+%U Find the average length of an optimal binary code for these symbols.
+%S The code lengths are 1, 2, 3, 4, 5, 6, 7, 7. Average $=\frac12+\frac24+\frac38+\frac4{16}+\frac5{32}+\frac6{64}+\frac{14}{128}=1.98$.
+%F **1.98.**
+%T Ask about the most likely symbol first.

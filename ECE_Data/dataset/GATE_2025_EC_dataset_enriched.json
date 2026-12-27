@@ -1,0 +1,2067 @@
+[
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 1,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Here are two analogous groups, Group-I and Group-II, that list words in their decreasing order of intensity. Identify the missing word in Group-II.\nGroup-I: Abuse → Insult → Ridicule\nGroup-II: ________ → Praise → Appreciate",
+    "options": {
+      "A": "Extol",
+      "B": "Prize",
+      "C": "Appropriate",
+      "D": "Espouse"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Verbal Aptitude - Vocabulary",
+    "explanation": "1. Abuse is harsher than insult, which is harsher than ridicule.\n2. Group-II is the positive counterpart: appreciate is mild, praise is stronger.\n3. The word meaning \"to praise very highly\" is **extol**.\n\n**Option A - Extol.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 1,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "To prize means to value highly; it describes an attitude rather than an intense form of praising.",
+      "C": "To appropriate means to take something for one's own use, unrelated to praise.",
+      "D": "To espouse means to adopt or support a cause, not to praise intensely."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 2,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Had I learnt acting as a child, I ________ a famous film star.\nSelect the most appropriate option to complete the above sentence.",
+    "options": {
+      "A": "will be",
+      "B": "can be",
+      "C": "am going to be",
+      "D": "could have been"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Verbal Aptitude - Grammar",
+    "explanation": "1. The condition refers to the past and did not happen.\n2. The result clause therefore needs a modal perfect.\n3. Only **could have been** fits.\n\n**Option D - could have been.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 1,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "\"Will be\" is a simple future and cannot follow an unreal past condition.",
+      "B": "\"Can be\" expresses present possibility, which clashes with the past condition.",
+      "C": "\"Am going to be\" states a present intention about the future, not a missed past outcome."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 3,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "The 12 musical notes are given as $C, C^\\#, D, D^\\#, E, F, F^\\#, G, G^\\#, A, A^\\#$, and $B$. Frequency of each note is $\\sqrt[12]{2}$ times the frequency of the previous note. If the frequency of the note C is 130.8 Hz, then the ratio of frequencies of notes $F^\\#$ and $C$ is:",
+    "options": {
+      "A": "$\\sqrt[6]{2}$",
+      "B": "$\\sqrt{2}$",
+      "C": "$\\sqrt[4]{2}$",
+      "D": "2"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Quantitative Aptitude - Exponents",
+    "explanation": "1. Steps: C#, D, D#, E, F, F# make 6 steps.\n2. Ratio $=2^{6/12}=2^{1/2}=\\sqrt2$.\n3. The value 130.8 Hz is not needed, since it cancels in the ratio.\n\n**Option B.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 2,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "$\\sqrt[6]{2}=2^{2/12}$ is only two semitones (C to D).",
+      "C": "$\\sqrt[4]{2}=2^{3/12}$ corresponds to three semitones (C to D#).",
+      "D": "A ratio of 2 needs twelve semitones, a full octave."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 4,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "The following figures show three curves generated using an iterative algorithm. The total length of the curve generated after 'Iteration $n$' is:\nNote: The figures shown are representative.",
+    "options": {
+      "A": "$\\left(\\frac{5}{3}\\right)^{n/2}$",
+      "B": "$\\left(\\frac{5}{3}\\right)^{n}$",
+      "C": "$\\left(\\frac{5}{3}\\right)^{2n}$",
+      "D": "$\\left(\\frac{5}{3}\\right)^{n(2n-1)}$"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Quantitative Aptitude - Sequences and Series",
+    "explanation": "1. Iteration 0 has length 1.\n2. Iteration 1 has 5 segments of length $1/3$: total $5/3$.\n3. The same replacement applies to every segment, so after $n$ iterations the length is $(5/3)^n$.\n\n**Option B.**",
+    "difficulty": "Easy",
+    "diagram": {
+      "description": "Iteration 0 is a unit segment; iteration 1 has 5 segments of length 1/3; iteration 2 has segments of length 1/9.",
+      "source_page": 3,
+      "file_path": "/diagrams/ec/2025/2025_ec_q04.png",
+      "file_type": "image/png"
+    },
+    "source_page": 3,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "$(5/3)^{n/2}$ gives $\\sqrt{5/3}$ after one iteration instead of $5/3$.",
+      "C": "$(5/3)^{2n}$ gives $25/9$ after the first iteration, which is too long.",
+      "D": "It matches at $n=1$ but predicts an exponent of 6 at $n=2$, although the factor per step is constant."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 5,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Which one of the following plots represents $f(x)=-\\dfrac{|x|}{x}$, where $x$ is a non-zero real number?\nNote: The figures shown are representative.",
+    "options": {
+      "A": "Plot (A) in the figure",
+      "B": "Plot (B) in the figure",
+      "C": "Plot (C) in the figure",
+      "D": "Plot (D) in the figure"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Quantitative Aptitude - Graphs of Functions",
+    "explanation": "1. For $x>0$: $f(x)=-1$.\n2. For $x<0$: $f(x)=-(-x)/x=+1$.\n3. The graph is a horizontal line at $+1$ on the left and at $-1$ on the right.\n\n**Option A.**",
+    "difficulty": "Easy",
+    "diagram": {
+      "description": "Four candidate plots of f(x), labelled (A) to (D).",
+      "source_page": 4,
+      "file_path": "/diagrams/ec/2025/2025_ec_q05.png",
+      "file_type": "image/png"
+    },
+    "source_page": 4,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "This is the graph of $+|x|/x$; the leading minus sign has been ignored.",
+      "C": "These are spikes at $x=\\pm1$, but the function is constant on each side.",
+      "D": "This resembles $-1/x$-type curves whose magnitude changes with x, while $|f(x)|$ is always 1."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 6,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Identify the option that has the most appropriate sequence such that a coherent paragraph is formed:\nP. Over time, such adaptations lead to significant evolutionary changes with the potential to shape the development of new species.\nQ. In natural world, organisms constantly adapt to their environments in response to challenges and opportunities.\nR. This process of adaptation is driven by the principle of natural selection, where favorable traits increase an organism's chances of survival and reproduction.\nS. As environments change, organisms that can adapt their behavior, structure and physiology to such changes are more likely to survive.",
+    "options": {
+      "A": "P → Q → R → S",
+      "B": "Q → S → R → P",
+      "C": "R → S → Q → P",
+      "D": "S → P → R → Q"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Verbal Aptitude - Sentence Ordering",
+    "explanation": "1. Q introduces the idea that organisms adapt: it is the opener.\n2. S develops it: those able to adapt are more likely to survive.\n3. R says \"this process of adaptation is driven by natural selection\".\n4. P closes with the long-term result: \"over time, such adaptations lead to\" new species.\n\n**Option B - Q → S → R → P.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 5,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "P cannot open the paragraph because \"such adaptations\" has nothing to refer to.",
+      "C": "R begins with \"This process\", which needs adaptation to have been mentioned before.",
+      "D": "S followed by P then R then Q places the general introduction last."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 7,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "A stick of length one meter is broken at two locations at distances of $b_1$ and $b_2$ from the origin (0), as shown in the figure. Note that $0<b_1<b_2<1$. Which one of the following is NOT a necessary condition for forming a triangle using the three pieces?\nNote: All lengths are in meter. The figure shown is representative.",
+    "options": {
+      "A": "$b_1<0.5$",
+      "B": "$b_2>0.5$",
+      "C": "$b_2<b_1+0.5$",
+      "D": "$b_1+b_2<1$"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Quantitative Aptitude - Geometry",
+    "explanation": "1. $b_1<0.5$.\n2. $1-b_2<0.5\\Rightarrow b_2>0.5$.\n3. $b_2-b_1<0.5\\Rightarrow b_2<b_1+0.5$.\n4. $b_1+b_2<1$ is not implied: $b_1=0.3$, $b_2=0.75$ forms a triangle (0.3, 0.45, 0.25) yet $b_1+b_2=1.05$.\n\n**Option D.**",
+    "difficulty": "Medium",
+    "diagram": {
+      "description": "A unit stick from 0 to 1 with break points b1 and b2.",
+      "source_page": 6,
+      "file_path": "/diagrams/ec/2025/2025_ec_q07.png",
+      "file_type": "image/png"
+    },
+    "source_page": 6,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "It is necessary, since the first piece must be shorter than half the stick.",
+      "B": "It is necessary, since the last piece $1-b_2$ must be shorter than 0.5.",
+      "C": "It is necessary, since the middle piece $b_2-b_1$ must be shorter than 0.5."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 8,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Eight students (P, Q, R, S, T, U, V, and W) are playing musical chairs. The figure indicates their order of position at the start of the game. They play the game by moving forward in a circle in the clockwise direction.\nAfter the 1st round, 4th student behind P leaves the game. After 2nd round, 5th student behind Q leaves the game. After 3rd round, 3rd student behind V leaves the game. After 4th round, 4th student behind U leaves the game. Who all are left in the game after the 4th round?\nNote: The figure shown is representative.",
+    "options": {
+      "A": "P; T; Q; S",
+      "B": "V; P; T; Q",
+      "C": "W; R; Q; V",
+      "D": "Q; T; V; W"
+    },
+    "correct_answer": [
+      "MTA"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Analytical Aptitude - Circular Arrangement",
+    "explanation": "1. 4th behind P (W, U, V, S): **S** leaves.\n2. 5th behind Q (T, R, P, W, U): **U** leaves.\n3. 3rd behind V (Q, T, R): **R** leaves.\n4. Round 4 counts from U, who is no longer in the game, so the instruction cannot be carried out.\n5. The official key therefore awards marks to all. If one counted from U's old seat (between V and W), the 4th behind would be P, leaving T, Q, V, W.\n\n**Marks to all (official key).** The nearest intended answer is Q, T, V, W.",
+    "difficulty": "Medium",
+    "diagram": {
+      "description": "Eight players around a circle: P, R, T, Q, S, V, U, W in clockwise order.",
+      "source_page": 7,
+      "file_path": "/diagrams/ec/2025/2025_ec_q08.png",
+      "file_type": "image/png"
+    },
+    "source_page": 7,
+    "verification": "needs_review",
+    "why_others_are_wrong": {
+      "A": "It contains S, who is removed in the very first round.",
+      "B": "It keeps P and drops W; this does not follow from the stated rules.",
+      "C": "It contains R, who is removed in the third round. A player already eliminated cannot appear in the list of those remaining.",
+      "D": "Q, T, V, W is obtained only by assuming U's empty seat for round 4, so the key does not credit it alone."
+    },
+    "review_note": "Official key is MTA (marks to all). After round 2 the player U has already left, so \"4th student behind U\" in round 4 is undefined and no option follows."
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 9,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "The table lists the top 5 nations according to the number of gold medals won in a tournament; also included are the number of silver and the bronze medals won by them. Based only on the data provided in the table, which one of the following statements is INCORRECT?\nNation: Gold, Silver, Bronze\nUSA: 40, 44, 41\nCanada: 39, 27, 24\nJapan: 20, 12, 13\nAustralia: 17, 19, 16\nFrance: 16, 26, 22",
+    "options": {
+      "A": "France will occupy the third place if the list were made on the basis of the total number of medals won.",
+      "B": "The order of the top two nations will not change even if the list is made on the basis of the total number of medals won.",
+      "C": "USA and Canada together have less than 50% of the medals awarded to the nations in the above table.",
+      "D": "Canada has won twice as many total medals as Japan."
+    },
+    "correct_answer": [
+      "C"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Data Interpretation - Tables",
+    "explanation": "1. Totals: USA 125, Canada 90, Japan 45, Australia 52, France 64.\n2. Sum of all five $=376$.\n3. USA + Canada $=215$, which is $57\\%$ of 376, not less than 50%.\n\n**Option C.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 8,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "The statement is true: France has 64, third after USA (125) and Canada (90).",
+      "B": "The statement is true: USA and Canada remain first and second by total.",
+      "D": "The statement is true: Canada's 90 is exactly twice Japan's 45."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 10,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "An organization allows its employees to work independently on consultancy projects but charges an overhead on the consulting fee. The overhead is 20% of the consulting fee, if the fee is up to ₹ 5,00,000. For higher fees, the overhead is ₹ 1,00,000 plus 10% of the amount by which the fee exceeds ₹ 5,00,000. The government charges a Goods and Services Tax of 18% on the total amount (the consulting fee plus the overhead). An employee of the organization charges this entire amount, i.e., the consulting fee, overhead, and tax, to the client. If the client cannot pay more than ₹ 10,00,000, what is the maximum consulting fee that the employee can charge?",
+    "options": {
+      "A": "₹ 7,01,438",
+      "B": "₹ 7,24,961",
+      "C": "₹ 7,51,232",
+      "D": "₹ 7,75,784"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Quantitative Aptitude - Percentages",
+    "explanation": "1. Fee $F>5{,}00{,}000$: overhead $=1{,}00{,}000+0.1(F-5{,}00{,}000)=50{,}000+0.1F$.\n2. $1.18(1.1F+50{,}000)=10{,}00{,}000$.\n3. $1.1F+50{,}000=8{,}47{,}457.6$.\n4. $F=7{,}24{,}961$.\n\n**Option B - ₹ 7,24,961.**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 9,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "₹7,01,438 gives a bill of about ₹9,69,000, below the maximum allowed.",
+      "C": "₹7,51,232 gives a bill above ₹10,34,000, exceeding the limit.",
+      "D": "₹7,75,784 pushes the bill well above ₹10,00,000. So it overshoots the amount allowed by the question."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 11,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Consider the matrix $A$ below:\n$$A=\\begin{bmatrix}2&3&4&5\\\\0&6&7&8\\\\0&0&\\alpha&\\beta\\\\0&0&0&\\gamma\\end{bmatrix}$$\nFor which of the following combinations of $\\alpha,\\beta$, and $\\gamma$, is the rank of $A$ at least three?\n(i) $\\alpha=0$ and $\\beta=\\gamma\\neq0$.\n(ii) $\\alpha=\\beta=\\gamma=0$.\n(iii) $\\beta=\\gamma=0$ and $\\alpha\\neq0$.\n(iv) $\\alpha=\\beta=\\gamma\\neq0$.",
+    "options": {
+      "A": "Only (i), (iii), and (iv)",
+      "B": "Only (iv)",
+      "C": "Only (ii)",
+      "D": "Only (i) and (iii)"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Linear Algebra",
+    "explanation": "1. (i) Rows 3 and 4 are both $(0,0,0,\\beta)$ with $\\beta\\ne0$: one new direction, rank 3.\n2. (ii) Rows 3 and 4 are zero: rank 2.\n3. (iii) Row 3 is $(0,0,\\alpha,0)$, row 4 zero: rank 3.\n4. (iv) All diagonal entries non-zero: rank 4.\n\n**Option A - (i), (iii) and (iv).**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 10,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "Case (iv) works, but so do (i) and (iii). So an option naming only case (iv) leaves out other valid cases.",
+      "C": "Case (ii) gives only rank 2, so it is the one that fails.",
+      "D": "It leaves out (iv), where the rank is 4, which is also at least three."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 12,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Consider the following series:\n(i) $\\sum_{n=1}^{\\infty}\\frac{1}{\\sqrt{n}}$\n(ii) $\\sum_{n=1}^{\\infty}\\frac{1}{n(n+1)}$\n(iii) $\\sum_{n=1}^{\\infty}\\frac{1}{n!}$\nChoose the correct option.",
+    "options": {
+      "A": "Only (ii) converges",
+      "B": "Only (ii) and (iii) converge",
+      "C": "Only (iii) converges",
+      "D": "All three converge"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Complex Analysis",
+    "explanation": "1. (i) p-series with $p=1/2$: diverges.\n2. (ii) $\\frac{1}{n(n+1)}=\\frac1n-\\frac1{n+1}$: telescopes to 1.\n3. (iii) $\\sum 1/n!=e-1$: converges.\n\n**Option B.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 11,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "Series (iii) also converges, to $e-1$. So an option that leaves series (iii) out is incomplete.",
+      "C": "Series (ii) converges too, since it telescopes. Any option that excludes series (ii) is therefore wrong.",
+      "D": "Series (i) diverges because its terms decay more slowly than $1/n$."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 13,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "A pot contains two red balls and two blue balls. Two balls are drawn from this pot randomly without replacement.\nWhat is the probability that the two balls drawn have different colours?",
+    "options": {
+      "A": "2/3",
+      "B": "1/3",
+      "C": "1/2",
+      "D": "1"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Probability and Statistics",
+    "explanation": "1. Whatever the first colour, 3 balls remain.\n2. Of those, 2 are of the other colour.\n3. So the probability is $2/3$.\n4. Check by counting: $\\binom21\\binom21/\\binom42=4/6=2/3$.\n\n**Option A - 2/3.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 12,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "1/3 is the probability that the two balls have the **same** colour.",
+      "C": "1/2 would be right only when drawing with replacement.",
+      "D": "Probability 1 is impossible because both balls can be red or both blue."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 14,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Consider a frequency-modulated (FM) signal\n$$f(t)=A_c\\cos(2\\pi f_ct+3\\sin(2\\pi f_1t)+4\\sin(6\\pi f_1t)),$$\nwhere $A_c$ and $f_c$ are, respectively, the amplitude and frequency (in Hz) of the carrier waveform. The frequency $f_1$ is in Hz, and assume that $f_c>100f_1$.\nThe peak frequency deviation of the FM signal in Hz is _______.",
+    "options": {
+      "A": "$15f_1$",
+      "B": "$12f_1$",
+      "C": "$4f_1$",
+      "D": "$2f_1$"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Communications",
+    "topic": "Analog Communications",
+    "explanation": "1. $\\Delta f(t)=\\frac{1}{2\\pi}\\frac{d}{dt}[3\\sin2\\pi f_1t+4\\sin6\\pi f_1t]$.\n2. $\\Delta f(t)=3f_1\\cos2\\pi f_1t+12f_1\\cos6\\pi f_1t$.\n3. Both cosines equal 1 at $t=0$, so the peak is $3f_1+12f_1=15f_1$.\n\n**Option A - $15f_1$.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 13,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "$12f_1$ is the contribution of the $3f_1$ tone alone and ignores the first tone.",
+      "C": "4 is a phase amplitude in radians; it must be multiplied by the tone frequency $3f_1$.",
+      "D": "$2f_1$ does not arise from either term of the derivative."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 15,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Consider an additive white Gaussian noise (AWGN) channel with bandwidth $W$ and noise power spectral density $\\frac{N_0}{2}$. Let $P_{av}$ denote the average transmit power constraint.\nWhich one of the following plots illustrates the dependence of the channel capacity $C$ on the bandwidth $W$ (keeping $P_{av}$ and $N_0$ fixed)?",
+    "options": {
+      "A": "Plot (A) in the figure",
+      "B": "Plot (B) in the figure",
+      "C": "Plot (C) in the figure",
+      "D": "Plot (D) in the figure"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Communications",
+    "topic": "Information Theory",
+    "explanation": "1. At $W\\to0$, $C\\to0$.\n2. $C$ increases monotonically with $W$.\n3. As $W\\to\\infty$, $\\ln(1+x)\\approx x$, so $C\\to\\frac{P_{av}}{N_0\\ln2}\\approx1.44\\,P_{av}/N_0$.\n4. The curve therefore rises and saturates.\n\n**Option A.**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 14,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "A straight line ignores that the noise power $N_0W$ also grows with bandwidth.",
+      "C": "An accelerating curve would mean unbounded capacity growth, which is impossible with finite power.",
+      "D": "Capacity never decreases when bandwidth is added; the extra band can always be left unused."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 16,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "The Nyquist plot of a system is given in the figure below. Let $\\omega_P, \\omega_Q, \\omega_R$, and $\\omega_S$ be the positive frequencies at the points P, Q, R, and S, respectively.\nWhich one of the following statements is TRUE?",
+    "options": {
+      "A": "$\\omega_S$ is the gain crossover frequency and $\\omega_P$ is the phase crossover frequency",
+      "B": "$\\omega_Q$ is the gain crossover frequency and $\\omega_R$ is the phase crossover frequency",
+      "C": "$\\omega_Q$ is the gain crossover frequency and $\\omega_S$ is the phase crossover frequency",
+      "D": "$\\omega_S$ is the gain crossover frequency and $\\omega_Q$ is the phase crossover frequency"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "Control Systems",
+    "topic": "Frequency Response, Bode and Nyquist Plots",
+    "explanation": "1. The unit circle is drawn dash-dotted; point **S** lies on it.\n2. Point **Q** lies on the negative real axis.\n3. So $\\omega_S$ is the gain crossover and $\\omega_Q$ the phase crossover.\n\n**Option D.**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 15,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "P is at an angle of $135^\\circ$, not on the negative real axis, so it is not a phase crossover.",
+      "B": "Q has magnitude well below 1 and R is at $-135^\\circ$; both assignments are wrong.",
+      "C": "The two definitions have been swapped: Q is on the axis, S on the unit circle."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 17,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Consider the discrete-time system below with input $x[n]$ and output $y[n]$. In the figure, $h_1[n]$ and $h_2[n]$ denote the impulse responses of LTI Subsystems 1 and 2, respectively. Also, $\\delta[n]$ is the unit impulse, and $b>0$.\nAssuming $h_2[n]\\neq\\delta[n]$, the overall system (denoted by the dashed box) is _______.",
+    "options": {
+      "A": "linear and time invariant",
+      "B": "linear and time variant",
+      "C": "nonlinear and time invariant",
+      "D": "nonlinear and time variant"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "Networks, Signals and Systems",
+    "topic": "LTI Systems",
+    "explanation": "1. $y=h_2*(h_1*x+b\\delta)-b\\delta$.\n2. $y=h_2*h_1*x+b(h_2-\\delta)$.\n3. With $x=0$, $y=b(h_2[n]-\\delta[n])\\ne0$: nonlinear.\n4. Delaying $x$ does not delay the term $b(h_2-\\delta)$: time variant.\n\n**Option D.**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 16,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "It would require $h_2=\\delta$, which the question excludes.",
+      "B": "The non-zero response to zero input already violates linearity.",
+      "C": "The extra term is anchored at fixed instants, so shifting the input does not shift the output."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 18,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Consider a continuous-time, real-valued signal $f(t)$ whose Fourier transform $F(\\omega)=\\int_{-\\infty}^{\\infty}f(t)\\exp(-j\\omega t)\\,dt$ exists.\nWhich one of the following statements is always TRUE?",
+    "options": {
+      "A": "$|F(\\omega)|\\le\\int_{-\\infty}^{\\infty}|f(t)|\\,dt$",
+      "B": "$|F(\\omega)|>\\int_{-\\infty}^{\\infty}|f(t)|\\,dt$",
+      "C": "$|F(\\omega)|\\le\\int_{-\\infty}^{\\infty}f(t)\\,dt$",
+      "D": "$|F(\\omega)|\\ge\\int_{-\\infty}^{\\infty}f(t)\\,dt$"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Networks, Signals and Systems",
+    "topic": "Continuous-time Signals",
+    "explanation": "1. $|F(\\omega)|=\\left|\\int f(t)e^{-j\\omega t}dt\\right|$.\n2. $\\le\\int|f(t)|\\,|e^{-j\\omega t}|\\,dt$.\n3. Since $|e^{-j\\omega t}|=1$, $|F(\\omega)|\\le\\int|f(t)|dt$.\n\n**Option A.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 17,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "It reverses the inequality; for a positive pulse $F(0)$ equals the integral, never exceeds it.",
+      "C": "For a signal with negative area the right side is negative, while $|F|$ cannot be.",
+      "D": "$F(\\omega)\\to0$ at high frequencies, so it can be smaller than the area of $f$."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 19,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Consider a part of an electrical network as shown below. Some node voltages, and the current flowing through the 3Ω resistor are as indicated.\nThe voltage (in Volts) at node $X$ is ______.",
+    "options": {
+      "A": "20/3",
+      "B": "32/3",
+      "C": "22/3",
+      "D": "2/3"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Networks, Signals and Systems",
+    "topic": "Circuit Analysis",
+    "explanation": "1. Junction voltage $=9-1\\times3=6$ V.\n2. Node X connects only the 2 Ω and 1 Ω resistors, so they carry the same current: $(8-6)/3=2/3$ A.\n3. $V_X=8-2\\times\\frac23=\\frac{20}{3}$ V.\n4. The network to the right does not matter once the junction voltage is known.\n\n**Option A - 20/3 V.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 18,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "32/3 V exceeds both source voltages, impossible for a node on a passive path between 8 V and 6 V.",
+      "C": "22/3 V would need the current in the 2 Ω resistor to be 1/3 A and in the 1 Ω to be 4/3 A, violating KCL.",
+      "D": "2/3 is the branch current in amperes, not the node voltage."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 20,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Let $i_C, i_L$, and $i_R$ be the currents flowing through the capacitor, inductor, and resistor, respectively, in the circuit given below. The AC admittances are given in Siemens (S).\nWhich one of the following is TRUE?",
+    "options": {
+      "A": "$i_C=0.25\\angle180^\\circ$ A, $i_L=0.1\\angle0^\\circ$ A, $i_R=0.2\\angle90^\\circ$ A",
+      "B": "$i_C=4\\angle180^\\circ$ A, $i_L=10\\angle0^\\circ$ A, $i_R=5\\angle90^\\circ$ A",
+      "C": "$i_C=0.25\\angle270^\\circ$ A, $i_L=0.1\\angle90^\\circ$ A, $i_R=0.2\\angle90^\\circ$ A",
+      "D": "$i_C=4\\angle90^\\circ$ A, $i_L=10\\angle270^\\circ$ A, $i_R=5\\angle0^\\circ$ A"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Networks, Signals and Systems",
+    "topic": "Circuit Analysis",
+    "explanation": "1. $i_C=0.25\\angle90^\\circ\\times1\\angle90^\\circ=0.25\\angle180^\\circ$ A.\n2. $i_L=0.1\\angle-90^\\circ\\times1\\angle90^\\circ=0.1\\angle0^\\circ$ A.\n3. $i_R=0.2\\times1\\angle90^\\circ=0.2\\angle90^\\circ$ A.\n\n**Option A.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 19,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "It divides by the admittance, treating the values as impedances.",
+      "C": "The capacitor and inductor phases are wrong: $90+90=180$ and $-90+90=0$.",
+      "D": "Magnitudes are inverted and the source phase has been left out."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 21,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "A simplified small-signal equivalent circuit of a BJT-based amplifier is given below.\nThe small-signal voltage gain $v_o/v_s$ (in V/V) is ___________.",
+    "options": {
+      "A": "$\\dfrac{-\\beta R_L}{R_S+r_\\pi}$",
+      "B": "$\\dfrac{+\\beta R_L}{R_S}$",
+      "C": "$\\dfrac{-\\beta R_L}{R_S}$",
+      "D": "$\\dfrac{+\\beta R_L}{R_S+r_\\pi}$"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Analog Circuits",
+    "topic": "BJT and MOSFET Amplifiers",
+    "explanation": "1. Input loop: $i_b=\\dfrac{v_s}{R_S+r_\\pi}$.\n2. Output node: the current $\\beta i_b$ flows from the node to ground through the source, so $v_o=-\\beta i_bR_L$.\n3. $\\dfrac{v_o}{v_s}=\\dfrac{-\\beta R_L}{R_S+r_\\pi}$.\n\n**Option A.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 20,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "The sign is positive and $r_\\pi$ is missing from the input loop.",
+      "C": "The sign is right but $r_\\pi$, in series with $R_S$, has been omitted.",
+      "D": "The denominator is right but a common-emitter stage inverts."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 22,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "The ideal BJT in the circuit given below is biased in the active region with a $\\beta$ of 100.\nIf $I_B$ is 10 μA, then $V_{CE}$ (in Volts, rounded off to two decimal places) is _______ .",
+    "options": {
+      "A": "4.95",
+      "B": "3.03",
+      "C": "1.92",
+      "D": "3.73"
+    },
+    "correct_answer": [
+      "C"
+    ],
+    "subject": "Analog Circuits",
+    "topic": "BJT and MOSFET Amplifiers",
+    "explanation": "1. $I_C=1$ mA and $I_E=1.01$ mA.\n2. $V_C=10-5\\text{k}\\times1.01\\text{ mA}=4.95$ V.\n3. $V_E=3\\text{k}\\times1.01\\text{ mA}=3.03$ V.\n4. $V_{CE}=4.95-3.03=1.92$ V.\n\n**Option C - 1.92 V.**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 21,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "4.95 V is the collector voltage with respect to ground, not $V_{CE}$.",
+      "B": "3.03 V is the emitter voltage, not the collector-emitter voltage.",
+      "D": "3.73 V would correspond to an emitter near 0.7 V plus $V_{CE}$; it does not follow from the node equations."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 23,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "A 3-input majority logic gate has inputs $X, Y$, and $Z$. The output $F$ of the gate is logic '1' if two or more of the inputs are logic '1'. The output $F$ is logic '0' if two or more of the inputs are logic '0'.\nWhich one of the following options is a Boolean expression of the output $F$?",
+    "options": {
+      "A": "$XY+YZ+ZX$",
+      "B": "$X\\oplus Y\\oplus Z$",
+      "C": "$X+Y+Z$",
+      "D": "$XYZ$"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Digital Circuits",
+    "topic": "Combinational Circuits",
+    "explanation": "1. Minterms with two or more ones: 3, 5, 6, 7.\n2. A K-map groups them into three pairs: $XY$, $YZ$, $ZX$.\n3. $F=XY+YZ+ZX$.\n\n**Option A.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 22,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "XOR is 1 for an odd number of ones, so it outputs 1 for a single high input.",
+      "C": "OR outputs 1 when only one input is high, which is not a majority.",
+      "D": "AND requires all three inputs and misses the two-of-three cases."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 24,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "A full adder and an XOR gate are used to design a digital circuit with inputs $X, Y$, and $Z$, and output $F$, as shown below. The input $Z$ is connected to the carry-in input of the full adder.\nIf the input $Z$ is set to logic '1', then the circuit functions as ________ with $X$ and $Y$ as inputs.",
+    "options": {
+      "A": "an adder",
+      "B": "a subtractor",
+      "C": "a multiplier",
+      "D": "a binary to Gray code converter"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "Digital Circuits",
+    "topic": "Combinational Circuits",
+    "explanation": "1. $Z=1$: XOR output $=\\overline{Y}$.\n2. Adder computes $X+\\overline{Y}+1$.\n3. $\\overline{Y}+1$ is the two's complement of $Y$, so the result is $X-Y$.\n\n**Option B - a subtractor.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 23,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "It acts as an adder only when $Z=0$. For the other value of Z the circuit does not add, so this description is incomplete.",
+      "C": "One full adder with an XOR gate cannot form products of the inputs in general.",
+      "D": "A binary-to-Gray converter uses XOR of adjacent bits and no carry-in."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 25,
+    "section": "EC",
+    "type": "MSQ",
+    "marks": 1,
+    "question": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, defined as\n$$f(x)=2x^3-3x^2-12x+1.$$\nWhich of the following statements is/are correct?\n(Here, $\\mathbb{R}$ is the set of real numbers.)",
+    "options": {
+      "A": "$f$ has no global maximizer",
+      "B": "$f$ has no global minimizer",
+      "C": "$x=-1$ is a local minimizer of $f$",
+      "D": "$x=2$ is a local maximizer of $f$"
+    },
+    "correct_answer": [
+      "A",
+      "B"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Calculus",
+    "explanation": "1. $f\\to\\pm\\infty$ as $x\\to\\pm\\infty$: no global maximum or minimum.\n2. $f'(x)=6(x-2)(x+1)$.\n3. $f''(x)=12x-6$: $f''(-1)<0$ (local max), $f''(2)>0$ (local min).\n\n**Options A and B.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 24,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "C": "$f''(-1)=-18<0$, so $x=-1$ is a local **maximiser**.",
+      "D": "$f''(2)=18>0$, so $x=2$ is a local **minimiser**. A positive second derivative means the curve is concave upward there, not a maximum."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 26,
+    "section": "EC",
+    "type": "MSQ",
+    "marks": 1,
+    "question": "Consider the unity-negative-feedback system shown in Figure (i) below, where gain $K\\ge0$. The root locus of this system is shown in Figure (ii) below.\nFor what value(s) of $K$ will the system in Figure (i) have a pole at $-1+j1$?",
+    "options": {
+      "A": "$K=5$",
+      "B": "$K=1/5$",
+      "C": "For no positive value of $K$",
+      "D": "For all positive values of $K$"
+    },
+    "correct_answer": [
+      "C"
+    ],
+    "subject": "Control Systems",
+    "topic": "Routh-Hurwitz Stability and Root Locus",
+    "explanation": "1. $G(s)=\\dfrac{(s+3)(s+4)}{(s+1)(s+2)}$.\n2. At $s=-1+j$: $\\dfrac{(2+j)(3+j)}{(j)(1+j)}=\\dfrac{5+5j}{-1+j}=-5j$.\n3. Angle $=-90^\\circ\\ne180^\\circ$, so the point is not on the locus.\n\n**Option C.**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 25,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "With $K=5$, $1+KG=1-25j\\ne0$, so there is no pole there.",
+      "B": "$|G|=5$ makes $K=1/5$ satisfy the magnitude condition only; the angle condition fails.",
+      "D": "A given point can be a root for at most one value of $K$."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 27,
+    "section": "EC",
+    "type": "MSQ",
+    "marks": 1,
+    "question": "Let $x[n]$ be a discrete-time signal whose $z$-transform is $X(z)$.\nWhich of the following statements is/are TRUE?",
+    "options": {
+      "A": "The discrete-time Fourier transform (DTFT) of $x[n]$ always exists",
+      "B": "The region of convergence (RoC) of $X(z)$ contains neither poles nor zeros",
+      "C": "The discrete-time Fourier transform (DTFT) exists if the region of convergence (RoC) contains the unit circle",
+      "D": "If $x[n]=\\alpha\\delta[n]$, where $\\delta[n]$ is the unit impulse and $\\alpha$ is a scalar, then the region of convergence (RoC) is the entire $z$-plane"
+    },
+    "correct_answer": [
+      "C",
+      "D"
+    ],
+    "subject": "Networks, Signals and Systems",
+    "topic": "Discrete-time Signals",
+    "explanation": "1. Signals like $2^nu[n]$ have no DTFT.\n2. Zeros may lie inside the RoC.\n3. If the unit circle is in the RoC, the sum converges absolutely there.\n4. $\\alpha\\delta[n]$ has $X(z)=\\alpha$, finite for every $z$.\n\n**Options C and D.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 26,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "$x[n]=2^nu[n]$ is a counterexample: its RoC $|z|>2$ excludes the unit circle.",
+      "B": "The RoC excludes poles, but $X(z)$ may well be zero at points inside it."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 28,
+    "section": "EC",
+    "type": "MSQ",
+    "marks": 1,
+    "question": "Consider a message signal $m(t)$ which is bandlimited to $[-W,W]$, where $W$ is in Hz. Consider the following two modulation schemes for the message signal:\n• Double sideband-suppressed carrier (DSB-SC): $f_{DSB}(t)=A_c\\,m(t)\\cos(2\\pi f_ct)$\n• Amplitude modulation (AM): $f_{AM}(t)=A_c(1+\\mu\\,m(t))\\cos(2\\pi f_ct)$\nHere, $A_c$ and $f_c$ are the amplitude and frequency (in Hz) of the carrier, respectively. In the case of AM, $\\mu$ denotes the modulation index.\nConsider the following statements:\n(i) An envelope detector can be used for demodulation in the DSB-SC scheme if $m(t)>0$ for all $t$.\n(ii) An envelope detector can be used for demodulation in the AM scheme only if $m(t)>0$ for all $t$.\nWhich of the following options is/are correct?",
+    "options": {
+      "A": "(i) is TRUE",
+      "B": "(i) is FALSE",
+      "C": "(ii) is TRUE",
+      "D": "(ii) is FALSE"
+    },
+    "correct_answer": [
+      "A",
+      "D"
+    ],
+    "subject": "Communications",
+    "topic": "Analog Communications",
+    "explanation": "1. DSB-SC envelope is $A_c|m(t)|=A_cm(t)$ when $m>0$: (i) true.\n2. AM works when $1+\\mu m(t)\\ge0$, which allows negative $m$: (ii) false.\n\n**Options A and D.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 27,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "Statement (i) holds; calling it false ignores that the envelope is $A_cm(t)$.",
+      "C": "Positivity of $m$ is not necessary for AM; $\\mu|m|\\le1$ is enough."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 29,
+    "section": "EC",
+    "type": "MSQ",
+    "marks": 1,
+    "question": "Which of the following statements is/are TRUE with respect to an ideal opamp?",
+    "options": {
+      "A": "It has an infinite input resistance",
+      "B": "It has an infinite output resistance",
+      "C": "It has an infinite open-loop differential gain",
+      "D": "It has an infinite open-loop common-mode gain"
+    },
+    "correct_answer": [
+      "A",
+      "C"
+    ],
+    "subject": "Analog Circuits",
+    "topic": "Op-amp Circuits",
+    "explanation": "1. No input current flows, so input resistance is infinite (A true).\n2. It drives any load, so output resistance is zero (B false).\n3. Differential gain is infinite, giving a virtual short under negative feedback (C true).\n4. It rejects common-mode signals, so common-mode gain is zero (D false).\n\n**Options A and C.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 28,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "Its output resistance is zero, so that the output voltage is independent of the load.",
+      "D": "The ideal common-mode gain is zero, which makes the CMRR infinite."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 30,
+    "section": "EC",
+    "type": "MSQ",
+    "marks": 1,
+    "question": "Which of the following statements is/are TRUE with respect to ideal MOSFET-based DC-coupled single-stage amplifiers having finite load resistors?",
+    "options": {
+      "A": "The common-gate amplifier has an infinite input resistance",
+      "B": "The common-source amplifier has an infinite input resistance",
+      "C": "The input and output voltages of the common-source amplifier are in phase",
+      "D": "The input and output voltages of the common-drain amplifier are in phase"
+    },
+    "correct_answer": [
+      "B",
+      "D"
+    ],
+    "subject": "Analog Circuits",
+    "topic": "BJT and MOSFET Amplifiers",
+    "explanation": "1. The gate draws no DC or low-frequency current: CS and CD inputs are infinite.\n2. The CG input is the source terminal, which carries the drain current: resistance is low.\n3. CS inverts; the source follower does not.\n\n**Options B and D.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 28,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "The common-gate input is the source, with a small resistance of the order of $1/g_m$.",
+      "C": "A rise in gate voltage raises drain current and lowers the drain voltage: 180° out of phase."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 31,
+    "section": "EC",
+    "type": "MSQ",
+    "marks": 1,
+    "question": "Which of the following can be used as an n-type dopant for silicon?\nSelect the correct option(s).",
+    "options": {
+      "A": "Arsenic",
+      "B": "Boron",
+      "C": "Gallium",
+      "D": "Phosphorous"
+    },
+    "correct_answer": [
+      "A",
+      "D"
+    ],
+    "subject": "Electronic Devices",
+    "topic": "Energy Bands and Semiconductors",
+    "explanation": "1. Arsenic and phosphorus are pentavalent (group V): donors.\n2. Boron and gallium are trivalent (group III): acceptors.\n\nThe donated fifth electron is loosely bound and reaches the conduction band.\n\n**Options A and D.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 29,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "Boron has three valence electrons and is the usual p-type dopant.",
+      "C": "Gallium is trivalent, so it accepts an electron and gives p-type silicon."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 32,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 1,
+    "question": "The function $y(t)$ satisfies\n$$t^2y''(t)-2ty'(t)+2y(t)=0,$$\nwhere $y'(t)$ and $y''(t)$ denote the first and second derivatives of $y(t)$, respectively.\nGiven $y'(0)=1$ and $y'(1)=-1$, the maximum value of $y(t)$ over $[0,1]$ is _____ (rounded off to two decimal places).",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Engineering Mathematics",
+    "topic": "Differential Equations",
+    "explanation": "1. $r(r-1)-2r+2=0\\Rightarrow r^2-3r+2=0\\Rightarrow r=1,2$.\n2. $y=at+bt^2$.\n3. $y'(0)=a=1$; $y'(1)=1+2b=-1\\Rightarrow b=-1$.\n4. $y=t-t^2$ peaks at $t=0.5$ with value $0.25$.\n\n**0.25.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 29,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 0.25,
+    "accepted_max": 0.25
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 33,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 1,
+    "question": "The generator matrix of a (6,3) binary linear block code is given by\n$$G=\\begin{bmatrix}1&0&0&1&0&1\\\\0&1&0&0&1&1\\\\0&0&1&1&1&0\\end{bmatrix}.$$\nThe minimum Hamming distance $d_{min}$ between codewords equals _____ (answer in integer).",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Communications",
+    "topic": "Digital Communications",
+    "explanation": "1. Rows: 100101, 010011, 001110, each of weight 3.\n2. Pairwise sums: 110110, 101011, 011101, each of weight 4.\n3. Sum of all three: 111000, weight 3.\n4. Minimum weight is 3.\n\n**$d_{min}=3$.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 29,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 3.0,
+    "accepted_max": 3.0
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 34,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 1,
+    "question": "All the components in the bandpass filter given below are ideal. The lower −3 dB frequency of the filter is 1 MHz.\nThe upper −3 dB frequency (in MHz, rounded off to the nearest integer) is __________.",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Analog Circuits",
+    "topic": "Op-amp Circuits",
+    "explanation": "1. $H(s)=-\\dfrac{20sRC}{(1+10sRC)(1+0.2sRC)}$.\n2. Pole frequencies: $\\omega_1=\\dfrac{1}{10RC}$ and $\\omega_2=\\dfrac{5}{RC}$, ratio 50.\n3. **Official method:** taking the −3 dB edges as the pole frequencies, $f_H=50\\times1=50$ MHz.\n4. **Exact method:** the half-power edges satisfy $\\omega_H-\\omega_L=\\omega_1+\\omega_2$ and $\\omega_H\\omega_L=\\omega_1\\omega_2$, giving $\\omega_L=0.0962/RC$, $\\omega_H=5.196/RC$, ratio 54.\n\n**Official key: 50 MHz** (the exact value is 54 MHz).",
+    "difficulty": "Medium",
+    "diagram": {
+      "description": "Inverting op-amp band-pass filter: series R and 10C at the input, 2R in parallel with 0.1C in feedback.",
+      "source_page": 30,
+      "file_path": "/diagrams/ec/2025/2025_ec_q34.png",
+      "file_type": "image/png"
+    },
+    "source_page": 30,
+    "verification": "needs_review",
+    "why_others_are_wrong": {},
+    "accepted_min": 50.0,
+    "accepted_max": 50.0,
+    "review_note": "The exact -3 dB edges give an upper frequency of 54 MHz when the lower edge is 1 MHz; the official key 50 uses the well-separated-pole approximation (ratio of the two pole frequencies)."
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 35,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 1,
+    "question": "A 4-bit weighted-resistor DAC with inputs $b_3$, $b_2$, $b_1$, and $b_0$ (MSB to LSB) is designed using an ideal opamp, as shown below. The switches are closed when the corresponding input bits are logic '1' and open otherwise.\nWhen the input $b_3b_2b_1b_0$ changes from 1110 to 1101, the magnitude of the change in the output voltage $V_O$ (in mV, rounded off to the nearest integer) is ________.",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Digital Circuits",
+    "topic": "Data Converters",
+    "explanation": "1. For 1110: $V_O=-2(1+0.5+0.25)=-3.5$ V.\n2. For 1101: $V_O=-2(1+0.5+0.125)=-3.25$ V.\n3. Change $=0.25$ V $=250$ mV.\n4. It equals one LSB step: $2/8=0.25$ V.\n\n**250 mV.**",
+    "difficulty": "Easy",
+    "diagram": {
+      "description": "Weighted-resistor DAC with VREF = 2 V, resistors R, 2R, 4R, 8R, switches b3 to b0 and feedback resistor R.",
+      "source_page": 30,
+      "file_path": "/diagrams/ec/2025/2025_ec_q35.png",
+      "file_type": "image/png"
+    },
+    "source_page": 30,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 250.0,
+    "accepted_max": 250.0
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 36,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Let $G(s)=\\frac{1}{10s^2}$ be the transfer function of a second-order system. A controller $M(s)$ is connected to the system $G(s)$ in the configuration shown below.\nConsider the following statements.\n(i) There exists no controller of the form $M(s)=\\frac{K_I}{s}$, where $K_I$ is a positive real number, such that the closed loop system is stable.\n(ii) There exists at least one controller of the form $M(s)=K_P+sK_D$, where $K_P$ and $K_D$ are positive real numbers, such that the closed loop system is stable.\nWhich one of the following options is correct?",
+    "options": {
+      "A": "(i) is TRUE and (ii) is FALSE",
+      "B": "(i) is FALSE and (ii) is TRUE",
+      "C": "Both (i) and (ii) are FALSE",
+      "D": "Both (i) and (ii) are TRUE"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "Control Systems",
+    "topic": "Compensators and PID Controllers",
+    "explanation": "1. With $K_I/s$: $10s^3+K_I=0$. The $s^2$ and $s$ terms are missing: unstable for every $K_I>0$.\n2. With $K_P+K_Ds$: $10s^2+K_Ds+K_P=0$. All coefficients positive: stable.\n3. Both statements are true.\n\n**Option D.**",
+    "difficulty": "Easy",
+    "diagram": {
+      "description": "Unity negative feedback loop with controller M(s) and plant G(s).",
+      "source_page": 31,
+      "file_path": "/diagrams/ec/2025/2025_ec_q36.png",
+      "file_type": "image/png"
+    },
+    "source_page": 31,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "(ii) is true because PD control adds the missing damping term.",
+      "B": "(i) is also true: integral control alone leaves two coefficients zero.",
+      "C": "Both statements hold, as the two characteristic equations show."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 37,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Consider the polynomial $p(s)=s^5+7s^4+3s^3-33s^2+2s-40$. Let $(L,I,R)$ be defined as follows.\n$L$ is the number of roots of $p(s)$ with negative real parts.\n$I$ is the number of roots of $p(s)$ that are purely imaginary.\n$R$ is the number of roots of $p(s)$ with positive real parts.\nWhich one of the following options is correct?",
+    "options": {
+      "A": "$L=2$, $I=2$, and $R=1$",
+      "B": "$L=3$, $I=2$, and $R=0$",
+      "C": "$L=1$, $I=2$, and $R=2$",
+      "D": "$L=0$, $I=4$, and $R=1$"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Control Systems",
+    "topic": "Routh-Hurwitz Stability and Root Locus",
+    "explanation": "1. $p(j)=j+7-3j+33+2j-40=0$, so $s^2+1$ is a factor.\n2. Division gives $s^3+7s^2+2s-40$.\n3. $s=2$ is a root: $(s-2)(s^2+9s+20)=(s-2)(s+4)(s+5)$.\n4. So $L=2$ $(-4,-5)$, $I=2$ $(\\pm j)$, $R=1$ $(2)$.\n\n**Option A.**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 32,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "$R=0$ is impossible: the constant term is negative and $s=2$ is a root.",
+      "C": "There is only one sign change in the cubic factor, hence one right-half-plane root.",
+      "D": "Only one pair of roots lies on the imaginary axis."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 38,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Consider a continuous-time finite-energy signal $f(t)$ whose Fourier transform vanishes outside the frequency interval $[-\\omega_c,\\omega_c]$, where $\\omega_c$ is in rad/sec.\nThe signal $f(t)$ is uniformly sampled to obtain $y(t)=f(t)\\,p(t)$. Here,\n$$p(t)=\\sum_{n=-\\infty}^{\\infty}\\delta(t-\\tau-nT_s),$$\nwith $\\delta(t)$ being the Dirac impulse, $T_s>0$, and $\\tau>0$. The sampled signal $y(t)$ is passed through an ideal lowpass filter $h(t)=\\omega_cT_s\\frac{\\sin(\\omega_ct)}{\\pi\\omega_ct}$ with cutoff frequency $\\omega_c$ and passband gain $T_s$.\nThe output of the filter is given by ________________.",
+    "options": {
+      "A": "$f(t)$ if $T_s<\\pi/\\omega_c$",
+      "B": "$f(t-\\tau)$ if $T_s<\\pi/\\omega_c$",
+      "C": "$f(t-\\tau)$ if $T_s<2\\pi/\\omega_c$",
+      "D": "$T_sf(t)$ if $T_s<2\\pi/\\omega_c$"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Networks, Signals and Systems",
+    "topic": "Continuous-time Signals",
+    "explanation": "1. $P(\\omega)=\\dfrac{2\\pi}{T_s}\\sum_k e^{-jk\\omega_s\\tau}\\delta(\\omega-k\\omega_s)$.\n2. The $k=0$ term has phase factor 1: baseband copy $F(\\omega)/T_s$, unshifted.\n3. Without overlap ($\\omega_s>2\\omega_c$), the filter of gain $T_s$ keeps only it.\n4. Output $=f(t)$ for $T_s<\\pi/\\omega_c$.\n\n**Option A.**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 33,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "The samples are values of $f$ at their true instants, so no delay appears.",
+      "C": "It has both a false delay and a sampling condition that permits aliasing.",
+      "D": "The filter gain $T_s$ cancels the $1/T_s$ from sampling, and $T_s<2\\pi/\\omega_c$ is too weak."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 39,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "In the circuit below, $M_1$ is an ideal AC voltmeter and $M_2$ is an ideal AC ammeter. The source voltage (in Volts) is $v_s(t)=100\\cos(200t)$.\nWhat should be the value of the variable capacitor $C$ such that the RMS readings on $M_1$ and $M_2$ are 25 V and 5 A, respectively?",
+    "options": {
+      "A": "25 μF",
+      "B": "4 μF",
+      "C": "0.25 μF",
+      "D": "Insufficient information to find $C$"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Networks, Signals and Systems",
+    "topic": "Circuit Analysis",
+    "explanation": "1. $|Z|=25/5=5$ Ω.\n2. $|Z|=\\sqrt{5^2+X^2}=5\\Rightarrow X=0$: resonance.\n3. $C=\\dfrac{1}{\\omega^2L}=\\dfrac{1}{40000}=25$ μF.\n\n**Option A - 25 μF.**",
+    "difficulty": "Easy",
+    "diagram": {
+      "description": "Source and LTI circuit feeding a voltmeter M1, ammeter M2 and a series 5 Ω, variable C, 1 H branch.",
+      "source_page": 34,
+      "file_path": "/diagrams/ec/2025/2025_ec_q39.png",
+      "file_type": "image/png"
+    },
+    "source_page": 34,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "4 μF gives $X_C=1250$ Ω and an impedance far above 5 Ω.",
+      "C": "0.25 μF gives $X_C=20$ kΩ, so the current would be tiny.",
+      "D": "The LTI block is irrelevant because both meters measure the series branch directly."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 40,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "The $Z$-parameter matrix of a two port network relates the port voltages and port currents as follows:\n$$\\begin{bmatrix}V_1\\\\V_2\\end{bmatrix}=Z\\begin{bmatrix}I_1\\\\I_2\\end{bmatrix}$$\nThe $Z$-parameter matrix (with each entry in Ohms) of the network shown below is __________.",
+    "options": {
+      "A": "$\\begin{bmatrix}10/3&2/3\\\\2/3&10/3\\end{bmatrix}$",
+      "B": "$\\begin{bmatrix}2/3&10/3\\\\10/3&2/3\\end{bmatrix}$",
+      "C": "$\\begin{bmatrix}10&2\\\\2&10\\end{bmatrix}$",
+      "D": "$\\begin{bmatrix}10/3&1/3\\\\1/3&10/3\\end{bmatrix}$"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Networks, Signals and Systems",
+    "topic": "Time and Frequency Domain Analysis of Linear Circuits",
+    "explanation": "1. With port 2 open: $z_{11}=2+\\big(2\\parallel(2+2)\\big)=2+\\tfrac43=\\tfrac{10}{3}$.\n2. Current divider: the share through the second shunt is $I_1\\cdot\\dfrac{2}{2+4}=I_1/3$.\n3. $V_2=2\\times I_1/3$, so $z_{21}=\\tfrac23$.\n4. Symmetry and reciprocity give $z_{22}=\\tfrac{10}{3}$, $z_{12}=\\tfrac23$.\n\n**Option A.**",
+    "difficulty": "Easy",
+    "diagram": {
+      "description": "Two-port ladder of 2 Ω series and shunt resistors.",
+      "source_page": 35,
+      "file_path": "/diagrams/ec/2025/2025_ec_q40.png",
+      "file_type": "image/png"
+    },
+    "source_page": 35,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "The diagonal and off-diagonal entries are interchanged.",
+      "C": "The parallel combinations have not been reduced; a transfer impedance of 2 Ω is too large.",
+      "D": "The transfer term is half the correct value: $V_2$ is across 2 Ω, not 1 Ω."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 41,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "A source transmits symbol $S$ that takes values uniformly at random from the set $\\{-2,0,2\\}$. The receiver obtains $Y=S+N$, where $N$ is a zero-mean Gaussian random variable independent of $S$. The receiver uses the maximum likelihood decoder to estimate the transmitted symbol $S$.\nSuppose the probability of symbol estimation error $P_e$ is expressed as follows:\n$$P_e=\\alpha\\,P(N>1),$$\nwhere $P(N>1)$ denotes the probability that $N$ exceeds 1.\nWhat is the value of $\\alpha$?",
+    "options": {
+      "A": "1/3",
+      "B": "1",
+      "C": "2/3",
+      "D": "4/3"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "Communications",
+    "topic": "Digital Communications",
+    "explanation": "1. $S=-2$ is wrong if $N>1$.\n2. $S=2$ is wrong if $N<-1$, same probability.\n3. $S=0$ is wrong if $|N|>1$: twice that probability.\n4. $P_e=\\dfrac{(1+1+2)}{3}P(N>1)=\\dfrac43P(N>1)$.\n\n**Option D - 4/3.**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 36,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "1/3 counts only one error event for one symbol. The other two symbols also contribute to the average error probability.",
+      "B": "$\\alpha=1$ would apply if every symbol had only one neighbour.",
+      "C": "2/3 ignores the errors of the two outer symbols. Each outer symbol can also be mistaken for the middle one."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 42,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Consider a real-valued random process\n$$f(t)=\\sum_{n=1}^{N}a_n\\,p(t-nT),$$\nwhere $T>0$ and $N$ is a positive integer. Here, $p(t)=1$ for $t\\in[0,0.5T]$ and 0 otherwise. The coefficients $a_n$ are pairwise independent, zero-mean unit-variance random variables.\nRead the following statements about the random process and choose the correct option.\n(i) The mean of the process $f(t)$ is independent of time $t$.\n(ii) The autocorrelation function $E[f(t)f(t+\\tau)]$ is independent of time $t$ for all $\\tau$.\n(Here, $E[\\cdot]$ is the expectation operation.)",
+    "options": {
+      "A": "(i) is TRUE and (ii) is FALSE",
+      "B": "Both (i) and (ii) are TRUE",
+      "C": "Both (i) and (ii) are FALSE",
+      "D": "(i) is FALSE and (ii) is TRUE"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Communications",
+    "topic": "Random Processes",
+    "explanation": "1. $E[f(t)]=\\sum E[a_n]p(t-nT)=0$ for all $t$: (i) true.\n2. $E[f(t)f(t+\\tau)]=\\sum_n p(t-nT)p(t+\\tau-nT)$.\n3. For $\\tau=0$ this is 1 inside a pulse and 0 in the gaps: depends on $t$, so (ii) false.\n\n**Option A.**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 37,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "The autocorrelation is not time independent, as $\\tau=0$ shows.",
+      "C": "The mean is identically zero, so (i) is true. A zero-mean coefficient makes the mean vanish at every instant.",
+      "D": "It has the two truth values exchanged. The mean is constant while the autocorrelation varies, not the reverse."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 43,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "The identical MOSFETs $M_1$ and $M_2$ in the circuit given below are ideal and biased in the saturation region. $M_1$ and $M_2$ have a transconductance $g_m$ of 5 mS.\nThe input signals (in Volts) are:\n$$V_1=2.5+0.01\\sin\\omega t$$\n$$V_2=2.5-0.01\\sin\\omega t$$\nThe output signal $V_3$ (in Volts) is __________.",
+    "options": {
+      "A": "$3+0.05\\sin\\omega t$",
+      "B": "$3-0.1\\sin\\omega t$",
+      "C": "$4+0.1\\sin\\omega t$",
+      "D": "$4-0.05\\sin\\omega t$"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "Analog Circuits",
+    "topic": "BJT and MOSFET Amplifiers",
+    "explanation": "1. DC: $V_3=5-1\\text{ mA}\\times1\\text{ k}=4$ V.\n2. $v_{id}=V_1-V_2=0.02\\sin\\omega t$.\n3. $i_{d1}=g_mv_{id}/2=0.05\\sin\\omega t$ mA.\n4. $V_3=4-0.05\\sin\\omega t$.\n\n**Option D.**",
+    "difficulty": "Medium",
+    "diagram": {
+      "description": "MOSFET differential pair with 1 kΩ drain resistors, 5 V supply and 2 mA tail current source.",
+      "source_page": 38,
+      "file_path": "/diagrams/ec/2025/2025_ec_q43.png",
+      "file_type": "image/png"
+    },
+    "source_page": 38,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "The DC level would be 3 V only with 2 mA in one drain resistor, and the sign is wrong.",
+      "B": "It uses the wrong DC level and twice the signal amplitude.",
+      "C": "The drain of $M_1$ is inverting with respect to $V_1$, and the amplitude is half of this."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 44,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "A 10-bit analog-to-digital converter (ADC) has a sampling frequency of 1 MHz and a full scale voltage of 3.3 V.\nFor an input sinusoidal signal with frequency 500 kHz, the maximum SNR (in dB, rounded off to two decimal places) and the data rate (in Mbps) at the output of the ADC are ________, respectively.",
+    "options": {
+      "A": "61.96 and 10",
+      "B": "61.96 and 5",
+      "C": "33.36 and 10",
+      "D": "33.36 and 5"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Digital Circuits",
+    "topic": "Data Converters",
+    "explanation": "1. SNR $=6.02\\times10+1.76=61.96$ dB.\n2. Data rate $=10\\times10^6=10$ Mbps.\n3. The 3.3 V full scale does not affect either result.\n\n**Option A.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 39,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "5 Mbps would use the signal frequency instead of the sampling rate.",
+      "C": "33.36 dB does not correspond to a 10-bit converter.",
+      "D": "Both the SNR and the data rate are wrong. Neither value matches a 10-bit converter at 1 MHz."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 45,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "A positive-edge-triggered sequential circuit is shown below. There are no timing violations in the circuit. Input P0 is set to logic '0' and P1 is set to logic '1' at all times. The timing diagram of the inputs SEL and S are also shown below.\nThe sequence of output $Y$ from time $T_0$ to $T_3$ is ________.",
+    "options": {
+      "A": "1011",
+      "B": "0100",
+      "C": "0010",
+      "D": "1101"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Digital Circuits",
+    "topic": "Sequential Circuits",
+    "explanation": "| edge | SEL | S | $Q_1Q_2$ | Y |\n|---|---|---|---|---|\n| 1 | 0 | 0 | 0 1 | 1 |\n| 2 | 1 | 0 | 0 0 | 0 |\n| 3 | 1 | 1 | 1 0 | 1 |\n| 4 | 0 | 1 | 0 1 | 1 |\n\nIn shift mode, $Q_2$ takes the value $Q_1$ had before the edge.\n\n**Option A - 1011.**",
+    "difficulty": "Medium",
+    "diagram": {
+      "description": "Two multiplexers and D flip-flops with an XOR output, and timing diagram of CLK, SEL and S.",
+      "source_page": 40,
+      "file_path": "/diagrams/ec/2025/2025_ec_q45.png",
+      "file_type": "image/png"
+    },
+    "source_page": 40,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "This is the complement of the correct sequence, obtained with XNOR.",
+      "C": "It misses the parallel loading of P1 on the first edge.",
+      "D": "It applies the SEL change one clock too early. At the first edge SEL is still low."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 46,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "The intrinsic carrier concentration of a semiconductor is $2.5\\times10^{16}$ /m$^3$ at 300 K.\nIf the electron and hole mobilities are 0.15 m$^2$/Vs and 0.05 m$^2$/Vs, respectively, then the intrinsic resistivity of the semiconductor (in kΩ.m) at 300 K is ________.\n(Charge of an electron $e=1.6\\times10^{-19}$ C.)",
+    "options": {
+      "A": "1.65",
+      "B": "1.25",
+      "C": "0.85",
+      "D": "1.95"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "Electronic Devices",
+    "topic": "Carrier Transport",
+    "explanation": "1. $\\sigma=1.6\\times10^{-19}\\times2.5\\times10^{16}\\times0.2=8\\times10^{-4}$ S/m.\n2. $\\rho=1250$ Ω·m $=1.25$ kΩ·m.\n\nThe result is then converted from ohm-metre to kilo-ohm-metre.\n\n**Option B - 1.25.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 41,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "1.65 kΩ·m would need a mobility sum of about 0.15, which uses electrons only and still gives 1.67.",
+      "C": "0.85 kΩ·m would require a mobility sum near 0.29, not given.",
+      "D": "1.95 kΩ·m does not follow from the data.\nIt does not correspond to the given mobilities."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 47,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "In the circuit shown, the identical transistors Q1 and Q2 are biased in the active region with $\\beta=120$. The Zener diode is in the breakdown region with $V_Z=5$ V and $I_Z=25$ mA.\nIf $I_L=12$ mA and $V_{EB1}=V_{EB2}=0.7$ V, then the values of $R_1$ and $R_2$ (in kΩ, rounded off to one decimal place) are ______, respectively.",
+    "options": {
+      "A": "0.6 and 0.4",
+      "B": "1.4 and 2.5",
+      "C": "14.0 and 25.0",
+      "D": "6.0 and 4.0"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Analog Circuits",
+    "topic": "BJT and MOSFET Amplifiers",
+    "explanation": "1. Top of Zener $=20-0.7=19.3$ V; base of Q1 $=19.3-5=14.3$ V.\n2. $I_B=I_L/\\beta=0.1$ mA.\n3. $R_1=14.3/(25+0.1)\\text{ mA}=0.57$ kΩ $\\approx0.6$ kΩ.\n4. $V_{E1}=14.3+0.7=15$ V, $I_E=12.1$ mA, $R_2=5/12.1=0.41\\approx0.4$ kΩ.\n\n**Option A - 0.6 and 0.4.**",
+    "difficulty": "Medium",
+    "diagram": {
+      "description": "pnp current source with diode-connected Q2, Zener diode, R1, R2 and load RL from a 20 V supply.",
+      "source_page": 42,
+      "file_path": "/diagrams/ec/2025/2025_ec_q47.png",
+      "file_type": "image/png"
+    },
+    "source_page": 42,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "1.4 and 2.5 kΩ would give only about 10 mA in $R_1$ and 2 mA in $R_2$.",
+      "C": "Kilo-ohm values of this size cannot carry 25 mA from a 14.3 V node.",
+      "D": "These are ten times the correct values, giving currents ten times too small."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 48,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "The electron mobility $\\mu_n$ in a non-degenerate germanium semiconductor at 300 K is 0.38 m$^2$/Vs.\nThe electron diffusivity $D_n$ at 300 K (in cm$^2$/s, rounded off to the nearest integer) is _______.\n(Consider the Boltzmann constant $k_B=1.38\\times10^{-23}$ J/K and the charge of an electron $e=1.6\\times10^{-19}$ C.)",
+    "options": {
+      "A": "26",
+      "B": "98",
+      "C": "38",
+      "D": "10"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "Electronic Devices",
+    "topic": "Carrier Transport",
+    "explanation": "1. $V_T=\\dfrac{1.38\\times10^{-23}\\times300}{1.6\\times10^{-19}}=25.9$ mV.\n2. $D_n=0.38\\times0.02588=9.83\\times10^{-3}$ m²/s.\n3. $=98.3$ cm²/s.\n\n**Option B - 98.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 43,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "26 is the thermal voltage in millivolts, not the diffusivity.",
+      "C": "38 just repeats the digits of the mobility. No thermal voltage factor has been applied to it.",
+      "D": "10 is roughly the value in units of $10^{-3}$ m²/s, not cm²/s."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 49,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "A square metal sheet of 4 m × 4 m is placed on the x-y plane as shown in the figure below.\nIf the surface charge density (in μC/m$^2$) on the sheet is $\\rho_s(x,y)=4|y|$, then the total charge (in μC, rounded off to the nearest integer) on the sheet is ________.",
+    "options": {
+      "A": "16",
+      "B": "85",
+      "C": "64",
+      "D": "256"
+    },
+    "correct_answer": [
+      "C"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Calculus",
+    "explanation": "1. $\\int_{-2}^{2}dx=4$.\n2. $\\int_{-2}^{2}|y|\\,dy=2\\int_0^2y\\,dy=4$.\n3. $Q=4\\times4\\times4=64$ μC.\n\nThe density is even in y, so the upper half can be doubled.\n\n**Option C - 64.**",
+    "difficulty": "Easy",
+    "diagram": {
+      "description": "Square sheet with corners (±2, ±2) on the x-y plane.",
+      "source_page": 44,
+      "file_path": "/diagrams/ec/2025/2025_ec_q49.png",
+      "file_type": "image/png"
+    },
+    "source_page": 44,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "16 is the area of the sheet, ignoring the charge density.",
+      "B": "85 does not arise from integrating a linear density over this square.",
+      "D": "256 multiplies the maximum density and area again by 2; the average density is only 4."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 50,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "An electric field of 0.01 V/m is applied along the length of a copper wire of circular cross-section with diameter 1 mm. Copper has a conductivity of $5.8\\times10^7$ S/m.\nThe current (in Amperes, rounded off to two decimal places) flowing through the wire is _________.",
+    "options": {
+      "A": "0.46",
+      "B": "1.82",
+      "C": "0.58",
+      "D": "1.12"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Electronic Devices",
+    "topic": "Carrier Transport",
+    "explanation": "1. $J=5.8\\times10^7\\times0.01=5.8\\times10^5$ A/m².\n2. $A=\\pi(0.5\\times10^{-3})^2=7.854\\times10^{-7}$ m².\n3. $I=JA=0.456$ A.\n\n**Option A - 0.46 A.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 45,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "1.82 A uses the diameter as the radius, which makes the area four times too large.",
+      "C": "0.58 A is the current density digits without the correct area.",
+      "D": "1.12 A does not follow from $\\sigma EA$ with these values."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 51,
+    "section": "EC",
+    "type": "MSQ",
+    "marks": 2,
+    "question": "Consider a non-negative function $f(x)$ which is continuous and bounded over the interval $[2,8]$. Let $M$ and $m$ denote, respectively, the maximum and the minimum values of $f(x)$ over the interval.\nAmong the combinations of $\\alpha$ and $\\beta$ given below, choose the one(s) for which the inequality\n$$\\beta\\le\\int_2^8 f(x)\\,dx\\le\\alpha$$\nis guaranteed to hold.",
+    "options": {
+      "A": "$\\beta=5m$, $\\alpha=7M$",
+      "B": "$\\beta=6m$, $\\alpha=5M$",
+      "C": "$\\beta=7m$, $\\alpha=6M$",
+      "D": "$\\beta=7m$, $\\alpha=5M$"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Calculus",
+    "explanation": "1. $6m\\le\\int_2^8 f\\le 6M$.\n2. A lower bound $\\beta$ is guaranteed if $\\beta\\le6m$.\n3. An upper bound $\\alpha$ is guaranteed if $\\alpha\\ge6M$.\n4. Only $5m$ with $7M$ satisfies both (using $m,M\\ge0$).\n\n**Option A.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 45,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "$5M$ can be smaller than the integral, for example when $f$ is constant and positive.",
+      "C": "$7m$ exceeds the integral for a positive constant function.",
+      "D": "Both bounds fail for a positive constant function."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 52,
+    "section": "EC",
+    "type": "MSQ",
+    "marks": 2,
+    "question": "Which of the following statements involving contour integrals (evaluated counter-clockwise) on the unit circle $C$ in the complex plane is/are TRUE?",
+    "options": {
+      "A": "$\\oint_C e^z\\,dz=0$",
+      "B": "$\\oint_C z^n\\,dz=0$, where $n$ is an even integer",
+      "C": "$\\oint_C \\cos z\\,dz\\ne0$",
+      "D": "$\\oint_C \\sec z\\,dz\\ne0$"
+    },
+    "correct_answer": [
+      "A",
+      "B"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Complex Analysis",
+    "explanation": "1. $e^z$ and $\\cos z$ are entire, so their integrals vanish.\n2. $\\oint z^n dz\\ne0$ only for $n=-1$, which is odd.\n3. $\\sec z$ has poles at $\\pm\\pi/2$, outside the unit circle, so its integral vanishes.\n\n**Options A and B.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 46,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "C": "$\\cos z$ is entire, so the integral equals zero. There is no singularity anywhere to give a residue.",
+      "D": "The singularities lie at $|z|=1.57>1$, so the integral is zero."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 53,
+    "section": "EC",
+    "type": "MSQ",
+    "marks": 2,
+    "question": "Consider a system where $x_1(t)$, $x_2(t)$, and $x_3(t)$ are three internal state signals and $u(t)$ is the input signal. The differential equations governing the system are given by\n$$\\frac{d}{dt}\\begin{bmatrix}x_1(t)\\\\x_2(t)\\\\x_3(t)\\end{bmatrix}=\\begin{bmatrix}2&0&0\\\\0&-2&0\\\\0&0&0\\end{bmatrix}\\begin{bmatrix}x_1(t)\\\\x_2(t)\\\\x_3(t)\\end{bmatrix}+\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}u(t).$$\nWhich of the following statements is/are TRUE?",
+    "options": {
+      "A": "The signals $x_1(t)$, $x_2(t)$, and $x_3(t)$ are bounded for all bounded inputs",
+      "B": "There exists a bounded input such that at least one of the signals $x_1(t)$, $x_2(t)$, and $x_3(t)$ is unbounded",
+      "C": "There exists a bounded input such that the signals $x_1(t)$, $x_2(t)$, and $x_3(t)$ are unbounded",
+      "D": "The signals $x_1(t)$, $x_2(t)$, and $x_3(t)$ are unbounded for all bounded inputs"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "Control Systems",
+    "topic": "State Variable Analysis",
+    "explanation": "1. $\\dot x_2=-2x_2+u$ is BIBO stable: bounded for every bounded input.\n2. $u=1$ makes $x_3=t+x_3(0)$ unbounded.\n3. With $u=0$ and zero initial state, all states stay at zero.\n\n**Option B.**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 46,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "A unit step makes the integrator state grow without limit.",
+      "C": "It requires all three to be unbounded, but $x_2$ can never be.",
+      "D": "The zero input with zero initial state leaves every signal bounded."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 54,
+    "section": "EC",
+    "type": "MSQ",
+    "marks": 2,
+    "question": "The random variable $X$ takes values in $\\{-1,0,1\\}$ with probabilities $P(X=-1)=P(X=1)=\\alpha$ and $P(X=0)=1-2\\alpha$, where $0<\\alpha<1/2$.\nLet $g(\\alpha)$ denote the entropy of $X$ (in bits), parameterized by $\\alpha$.\nWhich of the following statements is/are TRUE?",
+    "options": {
+      "A": "$g(0.4)>g(0.3)$",
+      "B": "$g(0.3)>g(0.4)$",
+      "C": "$g(0.3)>g(0.25)$",
+      "D": "$g(0.25)>g(0.3)$"
+    },
+    "correct_answer": [
+      "B",
+      "C"
+    ],
+    "subject": "Communications",
+    "topic": "Information Theory",
+    "explanation": "1. $g(0.25)=1.500$.\n2. $g(0.3)=1.571$.\n3. $g(0.4)=1.522$.\n4. So $g(0.3)$ is the largest of the three.\n\nSince the maximum is at 1/3, the value closest to it in shape is largest.\n\n**Options B and C.**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 47,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "1.522 is less than 1.571, so this inequality is reversed.",
+      "D": "1.500 is smaller than 1.571.\nThe order is the other way round."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 55,
+    "section": "EC",
+    "type": "MSQ",
+    "marks": 2,
+    "question": "Let $f(t)$ be a periodic signal with fundamental period $T_0>0$. Consider the signal $y(t)=f(\\alpha t)$, where $\\alpha>1$.\nThe Fourier series expansions of $f(t)$ and $y(t)$ are given by\n$$f(t)=\\sum_{k=-\\infty}^{\\infty}c_k\\,e^{j\\frac{2\\pi}{T_0}kt}\\quad\\text{and}\\quad y(t)=\\sum_{k=-\\infty}^{\\infty}d_k\\,e^{j\\frac{2\\pi}{T_0}\\alpha kt}.$$\nWhich of the following statements is/are TRUE?",
+    "options": {
+      "A": "$c_k=d_k$ for all $k$",
+      "B": "$y(t)$ is periodic with a fundamental period $\\alpha T_0$",
+      "C": "$c_k=d_k/\\alpha$ for all $k$",
+      "D": "$y(t)$ is periodic with a fundamental period $T_0/\\alpha$"
+    },
+    "correct_answer": [
+      "A",
+      "D"
+    ],
+    "subject": "Networks, Signals and Systems",
+    "topic": "Continuous-time Signals",
+    "explanation": "1. $f(\\alpha t)=\\sum c_ke^{j\\frac{2\\pi}{T_0}k\\alpha t}$.\n2. Matching terms gives $d_k=c_k$.\n3. The period becomes $T_0/\\alpha$.\n\n**Options A and D.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 47,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "$\\alpha>1$ compresses the signal, so the period shrinks rather than grows.",
+      "C": "The factor $1/\\alpha$ appears in Fourier transforms of aperiodic signals, not in series coefficients."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 56,
+    "section": "EC",
+    "type": "MSQ",
+    "marks": 2,
+    "question": "Consider a system represented by the block diagram shown below. Which of the following signal flow graphs represent(s) this system? Choose the correct option(s).",
+    "options": {
+      "A": "Signal flow graph (A) in the figure",
+      "B": "Signal flow graph (B) in the figure",
+      "C": "Signal flow graph (C) in the figure",
+      "D": "Signal flow graph (D) in the figure"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "Control Systems",
+    "topic": "Transfer Function, Block Diagram and Signal Flow Graph",
+    "explanation": "1. $E=R-G_1E$ and $Y=(G_1+G_2)E$.\n2. $\\dfrac{Y}{R}=\\dfrac{G_1+G_2}{1+G_1}$.\n3. In graph (B) the $-1$ branch starts at the node after $G_1$, while $G_2$ bypasses to the later node: the same equations.\n\n**Option B.**",
+    "difficulty": "Medium",
+    "diagram": {
+      "description": "Block diagram with G1, G2 and unity negative feedback, followed by signal flow graph options (A) to (D).",
+      "source_page": 48,
+      "file_path": "/diagrams/ec/2025/2025_ec_q56.png",
+      "file_type": "image/png"
+    },
+    "source_page": 48,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "It feeds back the total output, giving $(G_1+G_2)/(1+G_1+G_2)$.",
+      "C": "The feedback gain is +1, so the sign is wrong. The block diagram clearly shows a negative sign at the input summer.",
+      "D": "Its $-1$ branch starts after $G_1$ and $G_2$ have combined, again feeding back both."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 57,
+    "section": "EC",
+    "type": "MSQ",
+    "marks": 2,
+    "question": "All the diodes in the circuit given below are ideal.\nWhich of the following plots is/are correct when $V_I$ (in Volts) is swept from $-M$ to $M$?",
+    "options": {
+      "A": "Plot (A) in the figure: $V_O$ versus $V_I$, V-shaped",
+      "B": "Plot (B) in the figure: $V_O$ versus $V_I$, straight line",
+      "C": "Plot (C) in the figure: $I_I$ versus $V_I$, V-shaped",
+      "D": "Plot (D) in the figure: $I_I$ versus $V_I$, straight line"
+    },
+    "correct_answer": [
+      "A",
+      "D"
+    ],
+    "subject": "Analog Circuits",
+    "topic": "Diode Circuits",
+    "explanation": "1. For either polarity two diodes conduct and put the source across $R$.\n2. $V_O=|V_I|$.\n3. The source current is $I_I=V_I/R$, positive or negative with $V_I$.\n\n**Options A and D.**",
+    "difficulty": "Medium",
+    "diagram": {
+      "description": "Diode bridge with load resistor R, followed by plot options (A) to (D).",
+      "source_page": 49,
+      "file_path": "/diagrams/ec/2025/2025_ec_q57.png",
+      "file_type": "image/png"
+    },
+    "source_page": 49,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "A linear $V_O$ would mean no rectification. The load voltage can never be negative here.",
+      "C": "The source sees an ordinary resistance, so its current must reverse with the voltage."
+    }
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 58,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 2,
+    "question": "Two fair dice (with faces labeled 1, 2, 3, 4, 5, and 6) are rolled. Let the random variable $X$ denote the sum of the outcomes obtained.\nThe expectation of $X$ is ______ (rounded off to two decimal places).",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Engineering Mathematics",
+    "topic": "Probability and Statistics",
+    "explanation": "1. One die has mean $(1+2+\\dots+6)/6=3.5$.\n2. Two dice: $3.5+3.5=7$.\n\nLinearity holds whether or not the dice are independent, so no probability table is needed.\n\n**7.00.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 50,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 6.95,
+    "accepted_max": 7.05
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 59,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 2,
+    "question": "Consider the vectors $a=\\begin{bmatrix}1\\\\1\\end{bmatrix}$, $b=\\begin{bmatrix}0\\\\3\\sqrt2\\end{bmatrix}$.\nFor real-valued scalar variable $x$, the value of\n$$\\min_x\\|ax-b\\|_2$$\nis ____________ (rounded off to two decimal places).\n$\\|\\cdot\\|_2$ denotes the Euclidean norm.",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Engineering Mathematics",
+    "topic": "Linear Algebra",
+    "explanation": "1. $x^*=\\dfrac{a^Tb}{a^Ta}=\\dfrac{3\\sqrt2}{2}$.\n2. Residual $=(x^*,\\,x^*-3\\sqrt2)=(2.121,-2.121)$.\n3. Norm $=3$.\n\nThis is the shortest distance.\n\n**3.00.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 50,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 2.95,
+    "accepted_max": 3.05
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 60,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 2,
+    "question": "$X$ and $Y$ are Bernoulli random variables taking values in $\\{0,1\\}$. The joint probability mass function of the random variables is given by:\n$P(X=0,Y=0)=0.06$, $P(X=0,Y=1)=0.14$, $P(X=1,Y=0)=0.24$, $P(X=1,Y=1)=0.56$.\nThe mutual information $I(X;Y)$ is _________ (rounded off to two decimal places).",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Communications",
+    "topic": "Information Theory",
+    "explanation": "1. $P(X=0)=0.2$, $P(Y=0)=0.3$.\n2. The products are 0.06, 0.14, 0.24, 0.56, matching all four entries.\n3. Hence independent and $I(X;Y)=0$.\n\n**0.00.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 50,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 0.0,
+    "accepted_max": 0.0
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 61,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 2,
+    "question": "The diode in the circuit shown below is ideal. The input voltage (in Volts) is given by $V_I=10\\sin100\\pi t$, where time $t$ is in seconds.\nThe time duration (in ms, rounded off to two decimal places) for which the diode is forward biased during one period of the input is ___________.",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Analog Circuits",
+    "topic": "Diode Circuits",
+    "explanation": "1. Conduction when $V_I+5>0$, i.e. $\\sin100\\pi t>-\\tfrac12$.\n2. Non-conduction from 210° to 330°, which is 120°.\n3. Conduction 240° of a 20 ms period: $20\\times\\tfrac{240}{360}=13.33$ ms.\n\n**13.33 ms.**",
+    "difficulty": "Easy",
+    "diagram": {
+      "description": "Series resistor R, ideal diode and 5 V battery driven by VI.",
+      "source_page": 51,
+      "file_path": "/diagrams/ec/2025/2025_ec_q61.png",
+      "file_type": "image/png"
+    },
+    "source_page": 51,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 13.32,
+    "accepted_max": 13.34
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 62,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 2,
+    "question": "In the circuit shown below, the AND gate has a propagation delay of 1 ns. The edge-triggered flip-flops have a set-up time of 2 ns, a hold-time of 0 ns, and a clock-to-Q delay of 2 ns.\nThe maximum clock frequency (in MHz, rounded off to the nearest integer) such that there are no setup violations is ________.",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Digital Circuits",
+    "topic": "Sequential Circuits",
+    "explanation": "1. FF2 to FF1: $2+1+2=5$ ns.\n2. FF1 to FF2: $2+0+2=4$ ns.\n3. $f_{max}=1/5\\text{ ns}=200$ MHz.\n\nThe longer path of 5 ns sets the minimum clock period.\n\n**200 MHz.**",
+    "difficulty": "Easy",
+    "diagram": {
+      "description": "Two D flip-flops with an AND gate in the feedback path.",
+      "source_page": 51,
+      "file_path": "/diagrams/ec/2025/2025_ec_q62.png",
+      "file_type": "image/png"
+    },
+    "source_page": 51,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 200.0,
+    "accepted_max": 200.0
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 63,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 2,
+    "question": "An ideal p-n junction germanium diode has a reverse saturation current of 10 μA at 300 K.\nThe voltage (in Volts, rounded off to two decimal places) to be applied across the junction to get a forward bias current of 100 mA at 300 K is _____.\n(Consider the Boltzmann constant $k_B=1.38\\times10^{-23}$ J/K and the charge of an electron $e=1.6\\times10^{-19}$ C.)",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Electronic Devices",
+    "topic": "P-N Junction and Zener Diode",
+    "explanation": "1. $V_T=25.9$ mV.\n2. $V=V_T\\ln(I/I_S+1)=25.9\\ln(10001)$ mV.\n3. $=25.9\\times9.21=238$ mV.\n\nThe +1 inside the logarithm has a negligible effect here.\n\n**0.24 V.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 52,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 0.23,
+    "accepted_max": 0.24
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 64,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 2,
+    "question": "A 50 Ω lossless transmission line is terminated with a load $Z_L$ of $(50-j75)$ Ω.\nIf the average incident power on the line is 10 mW, then the average power delivered to the load (in mW, rounded off to one decimal place) is __________.",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Electromagnetics",
+    "topic": "Transmission Lines, Waveguides and Antennas",
+    "explanation": "1. $\\Gamma=\\dfrac{-j75}{100-j75}$.\n2. $|\\Gamma|^2=5625/15625=0.36$.\n3. $P_L=10\\times0.64=6.4$ mW.\n\nThe remaining 3.6 mW is reflected back toward the source.\n\n**6.4 mW.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 52,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 6.3,
+    "accepted_max": 6.5
+  },
+  {
+    "year": 2025,
+    "department": "EC",
+    "paper": "EC",
+    "session": 6,
+    "question_number": 65,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 2,
+    "question": "Two resistors are connected in a circuit loop of area 5 m$^2$, as shown in the figure below. The circuit loop is placed on the x-y plane.\nWhen a time-varying magnetic flux, with flux-density $B(t)=0.5t$ (in Tesla), is applied along the positive z-axis, the magnitude of current $I$ (in Amperes, rounded off to two decimal places) in the loop is ________.",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Electromagnetics",
+    "topic": "Maxwell's Equations",
+    "explanation": "1. emf $=5\\times0.5=2.5$ V.\n2. Total resistance $=4$ Ω.\n3. $I=2.5/4=0.625$ A.\n\nBy Lenz's law the current opposes the increasing flux; only its magnitude is asked.\n\n**0.625 A.**",
+    "difficulty": "Easy",
+    "diagram": {
+      "description": "Rectangular loop with two 2 Ω resistors on the x-y plane.",
+      "source_page": 52,
+      "file_path": "/diagrams/ec/2025/2025_ec_q65.png",
+      "file_type": "image/png"
+    },
+    "source_page": 52,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 0.62,
+    "accepted_max": 0.63
+  }
+]

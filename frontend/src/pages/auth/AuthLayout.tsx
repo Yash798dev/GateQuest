@@ -40,7 +40,7 @@ export function AuthLayout({
 
         <div className="relative z-10 max-w-md">
           <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[11px] font-semibold text-primary">
-            <Sparkles className="h-3.5 w-3.5" /> 510 verified GATE CS questions
+            <Sparkles className="h-3.5 w-3.5" /> Verified GATE CS and ECE questions
           </div>
           <h2 className="mt-5 text-balance font-display text-3xl font-extrabold leading-[1.15] tracking-tight text-white">
             Practice like it’s the real paper. Track like it’s a sport.

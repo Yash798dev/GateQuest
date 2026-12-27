@@ -3,6 +3,7 @@ import { randomUUID } from 'crypto';
 import prisma from '../config/database';
 import { AuthRequest } from '../middleware/auth';
 import { canUse } from '../middleware/access';
+import { departmentOf, inDepartment } from '../services/department';
 import { FEATURE_KEYS } from '../services/access/featureRegistry';
 import { acceptedAnswerList, evaluateAnswer, isEmptyAnswer } from '../services/evaluation';
 import { calculateXP, getLevelForXP, getLevelProgress } from '../services/gamification';
@@ -39,12 +40,15 @@ export const startPracticeSession = async (req: AuthRequest, res: Response) => {
     const filters: Record<string, any> = req.body.filters || {};
     const requestedCount = Math.min(Math.max(Number(filters.count) || (mode === 'pyq' ? MAX_PRACTICE_QUESTIONS : 20), 1), MAX_PRACTICE_QUESTIONS);
 
+    const department = departmentOf(req);
+    const scope = inDepartment(department);
+
     let questions: any[] = [];
     let emptyReason: string | null = null;
 
     if (mode === 'weak') {
       const attempts = await prisma.userQuestionAttempt.findMany({
-        where: { userId, isSkipped: false },
+        where: { userId, isSkipped: false, question: scope },
         select: { isCorrect: true, question: { select: { topicId: true, subjectId: true } } }
       });
       const byTopic = new Map<string, { total: number; correct: number }>();
@@ -67,10 +71,10 @@ export const startPracticeSession = async (req: AuthRequest, res: Response) => {
           : 'No weak areas detected yet — every topic with at least two attempts is at 70% accuracy or above. Keep the momentum going!';
       } else {
         const candidates = await prisma.question.findMany({
-          where: { topicId: { in: weakTopicIds } },
+          where: { topicId: { in: weakTopicIds }, ...scope },
           include: questionListInclude
         });
-        const latest = await getLatestAttemptsByQuestion(userId);
+        const latest = await getLatestAttemptsByQuestion(userId, department);
         const priority = (q: any) => {
           const latestAttempt = latest.get(q.id);
           if (latestAttempt && !latestAttempt.isCorrect) return 0;
@@ -117,7 +121,11 @@ export const startPracticeSession = async (req: AuthRequest, res: Response) => {
         ids.push(...skipped.map(s => s.questionId).filter(id => !answeredIds.has(id)));
       }
 
-      const uniqueIds = Array.from(new Set(ids.filter(id => !filters.questionIds?.length || filters.questionIds.includes(id)))).slice(0, 100);
+      // Bookmarks and mistakes are not tied to a department, so filter before applying the cap.
+      const wanted = Array.from(new Set(ids.filter(id => !filters.questionIds?.length || filters.questionIds.includes(id))));
+      const own = await prisma.question.findMany({ where: { id: { in: wanted }, ...scope }, select: { id: true } });
+      const ownIds = new Set(own.map(q => q.id));
+      const uniqueIds = wanted.filter(id => ownIds.has(id)).slice(0, 100);
       if (uniqueIds.length === 0) {
         emptyReason =
           revisionType === 'bookmarked'
@@ -135,9 +143,7 @@ export const startPracticeSession = async (req: AuthRequest, res: Response) => {
         questions = revisionType === 'all' ? ordered.slice(0, requestedCount) : shuffle(ordered).slice(0, requestedCount);
       }
     } else {
-      const and: any[] = [];
-      const base = buildQuestionFilters(filters);
-      if (base.AND) and.push(...base.AND);
+      const and: any[] = [...buildQuestionFilters(filters, department).AND];
 
       if (filters.unattemptedOnly || filters.newOnly) {
         const attempted = await prisma.userQuestionAttempt.findMany({
@@ -158,7 +164,7 @@ export const startPracticeSession = async (req: AuthRequest, res: Response) => {
         and.push({ id: { notIn: correct.map(a => a.questionId) } });
       }
 
-      const where = and.length > 0 ? { AND: and } : {};
+      const where = { AND: and };
       const rows = await prisma.question.findMany({
         where,
         include: questionListInclude,
@@ -212,8 +218,8 @@ export const submitPracticeAnswer = async (req: AuthRequest, res: Response) => {
 
     if (!questionId) return res.status(400).json({ error: 'questionId is required' });
 
-    const question = await prisma.question.findUnique({
-      where: { id: String(questionId) },
+    const question = await prisma.question.findFirst({
+      where: { id: String(questionId), ...inDepartment(departmentOf(req)) },
       include: {
         answerKeys: true,
         options: true,

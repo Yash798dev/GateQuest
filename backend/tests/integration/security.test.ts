@@ -53,7 +53,7 @@ describeDb('attacker-style regression tests', () => {
     const res = await request(app).post('/api/auth/login').send({ email: "' OR 1=1 --@x.com", password: "' OR '1'='1", device: {} });
     expect([400, 401]).toContain(res.status);
     const d = new TestDevice();
-    const reg = await request(app).post('/api/auth/register').send({ email: "o'brien+x@example.com", password: 'Password123!', fullName: "Robert'); DROP TABLE users;--", device: await d.proof("o'brien+x@example.com", 'register') });
+    const reg = await request(app).post('/api/auth/register').send({ email: "o'brien+x@example.com", password: 'Password123!', fullName: "Robert'); DROP TABLE users;--", targetDepartment: 'CS', device: await d.proof("o'brien+x@example.com", 'register') });
     expect(reg.status).toBe(201);
     expect(await prisma.user.count()).toBe(1);
   });

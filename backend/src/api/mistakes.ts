@@ -1,6 +1,7 @@
 import { Response } from 'express';
 import prisma from '../config/database';
 import { AuthRequest } from '../middleware/auth';
+import { departmentOf, inDepartment } from '../services/department';
 import { questionDetailInclude, sanitizeQuestion } from '../services/questionService';
 
 export const getMistakes = async (req: AuthRequest, res: Response) => {
@@ -14,7 +15,7 @@ export const getMistakes = async (req: AuthRequest, res: Response) => {
     });
     const questionIds = mistakes.map(m => m.questionId);
     const questions = questionIds.length
-      ? await prisma.question.findMany({ where: { id: { in: questionIds } }, include: questionDetailInclude })
+      ? await prisma.question.findMany({ where: { id: { in: questionIds }, ...inDepartment(departmentOf(req)) }, include: questionDetailInclude })
       : [];
     const map = new Map(questions.map(q => [q.id, sanitizeQuestion(q)]));
 
@@ -40,9 +41,9 @@ export const getMistakes = async (req: AuthRequest, res: Response) => {
     return res.json({
       mistakes: items,
       counts: {
-        total: mistakes.length,
-        needsRevision: mistakes.filter(m => !m.revisedAt).length,
-        revised: mistakes.filter(m => m.revisedAt).length
+        total: mistakes.filter(m => map.has(m.questionId)).length,
+        needsRevision: mistakes.filter(m => map.has(m.questionId) && !m.revisedAt).length,
+        revised: mistakes.filter(m => map.has(m.questionId) && m.revisedAt).length
       }
     });
   } catch (error) {
@@ -78,7 +79,7 @@ export const addMistake = async (req: AuthRequest, res: Response) => {
     const userId = req.userId!;
     const questionId = String(req.body?.questionId ?? '');
     if (!questionId) return res.status(400).json({ error: 'questionId is required' });
-    const question = await prisma.question.findUnique({ where: { id: questionId }, select: { id: true } });
+    const question = await prisma.question.findFirst({ where: { id: questionId, ...inDepartment(departmentOf(req)) }, select: { id: true } });
     if (!question) return res.status(404).json({ error: 'Question not found' });
 
     const mistake = await prisma.userMistake.upsert({

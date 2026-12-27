@@ -1,0 +1,611 @@
+# GATE 2023 EC - b02
+
+=== 2023 | EC | 4 | EC | 36
+status: verified
+derived: B
+@@ concept | Concept: impulses in a transformed density
+A flat segment of $h$ creates a probability mass.
+@@ understanding | Understanding the question
+Locate every interval of X that maps to a single value of Y.
+@@ solution | Step-by-step solution
+The function is flat for $|x|<1$ (value 0), for $x>2$ (value 1) and for $x<-2$ (value $-1$). Each interval has non-zero probability, giving impulses at $0$, $1$ and $-1$. The sloped parts give $g(y)$.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+It misses the impulse at zero produced by the dead zone.
+@@ option B | correct
+It has impulses at all three flat levels and a continuous part.
+@@ option C | incorrect
+The saturation levels are plus and minus one, not plus and minus two.
+@@ option D | incorrect
+It puts impulses at input breakpoints and omits the dead zone.
+@@ takeaways | GATE takeaway
+Impulses sit at output values, not at input breakpoints.
+
+=== 2023 | EC | 4 | EC | 37
+status: verified
+derived: B
+@@ concept | Concept: exact differential
+If $F=\nabla\phi$ the integral is $\phi(Q)-\phi(P)$.
+@@ understanding | Understanding the question
+Look for a potential function of the integrand.
+@@ solution | Step-by-step solution
+The integrand is $d(xz^2+y^3)$. At $Q$: $2\cdot1+27=29$. At $P$: $1\cdot4+1=5$. The integral is $29-5=24$.
+
+The path taken therefore does not matter.
+@@ final | Final answer
+**Option B - 24.**
+@@ option A | incorrect
+20 results from an arithmetic slip in evaluating the potential.
+@@ option B | correct
+The difference of the potential at the two end points is 24.
+@@ option C | incorrect
+29 is the potential at Q alone, without subtracting the value at P.
+@@ option D | incorrect
+A negative result would need the potential to decrease from P to Q.
+@@ takeaways | GATE takeaway
+Test for a potential before parametrising the line.
+
+=== 2023 | EC | 4 | EC | 38
+status: verified
+derived: A
+@@ concept | Concept: trace of an outer product
+$\text{tr}(AB)=\text{tr}(BA)$.
+@@ understanding | Understanding the question
+Express the trace of the outer product in terms of the length.
+@@ solution | Step-by-step solution
+$\text{tr}(xx^T)=\text{tr}(x^Tx)=x^Tx=l^2$. Equivalently the diagonal entries are $x_i^2$, whose sum is the squared length.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The diagonal entries are the squares of the components and add to the squared length.
+@@ option B | incorrect
+No factor of one quarter arises from summing the diagonal entries.
+@@ option C | incorrect
+The trace is the squared length, not the length itself.
+@@ option D | incorrect
+No factor of one half arises from summing the diagonal entries.
+@@ takeaways | GATE takeaway
+An outer product has rank one and trace equal to the squared norm.
+
+=== 2023 | EC | 4 | EC | 39
+status: verified
+derived: A
+@@ concept | Concept: superposition of op-amp stages
+Find each stage output and add them in the summer.
+@@ understanding | Understanding the question
+Compute the outputs of the two first-stage amplifiers.
+@@ solution | Step-by-step solution
+1. Upper: $-\frac{R_2}{R_1}v_{in}$.
+2. Lower: $(1+\frac{R_2}{R_1})v_{in}$.
+3. Their sum is $v_{in}$.
+4. Summer: $v_{out}=-\frac{R_4}{R_3}v_{in}$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The two stage outputs add to the input, which the summer inverts.
+@@ option B | incorrect
+The final stage is inverting, so the gain must be negative.
+@@ option C | incorrect
+This is a non-inverting gain form, which no stage presents to the output.
+@@ option D | incorrect
+It mixes a unity term with the summer gain and does not follow from the circuit.
+@@ takeaways | GATE takeaway
+Add the stage gains before applying the summer.
+
+=== 2023 | EC | 4 | EC | 40
+status: verified
+derived: A
+@@ concept | Concept: piecewise-linear diode circuit
+Each diode conducts only when its forward drop reaches 0.7 V.
+@@ understanding | Understanding the question
+Find the input ranges where each diode conducts.
+@@ solution | Step-by-step solution
+1. With both off no current flows, so $V_{OUT}=1$ V.
+2. $D_1$ conducts for $V_{IN}>1.7$ V: $V_{OUT}=V_{IN}-0.7$.
+3. $D_2$ conducts for $V_{IN}<0.3$ V: $V_{OUT}=V_{IN}+0.7$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It is flat at 1 V between 0.3 V and 1.7 V with unit slope outside.
+@@ option B | incorrect
+It ignores the 1 V source in series with the resistor.
+@@ option C | incorrect
+The flat region must span 0.3 to 1.7 volts, not be symmetric about zero.
+@@ option D | incorrect
+The output in the flat region is 1 V, not zero. So it cannot be correct.
+@@ takeaways | GATE takeaway
+Offset the dead zone by the bias source.
+
+=== 2023 | EC | 4 | EC | 41
+status: verified
+derived: A
+@@ concept | Concept: ramp error
+$e_{ss}=\text{slope}/K_v$ with $K_v=\lim_{s\to0}sG(s)$.
+@@ understanding | Understanding the question
+Find the velocity error constant of this type-1 loop.
+@@ solution | Step-by-step solution
+$K_v=\lim s\cdot\frac{k}{s(s+2)}=k/2$. The ramp has slope $\alpha$, so $e_{ss}=\alpha/(k/2)=2\alpha/k$. The loop is stable for all positive $k$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The velocity constant is k/2, which gives an error of 2α/k.
+@@ option B | incorrect
+This forgets the factor two from the pole at minus two.
+@@ option C | incorrect
+The factor of two has been placed on the wrong side of the fraction.
+@@ option D | incorrect
+This does not follow from the velocity error constant.
+@@ takeaways | GATE takeaway
+Evaluate the non-integrator factors at s = 0.
+
+=== 2023 | EC | 4 | EC | 42
+status: verified
+derived: A
+@@ concept | Concept: superposition in block diagrams
+Write the single equation for the output.
+@@ understanding | Understanding the question
+Sum all signals that enter the forward block.
+@@ solution | Step-by-step solution
+The input to $G$ is $R-Y+D-HY$. So $Y=G(R+D-Y-HY)$, giving $Y=\dfrac{G}{1+G+GH}(R+D)$. Both transfer functions are the same.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Both inputs enter ahead of G with the same feedback, so the functions are equal.
+@@ option B | incorrect
+The denominator must contain the product GH, not H alone.
+@@ option C | incorrect
+Its first function has a denominator that is dimensionally inconsistent with the loop.
+@@ option D | incorrect
+The second function misses that H is in series with G in its loop.
+@@ takeaways | GATE takeaway
+Inputs entering at adjacent summers share the same transfer function.
+
+=== 2023 | EC | 4 | EC | 43
+status: verified
+derived: A
+@@ concept | Concept: modal solution
+Each eigenvector evolves as $e^{\lambda t}$.
+@@ understanding | Understanding the question
+Write the general solution using the eigenvalues and eigenvectors.
+@@ solution | Step-by-step solution
+For $x=e^{\lambda t}v$, $\dot x=\lambda e^{\lambda t}v$ and $Ax=e^{\lambda t}Av=\lambda e^{\lambda t}v$, so it satisfies the equation. By linearity the general solution is the sum of the two modes.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Differentiating it reproduces A times x exactly. So it solves the system.
+@@ option B | incorrect
+Its derivative carries a factor of two times the eigenvalue and fails the equation.
+@@ option C | incorrect
+Its derivative carries a factor of three times the eigenvalue and fails the equation.
+@@ option D | incorrect
+Its derivative carries a factor of four times the eigenvalue and fails the equation.
+@@ takeaways | GATE takeaway
+Substitute a trial mode back into the state equation.
+
+=== 2023 | EC | 4 | EC | 44
+status: verified
+derived: B
+@@ concept | Concept: switching conditions
+Capacitor voltage and inductor current cannot jump.
+@@ understanding | Understanding the question
+Find the state before switching and apply KCL just after.
+@@ solution | Step-by-step solution
+1. Before: $i_L=1\times\frac{25}{125}=0.2$ A and $v_C=0.8\times25=20$ V.
+2. After: the source is removed and the 100 Ω is shorted.
+3. $i_c+i_L+v_C/25=0$, so $i_c=-0.2-0.8=-1$ A.
+@@ final | Final answer
+**Option B - −1.**
+@@ option A | incorrect
+The magnitude is right but the capacitor is discharging, so the sign is negative.
+@@ option B | correct
+The capacitor supplies both the inductor current and the 25 Ω current.
+@@ option C | incorrect
+0.2 A is the initial inductor current only. It is not the capacitor current.
+@@ option D | incorrect
+0.8 A is the current in the 25 Ω resistor only. It is not the capacitor current.
+@@ takeaways | GATE takeaway
+Mind the reference direction of the capacitor current.
+
+=== 2023 | EC | 4 | EC | 45
+status: verified
+derived: B
+@@ concept | Concept: spectra after a square law
+The squared term gives FM at $2\omega_c$ with doubled deviation.
+@@ understanding | Understanding the question
+The wanted band around the carrier must not overlap the band around twice the carrier.
+@@ solution | Step-by-step solution
+1. $y=2x+\frac{5A^2}{2}[1+\cos(2\phi(t))]$.
+2. The component at $2\omega_c$ has bandwidth about $2B_T$.
+3. No overlap: $\omega_c+\frac{B_T}{2}<2\omega_c-B_T$, so $\omega_c>\frac32B_T$.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+This would allow the two bands to overlap when the deviation is large.
+@@ option B | correct
+It separates the edges of the two bands, taking the second bandwidth as twice the first.
+@@ option C | incorrect
+It is more than is needed to separate the two spectra.
+@@ option D | incorrect
+This overestimates the required carrier frequency.
+@@ takeaways | GATE takeaway
+Squaring an FM wave doubles both carrier and deviation.
+
+=== 2023 | EC | 4 | EC | 46
+status: review
+derived: A
+note: Official key is MTA (marks to all). The figure labels the output source h21 v1 instead of h21 i1, so h11 and h12 do not affect the gain and several options qualify.
+@@ concept | Concept: voltage gain of an h-model
+With the standard source $h_{21}i_1$, gain needs small $h_{11}$, $h_{12}$, $h_{22}$ and large $h_{21}$.
+@@ understanding | Understanding the question
+Decide which parameter values maximise the voltage gain.
+@@ solution | Step-by-step solution
+1. In the figure the source is $h_{21}v_1$ with $v_1=V_s$.
+2. So $V_{out}/V_s=-h_{21}(R_L\parallel 1/h_{22})$.
+3. It needs large $h_{21}$ and $h_{22}=0$; A, B and C all satisfy this.
+@@ final | Final answer
+**Marks to all (official key).** The intended answer is option A.
+@@ option A | incorrect
+This is the intended answer for the standard h-parameter model.
+@@ option B | incorrect
+As drawn it gives the same gain, though in the standard model a large h11 would reduce it.
+@@ option C | incorrect
+As drawn h12 has no effect, though in the standard model it would disturb the input.
+@@ option D | incorrect
+A very large h22 shorts the output and destroys the gain.
+@@ takeaways | GATE takeaway
+Check that the model in a figure is dimensionally consistent.
+
+=== 2023 | EC | 4 | EC | 47
+status: verified
+derived: A
+@@ concept | Concept: orthogonality of complex exponentials
+$\sum_{n}x[n]e^{-jk2\pi n/N}=Na_k$.
+@@ understanding | Understanding the question
+Write the sine as exponentials of harmonic number two.
+@@ solution | Step-by-step solution
+1. $\sin\frac{4\pi n}{5}=\frac{e^{j4\pi n/5}-e^{-j4\pi n/5}}{2j}$.
+2. The two sums are $5a_{-2}=5a_3$ and $5a_2$.
+3. Sum $=\frac{5(a_3-a_2)}{2j}=\frac{5(-4j)}{2j}=-10$.
+@@ final | Final answer
+**Option A - −10.**
+@@ option A | correct
+The coefficients a3 and a2 give exactly minus ten.
+@@ option B | incorrect
+The sign is reversed by exchanging the two coefficients.
+@@ option C | incorrect
+This omits the factor of the period in the orthogonality sum.
+@@ option D | incorrect
+Both the sign and the factor of five are wrong. It does not match.
+@@ takeaways | GATE takeaway
+Negative harmonic −k is the same as N − k.
+
+=== 2023 | EC | 4 | EC | 48
+status: verified
+derived: C
+@@ concept | Concept: convolution theorem
+Multiply the two transforms and read off the coefficients.
+@@ understanding | Understanding the question
+Expand the product of X and H as powers of the delay.
+@@ solution | Step-by-step solution
+With $D=e^{-j\Omega}$: $(1-D+2D^3)(1-\tfrac12D^2)=1-D-\tfrac12D^2+\tfrac52D^3-D^5$. Each power of $D$ is a delayed impulse.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+The sign of the first delayed term and of two later terms is wrong.
+@@ option B | incorrect
+The coefficients of the third and fifth delays have the wrong sign.
+@@ option C | correct
+It matches every coefficient of the expanded product.
+@@ option D | incorrect
+All terms are taken as positive, which ignores the signs in X and H.
+@@ takeaways | GATE takeaway
+The third-delay term collects 2D³ and +½D³.
+
+=== 2023 | EC | 4 | EC | 49
+status: verified
+derived: A
+@@ concept | Concept: triangular frequency response
+A squared sinc has a triangular transform.
+@@ understanding | Understanding the question
+Evaluate the modulated frequency response at 10.5W.
+@@ solution | Step-by-step solution
+1. $\pi(\sin Wt/\pi t)^2$ has a triangular transform with peak $W$ and base $\pm2W$.
+2. Modulation puts half-height copies at $\pm10W$.
+3. At $10.5W$: $\frac W2(1-\tfrac14)=\frac{3W}{8}$.
+4. Output $=10\times\frac{3W}{8}=\frac{15W}{4}$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The response at 10.5W is 3W/8, and ten times that is 15W/4.
+@@ option B | incorrect
+This forgets that modulation halves the height of the triangle.
+@@ option C | incorrect
+It halves the response once too often. So it is too small.
+@@ option D | incorrect
+It takes the response as 3W/2, four times too large.
+@@ takeaways | GATE takeaway
+Evaluate the response magnitude and phase at the input frequency.
+
+=== 2023 | EC | 4 | EC | 50
+status: verified
+derived: D
+@@ concept | Concept: Nyquist rate after modulation
+Modulation shifts the highest frequency to carrier plus bandwidth.
+@@ understanding | Understanding the question
+Find the highest frequency present in y(t).
+@@ solution | Step-by-step solution
+The upper branch reaches $4\pi\times10^3+4\pi\times10^3=8\pi\times10^3$. The lower branch reaches $12\pi\times10^3+4\pi\times10^3=16\pi\times10^3$. The Nyquist rate is twice the larger: $32\pi\times10^3$ rad/s.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+This is not twice the highest frequency present in the sum.
+@@ option B | incorrect
+It overestimates the highest frequency of the lower branch.
+@@ option C | incorrect
+This is the Nyquist rate of one of the message signals alone.
+@@ option D | correct
+Twice the highest frequency of sixteen thousand pi gives this rate.
+@@ takeaways | GATE takeaway
+The sum keeps the larger of the two highest frequencies.
+
+=== 2023 | EC | 4 | EC | 51
+status: verified
+derived: A
+@@ concept | Concept: shifting reference planes
+A wave crossing a line of length $\theta$ is delayed by $e^{-j\theta}$.
+@@ understanding | Understanding the question
+Count the line lengths travelled by each S-parameter path.
+@@ solution | Step-by-step solution
+A reflection at port 1 goes through line 1 twice, giving $e^{-j2\theta_1}$; similarly $e^{-j2\theta_2}$ at port 2. A transmission goes once through each line: $e^{-j(\theta_1+\theta_2)}$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Every term has a phase delay equal to the total line length travelled.
+@@ option B | incorrect
+Reflections would be advanced in phase, which a longer path cannot do.
+@@ option C | incorrect
+All phases are advances, corresponding to moving the reference planes inward.
+@@ option D | incorrect
+Transmission through added lines cannot advance the phase.
+@@ takeaways | GATE takeaway
+Longer path means more negative phase.
+
+=== 2023 | EC | 4 | EC | 52
+status: verified
+derived: B,C
+@@ concept | Concept: voltage minima and resistive loads
+A minimum lies at a load with $R<Z_0$, and $\lambda/4$ from a load with $R>Z_0$.
+@@ understanding | Understanding the question
+Choose a resistance with VSWR 2 and place it so that a minimum falls 10 cm from the load plane.
+@@ solution | Step-by-step solution
+1. $\lambda=60$ cm and $R_m=25$ or $100$ Ω.
+2. For 25 Ω the minima are at 0, 30 cm from $R_m$: $30-l_m=10$, $l_m=20$ cm.
+3. For 100 Ω they are at 15 cm: $15-l_m=10$, $l_m=5$ cm.
+@@ final | Final answer
+**Options B and C.**
+@@ option A | incorrect
+A 100 Ω load with 20 cm would put the minimum on the wrong side of the load.
+@@ option B | correct
+A 25 Ω resistance 20 cm beyond the load plane puts a minimum at 10 cm.
+@@ option C | correct
+A 100 Ω resistance 5 cm beyond the load plane also puts a minimum at 10 cm.
+@@ option D | incorrect
+With 25 Ω and 5 cm the first minimum would be 25 cm from the load plane.
+@@ takeaways | GATE takeaway
+Two resistive equivalents exist, a quarter wavelength apart.
+
+=== 2023 | EC | 4 | EC | 53
+status: verified
+derived: A,B,D
+@@ concept | Concept: sense of polarisation
+For a $+z$ wave, $E_y$ leading $E_x$ by $0<\theta<\pi$ is left handed.
+@@ understanding | Understanding the question
+Check the phase lead and the amplitude and phase combination of each choice.
+@@ solution | Step-by-step solution
+The wave travels along $+z$. For $0<\theta<\pi$ the field rotates in the left-hand sense. It is elliptical unless the amplitudes are equal and $\theta=\pi/2$. A, B and D qualify; C has $\theta=3\pi/2$, which is right handed.
+@@ final | Final answer
+**Options A, B and D.**
+@@ option A | correct
+Equal amplitudes with a 45 degree lead give a left-handed ellipse.
+@@ option B | correct
+A 90 degree lead with unequal amplitudes gives a left-handed ellipse.
+@@ option C | incorrect
+A lead of 270 degrees is a lag of 90 degrees, giving right-handed rotation.
+@@ option D | correct
+A 135 degree lead is within the left-handed range and gives an ellipse.
+@@ takeaways | GATE takeaway
+Circular needs equal amplitudes and ±90°.
+
+=== 2023 | EC | 4 | EC | 54
+status: verified
+derived: B,C,D
+@@ concept | Concept: distributed line model
+A section $\Delta z$ must contain total series $R\Delta z$, $L\Delta z$ and total shunt $G\Delta z$, $C\Delta z$.
+@@ understanding | Understanding the question
+Add up the element values in each circuit.
+@@ solution | Step-by-step solution
+L-section (B), π-section (C) and T-section (D) all contain the full series and shunt values. Circuit (A) has only $C\Delta z/2$ and $G\Delta z/2$, and they are at opposite ends, so the shunt admittance is incomplete.
+@@ final | Final answer
+**Options B, C and D.**
+@@ option A | incorrect
+It has only half the capacitance and half the conductance per section.
+@@ option B | correct
+The L-section includes all four elements with their full values.
+@@ option C | correct
+The pi-section splits the shunt elements equally between both ends.
+@@ option D | correct
+The T-section splits the series elements equally on both sides.
+@@ takeaways | GATE takeaway
+In the limit Δz → 0, L, π and T forms give the same telegrapher equations.
+
+=== 2023 | EC | 4 | EC | 55
+status: verified
+derived: 0
+@@ concept | Concept: odd symmetry
+An integrand odd in $x$ integrates to zero over a region symmetric in $x$.
+@@ understanding | Understanding the question
+Use the symmetry of the region about the y axis.
+@@ solution | Step-by-step solution
+The region is a square with vertices $(0,0)$, $(1,1)$, $(0,2)$, $(-1,1)$, symmetric about $x=0$. The integrand $xy$ changes sign when $x$ does, so the two halves cancel.
+@@ final | Final answer
+**0.**
+@@ takeaways | GATE takeaway
+Check symmetry before integrating.
+
+=== 2023 | EC | 4 | EC | 56
+status: verified
+derived: 2.20
+@@ concept | Concept: mass action and drift current
+$np=n_i^2$ and $J=q(n\mu_n+p\mu_p)E$.
+@@ understanding | Understanding the question
+Equate the two drift current components.
+@@ solution | Step-by-step solution
+1. $n=n_i^2/p=n_i/1.5$.
+2. Equal currents: $n\mu_n=p\mu_p$.
+3. $\mu_n/\mu_p=p/n=1.5^2=2.25$.
+
+The hole concentration exceeds the electron concentration, so electrons must be more mobile.
+@@ final | Final answer
+**2.25.**
+@@ takeaways | GATE takeaway
+The ratio is independent of the value of ni.
+
+=== 2023 | EC | 4 | EC | 57
+status: verified
+derived: 4
+@@ concept | Concept: slope changes
+Each zero adds +20 dB/decade and each pole −20 dB/decade.
+@@ understanding | Understanding the question
+Read the initial slope and the change of slope at each corner.
+@@ solution | Step-by-step solution
+1. Initial slope −20: $b=1$.
+2. At $\omega_1$ the slope becomes 0: $a=1$.
+3. At $\omega_2$ it becomes −40: $c=2$.
+4. $a+b+c=4$.
+@@ final | Final answer
+**4.**
+@@ takeaways | GATE takeaway
+Look at changes of slope, not the slopes themselves.
+
+=== 2023 | EC | 4 | EC | 58
+status: verified
+derived: 15
+@@ concept | Concept: area property of convolution
+Area of $x_1*x_2$ equals the product of the areas.
+@@ understanding | Understanding the question
+Find the area of each signal.
+
+Only the total area of the output is needed.
+@@ solution | Step-by-step solution
+The area of $x_1$ is 3. The area of $x_2$ is the impulse strengths $1+2$ plus the pulse area 2, a total of 5. So the integral of $y$ is $3\times5=15$.
+@@ final | Final answer
+**15.**
+@@ takeaways | GATE takeaway
+There is no need to perform the convolution.
+
+=== 2023 | EC | 4 | EC | 59
+status: verified
+derived: 0.24
+@@ concept | Concept: output noise power
+$P=S_0\int h^2(t)\,dt$ for two-sided density $S_0$.
+@@ understanding | Understanding the question
+Compute the energy of the impulse response and scale by the noise density.
+@@ solution | Step-by-step solution
+$\int_0^\infty e^{-2t}dt=\frac12$. The output power is $\frac12\times\frac12=0.25$ W. The density given is the two-sided value used with all frequencies.
+@@ final | Final answer
+**0.25 W.**
+@@ takeaways | GATE takeaway
+Parseval avoids integrating in the frequency domain.
+
+=== 2023 | EC | 4 | EC | 60
+status: verified
+derived: 0.12
+@@ concept | Concept: quarter-wave matching
+$n_c=\sqrt{n_{glass}}$ and thickness $=\lambda_0/(4n_c)$.
+@@ understanding | Understanding the question
+Design a quarter-wave layer between air and glass.
+@@ solution | Step-by-step solution
+1. $n_{glass}=2$, so $n_c=\sqrt2$.
+2. Wavelength in the coating $=0.75/1.414=0.530$ μm.
+3. Thickness $=0.530/4=0.13$ μm.
+@@ final | Final answer
+**0.13 μm.**
+@@ takeaways | GATE takeaway
+Use the wavelength inside the coating, not in air.
+
+=== 2023 | EC | 4 | EC | 61
+status: verified
+derived: 60
+@@ concept | Concept: hole concentration
+$p=N_v e^{-(E_F-E_v)/kT}$ with $N_v\propto T^{3/2}$.
+@@ understanding | Understanding the question
+Scale both the density of states and kT to 400 K.
+@@ solution | Step-by-step solution
+1. $N_v(400)=10^{19}(4/3)^{1.5}=1.54\times10^{19}$.
+2. $kT=0.034667$ eV.
+3. $p=1.54\times10^{19}e^{-10.096}=6.35\times10^{14}=63.5\times10^{13}$.
+@@ final | Final answer
+**63.5 ×10¹³ cm⁻³.**
+@@ takeaways | GATE takeaway
+Do not forget the T^(3/2) dependence of Nv.
+
+=== 2023 | EC | 4 | EC | 62
+status: verified
+derived: 8.30
+@@ concept | Concept: settling to N bits
+The error $e^{-t/\tau}$ must not exceed $2^{-N}$.
+@@ understanding | Understanding the question
+Find the charging time needed for the residual error to be below one LSB.
+@@ solution | Step-by-step solution
+$e^{-t/\tau}=2^{-12}$ gives $t=12\tau\ln2=12\times0.693=8.32$ μs.
+
+Since 12-bit accuracy means an error of one part in 4096, ln 4096 = 8.32 time constants are required.
+@@ final | Final answer
+**8.32 μs.**
+@@ takeaways | GATE takeaway
+Each extra bit costs 0.69 time constants.
+
+=== 2023 | EC | 4 | EC | 63
+status: verified
+derived: 250
+@@ concept | Concept: Johnson counter
+An inverted feedback ring of $n$ stages has period $2n$ clocks.
+@@ understanding | Understanding the question
+Trace the state sequence from the initial state.
+@@ solution | Step-by-step solution
+$D_1=Q_2$ and $D_2=\bar Q_1$. States $(Q_1Q_2)$: $10\to00\to01\to11\to10$. The period is 4 clocks, so $Q_2$ has frequency $1000/4=250$ kHz. The official key also accepts 500.
+@@ final | Final answer
+**250 kHz.**
+@@ takeaways | GATE takeaway
+Count the clocks needed to return to the starting state.
+
+=== 2023 | EC | 4 | EC | 64
+status: verified
+derived: 2
+@@ concept | Concept: current mirrors
+Output current scales with the W/L ratio.
+@@ understanding | Understanding the question
+Follow the reference current through both mirrors and apply KCL at the output.
+@@ solution | Step-by-step solution
+1. PMOS mirror: $10$ mA and $7$ mA from a 1 mA reference.
+2. NMOS mirror: the output sinks $10\times\frac{5}{10}=5$ mA.
+3. Load current $=7-5=2$ mA, so $V_L=2$ V.
+@@ final | Final answer
+**2.00 V.**
+@@ takeaways | GATE takeaway
+The load takes the difference of the sourced and sunk currents.
+
+=== 2023 | EC | 4 | EC | 65
+status: verified
+derived: 1.97
+@@ concept | Concept: optimal questioning and Huffman coding
+For dyadic probabilities the average equals the entropy.
+@@ understanding | Understanding the question
+Find the average length of an optimal binary code for these symbols.
+@@ solution | Step-by-step solution
+The code lengths are 1, 2, 3, 4, 5, 6, 7, 7. Average $=\frac12+\frac24+\frac38+\frac4{16}+\frac5{32}+\frac6{64}+\frac{14}{128}=1.98$.
+@@ final | Final answer
+**1.98.**
+@@ takeaways | GATE takeaway
+Ask about the most likely symbol first.

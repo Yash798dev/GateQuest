@@ -1,0 +1,122 @@
+#Q 13 | Engineering Mathematics | Probability and Statistics | Easy | 12
+A pot contains two red balls and two blue balls. Two balls are drawn from this pot randomly without replacement.
+What is the probability that the two balls drawn have different colours?
+(A) 2/3
+(B) 1/3
+(C) 1/2
+(D) 1
+#Q 14 | Communications | Analog Communications | Easy | 13
+Consider a frequency-modulated (FM) signal
+$$f(t)=A_c\cos(2\pi f_ct+3\sin(2\pi f_1t)+4\sin(6\pi f_1t)),$$
+where $A_c$ and $f_c$ are, respectively, the amplitude and frequency (in Hz) of the carrier waveform. The frequency $f_1$ is in Hz, and assume that $f_c>100f_1$.
+The peak frequency deviation of the FM signal in Hz is _______.
+(A) $15f_1$
+(B) $12f_1$
+(C) $4f_1$
+(D) $2f_1$
+#Q 15 | Communications | Information Theory | Medium | 14
+Consider an additive white Gaussian noise (AWGN) channel with bandwidth $W$ and noise power spectral density $\frac{N_0}{2}$. Let $P_{av}$ denote the average transmit power constraint.
+Which one of the following plots illustrates the dependence of the channel capacity $C$ on the bandwidth $W$ (keeping $P_{av}$ and $N_0$ fixed)?
+(A) Plot (A) in the figure
+(B) Plot (B) in the figure
+(C) Plot (C) in the figure
+(D) Plot (D) in the figure
+#Q 16 | Control Systems | Frequency Response, Bode and Nyquist Plots | Medium | 15
+The Nyquist plot of a system is given in the figure below. Let $\omega_P, \omega_Q, \omega_R$, and $\omega_S$ be the positive frequencies at the points P, Q, R, and S, respectively.
+Which one of the following statements is TRUE?
+(A) $\omega_S$ is the gain crossover frequency and $\omega_P$ is the phase crossover frequency
+(B) $\omega_Q$ is the gain crossover frequency and $\omega_R$ is the phase crossover frequency
+(C) $\omega_Q$ is the gain crossover frequency and $\omega_S$ is the phase crossover frequency
+(D) $\omega_S$ is the gain crossover frequency and $\omega_Q$ is the phase crossover frequency
+#Q 17 | Networks, Signals and Systems | LTI Systems | Medium | 16
+Consider the discrete-time system below with input $x[n]$ and output $y[n]$. In the figure, $h_1[n]$ and $h_2[n]$ denote the impulse responses of LTI Subsystems 1 and 2, respectively. Also, $\delta[n]$ is the unit impulse, and $b>0$.
+Assuming $h_2[n]\neq\delta[n]$, the overall system (denoted by the dashed box) is _______.
+(A) linear and time invariant
+(B) linear and time variant
+(C) nonlinear and time invariant
+(D) nonlinear and time variant
+#Q 18 | Networks, Signals and Systems | Continuous-time Signals | Easy | 17
+Consider a continuous-time, real-valued signal $f(t)$ whose Fourier transform $F(\omega)=\int_{-\infty}^{\infty}f(t)\exp(-j\omega t)\,dt$ exists.
+Which one of the following statements is always TRUE?
+(A) $|F(\omega)|\le\int_{-\infty}^{\infty}|f(t)|\,dt$
+(B) $|F(\omega)|>\int_{-\infty}^{\infty}|f(t)|\,dt$
+(C) $|F(\omega)|\le\int_{-\infty}^{\infty}f(t)\,dt$
+(D) $|F(\omega)|\ge\int_{-\infty}^{\infty}f(t)\,dt$
+#Q 19 | Networks, Signals and Systems | Circuit Analysis | Easy | 18
+Consider a part of an electrical network as shown below. Some node voltages, and the current flowing through the 3Ω resistor are as indicated.
+The voltage (in Volts) at node $X$ is ______.
+(A) 20/3
+(B) 32/3
+(C) 22/3
+(D) 2/3
+#Q 20 | Networks, Signals and Systems | Circuit Analysis | Easy | 19
+Let $i_C, i_L$, and $i_R$ be the currents flowing through the capacitor, inductor, and resistor, respectively, in the circuit given below. The AC admittances are given in Siemens (S).
+Which one of the following is TRUE?
+(A) $i_C=0.25\angle180^\circ$ A, $i_L=0.1\angle0^\circ$ A, $i_R=0.2\angle90^\circ$ A
+(B) $i_C=4\angle180^\circ$ A, $i_L=10\angle0^\circ$ A, $i_R=5\angle90^\circ$ A
+(C) $i_C=0.25\angle270^\circ$ A, $i_L=0.1\angle90^\circ$ A, $i_R=0.2\angle90^\circ$ A
+(D) $i_C=4\angle90^\circ$ A, $i_L=10\angle270^\circ$ A, $i_R=5\angle0^\circ$ A
+#Q 21 | Analog Circuits | BJT and MOSFET Amplifiers | Easy | 20
+A simplified small-signal equivalent circuit of a BJT-based amplifier is given below.
+The small-signal voltage gain $v_o/v_s$ (in V/V) is ___________.
+(A) $\dfrac{-\beta R_L}{R_S+r_\pi}$
+(B) $\dfrac{+\beta R_L}{R_S}$
+(C) $\dfrac{-\beta R_L}{R_S}$
+(D) $\dfrac{+\beta R_L}{R_S+r_\pi}$
+#Q 22 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 21
+The ideal BJT in the circuit given below is biased in the active region with a $\beta$ of 100.
+If $I_B$ is 10 μA, then $V_{CE}$ (in Volts, rounded off to two decimal places) is _______ .
+(A) 4.95
+(B) 3.03
+(C) 1.92
+(D) 3.73
+#Q 23 | Digital Circuits | Combinational Circuits | Easy | 22
+A 3-input majority logic gate has inputs $X, Y$, and $Z$. The output $F$ of the gate is logic '1' if two or more of the inputs are logic '1'. The output $F$ is logic '0' if two or more of the inputs are logic '0'.
+Which one of the following options is a Boolean expression of the output $F$?
+(A) $XY+YZ+ZX$
+(B) $X\oplus Y\oplus Z$
+(C) $X+Y+Z$
+(D) $XYZ$
+#Q 24 | Digital Circuits | Combinational Circuits | Easy | 23
+A full adder and an XOR gate are used to design a digital circuit with inputs $X, Y$, and $Z$, and output $F$, as shown below. The input $Z$ is connected to the carry-in input of the full adder.
+If the input $Z$ is set to logic '1', then the circuit functions as ________ with $X$ and $Y$ as inputs.
+(A) an adder
+(B) a subtractor
+(C) a multiplier
+(D) a binary to Gray code converter
+#Q 25 | Engineering Mathematics | Calculus | Easy | 24
+Consider the function $f:\mathbb{R}\to\mathbb{R}$, defined as
+$$f(x)=2x^3-3x^2-12x+1.$$
+Which of the following statements is/are correct?
+(Here, $\mathbb{R}$ is the set of real numbers.)
+(A) $f$ has no global maximizer
+(B) $f$ has no global minimizer
+(C) $x=-1$ is a local minimizer of $f$
+(D) $x=2$ is a local maximizer of $f$
+#Q 26 | Control Systems | Routh-Hurwitz Stability and Root Locus | Medium | 25
+Consider the unity-negative-feedback system shown in Figure (i) below, where gain $K\ge0$. The root locus of this system is shown in Figure (ii) below.
+For what value(s) of $K$ will the system in Figure (i) have a pole at $-1+j1$?
+(A) $K=5$
+(B) $K=1/5$
+(C) For no positive value of $K$
+(D) For all positive values of $K$
+#Q 27 | Networks, Signals and Systems | Discrete-time Signals | Easy | 26
+Let $x[n]$ be a discrete-time signal whose $z$-transform is $X(z)$.
+Which of the following statements is/are TRUE?
+(A) The discrete-time Fourier transform (DTFT) of $x[n]$ always exists
+(B) The region of convergence (RoC) of $X(z)$ contains neither poles nor zeros
+(C) The discrete-time Fourier transform (DTFT) exists if the region of convergence (RoC) contains the unit circle
+(D) If $x[n]=\alpha\delta[n]$, where $\delta[n]$ is the unit impulse and $\alpha$ is a scalar, then the region of convergence (RoC) is the entire $z$-plane
+#Q 28 | Communications | Analog Communications | Easy | 27
+Consider a message signal $m(t)$ which is bandlimited to $[-W,W]$, where $W$ is in Hz. Consider the following two modulation schemes for the message signal:
+• Double sideband-suppressed carrier (DSB-SC): $f_{DSB}(t)=A_c\,m(t)\cos(2\pi f_ct)$
+• Amplitude modulation (AM): $f_{AM}(t)=A_c(1+\mu\,m(t))\cos(2\pi f_ct)$
+Here, $A_c$ and $f_c$ are the amplitude and frequency (in Hz) of the carrier, respectively. In the case of AM, $\mu$ denotes the modulation index.
+Consider the following statements:
+(i) An envelope detector can be used for demodulation in the DSB-SC scheme if $m(t)>0$ for all $t$.
+(ii) An envelope detector can be used for demodulation in the AM scheme only if $m(t)>0$ for all $t$.
+Which of the following options is/are correct?
+(A) (i) is TRUE
+(B) (i) is FALSE
+(C) (ii) is TRUE
+(D) (ii) is FALSE

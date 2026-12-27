@@ -6,6 +6,7 @@ import { now } from '../services/clock';
 import { sha256Hex } from '../utils/email';
 import { AccessDecision, EntitlementSnapshot, Principal } from '../services/access/entitlement';
 import { verifyRequestProof } from '../services/security/deviceCrypto';
+import { DepartmentCode, toDepartment } from '../services/department';
 
 export interface AuthRequest extends Request {
   userId?: string;
@@ -13,6 +14,7 @@ export interface AuthRequest extends Request {
     id: string;
     email: string;
     isAdmin: boolean;
+    department: DepartmentCode;
   };
   /** Session + device loaded and validated from the database for this request. */
   auth?: {
@@ -43,7 +45,7 @@ function bearerToken(req: Request): string | null {
  * Validates the JWT AND the server-side session + device on every request. A signed token alone is
  * never enough: a revoked session, revoked device or deactivated account is rejected immediately.
  */
-export async function resolveAuth(req: AuthRequest): Promise<NonNullable<AuthRequest['auth']> & { email: string; isAdmin: boolean }> {
+export async function resolveAuth(req: AuthRequest): Promise<NonNullable<AuthRequest['auth']> & { email: string; isAdmin: boolean; department: DepartmentCode }> {
   const token = bearerToken(req);
   if (!token) throw new AuthFailure('AUTH_REQUIRED', 'Authentication required');
 
@@ -58,7 +60,7 @@ export async function resolveAuth(req: AuthRequest): Promise<NonNullable<AuthReq
 
   const session = await prisma.userSession.findUnique({
     where: { id: decoded.sid },
-    include: { device: true, user: { select: { id: true, email: true, isAdmin: true, isActive: true } } }
+    include: { device: true, user: { select: { id: true, email: true, isAdmin: true, isActive: true, targetDepartment: true } } }
   });
   const at = now();
   if (!session || session.userId !== decoded.userId || session.sessionTokenHash !== sha256Hex(token)) {
@@ -101,7 +103,8 @@ export async function resolveAuth(req: AuthRequest): Promise<NonNullable<AuthReq
     deviceId: session.device.id,
     token,
     email: session.user.email,
-    isAdmin: session.user.isAdmin
+    isAdmin: session.user.isAdmin,
+    department: toDepartment(session.user.targetDepartment)
   };
 }
 
@@ -109,7 +112,7 @@ export const authenticate = async (req: AuthRequest, res: Response, next: NextFu
   try {
     const resolved = await resolveAuth(req);
     req.userId = resolved.principal.user.id;
-    req.user = { id: resolved.principal.user.id, email: resolved.email, isAdmin: resolved.isAdmin };
+    req.user = { id: resolved.principal.user.id, email: resolved.email, isAdmin: resolved.isAdmin, department: resolved.department };
     req.auth = { principal: resolved.principal, sessionId: resolved.sessionId, deviceId: resolved.deviceId, token: resolved.token };
     return next();
   } catch (error) {
@@ -124,7 +127,7 @@ export const optionalAuth = async (req: AuthRequest, _res: Response, next: NextF
   try {
     const resolved = await resolveAuth(req);
     req.userId = resolved.principal.user.id;
-    req.user = { id: resolved.principal.user.id, email: resolved.email, isAdmin: resolved.isAdmin };
+    req.user = { id: resolved.principal.user.id, email: resolved.email, isAdmin: resolved.isAdmin, department: resolved.department };
     req.auth = { principal: resolved.principal, sessionId: resolved.sessionId, deviceId: resolved.deviceId, token: resolved.token };
   } catch {
     // Anonymous callers (and invalid tokens) simply continue unauthenticated on public routes.

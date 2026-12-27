@@ -1,0 +1,549 @@
+@Q 1 | General Aptitude | Verbal Aptitude - Analogy | Easy | 1
+If '→' denotes increasing order of intensity, then the meaning of the words [charm → enamor → bewitch] is analogous to [bored → _______ → weary].
+Which one of the given options is appropriate to fill the blank?
+(A) jaded
+(B) baffled
+(C) dead
+(D) worsted
+%C word intensity analogy :: The three words in a chain describe the same feeling with steadily rising strength.
+%U Find a word that sits between "bored" and "weary" on a scale of tiredness of interest.
+%S "Charm", "enamor" and "bewitch" are increasingly strong forms of attraction. In the same way the missing word must be stronger than "bored" and belong to the family of losing interest. "Jaded" means dulled and tired through excess, which leads on to "weary".
+%F **Option A - jaded.**
+%oA Jaded means tired and lacking interest, which lies between bored and weary.
+%oB Baffled means puzzled, which is a different feeling and not a degree of boredom.
+%oC Dead is not a stage of boredom and would not lead on to the milder word weary.
+%oD Worsted means defeated in a contest, which has nothing to do with loss of interest.
+%T Keep the same type of relation and the same direction of intensity.
+@Q 2 | General Aptitude | Analytical Aptitude - Logical Reasoning | Easy | 2
+P, Q, R, S, and T have launched a new startup. Two of them are siblings. The office of the startup has just three rooms. All of them agree that the siblings should not share the same room.
+If S and Q are single children, and the room allocations shown below are acceptable to all,
+Allocation 1: [P R] [T S] [Q]
+Allocation 2: [P Q] [R T] [S]
+then, which one of the given options is the siblings?
+(A) P and T
+(B) P and S
+(C) T and Q
+(D) T and R
+%C elimination from constraints :: Any two people who share a room in an accepted allocation cannot be the siblings.
+%U Use both accepted allocations and the fact that S and Q have no siblings to find the pair.
+%S 1. Pairs that share a room are PR, TS, PQ and RT, so none of these is the sibling pair.
+2. S and Q are single children, so the siblings come from P, R and T.
+3. PR and RT are ruled out, leaving only P and T.
+%F **Option A - P and T.**
+%oA P and T never share a room and neither of them is a single child.
+%oB S is stated to be a single child, so S cannot be one of the siblings.
+%oC Q is stated to be a single child, so Q cannot be one of the siblings.
+%oD T and R share a room in the second allocation, which siblings must not do.
+%T List the excluded pairs first and then see which pair survives.
+@Q 3 | General Aptitude | Quantitative Aptitude - Ratios | Easy | 3
+Five years ago, the ratio of Aman's age to his father's age was 1:4, and five years from now, the ratio will be 2:5. What was his father's age when Aman was born?
+(A) 28 years
+(B) 30 years
+(C) 35 years
+(D) 32 years
+%C linear equations on ages :: The difference between two ages stays constant over time.
+%U Two ratios at two different times give two equations in the present ages.
+%S 1. $(a-5)/(f-5)=1/4$ gives $f=4a-15$.
+2. $(a+5)/(f+5)=2/5$ gives $5a+25=2f+10$.
+3. Substituting, $5a+25=8a-20$, so $a=15$ and $f=45$.
+4. At Aman's birth the father was $45-15=30$.
+%F **Option B - 30 years.**
+%oA A difference of 28 years does not satisfy both of the given ratios.
+%oB With ages 15 and 45 the ratios are 10:40 and 20:50, as required.
+%oC A difference of 35 years does not satisfy both of the given ratios.
+%oD A difference of 32 years does not satisfy both of the given ratios.
+%T The father's age at the child's birth equals the constant age difference.
+@Q 4 | General Aptitude | Quantitative Aptitude - Logarithms | Easy | 3
+For a real number $x>1$,
+$$\frac{1}{\log_2 x}+\frac{1}{\log_3 x}+\frac{1}{\log_4 x}=1$$
+The value of $x$ is
+(A) 4
+(B) 12
+(C) 24
+(D) 36
+%C change of base :: $1/\log_a x=\log_x a$.
+%U Rewrite each reciprocal logarithm with the common base x and add them.
+%S 1. The equation becomes $\log_x2+\log_x3+\log_x4=1$.
+2. Logs of the same base add: $\log_x(2\times3\times4)=1$.
+3. Therefore $x=24$, which satisfies $x>1$.
+%F **Option C - 24.**
+%oA For x = 4 the left side is $\log_4 24$, which is greater than 1.
+%oB For x = 12 the left side is $\log_{12}24$, which is greater than 1.
+%oC $\log_{24}24=1$, so the equation is satisfied exactly.
+%oD For x = 36 the left side is $\log_{36}24$, which is less than 1.
+%T Flip reciprocal logs before adding them.
+@Q 5 | General Aptitude | Quantitative Aptitude - Number Theory | Easy | 4
+The greatest prime factor of $(3^{199}-3^{196})$ is
+(A) 13
+(B) 17
+(C) 3
+(D) 11
+%C factoring powers :: Take out the smallest power as a common factor.
+%U Factorise the difference of two powers of three and read off its prime factors.
+%S 1. $3^{199}-3^{196}=3^{196}(3^3-1)$.
+2. $3^3-1=26=2\times13$.
+3. The prime factors are 2, 3 and 13, so the greatest is 13.
+%F **Option A - 13.**
+%oA 13 divides 26 and is the largest of the primes 2, 3 and 13.
+%oB 17 does not divide either $3^{196}$ or 26, so it is not a factor.
+%oC 3 is a prime factor, but it is smaller than the factor 13.
+%oD 11 does not divide either $3^{196}$ or 26, so it is not a factor.
+%T Factor before attempting to evaluate large powers.
+@Q 6 | General Aptitude | Verbal Aptitude - Sentence Sequencing | Easy | 5
+Sequence the following sentences (P, Q, R, S) in a coherent passage:
+P: Shifu's student exclaimed, "Why do you run since the bull is an illusion?"
+Q: Shifu said, "Surely my running away from the bull is also an illusion."
+R: Shifu once proclaimed that all life is illusion.
+S: One day, when a bull gave him chase, Shifu began running for his life.
+(A) SPRQ
+(B) SRPQ
+(C) RSPQ
+(D) RPQS
+%C narrative order :: Set up the claim, then the event, then the challenge and finally the reply.
+%U Arrange the four sentences so that each one follows logically from the earlier ones.
+%S R introduces Shifu's belief. S then tests it with a charging bull. P is the student's challenge to his running, which only makes sense after S. Q is Shifu's answer and closes the story, giving R-S-P-Q.
+%F **Option C - RSPQ.**
+%oA It starts with the chase before the belief that gives the story its point.
+%oB It places the proclamation between the chase and the student's question.
+%oC Belief, event, question and reply follow in a natural order.
+%oD The student asks about running before the chase has been described.
+%T A reply comes after its question, and a question after the event it concerns.
+@Q 7 | General Aptitude | Spatial Aptitude - Mensuration | Medium | 6
+Four identical cylindrical chalk-sticks, each of radius $r=0.5$ cm and length $l=10$ cm, are bound tightly together using a duct tape as shown in the figure.
+The width of the duct tape is equal to the length of the chalk-stick. The area (in cm$^2$) of the duct tape required to wrap the bundle of chalk-sticks once, is
+(A) $20(4+\pi)$
+(B) $20(8+\pi)$
+(C) $10(8+\pi)$
+(D) $10(4+\pi)$
+#FIG 6 0.080 0.165 0.950 0.390 | Bundle of four cylindrical chalk-sticks wrapped with tape.
+%C belt length around circles :: The tape is made of straight runs between centres plus arcs that add to one full circle.
+%U Find the perimeter of the cross-section of four circles packed in a 2 by 2 square.
+%S 1. There are four straight portions, each equal to the centre distance $2r=1$ cm.
+2. The four quarter-circle arcs add to $2\pi r=\pi$ cm.
+3. Perimeter $=4+\pi$ cm, so area $=10(4+\pi)$ cm$^2$.
+%F **Option D - $10(4+\pi)$.**
+%oA This is twice the required area, as if the tape were wrapped two times.
+%oB It uses straight runs of length 2 cm and also doubles the arcs.
+%oC It takes each straight run as 2 cm, which is twice the centre distance.
+%oD Perimeter $4+\pi$ multiplied by the 10 cm width gives this area.
+%T For equal circles, belt length is the polygon of centres plus one circumference.
+@Q 8 | General Aptitude | Quantitative Aptitude - Data Interpretation | Easy | 7
+The bar chart shows the data for the percentage of population falling into different categories based on Body Mass Index (BMI) in 2003 and 2023.
+Based on the data provided, which one of the following options is INCORRECT?
+(A) The ratio of the percentage of population falling into overweight category to the percentage of population falling into normal category has increased in 20 years.
+(B) The ratio of the percentage of population falling into underweight category to the percentage of population falling into normal category has decreased in 20 years.
+(C) The ratio of the percentage of population falling into obese category to the percentage of population falling into normal category has decreased in 20 years.
+(D) The percentage of population falling into normal category has decreased in 20 years.
+#FIG 7 0.080 0.148 0.950 0.398 | Bar chart of BMI categories for 2003 and 2023.
+%C comparing ratios :: Compute each ratio for both years and compare.
+%U Read the bars and find the one statement that the data contradicts.
+%S | category | 2003 | 2023 |
+|---|---|---|
+| underweight | 10 | 5 |
+| normal | 50 | 30 |
+| overweight | 25 | 40 |
+| obese | 15 | 25 |
+
+Obese to normal goes from 0.30 to 0.83, which is an increase.
+%F **Option C is the incorrect statement.**
+%oA The ratio rises from 0.50 to 1.33, so the statement is true and is not the answer.
+%oB The ratio falls from 0.20 to 0.17, so the statement is true and is not the answer.
+%oC The ratio rises from 0.30 to 0.83, so the claimed decrease is false.
+%oD The normal share falls from 50% to 30%, so the statement is true.
+%T Note whether the question asks for the correct or the incorrect statement.
+@Q 9 | General Aptitude | Spatial Aptitude - Reflections | Medium | 8
+Examples of mirror and water reflections are shown in the figures.
+An object appears as the image shown after first reflecting in a mirror and then reflecting on water.
+The original object is
+(A) Object (A) in the figure
+(B) Object (B) in the figure
+(C) Object (C) in the figure
+(D) Object (D) in the figure
+#FIG 8 0.080 0.132 0.950 0.785 | Mirror and water reflection examples, the final image, and objects (A) to (D).
+%C composition of reflections :: A left-right flip followed by a top-bottom flip equals a rotation through 180 degrees.
+%U Undo both reflections of the displayed image to recover the original object.
+%S The two reflections together rotate the object by 180°, and the same rotation undoes them. Rotating the image "5:24" reverses the order of the symbols and turns each one upside down: the 4 becomes an h-like shape, 2 and 5 are unchanged, and the colon stays between the 2 and the 5. The result is "h2:5".
+%F **Option A.**
+%oA It is exactly the image turned through 180 degrees.
+%oB Here the order and the shape of the last symbol do not match a half turn.
+%oC The colon and the digits are placed differently from the rotated image.
+%oD The colon sits between the first two symbols instead of between 2 and 5.
+%T Mirror plus water reflection is a half turn.
+@Q 10 | General Aptitude | Spatial Aptitude - Paper Folding | Easy | 9
+Two identical sheets A and B, of dimensions 24 cm × 16 cm, can be folded into half using two distinct operations, FO1 or FO2.
+In FO1, the axis of folding remains parallel to the initial long edge, and in FO2, the axis of folding remains parallel to the initial short edge.
+If sheet A is folded twice using FO1, and sheet B is folded twice using FO2, the ratio of the perimeters of the final shapes of A and B is
+(A) 14:11
+(B) 11:14
+(C) 18:11
+(D) 11:18
+%C halving a rectangle :: Folding parallel to an edge halves the dimension perpendicular to that edge.
+%U Find the final dimensions of each sheet after two folds and compare perimeters.
+%S 1. A: folding parallel to the 24 cm edge halves 16 twice, giving 24 cm × 4 cm, perimeter 56 cm.
+2. B: folding parallel to the 16 cm edge halves 24 twice, giving 6 cm × 16 cm, perimeter 44 cm.
+3. Ratio $=56:44=14:11$.
+%F **Option A - 14:11.**
+%oA The perimeters 56 cm and 44 cm are in the ratio 14 to 11.
+%oB This is the ratio of B to A, which is the reverse of what is asked.
+%oC A perimeter ratio of 18 to 11 does not follow from two folds of each sheet.
+%oD This inverts an already wrong ratio and matches neither folding.
+%T Decide which dimension is halved before computing anything.
+@Q 11 | Engineering Mathematics | Differential Equations | Easy | 10
+The general form of the complementary function of a differential equation is given by $y(t)=(At+B)e^{-2t}$, where $A$ and $B$ are real constants determined by the initial condition. The corresponding differential equation is _____.
+(A) $\frac{d^2y}{dt^2}+4\frac{dy}{dt}+4y=f(t)$
+(B) $\frac{d^2y}{dt^2}+4y=f(t)$
+(C) $\frac{d^2y}{dt^2}+3\frac{dy}{dt}+2y=f(t)$
+(D) $\frac{d^2y}{dt^2}+5\frac{dy}{dt}+6y=f(t)$
+%C repeated roots :: A double root $m$ gives $(At+B)e^{mt}$.
+%U Work backwards from the complementary function to the characteristic equation.
+%S The factor $t$ shows that $m=-2$ is a repeated root. The characteristic equation is $(m+2)^2=m^2+4m+4=0$, which corresponds to $y''+4y'+4y=f(t)$.
+%F **Option A.**
+%oA Its characteristic equation has the double root −2.
+%oB Its roots are $\pm 2j$, which give sinusoids instead of exponentials.
+%oC Its roots are −1 and −2, giving two different exponentials.
+%oD Its roots are −2 and −3, so no factor of t appears.
+%T A factor of t in the complementary function signals a repeated root.
+@Q 12 | Control Systems | Frequency Response, Bode and Nyquist Plots | Easy | 10
+In the context of Bode magnitude plots, 40 dB/decade is the same as _______.
+(A) 12 dB/octave
+(B) 6 dB/octave
+(C) 20 dB/octave
+(D) 10 dB/octave
+%C decade and octave slopes :: A slope of $20n$ dB/decade equals about $6n$ dB/octave.
+%U Convert a slope given per decade into a slope per octave.
+%S An octave is a doubling of frequency, which is $\log_{10}2=0.301$ decade. Hence $40\times0.301=12.04$ dB per octave, taken as 12 dB/octave.
+%F **Option A - 12 dB/octave.**
+%oA It equals 40 multiplied by 0.301, the number of decades in an octave.
+%oB 6 dB/octave corresponds to only 20 dB/decade, a first-order slope.
+%oC 20 dB/octave would be about 66 dB/decade, far too steep.
+%oD 10 dB/octave would be about 33 dB/decade, not 40. That is not the value here.
+%T 20 dB/decade = 6 dB/octave for each pole or zero.
+@Q 13 | Control Systems | Transient and Steady-state Analysis | Medium | 11
+In the feedback control system shown in the figure, $G(s)=\frac{6}{s(s+1)(s+2)}$.
+$R(s)$, $Y(s)$, and $E(s)$ are the Laplace transforms of $r(t)$, $y(t)$, and $e(t)$, respectively. If the input $r(t)$ is a unit step function, then __________.
+(A) $\lim_{t\to\infty}e(t)=0$
+(B) $\lim_{t\to\infty}e(t)=\frac{1}{3}$
+(C) $\lim_{t\to\infty}e(t)=\frac{1}{4}$
+(D) $\lim_{t\to\infty}e(t)$ does not exist, $e(t)$ is oscillatory
+#FIG 11 0.080 0.137 0.950 0.237 | Unity negative feedback loop with plant G(s).
+%C check stability before the final value theorem :: The theorem applies only when all poles of $sE(s)$ are in the left half plane.
+%U Find the closed-loop poles first and then decide the behaviour of the error.
+%S 1. Characteristic equation: $s^3+3s^2+2s+6=0$.
+2. It factors as $(s+3)(s^2+2)=0$.
+3. The poles $\pm j\sqrt2$ lie on the imaginary axis, so the error keeps oscillating and has no limit.
+%F **Option D.**
+%oA This is what the final value theorem suggests for a type-1 system, but the loop is not asymptotically stable.
+%oB The error does not settle at one third because undamped oscillations persist.
+%oC The error does not settle at one quarter because undamped oscillations persist.
+%oD The imaginary-axis pole pair produces a sustained sinusoid in the error.
+%T Never apply the final value theorem without a stability check.
+@Q 14 | Communications | Digital Communications | Easy | 12
+A digital communication system transmits through a noiseless bandlimited channel $[-W,W]$. The received signal $z(t)$ at the output of the receiving filter is given by $z(t)=\sum_n b[n]\,x(t-nT)$ where $b[n]$ are the symbols and $x(t)$ is the overall system response to a single symbol. The received signal is sampled at $t=mT$. The Fourier transform of $x(t)$ is $X(f)$. The Nyquist condition that $X(f)$ must satisfy for zero intersymbol interference at the receiver is ______.
+(A) $\sum_{m=-\infty}^{\infty}X\left(f+\frac{m}{T}\right)=T$
+(B) $\sum_{m=-\infty}^{\infty}X\left(f+\frac{m}{T}\right)=\frac{1}{T}$
+(C) $\sum_{m=-\infty}^{\infty}X(f+mT)=T$
+(D) $\sum_{m=-\infty}^{\infty}X(f+mT)=\frac{1}{T}$
+%R Official key is MTA (marks to all). With the usual normalisation x(0)=1 the Nyquist criterion is option A; the question does not state x(0).
+%V A
+%C Nyquist zero-ISI criterion :: $x(mT)=\delta[m]$ is equivalent to a flat folded spectrum.
+%U State the frequency-domain condition for samples of one pulse to vanish at other symbol instants.
+%S 1. Require $x(0)=1$ and $x(mT)=0$ for $m\ne0$.
+2. Sampling in time repeats the spectrum: $\sum_n x(nT)\delta(t-nT)$ has transform $\frac1T\sum_m X(f+m/T)$.
+3. The left side transforms to 1, so $\sum_m X(f+m/T)=T$.
+%F **Marks to all (official key).** The standard criterion is option A.
+%oA This is the standard criterion when x(0)=1. It is not credited alone because the key awards marks to all.
+%oB The constant would be 1/T only for a pulse normalised with x(0) equal to $1/T^2$, which is not the convention.
+%oC The spectral copies are spaced by the symbol rate 1/T, not by the symbol period T.
+%oD It has the wrong spacing of the copies and also the unusual constant.
+%T Zero ISI means the spectrum folded at the symbol rate is constant.
+@Q 15 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 13
+Consider a lossless transmission line terminated with a short circuit as shown in the figure. As one moves towards the generator from the load, the normalized impedances $z_{inA}$, $z_{inB}$, $z_{inC}$, and $z_{inD}$ (indicated in the figure) are _______.
+(A) $z_{inA}=+1j\,\Omega$, $z_{inB}=\infty$, $z_{inC}=-1j\,\Omega$, $z_{inD}=0$
+(B) $z_{inA}=\infty$, $z_{inB}=+0.4j\,\Omega$, $z_{inC}=0$, $z_{inD}=+0.4j\,\Omega$
+(C) $z_{inA}=-1j\,\Omega$, $z_{inB}=0$, $z_{inC}=+1j\,\Omega$, $z_{inD}=\infty$
+(D) $z_{inA}=+0.4j\,\Omega$, $z_{inB}=\infty$, $z_{inC}=-0.4j\,\Omega$, $z_{inD}=0$
+#FIG 13 0.080 0.175 0.950 0.375 | Short-circuited line with planes A to D spaced by λ/8.
+%C shorted line :: $z_{in}=j\tan\beta l$.
+%U Evaluate the normalised input impedance at distances of λ/8, λ/4, 3λ/8 and λ/2.
+%S The electrical lengths $\beta l$ are 45°, 90°, 135° and 180°. Their tangents are 1, infinite, −1 and 0, so $z_{inA}=j1$, $z_{inB}=\infty$, $z_{inC}=-j1$ and $z_{inD}=0$.
+%F **Option A.**
+%oA All four values agree with j tan(βl) at the marked planes.
+%oB It places an open circuit at λ/8, where the impedance is purely inductive with value 1.
+%oC It starts with a capacitive value, which a short gives only between λ/4 and λ/2.
+%oD The magnitude at λ/8 must be tan 45°, which is 1 and not 0.4.
+%T A shorted line repeats every λ/2 and is open at λ/4.
+@Q 16 | Electromagnetics | Maxwell's Equations | Easy | 14
+Let $\hat i$ and $\hat j$ be the unit vectors along $x$ and $y$ axes, respectively and let $A$ be a positive constant. Which one of the following statements is true for the vector fields $\vec F_1=A(\hat iy+\hat jx)$ and $\vec F_2=A(\hat iy-\hat jx)$?
+(A) Both $\vec F_1$ and $\vec F_2$ are electrostatic fields.
+(B) Only $\vec F_1$ is an electrostatic field.
+(C) Only $\vec F_2$ is an electrostatic field.
+(D) Neither $\vec F_1$ nor $\vec F_2$ is an electrostatic field.
+%C conservative fields :: An electrostatic field has zero curl.
+%U Compute the curl of each field and see which of them can be an electrostatic field.
+%S 1. $(\nabla\times F_1)_z=A(\partial x/\partial x-\partial y/\partial y)=0$.
+2. $(\nabla\times F_2)_z=A(-1-1)=-2A\ne0$.
+3. Only $F_1$ can be written as the gradient of a potential, namely of $Axy$.
+%F **Option B.**
+%oA The second field has a non-zero curl, so it cannot be electrostatic.
+%oB The first field is curl free and the second is not.
+%oC It has the two fields the wrong way round. This is therefore wrong.
+%oD The first field is the gradient of Axy and is therefore a valid electrostatic field.
+%T Electrostatic fields are irrotational.
+@Q 17 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 15
+In the circuit below, assume that the long channel NMOS transistor is biased in saturation. The small signal trans-conductance of the transistor is $g_m$. Neglect body effect, channel length modulation and intrinsic device capacitances. The small signal input impedance $Z_{in}(j\omega)$ is _______.
+(A) $\frac{-g_m}{C_1C_L\omega^2}+\frac{1}{j\omega C_1}+\frac{1}{j\omega C_L}$
+(B) $\frac{g_m}{C_1C_L\omega^2}+\frac{1}{j\omega C_1}+\frac{1}{j\omega C_L}$
+(C) $\frac{1}{j\omega C_1}+\frac{1}{j\omega C_L}$
+(D) $\frac{-g_m}{C_1C_L\omega^2}+\frac{1}{j\omega C_1+j\omega C_L}$
+#FIG 15 0.080 0.228 0.950 0.430 | NMOS follower with C1 between gate and source and CL from source to ground.
+%C test-current analysis :: Apply an input current, find the gate voltage and take the ratio.
+%U The drain is grounded, C1 joins gate and source, and CL loads the source.
+%S 1. The input current $i$ flows through $C_1$, so $v_{gs}=i/(j\omega C_1)$.
+2. KCL at the source: $i+g_mv_{gs}=j\omega C_Lv_s$.
+3. $v_g=v_s+v_{gs}$ gives $Z_{in}=\frac{1}{j\omega C_1}+\frac{1}{j\omega C_L}+\frac{g_m}{(j\omega)^2C_1C_L}$.
+4. Since $(j\omega)^2=-\omega^2$, the last term is negative.
+%F **Option A.**
+%oA It contains both capacitor impedances and a negative resistance term from the transistor.
+%oB The sign of the resistive term is wrong because $j^2$ equals −1.
+%oC It is the series pair of capacitors alone and ignores the transistor current.
+%oD The two capacitors are in series for the input current, not added in parallel.
+%T A follower with capacitive load presents negative resistance, the basis of Colpitts oscillators.
+@Q 18 | Analog Circuits | BJT and MOSFET Amplifiers | Easy | 16
+For the closed loop amplifier circuit shown below, the magnitude of open loop low frequency small signal voltage gain is 40. All the transistors are biased in saturation. The current source $I_{SS}$ is ideal. Neglect body effect, channel length modulation and intrinsic device capacitances. The closed loop low frequency small signal voltage gain $\frac{v_{out}}{v_{in}}$ (rounded off to three decimal places) is ____.
+(A) 0.976
+(B) 1.000
+(C) 1.025
+(D) 0.488
+#FIG 16 0.080 0.222 0.950 0.542 | Five-transistor differential amplifier with output fed back to the inverting gate.
+%C unity-gain buffer with finite gain :: $A_{CL}=A/(1+A)$.
+%U The whole output is fed back to the second input of the differential pair.
+%S The feedback factor is 1 because $v_{out}$ drives the other gate directly. Therefore $A_{CL}=\frac{A}{1+A}=\frac{40}{41}=0.9756$, which rounds to 0.976.
+%F **Option A - 0.976.**
+%oA It equals 40 divided by 41, the closed-loop gain of a buffer.
+%oB Exactly unity would need an infinite open-loop gain.
+%oC A negative feedback buffer cannot have a gain above one.
+%oD This is about half the correct value and would need a much smaller loop gain.
+%T Unity feedback leaves a gain error of about 1/A.
+@Q 19 | Digital Circuits | Combinational Circuits | Easy | 17
+For the Boolean function
+$$F(A,B,C,D)=\Sigma m(0,2,5,7,8,10,12,13,14,15),$$
+the essential prime implicants are __________.
+(A) $BD$, $\bar B\bar D$
+(B) $BD$, $AB$
+(C) $AB$, $\bar B\bar D$
+(D) $BD$, $\bar B\bar D$, $AB$
+%C essential prime implicants :: A prime implicant is essential if it alone covers some minterm.
+%U Group the minterms on a K-map and find the groups that cannot be replaced.
+%S 1. $\bar B\bar D$ covers 0, 2, 8, 10 and is the only cover of 0 and 2.
+2. $BD$ covers 5, 7, 13, 15 and is the only cover of 5 and 7.
+3. The rest, 12 and 14, can be covered by $AB$ or by $A\bar D$, so neither is essential.
+%F **Option A.**
+%oA These two groups each contain minterms that no other prime implicant covers.
+%oB AB is not essential and the essential group of corner cells is left out.
+%oC AB is not essential and the essential group BD is left out.
+%oD AB is a prime implicant but its minterms are all covered by other choices.
+%T Essential means owning at least one minterm exclusively.
+@Q 20 | Communications | Random Processes | Easy | 17
+A white Gaussian noise $w(t)$ with zero mean and power spectral density $\frac{N_0}{2}$, when applied to a first-order RC low pass filter produces an output $n(t)$. At a particular time $t=t_k$, the variance of the random variable $n(t_k)$ is ________.
+(A) $\frac{N_0}{4RC}$
+(B) $\frac{N_0}{2RC}$
+(C) $\frac{N_0}{RC}$
+(D) $\frac{2N_0}{RC}$
+%C noise through a filter :: Output variance is $\frac{N_0}{2}\int h^2(t)\,dt$.
+%U Find the mean square value of white noise after a first-order RC filter.
+%S 1. $h(t)=\frac{1}{RC}e^{-t/RC}u(t)$.
+2. $\int h^2 dt=\frac{1}{2RC}$.
+3. Variance $=\frac{N_0}{2}\cdot\frac{1}{2RC}=\frac{N_0}{4RC}$, the same at every instant since the process is stationary.
+%F **Option A.**
+%oA It equals the input density times the filter energy 1/(2RC).
+%oB This forgets the factor one half from the energy of the impulse response.
+%oC This is four times too large and ignores both factors of one half.
+%oD This is eight times the correct variance and has no basis in the integral.
+%T The noise bandwidth of an RC low-pass filter is 1/(4RC).
+@Q 21 | Networks, Signals and Systems | LTI Systems | Easy | 18
+A causal and stable LTI system with impulse response $h(t)$ produces an output $y(t)$ for an input signal $x(t)$. A signal $x(0.5t)$ is applied to another causal and stable LTI system with impulse response $h(0.5t)$. The resulting output is _____.
+(A) $2y(0.5t)$
+(B) $4y(0.5t)$
+(C) $0.25y(2t)$
+(D) $0.25y(0.25t)$
+%C scaling property of convolution :: $x(at)*h(at)=\frac{1}{|a|}y(at)$.
+%U Both the input and the impulse response are stretched by the same factor.
+%S Substituting $\tau'=0.5\tau$ in $\int x(0.5\tau)h(0.5(t-\tau))d\tau$ gives $d\tau=2d\tau'$, so the output is $2\int x(\tau')h(0.5t-\tau')d\tau'=2y(0.5t)$.
+%F **Option A.**
+%oA The substitution produces a factor of two and the same time stretch.
+%oB The factor 1/a appears only once, not twice. So the gain of 4 is wrong.
+%oC Stretched inputs give a stretched output, not a compressed one.
+%oD Time is scaled by one half, not by one quarter, and the gain is 2.
+%T Time-scaling both signals scales the convolution by 1/|a|.
+@Q 22 | Electronic Devices | Energy Bands and Semiconductors | Easy | 19
+For non-degenerately doped n-type silicon, which one of the following plots represents the temperature ($T$) dependence of free electron concentration ($n$)?
+(A) Plot (A) in the figure
+(B) Plot (B) in the figure
+(C) Plot (C) in the figure
+(D) Plot (D) in the figure
+#FIG 19 0.080 0.203 0.950 0.835 | Candidate plots (A) to (D) of log(n) versus 1/T.
+%C three temperature regimes :: Freeze-out, extrinsic saturation and intrinsic behaviour.
+%U The horizontal axis is 1/T, so high temperature is on the left.
+%S At very high $T$ (small $1/T$) intrinsic carriers dominate and $n$ rises steeply. At moderate $T$ all donors are ionised and $n\approx N_D$ is flat. At low $T$ donors freeze out and $n$ falls.
+%F **Option A.**
+%oA It shows the intrinsic rise, the flat extrinsic region and freeze-out in the right order.
+%oB A constant concentration ignores both intrinsic generation and freeze-out.
+%oC It includes freeze-out but misses the intrinsic rise at high temperature.
+%oD A single straight line describes only one thermally activated regime.
+%T Read the direction of a 1/T axis before judging the curve.
+@Q 23 | Analog Circuits | Diode Circuits | Easy | 20
+In the circuit shown, the $n:1$ step-down transformer and the diodes are ideal. The diodes have no voltage drop in forward biased condition. If the input voltage (in Volts) is $V_s(t)=10\sin\omega t$ and the average value of load voltage $V_L(t)$ (in Volts) is $2.5/\pi$, the value of $n$ is ______.
+(A) 4
+(B) 8
+(C) 12
+(D) 16
+#FIG 20 0.080 0.206 0.950 0.412 | Centre-tapped full-wave rectifier with an n:1 transformer and load RL.
+%C centre-tapped full-wave rectifier :: $V_{avg}=2V_m/\pi$, where $V_m$ is the peak of each half winding.
+%U The n:1 ratio refers to the whole secondary winding, which is split by the centre tap.
+%S 1. Whole secondary peak $=10/n$, so each half has peak $5/n$.
+2. $V_{avg}=\frac{2(5/n)}{\pi}=\frac{10}{n\pi}$.
+3. $\frac{10}{n\pi}=\frac{2.5}{\pi}$ gives $n=4$.
+%F **Option A - 4.**
+%oA With n = 4 each half winding peaks at 1.25 V, giving an average of 2.5/π.
+%oB With n = 8 the average would be only 1.25/π, half the given value.
+%oC With n = 12 the average would be about 0.83/π, far below the given value.
+%oD With n = 16 the average would be 0.625/π, a quarter of the given value.
+%T Halve the secondary voltage for a centre-tapped rectifier.
+@Q 24 | Networks, Signals and Systems | Discrete-time Signals | Medium | 21
+For a causal discrete-time LTI system with transfer function
+$$H(z)=\frac{2z^2+3}{\left(z+\frac13\right)\left(z-\frac13\right)}$$
+which of the following statements is/are true?
+(A) The system is stable.
+(B) The system is a minimum phase system.
+(C) The initial value of the impulse response is 2.
+(D) The final value of the impulse response is 0.
+%C poles, zeros and value theorems :: Stability needs poles inside the unit circle; minimum phase also needs zeros inside it.
+%U Locate the poles and zeros and apply the initial and final value theorems.
+%S 1. Poles $\pm1/3$ are inside the unit circle: stable.
+2. Zeros $z=\pm j\sqrt{1.5}$ have magnitude 1.22, outside the circle.
+3. $h[0]=\lim_{z\to\infty}H(z)=2$.
+4. A stable causal system has $h[n]\to0$.
+%F **Options A, C and D.**
+%oA Both poles have magnitude one third, inside the unit circle.
+%oB The zeros have magnitude about 1.22, so the system is not minimum phase.
+%oC The ratio of the leading coefficients gives h[0] equal to 2.
+%oD The impulse response of a stable system decays to zero.
+%T Check zeros as well as poles for minimum phase.
+@Q 25 | Engineering Mathematics | Vector Analysis | Easy | 22
+Let $\rho(x,y,z,t)$ and $u(x,y,z,t)$ represent density and velocity, respectively, at a point $(x,y,z)$ and time $t$. Assume $\frac{\partial\rho}{\partial t}$ is continuous. Let $V$ be an arbitrary volume in space enclosed by the closed surface $S$ and $\hat n$ be the outward unit normal of $S$. Which of the following equations is/are equivalent to $\frac{\partial\rho}{\partial t}+\nabla\cdot(\rho u)=0$?
+(A) $\int_V\frac{\partial\rho}{\partial t}dv=-\oint_S\rho u\cdot\hat n\,ds$
+(B) $\int_V\frac{\partial\rho}{\partial t}dv=\oint_S\rho u\cdot\hat n\,ds$
+(C) $\int_V\frac{\partial\rho}{\partial t}dv=-\int_V\nabla\cdot(\rho u)\,dv$
+(D) $\int_V\frac{\partial\rho}{\partial t}dv=\int_V\nabla\cdot(\rho u)\,dv$
+%C continuity equation :: Integrate over an arbitrary volume and use the divergence theorem.
+%U Convert the differential form of the conservation law into integral forms.
+%S Integrating gives $\int_V\partial\rho/\partial t\,dv=-\int_V\nabla\cdot(\rho u)\,dv$. The divergence theorem turns the right side into $-\oint_S\rho u\cdot\hat n\,ds$. Since $V$ is arbitrary, the steps reverse.
+%F **Options A and C.**
+%oA The mass inside decreases at the rate at which it flows outward through the surface.
+%oB The sign is wrong: outward flow cannot increase the mass inside.
+%oC It is the direct volume integral of the differential equation.
+%oD It drops the minus sign that appears when the divergence term is moved across.
+%T Outward flux is balanced by a loss of the enclosed quantity.
+@Q 26 | Electronic Devices | Carrier Transport | Medium | 23
+The free electron concentration profile $n(x)$ in a doped semiconductor at equilibrium is shown in the figure, where the points A, B, and C mark three different positions. Which of the following statements is/are true?
+(A) For $x$ between B and C, the electron diffusion current is directed from C to B.
+(B) For $x$ between B and A, the electron drift current is directed from B to A.
+(C) For $x$ between B and C, the electric field is directed from B to C.
+(D) For $x$ between B and A, the electric field is directed from A to B.
+#FIG 23 0.080 0.181 0.950 0.318 | Electron concentration n(x) with a maximum at B.
+%C drift and diffusion balance :: At equilibrium the two electron current components cancel.
+%U The concentration is highest at B and falls towards both A and C.
+%S 1. Between B and C electrons diffuse towards C, so the conventional diffusion current is from C to B.
+2. Drift current is opposite: B to C, and the field points the same way.
+3. Between B and A the diffusion current is A to B, so drift current and field are from B to A.
+%F **Options A, B and C.**
+%oA Electrons move from B to C, so the current they carry points from C to B.
+%oB Drift cancels diffusion, which points from A to B, so drift points from B to A.
+%oC The field is along the drift current, from B towards C.
+%oD The field between B and A points from B to A, not from A to B.
+%T Electron diffusion current points towards increasing concentration.
+@Q 27 | Digital Circuits | Computer Organization | Easy | 23
+A machine has a 32-bit architecture with 1-word long instructions. It has 24 registers and supports an instruction set of size 40. Each instruction has five distinct fields, namely opcode, two source register identifiers, one destination register identifier, and an immediate value. Assuming that the immediate operand is an unsigned integer, its maximum value is ________.
+%C instruction field widths :: A field for $N$ choices needs $\lceil\log_2N\rceil$ bits.
+%U Subtract the opcode and register fields from the 32-bit word to size the immediate.
+%S 1. Opcode for 40 instructions: 6 bits.
+2. Each of three register fields for 24 registers: 5 bits, 15 in total.
+3. Immediate: $32-6-15=11$ bits.
+4. Largest unsigned value: $2^{11}-1=2047$.
+%F **2047.**
+%T Round each field width up to a whole number of bits.
+@Q 28 | Communications | Analog Communications | Easy | 24
+An amplitude modulator has output (in Volts)
+$$s(t)=A\cos(400\pi t)+B\cos(360\pi t)+B\cos(440\pi t).$$
+The carrier power normalized to 1 Ω resistance is 50 Watts. The ratio of the total sideband power to the total power is 1/9. The value of $B$ (in Volts, rounded off to two decimal places) is _______.
+%C AM power :: A sinusoid of amplitude $V$ carries $V^2/2$ into 1 Ω.
+%U Use the carrier power and the sideband fraction to find the sideband amplitude.
+%S 1. $A^2/2=50$, so $A=10$ V.
+2. Two sidebands carry $2\times B^2/2=B^2$.
+3. $\frac{B^2}{50+B^2}=\frac19$ gives $8B^2=50$, so $B=2.5$ V.
+%F **2.50 V.**
+%T Total power is carrier power plus both sidebands.
+@Q 29 | Digital Circuits | Number Representations | Easy | 24
+In a number system of base $r$, the equation $x^2-12x+37=0$ has $x=8$ as one of its solutions. The value of $r$ is _______.
+%C positional notation :: $(12)_r=r+2$ and $(37)_r=3r+7$.
+%U Convert the coefficients to decimal in terms of r and substitute the root.
+%S 1. Substituting gives $64-8(r+2)+(3r+7)=0$.
+2. This simplifies to $55-5r=0$.
+3. Hence $r=11$, which is larger than the digits used and than 8.
+%F **11.**
+%T The coefficients are in base r, and so must be expanded before solving.
+@Q 30 | Engineering Mathematics | Linear Algebra | Easy | 24
+Let $\mathbb R$ and $\mathbb R^3$ denote the set of real numbers and the three dimensional vector space over it, respectively. The value of $\alpha$ for which the set of vectors
+$$\{[2\ \ -3\ \ \alpha],\ [3\ \ -1\ \ 3],\ [1\ \ -5\ \ 7]\}$$
+does not form a basis of $\mathbb R^3$ is _______.
+%C linear dependence :: Three vectors fail to be a basis when their determinant is zero.
+%U Set the determinant of the matrix formed by the three vectors to zero.
+%S Expanding along the first row: $2(-7+15)-(-3)(21-3)+\alpha(-15+1)=16+54-14\alpha$. Setting this to zero gives $\alpha=5$.
+%F **α = 5.**
+%T Basis in n dimensions means n vectors with a non-zero determinant.
+@Q 31 | Networks, Signals and Systems | Circuit Analysis | Easy | 25
+In the given circuit, the current $I_x$ (in mA) is ______.
+#FIG 25 0.080 0.139 0.950 0.307 | Circuit with 5 mA and 2 mA sources and a current-controlled voltage source 1000 I0.
+%C supernode analysis :: A voltage source between two nodes links their voltages and combines their KCL equations.
+%U Relate the two top node voltages through the dependent source and apply KCL.
+%S 1. $I_0=V_1/1k$ and $V_2=V_1+1000I_0=2V_1$.
+2. So $I_x=V_2/1k=2I_0$.
+3. Supernode: $5=I_0+2+I_x$ mA, giving $I_0=1$ mA.
+4. $I_x=2$ mA.
+%F **2 mA.**
+%T The 1 kΩ in series with a current source does not affect the current.
+@Q 32 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Easy | 25
+In the circuit given below, the switch S was kept open for a sufficiently long time and is closed at time $t=0$. The time constant (in seconds) of the circuit for $t>0$ is _______.
+#FIG 25 0.080 0.500 0.950 0.617 | 5 A source, 2 Ω, 3 H inductor, 4 Ω and a switched 4 Ω resistor.
+%C RL time constant :: $\tau=L/R_{eq}$ with independent sources switched off.
+%U Find the resistance seen by the inductor after the switch is closed.
+%S 1. Open the current source.
+2. The two 4 Ω resistors are in parallel: 2 Ω.
+3. In series with the 2 Ω on the source side, $R_{eq}=4$ Ω.
+4. $\tau=3/4=0.75$ s.
+%F **0.75 s.**
+%T Initial conditions do not affect the time constant.
+@Q 33 | Engineering Mathematics | Probability and Statistics | Easy | 25
+Suppose $X$ and $Y$ are independent and identically distributed random variables that are distributed uniformly in the interval $[0,1]$. The probability that $X\ge Y$ is _______.
+%C symmetry :: For continuous i.i.d. variables, neither ordering is favoured.
+%U Find the probability that one uniform variable is at least as large as another.
+%S By symmetry $P(X>Y)=P(Y>X)$. The event $X=Y$ has probability zero for continuous variables. The two equal probabilities therefore add to one, so $P(X\ge Y)=0.5$.
+%F **0.50.**
+%T Use symmetry before integrating.
+@Q 34 | Communications | Information Theory | Easy | 26
+A source transmits symbols from an alphabet of size 16. The value of maximum achievable entropy (in bits) is _______.
+%C maximum entropy :: Entropy is largest for equiprobable symbols and equals $\log_2M$.
+%U Find the upper limit of the entropy of a sixteen-symbol source.
+%S With $M=16$ equally likely symbols each has probability $1/16$. Then $H=\sum\frac1{16}\log_2 16=\log_2 16=4$ bits per symbol.
+%F **4 bits.**
+%T The maximum entropy of M symbols is log2 of M.
+@Q 35 | Analog Circuits | Diode Circuits | Medium | 26
+As shown in the circuit, the initial voltage across the capacitor is 10 V, with the switch being open. The switch is then closed at $t=0$. The total energy dissipated in the ideal Zener diode ($V_Z=5$ V) after the switch is closed (in mJ, rounded off to three decimal places) is __________.
+#FIG 26 0.080 0.310 0.950 0.487 | Capacitor discharging through a 10 kΩ resistor and a 5 V Zener diode.
+%C energy in a constant-voltage element :: $W=V_Z\,\Delta Q$.
+%U The capacitor discharges until the Zener stops conducting.
+%S 1. Current flows while the capacitor voltage exceeds 5 V, so it ends at 5 V.
+2. Charge moved: $10\,\mu F\times5\,V=50$ μC.
+3. The Zener holds 5 V while this charge passes: $W=5\times50=250$ μJ $=0.25$ mJ.
+%F **0.250 mJ.**
+%T For a constant voltage drop, energy is voltage times charge.

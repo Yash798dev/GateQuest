@@ -1,0 +1,145 @@
+#Q 36 | Engineering Mathematics | Calculus | Easy | 30
+The function $f(x)=8\log_e x-x^2+3$ attains its minimum over the interval [1, e] at x = _________. (Here $\log_e x$ is the natural logarithm of x.)
+(A) 2
+(B) 1
+(C) e
+(D) $\frac{1+e}{2}$
+#Q 37 | Engineering Mathematics | Linear Algebra | Easy | 30
+Let α, β be two non-zero real numbers and $v_1, v_2$ be two non-zero real vectors of size 3 × 1. Suppose that $v_1$ and $v_2$ satisfy $v_1^Tv_2=0$, $v_1^Tv_1=1$, and $v_2^Tv_2=1$. Let A be the 3 × 3 matrix given by: $A=\alpha v_1v_1^T+\beta v_2v_2^T$. The eigenvalues of A are __________.
+(A) $0,\ \alpha,\ \beta$
+(B) $0,\ \alpha+\beta,\ \alpha-\beta$
+(C) $0,\ \frac{\alpha+\beta}{2},\ \sqrt{\alpha\beta}$
+(D) $0,\ 0,\ \sqrt{\alpha^2+\beta^2}$
+#Q 38 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Easy | 31
+For the circuit shown, the locus of the impedance $Z(j\omega)$ is plotted as ω increases from zero to infinity. The values of $R_1$ and $R_2$ are:
+(A) $R_1=2$ kΩ, $R_2=3$ kΩ
+(B) $R_1=5$ kΩ, $R_2=2$ kΩ
+(C) $R_1=5$ kΩ, $R_2=2.5$ kΩ
+(D) $R_1=2$ kΩ, $R_2=5$ kΩ
+#FIG 31 0.218 0.210 0.84 0.374 | R1 in series with R2 parallel C, and the semicircular impedance locus from 5 kOhm at zero frequency to 2 kOhm at infinity
+#Q 39 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 32
+Consider the circuit shown in the figure with input V(t) in volts. The sinusoidal steady state current I(t) flowing through the circuit is shown graphically (where t is in seconds). The circuit element Z can be ________.
+(A) a capacitor of 1 F
+(B) an inductor of 1 H
+(C) a capacitor of $\sqrt3$ F
+(D) an inductor of $\sqrt3$ H
+#FIG 32 0.218 0.180 0.84 0.357 | sin(t) source with 1 Ohm and element Z in series; current waveform of amplitude 1/sqrt(2) A with a zero crossing at t = pi/4
+#Q 40 | Electronic Devices | MOS Capacitor and MOSFET | Medium | 33
+Consider an ideal long channel nMOSFET (enhancement-mode) with gate length 10 μm and width 100 μm. The product of electron mobility ($\mu_n$) and oxide capacitance per unit area ($C_{OX}$) is $\mu_nC_{OX}=1$ mA/V$^2$. The threshold voltage of the transistor is 1 V. For a gate-to-source voltage $V_{GS}=[2-\sin(2t)]$ V and drain-to-source voltage $V_{DS}=1$ V (substrate connected to the source), the maximum value of the drain-to-source current is ________.
+(A) 40 mA
+(B) 20 mA
+(C) 15 mA
+(D) 5 mA
+#Q 41 | Analog Circuits | Op-amp Circuits | Hard | 34
+For the following circuit with an ideal OPAMP, the difference between the maximum and the minimum values of the capacitor voltage ($V_c$) is __________.
+(A) 15 V
+(B) 27 V
+(C) 13 V
+(D) 14 V
+#FIG 34 0.218 0.168 0.84 0.345 | Op-amp relaxation oscillator with rails +15 V and -12 V, RC timing network, and a positive feedback divider containing two ideal diodes
+#Q 42 | Analog Circuits | Op-amp Circuits | Medium | 35
+A circuit with an ideal OPAMP is shown. The Bode plot for the magnitude (in dB) of the gain transfer function ($A_V(j\omega)=V_{out}(j\omega)/V_{in}(j\omega)$) of the circuit is also provided (here, ω is the angular frequency in rad/s). The values of R and C are ____________.
+(A) R = 3 kΩ, C = 1 μF
+(B) R = 1 kΩ, C = 3 μF
+(C) R = 4 kΩ, C = 1 μF
+(D) R = 3 kΩ, C = 2 μF
+#FIG 35 0.218 0.190 0.84 0.372 | Non-inverting op-amp with RC low pass at the input, and Bode magnitude plot with 12 dB low frequency gain
+#Q 43 | Digital Circuits | Sequential Circuits | Medium | 36
+For the circuit shown, the clock frequency is $f_0$ and the duty cycle is 25%. For the signal at the Q output of the Flip-Flop, _______.
+(A) frequency is $f_0/4$ and duty cycle is 50%
+(B) frequency is $f_0/4$ and duty cycle is 25%
+(C) frequency is $f_0/2$ and duty cycle is 50%
+(D) frequency is $f_0$ and duty cycle is 25%
+#FIG 36 0.218 0.162 0.84 0.330 | 2-bit binary counter whose LSB drives J and K of a flip-flop; both share the same clock
+#Q 44 | Control Systems | Routh-Hurwitz Stability and Root Locus | Medium | 37
+Consider an even polynomial p(s) given by $p(s)=s^4+5s^2+4+K$, where K is an unknown real parameter. The complete range of K for which p(s) has all its roots on the imaginary axis is ________.
+(A) $-4\le K\le\frac94$
+(B) $-3\le K\le\frac92$
+(C) $-6\le K\le\frac54$
+(D) $-5\le K\le0$
+#Q 45 | Engineering Mathematics | Calculus | Easy | 38
+Consider the following series: $\sum_{n=1}^{\infty}\frac{n^d}{c^n}$. For which of the following combinations of c, d values does this series converge?
+(A) c = 1, d = −1
+(B) c = 2, d = 1
+(C) c = 0.5, d = −10
+(D) c = 1, d = −2
+#Q 46 | Networks, Signals and Systems | LTI Systems | Easy | 39
+The outputs of four systems ($S_1, S_2, S_3$, and $S_4$) corresponding to the input signal sin(t), for all time t, are shown in the figure. Based on the given information, which of the four systems is/are definitely NOT LTI (linear and time-invariant)?
+(A) $S_1$
+(B) $S_2$
+(C) $S_3$
+(D) $S_4$
+#FIG 39 0.218 0.204 0.84 0.477 | Four systems with input sin(t) and outputs sin(-t), sin(t+1), sin(2t) and sin^2(t)
+#Q 47 | Electronic Devices | Carrier Transport | Easy | 40
+Select the CORRECT statement(s) regarding semiconductor devices.
+(A) Electrons and holes are of equal density in an intrinsic semiconductor at equilibrium.
+(B) Collector region is generally more heavily doped than Base region in a BJT.
+(C) Total current is spatially constant in a two terminal electronic device in dark under steady state condition.
+(D) Mobility of electrons always increases with temperature in Silicon beyond 300 K.
+#Q 48 | Communications | Random Processes | Easy | 41
+A state transition diagram with states A, B, and C, and transition probabilities $p_1,p_2,\ldots,p_7$ is shown in the figure (e.g., $p_1$ denotes the probability of transition from state A to B). For this state diagram, select the statement(s) which is/are universally true.
+(A) $p_2+p_3=p_5+p_6$
+(B) $p_1+p_3=p_4+p_6$
+(C) $p_1+p_4+p_7=1$
+(D) $p_2+p_5+p_7=1$
+#FIG 41 0.218 0.195 0.84 0.414 | Markov chain with states A, B, C: self loops p7, p2, p5 and transitions p1 (A to B), p3 (B to A), p4 (A to C), p6 (C to A)
+#Q 49 | Digital Circuits | Combinational Circuits | Medium | 42
+Consider a Boolean gate (D) where the output Y is related to the inputs A and B as, $Y=A+\bar B$, where + denotes logical OR operation. The Boolean inputs '0' and '1' are also available separately. Using instances of only D gates and inputs '0' and '1', __________ (select the correct option(s)).
+(A) NAND logic can be implemented
+(B) OR logic cannot be implemented
+(C) NOR logic can be implemented
+(D) AND logic cannot be implemented
+#Q 50 | Control Systems | Transient and Steady-state Analysis | Easy | 42
+Two linear time-invariant systems with transfer functions $G_1(s)=\frac{10}{s^2+s+1}$ and $G_2(s)=\frac{10}{s^2+s\sqrt{10}+10}$ have unit step responses $y_1(t)$ and $y_2(t)$, respectively. Which of the following statements is/are true?
+(A) $y_1(t)$ and $y_2(t)$ have the same percentage peak overshoot.
+(B) $y_1(t)$ and $y_2(t)$ have the same steady-state value.
+(C) $y_1(t)$ and $y_2(t)$ have the same damped frequency of oscillation.
+(D) $y_1(t)$ and $y_2(t)$ have the same 2% settling time.
+#Q 51 | Communications | Analog Communications | Easy | 43
+Consider an FM broadcast that employs the pre-emphasis filter with frequency response $H_{pe}(\omega)=1+\frac{j\omega}{\omega_0}$, where $\omega_0=10^4$ rad/sec. For the network shown in the figure to act as a corresponding de-emphasis filter, the appropriate pair(s) of (R, C) values is/are ________.
+(A) R = 1 kΩ, C = 0.1 μF
+(B) R = 2 kΩ, C = 1 μF
+(C) R = 1 kΩ, C = 2 μF
+(D) R = 2 kΩ, C = 0.5 μF
+#FIG 43 0.218 0.288 0.84 0.458 | RC low pass network: series R and shunt C between input and output
+#Q 52 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 44
+A waveguide consists of two infinite parallel plates (perfect conductors) at a separation of $10^{-4}$ cm, with air as the dielectric. Assume the speed of light in air to be $3\times10^8$ m/s. The frequency/frequencies of TM waves which can propagate in this waveguide is/are _______.
+(A) $6\times10^{15}$ Hz
+(B) $0.5\times10^{12}$ Hz
+(C) $8\times10^{14}$ Hz
+(D) $1\times10^{13}$ Hz
+#Q 53 | Engineering Mathematics | Calculus | Easy | 45
+The value of the integral $\iint_D 3(x^2+y^2)\,dx\,dy$, where D is the shaded triangular region shown in the diagram, is _____ (rounded off to the nearest integer).
+#FIG 45 0.218 0.294 0.84 0.584 | Shaded triangle with vertices (0,0), (4,4) and (4,-4)
+#Q 54 | Networks, Signals and Systems | Circuit Analysis | Medium | 46
+A linear 2-port network is shown in Fig. (a). An ideal DC voltage source of 10 V is connected across Port 1. A variable resistance R is connected across Port 2. As R is varied, the measured voltage and current at Port 2 is shown in Fig. (b) as a $V_2$ versus $-I_2$ plot. Note that for $V_2=5$ V, $I_2=0$ mA, and for $V_2=4$ V, $I_2=-4$ mA. When the variable resistance R at Port 2 is replaced by the load shown in Fig. (c), the current $I_2$ is _______ mA (rounded off to one decimal place).
+#FIG 46 0.218 0.246 0.84 0.632 | (a) two-port with 10 V at port 1 and variable R at port 2; (b) V2 versus -I2 line; (c) load of 1 kOhm in series with a 10 V source
+#Q 55 | Networks, Signals and Systems | Discrete-time Signals | Easy | 47
+For a vector $\bar x=[x[0],x[1],\ldots,x[7]]$, the 8-point discrete Fourier transform (DFT) is denoted by $\bar X=DFT(\bar x)=[X[0],X[1],\ldots,X[7]]$, where $X[k]=\sum_{n=0}^{7}x[n]\exp\left(-j\frac{2\pi}{8}nk\right)$. Here, $j=\sqrt{-1}$. If $\bar x=[1,0,0,0,2,0,0,0]$ and $\bar y=DFT(DFT(\bar x))$, then the value of y[0] is _________ (rounded off to one decimal place).
+#Q 56 | Electronic Devices | Carrier Transport | Hard | 47
+A p-type semiconductor with zero electric field is under illumination (low level injection) in steady state condition. Excess minority carrier density is zero at $x=\pm2l_n$, where $l_n=10^{-4}$ cm is the diffusion length of electrons. Assume electronic charge, $q=-1.6\times10^{-19}$ C. The profiles of photo-generation rate of carriers and the recombination rate of excess minority carriers (R) are shown. Under these conditions, the magnitude of the current density due to the photo-generated electrons at $x=+2l_n$ is _________ mA/cm$^2$ (rounded off to two decimal places).
+#FIG 47 0.218 0.480 0.84 0.744 | Photo generation rate of 1e20 for |x| < l_n and recombination rate 1e20 exp(-|x|/l_n) within |x| < l_n
+#Q 57 | Analog Circuits | Diode Circuits | Medium | 48
+A circuit and the characteristics of the diode (D) in it are shown. The ratio of the minimum to the maximum small signal voltage gain $\frac{\partial v_{out}}{\partial v_{in}}$ is ________ (rounded off to two decimal places).
+#FIG 48 0.218 0.193 0.84 0.374 | 2 kOhm in series, then 2 kOhm in parallel with diode D, then 2 kOhm to ground; Vout taken after the first resistor
+#Q 58 | Analog Circuits | Op-amp Circuits | Medium | 48
+Consider the circuit shown with an ideal OPAMP. The output voltage $V_0$ is __________ V (rounded off to two decimal places).
+#FIG 48 0.218 0.500 0.84 0.664 | R-2R ladder with 1.6 V applied at two shunt branches, feeding an inverting op-amp with feedback 3R (R = 1 kOhm)
+#Q 59 | Analog Circuits | BJT and MOSFET Amplifiers | Easy | 49
+Consider the circuit shown with an ideal long channel nMOSFET (enhancement-mode, substrate is connected to the source). The transistor is appropriately biased in the saturation region with $V_{GG}$ and $V_{DD}$ such that it acts as a linear amplifier. $v_i$ is the small-signal ac input voltage. $v_A$ and $v_B$ represent the small-signal voltages at the nodes A and B, respectively. The value of $\frac{v_A}{v_B}$ is ________ (rounded off to one decimal place).
+#FIG 49 0.218 0.244 0.84 0.509 | MOSFET amplifier with 4 kOhm drain resistor (node A) and 2 kOhm source resistor (node B)
+#Q 60 | Control Systems | Transient and Steady-state Analysis | Easy | 49
+The block diagram of a closed-loop control system is shown in the figure. R(s), Y(s), and D(s) are the Laplace transforms of the time-domain signals r(t), y(t), and d(t), respectively. Let the error signal be defined as e(t) = r(t) − y(t). Assuming the reference input r(t) = 0 for all t, the steady-state error e(∞), due to a unit step disturbance d(t), is _________ (rounded off to two decimal places).
+#FIG 49 0.218 0.695 0.84 0.844 | Unity feedback loop with gain 10, disturbance D(s) added before the plant 1/(s(s+10))
+#Q 61 | Communications | Information Theory | Medium | 50
+The transition diagram of a discrete memoryless channel with three input symbols and three output symbols is shown in the figure. The transition probabilities are as marked. The parameter α lies in the interval [0.25, 1]. The value of α for which the capacity of this channel is maximized, is ________ (rounded off to two decimal places).
+#FIG 50 0.218 0.232 0.84 0.452 | Ternary channel: each input goes to the same symbol with probability 1 - alpha and to the next symbol cyclically with probability alpha
+#Q 62 | Communications | Information Theory | Easy | 50
+Consider communication over a memoryless binary symmetric channel using a (7, 4) Hamming code. Each transmitted bit is received correctly with probability (1 − ε), and flipped with probability ε. For each codeword transmission, the receiver performs minimum Hamming distance decoding, and correctly decodes the message bits if and only if the channel introduces at most one bit error. For ε = 0.1, the probability that a transmitted codeword is decoded correctly is _________ (rounded off to two decimal places).
+#Q 63 | Communications | Digital Communications | Medium | 51
+Consider a channel over which either symbol $x_A$ or symbol $x_B$ is transmitted. Let the output of the channel Y be the input to a maximum likelihood (ML) detector at the receiver. The conditional probability density functions for Y given $x_A$ and $x_B$ are: $f_{Y|x_A}(y)=e^{-(y+1)}u(y+1)$, $f_{Y|x_B}(y)=e^{(y-1)}\left(1-u(y-1)\right)$, where $u(\cdot)$ is the standard unit step function. The probability of symbol error for this system is _________ (rounded off to two decimal places).
+#Q 64 | Communications | Digital Communications | Medium | 51
+Consider a real valued source whose samples are independent and identically distributed random variables with the probability density function, f(x), as shown in the figure. Consider a 1 bit quantizer that maps positive samples to value α and others to value β. If α* and β* are the respective choices for α and β that minimize the mean square quantization error, then (α* − β*) = _________ (rounded off to two decimal places).
+#FIG 51 0.218 0.459 0.84 0.602 | Density rising linearly from 0 at x = -2 to a peak at x = 0, then constant up to x = 1
+#Q 65 | Electromagnetics | Maxwell's Equations | Easy | 52
+In an electrostatic field, the electric displacement density vector, $\vec D$, is given by $\vec D(x,y,z)=(x^3\vec i+y^3\vec j+xy^2\vec k)$ C/m$^2$, where $\vec i,\vec j,\vec k$ are the unit vectors along x-axis, y-axis, and z-axis, respectively. Consider a cubical region R centered at the origin with each side of length 1 m, and vertices at (±0.5 m, ±0.5 m, ±0.5 m). The electric charge enclosed within R is _________ C (rounded off to two decimal places).

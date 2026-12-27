@@ -2,6 +2,7 @@ import { Response } from 'express';
 import prisma from '../config/database';
 import { AuthRequest } from '../middleware/auth';
 import { canUse } from '../middleware/access';
+import { DepartmentCode, departmentOf, inDepartment } from '../services/department';
 import { FEATURE_KEYS } from '../services/access/featureRegistry';
 import { acceptedAnswerList, evaluateAnswer } from '../services/evaluation';
 import { calculateXP, getLevelForXP, getLevelProgress } from '../services/gamification';
@@ -76,7 +77,7 @@ export const listMockTests = async (req: AuthRequest, res: Response) => {
   try {
     const userId = req.userId!;
     const tests = await prisma.mockTest.findMany({
-      where: { userId },
+      where: { userId, ...testScope(departmentOf(req)) },
       include: {
         answers: { select: { userAnswer: true, isCorrect: true, isMarkedForReview: true } },
         session: { include: { paper: { include: { exam: true } } } }
@@ -101,8 +102,8 @@ export const createMockTest = async (req: AuthRequest, res: Response) => {
     let resolvedSessionId: string | null = null;
 
     if (sessionId) {
-      const session = await prisma.session.findUnique({
-        where: { id: String(sessionId) },
+      const session = await prisma.session.findFirst({
+        where: { id: String(sessionId), paper: { exam: { departmentCode: departmentOf(req) } } },
         include: {
           paper: { include: { exam: true } },
           questions: { include: questionListInclude, orderBy: { questionNumber: 'asc' } }
@@ -116,7 +117,7 @@ export const createMockTest = async (req: AuthRequest, res: Response) => {
       resolvedSessionId = session.id;
     } else {
       const requestedCount = Math.min(Math.max(Number(count) || 20, 5), MAX_MOCK_QUESTIONS);
-      const where = buildQuestionFilters(filters || {});
+      const where = buildQuestionFilters(filters || {}, departmentOf(req));
       const pool = await prisma.question.findMany({ where, include: questionListInclude });
       if (pool.length === 0) {
         return res.status(400).json({ error: 'No questions match the selected mock-test configuration' });
@@ -178,9 +179,12 @@ export const createMockTest = async (req: AuthRequest, res: Response) => {
   }
 };
 
-async function loadOwnedTest(userId: string, id: string) {
+/** A mock test belongs to the department its questions came from. */
+const testScope = (department: DepartmentCode) => ({ answers: { some: { question: inDepartment(department) } } });
+
+async function loadOwnedTest(userId: string, id: string, department: DepartmentCode) {
   return prisma.mockTest.findFirst({
-    where: { id, userId },
+    where: { id, userId, ...testScope(department) },
     include: {
       answers: {
         include: { question: { include: questionListInclude } },
@@ -193,7 +197,7 @@ async function loadOwnedTest(userId: string, id: string) {
 
 export const getMockTest = async (req: AuthRequest, res: Response) => {
   try {
-    const test = await loadOwnedTest(req.userId!, req.params.id);
+    const test = await loadOwnedTest(req.userId!, req.params.id, departmentOf(req));
     if (!test) return res.status(404).json({ error: 'Mock test not found' });
 
     const now = Date.now();
@@ -236,7 +240,7 @@ export const saveMockAnswer = async (req: AuthRequest, res: Response) => {
     const { questionId, answer, isMarkedForReview, timeTakenSeconds } = req.body || {};
     if (!questionId) return res.status(400).json({ error: 'questionId is required' });
 
-    const test = await prisma.mockTest.findFirst({ where: { id, userId } });
+    const test = await prisma.mockTest.findFirst({ where: { id, userId, ...testScope(departmentOf(req)) } });
     if (!test) return res.status(404).json({ error: 'Mock test not found' });
     if (test.status !== 'in_progress') return res.status(409).json({ error: 'This mock test has already been submitted' });
 
@@ -542,7 +546,7 @@ export const getMockResult = async (req: AuthRequest, res: Response) => {
     }
 
     const history = await prisma.mockTest.findMany({
-      where: { userId, status: 'submitted', id: { not: test.id } },
+      where: { userId, status: 'submitted', id: { not: test.id }, ...testScope(departmentOf(req)) },
       select: { id: true, testName: true, marksObtained: true, totalMarks: true, submittedAt: true, totalQuestions: true },
       orderBy: { submittedAt: 'desc' },
       take: 8

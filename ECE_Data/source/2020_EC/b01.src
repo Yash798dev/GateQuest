@@ -1,0 +1,468 @@
+@Q 1 | General Aptitude | Verbal Aptitude - Grammar | Easy | 1
+The untimely loss of life is a cause of serious global concern as thousands of people get killed _____ accidents every year while many other die _____ diseases like cardio vascular disease, cancer, etc.
+(A) in, of
+(B) from, of
+(C) during, from
+(D) from, from
+%C preposition usage :: One is killed "in" an accident and dies "of" a disease.
+%U Choose the prepositions that conventionally follow "killed" (with accidents) and "die" (with diseases).
+%S The standard expression for the event during which death happens is "killed in an accident". For the cause of death by illness the standard expression is "die of a disease". So the pair is "in, of".
+%F **Option A - in, of.**
+%oA Both prepositions match standard usage: killed in accidents and die of diseases.
+%oB "Killed from accidents" is not idiomatic English, although "die of" is correct in the second blank.
+%oC "Killed during accidents" is unidiomatic and "die from" is paired with the wrong first choice.
+%oD "Killed from accidents" is incorrect usage, so the first preposition rules this pair out.
+%T Learn fixed verb and preposition pairs: die of a disease, killed in an accident.
+@Q 2 | General Aptitude | Verbal Aptitude - Grammar | Easy | 1
+He was not only accused of theft _____ of conspiracy.
+(A) rather
+(B) but also
+(C) but even
+(D) rather than
+%C correlative conjunctions :: "Not only" is completed by "but also".
+%U Complete the correlative pair begun by "not only".
+%S The construction "not only X but also Y" adds a second item to the first. Here X is "of theft" and Y is "of conspiracy", so the blank is "but also".
+%F **Option B - but also.**
+%oA "Rather" expresses preference or correction and does not complete the "not only" pattern.
+%oB This is the standard partner of "not only" and joins the two charges correctly.
+%oC "But even" is not the fixed correlative partner and reads awkwardly in formal writing.
+%oD "Rather than" sets up a contrast that replaces one item, contradicting "not only".
+%T Treat "not only ... but also" as a single unit.
+@Q 3 | General Aptitude | Verbal Aptitude - Analogy | Easy | 1
+Select the word that fits the analogy: Explicit : Implicit :: Express : _____
+(A) Impress
+(B) Repress
+(C) Compress
+(D) Suppress
+%C antonym analogy :: The first pair are opposites, so the second pair must be opposites of the same kind.
+%U Find the word that is opposed to "express" as "implicit" is opposed to "explicit".
+%S "Explicit" means openly stated and "implicit" means left unstated or held within. The counterpart of "express" (to show outwardly) is "repress" (to hold back a feeling inwardly). The pair also mirrors the change of prefix from ex- (out) to an inward form.
+%F **Option B - Repress.**
+%oA To impress is to influence or make a mark on someone, which is not the opposite of expressing.
+%oB To repress is to keep feelings or thoughts within, the natural opposite of expressing them.
+%oC To compress is to squeeze into less space and has no opposition to expressing an idea.
+%oD Suppress is close in meaning, but it stresses forceful stopping by authority and does not match as well as repress.
+%T In analogies, keep both the meaning relation and the word pattern in view.
+@Q 4 | General Aptitude | Verbal Aptitude - Reading Comprehension | Easy | 1
+The Canadian constitution requires that equal importance be given to English and French. Last year, Air Canada lost a lawsuit, and had to pay a six-figure fine to a French-speaking couple after they filed complaints about formal in-flight announcements in English lasting 15 seconds, as opposed to informal 5 second messages in French.
+The French-speaking couple were upset at _____.
+(A) the in-flight announcements being made in English.
+(B) the English announcements being clearer than the French ones.
+(C) the English announcements being longer than the French ones.
+(D) equal importance being given to English and French.
+%C inference from a passage :: Identify the specific grievance stated in the text.
+%U Find what exactly the couple complained about.
+%S The passage contrasts formal 15 second English announcements with informal 5 second French ones, against a requirement of equal importance. The unequal length and treatment is the grievance, so the couple objected to the English announcements being longer.
+%F **Option C.**
+%oA The couple did not object to English as such; the law itself requires both languages to be used.
+%oB The passage says nothing about clarity of either set of announcements.
+%oC The stated contrast of 15 seconds against 5 seconds shows that unequal length was the complaint.
+%oD Equal importance is what the constitution requires and what the couple wanted, not what upset them.
+%T Answer from the contrast the passage actually draws.
+@Q 5 | General Aptitude | Quantitative Aptitude - Functions | Medium | 1
+A superadditive function $f(\cdot)$ satisfies the following property $f(x_1+x_2)\ge f(x_1)+f(x_2)$. Which of the following functions is a superadditive function for $x>1$?
+(A) $e^x$
+(B) $\sqrt x$
+(C) $1/x$
+(D) $e^{-x}$
+%C superadditivity :: Test whether the value at a sum is at least the sum of the values.
+%U Check the inequality for each function with both arguments greater than 1.
+%S For $e^x$: $e^{x_1+x_2}=ab$ with $a=e^{x_1}>e$ and $b=e^{x_2}>e$. Since $(a-1)(b-1)>1$, $ab>a+b$, so the property holds. For $\sqrt x$, $\sqrt{4}<\sqrt2+\sqrt2$. For $1/x$ and $e^{-x}$ the functions decrease, so the value at the larger argument is smaller than each term.
+%F **Option A.**
+%oA The product of two numbers both larger than 2 exceeds their sum, so the exponential is superadditive.
+%oB The square root is subadditive: for x1 = x2 = 2 the left side is 2 and the right side is about 2.83.
+%oC 1/(x1 + x2) is smaller than 1/x1 alone, so it cannot exceed the sum of the two reciprocals.
+%oD A decaying exponential gives a value smaller than either term, violating the inequality.
+%T Decreasing positive functions can never be superadditive.
+@Q 6 | General Aptitude | Verbal Aptitude - Reading Comprehension | Easy | 2
+The global financial crisis in 2008 is considered to be the most serious world-wide financial crisis, which started with the sub-prime lending crisis in USA in 2007. The sub-prime lending crisis led to the banking crisis in 2008 with the collapse of Lehman Brothers in 2008. The sub-prime lending refers to the provision of loans to those borrowers who may have difficulties in repaying loans, and it arises because of excess liquidity following the East Asian crisis.
+Which one of the following sequences shows the correct precedence as per the given passage?
+(A) East Asian crisis → subprime lending crisis → banking crisis → global financial crisis.
+(B) Subprime lending crisis → global financial crisis → banking crisis → East Asian crisis.
+(C) Banking crisis → subprime lending crisis → global financial crisis → East Asian crisis.
+(D) Global financial crisis → East Asian crisis → banking crisis → subprime lending crisis.
+%C causal ordering :: Follow the "led to" and "because of" links in the passage.
+%U Arrange the four crises from earliest cause to latest effect.
+%S Excess liquidity after the East Asian crisis gave rise to sub-prime lending. The sub-prime lending crisis led to the banking crisis, and the whole chain became the global financial crisis of 2008. So the order is East Asian → sub-prime → banking → global.
+%F **Option A.**
+%oA It follows the causal links exactly as the passage states them.
+%oB It puts the East Asian crisis last, although the passage says sub-prime lending arose after it.
+%oC It places the banking crisis before sub-prime lending, reversing cause and effect.
+%oD It starts from the global crisis, which is the final outcome of the chain.
+%T Mark the cause and effect words before ordering events.
+@Q 7 | General Aptitude | Quantitative Aptitude - Clocks | Easy | 2
+It is quarter past three in your watch. The angle between the hour hand and the minute hand is _____.
+(A) $0^\circ$
+(B) $7.5^\circ$
+(C) $15^\circ$
+(D) $22.5^\circ$
+%C clock angles :: The minute hand turns 6 degrees per minute and the hour hand 0.5 degree per minute.
+%U Locate both hands at 3:15 and take the difference.
+%S At 3:15 the minute hand is at $15\times6=90^\circ$. The hour hand is at $3\times30+15\times0.5=97.5^\circ$. The difference is $7.5^\circ$.
+%F **Option B - 7.5 degrees.**
+%oA The hands do not coincide because the hour hand has already moved past the 3 mark.
+%oB The hour hand is a quarter of the way from 3 to 4, that is 7.5 degrees ahead.
+%oC 15 degrees would mean the hour hand had moved half way to 4, which happens at 3:30.
+%oD 22.5 degrees corresponds to the hour hand moving three quarters of the way to 4.
+%T The hour hand keeps moving between hour marks.
+@Q 8 | General Aptitude | Quantitative Aptitude - Mensuration | Easy | 2
+A circle with centre O is shown in the figure. A rectangle PQRS of maximum possible area is inscribed in the circle. If the radius of the circle is a, then the area of the shaded portion is _____.
+(A) $\pi a^2-a^2$
+(B) $\pi a^2-\sqrt2a^2$
+(C) $\pi a^2-2a^2$
+(D) $\pi a^2-3a^2$
+#FIG 2 0.35 0.470 0.62 0.636 | Circle of radius a with an inscribed rectangle PQRS; the region between them is shaded
+%C maximum rectangle in a circle :: The largest inscribed rectangle is a square with diagonal equal to the diameter.
+%U Subtract the largest inscribed rectangle's area from the circle's area.
+%S The diagonal of an inscribed rectangle is $2a$. The area $\frac12(2a)^2\sin\theta$ is largest when the diagonals are perpendicular, giving a square of area $2a^2$. Shaded area $=\pi a^2-2a^2$.
+%F **Option C.**
+%oA This takes the inscribed area as a², which is only half of the largest possible rectangle.
+%oB √2 a² would be the area of a rectangle whose diagonals meet at 45 degrees, not the maximum.
+%oC The inscribed square has side √2 a and area 2a², which is subtracted from the circle.
+%oD 3a² exceeds the maximum inscribed area of 2a², so such a rectangle cannot exist.
+%T Among rectangles with a fixed diagonal the square has the largest area.
+@Q 9 | General Aptitude | Quantitative Aptitude - Algebra | Easy | 2
+a, b, c are real numbers. The quadratic equation $ax^2-bx+c=0$ has equal roots, which is β, then
+(A) $\beta=b/a$
+(B) $\beta^2=ac$
+(C) $\beta^3=bc/(2a^2)$
+(D) $b^2\ne4ac$
+%C equal roots of a quadratic :: Sum of roots $=b/a$ and product $=c/a$.
+%U Express powers of the repeated root in terms of the coefficients.
+%S With both roots equal to β: $2\beta=b/a$ and $\beta^2=c/a$. Multiplying, $\beta^3=\frac{b}{2a}\cdot\frac ca=\frac{bc}{2a^2}$.
+%F **Option C.**
+%oA The sum of the two roots is b/a, so each root is b/(2a), half of this value.
+%oB The product of roots is c/a, not ac, unless a happens to equal one.
+%oC It is the product of β = b/(2a) and β² = c/a, so it holds always.
+%oD Equal roots require the discriminant b² − 4ac to be exactly zero.
+%T Use Vieta's relations instead of the quadratic formula.
+@Q 10 | General Aptitude | Quantitative Aptitude - Data Interpretation | Easy | 3
+The following figure shows the data of students enrolled in 5 years (2014 to 2018) for two schools P and Q. During this period, the ratio of the average number of the students enrolled in school P to the average of the difference of the number of students enrolled in schools P and Q is _____.
+(A) 8 : 23
+(B) 23 : 8
+(C) 23 : 31
+(D) 31 : 23
+#FIG 3 0.27 0.082 0.67 0.284 | Bar chart of students (thousands) in schools P and Q for 2014 to 2018
+%C ratio of averages :: Averages over the same number of years reduce to a ratio of totals.
+%U Total school P's enrolment and the yearly differences.
+%S From the chart: P = 3, 5, 5, 6, 4 (total 23) and Q = 4, 7, 8, 7, 5. The differences are 1, 2, 3, 1, 1 (total 8). Ratio $=\frac{23/5}{8/5}=23:8$.
+%F **Option B - 23 : 8.**
+%oA This is the reciprocal ratio, average difference to average of school P.
+%oB The totals 23 and 8 give the required ratio directly.
+%oC 23 : 31 compares school P with school Q, not with the differences.
+%oD 31 : 23 is the ratio of school Q's total to school P's total.
+%T When both averages share the divisor, just compare totals.
+@Q 11 | Engineering Mathematics | Linear Algebra | Easy | 3
+If $v_1,v_2,\ldots,v_6$ are six vectors in $\mathbb R^4$, which one of the following statements is FALSE?
+(A) It is not necessary that these vectors span $\mathbb R^4$.
+(B) These vectors are not linearly independent.
+(C) Any four of these vectors form a basis for $\mathbb R^4$.
+(D) If $\{v_1,v_3,v_5,v_6\}$ spans $\mathbb R^4$, then it forms a basis for $\mathbb R^4$.
+%C basis and dimension :: In $\mathbb R^4$ at most four vectors can be independent, and four spanning vectors form a basis.
+%U Identify the statement that can fail for some choice of six vectors.
+%S Six vectors in a four dimensional space must be dependent. They need not span the space (all could be multiples of one vector). Four vectors chosen from them need not be independent: two of them could be identical. Four vectors that span $\mathbb R^4$ are necessarily a basis.
+%F **Option C is false.**
+%oA True: for example all six vectors could lie on one line, so this is not the false statement.
+%oB True: more than four vectors in a four dimensional space are always linearly dependent.
+%oC False: four of the vectors may be dependent, for instance when two of them are equal.
+%oD True: a spanning set whose size equals the dimension is automatically linearly independent.
+%T Watch for words like "any" that claim something for every possible choice.
+@Q 12 | Engineering Mathematics | Vector Analysis | Easy | 3
+For a vector field $\vec A$, which one of the following is FALSE?
+(A) $\vec A$ is solenoidal if $\nabla\cdot\vec A=0$.
+(B) $\nabla\times\vec A$ is another vector field.
+(C) $\vec A$ is irrotational if $\nabla^2\vec A=0$.
+(D) $\nabla\times(\nabla\times\vec A)=\nabla(\nabla\cdot\vec A)-\nabla^2\vec A$
+%C vector calculus definitions :: Irrotational means zero curl, solenoidal means zero divergence.
+%U Spot the incorrect definition or identity.
+%S A field is irrotational when $\nabla\times\vec A=0$. A vanishing Laplacian is a different condition (the field is harmonic). For example $\vec A=-y\hat x+x\hat y$ has $\nabla^2\vec A=0$ but curl $2\hat z$. The other three statements are standard.
+%F **Option C is false.**
+%oA This is the definition of a solenoidal field, so the statement is true.
+%oB The curl of a vector field is again a vector field, so the statement is true.
+%oC Irrotational requires zero curl; a zero Laplacian does not guarantee it, so this is false.
+%oD This is the standard curl of curl identity and holds for any twice differentiable field.
+%T Keep curl, divergence and Laplacian conditions distinct.
+@Q 13 | Engineering Mathematics | Calculus | Easy | 3
+The partial derivative of the function $f(x,y,z)=e^{1-x\cos y}+xze^{-1/(1+y^2)}$ with respect to x at the point (1, 0, e) is
+(A) −1
+(B) 0
+(C) 1
+(D) $\frac1e$
+%C partial differentiation :: Differentiate with respect to x treating y and z as constants.
+%U Compute $\partial f/\partial x$ and substitute the point.
+%S $\frac{\partial f}{\partial x}=-\cos y\,e^{1-x\cos y}+ze^{-1/(1+y^2)}$. At $(1,0,e)$: the first term is $-1\cdot e^{0}=-1$ and the second is $e\cdot e^{-1}=1$. The sum is 0.
+%F **Option B - 0.**
+%oA −1 is only the derivative of the first term and ignores the second term.
+%oB The two contributions −1 and +1 cancel at the given point.
+%oC +1 is only the derivative of the second term and ignores the first term.
+%oD 1/e would result from evaluating the second term with z = 1 instead of z = e.
+%T Substitute the point only after differentiating.
+@Q 14 | Engineering Mathematics | Differential Equations | Easy | 3
+The general solution of $\frac{d^2y}{dx^2}-6\frac{dy}{dx}+9y=0$ is
+(A) $y=C_1e^{3x}+C_2e^{-3x}$
+(B) $y=(C_1+C_2x)e^{-3x}$
+(C) $y=(C_1+C_2x)e^{3x}$
+(D) $y=C_1e^{3x}$
+%C repeated characteristic root :: A double root m gives $y=(C_1+C_2x)e^{mx}$.
+%U Solve the auxiliary equation and write the general solution.
+%S The auxiliary equation is $m^2-6m+9=(m-3)^2=0$, giving $m=3$ twice. A second order equation needs two independent solutions, $e^{3x}$ and $xe^{3x}$. So $y=(C_1+C_2x)e^{3x}$.
+%F **Option C.**
+%oA These roots ±3 belong to y'' − 9y = 0, not to the given equation.
+%oB The repeated root is +3; −3 would arise if the middle term were +6y'.
+%oC The double root 3 gives this two parameter solution.
+%oD It has only one arbitrary constant, so it cannot be the general solution of a second order equation.
+%T Multiply by x to obtain the second solution for a repeated root.
+@Q 15 | Networks, Signals and Systems | LTI Systems | Medium | 4
+The output y[n] of a discrete-time system for an input x[n] is $y[n]=\max_{-\infty\le k\le n}|x[k]|$. The unit impulse response of the system is
+(A) 0 for all n.
+(B) 1 for all n.
+(C) unit step signal u[n].
+(D) unit impulse signal δ[n].
+%C impulse response :: Apply $x[n]=\delta[n]$ to the system definition directly.
+%U Compute the running maximum of the magnitude of an impulse.
+%S With $x=\delta$, for $n<0$ all samples up to n are zero, so $y=0$. For $n\ge0$ the set includes $x[0]=1$, so the maximum is 1 and stays there. Hence $h[n]=u[n]$. (The system is non-linear, so h does not fully describe it.)
+%F **Option C - u[n].**
+%oA The output becomes 1 once the impulse arrives, so it is not zero for all n.
+%oB Before n = 0 no non-zero sample has been seen, so the output is 0 there.
+%oC The running maximum holds the value 1 for every n from 0 onwards.
+%oD The maximum remembers past samples, so the output does not return to zero after n = 0.
+%T A running maximum holds its peak for ever.
+@Q 16 | Electronic Devices | Energy Bands and Semiconductors | Easy | 4
+A single crystal intrinsic semiconductor is at a temperature of 300 K with effective density of states for holes twice that of electrons. The thermal voltage is 26 mV. The intrinsic Fermi level is shifted from mid-bandgap energy level by
+(A) 18.02 meV.
+(B) 9.01 meV.
+(C) 13.45 meV.
+(D) 26.90 meV.
+%C intrinsic Fermi level :: $E_i=E_{mid}+\frac{kT}{2}\ln\frac{N_V}{N_C}$.
+%U Find the offset caused by unequal densities of states.
+%S Start from $n_i=p_i$: $N_C e^{-(E_C-E_i)/kT}=N_V e^{-(E_i-E_V)/kT}$. Solving for $E_i$ gives $E_i=E_{mid}+\frac{kT}{2}\ln\frac{N_V}{N_C}$.
+
+With $N_V=2N_C$: $E_i-E_{mid}=\frac{26}{2}\ln2=13\times0.693=9.01$ meV. The sign is positive, so the level moves towards the conduction band.
+%F **Option B - 9.01 meV.**
+%oA 18.02 meV is kT ln 2, which omits the factor of one half.
+%oB It equals $(kT/2)\ln 2$ with $kT=26$ meV, which is $13\times0.693=9.01$ meV.
+%oC 13.45 meV does not follow from a density of states ratio of two.
+%oD 26.90 meV is roughly kT itself and ignores both the half and the logarithm.
+%T The level moves towards the band with the smaller density of states.
+@Q 17 | Electronic Devices | Carrier Transport | Medium | 4
+Consider the recombination process via bulk traps in a forward biased pn homojunction diode. The maximum recombination rate is $U_{max}$. If the electron and the hole capture cross-sections are equal, which one of the following is FALSE?
+(A) With all other parameters unchanged, $U_{max}$ decreases if the intrinsic carrier density is reduced.
+(B) $U_{max}$ occurs at the edges of the depletion region in the device.
+(C) $U_{max}$ depends exponentially on the applied bias.
+(D) With all other parameters unchanged, $U_{max}$ increases if the thermal velocity of the carriers increases.
+%C Shockley-Read-Hall recombination :: In the depletion region $U_{max}\approx\frac{\sigma v_{th}N_tn_i}{2}e^{V/2V_T}$, occurring where $n=p$.
+%U Find the statement inconsistent with the trap recombination expression.
+%S With equal cross-sections the rate is largest where $n=p=n_ie^{V/2V_T}$, a point inside the depletion region near its middle, not at the edges. At the edges one carrier type vastly outnumbers the other. $U_{max}$ is proportional to $n_i$ and $v_{th}$ and exponential in V, so A, C and D are true.
+%F **Option B is false.**
+%oA True: the maximum rate is directly proportional to the intrinsic carrier density.
+%oB False: the maximum lies inside the depletion region where electron and hole densities are equal.
+%oC True: the carrier densities at that point grow as the exponential of V/(2VT).
+%oD True: the capture rate, and hence recombination, is proportional to the thermal velocity.
+%T Recombination peaks where n equals p.
+@Q 18 | Analog Circuits | Op-amp Circuits | Medium | 4
+The components in the circuit shown below are ideal. If the op-amp is in positive feedback and the input voltage $V_i$ is a sine wave of amplitude 1 V, the output voltage $V_o$ is
+(A) a non-inverted sine wave of 2 V amplitude.
+(B) an inverted sine wave of 1 V amplitude.
+(C) a square wave of 5 V amplitude.
+(D) a constant of either +5 V or −5 V.
+#FIG 4 0.22 0.678 0.66 0.818 | Op-amp with +5 V and -5 V rails, 1 kOhm from Vi to the non-inverting input and 1 kOhm feedback to it
+%C non-inverting Schmitt trigger :: The output switches only when the non-inverting input crosses the inverting input voltage.
+%U Find the switching thresholds and compare them with the input amplitude.
+%S $V_+=\frac{V_i+V_o}{2}$ and $V_-=0$. Switching needs $V_i=-V_o$, so the thresholds are $\pm5$ V. The input only swings ±1 V and never reaches them. The output therefore stays at whichever saturation level it started in.
+%F **Option D.**
+%oA Positive feedback drives the op-amp into saturation, so it cannot amplify linearly.
+%oB There is no linear operating region, so an inverted sine wave cannot appear.
+%oC A square wave would require the input to cross ±5 V, but its amplitude is only 1 V.
+%oD The output remains latched at +5 V or −5 V depending on its initial state.
+%T Always compare the input range with the Schmitt thresholds.
+@Q 19 | Networks, Signals and Systems | Circuit Analysis | Medium | 5
+In the circuit shown below, the Thevenin voltage $V_{TH}$ is
+(A) 2.4 V
+(B) 2.8 V
+(C) 3.6 V
+(D) 4.5 V
+#FIG 5 0.26 0.064 0.65 0.165 | 1 A source with 1 Ohm, 2 V source and 2 Ohm in series, 2 A source with 2 Ohm, and 4 Ohm to the open output
+%C nodal analysis for open circuit voltage :: With no current in the 4 Ω resistor, $V_{TH}$ equals the voltage at the second node.
+%U Find the open circuit voltage at the node with the 2 A source.
+%S Let the node voltages be $V_a$ and $V_b$, and i the current from a to b through the 2 V source and 2 Ω: $i=\frac{V_a+2-V_b}{2}$.
+Node a: $V_a=1-i$. Node b: $V_b=2(i+2)$.
+Substituting: $2i=1-i+2-2i-4$, so $i=-0.2$ A and $V_b=3.6$ V.
+%F **Option C - 3.6 V.**
+%oA 2.4 V does not satisfy KCL at node b with the 2 A source and 2 Ω resistor.
+%oB 2.8 V would imply a branch current that is inconsistent with the equation at node a.
+%oC Solving both node equations gives 3.6 V, and no drop occurs across the open 4 Ω resistor.
+%oD 4.5 V would require 2.25 A in the 2 Ω shunt, more than the sources can deliver to that node.
+%T A series resistor leading to an open terminal drops no voltage.
+@Q 20 | Digital Circuits | Combinational Circuits | Easy | 5
+The figure below shows a multiplexer where $S_1$ and $S_0$ are the select lines, $I_0$ to $I_3$ are the input data lines, EN is the enable line, and F(P, Q, R) is the output. F is
+(A) $PQ+\bar QR$.
+(B) $P+Q\bar R$.
+(C) $P\bar QR+\bar PQ$.
+(D) $\bar Q+PR$.
+#FIG 5 0.27 0.321 0.62 0.509 | 4-to-1 multiplexer with active low enable tied to 0, inputs R, 0, R, 1 and select lines P and Q
+%C multiplexer expression :: $F=\sum(\text{select minterm})\times I_k$.
+%U Write the output expression from the data inputs.
+%S The active-low enable is at 0, so the MUX is enabled.
+$F=\bar P\bar Q R+\bar PQ\cdot0+P\bar QR+PQ\cdot1$
+$=\bar QR(\bar P+P)+PQ=PQ+\bar QR$.
+%F **Option A.**
+%oA Combining the two R terms gives Q̄R, and the fourth input contributes PQ.
+%oB This would make F equal 1 whenever P = 1, but for P = 1, Q = 0, R = 0 the output is 0.
+%oC It gives F = 1 for P = 0, Q = 1, yet input I1 is tied to 0.
+%oD It gives F = 1 for Q = 0 regardless of R, but I0 and I2 are connected to R.
+%T Check the polarity of the enable pin before writing the expression.
+@Q 21 | Control Systems | Frequency Response, Bode and Nyquist Plots | Medium | 5
+The pole-zero map of a rational function G(s) is shown below. When the closed contour Γ is mapped into the G(s)-plane, then the mapping encircles
+(A) the origin of the G(s)-plane once in the counter-clockwise direction.
+(B) the origin of the G(s)-plane once in the clockwise direction.
+(C) the point −1 + j0 of the G(s)-plane once in the counter-clockwise direction.
+(D) the point −1 + j0 of the G(s)-plane once in the clockwise direction.
+#FIG 5 0.22 0.670 0.65 0.883 | s-plane pole-zero map with a clockwise circular contour enclosing three zeros and two poles
+%C principle of the argument :: The image of a contour encircles the origin $Z-P$ times in the same sense as the contour.
+%U The contour $\Gamma$ in the s-plane is clockwise. Count the zeros and poles of G(s) inside it and apply the argument principle.
+%S Inside the circle there are 3 zeros and 2 poles. The contour is traversed clockwise. The image therefore encircles the origin $3-2=1$ time, clockwise. Encirclements of −1 relate to $1+G(s)$, about which the map gives no information.
+%F **Option B.**
+%oA The count is right but the direction follows the clockwise contour since Z exceeds P.
+%oB Z − P = 1 with a clockwise contour gives one clockwise encirclement of the origin.
+%oC Encircling −1 depends on the zeros of 1 + G(s), which are not shown in the map.
+%oD The argument principle applied to G(s) concerns the origin, not the point −1.
+%T Origin encirclements count zeros and poles of G itself.
+@Q 22 | Communications | Digital Communications | Easy | 6
+A digital communication system transmits a block of N bits. The probability of error in decoding a bit is α. The error event of each bit is independent of the error events of the other bits. The received block is declared erroneous if at least one of its bits is decoded wrongly. The probability that the received block is erroneous is
+(A) $N(1-\alpha)$
+(B) $\alpha^N$
+(C) $1-\alpha^N$
+(D) $1-(1-\alpha)^N$
+%C complement rule :: P(at least one error) = 1 − P(no error).
+%U Find the probability that not all bits are correct.
+%S Each bit is correct with probability $1-\alpha$. By independence all N are correct with probability $(1-\alpha)^N$. So the block error probability is $1-(1-\alpha)^N$.
+%F **Option D.**
+%oA N(1 − α) can exceed one and is therefore not a probability.
+%oB α^N is the probability that every bit is in error, not at least one.
+%oC 1 − α^N is the probability that at least one bit is correct.
+%oD It is the complement of the event that all N bits are decoded correctly.
+%T For "at least one", compute the complement.
+@Q 23 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 6
+The impedances Z = jX, for all X in the range (−∞, ∞), map to the Smith chart as
+(A) a circle of radius 1 with centre at (0, 0).
+(B) a point at the centre of the chart.
+(C) a line passing through the centre of the chart.
+(D) a circle of radius 0.5 with centre at (0.5, 0).
+%C Smith chart mapping :: $\Gamma=\frac{z-1}{z+1}$; purely reactive loads have $|\Gamma|=1$.
+%U Find the locus of the reflection coefficient for pure reactances.
+%S For $z=jx$: $\Gamma=\frac{jx-1}{jx+1}$, whose numerator and denominator have the same magnitude, so $|\Gamma|=1$ for all x. The locus is the outer circle of the chart, the $r=0$ circle.
+%F **Option A.**
+%oA It is the zero resistance circle, the outer boundary of the Smith chart.
+%oB Only the matched load z = 1 maps to the centre, and it is not purely reactive.
+%oC The line through the centre is the real axis, which represents pure resistances.
+%oD This is the r = 1 circle, containing impedances with unit normalised resistance.
+%T Lossless loads reflect all the power, so they lie on the rim.
+@Q 24 | Networks, Signals and Systems | Discrete-time Signals | Medium | 6
+Which one of the following pole-zero plots corresponds to the transfer function of an LTI system characterized by the input-output difference equation $y[n]=\sum_{k=0}^{3}(-1)^kx[n-k]$?
+(A) Third order pole at the origin; zeros at z = 1, j and −j.
+(B) Third order pole at the origin; zeros at z = −1, j and −j.
+(C) Third order pole at the origin; zeros at z = −1 and a conjugate pair on the unit circle in the right half plane.
+(D) Fourth order pole at the origin; zeros at z = 1, −1, j and −j.
+#FIG 6 0.08 0.450 0.50 0.868 | Pole-zero plots for options (A) and (B)
+#FIG 7 0.08 0.028 0.50 0.445 | Pole-zero plots for options (C) and (D)
+%C zeros of an FIR filter :: Factor $H(z)$ to find the zeros; the causal FIR poles are at the origin.
+%U Factorise the transfer function of the four-tap filter.
+%S $H(z)=1-z^{-1}+z^{-2}-z^{-3}=(1-z^{-1})(1+z^{-2})=\frac{(z-1)(z^2+1)}{z^3}$.
+Zeros: $z=1,\ \pm j$. Poles: three at the origin.
+%F **Option A.**
+%oA The factors give zeros at 1 and ±j with a triple pole at z = 0.
+%oB A zero at −1 would require H(−1) = 0, but H(−1) = 1 + 1 + 1 + 1 = 4.
+%oC These zeros do not satisfy z² + 1 = 0, and z = −1 is not a zero of H(z).
+%oD The filter has order three, so it cannot have four zeros or a fourth order pole.
+%T Test z = 1 and z = −1 first to eliminate options.
+@Q 25 | Networks, Signals and Systems | Circuit Analysis | Easy | 7
+In the given circuit, the two-port network has the impedance matrix $[Z]=\begin{bmatrix}40&60\\60&120\end{bmatrix}$. The value of $Z_L$ for which maximum power is transferred to the load is ___________ Ω.
+#FIG 7 0.20 0.552 0.66 0.680 | 120 V source with 10 Ohm feeding a two-port Z network loaded by Z_L
+%C output impedance of a two-port :: $Z_{out}=z_{22}-\frac{z_{12}z_{21}}{z_{11}+Z_s}$.
+%U Find the Thevenin impedance seen by the load.
+%S With source resistance 10 Ω:
+$Z_{out}=120-\frac{60\times60}{40+10}=120-72=48$ Ω.
+Maximum power transfer for this resistive network needs $Z_L=48$ Ω.
+%F **48 Ω**
+%T Include the source resistance when finding the output impedance.
+@Q 26 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Easy | 7
+The current in the RL-circuit shown below is $i(t)=10\cos(5t-\pi/4)$ A. The value of the inductor (rounded off to two decimal places) is ______ H.
+#FIG 7 0.25 0.755 0.65 0.904 | Series R-L circuit driven by 200 cos(5t) V
+%C series RL phasor :: $|Z|=V_m/I_m$ and the lag angle is $\tan^{-1}(\omega L/R)$.
+%U Use the amplitude and phase of the current to find the reactance.
+%S The source is $200\cos 5t$ V and the current is $10\cos(5t-\pi/4)$ A, so $|Z|=200/10=20$ Ω and the current lags the voltage by 45°.
+
+For a series RL branch $\tan 45^\circ=\omega L/R$, so $R=\omega L$ and $|Z|=\sqrt2\,\omega L$. Hence $\omega L=20/\sqrt2=14.14$ Ω and, with $\omega=5$ rad/s, $L=14.14/5=2.83$ H.
+%F **2.83 H**
+%T A 45 degree phase angle means resistance equals reactance.
+@Q 27 | Analog Circuits | Diode Circuits | Easy | 8
+In the circuit shown below, all the components are ideal and the input voltage is sinusoidal. The magnitude of the steady-state output $V_o$ (rounded off to two decimal places) is _______ V.
+#FIG 8 0.14 0.114 0.75 0.255 | Voltage doubler with C1, D1, D2 and C2 driven by 230 V rms
+%C voltage doubler :: A clamper followed by a peak detector gives an output of twice the peak input.
+%U Find the steady-state voltage across the output capacitor.
+%S $C_1$ and $D_1$ clamp the input so that the middle node swings from 0 to $2V_m$. $D_2$ and $C_2$ hold that peak. $V_m=230\sqrt2=325.27$ V, so $V_o=2V_m=650.54$ V.
+%F **650.54 V**
+%T Convert RMS to peak before doubling.
+@Q 28 | Analog Circuits | Op-amp Circuits | Easy | 8
+In the circuit shown below, all the components are ideal. If $V_i$ is +2 V, the current $I_o$ sourced by the op-amp is _______ mA.
+#FIG 8 0.28 0.334 0.60 0.498 | Non-inverting amplifier with two 1 kOhm feedback resistors and a 1 kOhm load
+%C output current of a non-inverting amplifier :: The op-amp supplies both the load current and the feedback current.
+%U Find the output voltage and add the two branch currents.
+%S Gain $=1+1/1=2$, so $V_o=4$ V, within the ±5 V rails. Load current $=4/1k=4$ mA. Feedback current $=(4-2)/1k=2$ mA. Total $I_o=6$ mA.
+%F **6 mA**
+%T Do not forget the feedback path when computing op-amp output current.
+@Q 29 | Digital Circuits | Computer Organization | Easy | 8
+In an 8085 microprocessor, the number of address lines required to access a 16 K byte memory bank is _________.
+%C address lines :: n lines address $2^n$ locations.
+%U Find the smallest number of address lines n for which $2^n$ covers a 16 K byte memory bank.
+%S $16K=16\times1024=2^4\times2^{10}=2^{14}$. So 14 address lines are needed. The 8085 has 16 address lines, of which 14 select the byte within the bank.
+%F **14**
+%T 1 K corresponds to 10 address lines; add one line for each doubling.
+@Q 30 | Digital Circuits | Data Converters | Easy | 8
+A 10-bit D/A converter is calibrated over the full range from 0 to 10 V. If the input to the D/A converter is 13A (in hex), the output (rounded off to three decimal places) is ________ V.
+%C DAC output :: $V_o=\text{code}\times\frac{V_{FS}}{2^n-1}$ when the full code gives full scale.
+%U Convert the hexadecimal code and scale it.
+%S $13A_{16}=1\times256+3\times16+10=314$. With full range meaning code 1023 gives 10 V: $V_o=314\times\frac{10}{1023}=3.069$ V. (Using 1024 levels gives 3.066 V; both lie in the accepted range.)
+%F **3.069 V**
+%T Convert hex digit by digit using powers of 16.
+@Q 31 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 8
+A transmission line of length 3λ/4 and having a characteristic impedance of 50 Ω is terminated with a load of 400 Ω. The impedance (rounded off to two decimal places) seen at the input end of the transmission line is _______ Ω.
+%C odd quarter-wave line :: For length $(2n+1)\lambda/4$, $Z_{in}=Z_0^2/Z_L$.
+%U Transform the load through three quarter wavelengths.
+%S $3\lambda/4=\lambda/2+\lambda/4$. The half wave section repeats impedance, so the line behaves as a quarter-wave transformer: $Z_{in}=\frac{50^2}{400}=6.25$ Ω.
+%F **6.25 Ω**
+%T Remove whole half wavelengths before transforming.
+@Q 32 | Communications | Information Theory | Easy | 8
+A binary random variable X takes the value +2 or −2. The probability P(X = +2) = α. The value of α (rounded off to one decimal place), for which the entropy of X is maximum, is ________.
+%C binary entropy :: $H(\alpha)=-\alpha\log_2\alpha-(1-\alpha)\log_2(1-\alpha)$.
+%U Maximise the entropy of the two-valued variable.
+%S $\frac{dH}{d\alpha}=\log_2\frac{1-\alpha}{\alpha}=0$ gives $\alpha=0.5$, where $H=1$ bit. The actual values ±2 do not affect entropy.
+%F **0.5**
+%T Entropy is maximum for equally likely outcomes.
+@Q 33 | Control Systems | Routh-Hurwitz Stability and Root Locus | Easy | 8
+The loop transfer function of a negative feedback system is $G(s)H(s)=\frac{K(s+11)}{s(s+2)(s+8)}$. The value of K, for which the system is marginally stable, is _________.
+%C Routh marginal stability :: For $a_3s^3+a_2s^2+a_1s+a_0$, marginal stability is $a_2a_1=a_3a_0$.
+%U Find the gain at which poles reach the imaginary axis.
+%S The characteristic equation is $1+G(s)H(s)=0$, that is $s(s+2)(s+8)+K(s+11)=0$, which expands to $s^3+10s^2+(16+K)s+11K=0$.
+
+For marginal stability the $s^1$ row of the Routh array vanishes: $10(16+K)=11K$, so $160+10K=11K$ and $K=160$.
+%F **160**
+%T For cubics compare the product of inner and outer coefficients.
+@Q 34 | Communications | Random Processes | Medium | 8
+The random variable $Y=\int_{-\infty}^{\infty}W(t)\phi(t)dt$, where $\phi(t)=1$ for $5\le t\le7$ and 0 otherwise, and W(t) is a real white Gaussian noise process with two-sided power spectral density $S_W(f)=3$ W/Hz, for all f. The variance of Y is _______.
+%C white noise projection :: $\mathrm{Var}(Y)=S_W\int\phi^2(t)dt$.
+%U Find the variance of white noise integrated over a window.
+%S A two-sided density of 3 W/Hz means $R_W(\tau)=3\delta(\tau)$, and Y has zero mean.
+
+So $\mathrm{Var}(Y)=E[Y^2]=\int\int\phi(t)\phi(u)\,3\delta(t-u)\,dt\,du=3\int\phi^2(t)\,dt$. Since $\phi(t)=1$ only on $[5,7]$, the integral equals 2 and the variance is $3\times2=6$.
+%F **6**
+%T Variance equals noise density times the energy of the weighting function.
+@Q 35 | Engineering Mathematics | Probability and Statistics | Easy | 9
+The two sides of a fair coin are labelled as 0 and 1. The coin is tossed two times independently. Let M and N denote the labels corresponding to the outcomes of those tosses. For a random variable X, defined as X = min(M, N), the expected value E(X) (rounded off to two decimal places) is ________.
+%C expectation of a minimum :: For 0-1 variables, min(M,N) = 1 only when both are 1.
+%U Find the probability that the minimum equals 1.
+%S M and N each take the values 0 or 1 with probability $\frac12$, independently. $X=\min(M,N)$ is 1 only when $M=N=1$, which has probability $\frac12\times\frac12=\frac14$; in the other three cases $X=0$.
+
+So $E[X]=1\times\frac14+0\times\frac34=0.25$.
+%F **0.25**
+%T The expectation of an indicator equals its probability.

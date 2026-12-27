@@ -6,6 +6,7 @@ import config from '../config/env';
 import { AuthRequest, resolveAuth } from '../middleware/auth';
 import { getLevelProgress } from '../services/gamification';
 import { canonicalizeEmail } from '../utils/email';
+import { isDepartmentCode } from '../services/department';
 import { DeviceProofError, issueChallenge, verifyDeviceProof } from '../services/security/deviceCrypto';
 import { DomainError, RequestMeta, listDevices, revokeAllSessionsForUser, revokeSession, runEstablish } from '../services/security/deviceAuth';
 import { recordSecurityEvent } from '../services/security/events';
@@ -81,6 +82,10 @@ export const register = async (req: Request, res: Response) => {
       return res.status(400).json({ error: 'Please enter your full name' });
     }
 
+    if (!isDepartmentCode(targetDepartment)) {
+      return res.status(400).json({ error: 'Please select your department', code: 'DEPARTMENT_REQUIRED' });
+    }
+
     const normalizedEmail = String(email).trim().toLowerCase();
     const canonical = canonicalizeEmail(normalizedEmail);
     const existing = await prisma.user.findFirst({
@@ -118,7 +123,7 @@ export const register = async (req: Request, res: Response) => {
             fullName: String(fullName).trim(),
             displayName: (displayName && String(displayName).trim()) || String(fullName).trim(),
             targetExamYear: targetExamYear ? Number(targetExamYear) : null,
-            targetDepartment: targetDepartment ? String(targetDepartment) : null,
+            targetDepartment,
             isAdmin,
             progress: { create: {} }
           }
@@ -205,6 +210,9 @@ export const getMe = async (req: AuthRequest, res: Response) => {
 export const updateProfile = async (req: AuthRequest, res: Response) => {
   try {
     const { displayName, fullName, avatarUrl, targetExamYear, targetDepartment, dateOfBirth } = req.body;
+    if (targetDepartment && !isDepartmentCode(targetDepartment)) {
+      return res.status(400).json({ error: 'Unknown department', code: 'DEPARTMENT_INVALID' });
+    }
 
     if (fullName !== undefined && String(fullName).trim().length < 2) {
       return res.status(400).json({ error: 'Full name must be at least 2 characters' });
@@ -223,7 +231,7 @@ export const updateProfile = async (req: AuthRequest, res: Response) => {
         ...(fullName !== undefined && { fullName: String(fullName).trim() }),
         ...(avatarUrl !== undefined && { avatarUrl: avatarUrl ? String(avatarUrl).trim() : null }),
         ...(targetExamYear !== undefined && { targetExamYear: targetExamYear ? Number(targetExamYear) : null }),
-        ...(targetDepartment !== undefined && { targetDepartment: targetDepartment ? String(targetDepartment) : null }),
+        ...(targetDepartment && { targetDepartment }),
         ...(dateOfBirth !== undefined && { dateOfBirth: dateOfBirth ? new Date(dateOfBirth) : null })
       },
       include: { progress: true }

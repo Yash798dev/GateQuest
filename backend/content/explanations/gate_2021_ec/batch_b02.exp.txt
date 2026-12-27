@@ -1,0 +1,553 @@
+# GATE 2021 EC - b02
+
+=== 2021 | EC | 4 | EC | 36
+status: verified
+derived: MTA
+@@ concept | Concept: residue theorem
+The integral is $2\pi i$ times the sum of residues at the enclosed poles.
+@@ understanding | Understanding the question
+Find the poles inside the circle centred at i with radius 2 and add their residues.
+@@ solution | Step-by-step solution
+The poles are $x=0$ and $x=\pm2i$. Inside $|x-i|=2$ are $0$ and $2i$.
+1. Since $\sin x\approx x$, the pole at 0 is simple with residue $1/4$.
+2. At $2i$: $\frac{\sin(2i)}{(2i)^2(4i)}=-\frac{\sin(2i)}{16i}$.
+3. Integral $=2\pi i\left(\frac14-\frac{\sin 2i}{16i}\right)=\frac{\pi i}{2}-\frac\pi8\sin(2i)$.
+
+No option contains the $\pi i/2$ term, so the official key awarded marks to all. Option A matches only the contribution of the pole at $2i$.
+@@ final | Final answer
+**Marks to All (official).** The true value is $\frac{\pi i}{2}-\frac{\pi}{8}\sin(2i)$, which is not among the options.
+@@ option A | incorrect
+This is only the residue contribution of the pole at 2i; it omits the term from the pole at the origin.
+@@ option B | incorrect
+It has the wrong sign for the 2i contribution and still omits the pole at the origin.
+@@ option C | incorrect
+It is twice the contribution of the pole at 2i and ignores the pole at zero.
+@@ option D | incorrect
+Both the magnitude and the sign differ from the computed value of the integral.
+@@ takeaways | GATE takeaway
+Do not forget a pole that is partly cancelled by a zero of the numerator.
+
+=== 2021 | EC | 4 | EC | 37
+status: verified
+derived: B
+@@ concept | Concept: conditional probability
+$P(H_2|H_1)=P(H_1H_2)/P(H_1)$.
+@@ understanding | Understanding the question
+Condition on which coin produced the first head.
+@@ solution | Step-by-step solution
+$P(H_1)=\frac13\cdot\frac12+\frac13\cdot1=\frac12$.
+First coin fair: second is HH or TT, so $P(H_1H_2)=\frac13\cdot\frac12\cdot\frac12(1+0)=\frac1{12}$.
+First coin HH: second is fair or TT, so $P(H_1H_2)=\frac13\cdot1\cdot\frac12\cdot\frac12=\frac1{12}$.
+Hence $P(H_2|H_1)=\frac{1/6}{1/2}=\frac13$.
+@@ final | Final answer
+**Option B - 1/3.**
+@@ option A | incorrect
+2/5 does not arise from the equally likely coin choices in this experiment.
+@@ option B | correct
+The joint probability of two heads is 1/6, and dividing by 1/2 gives 1/3.
+@@ option C | incorrect
+1/2 is the unconditional chance of a head, ignoring that the first coin has been removed.
+@@ option D | incorrect
+2/3 is the probability that the first head came from the two-headed coin, a different question.
+@@ takeaways | GATE takeaway
+Coins are drawn without replacement, so the first result changes the odds for the second.
+
+=== 2021 | EC | 4 | EC | 38
+status: verified
+derived: C
+@@ concept | Concept: initial conditions
+Capacitor voltage and inductor current do not jump; $C\frac{dv}{dt}=i_C$.
+@@ understanding | Understanding the question
+Find the state just before switching and apply KCL just after.
+@@ solution | Step-by-step solution
+Before switching (steady state): the capacitor is open and the inductor short, so current $20/(5+5+10)$ k $=1$ mA and $v=10$ V, $i_L=1$ mA.
+After switching to Q the 5 kΩ goes to ground and draws $10/5k=2$ mA. The inductor branch still draws 1 mA.
+$i_C=-(2+1)=-3$ mA, so $\frac{dv}{dt}=\frac{-3\text{ mA}}{1\text{ mF}}=-3$ V/s.
+@@ final | Final answer
+**Option C - −3 V/s.**
+@@ option A | incorrect
+The derivative is not zero because the capacitor starts discharging through two paths immediately.
+@@ option B | incorrect
+The magnitude is right but the capacitor voltage must fall, so the sign is negative.
+@@ option C | correct
+Both the resistor and the inductor branch remove charge, a total of 3 mA from 1 mF.
+@@ option D | incorrect
+−5 V/s would need 5 mA of discharge current, more than the two branches draw.
+@@ takeaways | GATE takeaway
+Keep the inductor current from before switching when writing KCL at 0+.
+
+=== 2021 | EC | 4 | EC | 39
+status: verified
+derived: C
+@@ concept | Concept: y-parameters
+Express $I_1$ and $I_2$ as linear functions of $V_1$ and $V_2$.
+@@ understanding | Understanding the question
+Write KCL at both port nodes.
+
+Here y-parameters relate the two port currents to the two port voltages.
+@@ solution | Step-by-step solution
+Port 1: $I_1=V_1-3V_2+(V_1-V_2)=2V_1-4V_2$.
+Port 2: $I_2=V_2+(V_2-V_1)=-V_1+2V_2$.
+Reading off the coefficients: $y_{11}=2$, $y_{12}=-4$, $y_{21}=-1$, $y_{22}=2$.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+It takes y21 = −4, but the dependent source does not inject current into the port 2 node.
+@@ option B | incorrect
+These values ignore one shunt resistor at port 1 and the full strength of the dependent source.
+@@ option C | correct
+The coefficients follow directly from the two KCL equations.
+@@ option D | incorrect
+Both y21 and y22 are wrong: port 2 sees only two 1 Ω resistors, giving y22 = 2.
+@@ takeaways | GATE takeaway
+A dependent source makes the network non-reciprocal, so y12 need not equal y21.
+
+=== 2021 | EC | 4 | EC | 40
+status: verified
+derived: A
+@@ concept | Concept: body effect coefficient
+$V_T=V_{T0}+\gamma(\sqrt{2\Phi_B+|V_{BS}|}-\sqrt{2\Phi_B})$ with $\gamma=\sqrt{2q\varepsilon_{Si}N_A}/C_{ox}$.
+@@ understanding | Understanding the question
+Use the measured slope to find γ and from it the doping.
+@@ solution | Step-by-step solution
+1. $\frac{dV_T}{d|V_{BS}|}\approx\frac{\gamma}{2\sqrt2}=0.05$, so $\gamma=0.1414$.
+2. $C_{ox}=\frac{4\times8.85\times10^{-12}}{10^{-8}}=3.54\times10^{-3}$ F/m$^2$.
+3. $N_A=\frac{(\gamma C_{ox})^2}{2q\varepsilon_{Si}}=7.37\times10^{21}$ m$^{-3}$ $=7.37\times10^{15}$ cm$^{-3}$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It follows from γ ≈ 0.141 and the oxide capacitance for a 10 nm oxide.
+@@ option B | incorrect
+A doping of 4.37 × 10¹⁵ would give a sensitivity of only about 38 mV/V.
+@@ option C | incorrect
+A doping of 2.37 × 10¹⁵ would give a sensitivity of about 28 mV/V.
+@@ option D | incorrect
+A doping of 9.37 × 10¹⁵ would give a sensitivity of about 56 mV/V.
+@@ takeaways | GATE takeaway
+Differentiate the body effect expression and drop 2ΦB when told it is negligible.
+
+=== 2021 | EC | 4 | EC | 41
+status: verified
+derived: C
+@@ concept | Concept: sensitisable path delay
+Only paths actually selected by the multiplexers contribute to the delay.
+@@ understanding | Understanding the question
+Analyse the two values of the common select signal T.
+@@ solution | Step-by-step solution
+The first AND (PQ) takes 2 ns, XOR (QR) 4 ns and AND (RS) 2 ns.
+T = 0: the output MUX selects its input 0, the PQ AND: $2+1=3$ ns.
+T = 1: the first MUX selects the RS AND: ready at $2+1=3$ ns. The third AND waits for max(2, 3) and finishes at 5 ns. The output MUX adds 1 ns: 6 ns.
+The maximum is 6 ns. The XOR path is selected only when T = 0, when it is not passed to Y.
+@@ final | Final answer
+**Option C - 6 ns.**
+@@ option A | incorrect
+3 ns is the delay when T = 0, which is the faster of the two cases.
+@@ option B | incorrect
+5 ns is the time at which the third AND output settles, before the final MUX delay.
+@@ option C | correct
+With T = 1 the path runs through AND, MUX, AND and MUX, totalling 6 ns.
+@@ option D | incorrect
+7 ns assumes the XOR path reaches Y, but a single T cannot select it in both multiplexers.
+@@ takeaways | GATE takeaway
+Watch for false paths when two multiplexers share a select line.
+
+=== 2021 | EC | 4 | EC | 42
+status: verified
+derived: A
+@@ concept | Concept: stack operation
+A stack is last-in first-out.
+@@ understanding | Understanding the question
+Follow the values as they are pushed and popped.
+@@ solution | Step-by-step solution
+After the three pushes the stack from bottom to top is 25H, 30H, 40H. POP R1 takes 40H, POP R2 takes 30H and POP R3 takes 25H.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The values return in reverse order of pushing, which exchanges R1 and R3.
+@@ option B | incorrect
+This would require first-in first-out behaviour, that of a queue rather than a stack.
+@@ option C | incorrect
+The first pop must return the last value pushed, 40H, not 30H.
+@@ option D | incorrect
+Only the first register is right here; the second pop returns 30H, not 25H.
+@@ takeaways | GATE takeaway
+Pop order is the exact reverse of push order.
+
+=== 2021 | EC | 4 | EC | 43
+status: verified
+derived: D
+@@ concept | Concept: Kalman rank tests
+Controllable if $[B\;AB]$ has full rank; observable if $[C;CA]$ has full rank.
+@@ understanding | Understanding the question
+Write the state equations and test both ranks.
+@@ solution | Step-by-step solution
+Inductor: the parallel resistor carries $i_s-i_L$, so $\dot i_L=-i_L+i_s$. Output node: $\dot v_C=-v_C+i_s$. Thus $A=-I$, $B=[1\;1]^T$, $C=[0\;1]$.
+$[B\;AB]=\begin{bmatrix}1&-1\\1&-1\end{bmatrix}$ has rank 1.
+$\begin{bmatrix}C\\CA\end{bmatrix}=\begin{bmatrix}0&1\\0&-1\end{bmatrix}$ has rank 1.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+Both rank tests give 1 instead of 2, so the system has neither property.
+@@ option B | incorrect
+The controllability matrix has identical rows, so the two states cannot be steered independently.
+@@ option C | incorrect
+The output depends only on vC, which is not coupled to iL, so iL cannot be observed.
+@@ option D | correct
+Both test matrices are singular, so the system is neither controllable nor observable.
+@@ takeaways | GATE takeaway
+A = −I with a single input can never be controllable for two states.
+
+=== 2021 | EC | 4 | EC | 44
+status: verified
+derived: C
+@@ concept | Concept: linearity of block codes
+The XOR of codewords is a codeword, and a Hamming code has minimum distance 3.
+@@ understanding | Understanding the question
+Recover the parity bits of the basis messages and check each option.
+@@ solution | Step-by-step solution
+The codewords are parity (3 bits) followed by the message.
+XOR of the pairs gives: message 0010 → parity 011, 1010 → 110, 1000 → 101.
+Hence 0100: parity $010\oplus101=111$. The four basis parities of a Hamming code must be distinct with weight at least 2, so 0001 has parity 110.
+Check 0001011: message 1011, parity $101\oplus011\oplus110=000$, which matches.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+Message 1001 needs parity 101 ⊕ 110 = 011, but the word carries 110.
+@@ option B | incorrect
+Message 1010 needs parity 110, but this word starts with 101.
+@@ option C | correct
+The parity for message 1011 is 000, exactly the first three bits of this word.
+@@ option D | incorrect
+Message 0100 needs parity 111, but this word starts with 011.
+@@ takeaways | GATE takeaway
+Build the generator matrix from XOR combinations of the known codewords.
+
+=== 2021 | EC | 4 | EC | 45
+status: verified
+derived: A
+@@ concept | Concept: stubs and quarter-wave transformer
+A shorted λ/4 stub and an open λ/2 stub both present open circuits; a λ/4 line gives $Z_{in}=Z_1^2/Z_L$.
+@@ understanding | Understanding the question
+Find the effect of each stub and then match through the quarter-wave section.
+@@ solution | Step-by-step solution
+The shorted quarter-wave stub transforms a short into an open. The open half-wave stub repeats its open end. Neither loads the line. So matching needs $\frac{Z_1^2}{Z_L}=Z_0$, giving $Z_L=\frac{75^2}{50}=112.5$ Ω.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+A 75 Ω quarter-wave line turns 112.5 Ω into exactly 50 Ω.
+@@ option B | incorrect
+A 75 Ω load would appear as 75 Ω, leaving a mismatch with the 50 Ω line.
+@@ option C | incorrect
+A 50 Ω load would be transformed to 112.5 Ω by the quarter-wave section.
+@@ option D | incorrect
+A 33.3 Ω load would appear as about 169 Ω at the input.
+@@ takeaways | GATE takeaway
+Evaluate stubs first; at these special lengths they are invisible.
+
+=== 2021 | EC | 4 | EC | 46
+status: verified
+derived: 10.0
+@@ concept | Concept: repeated eigenvalue condition
+For a 2×2 matrix, $(\mathrm{tr}A)^2=4\det A$.
+@@ understanding | Understanding the question
+Impose a zero discriminant on the characteristic equation.
+@@ solution | Step-by-step solution
+Trace $=x+4$ and determinant $=4x+9$. Repeated root: $(x+4)^2=4(4x+9)$, so $x^2-8x-20=0$ and $x=10$ or $-2$. Since x is positive, $x=10$. The determinant 49 is non-zero.
+@@ final | Final answer
+**10.0**
+@@ takeaways | GATE takeaway
+Zero discriminant of λ² − tr λ + det gives repeated eigenvalues.
+
+=== 2021 | EC | 4 | EC | 47
+status: verified
+derived: 56.50
+@@ concept | Concept: flux through a closed surface
+Only the component normal to each face contributes.
+@@ understanding | Understanding the question
+Add the flux through the curved surface and the two caps.
+@@ solution | Step-by-step solution
+The caps have normal $\pm a_z$ and D has no z-component, so they contribute nothing. On the curved surface only $D_\rho=3\cos^2\varphi$ counts:
+$\Phi=\int_0^2\int_0^{2\pi}3\cos^2\varphi\cdot3\,d\varphi\,dz=9\pi\times2=18\pi=56.55$.
+@@ final | Final answer
+**56.55**
+@@ takeaways | GATE takeaway
+Include the factor ρ in the area element of the curved surface.
+
+=== 2021 | EC | 4 | EC | 48
+status: verified
+derived: 0.132
+@@ concept | Concept: first order circuit with dependent source
+Reduce to a Thevenin equivalent, then $v(t)=v_\infty+(v_0-v_\infty)e^{-t/\tau}$.
+@@ understanding | Understanding the question
+Find the Thevenin equivalent seen by the capacitor and solve for the zero crossing.
+@@ solution | Step-by-step solution
+1. Open circuit: $\frac{5-V}{250}=\frac{5-V}{500}+\frac{V}{250}$ gives $V_{th}=5/3$ V.
+2. With the source shorted $V_R=-V$, and $R_{th}=\frac{1}{\frac1{250}-\frac1{500}+\frac1{250}}=\frac{500}{3}$ Ω.
+3. $\tau=R_{th}C=100$ μs.
+4. $0=\frac53-\frac{20}{3}e^{-t/\tau}$ gives $t=\tau\ln4=0.139$ ms.
+@@ final | Final answer
+**0.139 ms**
+@@ takeaways | GATE takeaway
+A dependent source changes the Thevenin resistance, so compute it with a test source.
+
+=== 2021 | EC | 4 | EC | 49
+status: verified
+derived: 31.9
+@@ concept | Concept: Parseval's theorem
+$P=\sum_k|a_k|^2$.
+@@ understanding | Understanding the question
+Determine all the coefficients, including negative indices, and add their squares.
+@@ solution | Step-by-step solution
+The average value gives $a_0=2$. A real and even signal has $a_{-k}=a_k$. So
+$P=a_0^2+2(a_1^2+a_2^2+a_3^2)=4+2(1+4+9)=32$.
+@@ final | Final answer
+**32.0**
+@@ takeaways | GATE takeaway
+Do not forget the negative frequency coefficients.
+
+=== 2021 | EC | 4 | EC | 50
+status: verified
+derived: 0.0
+@@ concept | Concept: impulse response from step response
+$h[n]=s[n]-s[n-1]$.
+@@ understanding | Understanding the question
+Recover the impulse response and convolve it with the given input at n = 0.
+@@ solution | Step-by-step solution
+$h[n]=2\delta[n+1]-\delta[n]-\delta[n-2]$.
+$y[0]=\sum_kh[k]x[-k]=2x[1]-x[0]-x[-2]=2(0.5)-1-0=0$.
+
+Only the three non-zero samples of h[n] contribute, and x[n] vanishes for negative n.
+@@ final | Final answer
+**0**
+@@ takeaways | GATE takeaway
+The first difference of the step response is the impulse response.
+
+=== 2021 | EC | 4 | EC | 51
+status: verified
+derived: 7.9
+@@ concept | Concept: Parseval relation for two sequences
+$\frac1{2\pi}\int_{2\pi}X(e^{j\omega})Y(e^{-j\omega})d\omega=\sum_nx[n]y[n]$.
+@@ understanding | Understanding the question
+Convert the frequency integral into a time domain sum.
+@@ solution | Step-by-step solution
+$x[n]$ is non-zero for $n\le2$ and $y[n]$ for $n\ge-1$, so they overlap on $n=-1,0,1,2$. There $x[n]y[n]=2^{n-1}2^{2-n}=2$. The sum over four samples is $8$.
+@@ final | Final answer
+**8.0**
+@@ takeaways | GATE takeaway
+Note that Y is evaluated at −ω, so no time reversal of y remains.
+
+=== 2021 | EC | 4 | EC | 52
+status: verified
+derived: 8.1
+@@ concept | Concept: depletion charge balance
+$N_Ax_p=N_Dx_n$ and $V_{bi}+V_R=\frac{q}{2\varepsilon}\frac{N_AN_D}{N_A+N_D}W^2$.
+@@ understanding | Understanding the question
+Find which side depletes fully first and the corresponding reverse voltage.
+@@ solution | Step-by-step solution
+The N side is only 0.2 μm. When $x_n=0.2$ μm, $x_p=2x_n=0.4$ μm, less than 1.2 μm, so the N side depletes first. $W=0.6$ μm, $N_{eff}=3.33\times10^{22}$ m$^{-3}$.
+$V_{total}=\frac{1.6\times10^{-19}\times3.33\times10^{22}\times(6\times10^{-7})^2}{2\times12\times8.85\times10^{-12}}=9.04$ V.
+$V_R=9.04-0.8=8.2$ V.
+@@ final | Final answer
+**8.2 V**
+@@ takeaways | GATE takeaway
+Subtract the built-in voltage from the total junction potential.
+
+=== 2021 | EC | 4 | EC | 53
+status: verified
+derived: 10
+@@ concept | Concept: diode clamper
+The clamper shifts the DC level but preserves the peak-to-peak swing when $RC$ is much longer than the off-time.
+@@ understanding | Understanding the question
+Find the output swing of the clamper.
+
+The capacitor, resistor and diode form a negative clamper.
+@@ solution | Step-by-step solution
+$RC=500\text{k}\times20\text{n}=10$ ms, far longer than the 1 μs off-time. During the on-time the diode charges the capacitor to 10 V and holds $v_o=0$. When the input drops to 0 V, $v_o=-10$ V, and it hardly decays in 1 μs. The difference is $0-(-10)=10$ V.
+@@ final | Final answer
+**10**
+@@ takeaways | GATE takeaway
+A clamper moves the waveform; it does not change its amplitude.
+
+=== 2021 | EC | 4 | EC | 54
+status: verified
+derived: 0.5
+@@ concept | Concept: edge of saturation
+$V_{DS}=V_{GS}-V_T$ with $I_D=\frac12\mu_nC_{ox}\frac WL(V_{GS}-V_T)^2$.
+@@ understanding | Understanding the question
+Solve the bias equation for the overdrive voltage.
+@@ solution | Step-by-step solution
+Let $u=1-V_T$. Then $I_D=0.5u^2$ mA and $V_{DS}=3-20\times0.5u^2=3-10u^2$. Edge of saturation: $u=3-10u^2$, so $10u^2+u-3=0$ and $u=0.5$. Hence $V_T=0.5$ V.
+@@ final | Final answer
+**0.5 V**
+@@ takeaways | GATE takeaway
+Take the positive root for the overdrive voltage.
+
+=== 2021 | EC | 4 | EC | 55
+status: verified
+derived: -12
+@@ concept | Concept: differentiator with a step input
+A step across an input capacitor at a virtual ground demands an impulse of current, which saturates the op-amp.
+@@ understanding | Understanding the question
+Find the output immediately after the rising edge of the pulse.
+@@ solution | Step-by-step solution
+The circuit is an inverting differentiator: $v_o=-RC\,\frac{dv_{in}}{dt}$ with $C=2$ μF. At $t=0$ the input jumps by +5 V, so the derivative is extremely large and positive. The ideal output would be hugely negative, so the op-amp saturates at its negative rail, −12 V.
+@@ final | Final answer
+**−12**
+@@ takeaways | GATE takeaway
+With ideal sources and capacitors, step edges drive a differentiator into saturation.
+
+=== 2021 | EC | 4 | EC | 56
+status: review
+derived: 5
+note: The key value 5 counts the edge coincident with establishing the initial state 111; counting only later edges gives 4. Official key kept.
+@@ concept | Concept: feedback shift register with gate delay
+When the gate delay exceeds the clock period, a flip-flop samples a value computed from an earlier state.
+@@ understanding | Understanding the question
+Track the state edge by edge while delaying the XOR output by 3 ns with a 2 ns clock.
+@@ solution | Step-by-step solution
+$D_2=Q_2\oplus Q_0$ delayed by 3 ns; $D_1=Q_2$, $D_0=Q_1$. Count the edge at t = 0, at which the state 111 is set, as edge 1.
+Edge 2 (2 ns): $D_2$ is still 1, state 111.
+Edge 3 (4 ns): XOR of 111 has arrived, $D_2=0$, state 011.
+Edge 4 (6 ns): XOR still reflects 111, state 001.
+Edge 5 (8 ns): XOR reflects 011, $D_2=1$, state 100.
+So the answer is 5. If the edge that sets 111 is not counted, the same timing gives 4.
+@@ final | Final answer
+**5**
+@@ takeaways | GATE takeaway
+Draw a timing table with the XOR output changing 3 ns after each state change.
+
+=== 2021 | EC | 4 | EC | 57
+status: verified
+derived: 1.40
+@@ concept | Concept: second order peak overshoot
+For an underdamped step response the peak is $1+e^{-\pi\zeta/\sqrt{1-\zeta^2}}$ times the final value.
+@@ understanding | Understanding the question
+Find the damping ratio of the loop and the overshoot of the inductor current.
+@@ solution | Step-by-step solution
+The load current satisfies $\frac{I_L(s)}{I_s(s)}=\frac{1/LC}{s^2+\frac RLs+\frac1{LC}}$.
+$\omega_0=1/\sqrt{LC}=10^6$ rad/s and $2\zeta\omega_0=R/L=5\times10^5$, so $\zeta=0.25$.
+$M_p=e^{-\pi(0.25)/\sqrt{0.9375}}=0.444$, so $i_{max}=1.44$ A.
+@@ final | Final answer
+**1.44 A**
+@@ takeaways | GATE takeaway
+The final value equals the source current because the capacitor becomes an open circuit.
+
+=== 2021 | EC | 4 | EC | 58
+status: verified
+derived: 3.125
+@@ concept | Concept: Routh-Hurwitz criterion
+All first column entries of the Routh array must be non-negative for marginal stability.
+@@ understanding | Understanding the question
+Find the stability limit on KI as a function of KP and maximise it.
+@@ solution | Step-by-step solution
+Characteristic equation: $s^4+4s^3+5s^2+(2+2K_P)s+2K_I=0$.
+Routh gives the $s^2$ entry $\frac{18-2K_P}{4}$ and the $s^1$ condition $(18-2K_P)(2+2K_P)\ge32K_I$.
+The maximum of the left side occurs at $K_P=4$: $10\times10=100$. So $K_{I,max}=100/32=3.125$.
+@@ final | Final answer
+**3.125**
+@@ takeaways | GATE takeaway
+Optimise the Routh bound over the free parameter.
+
+=== 2021 | EC | 4 | EC | 59
+status: verified
+derived: 1011310.0
+@@ concept | Concept: frequency deviation in PM
+For a tone, $\Delta f=k_pA_mf_m$.
+@@ understanding | Understanding the question
+Convert the RMS value to amplitude and add the peak deviation to the carrier.
+@@ solution | Step-by-step solution
+$A_m=4\sqrt2$ V, so the peak phase deviation is $\beta=8\sqrt2=11.314$ rad. $\Delta f=\beta f_m=11313.7$ Hz. Maximum frequency $=10^6+11313.7=1011313.7$ Hz.
+@@ final | Final answer
+**1011313.7**
+@@ takeaways | GATE takeaway
+Use the peak amplitude, not the RMS value.
+
+=== 2021 | EC | 4 | EC | 60
+status: verified
+derived: 1400
+@@ concept | Concept: image frequency
+With high side injection, $f_{image}=f_s+2f_{IF}$.
+@@ understanding | Understanding the question
+Find the other input frequency that would produce the same IF.
+@@ solution | Step-by-step solution
+$f_{IF}=1000-600=400$ kHz. The image lies on the other side of the oscillator: $1000+400=1400$ kHz.
+
+Both 600 kHz and 1400 kHz differ from the oscillator frequency by the same 400 kHz, so the mixer cannot separate them.
+@@ final | Final answer
+**1400**
+@@ takeaways | GATE takeaway
+The image is as far above the oscillator as the wanted signal is below it.
+
+=== 2021 | EC | 4 | EC | 61
+status: verified
+derived: 3.320
+@@ concept | Concept: self information
+$I=-\log_2P(\text{event})$.
+@@ understanding | Understanding the question
+Find the probability that a girl studies Commerce and convert it to bits.
+@@ solution | Step-by-step solution
+Let $P(B|S)=p$, so $P(B|C)=2p$. Then $0.75p+0.25(2p)=0.5$ gives $p=0.4$, so $P(G|C)=0.2$.
+$P(C|G)=\frac{0.25\times0.2}{0.5}=0.1$.
+$I=\log_2 10=3.322$ bits.
+@@ final | Final answer
+**3.322**
+@@ takeaways | GATE takeaway
+Apply Bayes' rule to reverse the conditional probability.
+
+=== 2021 | EC | 4 | EC | 62
+status: verified
+derived: 30.00
+@@ concept | Concept: PCM quantization noise
+$SQNR=\frac{P_{signal}}{\Delta^2/12}$ with $\Delta=V_{pp}/2^n$.
+@@ understanding | Understanding the question
+Find the largest number of bits the channel allows and compute the ratio.
+@@ solution | Step-by-step solution
+Minimum sampling rate $=10$ kHz, so $n=50/10=5$ bits. $\Delta=2/32=0.0625$ V. Noise power $=\Delta^2/12=3.255\times10^{-4}$. Signal power $=0.01$. Ratio $=30.72$ (about 14.9 dB).
+@@ final | Final answer
+**30.72**
+@@ takeaways | GATE takeaway
+Use the given RMS value for signal power, not the full-scale sinusoid formula.
+
+=== 2021 | EC | 4 | EC | 63
+status: verified
+derived: 0.03
+@@ concept | Concept: MAP threshold in Gaussian noise
+$\tau=\frac{s_1+s_0}{2}+\frac{\sigma^2}{s_1-s_0}\ln\frac{P_0}{P_1}$.
+@@ understanding | Understanding the question
+Shift the threshold to account for unequal priors.
+@@ solution | Step-by-step solution
+The midpoint is 0. $\tau=\frac{0.4}{4}\ln\frac{0.6}{0.4}=0.1\times0.4055=0.04$ V. The threshold moves towards the less likely symbol's level.
+@@ final | Final answer
+**0.04 V**
+@@ takeaways | GATE takeaway
+Equal priors give the midpoint; unequal priors favour the more likely symbol.
+
+=== 2021 | EC | 4 | EC | 64
+status: verified
+derived: 1.15
+@@ concept | Concept: phase velocity in a waveguide
+$v_p=\frac{c}{\sqrt{1-(f_c/f)^2}}$ with $f_c=\frac{c}{2a}$ for TE10.
+@@ understanding | Understanding the question
+Find the cutoff frequency of the dominant mode and then the velocity ratio.
+@@ solution | Step-by-step solution
+$f_c=\frac{3\times10^8}{2\times0.08}=1.875$ GHz. $v_p/c=\frac1{\sqrt{1-(1.875/3.4)^2}}=\frac1{\sqrt{0.6959}}=1.20$.
+
+Only the dominant mode propagates here.
+@@ final | Final answer
+**1.20**
+@@ takeaways | GATE takeaway
+Phase velocity in a guide always exceeds c.
+
+=== 2021 | EC | 4 | EC | 65
+status: verified
+derived: 0.224
+@@ concept | Concept: radiated power density
+$S=\frac{GP}{4\pi r^2}=\frac{E_0^2}{2\eta_0}$.
+@@ understanding | Understanding the question
+Convert the gain to a ratio, find the power density and then the field amplitude.
+@@ solution | Step-by-step solution
+$G=10^{0.6}=3.981$. $S=\frac{3.981\times16000}{4\pi(8000)^2}=7.92\times10^{-5}$ W/m$^2$. $E_0=\sqrt{2\times376.99\times S}=0.244$ V/m.
+@@ final | Final answer
+**0.244 V/m**
+@@ takeaways | GATE takeaway
+"Amplitude" means peak value, so keep the factor of 2.

@@ -1,0 +1,88 @@
+#Q 52 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 49
+A complex load (in Ω) is represented as $\Gamma_L=0.5\angle30^\circ$ on the Smith chart.
+A co-axial cable with a characteristic impedance of 50 Ω is connected to the load. The new input impedance of the load now moves to a diametrically opposite point on the same Γ circle on the Smith chart.
+Which option is the nearest input impedance of the cable connected load (in Ω)?
+(A) $20.7-j5.1$
+(B) $17.7-j11.8$
+(C) $97.5-j65.0$
+(D) $97.5+j65.0$
+#Q 53 | Analog Circuits | Op-amp Circuits | Easy | 50
+A circuit using an ideal OP-AMP is shown in the Figure.
+Which of the following options gives the correct value of the current $I_X$?
+(A) 2.0 mA
+(B) 1.5 mA
+(C) 3.0 mA
+(D) 0 mA
+#FIG 50 0.200 0.212 0.875 0.374 | Inverting op-amp circuit with 2 kΩ output resistor and 2 kΩ load.
+#Q 54 | Electronic Devices | Optoelectronic Devices | Easy | 51
+Consider an LED based on a direct bandgap semiconductor material with energy bandgap 1.3 eV.
+Given: Plank's constant, $h=6.63\times10^{-34}$ J s and speed of light in free space is $3\times10^8$ m s$^{-1}$.
+In which of the following wavelength ranges the LED will NOT emit?
+(A) 1410 ± 20 nm
+(B) 1090 ± 20 nm
+(C) 950 ± 20 nm
+(D) 510 ± 20 nm
+#Q 55 | Communications | Information Theory | Medium | 52
+Let the relevant bandwidth ($B$) of a digital communication system be 1 MHz and $kT=-174$ dBm/Hz, where $k$ is Boltzmann's constant and 'T' is equivalent noise temperature of the receiver. The power ($S$) of signal received through an additive Gaussian channel is $-80$ dBm.
+Which of the following options is/are TRUE about Shannon capacity ($C$) of the channel?
+(A) $C=B$
+(B) $C=2B$
+(C) $C>3B$
+(D) $C<B$
+#Q 56 | Digital Circuits | Combinational Circuits | Medium | 53
+Consider the four-variable Boolean function,
+$f(w,x,y,z)=\sum m(0,2,5,7,8,10,13,14,15)$ with 'w' as MSB and 'z' as LSB.
+Which of the following expressions is/are the valid form(s) of $f(w,x,y,z)$?
+(A) $\bar{x}\bar{z}+xz+wxy$
+(B) $xz+wxy+w\bar{x}\bar{z}+\bar{w}xy\bar{z}$
+(C) $\bar{x}\bar{z}+wxy+w\bar{x}\bar{z}+\bar{w}xy\bar{z}$
+(D) $\bar{x}\bar{z}+xz+wy\bar{z}$
+#Q 57 | Communications | Analog Communications | Medium | 54
+Consider a real, narrowband signal $x(t)=A(t)\cos[2\pi f_ct+\theta(t)]$ where the maximum frequency components of $A(t)$ and $\theta(t)$ are $f_M$ and $f_c$ $(=1000f_M)$, respectively.
+Which of the following statements is/are correct for $-\infty<t<\infty$?
+(A) $x(t)$ represents a PSK modulated signal for suitable choices of $A(t)$ and $\theta(t)$.
+(B) $x(t)$ represents an amplitude modulated signal for suitable choices of $A(t)$ and $\theta(t)$.
+(C) $x(t)$ represents a band-limited Gaussian noise process.
+(D) $x(t)$ never represents a narrowband FM signal.
+#Q 58 | Networks, Signals and Systems | Continuous-time Signals | Medium | 55
+Let $x_1(t)=\cos(2\pi nt)$ and $x_2(t)=2\sin(4\pi nt)$ represent two sinusoids for a positive integer $n$ and $-\infty<t<\infty$.
+Which of the following statements about $x_1(t)$ and $x_2(t)$ is/are valid?
+(A) $x_1(t)$ and $x_2(t)$ are orthogonal to each other over $0\le t<1/n$.
+(B) $x_1(t)$ and $x_2(t)$ are orthonormal to each other over $0\le t<1/n$.
+(C) $x_2(t)$ is a harmonic of $x_1(t)$.
+(D) $x_1(t)$ and $x_2(t)$ are non-orthogonal to each other over $0\le t<1/(2n)$.
+#Q 59 | Control Systems | Routh-Hurwitz Stability and Root Locus | Easy | 56
+Consider the unity negative feedback control system shown in the Figure.
+The value of gain $K$ (>0) at which the given system will remain marginally stable is __.
+(Answer in integer)
+#FIG 56 0.200 0.258 0.875 0.342 | Unity feedback system with K/(s(s+7)(s+11)).
+#Q 60 | Analog Circuits | BJT and MOSFET Amplifiers | Easy | 56
+An n-channel MOSFET is connected as shown in the Figure.
+Assume $V_{TH}=1$ V, $V_{DD}=5$ V, and $\mu C_{ox}\left(\frac{W}{L}\right)=2$ mA V$^{-2}$ and neglect channel length modulation effects.
+The gate voltage ($V_G$) of the n-channel MOSFET (in Volt) is __.
+(rounded off to two decimal places)
+#FIG 56 0.200 0.588 0.875 0.800 | Diode-connected n-channel MOSFET with 1 kΩ drain resistor.
+#Q 61 | Engineering Mathematics | Calculus | Medium | 57
+Consider the square region $R$ in the X-Y plane as shown with the dark shading in the Figure. The value of $\iint_R(x^2+y^2-1)\,dx\,dy$ is ____.
+(rounded off to two decimal places)
+#FIG 57 0.200 0.250 0.875 0.449 | Shaded diamond-shaped region R centred at (1, 0).
+#Q 62 | Analog Circuits | Op-amp Circuits | Easy | 57
+Consider an ideal OP-AMP circuit as shown in the Figure.
+The resistances $R_1=R_2=R_3=R_4=50$ kΩ.
+The magnitude of the closed loop gain is ___.
+(rounded off to two decimal places)
+#FIG 57 0.200 0.618 0.875 0.793 | Inverting op-amp with a resistor T network in feedback.
+#Q 63 | Communications | Digital Communications | Medium | 58
+The average bit error rate at the input of a (7, 4, 1) Hamming decoder is 0.10.
+The probability that the decoder will fail to decode a received word correctly is __.
+(rounded off to two decimal places)
+#Q 64 | Electronic Devices | Carrier Transport | Easy | 58
+Consider that the concentration of electrons in a semiconductor bar varies linearly from $2\times10^{17}$ cm$^{-3}$ at $x=1$ μm to $1\times10^{16}$ cm$^{-3}$ at $x=4$ μm along the x-direction. Assume that the concentration of electrons is not varying along other directions (that is along y- and z-directions).
+[Given: the mobility of electron is 1400 cm$^2$V$^{-1}$s$^{-1}$, thermal voltage is 25 mV and electronic charge is $1.6\times10^{-19}$ Coulomb.]
+The density of electron diffusion current (in A/mm$^2$) is __.
+(rounded off to two decimal places)
+#Q 65 | Analog Circuits | Diode Circuits | Medium | 58
+Consider the ideal diodes D1 and D2 as shown in the Figure with cut-in voltage $V_\gamma=0$ Volt and $v_i(t)$ is in Volt.
+The maximum voltage (Volt) of the output $v_o(t)$ is __.
+(rounded off to two decimal places)
+#FIG 58 0.200 0.656 0.875 0.862 | Diode clipper with 10 kΩ resistors, diodes D1 and D2 and 2 V and 4 V sources.

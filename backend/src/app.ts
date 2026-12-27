@@ -162,8 +162,8 @@ app.put('/api/auth/profile', authenticate, updateProfile);
 app.post('/api/auth/change-password', authenticate, changePassword);
 
 // ---------------- Catalog & Questions ----------------
-app.get('/api/catalog', getCatalog);
-app.get('/api/questions/filters', getFilters);
+app.get('/api/catalog', optionalAuth, getCatalog);
+app.get('/api/questions/filters', optionalAuth, getFilters);
 app.get('/api/questions/paper-progress', authenticate, getPaperProgress);
 app.get('/api/questions/subject-progress', authenticate, getSubjectProgress);
 app.get('/api/questions/random', optionalAuth, getRandomQuestion);

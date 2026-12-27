@@ -16,7 +16,7 @@ datasource db {
 
 model Exam {
   id              String           @id @default(uuid())
-  year            Int              @unique
+  year            Int
   departmentCode  String           @map("department_code")
   departmentName  String           @map("department_name")
   sourceDocuments SourceDocument[]

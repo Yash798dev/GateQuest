@@ -1,0 +1,618 @@
+# GATE 2022 EC - b02
+
+=== 2022 | EC | 3 | EC | 36
+status: verified
+derived: B
+@@ concept | Concept: extrema on a closed interval
+The minimum occurs either at an interior critical point or at an end point.
+@@ understanding | Understanding the question
+Find where the function takes its smallest value between 1 and e.
+@@ solution | Step-by-step solution
+1. $f'(x)=\frac8x-2x=0$ gives $x=2$.
+2. $f''(x)=-\frac{8}{x^2}-2<0$, so $x=2$ is a maximum.
+3. Hence the minimum is at an end point: $f(1)=2$ and $f(e)=8-e^2+3\approx3.61$.
+
+The smaller value is at $x=1$.
+@@ final | Final answer
+**Option B - x = 1.**
+@@ option A | incorrect
+x = 2 is the only stationary point, but the negative second derivative shows that it is the maximum.
+@@ option B | correct
+The end point x = 1 gives f = 2, lower than any other value on the interval.
+@@ option C | incorrect
+At x = e the value is about 3.61, which is larger than the value 2 at x = 1.
+@@ option D | incorrect
+The midpoint of the interval has no special property; f there is close to its maximum.
+@@ takeaways | GATE takeaway
+Concave functions on an interval always take their minimum at an end point.
+
+=== 2022 | EC | 3 | EC | 37
+status: verified
+derived: A
+@@ concept | Concept: spectral decomposition
+$A=\sum\lambda_i u_iu_i^T$ with orthonormal $u_i$ has eigenvalues $\lambda_i$.
+@@ understanding | Understanding the question
+Find the eigenvalues of a sum of two orthogonal rank-one matrices.
+@@ solution | Step-by-step solution
+1. $Av_1=\alpha v_1(v_1^Tv_1)+\beta v_2(v_2^Tv_1)=\alpha v_1$.
+2. Similarly $Av_2=\beta v_2$.
+3. In three dimensions there is a unit vector $v_3$ orthogonal to both, and $Av_3=0$.
+
+The eigenvalues are $\alpha,\beta,0$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The vectors v1, v2 and their common normal are eigenvectors with eigenvalues α, β and 0.
+@@ option B | incorrect
+α ± β would arise if the two rank-one terms mixed, which orthogonality of v1 and v2 prevents.
+@@ option C | incorrect
+The arithmetic and geometric means do not even reproduce the trace α + β of the matrix.
+@@ option D | incorrect
+The rank of A is 2 since both α and β are non-zero, so there cannot be two zero eigenvalues.
+@@ takeaways | GATE takeaway
+Check the trace: it must equal α + β.
+
+=== 2022 | EC | 3 | EC | 38
+status: verified
+derived: A
+@@ concept | Concept: impedance at frequency extremes
+A capacitor is open at ω = 0 and a short as ω → ∞.
+@@ understanding | Understanding the question
+Read the two real-axis intercepts of the locus and relate them to the resistors.
+@@ solution | Step-by-step solution
+$Z=R_1+\frac{R_2}{1+j\omega R_2C}$.
+At $\omega=0$: $Z=R_1+R_2=5$ kΩ. As $\omega\to\infty$: $Z=R_1=2$ kΩ. Therefore $R_2=3$ kΩ. The semicircle radius is $R_2/2=1.5$ kΩ, matching the peak value on the vertical axis.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+R1 = 2 kΩ gives the high frequency intercept and R1 + R2 = 5 kΩ gives the low frequency intercept.
+@@ option B | incorrect
+This would put the high frequency intercept at 5 kΩ and the low frequency one at 7 kΩ.
+@@ option C | incorrect
+With R1 = 5 kΩ the locus could never reach a real part of 2 kΩ.
+@@ option D | incorrect
+Here the DC impedance would be 7 kΩ and the semicircle height 2.5 kΩ, unlike the plot.
+@@ takeaways | GATE takeaway
+The diameter of the semicircle equals the resistance in parallel with the capacitor.
+
+=== 2022 | EC | 3 | EC | 39
+status: verified
+derived: B
+@@ concept | Concept: phasor analysis
+The current amplitude fixes |Z_total| and the time shift fixes its angle.
+@@ understanding | Understanding the question
+Identify the reactive element from the amplitude and phase of the current.
+@@ solution | Step-by-step solution
+1. Amplitude $1/\sqrt2$ A for a 1 V source means $|1+Z|=\sqrt2$, so the reactance has magnitude 1 Ω.
+2. The graph crosses zero going upwards at $t=\pi/4$, so $I(t)=\frac{1}{\sqrt2}\sin(t-\pi/4)$: the current lags the voltage.
+3. A lagging current means an inductor, with $\omega L=1$ and $\omega=1$ rad/s, so $L=1$ H.
+@@ final | Final answer
+**Option B - an inductor of 1 H.**
+@@ option A | incorrect
+A 1 F capacitor gives the right amplitude but makes the current lead by 45°, opposite to the graph.
+@@ option B | correct
+It gives an impedance of 1 + j1 Ω: amplitude 1/√2 A and a 45° lag, as plotted.
+@@ option C | incorrect
+A √3 F capacitor has reactance 1/√3 Ω, giving amplitude 0.87 A and a leading current.
+@@ option D | incorrect
+A √3 H inductor would give an amplitude of 0.5 A and a lag of 60°, not matching the graph.
+@@ takeaways | GATE takeaway
+Amplitude alone cannot separate L from C; use lead or lag.
+
+=== 2022 | EC | 3 | EC | 40
+status: verified
+derived: C
+@@ concept | Concept: MOSFET regions of operation
+For $V_{DS}<V_{GS}-V_T$ the device is in the linear region: $I_D=k\left[(V_{GS}-V_T)V_{DS}-\frac{V_{DS}^2}{2}\right]$.
+@@ understanding | Understanding the question
+Find the largest drain current as the gate voltage swings sinusoidally.
+@@ solution | Step-by-step solution
+1. $k=\mu_nC_{OX}\frac{W}{L}=1\times10=10$ mA/V$^2$.
+2. $V_{GS}$ ranges from 1 V to 3 V, and the current is largest at 3 V.
+3. There $V_{OV}=2$ V $>V_{DS}=1$ V, so the device is in the linear region.
+4. $I_D=10\,(2\times1-0.5)=15$ mA.
+@@ final | Final answer
+**Option C - 15 mA.**
+@@ option A | incorrect
+40 mA uses $kV_{OV}^2$ without the factor of one half and wrongly assumes saturation.
+@@ option B | incorrect
+20 mA uses the saturation law $\tfrac12kV_{OV}^2$, but VDS = 1 V is below the overdrive of 2 V.
+@@ option C | correct
+The linear region expression at VGS = 3 V gives 10 × 1.5 = 15 mA.
+@@ option D | incorrect
+5 mA is the saturation current for an overdrive of 1 V, which is not the maximum gate voltage.
+@@ takeaways | GATE takeaway
+Always compare VDS with the overdrive before choosing the current equation.
+
+=== 2022 | EC | 3 | EC | 41
+status: verified
+derived: C
+@@ concept | Concept: astable multivibrator with diode shaped thresholds
+The capacitor swings between the two threshold voltages set by positive feedback.
+@@ understanding | Understanding the question
+Find the upper and lower threshold voltages for the two output saturation states.
+@@ solution | Step-by-step solution
+The positive feedback chain has two resistors R from the output to the + node and two from the + node to ground; one diode bridges one resistor in each half.
+1. $V_o=+15$ V: the diode in the ground-side half conducts and shorts one R, while the other diode is reverse biased. $V_+=15\cdot\frac{R}{2R+R}=5$ V.
+2. $V_o=-12$ V: the output-side diode conducts and the ground-side one is off. $V_+=-12\cdot\frac{2R}{2R+R}=-8$ V.
+3. The capacitor voltage moves between $-8$ V and $+5$ V, a difference of 13 V.
+@@ final | Final answer
+**Option C - 13 V.**
+@@ option A | incorrect
+15 V would correspond to symmetric thresholds of ±7.5 V, ignoring both the diodes and the unequal rails.
+@@ option B | incorrect
+27 V is the output swing from −12 V to +15 V, not the swing of the capacitor voltage.
+@@ option C | correct
+The thresholds are +5 V and −8 V, so the capacitor swings through 13 V.
+@@ option D | incorrect
+14 V does not follow from either divider ratio; it would need different conduction states of the diodes.
+@@ takeaways | GATE takeaway
+Analyse each output state separately and decide the diode states before writing the divider.
+
+=== 2022 | EC | 3 | EC | 42
+status: verified
+derived: A
+@@ concept | Concept: low pass with non-inverting gain
+$A_V=\left(1+\frac{R}{1\,k\Omega}\right)\frac{1}{1+j\omega(1\,k\Omega)C}$.
+@@ understanding | Understanding the question
+Use the flat gain to find R and the corner frequency to find C.
+@@ solution | Step-by-step solution
+1. Low frequency gain 12 dB means $|A|=10^{12/20}\approx4$, so $1+R/1\text{ k}=4$ and $R=3$ kΩ.
+2. The corner is where the gain has dropped 3 dB, to 9 dB; on the plot this is at $\log_{10}\omega\approx3$.
+3. So $\omega_c=1000=\frac{1}{10^3C}$, giving $C=1$ μF.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It gives a DC gain of 4 (12 dB) and a corner at 1000 rad/s, matching the plot.
+@@ option B | incorrect
+R = 1 kΩ gives a DC gain of only 2, which is 6 dB instead of the 12 dB shown.
+@@ option C | incorrect
+R = 4 kΩ gives a DC gain of 5, which is about 14 dB and not 12 dB.
+@@ option D | incorrect
+The gain is right but C = 2 μF puts the corner at 500 rad/s, below the observed 1000 rad/s.
+@@ takeaways | GATE takeaway
+6 dB per factor of two: 12 dB is a gain of about 4.
+
+=== 2022 | EC | 3 | EC | 43
+status: verified
+derived: A
+@@ concept | Concept: synchronous toggle chains
+A JK flip-flop with J = K toggles on a clock edge only if J = 1 just before the edge.
+@@ understanding | Understanding the question
+Determine the output waveform when the counter LSB controls a JK flip-flop on the same clock.
+@@ solution | Step-by-step solution
+The LSB toggles at every active clock edge, so just before successive edges it reads 0, 1, 0, 1, ... The flip-flop shares the clock, so it sees the old LSB value and toggles only on every second edge. Q is therefore high for two clock periods and low for two: frequency $f_0/4$, duty cycle 50%. The clock's own duty cycle does not matter because only its edges act.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Q toggles once every two clock cycles, giving a period of four cycles with equal high and low times.
+@@ option B | incorrect
+The frequency is right, but Q changes only on clock edges and stays high for half of its period.
+@@ option C | incorrect
+f0/2 is the frequency of the counter LSB, not of the flip-flop that it controls.
+@@ option D | incorrect
+Q cannot follow the clock itself because it changes at most once per clock period.
+@@ takeaways | GATE takeaway
+Output duty cycle of edge-triggered logic is independent of the clock duty cycle.
+
+=== 2022 | EC | 3 | EC | 44
+status: verified
+derived: A
+@@ concept | Concept: roots of an even polynomial
+With $u=s^2$, all roots of s are imaginary exactly when every u is real and non-positive.
+@@ understanding | Understanding the question
+Find the values of K that keep all four roots on the imaginary axis.
+@@ solution | Step-by-step solution
+Put $u=s^2$: $u^2+5u+(4+K)=0$.
+1. Real roots need $25-4(4+K)\ge0$, i.e. $K\le\frac94$.
+2. The sum of roots is $-5<0$, so both are non-positive if the product is non-negative: $4+K\ge0$, i.e. $K\ge-4$.
+
+Hence $-4\le K\le\frac94$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The discriminant sets the upper limit 9/4 and the non-negative product sets the lower limit −4.
+@@ option B | incorrect
+At K = 9/2 the discriminant is negative, giving complex values of s² and roots off the axis.
+@@ option C | incorrect
+At K = −6 the product of the roots in u is negative, so one u is positive and s has real roots.
+@@ option D | incorrect
+This range is not complete and also allows K = −5, where a positive value of s² appears.
+@@ takeaways | GATE takeaway
+Imaginary roots in s correspond to negative real roots in s².
+
+=== 2022 | EC | 3 | EC | 45
+status: verified
+derived: B,D
+@@ concept | Concept: ratio test and p-series
+For $c>1$ the series converges for any d; for $c=1$ it is a p-series needing $d<-1$.
+@@ understanding | Understanding the question
+Test convergence for each pair of parameters.
+@@ solution | Step-by-step solution
+The ratio of successive terms tends to $1/c$. So $c>1$ converges and $0<c<1$ diverges. At $c=1$ the test is inconclusive and the series $\sum n^d$ converges only if $d<-1$. This settles all four cases.
+@@ final | Final answer
+**Options B and D.**
+@@ option A | incorrect
+This is the harmonic series, which diverges although its terms tend to zero.
+@@ option B | correct
+The ratio of successive terms tends to 1/2, so the series converges.
+@@ option C | incorrect
+The terms behave like 2ⁿ divided by n¹⁰, which grows without bound, so the series diverges.
+@@ option D | correct
+This is the p-series with p = 2, which converges. This is the p-series with p = 2, the sum of 1/n squared, which converges because p exceeds 1.
+@@ takeaways | GATE takeaway
+Exponential growth always beats any fixed power.
+
+=== 2022 | EC | 3 | EC | 46
+status: verified
+derived: C,D
+@@ concept | Concept: eigenfunction property
+An LTI system maps a sinusoid to a sinusoid of the same frequency, only scaling and shifting it.
+@@ understanding | Understanding the question
+Rule out systems whose output could not come from any LTI system.
+@@ solution | Step-by-step solution
+$S_1$: $\sin(-t)=-\sin t$, which an LTI gain of $-1$ produces. $S_2$: $\sin(t+1)$ is a phase shift at the same frequency, which LTI systems can produce. $S_3$: the output frequency is 2 rad/s, not present at the input. $S_4$: $\sin^2t=\frac12-\frac12\cos2t$ contains DC and 2 rad/s. So $S_3$ and $S_4$ cannot be LTI.
+@@ final | Final answer
+**Options C and D.**
+@@ option A | incorrect
+The output equals minus the input, which is consistent with an LTI inverting gain, so it is not definitely non-LTI.
+@@ option B | incorrect
+A pure time shift preserves the frequency, and an LTI system can provide this phase change.
+@@ option C | correct
+It creates a new frequency of 2 rad/s from a 1 rad/s input, which no LTI system can do.
+@@ option D | correct
+Squaring produces a DC term and a double frequency term, neither of which exists in the input.
+@@ takeaways | GATE takeaway
+New frequencies at the output are proof of non-linearity or time variation.
+
+=== 2022 | EC | 3 | EC | 47
+status: verified
+derived: A,C
+@@ concept | Concept: basic semiconductor properties
+Intrinsic neutrality, BJT doping profile, current continuity and phonon scattering.
+@@ understanding | Understanding the question
+Judge each statement about carriers, doping, current and mobility.
+@@ solution | Step-by-step solution
+A: each thermally generated electron leaves one hole, so $n=p=n_i$. B: in a BJT the doping order is emitter > base > collector. C: in steady state $\nabla\cdot J_{total}=0$, so in a two terminal one-dimensional device the current is the same at every cross-section. D: above room temperature lattice scattering increases and mobility falls, roughly as $T^{-2.4}$ for electrons.
+@@ final | Final answer
+**Options A and C.**
+@@ option A | correct
+Intrinsic carriers are created in pairs, so the electron and hole densities are equal.
+@@ option B | incorrect
+The collector is lightly doped compared with the base to sustain a large reverse voltage and limit base-width modulation.
+@@ option C | correct
+With no charge building up anywhere, the sum of electron and hole currents must be the same everywhere.
+@@ option D | incorrect
+Lattice scattering grows with temperature, so electron mobility in silicon decreases beyond 300 K.
+@@ takeaways | GATE takeaway
+Individual electron and hole currents can vary with position; only their sum is constant.
+
+=== 2022 | EC | 3 | EC | 48
+status: verified
+derived: A,C
+@@ concept | Concept: Markov chain transition probabilities
+The probabilities on all arrows leaving a state add to 1.
+@@ understanding | Understanding the question
+Find the relations that hold for every valid choice of probabilities.
+@@ solution | Step-by-step solution
+Summing the outgoing arrows of each state gives:
+A: $p_7+p_1+p_4=1$
+B: $p_2+p_3=1$
+C: $p_5+p_6=1$
+Therefore $p_2+p_3=p_5+p_6$ (both equal 1) and statement C is the equation for state A. Nothing links the values in B and D.
+@@ final | Final answer
+**Options A and C.**
+@@ option A | correct
+Both sides are the total outgoing probability of a state, so each equals 1.
+@@ option B | incorrect
+It equates transitions into and out of states that are not constrained to be related.
+@@ option C | correct
+These are exactly the three transitions leaving state A, which must total 1.
+@@ option D | incorrect
+These are the three self-loop probabilities, which belong to different states and need not sum to 1.
+@@ takeaways | GATE takeaway
+Only rows of the transition matrix are forced to sum to 1, not columns or diagonals.
+
+=== 2022 | EC | 3 | EC | 49
+status: verified
+derived: A,C
+@@ concept | Concept: functional completeness
+A gate set that yields NOT and OR can build every Boolean function.
+@@ understanding | Understanding the question
+Check which standard gates can be built from the gate A + B'.
+@@ solution | Step-by-step solution
+1. NOT: $D(0,B)=0+\bar B=\bar B$.
+2. OR: $D(A,\bar B)=A+B$.
+3. With NOT and OR available, De Morgan gives AND: $\overline{\bar A+\bar B}=AB$.
+4. So NAND and NOR can also be built.
+
+The gate together with constant 0 is functionally complete.
+@@ final | Final answer
+**Options A and C.**
+@@ option A | correct
+NAND equals the OR of the two complements, and both NOT and OR are available.
+@@ option B | incorrect
+OR is obtained by inverting B with one D gate and feeding it to a second D gate.
+@@ option C | correct
+NOR follows by inverting the OR output with one more D gate.
+@@ option D | incorrect
+AND is realisable through De Morgan's law using only inverters and OR, so this claim is false.
+@@ takeaways | GATE takeaway
+Test for NOT first; then OR or AND settles completeness.
+
+=== 2022 | EC | 3 | EC | 50
+status: verified
+derived: A
+@@ concept | Concept: second order step response
+Overshoot depends only on ζ; frequency and settling time also depend on ωn.
+@@ understanding | Understanding the question
+Extract damping ratio, natural frequency and DC gain of both systems and compare.
+@@ solution | Step-by-step solution
+System 1: $\omega_n=1$, $2\zeta=1$, so $\zeta=0.5$, DC gain $=10$.
+System 2: $\omega_n=\sqrt{10}$, $2\zeta\sqrt{10}=\sqrt{10}$, so $\zeta=0.5$, DC gain $=1$.
+Equal ζ gives equal percentage overshoot. The DC gains differ, and $\omega_d=\omega_n\sqrt{1-\zeta^2}$ and $t_s=4/(\zeta\omega_n)$ differ because $\omega_n$ differs.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Both have ζ = 0.5, so the percentage overshoot, about 16.3%, is identical.
+@@ option B | incorrect
+The final values are G(0), namely 10 for the first system and 1 for the second.
+@@ option C | incorrect
+The damped frequencies are about 0.87 rad/s and 2.74 rad/s respectively.
+@@ option D | incorrect
+The settling time 4/(ζωn) is 8 s for the first and about 2.53 s for the second.
+@@ takeaways | GATE takeaway
+Percentage overshoot is a function of damping ratio alone.
+
+=== 2022 | EC | 3 | EC | 51
+status: verified
+derived: A
+@@ concept | Concept: de-emphasis filter
+De-emphasis must be the inverse of pre-emphasis, $H_{de}=1/H_{pe}$.
+@@ understanding | Understanding the question
+Choose R and C so that the RC low pass cancels the pre-emphasis.
+@@ solution | Step-by-step solution
+The network has $H(\omega)=\frac{1}{1+j\omega RC}$. Matching $\frac{1}{1+j\omega/\omega_0}$ requires $RC=1/\omega_0=10^{-4}$ s. The time constants are: A $10^{-4}$ s, B $2\times10^{-3}$ s, C $2\times10^{-3}$ s, D $10^{-3}$ s.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Its time constant is 1 kΩ × 0.1 μF = 0.1 ms, exactly 1/ω0.
+@@ option B | incorrect
+Its time constant is 2 ms, twenty times too long, so high frequencies would be over-attenuated.
+@@ option C | incorrect
+Its time constant is also 2 ms, which puts the corner at 500 rad/s instead of 10 000 rad/s.
+@@ option D | incorrect
+Its time constant is 1 ms, placing the corner at 1000 rad/s, a factor of ten too low.
+@@ takeaways | GATE takeaway
+Corner frequencies of pre-emphasis and de-emphasis must coincide.
+
+=== 2022 | EC | 3 | EC | 52
+status: verified
+derived: MTA
+@@ concept | Concept: parallel plate waveguide cutoff
+$f_{c,m}=\frac{mc}{2d}$; the $TM_0$ mode is the TEM wave with zero cutoff.
+@@ understanding | Understanding the question
+Find which frequencies can propagate as TM waves between plates 1 μm apart.
+@@ solution | Step-by-step solution
+$d=10^{-4}$ cm $=10^{-6}$ m, so $f_{c1}=\frac{3\times10^8}{2\times10^{-6}}=1.5\times10^{14}$ Hz.
+For the TM modes with $m\ge1$, only frequencies above this can propagate: $6\times10^{15}$ Hz and $8\times10^{14}$ Hz. However, the $TM_0$ mode (identical to TEM) has no cutoff, so if it is counted all four frequencies propagate. Because the intended answer depends on this convention, the official key awarded marks to all (MTA).
+@@ final | Final answer
+**Marks to All (official).** With $m\ge1$ the answer is A and C; counting $TM_0$ it is all four.
+@@ option A | incorrect
+This is far above the first cutoff of 1.5 × 10¹⁴ Hz, so it propagates; the option is marked neutral only because the key is MTA.
+@@ option B | incorrect
+This is below the first higher-order cutoff and can travel only as TM0, which the question does not clearly include or exclude.
+@@ option C | incorrect
+This is above 1.5 × 10¹⁴ Hz and propagates as a TM1 or higher wave; the official key still gives marks to all.
+@@ option D | incorrect
+This lies below the TM1 cutoff, so it propagates only if the TM0 (TEM) mode is regarded as a TM wave.
+@@ takeaways | GATE takeaway
+State whether TM0 is being counted: in parallel plate guides it is the TEM mode.
+
+=== 2022 | EC | 3 | EC | 53
+status: verified
+derived: 512
+@@ concept | Concept: double integration over a triangle
+Describe the region by limits and integrate iteratively.
+@@ understanding | Understanding the question
+Integrate 3(x² + y²) over the triangle bounded by y = x, y = −x and x = 4.
+@@ solution | Step-by-step solution
+The region is $0\le x\le4$, $-x\le y\le x$.
+1. Inner: $\int_{-x}^{x}3(x^2+y^2)dy=3\left(2x^3+\frac{2x^3}{3}\right)=8x^3$.
+2. Outer: $\int_0^48x^3dx=2x^4\Big|_0^4=512$.
+@@ final | Final answer
+**512**
+@@ takeaways | GATE takeaway
+Choose the strip direction that gives a single set of limits.
+
+=== 2022 | EC | 3 | EC | 54
+status: verified
+derived: 3.9
+@@ concept | Concept: Thevenin equivalent from measurements
+A linear port obeys $V_2=V_{th}+R_{th}I_2$.
+@@ understanding | Understanding the question
+Build the Thevenin equivalent of port 2 and connect the new load to it.
+@@ solution | Step-by-step solution
+1. At $I_2=0$, $V_{th}=5$ V.
+2. $R_{th}=\frac{5-4}{4\text{ mA}}=250$ Ω, so $V_2=5+250I_2$.
+3. The load has its 10 V source with positive terminal towards A through 1 kΩ: $V_2=10-1000I_2$.
+4. Equating: $5+250I_2=10-1000I_2$, so $I_2=4$ mA. The positive sign means current flows into port 2.
+@@ final | Final answer
+**4.0 mA**
+@@ takeaways | GATE takeaway
+Two measured points define the whole Thevenin equivalent of a linear port.
+
+=== 2022 | EC | 3 | EC | 55
+status: verified
+derived: 7.9
+@@ concept | Concept: duality of the DFT
+Applying the DFT twice gives $y[n]=N\,x[(-n)\bmod N]$.
+@@ understanding | Understanding the question
+Evaluate the first sample of the double DFT.
+@@ solution | Step-by-step solution
+By duality $y[n]=8\,x[(-n)\bmod8]$, so $y[0]=8x[0]=8$. Direct check: $X[k]=1+2(-1)^k$ takes values 3 and −1 alternately, and $y[0]=\sum X[k]=4(3)+4(-1)=8$.
+@@ final | Final answer
+**8.0**
+@@ takeaways | GATE takeaway
+DFT applied twice returns N times the circularly time-reversed sequence.
+
+=== 2022 | EC | 3 | EC | 56
+status: verified
+derived: 0.57
+@@ concept | Concept: continuity equation in steady state
+$\frac{dF_n}{dx}=G-R$, where $F_n$ is the electron particle flux, and $J=qF_n$.
+@@ understanding | Understanding the question
+Find the net flux of electrons leaving the region at x = 2 ln from the generation and recombination profiles.
+@@ solution | Step-by-step solution
+By symmetry the flux at $x=0$ is zero.
+1. $F(2l_n)=\int_0^{2l_n}(G-R)dx$.
+2. $\int G=10^{20}l_n$ and $\int R=10^{20}\int_0^{l_n}e^{-x/l_n}dx=10^{20}l_n(1-e^{-1})$.
+3. $F=10^{20}l_ne^{-1}=3.68\times10^{15}$ cm$^{-2}$s$^{-1}$.
+4. $|J|=1.6\times10^{-19}\times3.68\times10^{15}=5.89\times10^{-4}$ A/cm$^2$ = 0.59 mA/cm$^2$.
+@@ final | Final answer
+**0.59 mA/cm²**
+@@ takeaways | GATE takeaway
+Integrating generation minus recombination gives the current without solving for the carrier profile.
+
+=== 2022 | EC | 3 | EC | 57
+status: verified
+derived: 0.70
+@@ concept | Concept: piecewise linear diode model
+A diode that is off is an open circuit; when on it is a constant 0.7 V drop, a short for small signals.
+@@ understanding | Understanding the question
+Compare the incremental gain with the diode off and with the diode on.
+@@ solution | Step-by-step solution
+Vout is the node after the first 2 kΩ.
+Diode off: $\frac{v_{out}}{v_{in}}=\frac{2+2}{2+2+2}=\frac23$.
+Diode on: it shorts the parallel 2 kΩ for small signals, so $\frac{v_{out}}{v_{in}}=\frac{2}{2+2}=\frac12$.
+Ratio of minimum to maximum: $\frac{1/2}{2/3}=0.75$.
+@@ final | Final answer
+**0.75**
+@@ takeaways | GATE takeaway
+A constant voltage drop vanishes in small-signal analysis.
+
+=== 2022 | EC | 3 | EC | 58
+status: verified
+derived: -0.55
+@@ concept | Concept: Thevenin reduction of an R-2R ladder
+Each stage of an R-2R ladder halves the Thevenin voltage and restores a resistance of R.
+@@ understanding | Understanding the question
+Reduce the ladder to a single source and then apply the inverting amplifier relation.
+@@ solution | Step-by-step solution
+Work from the left.
+1. First node: 2R to ground and 2R to 1.6 V give 0.8 V with resistance R.
+2. After series R (total 2R), the next 2R to ground gives 0.4 V, R.
+3. After series R, the 2R to 1.6 V gives $(0.4+1.6)/2=1.0$ V, R.
+4. After series R, the 2R to ground gives 0.5 V, R.
+5. With the last 2R the source resistance is 3R, so $V_0=-\frac{3R}{3R}\times0.5=-0.5$ V.
+@@ final | Final answer
+**−0.50 V**
+@@ takeaways | GATE takeaway
+Fold the ladder stage by stage; this is how an R-2R DAC weights its bits.
+
+=== 2022 | EC | 3 | EC | 59
+status: verified
+derived: -2.1
+@@ concept | Concept: common current in drain and source
+With no gate current, the same small-signal current flows through $R_D$ and $R_S$ in opposite senses at the two nodes.
+@@ understanding | Understanding the question
+Find the ratio of drain and source signal voltages.
+@@ solution | Step-by-step solution
+The signal current $i_d$ flows out of the source into $R_S$, so $v_B=+i_d(2\text{ k})$. The same current is drawn from the drain node through $R_D$, so $v_A=-i_d(4\text{ k})$. Hence $\frac{v_A}{v_B}=-2.0$, independent of $g_m$.
+@@ final | Final answer
+**−2.0**
+@@ takeaways | GATE takeaway
+Ratios of drain and source swings need only the resistor values.
+
+=== 2022 | EC | 3 | EC | 60
+status: verified
+derived: -0.11
+@@ concept | Concept: disturbance rejection
+Apply the final value theorem to the disturbance-to-error transfer function.
+@@ understanding | Understanding the question
+With zero reference, find the final error caused by a step disturbance.
+@@ solution | Step-by-step solution
+$\frac{Y}{D}=\frac{1/(s(s+10))}{1+10/(s(s+10))}=\frac{1}{s^2+10s+10}$.
+Since $r=0$, $E=-Y$. For $D=1/s$: $e(\infty)=-\lim_{s\to0}s\cdot\frac{1}{s^2+10s+10}\cdot\frac1s=-\frac1{10}=-0.1$. The closed loop is stable, so the theorem applies.
+@@ final | Final answer
+**−0.10**
+@@ takeaways | GATE takeaway
+An integrator after the disturbance entry point does not remove the disturbance error.
+
+=== 2022 | EC | 3 | EC | 61
+status: verified
+derived: 1.00
+@@ concept | Concept: capacity of a symmetric channel
+$C=\log_2|Y|-H(\text{row of the transition matrix})$.
+@@ understanding | Understanding the question
+Maximise the capacity of the cyclically symmetric ternary channel over α.
+@@ solution | Step-by-step solution
+Every row of the transition matrix is a permutation of $(1-\alpha,\alpha,0)$ and every column likewise, so the channel is symmetric and $C=\log_23-H_b(\alpha)$. Maximising C means minimising the binary entropy $H_b(\alpha)$ on $[0.25,1]$. The minimum value 0 occurs at $\alpha=1$, where each input maps deterministically to a distinct output and $C=\log_23$.
+@@ final | Final answer
+**1.00**
+@@ takeaways | GATE takeaway
+Noise is absent whenever the channel is a fixed relabelling of symbols.
+
+=== 2022 | EC | 3 | EC | 62
+status: verified
+derived: 0.84
+@@ concept | Concept: binomial error count
+The number of errors in n independent bits is binomial with parameters n and ε.
+@@ understanding | Understanding the question
+Add the probabilities of zero errors and exactly one error in 7 bits.
+@@ solution | Step-by-step solution
+$P=(0.9)^7+\binom71(0.1)(0.9)^6$.
+$(0.9)^6=0.531441$ and $(0.9)^7=0.478297$.
+So $P=0.478297+7\times0.1\times0.531441=0.478297+0.372009=0.850306\approx0.85$.
+@@ final | Final answer
+**0.85**
+@@ takeaways | GATE takeaway
+A code with minimum distance 3 corrects exactly one error.
+
+=== 2022 | EC | 3 | EC | 63
+status: verified
+derived: 0.22
+@@ concept | Concept: maximum likelihood detection
+Decide for the symbol whose conditional density is larger at the observed y.
+@@ understanding | Understanding the question
+Find the ML decision regions and integrate each density over the wrong region.
+@@ solution | Step-by-step solution
+$x_A$ is supported on $y>-1$ and $x_B$ on $y<1$. In the overlap, $e^{-y-1}>e^{y-1}$ when $y<0$, so decide $x_A$ on $(-1,0)$ and $x_B$ on $(0,1)$. For $y>1$ only $x_A$ is possible, and for $y<-1$ only $x_B$.
+$P(e|x_A)=\int_0^1e^{-(y+1)}dy=e^{-1}-e^{-2}=0.2325$.
+By symmetry $P(e|x_B)$ is the same, so with equally likely symbols $P_e=0.23$.
+@@ final | Final answer
+**0.23**
+@@ takeaways | GATE takeaway
+Where only one density is non-zero the decision is free of error.
+
+=== 2022 | EC | 3 | EC | 64
+status: verified
+derived: 1.15
+@@ concept | Concept: optimum reconstruction levels
+For fixed decision regions, the mean square error is minimised by the conditional mean of each region.
+@@ understanding | Understanding the question
+Find the two conditional means of the source on the positive and non-positive halves.
+@@ solution | Step-by-step solution
+1. Area: $\frac12(2)h+1\cdot h=2h=1$, so $h=0.5$.
+2. For $x>0$ the density is flat on $(0,1)$, so $\alpha^*=0.5$.
+3. For $x\le0$ the density is a ramp rising from $-2$ to 0; its centroid lies one third of the base from 0, so $\beta^*=-\frac23$.
+4. $\alpha^*-\beta^*=0.5+0.6667=1.17$.
+@@ final | Final answer
+**1.17**
+@@ takeaways | GATE takeaway
+The centroid of a triangular density is one third of the base from its tall end.
+
+=== 2022 | EC | 3 | EC | 65
+status: verified
+derived: 0.48
+@@ concept | Concept: Gauss's law in differential form
+$\rho_v=\nabla\cdot\vec D$ and $Q=\iiint\rho_v\,dV$.
+@@ understanding | Understanding the question
+Integrate the charge density over the unit cube.
+@@ solution | Step-by-step solution
+$\nabla\cdot\vec D=3x^2+3y^2+\frac{\partial(xy^2)}{\partial z}=3x^2+3y^2$.
+Over the cube, $\int_{-0.5}^{0.5}x^2dx=\frac1{12}$, and the other two directions each contribute a factor 1. So $Q=3\cdot\frac1{12}+3\cdot\frac1{12}=0.5$ C.
+@@ final | Final answer
+**0.50 C**
+@@ takeaways | GATE takeaway
+The volume integral of the divergence is usually quicker than six face fluxes.

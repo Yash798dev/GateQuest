@@ -4,6 +4,7 @@ export interface DiagramInfo {
   description: string | null;
   sourcePage: number | null;
   originalPdfPage: number | null;
+  filePath?: string | null;
 }
 
 export interface NormalizedQuestion {
@@ -125,7 +126,8 @@ function normalizeDiagram(diagram: any): DiagramInfo | null {
     return {
       description: diagram.description || null,
       sourcePage: diagram.source_page || diagram.original_pdf_page || null,
-      originalPdfPage: diagram.original_pdf_page || diagram.source_page || null
+      originalPdfPage: diagram.original_pdf_page || diagram.source_page || null,
+      filePath: diagram.file_path || null
     };
   }
   return null;
@@ -173,7 +175,11 @@ export function getPaperName(code: string): string {
   const names: Record<string, string> = {
     'CS': 'Computer Science',
     'CS-1': 'Computer Science Paper 1',
-    'CS-2': 'Computer Science Paper 2'
+    'CS-2': 'Computer Science Paper 2',
+    'EC': 'Electronics and Communication',
+    'EC-1': 'Electronics and Communication Paper 1',
+    'EC-2': 'Electronics and Communication Paper 2',
+    'EC-3': 'Electronics and Communication Paper 3'
   };
   return names[code] || code;
 }

@@ -225,7 +225,7 @@ export default function HomePage() {
             <div className="mt-4 grid gap-2.5 md:grid-cols-3">
               {[
                 { to: '/app/practice', icon: Target, title: '1 · Solve 10 questions', body: 'Quick mixed practice, graded instantly.' },
-                { to: '/app/pyq', icon: BookOpen, title: '2 · Browse PYQs', body: 'Explore previous-year GATE CS questions.' },
+                { to: '/app/pyq', icon: BookOpen, title: '2 · Browse PYQs', body: 'Explore previous-year GATE questions for your department.' },
                 { to: '/app/mock-tests', icon: Timer, title: '3 · Take a mock exam', body: 'A full proctored paper with timer and calculator.' }
               ].map((step) => (
                 <Link

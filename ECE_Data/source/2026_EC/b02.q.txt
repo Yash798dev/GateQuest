@@ -1,0 +1,95 @@
+#Q 11 | Engineering Mathematics | Differential Equations | Easy | 11
+Consider the differential equation $\dot{\vec{w}} = A\vec{w}$, with $\vec{w}(t=0)=\begin{bmatrix}1\\1\end{bmatrix}$.
+If $\vec{w}(t)=e^{t}\vec{u}_x+e^{-2t}\vec{u}_y$ be the solution to the equation where $\vec{u}_x$ and $\vec{u}_y$ are unit vectors along the positive $x$ and $y$ axes respectively, then which of the following options is the correct matrix representing $A$?
+(A) $\begin{bmatrix}1&0\\0&-2\end{bmatrix}$
+(B) $\begin{bmatrix}-1&0\\0&2\end{bmatrix}$
+(C) $\begin{bmatrix}0&-2\\1&0\end{bmatrix}$
+(D) $\begin{bmatrix}0&2\\-1&0\end{bmatrix}$
+#Q 12 | Engineering Mathematics | Vector Analysis | Medium | 12
+A surface is given by $z^2 = 2x^2 - y^2$ and $\vec{n}$ and $-\vec{n}$ are unit normal vectors to the surface at the point $\vec{P}=\hat{i}+\sqrt{2}\,\hat{k}$.
+Which of the following vectors can be $\vec{n}$, where $\hat{i}, \hat{j}$ and $\hat{k}$ are the unit vectors along x, y and z axes, respectively?
+(A) $\hat{i}-\sqrt{2}\,\hat{k}$
+(B) $\frac{2}{3}\hat{i}-\frac{1}{3}\hat{k}$
+(C) $\sqrt{2}\,\hat{i}-\sqrt{3}\,\hat{k}$
+(D) $\dfrac{\sqrt{2}\,\hat{i}-\hat{k}}{\sqrt{3}}$
+#Q 13 | Networks, Signals and Systems | LTI Systems | Easy | 13
+The Laplace Transform of the signal $x(t)=u(t-2)*(tu(t))$ is given by which of the following expressions?
+["$*$" represents convolution operator]
+(A) $\dfrac{e^{-2s}}{s^2(s-2)}$
+(B) $\dfrac{e^{-2(s-2)}}{s^3}$
+(C) $\dfrac{se^{-2s}}{(s-2)^2}$
+(D) $\dfrac{e^{-2s}}{s^3}$
+#Q 14 | Electronic Devices | P-N Junction and Zener Diode | Easy | 14
+Consider carrier transport in a Zener diode in the breakdown region.
+Which is the dominant transport mechanism for current flow in this case?
+(A) Drift
+(B) Diffusion
+(C) Tunneling
+(D) Ballistic transport
+#Q 15 | Networks, Signals and Systems | Continuous-time Signals | Easy | 15
+Two analog signals $x_1(t)$ and $x_2(t)$ ($t$ in second), are sampled at a rate $F_s=40$ Hz, where
+$x_1(t)=\cos(20\pi t),\ t\ge 0$, and $x_2(t)=\cos(100\pi t),\ t\ge 0$.
+The first ten samples (starting from $t=0$) are considered for the analysis.
+Which of the following statements is TRUE?
+(A) All of the first three samples of $x_1(t)$ are greater than the corresponding samples of $x_2(t)$.
+(B) All of the last three samples of $x_1(t)$ are greater than the corresponding samples of $x_2(t)$.
+(C) All of the samples of $x_2(t)$ are greater than the corresponding samples of $x_1(t)$.
+(D) All of the fourth to seventh samples of $x_1(t)$ are equal to the corresponding samples of $x_2(t)$.
+#Q 16 | Networks, Signals and Systems | Discrete-time Signals | Easy | 16
+The response of a discrete time system $y[n]$ obeys the following relation:
+$$y[n]=\tfrac{5}{6}y[n-1]-\tfrac{1}{6}y[n-2]+x[n].$$
+The input to the system is $x[n]=\delta[n]-\tfrac{1}{3}\delta[n-1]$.
+Which of the following options is TRUE for $y[n]$?
+(A) Stable and causal response
+(B) Stable and non-causal response
+(C) Unstable and causal response
+(D) Unstable and non-causal response
+#Q 17 | Analog Circuits | Op-amp Circuits | Easy | 17
+The ideal OP-AMP circuit shown in the Figure produces output voltage $V_o=x$ when the Switch, S, is open.
+Which of the options represents the output voltage when S is closed?
+(A) $x$
+(B) $\frac{2}{3}x$
+(C) $\frac{3}{4}x$
+(D) $\frac{1}{2}x$
+#FIG 17 0.200 0.270 0.875 0.478 | Non-inverting op-amp with 1 kΩ to ground, 2 kΩ and 1 kΩ in feedback, switch S across the 1 kΩ.
+#Q 18 | Analog Circuits | Op-amp Circuits | Medium | 18
+Consider the circuit shown in the Figure with $V_i=3$ V and $V_{CC}=12$ V.
+Assume $V_{BE}=0.7$ V and $\beta_{dc}=99$ for the BJT.
+Which of the following options is the correct value of the current $I_o$?
+(A) 60 μA
+(B) 6 μA
+(C) 3 μA
+(D) 30 μA
+#FIG 18 0.200 0.271 0.875 0.505 | Op-amp driving the base of an npn BJT with 2 kΩ collector and 1 kΩ emitter resistors; emitter fed back to the inverting input.
+#Q 19 | Control Systems | Transfer Function, Block Diagram and Signal Flow Graph | Medium | 19
+A control system is shown in the Figure.
+Which option represents the correct transfer function of the system?
+(A) $\dfrac{1}{(s+4)^2}$
+(B) $\dfrac{1}{(s+4)}$
+(C) $\dfrac{2}{(s+4)}$
+(D) $\dfrac{1}{(s^2+8s+17)}$
+#FIG 19 0.200 0.213 0.875 0.374 | Block diagram with two summers and two 1/(s+4) blocks.
+#Q 20 | Digital Circuits | Combinational Circuits | Easy | 20
+In the circuit shown in the Figure, $A$ and $B$ are logic inputs and $Y$ is the logic output.
+Which of the following logic operations is realized by the circuit?
+(A) NOR
+(B) OR
+(C) XOR
+(D) AND
+#FIG 20 0.200 0.262 0.875 0.554 | CMOS circuit with two series pMOS and two parallel nMOS transistors.
+#Q 21 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 21
+Consider the Friis' transmission equation $P_R=(P_TG_TG_R\lambda^2)/(4\pi D)^2$, where $P_R$ and $P_T$ are the received and the transmitted powers, respectively.
+$G_T$ and $G_R$ are the gain of transmitting and receiving antennas, respectively, $D$ is the distance between the transmitting and receiving antennas, and $\lambda$ is the wavelength in free space.
+Given: $G_T=G_R=1.0$, $\lambda=0.30$ m and $P_T=+10$ dBm.
+Choose the distance ($D$), in km, from the following options at which the received power, $P_R=-90$ dBm?
+(A) $\frac{15}{4\pi}$
+(B) $\frac{15}{2\pi}$
+(C) $\frac{75}{2\pi}$
+(D) $\frac{3}{4\pi}$
+#Q 22 | Communications | Digital Communications | Easy | 22
+Consider a discrete memoryless source with an alphabet of four source symbols. $s(t)$ is a multi-level (-1, 0, +1, +2) signal representing a long sequence of random symbols from the above source which is generating $10^4$ symbols per second.
+Which of the following options is the correct value of equivalent Nyquist bandwidth of $s(t)$?
+(A) 10 kHz
+(B) 64 kHz
+(C) 5 kHz
+(D) 20 kHz

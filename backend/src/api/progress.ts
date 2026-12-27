@@ -1,13 +1,14 @@
 import { Response } from 'express';
 import prisma from '../config/database';
 import { AuthRequest } from '../middleware/auth';
+import { departmentOf, inDepartment } from '../services/department';
 import { serializeProgress } from '../services/userStats';
 
 export const getProgress = async (req: AuthRequest, res: Response) => {
   try {
     const requested = req.params.userId;
     if (requested === 'me' || requested === req.userId) {
-      const [user, progress, bookmarks, notes, mistakes] = await Promise.all([
+      const [user, progress, bookmarkRows, notes, mistakeRows] = await Promise.all([
         prisma.user.findUnique({
           where: { id: req.userId },
           select: {
@@ -22,12 +23,17 @@ export const getProgress = async (req: AuthRequest, res: Response) => {
           }
         }),
         prisma.userProgress.findUnique({ where: { userId: req.userId } }),
-        prisma.userBookmark.count({ where: { userId: req.userId } }),
+        prisma.userBookmark.findMany({ where: { userId: req.userId }, select: { questionId: true } }),
         prisma.userNote.count({ where: { userId: req.userId } }),
-        prisma.userMistake.count({ where: { userId: req.userId, revisedAt: null } })
+        prisma.userMistake.findMany({ where: { userId: req.userId, revisedAt: null }, select: { questionId: true } })
       ]);
 
       if (!user) return res.status(404).json({ error: 'User not found' });
+      const ids = [...bookmarkRows, ...mistakeRows].map(r => r.questionId);
+      const own = await prisma.question.findMany({ where: { id: { in: ids }, ...inDepartment(departmentOf(req)) }, select: { id: true } });
+      const ownIds = new Set(own.map(q => q.id));
+      const bookmarks = bookmarkRows.filter(r => ownIds.has(r.questionId)).length;
+      const mistakes = mistakeRows.filter(r => ownIds.has(r.questionId)).length;
       return res.json({
         user,
         progress: serializeProgress(progress),

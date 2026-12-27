@@ -1,0 +1,646 @@
+# GATE 2024 EC - b02
+
+=== 2024 | EC | 7 | EC | 36
+status: verified
+derived: A
+@@ concept | Concept: area of a spherical cap
+$A=2\pi R^2(1-\cos\theta)$, with $\theta$ the polar angle.
+@@ understanding | Understanding the question
+Latitude 60° north corresponds to a polar angle of 30° from the north pole.
+@@ solution | Step-by-step solution
+$A=\int_0^{2\pi}\int_0^{30^\circ}R^2\sin\theta\,d\theta\,d\phi=2\pi R^2\left(1-\frac{\sqrt3}{2}\right)=(2-\sqrt3)\pi R^2$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It is the cap area for a half angle of 30 degrees.
+@@ option B | incorrect
+This expression involves a 45 degree angle, which does not appear in the problem.
+@@ option C | incorrect
+This is larger than the cap and does not follow from a 30 degree polar angle.
+@@ option D | incorrect
+It does not arise from integrating the area element over the cap.
+@@ takeaways | GATE takeaway
+Convert latitude to polar angle before integrating.
+
+=== 2024 | EC | 7 | EC | 37
+status: verified
+derived: A
+@@ concept | Concept: shifted Routh test
+All poles lie left of $-1$ when the polynomial in $z=s+1$ is Hurwitz.
+@@ understanding | Understanding the question
+Require every closed-loop pole to have a real part smaller than −1.
+@@ solution | Step-by-step solution
+1. $(s+1)(s+2)(s+3)+K=0$.
+2. With $s=z-1$: $z(z+1)(z+2)+K=z^3+3z^2+2z+K=0$.
+3. Routh gives $0<K<6$.
+4. Only the range 1 to 5 lies inside this interval.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Every value from 1 to 5 satisfies 0 < K < 6. The poles are all left of -1.
+@@ option B | incorrect
+All of these gains exceed 6, so some poles lie to the right of −1.
+@@ option C | incorrect
+Negative gains move a pole to the right of −1. So the decay is slower.
+@@ option D | incorrect
+Large negative gains push a real pole far to the right and can cause instability.
+@@ takeaways | GATE takeaway
+Shift the axis to test a required decay rate.
+
+=== 2024 | EC | 7 | EC | 38
+status: verified
+derived: B
+@@ concept | Concept: pole placement
+Match the characteristic polynomial with the desired factors.
+@@ understanding | Understanding the question
+The third closed-loop pole is free, so write the polynomial with one unknown root.
+@@ solution | Step-by-step solution
+1. $s^3+4s^2+Ks+K\alpha=0$.
+2. Desired: $(s^2+2s+4)(s+p)=s^3+(p+2)s^2+(2p+4)s+4p$.
+3. $p=2$, so $K=8$ and $K\alpha=8$, giving $\alpha=1$.
+@@ final | Final answer
+**Option B - 1.**
+@@ option A | incorrect
+With α = 0 the constant term vanishes and a pole stays at the origin.
+@@ option B | correct
+K = 8 and α = 1 reproduce the required pole pair with a third pole at −2.
+@@ option C | incorrect
+α = 2 would make the constant term 16, which contradicts p = 2.
+@@ option D | incorrect
+α = 3 would make the constant term 24, which contradicts p = 2.
+@@ takeaways | GATE takeaway
+Compare coefficients from the highest power downwards.
+
+=== 2024 | EC | 7 | EC | 39
+status: verified
+derived: A
+@@ concept | Concept: standing wave at a conductor
+$H$ is maximum and $E$ is zero at the surface.
+@@ understanding | Understanding the question
+Locate the first point in front of the conductor where the total H vanishes.
+@@ solution | Step-by-step solution
+1. $\beta=2\pi/3$, so $\lambda=3$ m.
+2. The total magnetic field varies as $\cos\beta x$.
+3. Its first null is at $\beta|x|=\pi/2$, that is $|x|=\lambda/4=0.75$ m, on the air side $x<0$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+A quarter wavelength from the conductor is the first magnetic null.
+@@ option B | incorrect
+Half a wavelength away the magnetic field is again at a maximum.
+@@ option C | incorrect
+This is two wavelengths away, where H is a maximum.
+@@ option D | incorrect
+One wavelength away the magnetic field is a maximum, like at the surface.
+@@ takeaways | GATE takeaway
+At a perfect conductor E has a null and H an antinode.
+
+=== 2024 | EC | 7 | EC | 40
+status: verified
+derived: B
+@@ concept | Concept: priority logic
+A lower input counts only when every higher input is 0.
+@@ understanding | Understanding the question
+B must be 1 when the winning input is D2 or D0.
+@@ solution | Step-by-step solution
+1. D2 wins: $\bar D_3D_2$.
+2. D0 wins: $\bar D_3\bar D_2\bar D_1D_0$, and $D_0$ may be dropped using the all-zero don't care.
+3. $B=\bar D_3D_2+\bar D_3\bar D_2\bar D_1=\bar D_3D_2+\bar D_3\bar D_1$.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+It gives B = 0 when D2 is active alone with D3 low, which is wrong.
+@@ option B | correct
+It is 1 exactly for the D2 and D0 cases. This matches the required logic.
+@@ option C | incorrect
+It depends on D3 being 1, but D3 must give the output 00.
+@@ option D | incorrect
+It misses the case where D2 and D1 are both active and D2 wins.
+@@ takeaways | GATE takeaway
+Use the absorption rule X + X'Y = X + Y to simplify.
+
+=== 2024 | EC | 7 | EC | 41
+status: verified
+derived: B
+@@ concept | Concept: ring oscillator
+An inverting loop with delay $t_d$ oscillates with period $2t_d$.
+@@ understanding | Understanding the question
+With S = 1 the multiplexer passes the inverted output back to itself.
+@@ solution | Step-by-step solution
+1. $Y(t)=\overline{Y(t-10\text{ ns})}$.
+2. The output toggles every 10 ns.
+3. Period $=20$ ns, so frequency $=50$ MHz. This is a ring oscillator.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+100 MHz would correspond to a period of one delay only.
+@@ option B | correct
+One full cycle needs two inversions, taking 20 ns.
+@@ option C | incorrect
+An inverting loop has no stable logic value, so it cannot rest at 0.
+@@ option D | incorrect
+An inverting loop has no stable logic value, so it cannot rest at 1.
+@@ takeaways | GATE takeaway
+Oscillation frequency is 1/(2 × loop delay).
+
+=== 2024 | EC | 7 | EC | 42
+status: verified
+derived: B
+@@ concept | Concept: T flip-flop excitation
+The output toggles when T = 1 and holds when T = 0.
+@@ understanding | Understanding the question
+Read the OR gate inputs and step through the states.
+@@ solution | Step-by-step solution
+$T_1=Q_1+\bar Q_0$ and $T_0=Q_1+Q_0$.
+
+| state | $T_1T_0$ | next |
+|---|---|---|
+| 11 | 11 | 00 |
+| 00 | 10 | 10 |
+| 10 | 11 | 01 |
+| 01 | 01 | 00 |
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+State 10 goes to 01, not to 11. So this cycle is wrong.
+@@ option B | correct
+All four transitions agree with the excitation table.
+@@ option C | incorrect
+State 01 goes to 00, not to 10. So this cycle is wrong.
+@@ option D | incorrect
+State 00 goes to 10, not to 01. So this cycle is wrong.
+@@ takeaways | GATE takeaway
+Write the flip-flop input equations before tracing.
+
+=== 2024 | EC | 7 | EC | 43
+status: verified
+derived: D
+@@ concept | Concept: residue theorem
+The integral is $2\pi j$ times the sum of enclosed residues.
+@@ understanding | Understanding the question
+Find the residues at z = 0 and z = 2, both inside the circle.
+@@ solution | Step-by-step solution
+1. At $z=0$ the pole is simple since $\sin\pi z\approx\pi z$; residue $=\pi/(0-2)=-\pi/2$.
+2. At $z=2$: $\sin2\pi=0$, a removable singularity.
+3. Integral $=2\pi j(-\pi/2)=-\pi^2j$.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+The sign is wrong because the factor (z − 2) equals −2 at the origin.
+@@ option B | incorrect
+It adds a spurious residue of one half which does not exist.
+@@ option C | incorrect
+It adds a spurious residue and also has inconsistent signs.
+@@ option D | correct
+Only the origin contributes, with residue −π/2. The result is -π²j.
+@@ takeaways | GATE takeaway
+Check the order of a pole when the numerator also vanishes.
+
+=== 2024 | EC | 7 | EC | 44
+status: review
+derived: B
+note: Official key is MTA (marks to all). The figure labels the trough position 0.5 instead of -0.5; reading it as -0.5 gives option B.
+@@ concept | Concept: time scaling and shifting
+$x((t-t_0)/a)\leftrightarrow |a|X(af)e^{-j2\pi ft_0}$.
+@@ understanding | Understanding the question
+Express y(t) as a scaled, shifted and inverted copy of x(t).
+@@ solution | Step-by-step solution
+1. $x(t)$ spans −1 to 0 with its trough at −0.5.
+2. $y(t)$ spans −2 to 2, four times as wide, and is inverted: $y(t)=-x\left(\frac{t-2}{4}\right)$.
+3. So $Y(f)=-4X(4f)e^{-j4\pi f}$.
+@@ final | Final answer
+**Marks to all (official key).** The intended answer is option B.
+@@ option A | incorrect
+The phase corresponds to a delay of 0.5 s instead of the required 2 s.
+@@ option B | incorrect
+This follows from the transformation above. It is not credited alone because the key awards marks to all.
+@@ option C | incorrect
+The scaling is inverted: stretching in time compresses the spectrum.
+@@ option D | incorrect
+The delay is right but the amplitude and frequency scaling are inverted.
+@@ takeaways | GATE takeaway
+Test the mapping at the end points of both pulses.
+
+=== 2024 | EC | 7 | EC | 45
+status: verified
+derived: B
+@@ concept | Concept: minimum distance detection
+Thresholds lie midway between adjacent symbols.
+@@ understanding | Understanding the question
+The thresholds are at −2 and +2 and the noise standard deviation is 2.
+@@ solution | Step-by-step solution
+1. An outer symbol has one error region: $Q(2/2)=Q(1)$.
+2. The middle symbol has two: $2Q(1)$.
+3. $P_e=\frac{Q(1)+2Q(1)+Q(1)}{3}=\frac43Q(1)$.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+It uses the variance instead of the standard deviation and counts too few errors.
+@@ option B | correct
+Four equal error tails averaged over three symbols give this result.
+@@ option C | incorrect
+It counts only two tails, which misses the errors of the outer symbols.
+@@ option D | incorrect
+The argument must be 2 divided by the standard deviation 2, which is 1.
+@@ takeaways | GATE takeaway
+Divide the distance to the threshold by the standard deviation.
+
+=== 2024 | EC | 7 | EC | 46
+status: verified
+derived: B
+@@ concept | Concept: effective number of bits
+$\text{ENOB}=(\text{SINAD}-1.76)/6.02$.
+@@ understanding | Understanding the question
+Convert the power ratio to decibels and then to bits.
+@@ solution | Step-by-step solution
+1. SINAD $=10\log_{10}(1/10^{-5})=50$ dB.
+2. ENOB $=(50-1.76)/6.02=8.01$.
+3. Rounded to the nearest integer, ENOB $=8$. Hence 8 bits.
+@@ final | Final answer
+**Option B - 8.**
+@@ option A | incorrect
+Seven bits would correspond to a SINAD of only about 44 dB.
+@@ option B | correct
+A 50 dB ratio corresponds to almost exactly eight ideal bits.
+@@ option C | incorrect
+Nine bits would need a SINAD of about 56 dB. That exceeds 50 dB.
+@@ option D | incorrect
+Ten bits is the nominal resolution and would need about 62 dB.
+@@ takeaways | GATE takeaway
+ENOB uses measured SINAD, not the nominal resolution.
+
+=== 2024 | EC | 7 | EC | 47
+status: verified
+derived: A
+@@ concept | Concept: CRC encoding
+Append four zeros, divide modulo 2 by the generator and append the remainder.
+@@ understanding | Understanding the question
+The generator bits are 10011 and the codeword keeps the message bits unchanged.
+@@ solution | Step-by-step solution
+1. Dividend: 111010101 followed by 0000.
+2. Modulo-2 long division by 10011 leaves the remainder 1100.
+3. Codeword: 111010101 1100.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It carries the message followed by the remainder 1100.
+@@ option B | incorrect
+The check bits 1101 do not equal the remainder, so it would fail the CRC test.
+@@ option C | incorrect
+The check bits 1110 do not equal the remainder of the division.
+@@ option D | incorrect
+The check bits 0100 do not equal the remainder of the division.
+@@ takeaways | GATE takeaway
+A valid codeword leaves zero remainder when divided by the generator.
+
+=== 2024 | EC | 7 | EC | 48
+status: review
+derived: A,C
+note: Official key is MTA (marks to all). Options A and C are the same signal and both equal the correct output.
+@@ concept | Concept: sampling images and a band-pass filter
+Impulse sampling repeats the spectrum every $f_s$ with gain $f_s$.
+@@ understanding | Understanding the question
+Find which spectral image falls inside the 18 to 20 Hz passband of the filter.
+@@ solution | Step-by-step solution
+1. The images of 4 Hz lie at $15k\pm4$; only 19 Hz falls in the passband.
+2. That component of $x_s$ is $30\cos(38\pi t+\pi/3)$.
+3. The filter has gain $\frac12$ and phase $-\pi/2$ at 19 Hz.
+4. $x_o=15\cos(38\pi t-\pi/6)=15\sin(38\pi t+\pi/3)$.
+@@ final | Final answer
+**Marks to all (official key).** The correct output is written in both A and C.
+@@ option A | incorrect
+Mathematically correct, identical to option C. It is not credited alone because the key awards marks to all.
+@@ option B | incorrect
+The phase of this sine differs from the computed output by 120 degrees.
+@@ option C | incorrect
+Mathematically correct, identical to option A. It is not credited alone because the key awards marks to all.
+@@ option D | incorrect
+The sign of the phase is reversed relative to the computed output.
+@@ takeaways | GATE takeaway
+Convert sine and cosine forms before comparing options.
+
+=== 2024 | EC | 7 | EC | 49
+status: verified
+derived: D
+@@ concept | Concept: Schmitt trigger and RL integrator
+An inductor at the input of an inverting op-amp integrates the voltage.
+@@ understanding | Understanding the question
+Find the switching thresholds of the first stage and the response of the second.
+@@ solution | Step-by-step solution
+1. $V_+=0$ at $V_i=-V_{01}/10=\mp1$ V.
+2. $V_i$ changes by 1 V per μs, so switching occurs 1 μs after the zero crossing.
+3. $V_{02}=-\frac{R}{L}\int V_{01}dt$ ramps at 10 V/μs, while each half cycle lasts 4 μs, so it clips at ±10 V: trapezoidal.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+The threshold is 1 V, which is reached after 1 μs and not 2 μs.
+@@ option B | incorrect
+The hysteresis forces a delay relative to the zero crossings of the input.
+@@ option C | incorrect
+Both the absence of delay and the triangular output are wrong.
+@@ option D | correct
+The delay is 1 μs and the fast ramp saturates into a trapezoid.
+@@ takeaways | GATE takeaway
+Compare the integrator slope with the half period to detect clipping.
+
+=== 2024 | EC | 7 | EC | 50
+status: verified
+derived: B
+@@ concept | Concept: Barkhausen criterion
+Loop gain must be 1 with zero phase shift.
+@@ understanding | Understanding the question
+Find the transfer function of the passive feedback network and set the loop gain to one.
+@@ solution | Step-by-step solution
+1. Nodal analysis gives $\beta(s)=\frac{sRC}{(sRC)^2+3sRC+1}$.
+2. $\beta$ is real when $\omega=1/RC$, where $\beta=1/3$.
+3. $1+R_1/R=3$ gives $R_1=2R$, and $f=1/(2\pi RC)$.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+These are the values associated with a three-section phase-shift oscillator.
+@@ option B | correct
+Gain 3 balances the network attenuation of one third at ω = 1/RC.
+@@ option C | incorrect
+A gain of 30 is far more than this network needs. It would saturate the output.
+@@ option D | incorrect
+The gain is right but the frequency belongs to a different RC network.
+@@ takeaways | GATE takeaway
+A Wien network has attenuation 1/3 at its centre frequency.
+
+=== 2024 | EC | 7 | EC | 51
+status: verified
+derived: B
+@@ concept | Concept: input divider of a common-source stage
+A diode-connected MOSFET looks like $1/g_m$.
+@@ understanding | Understanding the question
+Find the AC resistance from the gate of M2 to ground and form the divider with Rs.
+@@ solution | Step-by-step solution
+1. The ideal current source is open, so the M1 node presents $1/g_{m1}$.
+2. Gate to ground resistance: $R_B+1/g_{m1}$.
+3. $v_g=v_{in}\frac{R_B+1/g_{m1}}{R_s+R_B+1/g_{m1}}$ and $|v_{out}|=g_{m2}R_Dv_g$.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+It ignores the loss caused by the source resistance.
+@@ option B | correct
+It is the stage gain multiplied by the input voltage divider.
+@@ option C | incorrect
+The ratio is inverted and would give more than the stage gain.
+@@ option D | incorrect
+It leaves out the bias resistor between the two gates.
+@@ takeaways | GATE takeaway
+Bias circuits still load the signal path through their AC resistance.
+
+=== 2024 | EC | 7 | EC | 52
+status: verified
+derived: A,C,D
+@@ concept | Concept: variation of current gain
+$\beta$ is small at very low and very high currents and peaks in between.
+@@ understanding | Understanding the question
+Judge each statement about how the DC current gain behaves.
+@@ solution | Step-by-step solution
+At low current, recombination in the depletion region is a large share of base current, so $\beta$ rises with $I_C$. At high injection $\beta$ falls. In saturation $I_C/I_B$ is forced below the active value. Also $BV_{CEO}=BV_{CBO}/\beta^{1/n}$.
+@@ final | Final answer
+**Options A, C and D.**
+@@ option A | correct
+High-level injection reduces the emitter efficiency, so the gain falls.
+@@ option B | incorrect
+In the recombination dominated region the gain rises with collector current.
+@@ option C | correct
+Saturation limits collector current while base current keeps flowing.
+@@ option D | correct
+Open-base breakdown voltage falls as the current gain increases.
+@@ takeaways | GATE takeaway
+Remember the bell-shaped curve of β against collector current.
+
+=== 2024 | EC | 7 | EC | 53
+status: verified
+derived: A,C
+@@ concept | Concept: transfer function from state space
+$T(s)=C(sI-A)^{-1}B$.
+@@ understanding | Understanding the question
+Compute the transfer function of S and compare it with each realisation.
+@@ solution | Step-by-step solution
+For S, $\det(sI-A)=s^2+3s+2$ and $T(s)=\frac{2s+1}{(s+1)(s+2)}$. A is the controllable form with numerator $2s+1$. B gives $\frac{-4}{(s+1)(s+2)}$. C gives $\frac{-1}{s+1}+\frac{3}{s+2}=T(s)$. D gives $\frac{1}{s+1}+\frac{2}{s+2}$.
+@@ final | Final answer
+**Options A and C.**
+@@ option A | correct
+The controllable canonical form has numerator 2s + 1 and the same denominator.
+@@ option B | incorrect
+Its transfer function is −4 over the denominator, with no zero.
+@@ option C | correct
+Its partial fractions recombine to exactly the required function.
+@@ option D | incorrect
+Its numerator is 3s + 4, which differs from 2s + 1.
+@@ takeaways | GATE takeaway
+Diagonal forms are just partial fraction expansions.
+
+=== 2024 | EC | 7 | EC | 54
+status: verified
+derived: A,B,D
+@@ concept | Concept: conservative vector fields
+Path independence, zero circulation, a potential and zero curl are linked.
+@@ understanding | Understanding the question
+Identify the consequences of path independence of the line integral.
+@@ solution | Step-by-step solution
+Two paths from A to B form a loop, so every closed integral vanishes. Defining $f$ as the integral from a fixed point gives $\nabla f=F$. Equality of mixed derivatives then gives zero curl.
+@@ final | Final answer
+**Options A, B and D.**
+@@ option A | correct
+A closed path splits into two paths with equal integrals that cancel.
+@@ option B | correct
+The path independent integral from a fixed point defines the potential.
+@@ option C | incorrect
+Zero divergence is a different property and is not implied.
+@@ option D | correct
+These are the three components of the curl set to zero.
+@@ takeaways | GATE takeaway
+Conservative means curl free, not divergence free.
+
+=== 2024 | EC | 7 | EC | 55
+status: verified
+derived: A,B
+@@ concept | Concept: eigenvectors of a 2 by 2 matrix
+Solve $(A-\lambda I)v=0$.
+@@ understanding | Understanding the question
+Find both eigenvalues and then the direction belonging to each.
+@@ solution | Step-by-step solution
+1. $(1-\lambda)^2=2k$, so $\lambda=1\pm\sqrt{2k}$.
+2. First row: $(1-\lambda)v_1+kv_2=0$, so $v_2/v_1=\pm\sqrt{2k}/k=\pm\sqrt{2/k}$.
+@@ final | Final answer
+**Options A and B.**
+@@ option A | correct
+This is the eigenvector for the smaller eigenvalue 1 − √(2k).
+@@ option B | correct
+This is the eigenvector for the larger eigenvalue 1 + √(2k).
+@@ option C | incorrect
+Its component ratio is 1/√(2k), which does not equal √(2/k) for general k.
+@@ option D | incorrect
+Its component ratio is −1/√(2k), which does not satisfy the equation for general k.
+@@ takeaways | GATE takeaway
+Verify an eigenvector by its component ratio.
+
+=== 2024 | EC | 7 | EC | 56
+status: verified
+derived: A,D
+@@ concept | Concept: periodicity of discrete sinusoids
+Period $N$ needs $\Omega=2\pi m/N$ with $m$ and $N$ coprime.
+@@ understanding | Understanding the question
+Find which frequencies give a fundamental period of exactly 40 samples.
+@@ solution | Step-by-step solution
+With $N=40$, $\Omega=\pi m/20$. $0.15\pi$ gives $m=3$ and $0.45\pi$ gives $m=9$, both coprime to 40. $0.3\pi$ gives $m=6$, period 20. $0.225\pi$ gives period 80. The official key also accepts A, C, D, treating 40 as any period.
+@@ final | Final answer
+**Options A and D** (the key also accepts A, C, D).
+@@ option A | correct
+With m = 3 the fundamental period is exactly 40 samples.
+@@ option B | incorrect
+Its fundamental period is 80 samples, so it does not repeat after 40.
+@@ option C | incorrect
+Its fundamental period is 20. It repeats every 40 samples, which is why the key also accepts A, C, D.
+@@ option D | correct
+With m = 9 the fundamental period is exactly 40 samples.
+@@ takeaways | GATE takeaway
+Reduce Ω/2π to lowest terms; the denominator is the period.
+
+=== 2024 | EC | 7 | EC | 57
+status: verified
+derived: 45.00
+@@ concept | Concept: quantisation noise
+Noise power is $\Delta^2/12$.
+@@ understanding | Understanding the question
+The quantiser range covers −2 to 2 and the signal power is R_X(0).
+@@ solution | Step-by-step solution
+1. Signal power $=R_X(0)=2/3$.
+2. $\Delta=4/256=1/64$, so noise $=\Delta^2/12=1/49152$.
+3. SQNR $=32768$, that is $45.15$ dB.
+@@ final | Final answer
+**45.15 dB.**
+@@ takeaways | GATE takeaway
+Do not use 6.02N+1.76 unless the input is a full-scale sinusoid of fixed amplitude.
+
+=== 2024 | EC | 7 | EC | 58
+status: verified
+derived: 200
+@@ concept | Concept: extreme impedances on a line
+$Z_{max}=Z_0\frac{1+|\Gamma|}{1-|\Gamma|}$.
+@@ understanding | Understanding the question
+Find the largest input impedance encountered along the line.
+@@ solution | Step-by-step solution
+The maximum occurs at a voltage maximum, where the impedance is real and equals $Z_0\times VSWR$. VSWR $=1.6/0.4=4$, so $Z_{max}=200$ Ω.
+@@ final | Final answer
+**200 Ω.**
+@@ takeaways | GATE takeaway
+Maximum impedance is Z0 times VSWR and minimum is Z0 divided by VSWR.
+
+=== 2024 | EC | 7 | EC | 59
+status: verified
+derived: 112
+@@ concept | Concept: repeated DFT
+$\mathcal F\{\mathcal F\{x[n]\}\}=N\,x[(-n)_N]$.
+@@ understanding | Understanding the question
+Apply the DFT four times and then take the DFT of the result at k = 0.
+@@ solution | Step-by-step solution
+1. Applying the double transform twice gives $y[n]=N^2x[n]=16x[n]$.
+2. $Y[0]=\sum_ny[n]=16(1+2+1+3)$.
+3. $=112$. The DFT at k = 0 is a plain sum.
+@@ final | Final answer
+**112.**
+@@ takeaways | GATE takeaway
+Y[0] is the sum of y[n], so one more summation is needed after finding y.
+
+=== 2024 | EC | 7 | EC | 60
+status: verified
+derived: 1.5
+@@ concept | Concept: short-circuit admittance
+$Y_{21}=I_2/V_1$ with $V_2=0$.
+@@ understanding | Understanding the question
+Short port 2, which also grounds the middle node, and apply KCL there.
+@@ solution | Step-by-step solution
+1. $I_1=V_1/2$.
+2. The bottom of the 4 Ω branch is at $-8V_1$, so $4$ Ω carries $2V_1$ downwards.
+3. $I_1+I_2=2V_1$, so $I_2=1.5V_1$ and $Y_{21}=1.5$ S.
+@@ final | Final answer
+**1.5 S.**
+@@ takeaways | GATE takeaway
+Watch the polarity of dependent sources.
+
+=== 2024 | EC | 7 | EC | 61
+status: verified
+derived: 4.10
+@@ concept | Concept: flat-band voltage
+$V_{FB}=\phi_{ms}-Q_f/C_{ox}$.
+@@ understanding | Understanding the question
+Set the flat-band voltage to zero and solve for the silicon work function.
+@@ solution | Step-by-step solution
+1. $C_{ox}=4\times8.85\times10^{-14}/10^{-5}=3.54\times10^{-8}$ F/cm$^2$.
+2. $Q_f/C_{ox}=0.282$ V.
+3. $\phi_m-\phi_s=0.282$, so $\phi_s=4.6-0.282=4.32$ eV.
+@@ final | Final answer
+**4.32 eV.**
+@@ takeaways | GATE takeaway
+Positive fixed charge shifts the flat-band voltage negative.
+
+=== 2024 | EC | 7 | EC | 62
+status: verified
+derived: 2.5
+@@ concept | Concept: maximum power transfer
+$R_L=R_{Th}$, found with a test source when dependent sources exist.
+@@ understanding | Understanding the question
+Short the 50 V source and find the resistance seen by the load.
+@@ solution | Step-by-step solution
+1. Apply $V$ across the two parallel branches.
+2. Upper branch: $I_1=V/5$, so $V_x=3V/5$.
+3. Lower branch: $I_2=(V-V_x)/2=V/5$.
+4. $R_{Th}=V/(I_1+I_2)=2.5$ Ω.
+@@ final | Final answer
+**2.5 Ω.**
+@@ takeaways | GATE takeaway
+Keep dependent sources active while finding Thevenin resistance.
+
+=== 2024 | EC | 7 | EC | 63
+status: verified
+derived: 0.17
+@@ concept | Concept: donor occupancy
+The neutral fraction is $\left[1+\frac1g e^{(E_D-E_F)/kT}\right]^{-1}$.
+@@ understanding | Understanding the question
+The neutral donors are those still holding their electron.
+@@ solution | Step-by-step solution
+1. $\frac{1}{1+0.5e^{(E_D-E_F)/kT}}=0.05$ gives $e^{(E_D-E_F)/kT}=38$.
+2. $E_D-E_F=0.02\ln38=0.073$ eV.
+3. $E_C-E_D=0.25-0.073=0.18$ eV.
+@@ final | Final answer
+**0.18 eV.**
+@@ takeaways | GATE takeaway
+Donor statistics include the degeneracy factor.
+
+=== 2024 | EC | 7 | EC | 64
+status: verified
+derived: 52.40
+@@ concept | Concept: MOSFET regions
+Saturation begins when $V_{DS}\ge V_{GS}-V_T$.
+@@ understanding | Understanding the question
+Find the overdrive from the first operating point, then identify the new region.
+@@ solution | Step-by-step solution
+1. $5=50[V_{ov}(0.1)-0.005]$ gives $V_{ov}=1.05$ V.
+2. $V_{DS}=1.5>1.05$, so the device saturates.
+3. $g_m=50\times1.05=52.5$ μA/V.
+@@ final | Final answer
+**52.50 μA/V.**
+@@ takeaways | GATE takeaway
+Recheck the operating region after changing a bias voltage.
+
+=== 2024 | EC | 7 | EC | 65
+status: verified
+derived: 4.00
+@@ concept | Concept: maximum power point
+Set $d(VI)/dV=0$ for $I=I_L-I_S(e^{V/V_T}-1)$.
+@@ understanding | Understanding the question
+Use the condition for maximum output power to solve for the saturation current.
+@@ solution | Step-by-step solution
+1. $\frac{dP}{dV}=0$ gives $I_L+I_S=I_Se^{V/V_T}\left(1+\frac{V}{V_T}\right)$.
+2. $V/V_T=10$, so $I_L=I_S(11e^{10}-1)$.
+3. $I_S=10^{-3}/242290=4.13$ nA.
+@@ final | Final answer
+**4.13 nA.**
+@@ takeaways | GATE takeaway
+At the maximum power point the dynamic and static resistances are equal in magnitude.

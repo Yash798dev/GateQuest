@@ -1,0 +1,315 @@
+# GATE 2026 EC (session 7) - Q11-22.
+
+=== 2026 | EC | 7 | EC | 11
+status: verified
+derived: A
+@@ concept | Concept: state equation of a linear system
+For $\dot{\vec w}=A\vec w$ every solution satisfies the equation at all times. If each component is a single exponential that does not mix with the other, $A$ is diagonal and its entries are the exponents.
+@@ understanding | Understanding the question
+The solution is $w_1(t)=e^{t}$, $w_2(t)=e^{-2t}$ with $\vec w(0)=[1,1]^T$. Find the constant matrix $A$.
+@@ solution | Step-by-step solution
+1. Differentiate: $\dot w_1=e^{t}=w_1$ and $\dot w_2=-2e^{-2t}=-2w_2$.
+2. In matrix form $\dot{\vec w}=\begin{bmatrix}1&0\\0&-2\end{bmatrix}\vec w$.
+3. Check the initial condition: $e^0=1$ for both components.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The diagonal entries 1 and -2 reproduce $\dot w_1=w_1$ and $\dot w_2=-2w_2$, matching both exponentials.
+@@ option B | incorrect
+This gives $w_1=e^{-t}$ and $w_2=e^{2t}$: the signs of both exponents are wrong.
+@@ option C | incorrect
+This couples the states, $\dot w_1=-2w_2$; its eigenvalues are $\pm j\sqrt2$, so the solution would be sinusoidal.
+@@ option D | incorrect
+Here $\dot w_1=2w_2$ and $\dot w_2=-w_1$, again imaginary eigenvalues and oscillation, not real exponentials.
+@@ takeaways | GATE takeaway
+Differentiate the given solution and compare; it is faster than computing $e^{At}$ for every option.
+
+=== 2026 | EC | 7 | EC | 12
+status: verified
+derived: D
+@@ concept | Concept: normal to a level surface
+For a surface $F(x,y,z)=0$ the gradient $\nabla F$ is normal to the surface. The unit normal is $\pm\nabla F/|\nabla F|$.
+@@ understanding | Understanding the question
+Surface $2x^2-y^2-z^2=0$, point $(1,0,\sqrt2)$. It lies on the surface since $2=(\sqrt2)^2$.
+@@ solution | Step-by-step solution
+1. $\nabla F = 4x\,\hat i-2y\,\hat j-2z\,\hat k$.
+2. At the point: $\nabla F = 4\hat i-2\sqrt2\,\hat k$.
+3. $|\nabla F|=\sqrt{16+8}=2\sqrt6$.
+4. $\vec n=\dfrac{4\hat i-2\sqrt2\hat k}{2\sqrt6}=\dfrac{\sqrt2\,\hat i-\hat k}{\sqrt3}$.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+$\hat i-\sqrt2\,\hat k$ has magnitude $\sqrt3$, so it is not a unit vector, and its direction is not along the gradient either.
+@@ option B | incorrect
+Its magnitude is $\sqrt5/3\neq1$ and the component ratio $-1/2$ differs from the gradient ratio $-1/\sqrt2$.
+@@ option C | incorrect
+Magnitude is $\sqrt5$, not 1, and the ratio of components does not match $\nabla F$.
+@@ option D | correct
+Magnitude $\sqrt{(2+1)/3}=1$ and it is parallel to $4\hat i-2\sqrt2\hat k$.
+@@ mistakes | Common mistakes
+- Forgetting to normalise.
+- Using $z$ as an explicit function and losing the sign of the $k$ component.
+@@ takeaways | GATE takeaway
+Write the surface as $F=0$, take the gradient, then normalise.
+
+=== 2026 | EC | 7 | EC | 13
+status: verified
+derived: D
+@@ concept | Concept: convolution property of the Laplace transform
+$\mathcal L\{f*g\}=F(s)G(s)$; a delay multiplies the transform by $e^{-as}$.
+@@ formulas | Formulas
+$$\mathcal L\{u(t-2)\}=\frac{e^{-2s}}{s},\qquad \mathcal L\{t\,u(t)\}=\frac1{s^2}$$
+@@ understanding | Understanding the question
+A delayed step is convolved with a ramp; we only need the product of the two transforms.
+@@ solution | Step-by-step solution
+1. $F(s)=e^{-2s}/s$ (time-shifted step).
+2. $G(s)=1/s^2$ (ramp).
+3. $X(s)=F(s)G(s)=e^{-2s}/s^3$, valid for $\text{Re}(s)>0$.
+4. In time, $x(t)=\tfrac12(t-2)^2u(t-2)$, which confirms the result.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+A factor $1/(s-2)$ would come from the exponential $e^{2t}$, which is not present in the signal.
+@@ option B | incorrect
+$e^{-2(s-2)}$ mixes time shifting with frequency shifting; there is no multiplication by $e^{2t}$.
+@@ option C | incorrect
+The pole at $s=2$ again implies a growing exponential that the signal does not contain.
+@@ option D | correct
+It is the product $(e^{-2s}/s)(1/s^2)$ required by the convolution theorem.
+@@ takeaways | GATE takeaway
+Convolution in time is multiplication in the s-domain; a delay of $a$ gives $e^{-as}$.
+
+=== 2026 | EC | 7 | EC | 14
+status: verified
+derived: C
+@@ concept | Concept: Zener breakdown
+In a heavily doped p-n junction the depletion region is very thin (about 10 nm), so the field under reverse bias is very large. Valence-band electrons on the p side tunnel straight into empty conduction-band states on the n side.
+@@ theory | Zener versus avalanche
+| | Zener | Avalanche |
+|---|---|---|
+| Doping | heavy | light to moderate |
+| Mechanism | band-to-band tunneling | impact ionisation |
+| Temperature coefficient | negative | positive |
+@@ understanding | Understanding the question
+Asked: the dominant mechanism of current flow in a Zener diode in its breakdown region.
+@@ solution | Step-by-step solution
+1. A diode called a Zener diode in the textbook sense is doped heavily on both sides.
+2. Reverse bias aligns filled p-side valence states with empty n-side conduction states across a thin barrier.
+3. Carriers cross by quantum-mechanical tunneling, giving a sharp rise in current.
+@@ final | Final answer
+**Option C - Tunneling.**
+@@ option A | incorrect
+Drift of thermally generated minority carriers gives only the small reverse saturation current below breakdown.
+@@ option B | incorrect
+Diffusion dominates forward-bias current, not reverse breakdown current.
+@@ option C | correct
+Band-to-band tunneling through the narrow, high-field depletion region is the Zener mechanism.
+@@ option D | incorrect
+Ballistic transport means scattering-free motion in very short channels; it does not explain breakdown.
+@@ takeaways | GATE takeaway
+Zener means tunneling (low breakdown voltage); avalanche means impact ionisation (higher voltage).
+
+=== 2026 | EC | 7 | EC | 15
+status: verified
+derived: D
+@@ concept | Concept: sampling and aliasing
+After sampling, $\cos(2\pi f n/F_s)$ is unchanged if $f$ is shifted by any multiple of $F_s$.
+@@ understanding | Understanding the question
+$f_1=10$ Hz and $f_2=50$ Hz, both sampled at 40 Hz. Compare the sample values.
+@@ solution | Step-by-step solution
+1. $x_1[n]=\cos(20\pi n/40)=\cos(\pi n/2)$.
+2. $x_2[n]=\cos(100\pi n/40)=\cos(5\pi n/2)=\cos(\pi n/2+2\pi n)=\cos(\pi n/2)$.
+3. So the two sequences are identical: $1,0,-1,0,1,0,-1,0,1,0$.
+4. $50 = 10 + 40$: the 50 Hz tone aliases onto 10 Hz.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+The first three samples are equal (1, 0, -1 for both), so none is strictly greater.
+@@ option B | incorrect
+The last three samples (0, 1, 0) are equal in both sequences.
+@@ option C | incorrect
+No sample of $x_2$ exceeds the corresponding sample of $x_1$ because the sequences coincide.
+@@ option D | correct
+Every pair of samples is equal, including the fourth to the seventh.
+@@ takeaways | GATE takeaway
+Frequencies $f$ and $f \pm kF_s$ produce identical samples.
+
+=== 2026 | EC | 7 | EC | 16
+status: verified
+derived: A
+@@ concept | Concept: pole-zero cancellation
+Take the z-transform of the difference equation; a zero of the input can cancel a pole of the system.
+@@ understanding | Understanding the question
+Second-order recursion driven by $\delta[n]-\frac13\delta[n-1]$. Describe the output.
+@@ solution | Step-by-step solution
+1. $H(z)=\dfrac{1}{1-\frac56z^{-1}+\frac16z^{-2}}=\dfrac{1}{(1-\frac12z^{-1})(1-\frac13z^{-1})}$.
+2. $X(z)=1-\frac13z^{-1}$.
+3. $Y(z)=H(z)X(z)=\dfrac{1}{1-\frac12z^{-1}}$.
+4. For the causal system, $y[n]=(1/2)^n u[n]$.
+5. It is zero for $n<0$ (causal) and absolutely summable (sum $=2$), so stable.
+@@ final | Final answer
+**Option A - stable and causal response.**
+@@ option A | correct
+$(1/2)^nu[n]$ starts at $n=0$ and decays to zero. Its sum converges, so it is also BIBO-bounded.
+@@ option B | incorrect
+A non-causal response would have non-zero values for $n<0$; the recursion run forward in time gives none.
+@@ option C | incorrect
+The only remaining pole is at $0.5$, inside the unit circle, so the response cannot grow.
+@@ option D | incorrect
+Both claims fail: the response is one-sided to the right and it decays.
+@@ takeaways | GATE takeaway
+Factor the denominator before inverting; the input often cancels a pole.
+
+=== 2026 | EC | 7 | EC | 17
+status: verified
+derived: C
+@@ concept | Concept: non-inverting amplifier
+$V_o = V_i\left(1+\dfrac{R_f}{R_1}\right)$, where $R_f$ is the total resistance between output and the inverting input.
+@@ understanding | Understanding the question
+$R_1=1$ k$\Omega$ to ground. The feedback path is $2$ k$\Omega$ in series with $1$ k$\Omega$; switch S is across the $1$ k$\Omega$. $V_i=1$ V.
+@@ solution | Step-by-step solution
+1. S open: $R_f=2+1=3$ k$\Omega$, $V_o=1\times(1+3)=4$ V $=x$.
+2. S closed: the $1$ k$\Omega$ is shorted, $R_f=2$ k$\Omega$, $V_o=1\times(1+2)=3$ V.
+3. Ratio: $3/4$, so $V_o=\tfrac34x$.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+The output would be unchanged only if S did not alter the feedback resistance, but it removes 1 kΩ.
+@@ option B | incorrect
+$2/3$ compares the feedback resistances (2/3) and forgets the "1 +" in the gain.
+@@ option C | correct
+Gain falls from 4 to 3, so the output becomes three quarters of $x$.
+@@ option D | incorrect
+$1/2$ would need the gain to drop to 2, i.e. a feedback resistance of only 1 kΩ.
+@@ takeaways | GATE takeaway
+A closed switch across a resistor simply removes that resistor.
+
+=== 2026 | EC | 7 | EC | 18
+status: verified
+derived: D
+@@ concept | Concept: op-amp with transistor in the feedback loop
+Negative feedback makes $V_- = V_+$. The op-amp input draws no current, and $I_E=(\beta+1)I_B$.
+@@ understanding | Understanding the question
+The op-amp output drives the base, so $I_o=I_B$. The emitter node is fed back to the inverting input.
+@@ solution | Step-by-step solution
+1. Virtual short: $V_E=V_i=3$ V.
+2. $I_E=3\text{ V}/1\text{ k}\Omega=3$ mA.
+3. $I_B=I_E/(\beta+1)=3\text{ mA}/100=30\ \mu$A.
+4. Check the active region: $V_C=12-2\times 2.97=6.06$ V, which is above $V_B\approx3.7$ V. Valid.
+@@ final | Final answer
+**Option D - 30 μA.**
+@@ option A | incorrect
+60 μA would need an emitter current of 6 mA, twice what 3 V across 1 kΩ gives.
+@@ option B | incorrect
+6 μA corresponds to 0.6 mA of emitter current, which does not satisfy $V_E=3$ V.
+@@ option C | incorrect
+3 μA is a factor of ten too small: it divides 3 mA by 1000.
+@@ option D | correct
+3 mA divided by $\beta+1=100$ is 30 μA. This is the op-amp output current.
+@@ takeaways | GATE takeaway
+Fix $V_E$ from the virtual short first; base current follows from $\beta+1$.
+
+=== 2026 | EC | 7 | EC | 19
+status: verified
+derived: B
+@@ concept | Concept: block diagram reduction
+Name the signal at the output of the first summer and write each summer equation; this avoids reduction rules.
+@@ understanding | Understanding the question
+Let $E$ be the first summer's output. It feeds two identical blocks $G=1/(s+4)$. The second summer forms $C-GE$ and feeds it back negatively.
+@@ solution | Step-by-step solution
+1. $C=GE$.
+2. Second summer: $F=C-GE=GE-GE=0$.
+3. First summer: $E=R-F=R$.
+4. $C/R=G=\dfrac{1}{s+4}$.
+
+The lower branch and the upper branch carry identical signals, so their difference is always zero.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+$1/(s+4)^2$ treats the two blocks as a cascade, but they are parallel branches from the same node.
+@@ option B | correct
+The two identical paths cancel at the second summer, so the feedback is zero and only the forward block remains.
+@@ option C | incorrect
+$2/(s+4)$ would result from adding the two branches to the output; they are subtracted and only the upper one reaches $C$.
+@@ option D | incorrect
+$s^2+8s+17=(s+4)^2+1$ arises if the second branch is taken after $C$ and the loop is closed with a non-zero feedback.
+@@ takeaways | GATE takeaway
+Check for cancellation between parallel paths before applying feedback formulas.
+
+=== 2026 | EC | 7 | EC | 20
+status: verified
+derived: A
+@@ concept | Concept: static CMOS gate
+The pMOS pull-up network conducts for low inputs, the nMOS pull-down for high inputs. Series pMOS with parallel nMOS is a NOR gate.
+@@ understanding | Understanding the question
+Two pMOS in series from $V_{DD}$ to $Y$; two nMOS in parallel from $Y$ to ground.
+@@ solution | Step-by-step solution
+| A | B | pull-up | pull-down | Y |
+|---|---|---|---|---|
+| 0 | 0 | ON | OFF | 1 |
+| 0 | 1 | OFF | ON | 0 |
+| 1 | 0 | OFF | ON | 0 |
+| 1 | 1 | OFF | ON | 0 |
+
+So $Y=\overline{A+B}$.
+@@ final | Final answer
+**Option A - NOR.**
+@@ option A | correct
+The output is high only when both inputs are low, which is the NOR function.
+@@ option B | incorrect
+A single static CMOS stage is always inverting, so plain OR needs an extra inverter.
+@@ option C | incorrect
+XOR needs complemented inputs and at least eight transistors in static CMOS.
+@@ option D | incorrect
+AND is non-inverting and would need a NAND stage followed by an inverter.
+@@ takeaways | GATE takeaway
+NOR: pMOS in series, nMOS in parallel. NAND: the reverse.
+
+=== 2026 | EC | 7 | EC | 21
+status: verified
+derived: B
+@@ concept | Concept: Friis link budget in decibels
+With unit gains, $P_R/P_T=(\lambda/4\pi D)^2$.
+@@ understanding | Understanding the question
+$P_T=10$ dBm, $P_R=-90$ dBm, $\lambda=0.3$ m. Find $D$ in km.
+@@ solution | Step-by-step solution
+1. $P_R/P_T=-90-10=-100$ dB $=10^{-10}$.
+2. $\lambda/(4\pi D)=10^{-5}$.
+3. $D=\dfrac{0.3}{4\pi\times10^{-5}}=\dfrac{7500}{\pi}$ m.
+4. $D=\dfrac{7.5}{\pi}$ km $=\dfrac{15}{2\pi}$ km.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+$15/4\pi$ km is half the correct distance and would give a received power 6 dB higher, about -84 dBm.
+@@ option B | correct
+$15/(2\pi)$ km $\approx 2.39$ km gives exactly 100 dB of path loss.
+@@ option C | incorrect
+$75/2\pi$ km is five times too far; the received power would be about 14 dB lower.
+@@ option D | incorrect
+$3/4\pi$ km is ten times smaller than $15/(2\pi)$, giving about -70 dBm.
+@@ takeaways | GATE takeaway
+Path loss in dB is $P_T-P_R$; take the square root (divide dB by 20) to get the distance ratio.
+
+=== 2026 | EC | 7 | EC | 22
+status: verified
+derived: C
+@@ concept | Concept: minimum (Nyquist) bandwidth of a baseband symbol stream
+Zero-ISI transmission of $R_s$ symbols per second needs a baseband bandwidth of at least $R_s/2$, whatever the number of levels.
+@@ understanding | Understanding the question
+$R_s=10^4$ symbols per second, four amplitude levels.
+@@ solution | Step-by-step solution
+1. Nyquist bandwidth $B=R_s/2$.
+2. $B=10^4/2=5$ kHz.
+3. The four levels change the bit rate (2 bits per symbol if equiprobable), not the bandwidth.
+@@ final | Final answer
+**Option C - 5 kHz.**
+@@ option A | incorrect
+10 kHz equals the symbol rate; that is the first-null width of rectangular pulses, not the Nyquist bandwidth.
+@@ option B | incorrect
+64 kHz is unrelated to the data given; it is the standard PCM voice bit rate.
+@@ option C | correct
+Half the symbol rate, $10^4/2$, is 5 kHz. It does not depend on the number of levels.
+@@ option D | incorrect
+20 kHz uses the bit rate as if it were the bandwidth.
+@@ takeaways | GATE takeaway
+Bandwidth is set by the symbol rate, not by the bit rate.
