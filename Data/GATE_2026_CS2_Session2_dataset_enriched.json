@@ -316,7 +316,7 @@
       "D": "(∀y)(∀x)((x ≠ y) → (M(x, y) ∧ ¬M(y, x)))"
     },
     "correct_answer": ["A"],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "First-Order Logic - Quantifiers",
     "explanation": "Let y be the specific person ('There is a person' -> ∃y). For every other person x ('everyone else' -> ∀x with x ≠ y), x knows y (M(x, y)) and y does not know x (¬M(y, x)). This translates directly to (∃y)(∀x)((x ≠ y) → (M(x, y) ∧ ¬M(y, x))).",
     "why_others_are_wrong": {
@@ -346,7 +346,7 @@
       "D": "I - L, II - N, III - M"
     },
     "correct_answer": ["A"],
-    "subject": "Data Structures",
+    "subject": "Programming and Data Structures",
     "topic": "Binary Trees - Tree Traversals",
     "explanation": "Inorder visits Left-Node-Right (I-L), Preorder visits Node-Left-Right (II-M), and Postorder visits Left-Right-Node (III-N).",
     "why_others_are_wrong": {
@@ -496,7 +496,7 @@
       "D": "Return address of a function"
     },
     "correct_answer": ["C"],
-    "subject": "Programming in C",
+    "subject": "Programming and Data Structures",
     "topic": "Memory Layout - Heap vs Stack vs Data Segment",
     "explanation": "Memory dynamically allocated via malloc(), calloc(), or realloc() is allocated from the heap segment.",
     "why_others_are_wrong": {
@@ -556,7 +556,7 @@
       "D": "All three programs P1, P2, and P3 will compile without any error"
     },
     "correct_answer": ["A"],
-    "subject": "Programming in C",
+    "subject": "Programming and Data Structures",
     "topic": "Scope and Linkage - Variable Redeclaration",
     "explanation": "In P1, the local variable 'a' inside main() validly shadows the global variable 'a', so it compiles cleanly. In P2 and P3, 'a' is redeclared within the same block scope of main(), causing compilation errors.",
     "why_others_are_wrong": {
@@ -765,7 +765,7 @@
       "D": "Antisymmetric"
     },
     "correct_answer": ["A", "B", "C"],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Relations - Properties of Relations",
     "explanation": "Reflexive: x * x = x^2 is always a perfect square. Symmetric: xy = yx, so (x, y) ∈ R implies (y, x) ∈ R. Transitive: if xy = a^2 and yz = b^2, then xz = (ab/y)^2; since xz is an integer, ab/y must be an integer, so xz is a perfect square.",
     "why_others_are_wrong": {
@@ -877,7 +877,7 @@
     "correct_answer": null,
     "accepted_min": 3,
     "accepted_max": 3,
-    "subject": "Data Structures",
+    "subject": "Algorithms",
     "topic": "Hashing - Chaining",
     "explanation": "Computing k mod 9 for each key: 5->5, 28->1, 19->1, 15->6, 26->8, 33->6, 12->3, 17->8, 10->1. Slot 1 contains {28, 19, 10} (length 3), slots 6 and 8 have length 2, and slots 3 and 5 have length 1. The longest chain length is 3.",
     "difficulty": "Easy",
@@ -965,7 +965,7 @@
     "correct_answer": null,
     "accepted_min": -60.25,
     "accepted_max": -60.25,
-    "subject": "Computer Organization and Architecture",
+    "subject": "Digital Logic",
     "topic": "Floating Point Representation - IEEE 754",
     "explanation": "In binary, 0xC2710000 is 1 10000100 11100010000000000000000. Sign bit = 1 (negative). Exponent = 132, so unbiased exponent = 132 - 127 = 5. Significand = 1.1110001_2. Multiplying by 2^5 gives -111100.01_2 = -(32 + 16 + 8 + 4 + 0.25) = -60.25.",
     "difficulty": "Easy",
@@ -1012,7 +1012,7 @@
       "D": "1/(n - 1)"
     },
     "correct_answer": ["C"],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Graph Theory - Spanning Trees",
     "explanation": "A complete graph K_n has ⌊n/2⌋ edge-disjoint spanning trees. For n > 4, ⌊n/2⌋ ≥ 2, so there exist at least two edge-disjoint spanning trees T1 and T2. Their edge intersection is empty, giving a Jaccard coefficient of |T1 ∩ T2| / |T1 ∪ T2| = 0 / (2n - 2) = 0.",
     "why_others_are_wrong": {
@@ -1399,7 +1399,7 @@
       "D": "Number of nodes in the BST will double after inserting all keys from K"
     },
     "correct_answer": ["A", "C"],
-    "subject": "Data Structures",
+    "subject": "Programming and Data Structures",
     "topic": "Binary Search Trees - Inorder Successor and Insertion",
     "explanation": "A is true because the open intervals (Val(L_i), Val(Suc(L_i))) are pairwise disjoint (no BST keys lie strictly between a node and its inorder successor), guaranteeing all k_i are distinct. C is true because every k_i is strictly greater than leaf L_i and strictly less than its inorder successor, so each k_i is inserted directly as the right child of L_i; since each leaf receives at most one new child, the tree height increases by at most 1.",
     "why_others_are_wrong": {
@@ -1428,7 +1428,7 @@
       "D": "1S, 2S, 3S, 4Q, 5Q"
     },
     "correct_answer": ["A", "B"],
-    "subject": "Data Structures",
+    "subject": "Programming and Data Structures",
     "topic": "Stacks and Queues",
     "explanation": "Elements in S are output in strictly decreasing order, followed by elements in Q in strictly increasing order. Option A puts {1, 3, 4} in S (popped: 4, 3, 1) and {2, 5} in Q (dequeued: 2, 5) -> 43125. Option B puts {3, 4} in S (popped: 4, 3) and {1, 2, 5} in Q (dequeued: 1, 2, 5) -> 43125.",
     "why_others_are_wrong": {
@@ -1665,7 +1665,7 @@
     "correct_answer": null,
     "accepted_min": 9,
     "accepted_max": 9,
-    "subject": "Programming in C",
+    "subject": "Programming and Data Structures",
     "topic": "Pointers and Dereferencing",
     "explanation": "Initially a = 5, b = 11, c = 20. ptr = &a; *ptr = c sets a = 20. Then ptr = &c makes ptr point to c (20). Next a = *(&b) sets a = 11. Finally c = *ptr - a computes 20 - 11 = 9, which is printed.",
     "difficulty": "Easy",
@@ -1687,7 +1687,7 @@
     "correct_answer": null,
     "accepted_min": 1,
     "accepted_max": 1,
-    "subject": "Programming in C",
+    "subject": "Programming and Data Structures",
     "topic": "Recursion - Tracing Recursive Functions",
     "explanation": "Tracking length modulo 3: if length ≡ 0 (mod 3), the recursive call has length - 1 ≡ 2 (mod 3); if length ≡ 2 (mod 3), the recursive call has length - 2 ≡ 0 (mod 3). These two branches alternate until length ≤ 0 without ever adding 1. If initially length ≡ 1 (mod 3), it adds 1 and calls with length - 1 ≡ 0 (mod 3), which then returns 0. Thus the maximum return value is 1.",
     "difficulty": "Medium",

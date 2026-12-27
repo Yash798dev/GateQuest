@@ -347,7 +347,7 @@
       "D": "23, 14, 17, 1, 10, 13, 16, 12, 7, 5"
     },
     "correct_answer": ["B"],
-    "subject": "Data Structures",
+    "subject": "Programming and Data Structures",
     "topic": "Heaps - Max-Heap Property",
     "explanation": "In a 1-indexed max-heap, A[i] >= A[2i] and A[i] >= A[2i+1] for all i. For B: A[1]=23>={17,14}, A[2]=17>={7,13}, A[3]=14>={10,1}, A[4]=7>={5,6}, A[5]=13>=12. All parent-child constraints hold.",
     "why_others_are_wrong": {
@@ -377,7 +377,7 @@
       "D": "SLLdel is O(n) and DLLdel is O(1)"
     },
     "correct_answer": ["D"],
-    "subject": "Data Structures",
+    "subject": "Programming and Data Structures",
     "topic": "Linked Lists - Deletion Complexity",
     "explanation": "In a singly-linked list, deleting the last node requires traversing from the head to locate its predecessor, taking O(n) worst-case time. In a doubly-linked list, the node directly stores its prev and next pointers, allowing deletion in O(1) time.",
     "why_others_are_wrong": {
@@ -437,7 +437,7 @@
       "D": "L_n = ((1 + √5)/2)^n - ((1 - √5)/2)^n"
     },
     "correct_answer": ["A"],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Recurrence Relations - Closed Form Solutions",
     "explanation": "The characteristic equation r^2 - r - 1 = 0 has roots φ = (1 + √5)/2 and ψ = (1 - √5)/2. Setting L_n = c1*φ^n + c2*ψ^n with L_1 = 1 and L_2 = 3 gives c1 = c2 = 1, so L_n = φ^n + ψ^n.",
     "why_others_are_wrong": {
@@ -761,7 +761,7 @@
       "D": "∃x (P(x) ∧ ∃y Q(x, y))"
     },
     "correct_answer": ["B", "C"],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "First-Order Logic - Logical Implication",
     "explanation": "B implies the conjecture because if Q(x, y) holds for all integers x, y (non-empty domain), then ∃y Q(x, y) is always true, making P(x) ⇒ ∃y Q(x, y) true for every x. C implies the conjecture because a single integer y_0 satisfying P(x) ⇒ Q(x, y_0) for all x guarantees that for each x with P(x), there exists a y (namely y_0) such that Q(x, y).",
     "why_others_are_wrong": {
@@ -986,7 +986,7 @@
     "correct_answer": null,
     "accepted_min": 7,
     "accepted_max": 7,
-    "subject": "Programming in C",
+    "subject": "Programming and Data Structures",
     "topic": "Storage Classes - Static Variables",
     "explanation": "The static variable x inside funcp() retains its value across calls. First call: static x becomes 2, so main's x = 2. Second call: static x becomes 3, so y = 3 + 2 = 5. Finally, x + y = 2 + 5 = 7 is printed.",
     "difficulty": "Easy",
@@ -1281,7 +1281,7 @@
       "D": "0xC14C2EF4"
     },
     "correct_answer": ["C"],
-    "subject": "Computer Organization and Architecture",
+    "subject": "Digital Logic",
     "topic": "Floating Point Representation - IEEE 754 Arithmetic",
     "explanation": "P = 0xC1800000 has sign = 1, biased exponent = 131 (unbiased +4), and mantissa = 1.0, so P = -2^4 = -16. Q = 0x3F5C2EF4 has sign = 0 and biased exponent = 126. Multiplying Q by -2^4 flips the sign bit to 1, adds 4 to Q's biased exponent (126 + 4 = 130 = 10000010_2), and keeps Q's 23-bit fraction unchanged. Combining 1 10000010 with the top 3 fraction bits (101) gives 0xC15, yielding 0xC15C2EF4.",
     "why_others_are_wrong": {
@@ -1311,7 +1311,7 @@
       "D": "EXTRACT-MAX(A) runs in O(1) whereas INSERT(A, key) runs in O(log(n))."
     },
     "correct_answer": ["B"],
-    "subject": "Data Structures",
+    "subject": "Programming and Data Structures",
     "topic": "Heaps - Priority Queue Operations",
     "explanation": "EXTRACT-MAX removes the root, replaces it with the last leaf, and performs sift-down (max-heapify) in O(log n) worst-case time. INSERT appends the new key at the end and performs sift-up in O(log n) worst-case time.",
     "why_others_are_wrong": {
@@ -1341,7 +1341,7 @@
       "D": "3 16 8 50 24 13"
     },
     "correct_answer": ["C"],
-    "subject": "Data Structures",
+    "subject": "Programming and Data Structures",
     "topic": "Binary Trees - Recursive Postorder Traversal",
     "explanation": "foo() computes the sum of values in each node's subtree and prints it in postorder (left, right, root). Left subtree: leaf 3 prints 3, leaf 8 prints 8, node 5 prints 5+3+8 = 16. Right subtree: leaf 13 prints 13, node 11 prints 11+13 = 24. Root 10 prints 10+16+24 = 50. Output: 3 8 16 13 24 50.",
     "why_others_are_wrong": {
@@ -1371,7 +1371,7 @@
       "D": "2 * C(n, 2k) * (n - 2k)! * (k!)^2"
     },
     "correct_answer": ["D"],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Combinatorics - Permutations",
     "explanation": "Choose 2k positions out of n for the elements of A ∪ B in C(n, 2k) ways, and permute the remaining n - 2k elements in (n - 2k)! ways. Within the 2k chosen positions, either A occupies the first k and B the last k, or vice versa (2 choices), and elements within A and B can be permuted in k! * k! = (k!)^2 ways. Total = 2 * C(n, 2k) * (n - 2k)! * (k!)^2.",
     "why_others_are_wrong": {
@@ -1401,7 +1401,7 @@
       "D": "F is a bijective function."
     },
     "correct_answer": ["B", "C", "D"],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Functions and Equivalence Relations",
     "explanation": "F is well-defined because [x_1] = [x_2] implies x_1 ~ x_2, so f(x_1) = f(x_2). It is onto (B) since f is onto. It is one-to-one (C) because F([x_1]) = F([x_2]) implies f(x_1) = f(x_2), so x_1 ~ x_2 and [x_1] = [x_2]. Being both injective and surjective, F is bijective (D).",
     "why_others_are_wrong": {
@@ -1457,7 +1457,7 @@
       "D": "For every A ∈ 2^X, the inverse of A is A."
     },
     "correct_answer": ["A", "D"],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Group Theory - Symmetric Difference Group",
     "explanation": "Symmetric difference Δ is closed and associative on 2^X, has identity element ∅ (since A Δ ∅ = A), and every element A is its own inverse because A Δ A = ∅ (D). Hence H is an abelian group (A).",
     "why_others_are_wrong": {
@@ -1573,7 +1573,7 @@
       "D": "The number of colors used is equal to the chromatic number of G."
     },
     "correct_answer": ["A", "B"],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Graph Theory - Greedy Vertex Coloring",
     "explanation": "Each vertex is assigned a color unused by any already-colored neighbor, guaranteeing a proper vertex coloring (A). Since any vertex has at most Δ(G) neighbors, at most Δ(G) colors are forbidden, so the minimum available color is always at most Δ(G) + 1 (B).",
     "why_others_are_wrong": {
@@ -1665,7 +1665,7 @@
     "correct_answer": null,
     "accepted_min": 8,
     "accepted_max": 8,
-    "subject": "Data Structures",
+    "subject": "Programming and Data Structures",
     "topic": "Stacks and Queues - Operations Trace",
     "explanation": "After I & II: S = [1, 5, 7, 8, 9, 2] (top=2), Q = [1, 5, 7, 8, 9, 2] (front=1). After III–VI (two pops from S, two dequeues from Q): S = [1, 5, 7, 8], Q = [7, 8, 9, 2]. After VII & VIII (4 dequeues from Q pushed to S): S = [1, 5, 7, 8, 7, 8, 9, 2], Q = []. After IX & X (pop 2, then pop 9): S = [1, 5, 7, 8, 7, 8]. The top element of S is 8.",
     "difficulty": "Easy",

@@ -346,7 +346,7 @@
       "D": "¬p → q"
     },
     "correct_answer": ["A"],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Propositional Logic - Translation",
     "explanation": "'A when B' translates to 'If B, then A'. Here B is q (scores > 50%) and A is ¬p (fail grade cannot be given), yielding q → ¬p.",
     "why_others_are_wrong": {
@@ -376,7 +376,7 @@
       "D": "10201020"
     },
     "correct_answer": ["A"],
-    "subject": "Programming in C",
+    "subject": "Programming and Data Structures",
     "topic": "Functions - Parameter Evaluation Order",
     "explanation": "Evaluating arguments of f(g(10), h(20)) from right to left calls h(20) first (prints 20, returns 20) and then g(10) (prints 10, returns 10). Inside f(10, 20), g(10) prints 10 and then h(20) prints 20. Total output: 20101020.",
     "why_others_are_wrong": {
@@ -406,7 +406,7 @@
       "D": "Sign: 0, Exponent: 0111 1111, Mantissa: 0000 0000 0000 0000 0000 000"
     },
     "correct_answer": ["B"],
-    "subject": "Computer Organization and Architecture",
+    "subject": "Digital Logic",
     "topic": "Floating Point Representation - IEEE 754",
     "explanation": "In IEEE 754 single precision, an exponent of all 1s (1111 1111) with a non-zero mantissa represents NaN (Not a Number), not a valid floating-point number. Therefore, the largest representable finite floating-point number has exponent 1111 1110 (254, unbiased +127) and all 1s in the mantissa, which is option B.",
     "why_others_are_wrong": {
@@ -436,7 +436,7 @@
       "D": "T(n) = Θ(n 3^n)"
     },
     "correct_answer": ["A"],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Recurrence Relations - Characteristic Equations",
     "explanation": "The characteristic equation r^2 - 5r + 6 = 0 has roots r = 2 and r = 3, giving T(n) = c1 * 2^n + c2 * 3^n. Using T(0) = c1 + c2 = 1 and T(1) = 2c1 + 3c2 = 2 yields c2 = 0 and c1 = 1. Thus T(n) = 2^n = Θ(2^n).",
     "why_others_are_wrong": {
@@ -496,7 +496,7 @@
       "D": "There is no such graph G"
     },
     "correct_answer": ["B"],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Graph Theory - Adjacency Matrix",
     "explanation": "Since A = A^(-1), A^2 = I. The (i, i) diagonal entry of A^2 counts the walks of length 2 from vertex i to itself, which equals deg(i). Thus deg(i) = 1 for every vertex i, meaning G is a 1-regular graph (a disjoint union of edges, i.e., a perfect matching).",
     "why_others_are_wrong": {
@@ -966,7 +966,7 @@
       "D": "Assuming a character pointer c is declared as char *c = \"abcd\" in main(), the function call fX(c) will always return a value"
     },
     "correct_answer": ["A", "B", "D"],
-    "subject": "Programming in C",
+    "subject": "Programming and Data Structures",
     "topic": "Pointers and Strings",
     "explanation": "fX computes the length of a null-terminated C string (returning 4 for \"abcd\") using only read accesses. It compiles cleanly and safely returns 4 whether passed a string literal (A), a character array (B), or a character pointer to a string literal (D).",
     "why_others_are_wrong": {
@@ -991,7 +991,7 @@
     "correct_answer": null,
     "accepted_min": 5,
     "accepted_max": 5,
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Posets - Linear Extensions",
     "explanation": "A total order containing P is a linear ordering satisfying 1 < 2, 3 < 2, and 3 < 4. Starting with 1 gives (1, 3, 2, 4) and (1, 3, 4, 2). Starting with 3 gives (3, 1, 2, 4), (3, 1, 4, 2), and (3, 4, 1, 2). Total = 5.",
     "difficulty": "Easy",
@@ -1038,7 +1038,7 @@
       "D": "1,8"
     },
     "correct_answer": ["B"],
-    "subject": "Programming in C",
+    "subject": "Programming and Data Structures",
     "topic": "Pointers - Pointer Arithmetic",
     "explanation": "Pointer subtraction (q - p) returns the number of elements (not bytes) between q and p, so q - p = 1. Meanwhile, *q - *p = a[1] - a[0] = 25.0 - 20.0 = 5.0. Casting both to int prints 1,5.",
     "why_others_are_wrong": {
@@ -1128,7 +1128,7 @@
       "D": "Postorder traversal of T can be determined from V"
     },
     "correct_answer": ["A"],
-    "subject": "Data Structures",
+    "subject": "Programming and Data Structures",
     "topic": "Binary Search Trees - Traversals",
     "explanation": "Regardless of insertion order, the inorder traversal of a BST always yields the elements of V in strictly ascending sorted order, so it is uniquely determined by V alone.",
     "why_others_are_wrong": {
@@ -1396,7 +1396,7 @@
       "D": "300, 200, 400, 100"
     },
     "correct_answer": ["B", "C", "D"],
-    "subject": "Data Structures",
+    "subject": "Programming and Data Structures",
     "topic": "Stacks - Bounded Capacity Stack Permutations",
     "explanation": "Since S2 has capacity 2, at most 2 elements from S1 can be temporarily moved aside. Option B: move 400, 300 to S2 -> output 200 -> move 300 back & output -> move 400 back & output -> output 100. Option C: output 400 -> move 300 to S2 -> output 200 -> output 100 -> move 300 back & output. Option D: move 400 to S2 -> output 300 -> output 200 -> move 400 back & output -> output 100.",
     "why_others_are_wrong": {
@@ -1481,7 +1481,7 @@
       "D": "In each cycle C in G, either all edges in C have even weight OR all edges in C have odd weight"
     },
     "correct_answer": ["D"],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Graph Theory - Spanning Trees and Cycles",
     "explanation": "If a cycle C contained both an even-weight edge and an odd-weight edge, then swapping one for the other in a spanning tree containing all but one edge of C would change the spanning tree's weight parity from even to odd—a contradiction. Thus all edges in any cycle C must have the same parity (D).",
     "why_others_are_wrong": {
@@ -1691,7 +1691,7 @@
     "correct_answer": null,
     "accepted_min": 2,
     "accepted_max": 2,
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Graph Theory - Chromatic Number",
     "explanation": "Coloring the 8 vertices along the outer octagon alternately with two colors (say Red and Blue) shows that every edge—including all internal chords—connects a Red vertex to a Blue vertex. Thus the graph is bipartite (with at least one edge), so its chromatic number is 2.",
     "difficulty": "Easy",
@@ -1757,7 +1757,7 @@
     "correct_answer": null,
     "accepted_min": 4,
     "accepted_max": 4,
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Group Theory - Direct Product of Groups",
     "explanation": "An element (x, y, z) is its own inverse iff 2x ≡ 0 (mod 2), 2y ≡ 0 (mod 3), and 2z ≡ 0 (mod 4). The solutions are x ∈ {0, 1} (2 choices), y ∈ {0} (1 choice), and z ∈ {0, 2} (2 choices). Total self-inverse elements = 2 × 1 × 2 = 4.",
     "difficulty": "Easy",

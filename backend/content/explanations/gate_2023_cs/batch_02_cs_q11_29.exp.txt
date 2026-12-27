@@ -1,0 +1,550 @@
+# GATE 2023, paper CS (session 1) - Computer Science Q11-29.
+
+=== 2023 | CS | 1 | CS | 11
+status: verified
+derived: B
+@@ concept | Concept: front end and back end of a compiler
+- **Front end** (analysis): lexical analysis, syntax analysis, semantic analysis, intermediate-code generation. It depends on the **source language** and not on the target machine.
+- **Back end** (synthesis): machine-dependent optimisation, instruction selection, register allocation, code generation. It depends on the **target machine** and is independent of the source language (it works on the intermediate representation).
+This split lets $m$ front ends and $n$ back ends give $m \times n$ compilers with only $m + n$ components.
+@@ understanding | Understanding the question
+Judge three statements: S1 (front end is target-independent), S2 (back end is target-specific), S3 (back end is specific to the source language).
+@@ solution | Step-by-step solution
+1. **S1** true: the front end looks only at the source program and produces intermediate code.
+2. **S2** true: code generation and register allocation use the instruction set of the target.
+3. **S3** false: the back end receives intermediate code; the source language is already hidden behind the IR, which is the whole point of the split.
+@@ final | Final answer
+**Option B - only S1 and S2 are true.**
+@@ option A | incorrect
+S2 is also true: the back end contains the target-specific phases such as code generation.
+@@ option B | correct
+S1 and S2 are true while S3 is false because the back end is independent of the source language.
+@@ option C | incorrect
+S3 is false: the back end works from the intermediate representation, not from source-language constructs.
+@@ option D | incorrect
+It accepts S3 and rejects S2; but S2 is true and S3 is false, so this combination is the reverse of the facts.
+@@ mistakes | Common mistakes
+- Thinking that semantic analysis or IR generation belongs to the back end.
+@@ takeaways | GATE takeaway
+Front end: source-dependent, target-independent. Back end: target-dependent, source-independent.
+
+=== 2023 | CS | 1 | CS | 12
+status: verified
+derived: B
+@@ concept | Concept: array representation of a max-heap
+With indices starting at 1, the children of $A[i]$ are $A[2i]$ and $A[2i+1]$. A max-heap needs $A[i] \ge A[2i]$ and $A[i] \ge A[2i+1]$ for every internal node (here $i = 1..5$ for 10 elements).
+@@ understanding | Understanding the question
+Which of the four 10-element arrays satisfies the max-heap property?
+@@ solution | Step-by-step solution
+Check the parent-child pairs of each option:
+
+| Option | First violated pair | Result |
+|---|---|---|
+| A: 23, 17, 10, 6, 13, 14, 1, 5, 7, 12 | $A[3] = 10 < A[6] = 14$ | not a heap |
+| **B: 23, 17, 14, 7, 13, 10, 1, 5, 6, 12** | none | **max-heap** |
+| C: 23, 17, 14, 6, 13, 10, 1, 5, 7, 15 | $A[5] = 13 < A[10] = 15$ | not a heap |
+| D: 23, 14, 17, 1, 10, 13, 16, 12, 7, 5 | $A[4] = 1 < A[8] = 12$ | not a heap |
+
+For B: $A[1] = 23 \ge 17, 14$; $A[2] = 17 \ge 7, 13$; $A[3] = 14 \ge 10, 1$; $A[4] = 7 \ge 5, 6$; $A[5] = 13 \ge 12$ ✓.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+$A[3] = 10$ has the child $A[6] = 14$, which is larger, so the max-heap property fails.
+@@ option B | correct
+All five internal nodes are at least as large as both of their children.
+@@ option C | incorrect
+$A[5] = 13$ has the child $A[10] = 15$, which is larger, violating the max-heap property.
+@@ option D | incorrect
+$A[4] = 1$ has the child $A[8] = 12$, which is larger, so this array is not a max-heap.
+@@ mistakes | Common mistakes
+- Checking only the root against its children and forgetting the deeper levels.
+@@ takeaways | GATE takeaway
+For each $i \le \lfloor n/2\rfloor$, compare $A[i]$ with $A[2i]$ and $A[2i+1]$.
+
+=== 2023 | CS | 1 | CS | 13
+status: verified
+derived: D
+@@ concept | Concept: deleting a given node from singly and doubly linked lists
+Deleting node $x$ requires updating the `next` pointer of its **predecessor**.
+- **Doubly linked list:** $x$ stores `prev`, so the predecessor is found in $O(1)$.
+- **Singly linked list:** $x$ has no `prev`. To find the predecessor we must scan from the head: $O(n)$ in the worst case (when $x$ is the last node). (Copying the next node's data into $x$ and deleting the next node avoids the scan for every node except the **last**, so the worst case is still $O(n)$.)
+@@ understanding | Understanding the question
+Both functions get a pointer to the node and a pointer to the head. What are their worst-case complexities?
+@@ solution | Step-by-step solution
+1. SLLdel: worst case = the node is the last; its predecessor is found by walking $n-1$ links: $\Theta(n)$.
+2. DLLdel: `x->prev->next = x->next; x->next->prev = x->prev;` (with checks at the ends): $\Theta(1)$.
+3. So SLLdel is $O(n)$ and DLLdel is $O(1)$.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+It reverses the two structures: the singly linked list needs the scan, not the doubly linked one.
+@@ option B | incorrect
+Neither deletion takes $\log n$: one is constant time and the other linear, because lists are not searched by halving.
+@@ option C | incorrect
+SLLdel cannot be $O(1)$ in the worst case when the node is the last: the predecessor has to be located from the head.
+@@ option D | correct
+SLLdel must find the predecessor by scanning ($O(n)$) while DLLdel follows the `prev` pointer ($O(1)$).
+@@ mistakes | Common mistakes
+- Forgetting the last-node case in the "copy the next node" trick for singly linked lists.
+@@ takeaways | GATE takeaway
+Delete-given-node: doubly linked $O(1)$, singly linked $O(n)$ worst case.
+
+=== 2023 | CS | 1 | CS | 14
+status: verified
+derived: C
+@@ concept | Concept: regular expression of a DFA
+Remove the dead state, then describe the paths from the start state to the accepting state. Loops become Kleene stars, alternatives become unions.
+@@ understanding | Understanding the question
+DFA over $\{0,1\}$ with states $s$ (start), $p$ (the only accepting state), $q$, $r$: $s \xrightarrow{1} p$, $s \xrightarrow{0} r$; $p \xrightarrow{0} p$, $p \xrightarrow{1} q$; $q \xrightarrow{1} p$, $q \xrightarrow{0} r$; $r$ loops on $0, 1$.
+
+```svg
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 285' width='520' height='285'><rect width='520' height='285' fill='#ffffff'/><defs><marker id='ahc' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#374151'/></marker></defs><line x1='8' y1='90' x2='36' y2='90' stroke='#374151' stroke-width='1.8' marker-end='url(#ahc)'/><line x1='82' y1='90' x2='176' y2='90' stroke='#374151' stroke-width='1.8' marker-end='url(#ahc)'/><text x='129' y='80' text-anchor='middle' font-size='12' fill='#374151' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>1</text><line x1='224' y1='84' x2='316' y2='84' stroke='#374151' stroke-width='1.8' marker-end='url(#ahc)'/><text x='270' y='74' text-anchor='middle' font-size='12' fill='#374151' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>1</text><path d='M316,100 C280,116 260,116 224,100' fill='none' stroke='#374151' stroke-width='1.8' marker-end='url(#ahc)'/><text x='270' y='124' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>1</text><path d='M190,70 C175,25 225,25 210,70' fill='none' stroke='#374151' stroke-width='1.8' marker-end='url(#ahc)'/><text x='200' y='22' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>0</text><line x1='66' y1='108' x2='184' y2='190' stroke='#374151' stroke-width='1.8' marker-end='url(#ahc)'/><text x='110' y='160' text-anchor='middle' font-size='12' fill='#374151' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>0</text><line x1='330' y1='108' x2='216' y2='190' stroke='#374151' stroke-width='1.8' marker-end='url(#ahc)'/><text x='290' y='160' text-anchor='middle' font-size='12' fill='#374151' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>0</text><path d='M190,214 C170,260 230,260 210,214' fill='none' stroke='#374151' stroke-width='1.8' marker-end='url(#ahc)'/><text x='200' y='272' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>0, 1</text><circle cx='60' cy='90' r='22' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.6'/><text x='60' y='95' text-anchor='middle' font-size='14' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>s</text><circle cx='200' cy='90' r='22' fill='#bbf7d0' stroke='#1d4ed8' stroke-width='1.6'/><text x='200' y='95' text-anchor='middle' font-size='14' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>p</text><circle cx='200' cy='90' r='17' fill='none' stroke='#1d4ed8' stroke-width='1.6'/><circle cx='340' cy='90' r='22' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.6'/><text x='340' y='95' text-anchor='middle' font-size='14' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>q</text><circle cx='200' cy='200' r='22' fill='#fecaca' stroke='#1d4ed8' stroke-width='1.6'/><text x='200' y='205' text-anchor='middle' font-size='14' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>r</text><text x='360' y='200' text-anchor='start' font-size='12' fill='#b91c1c' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>r = dead state</text><text x='360' y='222' text-anchor='start' font-size='12' fill='#065f46' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>language: 1 (0 + 11)*</text></svg>
+```
+@@ solution | Step-by-step solution
+1. $r$ is a dead state (it can never reach $p$), so any string using an edge into $r$ is rejected.
+2. From $s$ the only useful move is $1$ to $p$: every accepted string begins with $1$.
+3. At $p$ we can stay by reading $0$ (loop), or go $p \xrightarrow{1} q \xrightarrow{1} p$ by reading $11$ (the symbol $0$ at $q$ leads to the dead state).
+4. So after the first $1$, the string is any sequence of the blocks $0$ and $11$ that returns to $p$: $(0 + 11)^*$.
+5. Language: $1(0 + 11)^*$.
+@@ final | Final answer
+**Option C - $1(0 + 11)^*$.**
+@@ option A | incorrect
+$1(0^*11)^*$ forces each block to end in $11$, so strings such as $10$ (accepted by the DFA, since $s \to p \to p$) are missing.
+@@ option B | incorrect
+$0(0+1)^*$ begins with $0$, but reading $0$ at the start state goes to the dead state.
+@@ option C | correct
+After the initial $1$ the machine loops on $0$ or on the pair $11$ at $p$: exactly $(0 + 11)^*$.
+@@ option D | incorrect
+$1(110^*)^*$ would require every block to be $11$ followed by zeros and would reject $10$, which the DFA accepts.
+@@ mistakes | Common mistakes
+- Treating $p \xrightarrow{1} q$ as acceptable on its own: after a single $1$ at $p$ the machine is in the non-accepting state $q$.
+@@ takeaways | GATE takeaway
+Eliminate the dead state, then write loops and cycles through the accepting state as starred blocks.
+
+=== 2023 | CS | 1 | CS | 15
+status: verified
+derived: A
+@@ concept | Concept: solving a linear recurrence by its characteristic equation
+$L_n = L_{n-1} + L_{n-2}$ has the characteristic equation $r^2 = r + 1$, with roots $\varphi = \frac{1+\sqrt5}{2}$ and $\psi = \frac{1-\sqrt5}{2}$. So $L_n = c_1\varphi^n + c_2\psi^n$; the constants come from the initial values.
+@@ understanding | Understanding the question
+$L_1 = 1$, $L_2 = 3$. Which closed form is correct?
+@@ solution | Step-by-step solution
+1. Use $\varphi + \psi = 1$, $\varphi\psi = -1$, so $\varphi^2 + \psi^2 = (\varphi + \psi)^2 - 2\varphi\psi = 1 + 2 = 3$.
+2. Test the candidate $L_n = \varphi^n + \psi^n$: $n = 1$ gives $\varphi + \psi = 1 = L_1$ ✓; $n = 2$ gives $3 = L_2$ ✓.
+3. Both satisfy the recurrence (each of $\varphi^n$, $\psi^n$ does), so by uniqueness (two initial values) $L_n = \varphi^n + \psi^n$.
+4. Check other options at $n = 1$: (B) $\varphi - \dfrac{1-\sqrt5}{3} \ne 1$; (C) mixes bases $\frac{1-\sqrt5}{3}$, not a root; (D) $\varphi - \psi = \sqrt5 \ne 1$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+$\varphi^n + \psi^n$ gives $L_1 = 1$ and $L_2 = 3$ and satisfies the recurrence.
+@@ option B | incorrect
+It uses $(1-\sqrt5)/3$, which is not a root of $r^2 = r + 1$, so it does not satisfy the recurrence.
+@@ option C | incorrect
+It also has the base $(1-\sqrt5)/3$, not a root of the characteristic equation, and the terms do not reproduce $L_1 = 1$.
+@@ option D | incorrect
+$\varphi^n - \psi^n = \sqrt5\,F_n$ gives $\sqrt5$ at $n = 1$, not $1$.
+@@ mistakes | Common mistakes
+- Confusing Lucas numbers ($\varphi^n + \psi^n$) with Fibonacci numbers ($(\varphi^n - \psi^n)/\sqrt5$).
+@@ takeaways | GATE takeaway
+Fibonacci: $(\varphi^n - \psi^n)/\sqrt5$. Lucas: $\varphi^n + \psi^n$.
+
+=== 2023 | CS | 1 | CS | 16
+status: verified
+derived: A
+@@ concept | Concept: relational model terminology
+| Term | Meaning |
+|---|---|
+| **Degree (arity)** | number of **attributes** (columns) of the relation schema |
+| **Cardinality** | number of **tuples** (rows) currently in the relation |
+| Domain | set of allowed values of an attribute |
+@@ understanding | Understanding the question
+Which option defines the degree of a relation?
+@@ solution | Step-by-step solution
+1. Degree is a property of the **schema**, not of the data: a relation $R(A, B, C)$ has degree 3 whatever rows it holds.
+2. Option A states exactly this.
+3. Number of tuples is the cardinality (B), "entries" is ambiguous and usually means cells (C), and distinct domains is not a standard measure (D).
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The degree is the number of attributes in the relation schema.
+@@ option B | incorrect
+The number of tuples is the cardinality of the relation, not its degree.
+@@ option C | incorrect
+"Entries" would count cells (rows times columns); that is neither the degree nor the cardinality.
+@@ option D | incorrect
+The number of distinct domains is not the degree; two attributes can share a domain and still count as two attributes.
+@@ mistakes | Common mistakes
+- Swapping degree and cardinality.
+@@ takeaways | GATE takeaway
+Degree = columns, cardinality = rows.
+
+=== 2023 | CS | 1 | CS | 17
+status: verified
+derived: B
+@@ concept | Concept: utilisation of stop-and-wait
+$$U = \frac{T_t}{T_t + 2T_p} = \frac{1}{1 + 2a},\qquad a = \frac{T_p}{T_t}.$$
+$T_p = \dfrac{\text{length}}{\text{speed}}$ grows with the link length; $T_t = \dfrac{\text{frame size}}{\text{rate}}$ shrinks as the rate increases. The larger $a$, the lower the utilisation.
+@@ understanding | Understanding the question
+Which combination of link length and rate gives the lowest utilisation?
+@@ solution | Step-by-step solution
+1. Longer link $\Rightarrow$ larger $T_p$ $\Rightarrow$ larger $a$.
+2. Higher transmission rate $\Rightarrow$ smaller $T_t$ $\Rightarrow$ larger $a$.
+3. So $a$ is largest (and $U$ smallest) for **longer link and higher rate**.
+
+| Option | $T_p$ | $T_t$ | $a$ | $U$ |
+|---|---|---|---|---|
+| A: long, low rate | large | large | medium | medium |
+| **B: long, high rate** | large | small | **largest** | **lowest** |
+| C: short, low rate | small | large | smallest | highest |
+| D: short, high rate | small | small | medium | medium |
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+A low rate makes $T_t$ large, which partly compensates the long propagation delay, so $a$ and the loss of utilisation are smaller than in B.
+@@ option B | correct
+Long propagation delay and tiny transmission time give the largest $a$ and hence the lowest utilisation.
+@@ option C | incorrect
+A short link and a slow rate give the smallest $a$: the utilisation is the highest of all four cases.
+@@ option D | incorrect
+A short link keeps $T_p$ small, so even with a fast link the ratio $a$ stays smaller than in B.
+@@ mistakes | Common mistakes
+- Thinking that a faster link improves stop-and-wait utilisation: it makes it worse.
+@@ takeaways | GATE takeaway
+Stop-and-wait wastes more of a fast, long link: $U = 1/(1 + 2a)$.
+
+=== 2023 | CS | 1 | CS | 18
+status: verified
+derived: B
+@@ concept | Concept: effect of a row swap on the determinant
+Interchanging two rows multiplies the determinant by $-1$. Multiplying two matrices multiplies their determinants: $\det(AB) = \det A\cdot\det B$.
+@@ understanding | Understanding the question
+$A$ has rows $(1,2,3,4), (4,1,2,3), (3,4,1,2), (2,3,4,1)$. $B$ has rows $(3,4,1,2), (4,1,2,3), (1,2,3,4), (2,3,4,1)$. Which relation between the determinants is true?
+@@ solution | Step-by-step solution
+1. Compare the rows: $B$'s first row is $A$'s third row and $B$'s third row is $A$'s first row; rows 2 and 4 are the same. So $B$ is $A$ with rows 1 and 3 swapped.
+2. One swap gives $\det B = -\det A$ (option B).
+3. $A$ is a circulant matrix with eigenvalues $10$, $-2$, $-2+2i$, $-2-2i$, so $\det A = 10\cdot(-2)\cdot 8 = -160 \ne 0$ and $\det B = 160$. This also rules out (A), (C), and (D): $\det(AB) = -160\cdot 160 \ne -160 + 160 = 0$.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+$\det A = -160$ and $\det B = 160$ are different (they have opposite signs).
+@@ option B | correct
+$B$ is $A$ with two rows interchanged, so $\det B = -\det A$.
+@@ option C | incorrect
+$\det A = -160 \ne 0$, so the matrix is invertible.
+@@ option D | incorrect
+$\det(AB) = \det A\,\det B = -25600$, while $\det A + \det B = 0$; the determinant is multiplicative, not additive.
+@@ mistakes | Common mistakes
+- Thinking that $\det(AB) = \det A + \det B$.
+@@ takeaways | GATE takeaway
+Row swap: sign change. Product: determinants multiply.
+
+=== 2023 | CS | 1 | CS | 19
+status: review
+derived: C
+note: The four epsilon-NFAs are drawings in the original paper; the dataset describes only the correct one (C). The key (C) is followed; the structure of the other three could not be inspected.
+@@ concept | Concept: Thompson's construction for $\text{letter}(\text{letter}\mid\text{digit})^*$
+Build the NFA from the pieces: a transition on `letter`, followed by the NFA of the star of a union of `letter` and `digit`. The star is built with $\varepsilon$ moves that allow skipping the loop (zero repetitions) and returning to it (more repetitions); the union has two parallel branches.
+@@ understanding | Understanding the question
+Which $\varepsilon$-NFA accepts exactly the identifiers $\text{letter}(\text{letter} \mid \text{digit})^*$?
+@@ solution | Step-by-step solution
+1. The string must begin with a letter: the first transition out of the start state is labelled `letter`.
+2. After it there is a Kleene star over (`letter` or `digit`): a loop with two alternative edges and $\varepsilon$ edges that let the machine skip the loop or repeat it.
+3. The accepting state must be reachable both directly (identifier of one letter) and after any number of repetitions.
+4. According to the key, automaton (C) has this shape: an initial `letter` edge, then the star with the union and the $\varepsilon$ bypass, ending in the final state.
+@@ final | Final answer
+**Option C** (as per the official key).
+@@ option A | incorrect
+Automaton (A) does not realise the "first letter, then any letters or digits" language according to the key.
+@@ option B | incorrect
+Automaton (B) is rejected by the key: it differs in the star or in the first transition and so accepts a different set of strings.
+@@ option D | incorrect
+Automaton (D) is not the correct one; as per the key it lets the wrong symbols start the string or does not permit the repeated loop.
+@@ option C | correct
+The initial `letter` edge followed by the starred union of `letter` and `digit`, with an $\varepsilon$ bypass, accepts exactly $\text{letter}(\text{letter}\mid\text{digit})^*$.
+@@ mistakes | Common mistakes
+- Forgetting the $\varepsilon$ bypass, which makes a one-letter identifier impossible.
+@@ takeaways | GATE takeaway
+Concatenation = chain of NFAs; union = parallel branches; star = loop with $\varepsilon$ skip.
+
+=== 2023 | CS | 1 | CS | 20
+status: verified
+derived: C
+@@ concept | Concept: hashing against an adversary
+Any **fixed** hash function (division, multiplication) is known to the adversary, who can pick keys that all collide ($k \bmod m$ constant, or keys with the same $\lfloor m\{kA\}\rfloor$). **Universal hashing** picks the function **at random** from a family at run time, so for any set of keys the expected number of collisions is small, whatever the adversary chose.
+@@ understanding | Understanding the question
+Which strategy best counters an adversary who tries to maximise collisions?
+@@ solution | Step-by-step solution
+1. Division method: the adversary chooses keys that are multiples of $m$: all go to slot 0.
+2. Multiplication method: still a fixed function; keys can be found that collide.
+3. Choosing the method according to whether $k$ is prime changes nothing about being deterministic and known.
+4. Universal hashing: the adversary does not know the random choice of function, so for any fixed keys the collision probability per pair is at most $1/m$: expected $O(1)$ chain length.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+$h(k) = k \bmod m$ is fixed and known; the adversary uses multiples of $m$, which all hash to slot 0.
+@@ option B | incorrect
+The multiplication method is also a single fixed function, so an adversary who knows $A$ can generate colliding keys.
+@@ option C | correct
+Randomly choosing a hash function from a universal family gives expected constant-time operations for every input set.
+@@ option D | incorrect
+Switching between two fixed deterministic methods depending on a property of the key count is still deterministic and can be defeated.
+@@ mistakes | Common mistakes
+- Believing that a "good" fixed function (like the multiplication method) defeats a malicious adversary.
+@@ takeaways | GATE takeaway
+Adversarial inputs call for randomisation: universal hashing.
+
+=== 2023 | CS | 1 | CS | 21
+status: verified
+derived: B
+@@ concept | Concept: latches and flip-flops
+- **Latch:** level-sensitive; while the enable is active the output follows the data input, otherwise it holds.
+- **Flip-flop:** edge-triggered; it samples the data only at a clock edge (it is built from two latches, master and slave).
+A 2-to-1 multiplexer with its output fed back to one input forms a storage element.
+@@ understanding | Understanding the question
+A 2-input multiplexer has input 0 connected to its own output $Q$, input 1 connected to $D$ and select line $S$. What does it behave like?
+@@ solution | Step-by-step solution
+1. The multiplexer output is $Q = \bar S\cdot Q + S\cdot D$.
+2. When $S = 1$: $Q = D$ (output follows input, "transparent").
+3. When $S = 0$: $Q = Q$ (output holds its previous value).
+4. This is level-sensitive behaviour with $S$ as the enable: a **D latch**. (There is no clock edge or second stage, so it is not a flip-flop.)
+@@ final | Final answer
+**Option B - D latch.**
+@@ option A | incorrect
+A D flip-flop samples only at a clock edge (it needs master and slave stages); this single feedback multiplexer is transparent for the whole time $S = 1$.
+@@ option B | correct
+$Q$ follows $D$ while $S = 1$ and holds while $S = 0$, which is exactly a D latch.
+@@ option C | incorrect
+A half-adder has two outputs (sum and carry) computed combinationally from two inputs and has no memory.
+@@ option D | incorrect
+A demultiplexer routes one input to one of several outputs and has no feedback or memory.
+@@ mistakes | Common mistakes
+- Calling every storage element a flip-flop. Level-sensitive storage is a latch.
+@@ takeaways | GATE takeaway
+Mux with feedback $= Q = S\cdot D + \bar S\cdot Q$ = D latch.
+
+=== 2023 | CS | 1 | CS | 22
+status: verified
+derived: B,C,D
+@@ concept | Concept: thread context switch within a process
+Threads of one process share the address space (code, data, heap, page tables, open files) but each has its own **execution context**: program counter, stack pointer, general-purpose registers (and its own stack).
+@@ understanding | Understanding the question
+Which items must be saved when switching from thread $T_1$ to thread $T_2$ of the **same** process?
+@@ solution | Step-by-step solution
+1. **Page table base register:** both threads use the same address space, so it does not change; no need to save it. ✘
+2. **Stack pointer:** each thread has its own stack, so it must be saved. ✔
+3. **Program counter:** it records where $T_1$ must resume. ✔
+4. **General-purpose registers:** they hold $T_1$'s live values. ✔
+@@ final | Final answer
+**Options B, C and D.**
+@@ option A | incorrect
+Threads of the same process use the same page tables, so the page table base register stays the same and need not be saved (it is saved on a switch between processes).
+@@ option B | correct
+Each thread has its own stack, so its stack pointer must be saved and restored.
+@@ option C | correct
+The program counter tells where the thread continues when it is scheduled again.
+@@ option D | correct
+The general-purpose registers contain the thread's current computation state and must be saved.
+@@ mistakes | Common mistakes
+- Mixing up thread switches with process switches, which do require a change of page table.
+@@ takeaways | GATE takeaway
+Thread switch: PC, SP, registers. Process switch: additionally the address space (page table, TLB).
+
+=== 2023 | CS | 1 | CS | 23
+status: verified
+derived: C,D
+@@ concept | Concept: user-to-kernel transitions
+A CPU enters kernel mode through a **trap**: a system call (software trap), an exception (such as a page fault), or an interrupt. An ordinary function call or a library routine that does not need the kernel stays in user mode.
+@@ understanding | Understanding the question
+Which options guarantee a switch from user mode to kernel mode?
+@@ solution | Step-by-step solution
+1. **Function call:** a normal call/return in user code; no mode change. ✘
+2. **`malloc` call:** the allocator usually satisfies requests from memory it already owns; only sometimes does it call `brk`/`mmap`. Not guaranteed. ✘
+3. **Page fault:** a hardware exception that is always handled by the kernel's fault handler. ✔
+4. **System call:** executing the trap instruction enters kernel mode by definition. ✔
+@@ final | Final answer
+**Options C and D.**
+@@ option A | incorrect
+A plain function call is executed entirely in user mode and involves no trap.
+@@ option B | incorrect
+`malloc` may be served from the process's existing heap without any system call, so it does not guarantee a mode change.
+@@ option C | correct
+A page fault raises a hardware exception, which switches the CPU to kernel mode to run the fault handler.
+@@ option D | correct
+A system call executes a trap instruction that switches to kernel mode.
+@@ mistakes | Common mistakes
+- Assuming that anything involving memory allocation always enters the kernel.
+@@ takeaways | GATE takeaway
+Guaranteed mode switches: system calls, exceptions (page fault), and interrupts.
+
+=== 2023 | CS | 1 | CS | 24
+status: verified
+derived: A,C,D
+@@ concept | Concept: closure under intersection
+| Class | Closed under $\cap$? | Reason |
+|---|---|---|
+| Regular | yes | product automaton |
+| Context-free | **no** | $\{a^nb^nc^m\} \cap \{a^mb^nc^n\} = \{a^nb^nc^n\}$ |
+| Recursive | yes | run both deciders, accept if both accept |
+| Recursively enumerable | yes | run both recognisers (one after the other or in parallel), accept if both accept |
+@@ understanding | Understanding the question
+Select all correct statements about intersections.
+@@ solution | Step-by-step solution
+1. **(A)** Regular: build the product DFA with accepting states (accepting, accepting). True.
+2. **(B)** Context-free: false, by the counter-example in the table (both languages are CFLs; their intersection is not).
+3. **(C)** Recursive: both deciders halt; accept iff both accept. True.
+4. **(D)** RE: if both machines halt and accept on $w$ then so does the combined machine (run them one after the other); it never halts if one of them runs forever on a string not in the language. True.
+@@ final | Final answer
+**Options A, C and D.**
+@@ option A | correct
+The product construction on two DFAs recognises the intersection of two regular languages.
+@@ option B | incorrect
+CFLs are not closed under intersection: $\{a^nb^nc^m\} \cap \{a^mb^nc^n\} = \{a^nb^nc^n\}$ is not context-free.
+@@ option C | correct
+Run the two deciders on $w$ and accept iff both accept; the combined machine always halts.
+@@ option D | correct
+Run the two recognisers on $w$ and accept iff both accept; this gives a recogniser for the intersection.
+@@ mistakes | Common mistakes
+- Extending "CFLs are closed under union" to intersection.
+@@ takeaways | GATE takeaway
+Regular, recursive, RE: closed under $\cap$ and $\cup$. CFL: closed under $\cup$ but not $\cap$.
+
+=== 2023 | CS | 1 | CS | 25
+status: verified
+derived: A,C
+@@ concept | Concept: the OSPF routing protocol
+OSPF is a **link-state**, **intra-domain** (interior gateway) protocol. Each router floods link-state advertisements, builds the full topology and runs **Dijkstra's** algorithm. It supports **areas**, hence hierarchical routing. Distance-vector protocols (RIP) use Bellman-Ford; inter-domain routing uses BGP.
+@@ understanding | Understanding the question
+Which statements about OSPF are **incorrect**?
+@@ solution | Step-by-step solution
+1. **(A)** "OSPF implements Bellman-Ford": incorrect; that is RIP. OSPF uses Dijkstra.
+2. **(B)** "OSPF uses Dijkstra for least-cost paths": correct, so it is not among the incorrect ones.
+3. **(C)** "OSPF is an inter-domain protocol": incorrect; it is intra-domain (BGP is inter-domain).
+4. **(D)** "OSPF implements hierarchical routing": correct, via areas and the backbone area.
+@@ final | Final answer
+**Options A and C** (the incorrect statements).
+@@ option A | correct
+This statement is incorrect: OSPF runs Dijkstra's algorithm on a link-state database; Bellman-Ford belongs to distance-vector protocols such as RIP.
+@@ option B | incorrect
+This statement is true (so it is not one of the incorrect ones): OSPF computes least-cost paths with Dijkstra's algorithm.
+@@ option C | correct
+This statement is incorrect: OSPF is used inside an autonomous system; between autonomous systems BGP is used.
+@@ option D | incorrect
+This statement is true: OSPF divides an AS into areas connected through a backbone area, giving hierarchical routing.
+@@ mistakes | Common mistakes
+- Reading the question as "which are correct".
+@@ takeaways | GATE takeaway
+OSPF = link state + Dijkstra + areas + intra-domain; RIP = distance vector + Bellman-Ford; BGP = inter-domain.
+
+=== 2023 | CS | 1 | CS | 26
+status: verified
+derived: B,C
+@@ concept | Concept: strength of quantified statements
+$\forall x\,(P(x) \Rightarrow \exists y\,Q(x,y))$ says that **for every** $x$ with $P(x)$ some partner $y$ exists (possibly different for different $x$). A statement implies it if every model of the statement is a model of the conjecture; a single counter-model shows non-implication.
+@@ understanding | Understanding the question
+Which options imply the conjecture $\forall x\,(P(x) \Rightarrow \exists y\,Q(x,y))$ over the integers?
+@@ solution | Step-by-step solution
+1. **(A)** $\exists x\,(P(x) \wedge \forall y\,Q(x,y))$: only one $x$ is handled. Counter-model: domain $\{1,2\}$, $P$ true for both, $Q(1,y)$ true for all $y$, $Q(2,y)$ false for all $y$. (A) holds, the conjecture fails at $x = 2$. ✘
+2. **(B)** $\forall x\forall y\,Q(x,y)$: then for every $x$, $\exists y\,Q(x,y)$ holds (the domain is non-empty), so the implication is true for each $x$. ✔
+3. **(C)** $\exists y\,\forall x\,(P(x) \Rightarrow Q(x,y))$: take that $y_0$. For any $x$ with $P(x)$, $Q(x, y_0)$ holds, so $\exists y\,Q(x,y)$. ✔
+4. **(D)** $\exists x\,(P(x) \wedge \exists y\,Q(x,y))$: again only one $x$; the same counter-model works. ✘
+@@ final | Final answer
+**Options B and C.**
+@@ option A | incorrect
+It only gives the property for one $x$. In the counter-model on $\{1,2\}$ it is true while the conjecture fails for $x = 2$.
+@@ option B | correct
+If $Q(x,y)$ holds for all pairs, every $x$ trivially has a partner $y$.
+@@ option C | correct
+One fixed $y_0$ that works for every $x$ with $P(x)$ gives, for each such $x$, the required partner.
+@@ option D | incorrect
+It asserts the existence of a single $x$ with $P(x)$ and a partner, which says nothing about the other $x$ with $P(x)$.
+@@ mistakes | Common mistakes
+- Mixing "$\exists x$ ... " with "$\forall x$ ...": existence of one good $x$ never implies a statement about all $x$.
+@@ takeaways | GATE takeaway
+To refute an implication between quantified sentences, build a tiny counter-model; $\exists y\forall x$ is stronger than $\forall x\exists y$.
+
+=== 2023 | CS | 1 | CS | 27
+status: verified
+derived: C,D
+@@ concept | Concept: starvation in CPU scheduling
+**Starvation** (indefinite postponement): a ready process never gets the CPU although the system keeps working. It arises when the selection rule permanently prefers other processes.
+- **Priority** scheduling: low-priority processes may wait for ever if higher-priority ones keep arriving.
+- **SJF / SRTF:** long jobs may wait for ever while shorter jobs keep arriving.
+- **FIFO** and **round robin** serve processes in arrival order or in turns: every ready process gets the CPU after a finite wait (assuming that processes terminate or yield).
+@@ understanding | Understanding the question
+Which algorithms can potentially cause starvation?
+@@ solution | Step-by-step solution
+1. **FIFO:** the position in the queue only moves forward, so any process eventually reaches the front. No starvation by the scheduling rule. (The dataset notes that the examiners also accepted an answer including FIFO, arguing that a never-ending running process would block others; the key stored here is C, D.)
+2. **Round robin:** each ready process gets a quantum in every cycle. No starvation.
+3. **Priority:** possible starvation of low-priority processes. ✔
+4. **SJF:** possible starvation of long jobs. ✔
+@@ final | Final answer
+**Options C and D.**
+@@ option A | incorrect
+FIFO serves processes strictly in arrival order, so each ready process eventually reaches the front of the queue.
+@@ option B | incorrect
+Round robin gives every ready process a time slice in turn, so no process waits indefinitely.
+@@ option C | correct
+A continuous stream of higher-priority processes can postpone a low-priority process for ever.
+@@ option D | correct
+If shorter jobs keep arriving, a long job may never be selected by shortest job first.
+@@ mistakes | Common mistakes
+- Confusing starvation with deadlock. Starvation is caused by the scheduling policy and the arrival pattern, not by resource cycles.
+@@ takeaways | GATE takeaway
+Starvation risk: priority scheduling and SJF/SRTF; remedy: aging.
+
+=== 2023 | CS | 1 | CS | 28
+status: verified
+derived: B,D
+@@ concept | Concept: local extrema by the second-derivative test
+Critical points satisfy $f'(x) = 0$. At a critical point $c$: $f''(c) < 0$ gives a **local maximum**, $f''(c) > 0$ a **local minimum**.
+@@ understanding | Understanding the question
+$f(x) = x^3 + 15x^2 - 33x - 36$. Which statements about local extrema are true?
+@@ solution | Step-by-step solution
+1. $f'(x) = 3x^2 + 30x - 33 = 3(x^2 + 10x - 11) = 3(x + 11)(x - 1)$, so the critical points are $x = -11$ and $x = 1$.
+2. $f''(x) = 6x + 30$.
+3. $f''(-11) = -36 < 0$: local **maximum** at $x = -11$.
+4. $f''(1) = 36 > 0$: local **minimum** at $x = 1$.
+5. So $f$ has both a local maximum and a local minimum: (B) and (D) are true; (A) and (C) are false.
+@@ final | Final answer
+**Options B and D.**
+@@ option A | incorrect
+$f$ does have a local maximum, at $x = -11$ where $f' = 0$ and $f'' < 0$.
+@@ option B | correct
+$f''(-11) = -36 < 0$ gives a local maximum at $x = -11$.
+@@ option C | incorrect
+$f$ does have a local minimum, at $x = 1$ where $f' = 0$ and $f'' > 0$.
+@@ option D | correct
+$f''(1) = 36 > 0$ gives a local minimum at $x = 1$.
+@@ mistakes | Common mistakes
+- Thinking every cubic has no local extrema; a cubic has them when $f'$ has two real roots.
+@@ takeaways | GATE takeaway
+A cubic has a local max and a local min iff its derivative has two distinct real roots (discriminant positive).
+
+=== 2023 | CS | 1 | CS | 29
+status: verified
+derived: A,C
+@@ concept | Concept: asymptotic notations through limits
+For positive $f, g$, let $L = \lim_{n\to\infty} f(n)/g(n)$:
+- $L = 0 \Rightarrow f \in o(g)$ and $f \in O(g)$,
+- $0 < L < \infty \Rightarrow f \in \Theta(g)$,
+- $L = \infty \Rightarrow f \in \omega(g)$ and $f \in \Omega(g)$.
+@@ understanding | Understanding the question
+We compare $f(n) = n$ and $g(n) = n^2$ under the four asymptotic notations $O$, $\Omega$, $o$ and $\Theta$.
+@@ solution | Step-by-step solution
+1. $\dfrac{f(n)}{g(n)} = \dfrac{n}{n^2} = \dfrac1n \to 0$.
+2. So $f \in o(g)$ (C) and hence $f \in O(g)$ (A).
+3. $f \notin \Omega(g)$ (B) and $f \notin \Theta(g)$ (D), since $n \ge c\,n^2$ fails for large $n$.
+@@ final | Final answer
+**Options A and C.**
+@@ option A | correct
+$n \le 1\cdot n^2$ for all $n \ge 1$, so $f \in O(g)$.
+@@ option B | incorrect
+$n \ge c n^2$ would need $n \le 1/c$ for all large $n$; it fails, so $f \notin \Omega(g)$.
+@@ option C | correct
+The ratio $1/n$ tends to 0, which is the definition of little-o.
+@@ option D | incorrect
+$\Theta$ needs both $O$ and $\Omega$; $\Omega$ fails, so $f \notin \Theta(g)$.
+@@ mistakes | Common mistakes
+- Forgetting that $o(g) \subset O(g)$: strictly smaller growth implies the big-O statement as well.
+@@ takeaways | GATE takeaway
+Limit 0: both $o$ and $O$. Limit finite positive: $\Theta$. Limit infinity: $\omega$ and $\Omega$.

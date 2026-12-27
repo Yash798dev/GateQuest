@@ -1,0 +1,228 @@
+# GATE 2022, paper CS (session 1) - Computer Science Q56-65.
+
+=== 2022 | CS | 1 | CS | 56
+status: review
+derived: 2
+note: The instances of the tables Student, Dept, Course and Register are given in the original paper and are not in the dataset, so the count could not be recomputed. The key (2) is followed; the explanation shows how the query is evaluated (relational division by NOT EXISTS / EXCEPT).
+@@ concept | Concept: "for all" queries with NOT EXISTS and EXCEPT
+The pattern
+```
+SELECT * FROM Student S
+WHERE NOT EXISTS (
+    (SELECT cNo FROM Course WHERE dNo = 'D01')
+    EXCEPT
+    (SELECT cNo FROM Register WHERE sNo = S.sNo))
+```
+returns the students for whom the set "courses of D01 that the student has **not** registered" is **empty**, i.e. students registered for **every** course offered by department D01. It is relational division in SQL.
+@@ understanding | Understanding the question
+Count the rows returned for the given instance (the instance is in the original paper).
+@@ solution | Step-by-step solution
+1. Compute $C_{D01} = \{c \mid (c, \cdot, D01) \in Course\}$. According to the key this set is $\{C11, C12\}$.
+2. For each student $s$ compute $R_s = \{c \mid (s, c) \in Register\}$.
+3. The inner query returns $C_{D01} - R_s$. `NOT EXISTS` keeps $s$ iff this difference is empty, i.e. iff $C_{D01} \subseteq R_s$.
+4. Per the key, students S01 and S04 are registered for both C11 and C12, while S02, S03 and S05 miss at least one of them. So **2** rows are returned.
+@@ final | Final answer
+**2** (as per the official key).
+@@ mistakes | Common mistakes
+- Reading `NOT EXISTS (... EXCEPT ...)` as "students with no courses": it means "no D01 course is missing".
+@@ takeaways | GATE takeaway
+`NOT EXISTS (A EXCEPT B)` $\Leftrightarrow$ $A \subseteq B$: the SQL form of relational division.
+
+=== 2022 | CS | 1 | CS | 57
+status: verified
+derived: 0.5
+@@ concept | Concept: count-to-infinity in distance vector routing
+In distance vector routing each router periodically sends its table to its neighbours and replaces its own entry by (neighbour's advertised distance + link cost). Without split horizon, a router may advertise to a neighbour a route that goes through that very neighbour; after a failure this can make two routers keep increasing each other's distance (the **count-to-infinity** problem).
+@@ understanding | Understanding the question
+Routers P, Q, R in a line (unit costs). The link Q-R fails after convergence. P and Q send updates at random times at the same average rate. What is the probability that a routing loop between P and Q forms?
+@@ solution | Step-by-step solution
+1. Before the failure: $d_Q(R) = 1$ and $d_P(R) = 2$ (via Q).
+2. After the failure Q knows that R is unreachable (distance $\infty$), while P still believes $d_P(R) = 2$.
+3. **The race:** whichever update is sent first decides what happens.
+   - If **Q's update reaches P first**, P learns that Q has no route to R and sets its own distance to infinity: no loop.
+   - If **P's update reaches Q first**, Q sees "R at distance 2 via P" and adopts $d_Q(R) = 3$ with next hop P. Now Q routes to R via P and P routes to R via Q: a loop, and the distances keep rising (count to infinity).
+4. P and Q send at random times at the same average rate, so each is equally likely to be first. Probability of a loop $=\dfrac12 = 0.5$.
+@@ final | Final answer
+**0.5**
+@@ mistakes | Common mistakes
+- Assuming that a loop always forms. It needs P's stale update to arrive before Q's correcting update.
+@@ takeaways | GATE takeaway
+Count-to-infinity arises when a stale route is advertised back before the failure information propagates; split horizon and poison reverse prevent it.
+
+=== 2022 | CS | 1 | CS | 58
+status: verified
+derived: 24
+@@ concept | Concept: directed spanning trees (arborescences)
+A directed spanning tree rooted at $r$ is obtained by choosing, for every vertex other than $r$, exactly one **incoming edge** such that no cycle arises. Then every vertex is reachable from $r$.
+@@ understanding | Understanding the question
+$V = \{1,\dots,5\}$, edge $i \to j$ exists iff $j \le i$ (that is, $A[i][j] = 1$ for $1 \le j \le i \le 5$). Count the directed spanning trees rooted at vertex 5.
+@@ solution | Step-by-step solution
+1. Ignore the self-loops ($j = i$). Edges go from a larger to a smaller vertex, so the graph is acyclic and any choice of incoming edges is cycle-free.
+2. Vertex 5 is the root: it needs no incoming edge.
+3. Vertex $j < 5$ can take its parent from $\{j+1, \dots, 5\}$:
+
+| Vertex | Possible parents | Choices |
+|---|---|---|
+| 4 | 5 | 1 |
+| 3 | 4, 5 | 2 |
+| 2 | 3, 4, 5 | 3 |
+| 1 | 2, 3, 4, 5 | 4 |
+
+4. Each choice of parents gives a distinct spanning tree rooted at 5 (all vertices are reachable by following parents back to 5). Total $1\times 2\times 3\times 4 = 24$.
+@@ final | Final answer
+**24**
+@@ mistakes | Common mistakes
+- Counting undirected spanning trees of the complete graph ($5^3 = 125$).
+@@ takeaways | GATE takeaway
+In a DAG with a unique source, the number of arborescences is the product of the in-degrees of the other vertices.
+
+=== 2022 | CS | 1 | CS | 59
+status: verified
+derived: 7.08
+@@ concept | Concept: time to receive a packet
+Time until the last bit arrives $=T_t + T_p$, with $T_t = \dfrac{\text{packet size}}{\text{bandwidth}}$ (time to push all bits on the link) and $T_p = \dfrac{\text{distance}}{\text{signal speed}}$.
+@@ understanding | Understanding the question
+100 Mbps link from an earth station to a satellite at altitude $2100$ km; speed $3 \times 10^8$ m/s; packet of 1000 bytes. Time for the receiver to receive the whole packet (ms, two decimals)?
+@@ solution | Step-by-step solution
+1. $T_t = \dfrac{1000 \times 8}{100\times 10^6} = 8\times 10^{-5}\ \text{s} = 0.08$ ms.
+2. $T_p = \dfrac{2100\times 10^3}{3\times 10^8} = 7\times 10^{-3}\ \text{s} = 7$ ms.
+3. Total $= 0.08 + 7 = 7.08$ ms.
+@@ final | Final answer
+**7.08**
+@@ mistakes | Common mistakes
+- Using the round-trip distance, or forgetting to convert km to metres.
+@@ takeaways | GATE takeaway
+Delivery time of one packet = transmission delay + propagation delay.
+
+=== 2022 | CS | 1 | CS | 60
+status: verified
+derived: 33
+@@ concept | Concept: TCP sequence number space and wrap-around
+TCP numbers every **byte**. To keep old duplicate segments from being confused with new ones, the sequence-number space must not wrap around within the **maximum segment lifetime (MSL)**: $2^n$ must exceed the number of bytes that can be sent in one MSL.
+@@ understanding | Understanding the question
+1 Gbps link, MSL $=60$ s. Find the minimum number of sequence-number bits.
+@@ solution | Step-by-step solution
+1. Bytes per second: $\dfrac{10^9}{8} = 1.25\times 10^8$.
+2. Bytes in 60 s: $60 \times 1.25\times 10^8 = 7.5\times 10^9$.
+3. $2^{32} = 4.29\times 10^9 < 7.5\times 10^9 < 2^{33} = 8.59\times 10^9$.
+4. Hence at least **33 bits** are needed (a 32-bit field would wrap within the MSL).
+@@ final | Final answer
+**33**
+@@ mistakes | Common mistakes
+- Using bits instead of bytes (the sequence number counts bytes), which would give 36 bits.
+@@ takeaways | GATE takeaway
+$n \ge \lceil\log_2(\text{rate in bytes/s} \times \text{MSL})\rceil$.
+
+=== 2022 | CS | 1 | CS | 61
+status: verified
+derived: 1.43
+@@ concept | Concept: speed-up from CPI
+With the same clock rate and instruction count, $\text{speed-up} = \dfrac{\text{CPI}_{old}}{\text{CPI}_{new}}$. Each stall cycle adds to the CPI in proportion to its frequency.
+@@ understanding | Understanding the question
+Base CPI is 1. 30% of the instructions are branches with a 2-cycle stall. Processor X2 has a branch predictor with 80% accuracy that removes the stall of correctly predicted branches; wrong predictions still cost 2 cycles.
+@@ solution | Step-by-step solution
+1. $\text{CPI}_{X1} = 1 + 0.30\times 2 = 1.6$.
+2. In X2 only mispredicted branches stall: fraction $0.30 \times (1 - 0.8) = 0.06$ of all instructions, each costing 2 cycles. $\text{CPI}_{X2} = 1 + 0.06\times 2 = 1.12$.
+3. Speed-up $=\dfrac{1.6}{1.12} = 1.4286 \approx 1.43$.
+@@ final | Final answer
+**1.43**
+@@ mistakes | Common mistakes
+- Applying the 80% accuracy to all instructions rather than only to the branches.
+@@ takeaways | GATE takeaway
+CPI $= 1 + \sum(\text{frequency}\times \text{stall cycles})$; speed-up is the ratio of CPIs at equal clock.
+
+=== 2022 | CS | 1 | CS | 62
+status: verified
+derived: 0
+@@ concept | Concept: reversing with two queues
+A queue supports `Enqueue` at the tail and `Dequeue` from the head. A second queue can be used to **rotate** its own contents: dequeue the head and enqueue it again into the *same* queue.
+@@ understanding | Understanding the question
+$Q_1 = (1, 2, 3, 4)$ from head to tail and $Q_2$ empty. Using only Enqueue and Dequeue on the two queues, with no extra storage, move all elements to $Q_2$ in reverse order $(4,3,2,1)$. What is the minimum number of Enqueue operations **on $Q_1$**?
+@@ solution | Step-by-step solution
+1. Nothing has to be put into $Q_1$: its elements only leave it (Dequeue). So Enqueue operations on $Q_1$ are not needed at all.
+2. Construction using only $Q_2$ for rotations (to show that it is possible):
+   - Dequeue 1 from $Q_1$, enqueue into $Q_2$: $Q_2 = (1)$.
+   - Dequeue 2, enqueue into $Q_2$: $(1,2)$; rotate once (dequeue 1, enqueue 1 into $Q_2$): $(2, 1)$.
+   - Dequeue 3, enqueue into $Q_2$: $(2,1,3)$; rotate twice: $(3, 2, 1)$.
+   - Dequeue 4, enqueue: $(3,2,1,4)$; rotate three times: $(4,3,2,1)$.
+3. All the Enqueue operations in this procedure are on $Q_2$; $Q_1$ is never enqueued.
+@@ final | Final answer
+**0**
+@@ mistakes | Common mistakes
+- Counting the Enqueue operations on $Q_2$ as well, which gives $4 + (0 + 1 + 2 + 3) = 10$.
+@@ takeaways | GATE takeaway
+Read the question for *which* queue the operations are counted on. Rotation inside the target queue reverses its content.
+
+=== 2022 | CS | 1 | CS | 63
+status: verified
+derived: 153
+@@ concept | Concept: cost of inserting a block into contiguous versus linked files
+- **Contiguous allocation:** a file occupies consecutive blocks. To insert in the middle, all later blocks must be moved one place (read and write each).
+- **Linked allocation:** each block stores a pointer to the next. To insert, the block before the insertion point must be found (by following pointers from the head) and its pointer updated.
+@@ understanding | Understanding the question
+File of 100 blocks; insert a new block between blocks 50 and 51; there are free blocks at the end; the file control blocks are in memory; the new block's data is in memory. $n_A$ for contiguous (A), $n_B$ for linked (B). Find $n_A + n_B$.
+@@ solution | Step-by-step solution
+1. **A (contiguous).** Blocks 51 to 100 (50 blocks) must be shifted: 50 reads + 50 writes $=100$. Then write the new block: 1. $n_A = 101$.
+2. **B (linked).** Follow the chain from the first block to reach block 50: read blocks $1, \dots, 50$: 50 reads. Write the new block with a pointer to block 51: 1 write. Update block 50 to point to the new block: 1 write. $n_B = 52$.
+3. $n_A + n_B = 101 + 52 = 153$.
+@@ final | Final answer
+**153**
+@@ mistakes | Common mistakes
+- Counting a read for block 51 in the linked case: its address is already stored in block 50, no read is needed.
+@@ takeaways | GATE takeaway
+Insertion in the middle: contiguous = shift the tail; linked = traverse the head plus two writes.
+
+=== 2022 | CS | 1 | CS | 64
+status: verified
+derived: 0.6
+@@ concept | Concept: LRU page replacement
+On a page fault with all frames full, evict the page that was used **least recently**. Maintain the list ordered from least to most recently used.
+@@ understanding | Understanding the question
+4 frames, LRU, reference string $7, 2, 7, 3, 2, 5, 3, 4, 6, 7, 7, 1, 5, 6, 1$ (15 references). Find the page-fault rate.
+@@ solution | Step-by-step solution
+
+| # | Ref | Frames after (LRU $\to$ MRU) | Result |
+|---|---|---|---|
+| 1 | 7 | 7 | fault |
+| 2 | 2 | 7 2 | fault |
+| 3 | 7 | 2 7 | hit |
+| 4 | 3 | 2 7 3 | fault |
+| 5 | 2 | 7 3 2 | hit |
+| 6 | 5 | 7 3 2 5 | fault |
+| 7 | 3 | 7 2 5 3 | hit |
+| 8 | 4 | 2 5 3 4 | fault (evict 7) |
+| 9 | 6 | 5 3 4 6 | fault (evict 2) |
+| 10 | 7 | 3 4 6 7 | fault (evict 5) |
+| 11 | 7 | 3 4 6 7 | hit |
+| 12 | 1 | 4 6 7 1 | fault (evict 3) |
+| 13 | 5 | 6 7 1 5 | fault (evict 4) |
+| 14 | 6 | 7 1 5 6 | hit |
+| 15 | 1 | 7 5 6 1 | hit |
+
+Faults: references 1, 2, 4, 6, 8, 9, 10, 12, 13 $=9$. Rate $=\dfrac{9}{15} = 0.6$.
+@@ final | Final answer
+**0.6**
+@@ mistakes | Common mistakes
+- Not updating recency on a hit (that would turn LRU into FIFO).
+@@ takeaways | GATE takeaway
+Keep the frames in recency order; a hit moves the page to the most-recent end.
+
+=== 2022 | CS | 1 | CS | 65
+status: verified
+derived: 80
+@@ concept | Concept: precedence and associativity encoded in a grammar
+In $S \to S\,\#\,T \mid T$ and $T \to T\,\%\,R \mid R$, the operator whose production is **deeper** in the grammar binds tighter: `%` (in $T$) has higher precedence than `#` (in $S$). Both productions are **left recursive**, so both operators are **left associative**.
+@@ understanding | Understanding the question
+`#` multiplies and `%` divides ($T.val = T_1.val \div R.val$, $S.val = S_1.val \times T.val$). Evaluate the expression `20#10%5#8%2%2`.
+@@ solution | Step-by-step solution
+1. `%` binds tighter, so group the `%` chains first: $10\%5$ and $8\%2\%2$.
+2. $10 \% 5 = 10 \div 5 = 2$.
+3. $8\%2\%2$ is left associative: $(8 \div 2)\div 2 = 4 \div 2 = 2$.
+4. Now the expression is $20 \,\#\, 2 \,\#\, 2$, left associative: $(20 \times 2)\times 2 = 80$.
+@@ final | Final answer
+**80**
+@@ mistakes | Common mistakes
+- Treating `%` as right associative: $8 \div (2 \div 2) = 8$ gives a different answer.
+- Evaluating strictly left to right ignoring precedence.
+@@ takeaways | GATE takeaway
+Read precedence from the grammar: deeper non-terminal = higher precedence; left recursion = left associativity.

@@ -1,0 +1,320 @@
+# GATE 2021, paper CS-1 (session 5) - Computer Science Q44-55.
+
+=== 2021 | CS-1 | 5 | CS-1 | 44
+status: verified
+derived: A,B,C
+@@ concept | Concept: TCP behaviour when the server host crashes and reboots
+TCP keeps connection state (sequence numbers, window) only in the memory of the two end hosts. If a host reboots, that state is **lost**. The surviving side learns about it only when it sends data (it then gets a reset) or if a keepalive probe is used.
+@@ understanding | Understanding the question
+A server application listens on port $P$ of host $S$; a client is connected. $S$ crashes and reboots; the client does not use TCP keepalive. Which behaviours are **possible**?
+@@ solution | Step-by-step solution
+1. **(A) A client that is waiting to receive may wait forever.** A client that only waits for data sends nothing, so it never discovers that the server has rebooted. Without keepalive, no probe is sent. Possible. ✔
+2. **(B) The server application can listen on $P$ after reboot.** The old sockets disappeared with the crash, so the port is free (there is no leftover `TIME_WAIT` state from the old kernel). The restarted application can bind and listen again. Possible. ✔
+3. **(C) A packet sent by the client after the reboot gets a RST.** The rebooted host has no connection matching the segment, so its TCP answers with a **RST** (reset). Possible. ✔
+4. **(D) The client gets a FIN.** A FIN is sent by a host that wants to close an existing connection in an orderly way. A rebooted host has no such connection, so it replies with RST, not FIN. Not possible. ✘
+@@ final | Final answer
+**Options A, B and C.**
+@@ option A | correct
+With no keepalive and no data being sent by the client, nothing reveals the crash, so the client can wait indefinitely.
+@@ option B | correct
+The crash destroyed all socket state on $S$, so the restarted server can listen on port $P$ again.
+@@ option C | correct
+The rebooted TCP has no state for the old connection and replies to a data segment with a RST.
+@@ option D | incorrect
+A FIN belongs to the orderly connection-closing handshake of an existing connection; the rebooted server has no such connection, so it would send RST instead.
+@@ mistakes | Common mistakes
+- Assuming that TCP detects a dead peer automatically. Without keepalive or data transfer, it does not.
+@@ takeaways | GATE takeaway
+Half-open connection: the surviving host learns of the crash only through a RST when it transmits, or through keepalive timeouts.
+
+=== 2021 | CS-1 | 5 | CS-1 | 45
+status: verified
+derived: A,C
+@@ concept | Concept: IPv4 fragmentation
+When a datagram is larger than a link's MTU, a router splits its payload into fragments.
+- Every fragment has its own 20-byte header and the **same identification** value as the original.
+- Each fragment's data length (except the last) must be a **multiple of 8 bytes**, since the offset field counts 8-byte units.
+- Only the **first** fragment contains the transport header. Fragments are reassembled at the destination; routers do not retransmit lost fragments, and IP is unreliable.
+@@ understanding | Understanding the question
+Hosts $P$ and $Q$ via router $R$. MTU $P$-$R$ is 1500, $R$-$Q$ is 820. A TCP segment of 1400 bytes is sent with IP identification $0x1234$, header 20 bytes, DF not set.
+@@ solution | Step-by-step solution
+1. $P$ builds a datagram of $1400 + 20 = 1420$ bytes $\le 1500$: no fragmentation at $P$.
+2. At $R$ the next link has MTU $820$, so each fragment can carry at most $820 - 20 = 800$ bytes of data (800 is a multiple of 8).
+3. The 1400 bytes of payload are split into $800 + 600$:
+
+| Fragment | Data | Datagram size | Offset (8-byte units) | MF |
+|---|---|---|---|---|
+| 1 | 800 | 820 | 0 | 1 |
+| 2 | 600 | 620 | 100 | 0 |
+
+4. **(A)** Two fragments are created and the second datagram is $620$ bytes. True. ✔
+5. **(B)** IP routers do not retransmit lost fragments. $R$ only forwards what it has; if the fragment is lost afterwards, $R$ has no retransmission mechanism. (Even if a datagram were resent, it would be a new datagram from the sender, usually with a new identification.) False. ✘
+6. **(C)** The destination cannot reassemble the datagram if a fragment is missing, so it discards the fragments. The TCP segment is never delivered and is not acknowledged, so TCP at $P$ times out and retransmits the **whole** segment. True. ✔
+7. **(D)** The TCP header (with the port numbers) is in the first 20 bytes of the payload, i.e. inside fragment 1 only. The second fragment holds just data. False. ✘
+@@ final | Final answer
+**Options A and C.**
+@@ option A | correct
+Max fragment data is $800$ B, so the $1400$-B payload splits into $800 + 600$, and the second datagram is $600 + 20 = 620$ bytes.
+@@ option B | incorrect
+Routers do not buffer and resend fragments; recovery is end to end, by TCP at the sender.
+@@ option C | correct
+IP cannot reassemble with a missing fragment; the TCP segment is never acknowledged and the sender retransmits the entire segment.
+@@ option D | incorrect
+The ports are in the TCP header, which sits at the beginning of the data and so only in the first fragment; the second fragment carries only payload bytes.
+@@ mistakes | Common mistakes
+- Using 820 bytes as the data size of the first fragment (forgetting the 20-byte header), or a data size that is not a multiple of 8.
+@@ takeaways | GATE takeaway
+Fragment data size $=\left\lfloor\dfrac{\text{MTU}-\text{header}}{8}\right\rfloor\times 8$; offsets are in 8-byte units; recovery of lost fragments is the sender's (TCP's) job.
+
+=== 2021 | CS-1 | 5 | CS-1 | 46
+status: verified
+derived: A,B,D
+@@ concept | Concept: counting semaphores, lost updates and deadlock
+A semaphore $S$ initialised to 5 lets at most 5 `wait(S)` calls succeed before blocking. `counter++` is **not atomic** (read, add, write), so overlapping increments can be lost. Two waits per thread means a thread holds **two units** at a time.
+@@ understanding | Understanding the question
+Five threads run `wait(S); wait(S); counter++; signal(S); signal(S);` with $S = 5$ and `counter = 0`. Which outcomes are possible?
+@@ solution | Step-by-step solution
+1. **(A) counter = 5.** Run the threads one after another: each increments once. Possible. ✔
+2. **(B) counter = 1.** Let thread $T_1$ pass both waits (holding 2 units, 3 left) and *read* `counter` $= 0$, then stall. Threads $T_2, \dots, T_5$ can each enter (needs 2 units, at most 3 are free: the others run one at a time), increment and leave, so the counter becomes 4. Now $T_1$ resumes and writes $0 + 1 = 1$. Final value 1. Possible. ✔
+3. **(C) counter = 0.** Every thread writes (value it read) + 1 $\ge 1$, and the last write determines the final value, so the final value is at least 1. Impossible. ✘
+4. **(D) deadlock.** Let all five threads execute the first `wait(S)`: $S$ drops $5 \to 0$. Each thread then blocks at its second `wait(S)` and nobody can signal. All five threads are deadlocked. Possible. ✔
+@@ final | Final answer
+**Options A, B and D.**
+@@ option A | correct
+A serial execution of the five threads increments the counter five times.
+@@ option B | correct
+A thread that read 0 before the others finished can overwrite their updates with 1, because the increment is not atomic and several threads can be inside the critical section at the same time.
+@@ option C | incorrect
+Each thread stores its (old value + 1) which is at least 1, so the counter can never end at 0 once any thread has completed.
+@@ option D | correct
+If all five threads finish their first `wait` before any does the second, $S = 0$ and every thread blocks forever on the second `wait`.
+@@ mistakes | Common mistakes
+- Assuming that a semaphore with a value above 1 gives mutual exclusion. Here up to two threads can be inside at once.
+@@ takeaways | GATE takeaway
+Acquiring several units one by one from the same semaphore can deadlock; a counting semaphore does not make `counter++` atomic.
+
+=== 2021 | CS-1 | 5 | CS-1 | 47
+status: verified
+derived: C
+@@ concept | Concept: dynamic hashing with on-demand splitting
+Keys are first hashed with their two least significant bits into a table of 4 buckets. A bucket that receives a second key is replaced by a small binary tree: split on the 3rd least significant bit, and if two keys still collide, on the 4th bit. In the picture each leaf holds one key.
+@@ understanding | Understanding the question
+The final table has: bucket 00 empty; bucket 01 with $9$ (3rd bit 0) and $\{5, 13\}$ (3rd bit 1, split on the 4th bit); bucket 10 with $10, 6$ split on the 3rd bit; bucket 11 with $7$. Which insertion sequence can produce it?
+
+```svg
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 620 335' width='620' height='335'><rect width='620' height='335' fill='#ffffff'/><text x='240' y='18' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>Main table indexed by the two least significant bits</text><rect x='20' y='34' width='60' height='40' fill='#e5e7eb' stroke='#374151'/><text x='50' y='59' text-anchor='middle' font-size='14' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>00</text><rect x='20' y='114' width='60' height='40' fill='#e5e7eb' stroke='#374151'/><text x='50' y='139' text-anchor='middle' font-size='14' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>01</text><rect x='20' y='194' width='60' height='40' fill='#e5e7eb' stroke='#374151'/><text x='50' y='219' text-anchor='middle' font-size='14' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>10</text><rect x='20' y='274' width='60' height='40' fill='#e5e7eb' stroke='#374151'/><text x='50' y='299' text-anchor='middle' font-size='14' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>11</text><line x1='80' y1='134' x2='125' y2='134' stroke='#374151' stroke-width='1.6' /><line x1='125' y1='134' x2='185' y2='104' stroke='#6b7280' stroke-width='1.4' /><line x1='125' y1='134' x2='185' y2='164' stroke='#6b7280' stroke-width='1.4' /><line x1='185' y1='164' x2='255' y2='144' stroke='#6b7280' stroke-width='1.4' /><line x1='185' y1='164' x2='255' y2='184' stroke='#6b7280' stroke-width='1.4' /><line x1='80' y1='214' x2='125' y2='214' stroke='#374151' stroke-width='1.6' /><line x1='125' y1='214' x2='185' y2='196' stroke='#6b7280' stroke-width='1.4' /><line x1='125' y1='214' x2='185' y2='232' stroke='#6b7280' stroke-width='1.4' /><line x1='80' y1='294' x2='125' y2='294' stroke='#374151' stroke-width='1.6' /><text x='125' y='58' text-anchor='start' font-size='12' fill='#6b7280' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>empty</text><circle cx='125' cy='134' r='15' fill='#fef3c7' stroke='#b45309' stroke-width='1.5'/><text x='125' y='138' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>b3</text><circle cx='185' cy='164' r='15' fill='#fef3c7' stroke='#b45309' stroke-width='1.5'/><text x='185' y='168' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>b4</text><circle cx='125' cy='214' r='15' fill='#fef3c7' stroke='#b45309' stroke-width='1.5'/><text x='125' y='218' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>b3</text><rect x='185' y='92' width='40' height='24' rx='4' fill='#bbf7d0' stroke='#15803d'/><text x='205' y='109' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>9</text><rect x='255' y='132' width='40' height='24' rx='4' fill='#bbf7d0' stroke='#15803d'/><text x='275' y='149' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>5</text><rect x='255' y='172' width='40' height='24' rx='4' fill='#bbf7d0' stroke='#15803d'/><text x='275' y='189' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>13</text><rect x='185' y='184' width='40' height='24' rx='4' fill='#bbf7d0' stroke='#15803d'/><text x='205' y='201' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>10</text><rect x='185' y='220' width='40' height='24' rx='4' fill='#bbf7d0' stroke='#15803d'/><text x='205' y='237' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>6</text><rect x='125' y='282' width='40' height='24' rx='4' fill='#bbf7d0' stroke='#15803d'/><text x='145' y='299' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>7</text><text x='150' y='112' text-anchor='middle' font-size='11' fill='#b45309' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>0</text><text x='150' y='160' text-anchor='middle' font-size='11' fill='#b45309' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>1</text><text x='215' y='150' text-anchor='middle' font-size='11' fill='#b45309' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>0</text><text x='240' y='174' text-anchor='middle' font-size='11' fill='#b45309' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>1</text><text x='150' y='196' text-anchor='middle' font-size='11' fill='#b45309' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>0</text><text x='150' y='238' text-anchor='middle' font-size='11' fill='#b45309' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>1</text><text x='340' y='100' text-anchor='start' font-size='12' fill='#374151' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>b3 = split on the 3rd bit from the right</text><text x='340' y='120' text-anchor='start' font-size='12' fill='#374151' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>b4 = split on the 4th bit from the right</text><text x='340' y='160' text-anchor='start' font-size='12' fill='#065f46' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>keys in the table: 5, 6, 7, 9, 10, 13</text><text x='340' y='180' text-anchor='start' font-size='12' fill='#065f46' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>(bucket 00 stays empty)</text></svg>
+```
+@@ solution | Step-by-step solution
+1. Write the 4-bit patterns and the bucket (two LSBs):
+
+| Key | Binary | Bucket (2 LSBs) | 3rd bit | 4th bit |
+|---|---|---|---|---|
+| 5 | 0101 | 01 | 1 | 0 |
+| 6 | 0110 | 10 | 1 | 0 |
+| 7 | 0111 | 11 | 1 | 0 |
+| 9 | 1001 | 01 | 0 | 1 |
+| 10 | 1010 | 10 | 0 | 1 |
+| 13 | 1101 | 01 | 1 | 1 |
+
+2. Every key of the final table is in $\{5, 6, 7, 9, 10, 13\}$ and the table contains exactly these six keys, since each leaf holds one key and any extra key would show up as a leaf.
+3. Since each leaf holds a single key, the shape of the final structure depends only on the **set** of keys, not on their order. So an option is possible iff its set of inserted keys equals $\{5, 6, 7, 9, 10, 13\}$.
+4. Check the options:
+   - **A** $\{5, 9, 4, 13, 10, 7\}$: contains $4$ (0100, bucket 00, which must be empty) and lacks $6$. No.
+   - **B** $\{9, 5, 10, 6, 7, 1\}$: contains $1$ (0001, bucket 01) and lacks $13$. No.
+   - **C** $\{10, 9, 6, 7, 5, 13\}$: exactly the required set. **Yes.**
+   - **D** $\{9, 5, 13, 6, 10, 14\}$: contains $14$ (1110, bucket 10) and lacks $7$. No.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+It inserts $4$, which would make bucket 00 non-empty, and it never inserts $6$, which bucket 10 needs.
+@@ option B | incorrect
+It inserts $1$ (an extra key in bucket 01) and never inserts $13$, which must be a leaf under bucket 01.
+@@ option C | correct
+The six keys $10, 9, 6, 7, 5, 13$ are exactly the keys in the final table; in any order they produce this structure.
+@@ option D | incorrect
+It inserts $14$ (bucket 10 would have a third key) and never inserts $7$, so bucket 11 would be empty.
+@@ mistakes | Common mistakes
+- Taking the least significant bits from the left of the binary number instead of the right.
+@@ takeaways | GATE takeaway
+In a tree-structured hash directory the final shape is determined by the set of keys; just compare the key sets.
+
+=== 2021 | CS-1 | 5 | CS-1 | 48
+status: verified
+derived: 1023
+@@ concept | Concept: Horner's rule
+$\sum_{i=0}^{n-1} Y[i]\,x^{n-1-i}$ is computed by `total = Y[0]; for i = 1..n-1: total = x*total + Y[i]`. Each iteration multiplies the running value by $x$ and adds the next coefficient.
+@@ understanding | Understanding the question
+All ten entries of $Z$ are 1; call `SimpleFunction(Z, 10, 2)`.
+@@ solution | Step-by-step solution
+1. Start: `total = 1`.
+2. Iterations $i = 1..9$: $total \leftarrow 2\cdot total + 1$:
+
+| after $i$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|
+| total | 3 | 7 | 15 | 31 | 63 | 127 | 255 | 511 | 1023 |
+
+3. In closed form: $1 + 2 + 4 + \dots + 2^9 = 2^{10} - 1 = 1023$.
+@@ final | Final answer
+**1023**
+@@ mistakes | Common mistakes
+- Looping 10 times instead of 9 (the loop starts at 1) and getting 2047.
+@@ takeaways | GATE takeaway
+`total = x*total + Y[i]` evaluates a polynomial; with all coefficients 1 and $x = 2$ it gives $2^n - 1$.
+
+=== 2021 | CS-1 | 5 | CS-1 | 49
+status: verified
+derived: 51
+@@ concept | Concept: link utilisation of the sliding window protocol
+Cycle: the sender sends a window of $W$ frames of $T_t$ each, and the first acknowledgement returns after
+$$T_{cycle} = T_t + T_p + T_{ack} + T_p.$$
+Utilisation $=\dfrac{W\,T_t}{T_{cycle}}$ (capped at 1).
+@@ understanding | Understanding the question
+Data frame 2000 bits, ack 10 bits, rate 1 Mbps each way, one-way delay 100 ms. Find the smallest window (rounded to the nearest integer) for 50% utilisation.
+@@ solution | Step-by-step solution
+1. $T_t = \dfrac{2000}{10^6} = 2$ ms; $T_{ack} = \dfrac{10}{10^6} = 0.01$ ms; $T_p = 100$ ms.
+2. $T_{cycle} = 2 + 100 + 0.01 + 100 = 202.01$ ms.
+3. Require $\dfrac{2W}{202.01} \ge 0.5 \Rightarrow W \ge 50.5025$.
+4. The window must be a whole number of frames: $W = 51$ (with $W = 50$ the utilisation is $100/202.01 = 49.5\% < 50\%$).
+5. The accepted range $50$ to $52$ allows for the small variants of the formula (ignoring the ack time gives $50.5$).
+@@ final | Final answer
+**51**
+@@ mistakes | Common mistakes
+- Using $T_{cycle} = T_t + T_p$ (one way only) and getting about 26.
+@@ takeaways | GATE takeaway
+$U = W\,T_t/(T_t + 2T_p + T_{ack})$; solve for $W$ and round up for the minimum whole window.
+
+=== 2021 | CS-1 | 5 | CS-1 | 50
+status: verified
+derived: 6
+@@ concept | Concept: DAG representation of basic blocks
+Each distinct value gets one node. Leaves are the variables and constants; an interior node represents an operation on the nodes of its operands. **Common subexpressions share a node**: if an operation with the same operator and the same operand nodes already exists, it is reused and the new variable is simply attached to it.
+@@ understanding | Understanding the question
+Code: `a = b + c; e = a + 1; d = b + c; f = d + 1; g = e + f;` Count the nodes of the DAG.
+@@ solution | Step-by-step solution
+1. Leaves: `b`, `c`, `1`. (3 nodes)
+2. `a = b + c`: new node $n_1 = (b + c)$, labelled $a$. (1)
+3. `e = a + 1`: new node $n_2 = (n_1 + 1)$, labelled $e$. (1)
+4. `d = b + c`: the same operator on the same operands as $n_1$, so reuse $n_1$ and attach the label $d$. (0 new)
+5. `f = d + 1`: $d$ is $n_1$, so this is $(n_1 + 1) = n_2$; reuse it and attach the label $f$. (0 new)
+6. `g = e + f`: both operands are $n_2$, so create $n_3 = (n_2 + n_2)$, labelled $g$. (1)
+7. Total: $3 + 1 + 1 + 1 = 6$ nodes.
+
+```svg
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 245' width='500' height='245'><rect width='500' height='245' fill='#ffffff'/><defs><marker id='ahc' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#374151'/></marker></defs><circle cx='100' cy='190' r='15' fill='#e5e7eb' stroke='#374151' stroke-width='1.5'/><text x='100' y='194' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>b</text><circle cx='220' cy='190' r='15' fill='#e5e7eb' stroke='#374151' stroke-width='1.5'/><text x='220' y='194' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>c</text><circle cx='340' cy='190' r='15' fill='#e5e7eb' stroke='#374151' stroke-width='1.5'/><text x='340' y='194' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>1</text><circle cx='160' cy='120' r='15' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='160' y='124' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>+</text><text x='160' y='98' text-anchor='middle' font-size='12' fill='#1d4ed8' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>a, d</text><circle cx='250' cy='60' r='15' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='250' y='64' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>+</text><text x='250' y='38' text-anchor='middle' font-size='12' fill='#1d4ed8' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>e, f</text><line x1='100' y1='175' x2='150' y2='133' stroke='#374151' stroke-width='1.6' /><line x1='220' y1='175' x2='170' y2='133' stroke='#374151' stroke-width='1.6' /><line x1='165' y1='106' x2='242' y2='73' stroke='#374151' stroke-width='1.6' /><line x1='340' y1='175' x2='262' y2='72' stroke='#374151' stroke-width='1.6' /><circle cx='400' cy='60' r='15' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='400' y='64' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>+</text><text x='400' y='38' text-anchor='middle' font-size='12' fill='#1d4ed8' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>g</text><path d='M263,56 C320,44 350,44 389,54' fill='none' stroke='#374151' stroke-width='1.6'/><path d='M263,66 C320,86 350,84 390,68' fill='none' stroke='#374151' stroke-width='1.6'/><text x='250' y='232' text-anchor='middle' font-size='12' fill='#065f46' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>6 nodes: b, c, 1 and three + nodes; b + c is built once and e + f share a node</text></svg>
+```
+@@ final | Final answer
+**6**
+@@ mistakes | Common mistakes
+- Creating a new node for `d = b + c` (missing the common subexpression), which gives 8 nodes instead of 6.
+@@ takeaways | GATE takeaway
+In a DAG, check before creating a node: same operator and same operand nodes means reuse (value numbering).
+
+=== 2021 | CS-1 | 5 | CS-1 | 51
+status: verified
+derived: 50
+@@ concept | Concept: counting strings accepted by a PDA
+First identify the language, then count strings of the required length. Read the transitions: which input is consumed, what is pushed and popped, and which transitions are $\varepsilon$-moves.
+@@ understanding | Understanding the question
+PDA over $\{a, b\}$ with stack alphabet $\{\#, A\}$: $q_0 \to q_1$ pushes $\#$; $q_1$ pushes $A$ on each $a$ and moves on $\varepsilon$ to $q_2$; $q_2$ pops $A$ on each $b$; $q_2 \to q_3$ on $(\varepsilon, A \to A)$, where $q_3$ is accepting. How many accepted strings have length 100?
+
+```svg
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 205' width='520' height='205'><rect width='520' height='205' fill='#ffffff'/><defs><marker id='ahc' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#374151'/></marker></defs><circle cx='60' cy='80' r='24' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.6'/><text x='60' y='85' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>q0</text><circle cx='190' cy='80' r='24' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.6'/><text x='190' y='85' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>q1</text><circle cx='320' cy='80' r='24' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.6'/><text x='320' y='85' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>q2</text><circle cx='450' cy='80' r='24' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.6'/><text x='450' y='85' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>q3</text><circle cx='450' cy='80' r='19' fill='none' stroke='#1d4ed8' stroke-width='1.6'/><line x1='10' y1='80' x2='36' y2='80' stroke='#374151' stroke-width='1.6' marker-end='url(#ahc)'/><line x1='84' y1='80' x2='164' y2='80' stroke='#374151' stroke-width='1.6' marker-end='url(#ahc)'/><text x='124' y='66' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>eps, eps / #</text><line x1='214' y1='80' x2='296' y2='80' stroke='#374151' stroke-width='1.6' marker-end='url(#ahc)'/><text x='255' y='66' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>eps, eps / eps</text><line x1='344' y1='80' x2='426' y2='80' stroke='#374151' stroke-width='1.6' marker-end='url(#ahc)'/><text x='385' y='66' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>eps, A / A</text><path d='M180,57 C170,12 210,12 200,57' fill='none' stroke='#374151' stroke-width='1.6' marker-end='url(#ahc)'/><text x='190' y='10' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>a, eps / A</text><path d='M310,103 C300,148 340,148 330,103' fill='none' stroke='#374151' stroke-width='1.6' marker-end='url(#ahc)'/><text x='320' y='162' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>b, A / eps</text><text x='250' y='190' text-anchor='middle' font-size='12' fill='#065f46' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>accepts a^m b^n with m greater than n (a stack symbol A must remain)</text></svg>
+```
+@@ solution | Step-by-step solution
+1. In $q_1$ the machine reads some $a$'s and pushes one $A$ for each: after $m \ge 0$ letters the stack is $\#A^m$.
+2. It then moves to $q_2$ (no input consumed) and reads $b$'s, popping one $A$ per $b$. After $n$ letters $b$ the stack is $\#A^{m-n}$ (it cannot pop below $\#$, so $n \le m$).
+3. The move to $q_3$ needs the top of the stack to be $A$ (it reads and puts back $A$), i.e. **at least one $A$ must remain**: $m - n \ge 1$.
+4. The input must be exactly $a^mb^n$ with $m > n \ge 0$; the language is $\{a^m b^n \mid m > n \ge 0\}$.
+5. Length 100: $m + n = 100$ with $m > n$, so $m \ge 51$ and $n = 100 - m \ge 0$. Possible values $m = 51, 52, \dots, 100$: that is $100 - 51 + 1 = 50$ strings.
+
+| $m$ | $n = 100 - m$ | in the language? |
+|---|---|---|
+| 50 | 50 | no ($m = n$) |
+| 51 | 49 | yes |
+| ... | ... | yes |
+| 100 | 0 | yes |
+@@ final | Final answer
+**50**
+@@ mistakes | Common mistakes
+- Allowing $m = n = 50$ (the transition to $q_3$ needs an $A$ on top, so equal numbers are rejected).
+- Counting $m < n$, which would pop the bottom marker $\#$.
+@@ takeaways | GATE takeaway
+Translate the PDA to a language first: here $a^mb^n$ with $m>n\ge0$. Count the integer solutions of $m + n = 100$, $m > n$.
+
+=== 2021 | CS-1 | 5 | CS-1 | 52
+status: verified
+derived: 3
+@@ concept | Concept: eigenvalues of $J - I$
+The all-ones matrix $J$ of size $n\times n$ has rank 1 with eigenvalues $n$ (once, eigenvector all ones) and $0$ ($n-1$ times). Subtracting the identity shifts every eigenvalue by $-1$.
+@@ understanding | Understanding the question
+The $4\times4$ matrix with 0 on the diagonal and 1 elsewhere. Find its largest eigenvalue.
+@@ solution | Step-by-step solution
+1. The matrix is $J - I$, where $J$ is the $4\times 4$ all-ones matrix.
+2. Eigenvalues of $J$: $4, 0, 0, 0$.
+3. Eigenvalues of $J - I$: $4 - 1 = 3$ and $0 - 1 = -1$ (three times).
+4. Check: eigenvector $(1,1,1,1)$: each row sums to $3$, so the matrix times this vector is $3\cdot(1,1,1,1)$. Also the trace is $0 = 3 + 3(-1)$ ✓.
+@@ final | Final answer
+**3**
+@@ mistakes | Common mistakes
+- Forgetting to shift by $-1$ (answering 4).
+@@ takeaways | GATE takeaway
+For a matrix with equal row sums $r$, $r$ is an eigenvalue with eigenvector all ones. Here $r = 3$ and it is the largest.
+
+=== 2021 | CS-1 | 5 | CS-1 | 53
+status: verified
+derived: 17160
+@@ concept | Concept: execution time on a pipeline
+The clock period equals the slowest stage delay plus the latch delay. A $k$-stage pipeline needs $k + n - 1$ cycles for $n$ independent instructions with no stalls: the first instruction needs $k$ cycles and each later one adds one cycle.
+@@ understanding | Understanding the question
+Five stages with delays $150, 120, 150, 160, 140$ ns; each inter-stage register adds $5$ ns. Time for 100 instructions with no stalls?
+@@ solution | Step-by-step solution
+1. Clock period $=\max(150, 120, 150, 160, 140) + 5 = 160 + 5 = 165$ ns.
+2. Cycles $= k + n - 1 = 5 + 100 - 1 = 104$.
+3. Total time $= 104 \times 165 = 17160$ ns.
+@@ final | Final answer
+**17160**
+@@ mistakes | Common mistakes
+- Using $n \times k$ cycles (a non-pipelined count) or forgetting the $+5$ ns latch delay.
+@@ takeaways | GATE takeaway
+$T = (k + n - 1)\cdot(\max \text{stage delay} + \text{latch delay})$.
+
+=== 2021 | CS-1 | 5 | CS-1 | 54
+status: verified
+derived: 0.04
+@@ concept | Concept: Bayes' theorem
+$$P(H \mid R{=}H) = \frac{P(R{=}H \mid S{=}H)\,P(S{=}H)}{P(R{=}H)},\qquad P(R{=}H) = \sum_s P(R{=}H\mid S{=}s)P(S{=}s).$$
+@@ understanding | Understanding the question
+Prior: $P(S{=}H) = 0.1$, $P(S{=}L) = 0.9$. Channel: $P(R{=}H \mid S{=}H) = 0.3$ and $P(R{=}H\mid S{=}L) = 0.8$. Given that $H$ was received, what is the probability that $H$ was sent?
+@@ solution | Step-by-step solution
+1. Joint probabilities of receiving $H$:
+   - sent $H$: $0.1 \times 0.3 = 0.03$,
+   - sent $L$: $0.9 \times 0.8 = 0.72$.
+2. $P(R{=}H) = 0.03 + 0.72 = 0.75$.
+3. $P(S{=}H \mid R{=}H) = \dfrac{0.03}{0.75} = 0.04$.
+@@ final | Final answer
+**0.04**
+@@ mistakes | Common mistakes
+- Answering $0.3$ (the likelihood) instead of the posterior; the strong prior for $L$ and its high chance of being received as $H$ make the posterior tiny.
+@@ takeaways | GATE takeaway
+Posterior = (likelihood $\times$ prior) / total probability of the observation.
+
+=== 2021 | CS-1 | 5 | CS-1 | 55
+status: verified
+derived: 50
+@@ concept | Concept: tracing a small assembly loop
+List the addresses of the instructions from their sizes, find the loop body, and note which memory cells are written. Register $R_3$ is a pointer that moves forward by one byte per iteration.
+@@ understanding | Understanding the question
+Program at address 1000: `MOV R1,(5000)` (4 B), `MOV R2,(R3)` (4 B), `ADD R2,R1` (2 B), `MOV (R3),R2` (4 B), `INC R3` (2 B), `DEC R1` (2 B), `BNZ 1004` (2 B), `HALT` (1 B). `MEMORY[5000] = 10`, $R_3 = 3000$, `MEMORY[3000..3010]` all equal $50$. Find `MEMORY[3010]` at the end.
+@@ solution | Step-by-step solution
+1. Addresses: `MOV R1,(5000)` at 1000-1003; **`MOV R2,(R3)` at 1004** (the loop start); `ADD` at 1008; `MOV (R3),R2` at 1010; `INC R3` at 1014; `DEC R1` at 1016; `BNZ 1004` at 1018; `HALT` at 1020.
+2. First instruction: $R_1 = 10$ (executed once; the branch goes back to 1004, after it).
+3. Each loop iteration: $R_2 \leftarrow \text{MEM}[R_3]$, $R_2 \leftarrow R_2 + R_1$, $\text{MEM}[R_3] \leftarrow R_2$, $R_3 \leftarrow R_3 + 1$, $R_1 \leftarrow R_1 - 1$, and branch if $R_1 \ne 0$.
+4. $R_1$ takes the values $10, 9, \dots, 1$ at the start of the iterations: **10 iterations**, writing to addresses $3000, 3001, \dots, 3009$ (in the last iteration $R_1$ becomes $0$ and the branch is not taken).
+5. After the loop $R_3 = 3010$, but nothing has been written to location $3010$. It still holds $50$.
+@@ final | Final answer
+**50**
+@@ mistakes | Common mistakes
+- Thinking the loop runs 11 times (the branch target is 1004, so `MOV R1,(5000)` is not re-executed).
+- Adding 10 or 9 to location 3010 by mixing up the number of iterations with the pointer.
+@@ takeaways | GATE takeaway
+Compute the instruction addresses first; the branch target decides which instructions repeat and how often.

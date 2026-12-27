@@ -18,7 +18,7 @@
     "correct_answer": [
       "D"
     ],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Propositional Logic - Logical Equivalence and Contrapositive",
     "explanation": "(NOT p) => (NOT q) is the contrapositive of q => p (II), so they are logically equivalent. Also q => p is equivalent to (NOT q) OR p (III). Hence both II and III are logically equivalent.",
     "why_others_are_wrong": {
@@ -50,7 +50,7 @@
     "correct_answer": [
       "B"
     ],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "First-Order Logic - Quantifiers and Logical Implication",
     "explanation": "Since the domain is non-empty, there is at least one element x0, and by F there is some y0 with R(x0, y0), so exists y exists x R(x, y) holds (I is implied). By quantifier negation rules, NOT exists x (forall y NOT R(x, y)) is logically equivalent to forall x (exists y R(x, y)) = F (IV is implied). II and III are not implied (e.g., R(x, y) meaning x < y over integers satisfies F, yet has no single y greater than all x).",
     "why_others_are_wrong": {
@@ -562,7 +562,7 @@
     "correct_answer": [
       "D"
     ],
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "Threads and Concurrency - Shared Resources",
     "explanation": "All threads belonging to the same process share the process's address space, which includes the code segment, global/static variables (data segment), and the dynamically allocated heap. Only stack, registers, and PC are per-thread.",
     "why_others_are_wrong": {
@@ -611,7 +611,7 @@
     "correct_answer": null,
     "accepted_min": 18.0,
     "accepted_max": 18.0,
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Graph Theory - Trees and Handshaking Lemma",
     "explanation": "A tree with n = 10 vertices has n - 1 = 9 edges. By the handshaking lemma, the sum of degrees of all vertices equals 2 * |E| = 2 * 9 = 18.",
     "difficulty": "Easy",
@@ -699,7 +699,7 @@
     "correct_answer": null,
     "accepted_min": 3.0,
     "accepted_max": 3.0,
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "CPU Scheduling - Preemptive SRTF",
     "explanation": "Gantt chart: P1(0-3, rem=4) -> P2(3-6, completes at 6) -> P4(6-8, completes at 8) -> P1(8-12, completes at 12) -> P3(12-17, completes at 17). Waiting times (CT - AT - BT): P1 = 12 - 0 - 7 = 5; P2 = 6 - 3 - 3 = 0; P3 = 17 - 5 - 5 = 7; P4 = 8 - 6 - 2 = 0. Average WT = (5 + 0 + 7 + 0) / 4 = 12 / 4 = 3.0 ms.",
     "difficulty": "Easy",
@@ -780,7 +780,7 @@
     "correct_answer": [
       "D"
     ],
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "Deadlocks - Non-Reentrant Locks",
     "explanation": "Because the lock is non-reentrant, a single thread (x = 1) holding a single lock (y = 1) that attempts to acquire the same lock again (e.g., in a recursive function) will block forever waiting for itself to release the lock, resulting in self-deadlock. Thus minimum x = 1 and y = 1.",
     "why_others_are_wrong": {
@@ -844,7 +844,7 @@
     "correct_answer": [
       "D"
     ],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Propositional Logic - Truth Tables and Implications",
     "explanation": "For (p -> q) -> r to be FALSE (a contradiction), we must have r = FALSE and (p -> q) = TRUE. With r = FALSE, (r -> p) = (FALSE -> p) = TRUE for all p. Therefore (r -> p) -> q simplifies to TRUE -> q, which is equivalent to q. Hence it is always TRUE when q is TRUE (and FALSE when q is FALSE, which occurs when p = FALSE, q = FALSE, r = FALSE).",
     "why_others_are_wrong": {
@@ -1196,7 +1196,7 @@
     "correct_answer": [
       "B"
     ],
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "Virtual Memory - Page Replacement and Belady's Anomaly",
     "explanation": "Random page replacement does not satisfy the stack (inclusion) property, so it can suffer from Belady's anomaly (S1 is true). LRU is a stack algorithm (pages in k frames are always a subset of pages in k+1 frames), so it never suffers from Belady's anomaly (S2 is false).",
     "why_others_are_wrong": {
@@ -1375,7 +1375,7 @@
     "correct_answer": null,
     "accepted_min": 271.0,
     "accepted_max": 271.0,
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Combinatorics - Inclusion-Exclusion Principle",
     "explanation": "By Inclusion-Exclusion: |A3 U A5 U A7| = floor(500/3) + floor(500/5) + floor(500/7) - floor(500/15) - floor(500/21) - floor(500/35) + floor(500/105) = 166 + 100 + 71 - 33 - 23 - 14 + 4 = 271.",
     "difficulty": "Easy",

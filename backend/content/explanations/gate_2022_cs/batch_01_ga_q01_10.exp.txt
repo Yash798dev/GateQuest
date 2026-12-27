@@ -1,0 +1,279 @@
+# GATE 2022, paper CS (session 1) - General Aptitude Q1-10.
+
+=== 2022 | CS | 1 | GA | 1
+status: verified
+derived: D
+@@ concept | Concept: homophones
+Homophones sound alike but differ in spelling and meaning. **Fare** is the price paid for travel; **fair** means reasonable, just, or acceptable.
+@@ understanding | Understanding the question
+"The ________ is too high for it to be considered ________." Choose the pair that makes a meaningful sentence.
+@@ solution | Step-by-step solution
+1. The first blank is something that can be "too high": a price, hence **fare** (a ticket price).
+2. The second blank follows "considered", describing the price as acceptable: **fair**.
+3. "The fare is too high for it to be considered fair." Only option D has this order.
+@@ final | Final answer
+**Option D - fare / fair.**
+@@ option A | incorrect
+"The fair is too high for it to be considered fare" does not make sense: a "fair" (an event or an adjective) cannot be "too high", and "considered fare" is meaningless here.
+@@ option B | incorrect
+"faer" is not an English word, so the first blank cannot be filled with it.
+@@ option C | incorrect
+"fare / fare" repeats the noun: "considered fare" does not describe whether the price is reasonable.
+@@ option D | correct
+"The fare is too high for it to be considered fair": the price (fare) is judged as reasonable (fair).
+@@ mistakes | Common mistakes
+- Swapping the two spellings because they sound identical.
+@@ takeaways | GATE takeaway
+For homophone items, decide the part of speech needed (noun or adjective) in each blank, then pick the spelling.
+
+=== 2022 | CS | 1 | GA | 2
+status: verified
+derived: C
+@@ concept | Concept: area under a step function
+For a piecewise-constant function, the area is the sum of (value $\times$ width) over each piece.
+@@ understanding | Understanding the question
+$y = 2$ on $[0, \tfrac13)$, $y = 3$ on $[\tfrac13, \tfrac34)$, $y = 1$ on $[\tfrac34, 1]$. Find the area under the curve on $[0, 1]$.
+@@ solution | Step-by-step solution
+
+| Piece | Width | Height | Area |
+|---|---|---|---|
+| $[0, \frac13)$ | $\frac13$ | 2 | $\frac23$ |
+| $[\frac13, \frac34)$ | $\frac34 - \frac13 = \frac{5}{12}$ | 3 | $\frac{15}{12} = \frac54$ |
+| $[\frac34, 1]$ | $\frac14$ | 1 | $\frac14$ |
+
+Total: $\dfrac23 + \dfrac54 + \dfrac14 = \dfrac23 + \dfrac32 = \dfrac{4 + 9}{6} = \dfrac{13}{6}$.
+@@ final | Final answer
+**Option C - $13/6$.**
+@@ option A | incorrect
+$5/6$ is far too small: the function is at least 1 everywhere on an interval of length 1, so the area is at least 1.
+@@ option B | incorrect
+$6/5 = 1.2$ is also too small: the first piece alone contributes $2/3$ and the second $5/4$.
+@@ option C | correct
+The three rectangles contribute $\frac23 + \frac54 + \frac14 = \frac{13}{6}$.
+@@ option D | incorrect
+$6/13 < 1$ cannot be the area of a function that is never below 1 on $[0,1]$.
+@@ mistakes | Common mistakes
+- Using the right end points instead of the widths (e.g. $\frac34$ instead of $\frac34 - \frac13$).
+@@ takeaways | GATE takeaway
+Sanity check: the area lies between $\min \times$ width and $\max \times$ width, here between $1$ and $3$.
+
+=== 2022 | CS | 1 | GA | 3
+status: verified
+derived: D
+@@ concept | Concept: expressions in a root of a quadratic
+If $r$ is a root of $x^2 + 2x + 6 = 0$, then $r^2 + 2r = -6$. Reduce every expression in $r$ using this relation instead of computing the complex roots.
+@@ understanding | Understanding the question
+Find $(r+2)(r+3)(r+4)(r+5)$ where $r$ satisfies $r^2 + 2r + 6 = 0$.
+@@ solution | Step-by-step solution
+1. Pair the factors so that the sums are equal: $(r+2)(r+5) = r^2 + 7r + 10$ and $(r+3)(r+4) = r^2 + 7r + 12$.
+2. Use $r^2 = -2r - 6$: $r^2 + 7r + 10 = 5r + 4$ and $r^2 + 7r + 12 = 5r + 6$.
+3. Product $= (5r+4)(5r+6) = 25r^2 + 50r + 24 = 25(r^2 + 2r) + 24$.
+4. $= 25(-6) + 24 = -150 + 24 = -126$.
+@@ final | Final answer
+**Option D - $-126$.**
+@@ option A | incorrect
+$51$ is positive. The correct product is $-126$, as the reduction by $r^2 + 2r = -6$ shows.
+@@ option B | incorrect
+$-51$ does not come from the algebra; $25(r^2 + 2r) + 24 = -126$.
+@@ option C | incorrect
+$126$ has the right magnitude but the wrong sign: the term $25(r^2+2r) = -150$ is negative.
+@@ option D | correct
+$25(r^2 + 2r) + 24 = 25\cdot(-6) + 24 = -126$, so the product is $-126$.
+@@ mistakes | Common mistakes
+- Sign slip when substituting $r^2 + 2r = -6$.
+@@ takeaways | GATE takeaway
+Never expand a degree-4 product; group the factors so that the quadratic in $r$ repeats, then substitute the defining relation.
+
+=== 2022 | CS | 1 | GA | 4
+status: verified
+derived: A
+@@ concept | Concept: contraries, subcontraries and contradictions
+For statements about "students" (assuming at least one student exists):
+- "All are $P$" and "No one is $P$" are **contraries**: both cannot be true.
+- "Some are $P$" and "Some are not $P$" are **subcontraries**: both can be true.
+- "All" vs "Some are not", and "No" vs "Some are", are contradictories (exactly one is true).
+@@ understanding | Understanding the question
+Four statements: (1) all students are inquisitive, (2) some students are inquisitive, (3) no student is inquisitive, (4) some students are not inquisitive. Which two cannot be true at the same time?
+@@ solution | Step-by-step solution
+1. **(1) and (3):** if all students are inquisitive and there is at least one student, then some student is inquisitive, so "no student is inquisitive" is false. They cannot both hold.
+2. **(1) and (2):** if all are inquisitive then some are: both true.
+3. **(2) and (4):** a class with both inquisitive and non-inquisitive students makes both true.
+4. **(3) and (4):** if no student is inquisitive, then in particular some student is not inquisitive: both true.
+@@ final | Final answer
+**Option A - statements 1 and 3.**
+@@ option A | correct
+They are contraries: with at least one student, "all are inquisitive" and "none is inquisitive" cannot both hold.
+@@ option B | incorrect
+Statement 1 implies statement 2 (when the class is non-empty), so they can be true together.
+@@ option C | incorrect
+A class with some inquisitive and some non-inquisitive students makes both statements true.
+@@ option D | incorrect
+If no student is inquisitive, "some student is not inquisitive" is automatically true, so both can hold.
+@@ mistakes | Common mistakes
+- Treating "Some are" and "Some are not" as opposites. They are compatible.
+@@ takeaways | GATE takeaway
+Only "All $\dots$" vs "No $\dots$" (contraries) and the diagonal pairs (contradictories) are mutually exclusive.
+
+=== 2022 | CS | 1 | GA | 5
+status: review
+derived: B
+note: The plates are drawn in the original paper; the dataset describes only the two given plates (A, D) and option (B) (R, a rotated A, R). The key (B) is followed. Option B is checked constructively, but the other three plate sets could not be inspected.
+@@ concept | Concept: palindromes from letter plates
+A five-letter palindrome reads the same in both directions, so its letters pair up around a **centre letter**: two pairs of equal letters and one letter of odd count. Plates can be rotated in their plane (an upside-down A is still an A).
+@@ understanding | Understanding the question
+The player holds plates A and D and must add three plates from one option so that all five plates form a five-letter palindrome.
+@@ solution | Step-by-step solution
+1. The multiset of five letters must contain at most one letter an odd number of times (the centre).
+2. D appears once, so D must be the centre. The other four letters must form two equal pairs. A is already available once, so the three added plates must supply one more A and a pair of some other letter.
+3. Option (B) supplies R, a plate that reads A after a $180^\circ$ rotation, and R: letters $\{A, D, R, A, R\}$ = two A's, two R's and one D.
+4. Arrange as $R\,A\,D\,A\,R$ = **RADAR**, a palindrome using each plate exactly once.
+5. The key states that (B) is the only option for which this is possible.
+@@ final | Final answer
+**Option B** (as per the official key).
+@@ option A | incorrect
+According to the key, the plates of option (A) cannot be combined with A and D into a five-letter palindrome using all plates once.
+@@ option B | correct
+R, a rotated A and R together with A and D spell RADAR.
+@@ option C | incorrect
+According to the key, option (C)'s plates do not give letter pairs around a single D, so no five-letter palindrome can be built.
+@@ option D | incorrect
+According to the key, option (D)'s plates also fail the pairing condition for a palindrome with the plates A and D.
+@@ mistakes | Common mistakes
+- Forgetting that a rotated plate may change which letter it shows (here an upside-down V-shaped letter can read as A).
+@@ takeaways | GATE takeaway
+Palindrome test: the multiset of letters has at most one letter with an odd count.
+
+=== 2022 | CS | 1 | GA | 6
+status: verified
+derived: B
+@@ concept | Concept: inference from a passage
+A valid inference is one that the passage states or directly implies, without extra assumptions. Words like "always" and "never" in an option are red flags unless the passage says the same.
+@@ understanding | Understanding the question
+Passage: in organisations with good work culture, metrics help improve outcomes; in organisations with poor work culture, the same metrics are counterproductive. Which inference is correct?
+@@ solution | Step-by-step solution
+1. Good work culture: metrics **help improve outcomes** $\Rightarrow$ metrics are useful there.
+2. Poor work culture: metrics are **counterproductive** $\Rightarrow$ not useful there.
+3. Evaluate the options: (A) contradicts point 2; (B) is point 1; (C) and (D) say metrics are counterproductive or useless in good cultures, contradicting point 1.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The passage says that in poor work cultures metrics are counterproductive, not useful.
+@@ option B | correct
+The passage states that with good work culture, metrics help improve outcomes: they are useful there.
+@@ option C | incorrect
+"Always counterproductive in good work culture" is the reverse of what the passage says about good cultures.
+@@ option D | incorrect
+"Never useful in good work culture" also contradicts the statement that metrics help there.
+@@ mistakes | Common mistakes
+- Mixing up which culture the passage links to the helpful and which to the harmful effect.
+@@ takeaways | GATE takeaway
+Match each option against a sentence of the passage; the correct one restates it.
+
+=== 2022 | CS | 1 | GA | 7
+status: verified
+derived: D
+@@ concept | Concept: percentages of complementary groups
+Percentages of a whole add to 100%. Knowing the share of one group among the qualified gives the share of the other group by subtraction.
+@@ understanding | Understanding the question
+Boys are 65% of those who appeared, girls 35%. Girls are 60% of the qualified candidates. Which inference is correct?
+@@ solution | Step-by-step solution
+1. Qualified: girls $= 60\%$, so boys $= 100\% - 60\% = 40\%$ of the qualified candidates.
+2. Hence the number of qualified boys is less than the number of qualified girls: **(D)**.
+3. Checks of the others: appeared: boys $65\% > $ girls $35\%$, so (B) and (C) are false. Qualified counts are $40\%$ vs $60\%$ of the same total, so (A) is false.
+4. Example: 1000 candidates, 650 boys and 350 girls. If 100 qualified: 60 girls and 40 boys (pass rates $17\%$ for girls, $6\%$ for boys): consistent.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+Qualified candidates are 60% girls and 40% boys, so the numbers are not equal.
+@@ option B | incorrect
+65% of the candidates who appeared were boys and 35% girls, so the numbers who appeared are not equal.
+@@ option C | incorrect
+Boys are the 65% majority among those who appeared, so there were more boys than girls.
+@@ option D | correct
+Boys make up only 40% of the qualified candidates against 60% girls.
+@@ mistakes | Common mistakes
+- Comparing 65% with 60% directly: those percentages refer to different groups (appeared versus qualified).
+@@ takeaways | GATE takeaway
+Always identify the "whole" for each percentage before comparing two percentages.
+
+=== 2022 | CS | 1 | GA | 8
+status: verified
+derived: D
+@@ concept | Concept: total probability with changing composition
+Condition on the first draw. $P(O_2) = P(G_1)P(O_2\mid G_1) + P(O_1)P(O_2\mid O_1)$, updating the box after each possible first draw.
+@@ understanding | Understanding the question
+A box has 3 green and 2 orange balls. A drawn green ball is not replaced; a drawn orange ball is replaced by another orange ball. After the first draw, find the probability that the second ball is orange.
+@@ solution | Step-by-step solution
+1. **First ball green** (probability $\tfrac35$): not replaced, so the box has 2 green and 2 orange. $P(O_2 \mid G_1) = \tfrac24 = \tfrac12$.
+2. **First ball orange** (probability $\tfrac25$): replaced by an orange ball, so the box still has 3 green and 2 orange. $P(O_2 \mid O_1) = \tfrac25$.
+3. $P(O_2) = \tfrac35\cdot\tfrac12 + \tfrac25\cdot\tfrac25 = \tfrac{3}{10} + \tfrac{4}{25} = \tfrac{15 + 8}{50} = \tfrac{23}{50}$.
+@@ final | Final answer
+**Option D - $23/50$.**
+@@ option A | incorrect
+$1/2$ is only the conditional probability after a green first draw; it ignores the orange case.
+@@ option B | incorrect
+$8/25 = 16/50$ is too small: the green-first branch alone already contributes $15/50$ and the orange-first branch $8/50$, so the total is $23/50$.
+@@ option C | incorrect
+$19/50$ does not equal the sum of the two branches $15/50 + 8/50 = 23/50$; it is too small.
+@@ option D | correct
+The green-first branch gives $\frac{3}{10}$ and the orange-first branch gives $\frac{4}{25}$; together $\frac{23}{50}$.
+@@ mistakes | Common mistakes
+- Forgetting that an orange ball is replaced by an orange one, which keeps the box unchanged.
+@@ takeaways | GATE takeaway
+Law of total probability: split on the first draw, update the box, add the weighted results.
+
+=== 2022 | CS | 1 | GA | 9
+status: verified
+derived: B
+@@ concept | Concept: parallel lines through the six marked points of a triangle
+The six points are the **3 corners** and the **3 mid-points** of a triangle. Which pairs of lines through these points can be parallel? Only a **side** (the line through two corners and the mid-point between them) and the **mid-line** joining the mid-points of the other two sides (the mid-point theorem).
+@@ understanding | Understanding the question
+Points P, Q, R, S, T, U fill the corners and mid-points in some order. $PR \parallel QS$; P lies on the side opposite to corner T; S and U are not on a common side. Which statement must hold?
+@@ solution | Step-by-step solution
+Let the triangle be $XYZ$ with mid-points $M_{XY}, M_{YZ}, M_{XZ}$. The only parallel pairs among lines through two of the six points are (a side, the mid-line parallel to it).
+1. **Case 1: $PR$ lies along a side, $QS$ is the mid-line.** P is on the side opposite T. $Q$ and $S$ are two mid-points, so **S is a mid-point**.
+2. **Case 2: $QS$ lies along a side and $PR$ is the mid-line.** Then P and R are mid-points. P is the mid-point of the side opposite T, say $P = M_{XY}$ and $T = Z$. The mid-line $PR$ is parallel to a side through $T$: $R = M_{XZ}$ and the line $QS$ lies along side $YZ$, whose points are $Y, Z, M_{YZ}$. T is $Z$, so $\{Q, S\} = \{Y, M_{YZ}\}$. The remaining name U is the last corner $X$.
+   - If $S = Y$, then U $= X$ shares the side $XY$ with S: forbidden.
+   - So $S = M_{YZ}$, again a **mid-point**.
+3. In both cases **S is a mid-point**, so S cannot be placed at a corner.
+@@ final | Final answer
+**Option B - S cannot be placed at a corner.**
+@@ option A | incorrect
+P can be a corner. Example (triangle $XYZ$ with mid-points $M_{XY}, M_{YZ}, M_{XZ}$): $P = X$, $Q = M_{XY}$, $R = Z$, $S = M_{YZ}$, $T = Y$, $U = M_{XZ}$. Here $PR$ is the side $XZ$ and $QS$ is the mid-line parallel to it, P lies on side $XZ$ opposite $T = Y$, and S, U are on different sides. All conditions hold with P at a corner.
+@@ option B | correct
+Both admissible configurations force S to be a mid-point (checked also by trying all $6! = 720$ labellings: in all 30 that satisfy the three conditions, S is a mid-point).
+@@ option C | incorrect
+U can be a mid-point: in the same example $U = M_{XZ}$ is a mid-point and every condition is satisfied.
+@@ option D | incorrect
+R can be a corner: in the same example $R = Z$ is a corner and every condition is satisfied.
+@@ mistakes | Common mistakes
+- Forgetting that the parallel pair can also be (mid-line, side) the other way round.
+@@ takeaways | GATE takeaway
+In a triangle with corners and mid-points, the only parallels are a side and the opposite mid-line.
+
+=== 2022 | CS | 1 | GA | 10
+status: review
+derived: D
+note: The grid of poles and the two fixed ropes R1 and R2 are drawn in the original paper; the dataset only says that they form a stepped (L-shaped) boundary. The key (D) is followed. The reasoning shows what "similar plots" requires but the figure could not be inspected.
+@@ concept | Concept: similar figures and partitioning with straight lines
+Similar shapes have equal angles and proportional sides. When a region on a grid of equally spaced poles is divided into pieces that are scaled copies of one another, the dividing lines run along grid lines. A single straight rope may pass through all poles lying on one line.
+@@ understanding | Understanding the question
+Four families need plots of the same shape (not necessarily equal area). Ropes R1 and R2 are already fixed. How many more straight ropes are needed at least?
+@@ solution | Step-by-step solution
+1. Four pieces similar to each other, built from the grid, are for example four L-shaped (or stepped) regions of different scale that nest along the existing boundary.
+2. Each added rope separates the region along a grid line; a rope through three collinear poles counts once.
+3. According to the official key, three additional straight ropes suffice and fewer cannot give four similar plots.
+@@ final | Final answer
+**Option D - 3** (as per the official key).
+@@ option A | incorrect
+Two ropes (plus the fixed R1 and R2) cannot create four similar plots according to the key.
+@@ option B | incorrect
+Four ropes are more than necessary: the key shows that three suffice.
+@@ option C | incorrect
+Five ropes are not the minimum since a partition with three exists.
+@@ option D | correct
+The key gives 3 as the least number of additional ropes.
+@@ mistakes | Common mistakes
+- Counting each segment between poles as a separate rope instead of using one rope through collinear poles.
+@@ takeaways | GATE takeaway
+Count lines, not segments: one straight rope can cover many collinear poles.

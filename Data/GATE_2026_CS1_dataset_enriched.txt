@@ -16,7 +16,7 @@
       "D": "anarchist"
     },
     "correct_answer": ["B"],
-    "subject": "English",
+    "subject": "General Aptitude",
     "topic": "Vocabulary - Antonyms",
     "explanation": "A protagonist is the leading character or central supporter in a story or situation. An antagonist opposes the protagonist. Therefore, antagonist is the antonym.",
     "why_others_are_wrong": {
@@ -350,7 +350,7 @@
       "D": "255"
     },
     "correct_answer": ["A"],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Combinatorics - Binary Matrices and Parity",
     "explanation": "For each of the first three rows, choose four binary entries with even parity. Each row has 8 possibilities, giving 8^3 choices. The fourth row is uniquely determined by the requirement that every column has even parity. Its row parity is automatically even because the first three rows each contain an even number of ones. Total = 8^3 = 512.",
     "why_others_are_wrong": {
@@ -644,7 +644,7 @@
       "D": "Z = -X - Y"
     },
     "correct_answer": ["B", "C"],
-    "subject": "Computer Organization and Architecture",
+    "subject": "Digital Logic",
     "topic": "Number Representation - Sign Magnitude and Overflow",
     "explanation": "X represents -52 and Y represents +76. The representable signed magnitude range is -127 to +127. A gives 24, B gives -128, C gives 128, and D gives -24. Therefore B and C exceed the representable range.",
     "why_others_are_wrong": {
@@ -673,7 +673,7 @@
       "D": "n"
     },
     "correct_answer": ["B", "C"],
-    "subject": "Data Structures",
+    "subject": "Programming and Data Structures",
     "topic": "Binary Heaps - Array Representation",
     "explanation": "For a 1-indexed binary heap, nodes at indices floor(n/2)+1 through n are leaves. Since n is odd, the first leaf index is (n+1)/2. Both (n-1)/2 and (n-3)/2 are internal-node indices.",
     "why_others_are_wrong": {
@@ -702,7 +702,7 @@
       "D": "1"
     },
     "correct_answer": ["C"],
-    "subject": "Data Structures",
+    "subject": "Algorithms",
     "topic": "Hashing - Linear Probing",
     "explanation": "Insertion positions are: 1 goes to 8; 13 to 9; 22 to 7; 15 to 0; 11 hashes to 7 and probes to 10; 24 hashes to 9 and probes to 1. Thus positions 7,8,9,0,10,1 are occupied. Position 2 is empty.",
     "why_others_are_wrong": {
@@ -878,7 +878,7 @@
       "D": "If {P} → {R}, then {P,Q} → {R}."
     },
     "correct_answer": ["C", "D"],
-    "subject": "Database Management Systems",
+    "subject": "Databases",
     "topic": "Functional Dependencies - Armstrong's Axioms",
     "explanation": "By the union rule, P → R and Q → S imply PQ → RS. By augmentation, P → R implies PQ → R. These establish C and D.",
     "why_others_are_wrong": {
@@ -907,7 +907,7 @@
       "D": "It is not always possible to obtain a dependency-preserving 2NF decomposition of a relation."
     },
     "correct_answer": ["A", "B", "C"],
-    "subject": "Database Management Systems",
+    "subject": "Databases",
     "topic": "Database Normalization - 1NF, 2NF, 3NF and BCNF",
     "explanation": "The 3NF synthesis algorithm can produce a lossless, dependency-preserving decomposition. A relation can be represented in 1NF while preserving its dependencies. BCNF decomposition does not always preserve all functional dependencies. A dependency-preserving 2NF decomposition is also achievable.",
     "why_others_are_wrong": {
@@ -954,7 +954,7 @@
     "correct_answer": null,
     "accepted_min": 11,
     "accepted_max": 11,
-    "subject": "Data Structures",
+    "subject": "Programming and Data Structures",
     "topic": "Trees - Full Binary Tree Properties",
     "explanation": "A full binary tree with 23 nodes has 11 internal nodes and 12 leaves. To maximize height, arrange the internal nodes along one chain, with one leaf attached to each internal node except the final internal node, which has two leaf children. The longest root-to-leaf path then has 11 edges.",
     "difficulty": "Medium",
@@ -1025,7 +1025,7 @@
       "D": "35EC0000"
     },
     "correct_answer": ["C"],
-    "subject": "Computer Organization and Architecture",
+    "subject": "Digital Logic",
     "topic": "Floating Point Representation - IEEE 754",
     "explanation": "Decode both hexadecimal values into sign, exponent and significand fields. Align the significands using the exponent difference, perform the addition and normalize the result. Encoding the resulting sign, biased exponent and fraction gives 35E80000.",
     "why_others_are_wrong": {
@@ -1118,7 +1118,7 @@
       "D": "E1: head->next == NULL; E2: 1 + getListSize(head)"
     },
     "correct_answer": ["B"],
-    "subject": "Data Structures",
+    "subject": "Programming and Data Structures",
     "topic": "Linked Lists - Recursive Traversal",
     "explanation": "The base case occurs when the current node is the last node, identified by head->next == NULL. For every other node, count one and recursively count the remaining list using head->next.",
     "why_others_are_wrong": {
@@ -1148,7 +1148,7 @@
       "D": "5"
     },
     "correct_answer": ["D"],
-    "subject": "Data Structures",
+    "subject": "Programming and Data Structures",
     "topic": "Binary Search Trees - Insertion Order and Completeness",
     "explanation": "The final complete BST containing 1 through 15 must have root 8, with 4 and 12 as its children. The first insertion must be 8. The second insertion must be either 4 or 12, and the third must be the other child to complete the second level. Therefore 5 cannot be third.",
     "why_others_are_wrong": {
@@ -1241,7 +1241,7 @@
       "D": "πP(S ⋈ S.Y=R.Q R)"
     },
     "correct_answer": ["B"],
-    "subject": "Database Management Systems",
+    "subject": "Databases",
     "topic": "Relational Algebra - Joins and Projection",
     "explanation": "The tuple in R has the form (u,v), and the tuple in S has the form (v,w). Therefore the join condition must equate R.Q with S.X. Projecting R.P returns the required u values.",
     "why_others_are_wrong": {
@@ -1360,7 +1360,7 @@
     },
     "correct_answer": ["A"],
     "subject": "Algorithms",
-    "topic": "Graph Theory - Minimum Vertex Cover",
+    "topic": "Algorithms - Minimum Vertex Cover",
     "explanation": "Suppose v were not in S. Then every neighbor of v would have to be included in S to cover the edges incident on v. If degree(v) is at least k+1, S would need at least k+1 vertices, contradicting its size k. Thus v must belong to every minimum vertex cover.",
     "why_others_are_wrong": {
       "B": "A path of the stated length does not force every minimum vertex cover to include a particular vertex.",
@@ -1477,7 +1477,7 @@
     },
     "correct_answer": ["C"],
     "subject": "Theory of Computation",
-    "topic": "Formal Languages - Regular and Context-Free Languages",
+    "topic": "Theory of Computation - Regular and Context-Free Languages",
     "explanation": "Every regular language is context-free, so L2 is necessarily context-free. The assumptions do not guarantee that L1 is regular or context-free, and its union with L2 need not be regular.",
     "why_others_are_wrong": {
       "A": "A regular intersection with L2 does not imply that L1 itself is regular.",
@@ -1598,7 +1598,7 @@
     },
     "correct_answer": ["B", "C"],
     "subject": "Algorithms",
-    "topic": "Graph Theory - Bipartite Graphs and Graph Coloring",
+    "topic": "Algorithms - Bipartite Graphs and Graph Coloring",
     "explanation": "A graph is 2-colorable exactly when it is bipartite. Bipartite graphs cannot contain odd cycles, but can contain even cycles. BFS or DFS checks bipartiteness in Θ(V+E) time using adjacency lists.",
     "why_others_are_wrong": {
       "A": "An odd cycle cannot be properly colored using only two colors.",
@@ -1651,7 +1651,7 @@
     "correct_answer": null,
     "accepted_min": 34,
     "accepted_max": 34,
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Graph Theory - Matchings",
     "explanation": "Let M(n) denote the number of matchings in a path on n vertices. Either the first vertex is unmatched, leaving a path on n-1 vertices, or it is matched with its neighbor, leaving a path on n-2 vertices. Thus M(n)=M(n-1)+M(n-2), with M(0)=1 and M(1)=1. Therefore M(8)=34.",
     "difficulty": "Medium",
@@ -1743,7 +1743,7 @@
     "accepted_min": 65536,
     "accepted_max": 65536,
     "subject": "Programming and Data Structures",
-    "topic": "Algorithms - Recursive Functions and Logarithmic Growth",
+    "topic": "Programming and Data Structures - Recursive Functions and Logarithmic Growth",
     "explanation": "For positive integer n, bar(n) equals floor(log2 n). We need foo(n)=5, which means foo(bar(n))=4. The smallest argument whose foo value is 4 is 16, since foo(16)=1+foo(4)=1+1+foo(2)=1+1+1+foo(1)=4. Thus floor(log2 n)=16 is required, and the smallest such n is 2^16=65536.",
     "difficulty": "Hard",
     "diagram": null,
@@ -1764,7 +1764,7 @@
     "correct_answer": null,
     "accepted_min": 7,
     "accepted_max": 7,
-    "subject": "Data Structures",
+    "subject": "Programming and Data Structures",
     "topic": "Binary Search Trees - Preorder and Postorder Traversals",
     "explanation": "Reconstruct the BST using the preorder sequence. Its left subtree contains 25, 13, 40, 30 and 47; its right subtree contains 75, 60, 70, 80 and 77. The postorder sequence is 13, 30, 47, 40, 25, 70, 60, 77, 80, 75, 50. Element 60 is in position 7.",
     "difficulty": "Medium",
@@ -1830,7 +1830,7 @@
     "correct_answer": null,
     "accepted_min": 6,
     "accepted_max": 6,
-    "subject": "Database Management Systems",
+    "subject": "Databases",
     "topic": "Relational Database Theory - Candidate Keys and Superkeys",
     "explanation": "Every superkey must contain at least one candidate key. Supersets of AB are AB, ABC, ABD and ABCD. Supersets of AC are AC, ABC, ACD and ABCD. Their intersection contains ABC and ABCD. By inclusion-exclusion, the total number is 4+4-2=6.",
     "difficulty": "Medium",

@@ -210,7 +210,7 @@
     "correct_answer": [
       "B"
     ],
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "Threads and Concurrency - Thread Context",
     "explanation": "Threads within the same process share the process address space (code, data, heap, open files), whereas each thread maintains its own private Program Counter, Register set, and Stack.",
     "why_others_are_wrong": {
@@ -242,7 +242,7 @@
     "correct_answer": [
       "D"
     ],
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "File Systems - Disk Space Allocation",
     "explanation": "Contiguous allocation requires consecutive disk blocks and suffers from external fragmentation. Both Linked allocation and Indexed allocation can allocate any free disk block anywhere on the disk, eliminating external fragmentation.",
     "why_others_are_wrong": {
@@ -338,7 +338,7 @@
     "correct_answer": [
       "A"
     ],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Propositional Logic - Translating English Statements",
     "explanation": "'It is not raining and it is pleasant' translates to (NOT p AND r). 'A only if B' translates to A -> B, so 'it is not pleasant only if it is raining and it is cold' translates to (NOT r -> (p AND q)). Joining them with 'and' gives (NOT p AND r) AND (NOT r -> (p AND q)).",
     "why_others_are_wrong": {
@@ -370,7 +370,7 @@
     "correct_answer": [
       "C"
     ],
-    "subject": "Computer Organization and Architecture",
+    "subject": "Digital Logic",
     "topic": "Floating Point Representation - IEEE 754 Single Precision",
     "explanation": "Sign bit = 0 (+). Exponent = 01111100_2 = 124, so unbiased exponent = 124 - 127 = -3. Significand = 1.1101101_2 = 1 + 0.5 + 0.25 + 0.0625 + 0.03125 + 0.0078125 = 1.8515625. Value = 1.8515625 * 2^(-3) = 0.2314 (closest to 2.27 x 10^(-1) among the given options).",
     "why_others_are_wrong": {
@@ -633,7 +633,7 @@
     "correct_answer": null,
     "accepted_min": -0.01,
     "accepted_max": 0.01,
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Posets and Lattices",
     "explanation": "Every pair of elements in X already has a unique least upper bound (join) and greatest lower bound (meet) - in fact, this poset is the classic non-modular pentagon lattice N5 (e.g., LUB(b,d)=e, GLB(b,d)=a; LUB(c,d)=e, GLB(c,d)=a). Since (X, R) is already a lattice, 0 ordered pairs need to be added.",
     "difficulty": "Easy",
@@ -677,7 +677,7 @@
     "correct_answer": null,
     "accepted_min": 16.0,
     "accepted_max": 16.0,
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Graph Theory - Handshaking Lemma",
     "explanation": "By the handshaking lemma, sum of degrees = 2|E| = 2 * 25 = 50. Since each of the n vertices has degree >= 3, 3n <= 50 => n <= 16.67. Thus the maximum integer value of n is 16.",
     "difficulty": "Easy",
@@ -972,7 +972,7 @@
     "correct_answer": [
       "B"
     ],
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "Deadlocks - Safe State and Banker's Algorithm",
     "explanation": "Total allocated = 3 + 1 + 3 = 7, so Available = 9 - 7 = 2. Remaining Needs: P1 = 4, P2 = 5, P3 = 2. P3 can finish (Need 2 <= 2) -> Available becomes 2 + 3 = 5. Then P1 can finish (Need 4 <= 5) -> Available becomes 5 + 3 = 8. Finally P2 can finish (Need 5 <= 8). Since safe sequence <P3, P1, P2> exists, the system is Safe and Not Deadlocked.",
     "why_others_are_wrong": {
@@ -1375,7 +1375,7 @@
     "correct_answer": null,
     "accepted_min": 15.0,
     "accepted_max": 15.0,
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Combinatorics - Generating Functions",
     "explanation": "Since 1 / (1 - z)^3 = sum_{n=0}^inf C(n + 2, 2) z^n, multiplying by (1 + z) gives a_n = C(n + 2, 2) + C(n + 1, 2) = (n + 1)^2. Thus a_0 = 1^2 = 1 and a_3 = 4^2 = 16, so a_3 - a_0 = 16 - 1 = 15.",
     "difficulty": "Easy",
@@ -1463,7 +1463,7 @@
     "correct_answer": null,
     "accepted_min": 29.0,
     "accepted_max": 29.0,
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "CPU Scheduling - Preemptive Priority Scheduling",
     "explanation": "Gantt chart: P1(0-2, rem=9) -> P4(2-5, rem=7) -> P2(5-33, completes at 33) -> P4(33-40, completes at 40) -> P1(40-49, completes at 49) -> P3(49-51, completes at 51) -> P5(51-67, completes at 67). Waiting times (CT - AT - BT): P1 = 49 - 0 - 11 = 38; P2 = 33 - 5 - 28 = 0; P3 = 51 - 12 - 2 = 37; P4 = 40 - 2 - 10 = 28; P5 = 67 - 9 - 16 = 42. Average WT = (38 + 0 + 37 + 28 + 42) / 5 = 145 / 5 = 29 ms.",
     "difficulty": "Medium",

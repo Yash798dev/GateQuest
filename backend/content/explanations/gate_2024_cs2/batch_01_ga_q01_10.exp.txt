@@ -1,0 +1,275 @@
+# GATE 2024, paper CS-2 (session 6) - General Aptitude Q1-10.
+
+=== 2024 | CS-2 | 6 | GA | 1
+status: verified
+derived: C
+@@ concept | Concept: words in increasing intensity
+"walk $\to$ jog $\to$ sprint" is the same activity at three rising levels of effort. The missing word must sit between "bothered" and "daunted" on a scale of how strongly someone is unsettled.
+@@ understanding | Understanding the question
+Complete "bothered $\to$ ________ $\to$ daunted" so that the words rise in intensity.
+@@ solution | Step-by-step solution
+1. **bothered:** mildly troubled.
+2. **fazed:** disconcerted, thrown off balance (a stronger reaction).
+3. **daunted:** intimidated, discouraged.
+4. So the middle word is *fazed*. "Phased" (done in stages) and "phrased" (worded) are homophone-type distractors, and "fused" has nothing to do with feelings.
+@@ final | Final answer
+**Option C - fazed.**
+@@ option A | incorrect
+"Phased" sounds like "fazed" but means arranged in phases; it does not describe an emotional reaction.
+@@ option B | incorrect
+"Phrased" means expressed in words; it does not fit between "bothered" and "daunted".
+@@ option C | correct
+"Fazed" (disturbed or disconcerted) is stronger than "bothered" and milder than "daunted".
+@@ option D | incorrect
+"Fused" means joined or melted together; it has no relation to a scale of discomfort.
+@@ mistakes | Common mistakes
+- Picking "phased" because it is the common spelling of the sound.
+@@ takeaways | GATE takeaway
+For intensity series, place the candidate on the same emotional scale as the given endpoints.
+
+=== 2024 | CS-2 | 6 | GA | 2
+status: verified
+derived: A
+@@ concept | Concept: permutations
+The number of orders (arrangements) of $n$ distinct items is $n!$.
+@@ understanding | Understanding the question
+The elements are water, air, fire, earth: four distinct items mixed in all possible orders. How many attempts does **each** wizard make?
+@@ solution | Step-by-step solution
+1. Each wizard tries every ordering of four different elements.
+2. Number of orderings $=4! = 4\times 3\times 2\times 1 = 24$.
+3. The wizards work independently, so each of them makes 24 attempts (the total for both would be 48).
+@@ final | Final answer
+**Option A - 24.**
+@@ option A | correct
+The four distinct elements can be arranged in $4! = 24$ orders, and each wizard tries every order once.
+@@ option B | incorrect
+48 is the total of the two wizards' attempts, not the number that one wizard makes.
+@@ option C | incorrect
+16 is $4^2$ or $2^4$, which counts choices with repetition, not orderings of four distinct items.
+@@ option D | incorrect
+12 is half of 24; there is no reason to halve, since both orders of two elements count as different attempts.
+@@ mistakes | Common mistakes
+- Adding the two wizards' attempts together (48).
+@@ takeaways | GATE takeaway
+All orders of $n$ distinct objects: $n!$.
+
+=== 2024 | CS-2 | 6 | GA | 3
+status: verified
+derived: A
+@@ concept | Concept: inclusion-exclusion for two sets
+$|C \cup O| = |C| + |O| - |C\cap O|$. Students liking neither are outside the union.
+@@ understanding | Understanding the question
+10 000 students; 1 500 like neither; $|O| = 4|C|$ ($C$ = core, $O$ = other branches); $|C\cap O| = 500$. Find $|C|$.
+@@ solution | Step-by-step solution
+1. Students liking at least one: $10\,000 - 1\,500 = 8\,500$.
+2. $|C| + 4|C| - 500 = 8\,500 \Rightarrow 5|C| = 9\,000 \Rightarrow |C| = 1\,800$.
+3. Check: $|O| = 7\,200$; union $=1800 + 7200 - 500 = 8500$ ✓.
+@@ final | Final answer
+**Option A - 1,800.**
+@@ option A | correct
+From $5|C| - 500 = 8500$ we get $5|C| = 9000$, so $|C| = 1800$, and the union check $1800 + 7200 - 500 = 8500$ works.
+@@ option B | incorrect
+3,500 would give $|O| = 14\,000 > 10\,000$, impossible.
+@@ option C | incorrect
+1,600 gives $|C \cup O| = 1600 + 6400 - 500 = 7500 \ne 8500$.
+@@ option D | incorrect
+1,500 gives $|C \cup O| = 1500 + 6000 - 500 = 7000 \ne 8500$.
+@@ mistakes | Common mistakes
+- Forgetting to remove the 1 500 students who like neither before applying inclusion-exclusion.
+@@ takeaways | GATE takeaway
+Union $=$ total $-$ neither; then $|C| + |O| - |C\cap O| =$ union.
+
+=== 2024 | CS-2 | 6 | GA | 4
+status: verified
+derived: C
+@@ concept | Concept: logarithm rules and AM-GM equality
+$\ln a + \ln b = \ln(ab)$ and $\tfrac12\ln t = \ln\sqrt t$. The arithmetic mean equals the geometric mean only when the two numbers are equal.
+@@ understanding | Understanding the question
+$\ln\!\big(\tfrac{x+y}{2}\big) = \tfrac12[\ln x + \ln y]$ for positive $x, y$. Find $\tfrac xy + \tfrac yx$.
+@@ solution | Step-by-step solution
+1. Right side $=\tfrac12\ln(xy) = \ln\sqrt{xy}$.
+2. So $\dfrac{x+y}{2} = \sqrt{xy}$ (logarithm is one-to-one).
+3. Square: $\dfrac{(x+y)^2}{4} = xy \Rightarrow (x - y)^2 = 0 \Rightarrow x = y$.
+4. Then $\dfrac xy + \dfrac yx = 1 + 1 = 2$.
+@@ final | Final answer
+**Option C - 2.**
+@@ option A | incorrect
+1 would require $x/y + y/x = 1$, but this sum is at least 2 for positive numbers.
+@@ option B | incorrect
+$1/2$ is below the minimum value 2 of $x/y + y/x$ for positive reals.
+@@ option C | correct
+The condition forces $x = y$, so the sum is $1 + 1 = 2$.
+@@ option D | incorrect
+4 would need $x/y + y/x = 4$, i.e. $x \ne y$, contradicting the forced equality.
+@@ mistakes | Common mistakes
+- Not noticing that AM = GM is possible only for equal numbers.
+@@ takeaways | GATE takeaway
+AM $\ge$ GM with equality iff $x = y$; also $x/y + y/x \ge 2$.
+
+=== 2024 | CS-2 | 6 | GA | 5
+status: verified
+derived: B
+@@ concept | Concept: number series with growing differences
+Compute the successive differences; if they follow a simple pattern (here consecutive odd numbers), extend it.
+@@ understanding | Understanding the question
+Sequence $6, 9, 14, x, 30, 41$. Find a possible $x$.
+@@ solution | Step-by-step solution
+1. Differences: $9 - 6 = 3$, $14 - 9 = 5$, then $x - 14$, then $30 - x$, $41 - 30 = 11$.
+2. The differences $3, 5, 7, 9, 11$ are consecutive odd numbers: $x - 14 = 7 \Rightarrow x = 21$; $30 - 21 = 9$ ✓; $41 - 30 = 11$ ✓.
+3. (The terms are $n^2 + 5$: $6, 9, 14, 21, 30, 41$.)
+@@ final | Final answer
+**Option B - 21.**
+@@ option A | incorrect
+25 would give the differences $11$ and $5$, which break the increasing odd pattern.
+@@ option B | correct
+$21 = n^2 + 5$ for $n = 4$ and it makes all differences odd and increasing.
+@@ option C | incorrect
+18 would give the difference $4$ (not odd) from 14, and then $12$ to reach 30.
+@@ option D | incorrect
+20 would give the differences $6$ and $10$, breaking the pattern $7, 9$.
+@@ mistakes | Common mistakes
+- Using differences of differences without checking both sides of the missing term.
+@@ takeaways | GATE takeaway
+Differences $3, 5, 7, 9, 11$ correspond to the squares plus a constant.
+
+=== 2024 | CS-2 | 6 | GA | 6
+status: verified
+derived: C
+@@ concept | Concept: ordering sentences in a passage
+The opening sentence introduces the subject without referring back ("This...", "Thus..."). Demonstratives and connectives ("this massive edifice", "thus") must follow the sentence that supplies their referent.
+@@ understanding | Understanding the question
+Order the sentences P, Q, R, S into a coherent passage about the Himalayas.
+@@ solution | Step-by-step solution
+1. **S** begins the story: a chunk of the Antarctic Plate collided with the Eurasian Plate (no back-reference).
+2. **P** "This fortuitous geological event ..." refers to the collision in S and describes the energy released and the rocks rising to 4 km.
+3. **R** "this massive edifice" refers to the raised rock mass of P; its cooling absorbed carbon dioxide.
+4. **Q** "Thus, the geophysicists tend to think of the Himalayas as an active geological event..." concludes the passage.
+5. Order: S, P, R, Q.
+@@ final | Final answer
+**Option C - SPRQ.**
+@@ option A | incorrect
+It begins with Q, whose "Thus" needs a preceding argument, and it puts P before its referent S.
+@@ option B | incorrect
+It begins with Q ("Thus ...") and then puts R before P, though R's "massive edifice" is the rock mass created in P.
+@@ option C | correct
+S (collision), P (this event raised the rocks), R (this edifice cooled), Q (conclusion).
+@@ option D | incorrect
+It puts R before P, but "this massive edifice" in R presupposes the rising rocks described in P.
+@@ mistakes | Common mistakes
+- Starting with the sentence that has the strongest conclusion word ("Thus").
+@@ takeaways | GATE takeaway
+Resolve each "this/these/thus" by finding the sentence it refers to; chain them.
+
+=== 2024 | CS-2 | 6 | GA | 7
+status: verified
+derived: C
+@@ concept | Concept: profit and loss on equal selling prices
+Cost price from selling price $S$: with profit $p\%$: $CP = S/(1 + p/100)$; with loss $l\%$: $CP = S/(1 - l/100)$.
+@@ understanding | Understanding the question
+Two items sold at the same price $S$; 10% profit on one, 10% loss on the other. Overall result?
+@@ solution | Step-by-step solution
+1. $CP_1 = \dfrac{S}{1.1}$ and $CP_2 = \dfrac{S}{0.9}$.
+2. Total cost $=S\left(\dfrac{1}{1.1} + \dfrac1{0.9}\right) = S\cdot\dfrac{0.9 + 1.1}{0.99} = \dfrac{2S}{0.99}$.
+3. Total selling price $=2S$.
+4. Loss $=\dfrac{2S}{0.99} - 2S = 2S\cdot\dfrac{0.01}{0.99}$; loss percentage $=\dfrac{0.01/0.99}{1/0.99}\times 100\% = 1\%$ of the total cost.
+5. General rule: equal selling price with $x\%$ profit and $x\%$ loss always gives a loss of $x^2/100\ \%$ (here $100/100 = 1\%$).
+@@ final | Final answer
+**Option C - 1% loss.**
+@@ option A | incorrect
+There is a net loss, not a profit: the item sold at a loss has a larger cost and so the loss exceeds the profit.
+@@ option B | incorrect
+There is no profit at all: the 10% loss is taken on a larger cost base than the 10% profit.
+@@ option C | correct
+The overall result is a loss of 1% of the total cost price.
+@@ option D | incorrect
+The loss equals $x^2/100\ \% = 10^2/100 = 1\%$ for $x = 10$, not 2%.
+@@ mistakes | Common mistakes
+- Assuming that equal profit and loss percentages cancel out.
+@@ takeaways | GATE takeaway
+Equal selling price, $x\%$ profit and $x\%$ loss: net loss of $x^2/100\ \%$.
+
+=== 2024 | CS-2 | 6 | GA | 8
+status: verified
+derived: D
+@@ concept | Concept: percentage increase of a share
+Relative (percentage) increase $=\dfrac{\text{new} - \text{old}}{\text{old}}\times 100$. A change from 40% to 65% of the same total is a rise of 25 percentage points, but a **percentage increase** of $25/40 = 62.5\%$.
+@@ understanding | Understanding the question
+Shares of renewable sources (hydro, solar, wind) in 2007 and 2023, with equal total generation. 2007: Hydro 30, Solar 5, Wind 5. 2023: Hydro 35, Solar 20, Wind 10 (percent).
+@@ solution | Step-by-step solution
+1. Renewable share in 2007 $=30 + 5 + 5 = 40\%$.
+2. Renewable share in 2023 $=35 + 20 + 10 = 65\%$.
+3. Percentage increase $=\dfrac{65 - 40}{40}\times 100 = 62.5\%$.
+@@ final | Final answer
+**Option D - 62.5%.**
+@@ option A | incorrect
+25% is the increase in **percentage points** (65 minus 40), not the percentage increase.
+@@ option B | incorrect
+50% does not match $(65-40)/40$; it would correspond to a rise from 40% to 60%.
+@@ option C | incorrect
+77.5% is not obtained from the shares; it would need a 2023 share of 71%.
+@@ option D | correct
+The renewable share rises from 40% to 65%: $(65 - 40)/40 = 0.625$, i.e. a 62.5% increase.
+@@ mistakes | Common mistakes
+- Reporting the difference of the two shares (25) as the percentage increase.
+@@ takeaways | GATE takeaway
+Percentage points differ from percent change: divide by the old value.
+
+=== 2024 | CS-2 | 6 | GA | 9
+status: verified
+derived: A
+@@ concept | Concept: cutting a cube into equal pieces
+A plane cut through the whole cube (each cut goes from one end to the other) doubles the number of pieces at most when it crosses all existing pieces. Three mutually perpendicular planes through the centre give $2\times 2\times 2 = 8$ congruent cubes.
+@@ understanding | Understanding the question
+Cut a cube into 8 pieces of equal size and shape with straight cuts that go all the way through. Minimum number of cuts?
+@@ solution | Step-by-step solution
+1. Each full straight cut can at most double the number of pieces (it splits every piece it passes through into two).
+2. After $k$ cuts at most $2^k$ pieces: to get 8 pieces we need $2^k \ge 8$, i.e. $k \ge 3$.
+3. Three cuts suffice: one parallel to each pair of opposite faces, through the centre, giving 8 equal cubes.
+@@ final | Final answer
+**Option A - 3.**
+@@ option A | correct
+Three perpendicular central cuts give eight equal cubes, and fewer than three cannot give eight pieces.
+@@ option B | incorrect
+Four cuts are more than needed: three already produce the eight pieces.
+@@ option C | incorrect
+Seven cuts would be needed only if each cut added just one piece, which a full cut through the cube does not.
+@@ option D | incorrect
+Eight cuts is far more than the minimum; three suffice.
+@@ mistakes | Common mistakes
+- Counting one new piece per cut instead of doubling.
+@@ takeaways | GATE takeaway
+$k$ straight cuts through a solid give at most $2^k$ pieces if each plane meets all existing pieces.
+
+=== 2024 | CS-2 | 6 | GA | 10
+status: verified
+derived: A
+@@ concept | Concept: neighbour-count puzzles
+Each number tells how many of its (up to eight) neighbouring cells, including diagonals, are **not** crosses.
+@@ understanding | Understanding the question
+Rows: R1 = (1, X, 4, 3); R2 = (X, 5, 5, 4); R3 = (3, X, 6, X); R4 has no crosses. Find the sum of the four numbers in R4.
+@@ solution | Step-by-step solution
+Row 3 is (3, X, 6, X): cells (3,2) and (3,4) are crosses; (3,1) and (3,3) are numbers. For each cell of row 4, count its non-cross neighbours (row 3 neighbours that are numbers, plus left/right neighbours in row 4, which are all numbers):
+
+| Cell | Neighbours | Non-cross count |
+|---|---|---|
+| (4,1) | (3,1) number, (3,2) **X**, (4,2) number | 2 |
+| (4,2) | (3,1) number, (3,2) **X**, (3,3) number, (4,1), (4,3) | 4 |
+| (4,3) | (3,2) **X**, (3,3) number, (3,4) **X**, (4,2), (4,4) | 3 |
+| (4,4) | (3,3) number, (3,4) **X**, (4,3) | 2 |
+
+Sum $=2 + 4 + 3 + 2 = 11$.
+(Consistency check: cell (3,3) shows 6; its neighbours (2,2), (2,3), (2,4), (4,2), (4,3), (4,4) are 6 numbers and (3,2), (3,4) are crosses ✓.)
+@@ final | Final answer
+**Option A - 11.**
+@@ option A | correct
+The four entries of the last row are 2, 4, 3, 2, which add up to 11.
+@@ option B | incorrect
+10 would result from counting one neighbour too few; the table gives 2 + 4 + 3 + 2 = 11.
+@@ option C | incorrect
+12 would result from counting a cross as a neighbour somewhere; the crosses in row 3 are not counted.
+@@ option D | incorrect
+9 would mean missing two neighbours; the correct entries are 2, 4, 3 and 2.
+@@ mistakes | Common mistakes
+- Forgetting the diagonal neighbours in the row above.
+@@ takeaways | GATE takeaway
+Count neighbours cell by cell and check against an already-filled neighbouring number.

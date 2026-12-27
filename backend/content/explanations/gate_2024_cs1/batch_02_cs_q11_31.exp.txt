@@ -1,0 +1,585 @@
+# GATE 2024, paper CS-1 (session 5) - Computer Science Q11-31.
+
+=== 2024 | CS-1 | 5 | CS-1 | 11
+status: verified
+derived: D
+@@ concept | Concept: differentiability of a pointwise maximum
+$f(x) = \max\{g(x), h(x)\}$ equals $g$ where $g \ge h$ and $h$ where $h \ge g$. It can fail to be differentiable only where the two graphs **cross** with **different slopes**.
+@@ understanding | Understanding the question
+$f(x) = \max\{x, x^3\}$. Find the set of points where $f$ is not differentiable.
+@@ solution | Step-by-step solution
+1. Crossings: $x = x^3 \Leftrightarrow x(x-1)(x+1) = 0 \Leftrightarrow x \in \{-1, 0, 1\}$.
+2. Which one is larger on each interval?
+
+| Interval | larger value | $f(x)$ | slope |
+|---|---|---|---|
+| $x < -1$ | $x$ (e.g. $x=-2$: $-2 > -8$) | $x$ | $1$ |
+| $-1 < x < 0$ | $x^3$ (e.g. $-0.5$: $-0.125 > -0.5$) | $x^3$ | $3x^2$ |
+| $0 < x < 1$ | $x$ (e.g. $0.5$: $0.5 > 0.125$) | $x$ | $1$ |
+| $x > 1$ | $x^3$ | $x^3$ | $3x^2$ |
+
+3. Slopes on the two sides of each crossing: at $x=-1$: left $1$, right $3$; at $x=0$: left $0$, right $1$; at $x=1$: left $1$, right $3$. They differ every time, so $f$ has a corner at each point.
+@@ final | Final answer
+**Option D - $\{-1, 0, 1\}$.**
+@@ option A | incorrect
+$2$ is not a crossing point; $x = 2$ lies inside the region where $f = x^3$ and $f$ is smooth there.
+@@ option B | incorrect
+$-2$ is inside the region $x < -1$ where $f(x) = x$, which is smooth, and the set misses the corner at $0$.
+@@ option C | incorrect
+$\{0, 1\}$ omits the corner at $x = -1$, where the slope jumps from $1$ to $3$.
+@@ option D | correct
+Corners occur exactly at the three crossing points $-1, 0, 1$.
+@@ mistakes | Common mistakes
+- Forgetting that $x^3 > x$ again on $(-1, 0)$, which creates the third corner at $-1$.
+@@ takeaways | GATE takeaway
+For $\max/\min$ of smooth functions, test only the crossing points and compare the slopes on both sides.
+
+=== 2024 | CS-1 | 5 | CS-1 | 12
+status: verified
+derived: B
+@@ concept | Concept: product of eigenvalues
+The product of the eigenvalues of a square matrix equals its determinant (with multiplicity), and the sum equals the trace.
+@@ understanding | Understanding the question
+$A = \begin{pmatrix}1&2&3\\4&5&6\\7&8&9\end{pmatrix}$. Find the product of all eigenvalues.
+@@ solution | Step-by-step solution
+1. $\det A = 1(45 - 48) - 2(36 - 42) + 3(32 - 35) = -3 + 12 - 9 = 0$.
+2. Quick check: $R_3 - R_2 = (3,3,3) = R_2 - R_1$, so the rows are linearly dependent and $\det A = 0$.
+3. Product of eigenvalues $=\det A = 0$ (the matrix is singular: one eigenvalue is 0).
+@@ final | Final answer
+**Option B - 0.**
+@@ option A | incorrect
+$-1$ would be the determinant of a different matrix; the rows of this matrix are dependent, so the determinant is 0.
+@@ option B | correct
+The determinant is 0, so the product of the eigenvalues is 0.
+@@ option C | incorrect
+$1$ is not the determinant: a singular matrix has determinant 0.
+@@ option D | incorrect
+$2$ is neither the determinant nor any product of the eigenvalues here; the matrix has eigenvalue 0.
+@@ mistakes | Common mistakes
+- Multiplying the diagonal entries ($1\cdot5\cdot9 = 45$): the product of the eigenvalues is the determinant, not the diagonal product.
+@@ takeaways | GATE takeaway
+$\prod\lambda_i = \det A$ and $\sum\lambda_i = \text{tr}A$; dependent rows give a zero eigenvalue.
+
+=== 2024 | CS-1 | 5 | CS-1 | 13
+status: verified
+derived: B
+@@ concept | Concept: overflow in 5-bit two's complement
+The range is $-16 \ldots +15$. A result outside this range (positive too big: overflow; negative too small: underflow) cannot be represented.
+@@ understanding | Understanding the question
+$A = 01010 = +10$, $B = 11010 = -6$ ($11010_2 = 26 - 32$). Which operation overflows or underflows?
+@@ solution | Step-by-step solution
+
+| Operation | Value | In $[-16, 15]$? |
+|---|---|---|
+| $A + B$ | $10 - 6 = 4$ | yes |
+| **$A - B$** | $10 + 6 = 16$ | **no (overflow)** |
+| $B - A$ | $-6 - 10 = -16$ | yes (the minimum value) |
+| $2B$ | $-12$ | yes |
+
+Only $A - B = 16$ exceeds the largest representable value $15$.
+@@ final | Final answer
+**Option B - $A - B$.**
+@@ option A | incorrect
+$A + B = 4$ lies inside the range, so there is no overflow.
+@@ option B | correct
+$A - B = 10 - (-6) = 16 > 15$, which cannot be represented in 5 bits.
+@@ option C | incorrect
+$B - A = -16$ is exactly the smallest representable value ($10000_2$), so there is no underflow.
+@@ option D | incorrect
+$2B = -12$ is inside the range $[-16, 15]$ (a left shift of $11010$ gives $10100 = -12$).
+@@ mistakes | Common mistakes
+- Treating $-16$ as out of range: five-bit two's complement goes down to $-16$.
+@@ takeaways | GATE takeaway
+$n$-bit two's complement range: $-2^{n-1}$ to $2^{n-1} - 1$; test every result against it.
+
+=== 2024 | CS-1 | 5 | CS-1 | 14
+status: verified
+derived: B
+@@ concept | Concept: independence of events defined by relative orders
+In a uniformly random permutation, the relative order of one set of elements is independent of the relative order of a **disjoint** set of elements.
+@@ understanding | Understanding the question
+$X$: 1 occurs before 2. $Y$: 3 occurs before 4. Which statement is true?
+@@ solution | Step-by-step solution
+1. $P(X) = \tfrac12$ (by symmetry 1 is before 2 as often as after) and $P(Y) = \tfrac12$.
+2. $P(X \cap Y)$: of the $4!$ relative orders of $\{1,2,3,4\}$ exactly $\tfrac14$ have 1 before 2 and 3 before 4 ($2\cdot 2$ choices per pair out of $4$ possibilities): $P(X\cap Y) = \tfrac14 = P(X)P(Y)$.
+3. So $X$ and $Y$ are **independent** (B).
+4. Not mutually exclusive: both can happen (A false). Not exhaustive: both can fail, e.g. 2 before 1 and 4 before 3 (C false). Equal probabilities, so neither is more likely (D false).
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+Both events occur in permutations like $1,2,3,4$, so $P(X\cap Y) = \tfrac14 > 0$.
+@@ option B | correct
+$P(X\cap Y) = \tfrac14 = \tfrac12\cdot\tfrac12 = P(X)P(Y)$.
+@@ option C | incorrect
+Neither event happens in a permutation such as $2,1,4,3$, so "either $X$ or $Y$" is not certain.
+@@ option D | incorrect
+$P(X) = P(Y) = \tfrac12$ by symmetry, so $X$ is not more likely.
+@@ mistakes | Common mistakes
+- Thinking that sharing a permutation makes the events dependent. Disjoint pairs have independent relative orders.
+@@ takeaways | GATE takeaway
+Relative orders of disjoint element sets in a random permutation are independent.
+
+=== 2024 | CS-1 | 5 | CS-1 | 15
+status: verified
+derived: C
+@@ concept | Concept: DMA modes and I/O techniques
+- **Cycle stealing DMA:** the controller takes the bus for **one word** at a time, then releases it.
+- **Burst DMA:** the controller keeps the bus for a whole block: higher throughput for bulk transfers.
+- **Programmed I/O:** the CPU polls the device status in a loop, wasting cycles.
+- **Interrupt-driven I/O:** the CPU works until the device interrupts, so utilisation is better than for polling.
+- **Vectored interrupts:** the device supplies the address of its handler, so the CPU does not search for the source.
+@@ understanding | Understanding the question
+Find the **false** statement among the four statements about DMA and I/O.
+@@ solution | Step-by-step solution
+1. **(A)** True: in cycle stealing one word moves per stolen bus cycle.
+2. **(B)** True: burst mode transfers a block without releasing the bus, so throughput is higher.
+3. **(C)** "Programmed I/O has better CPU utilisation than interrupt-driven I/O" is **false**: polling keeps the CPU busy waiting.
+4. **(D)** True: vectored interrupts give the handler address directly, so the ISR starts sooner.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+This is a true description of cycle stealing: one word per stolen cycle.
+@@ option B | incorrect
+This statement is true: burst mode holds the bus for the whole block, so it moves bulk data faster than cycle stealing.
+@@ option C | correct
+This is the false statement: programmed I/O wastes CPU time on polling, so interrupt-driven I/O has the better CPU utilisation.
+@@ option D | incorrect
+This is true: with vectored interrupts the handler's address comes with the interrupt, so no polling of devices is needed to find it.
+@@ mistakes | Common mistakes
+- Reading C the other way round.
+@@ takeaways | GATE takeaway
+CPU utilisation: DMA $>$ interrupt-driven $>$ programmed I/O.
+
+=== 2024 | CS-1 | 5 | CS-1 | 16
+status: verified
+derived: C
+@@ concept | Concept: order of events when loading a web page
+A browser must (1) resolve the host name (DNS), (2) open a TCP connection (SYN), (3) send the HTTP request for the main page, and only after parsing the page (4) request embedded objects.
+@@ understanding | Understanding the question
+Caches empty; a single TCP connection is used. Put the four outgoing packets in time order: (i) GET index, (ii) DNS request, (iii) GET image, (iv) TCP SYN.
+@@ solution | Step-by-step solution
+1. Without the IP address no packet can be sent to the server: **DNS request first** (ii).
+2. Then the **TCP SYN** (iv) to the resolved address.
+3. After the handshake, **GET index page** (i).
+4. The image URLs appear in the index page, so **GET image** (iii) comes last.
+5. Order: (ii), (iv), (i), (iii).
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+It sends the SYN before the DNS request, but the browser does not know the server's IP address yet.
+@@ option B | incorrect
+It requests an image before the index page, but the image is only discovered by reading the index page.
+@@ option C | correct
+DNS lookup first, then the TCP SYN, then GET for the index page, then GET for the image.
+@@ option D | incorrect
+It starts with the SYN, which needs the IP address from DNS.
+@@ mistakes | Common mistakes
+- Putting the connection set-up before the name resolution.
+@@ takeaways | GATE takeaway
+Name lookup, then connection, then main page, then embedded objects.
+
+=== 2024 | CS-1 | 5 | CS-1 | 17
+status: verified
+derived: A
+@@ concept | Concept: tight bounds of an algorithm
+$\Theta(N)$ means both $O(N)$ and $\Omega(N)$. To confirm that an array is sorted, **every adjacent pair** must be compared (if a pair is skipped, the answer could be wrong).
+@@ understanding | Understanding the question
+A single pass compares each element only with its neighbour. Which asymptotic statement about the worst-case time is correct?
+@@ solution | Step-by-step solution
+1. The pass makes $N - 1$ comparisons: time $O(N)$.
+2. In the worst case (a sorted array) all $N - 1$ comparisons are needed, so time $\Omega(N)$.
+3. Hence $\Theta(N)$: both $O(N)$ and $\Omega(N)$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The worst case needs $N - 1$ comparisons: $\Theta(N)$.
+@@ option B | incorrect
+The worst case does need linear time, so $\Omega(N)$ also holds.
+@@ option C | incorrect
+The algorithm does not take more than linear time: one pass gives $O(N)$.
+@@ option D | incorrect
+Both bounds hold, so neither "not $O(N)$" nor "not $\Omega(N)$" can be true.
+@@ mistakes | Common mistakes
+- Confusing best-case early exit (not sorted found early) with the worst case.
+@@ takeaways | GATE takeaway
+A single pass with constant work per element is $\Theta(N)$ in the worst case.
+
+=== 2024 | CS-1 | 5 | CS-1 | 18
+status: verified
+derived: C
+@@ concept | Concept: integer division in C
+For `int` operands `/` truncates towards zero: $6/12 = 0$, $1/12 = 0$.
+@@ understanding | Understanding the question
+`int a = 6, b = 0; while (a < 10) { a = a / 12 + 1; a += b; }` What happens?
+@@ solution | Step-by-step solution
+1. Iteration 1: $a = 6/12 + 1 = 0 + 1 = 1$; `a += b` adds 0: $a = 1$.
+2. Condition $1 < 10$ is true; iteration 2: $a = 1/12 + 1 = 1$; $a = 1$ again.
+3. The value stays 1 for ever, always below 10: the loop never ends.
+@@ final | Final answer
+**Option C - the program gets stuck in an infinite loop.**
+@@ option A | incorrect
+9 would be printed only if the loop ended with $a = 9$, but $a$ stays at 1.
+@@ option B | incorrect
+The loop exits only when $a \ge 10$; $a$ never grows beyond 1.
+@@ option C | correct
+$a$ is $1$ after every iteration, so the condition $a < 10$ never becomes false.
+@@ option D | incorrect
+Printing 6 would need the loop not to execute at all, but $6 < 10$ so the loop runs (and never ends).
+@@ mistakes | Common mistakes
+- Using real division ($6/12 = 0.5$).
+@@ takeaways | GATE takeaway
+Trace a loop until the variables repeat; a repeated state with a true condition means an infinite loop.
+
+=== 2024 | CS-1 | 5 | CS-1 | 19
+status: verified
+derived: C
+@@ concept | Concept: recursion that prints on the way back
+Statements placed **after** the recursive call run in reverse order of the calls. Each call keeps its own local variable `a` on the stack.
+@@ understanding | Understanding the question
+`fX()` reads a char into `a`; if it is not newline it calls `fX()` recursively; then it prints `a` unless it is a newline. Input: `1234` followed by newline.
+@@ solution | Step-by-step solution
+1. Call 1 reads `'1'`, recurses; call 2 reads `'2'`; call 3 reads `'3'`; call 4 reads `'4'`; call 5 reads `'\n'`, does not recurse and prints nothing.
+2. Unwinding: call 4 prints `4`, then call 3 prints `3`, then call 2 prints `2`, then call 1 prints `1`.
+3. Output: `4321`.
+@@ final | Final answer
+**Option C - 4321.**
+@@ option A | incorrect
+The recursion stops when the newline is read, so the program terminates.
+@@ option B | incorrect
+After the recursion ends each call prints its own character, so there is output.
+@@ option C | correct
+Characters are printed while the calls return, last read first: `4321`.
+@@ option D | incorrect
+`1234` would be printed if `putchar(a)` were placed before the recursive call; here it is after.
+@@ mistakes | Common mistakes
+- Thinking that the print happens in read order.
+@@ takeaways | GATE takeaway
+Print after recursion reverses; print before recursion keeps the order.
+
+=== 2024 | CS-1 | 5 | CS-1 | 20
+status: review
+derived: D
+note: The four ER diagrams (i) to (iv) are drawn on page 14 of the original paper and are not in the dataset (only the statement that the correct one is (iv) is given). The key (D = diagram (iv)) is followed; the explanation shows what a correct diagram must contain.
+@@ concept | Concept: translating a specification into an ER diagram
+Nouns become **entity sets**, verbs become **relationship sets**. The cardinalities (one-to-many, many-to-many) follow from the sentence meaning.
+@@ understanding | Understanding the question
+"Instructors teach courses. Students register for courses. Courses are allocated classrooms. Instructors guide students." Which ER diagram represents it correctly?
+@@ solution | Step-by-step solution
+1. Entities: **Instructor**, **Course**, **Student**, **Classroom**.
+2. Relationships: **teach** (Instructor-Course), **register** (Student-Course), **allocated** (Course-Classroom), **guide** (Instructor-Student).
+3. A correct diagram therefore has exactly these four relationships connecting the right pairs of entities, with no extra entity or missing link.
+4. According to the official key, diagram (iv) is the one that has all four relationships between the correct pairs.
+@@ final | Final answer
+**Option D - diagram (iv)** (as per the official key).
+@@ option A | incorrect
+According to the key, diagram (i) does not connect the four entities with the four relationships of the specification (for example it omits or misplaces one of them).
+@@ option B | incorrect
+According to the key, diagram (ii) misrepresents at least one relationship (a wrong pair of entities or a missing relationship).
+@@ option C | incorrect
+According to the key, diagram (iii) is not a faithful rendering of the specification.
+@@ option D | correct
+Diagram (iv) models the entities Instructor, Course, Student and Classroom with teach, register, allocated and guide between the correct pairs.
+@@ mistakes | Common mistakes
+- Attaching "guide" to Course instead of Student.
+@@ takeaways | GATE takeaway
+List entities (nouns) and relationships (verbs) with the entities they connect, then match the diagram.
+
+=== 2024 | CS-1 | 5 | CS-1 | 21
+status: verified
+derived: A
+@@ concept | Concept: B+ tree occupancy rules
+For a B+ tree of order $m$, every node except the **root** must be at least half full (at least $\lceil m/2\rceil$ children for internal nodes, and a minimum number of keys in leaves). The root may hold as few as 2 children (or 1 key if it is also a leaf).
+@@ understanding | Understanding the question
+For which node(s) is the 50% occupancy requirement relaxed?
+@@ solution | Step-by-step solution
+1. A deletion that leaves a non-root node under half full triggers redistribution or merging, so non-root leaves and internal nodes keep the minimum.
+2. The root is exempt: with few keys in the whole tree, it holds only what exists.
+3. So the relaxation applies only to the root: option A.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The root is the only node allowed to be less than half full.
+@@ option B | incorrect
+Leaves (other than a root that is also a leaf) must keep the minimum occupancy; underflow triggers merging or redistribution.
+@@ option C | incorrect
+Non-root internal nodes also need at least half of their pointers, otherwise the tree is rebalanced.
+@@ option D | incorrect
+The leftmost leaf has no special exemption; all non-root leaves obey the minimum.
+@@ mistakes | Common mistakes
+- Exempting leaves because they "store data".
+@@ takeaways | GATE takeaway
+B and B+ trees: every non-root node is at least half full.
+
+=== 2024 | CS-1 | 5 | CS-1 | 22
+status: verified
+derived: A,C
+@@ concept | Concept: first normal form (1NF)
+A relation is in 1NF if every attribute value is **atomic** (no repeating groups, no sets, no composite structure within one column). 1NF says nothing about keys: relations may have composite keys, several candidate keys and foreign keys.
+@@ understanding | Understanding the question
+Which statements about a relation in 1NF are true?
+@@ solution | Step-by-step solution
+1. **(A)** A multi-attribute (composite) key is allowed in 1NF. True.
+2. **(B)** "R cannot have a foreign key": foreign keys are permitted. False.
+3. **(C)** "R cannot have a composite attribute": a composite attribute (for example an address with sub-parts treated as one attribute) is non-atomic; in the relational model it must be flattened into atomic columns. True (as per the key).
+4. **(D)** "R cannot have more than one candidate key": a relation may have several candidate keys. False.
+@@ final | Final answer
+**Options A and C.**
+@@ option A | correct
+Composite keys such as $(\text{StudentID}, \text{CourseID})$ are allowed in 1NF.
+@@ option B | incorrect
+Foreign keys are allowed in 1NF; they are a referential integrity feature unrelated to atomicity.
+@@ option C | correct
+1NF requires atomic attribute values, so a composite (non-atomic) attribute is not allowed.
+@@ option D | incorrect
+A relation can have several candidate keys and still be in 1NF.
+@@ mistakes | Common mistakes
+- Confusing "multi-attribute key" with "composite attribute"; the first is allowed, the second is not.
+@@ takeaways | GATE takeaway
+1NF = atomic values only; keys and foreign keys are not restricted by 1NF.
+
+=== 2024 | CS-1 | 5 | CS-1 | 23
+status: verified
+derived: C,D
+@@ concept | Concept: closure properties of regular languages
+Regular languages are closed under complement, union, intersection and difference. If $L$ is not regular then $\overline L$ is not regular (otherwise complementing again would make $L$ regular).
+@@ understanding | Understanding the question
+$L_1, L_2$ regular, $L_3$ not regular. Which statements are always true?
+@@ solution | Step-by-step solution
+1. **(A)** $L_1 \cap \overline{L_2} = \varnothing$ says only that $L_1 \subseteq L_2$, which does not give equality. For example $L_1 = \{a\}$, $L_2 = \{a, b\}$: the intersection is empty yet $L_1 \ne L_2$. So "iff" fails. False.
+2. **(B)** $L_1 \cup L_3$ not regular? With $L_1 = \Sigma^*$ the union is $\Sigma^*$, regular. False.
+3. **(C)** $\overline{L_3}$ is not regular. True.
+4. **(D)** $\overline{L_1} \cup \overline{L_2}$ is regular by closure. True.
+@@ final | Final answer
+**Options C and D.**
+@@ option A | incorrect
+$L_1 \cap \overline{L_2} = \varnothing$ only gives $L_1 \subseteq L_2$; with $L_1 = \{a\}$ and $L_2 = \{a,b\}$ it holds but $L_1 \ne L_2$.
+@@ option B | incorrect
+Take $L_1 = \Sigma^*$: then $L_1 \cup L_3 = \Sigma^*$, which is regular, so the union need not be non-regular.
+@@ option C | correct
+If $\overline{L_3}$ were regular, then $L_3 = \overline{\overline{L_3}}$ would be regular.
+@@ option D | correct
+Complements and unions of regular languages are regular.
+@@ mistakes | Common mistakes
+- Believing that equality of languages is equivalent to emptiness of one difference.
+@@ takeaways | GATE takeaway
+$L_1 = L_2 \Leftrightarrow (L_1 \cap \overline{L_2}) = \varnothing$ **and** $(L_2 \cap \overline{L_1}) = \varnothing$.
+
+=== 2024 | CS-1 | 5 | CS-1 | 24
+status: verified
+derived: D
+@@ concept | Concept: what threads share and what they own
+Threads of one process **share** the address space (code, data, heap), the open files and the process id; each thread has its **own** stack, program counter and registers. Because they share memory, the OS does not protect one thread from another within a process. Threads can be implemented at user level or kernel level.
+@@ understanding | Understanding the question
+Which statements about threads are true?
+@@ solution | Step-by-step solution
+1. **(A)** "Only in kernel space": false; user-level thread libraries exist.
+2. **(B)** "Each thread has its own file descriptor table": false; the table belongs to the process and is shared.
+3. **(C)** "All threads share a common stack": false; each thread needs its own stack for its own call frames.
+4. **(D)** "Threads of a process are not protected from each other by default": true; they share memory.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+User-level threads are implemented by a library without kernel support, so kernel space is not the only place.
+@@ option B | incorrect
+Open files belong to the process, so all threads share one file descriptor table.
+@@ option C | incorrect
+Each thread has a separate stack; sharing one stack would mix the call frames of different threads.
+@@ option D | correct
+Threads share the same address space, so one thread can read or overwrite another thread's data.
+@@ mistakes | Common mistakes
+- Believing that threads have separate address spaces like processes.
+@@ takeaways | GATE takeaway
+Shared: code, data, heap, files. Private: stack, registers, PC.
+
+=== 2024 | CS-1 | 5 | CS-1 | 25
+status: verified
+derived: B,C
+@@ concept | Concept: five-state process model
+States: New, Ready, Running, Waiting (blocked), Terminated. Allowed transitions: New$\to$Ready; Ready$\to$Running (dispatch); Running$\to$Ready (preemption); Running$\to$Waiting (I/O or event wait); Waiting$\to$Ready (event completes); Running$\to$Terminated.
+@@ understanding | Understanding the question
+Which of the listed transitions are **not** possible?
+@@ solution | Step-by-step solution
+1. **Running $\to$ Ready:** possible (time slice expires or a higher priority process arrives).
+2. **Waiting $\to$ Running:** **not possible**; a process whose I/O completes goes to Ready and waits for the dispatcher.
+3. **Ready $\to$ Waiting:** **not possible**; a ready process is not executing, so it cannot issue a blocking request.
+4. **Running $\to$ Terminated:** possible (exit).
+@@ final | Final answer
+**Options B and C.**
+@@ option A | incorrect
+Preemption moves a running process back to the ready queue, so this transition is possible.
+@@ option B | correct
+A waiting process must first become ready; only the scheduler moves it to running.
+@@ option C | correct
+A process becomes waiting only by blocking itself while running, so Ready to Waiting is impossible.
+@@ option D | incorrect
+A running process terminates by calling exit or by being killed, so this transition is possible.
+@@ mistakes | Common mistakes
+- Allowing Waiting $\to$ Running because the event has completed; the scheduler must still choose the process.
+@@ takeaways | GATE takeaway
+Only Running processes block, terminate or get preempted; Waiting processes return through Ready.
+
+=== 2024 | CS-1 | 5 | CS-1 | 26
+status: verified
+derived: A,D
+@@ concept | Concept: top-down versus bottom-up parsers
+- **Top-down:** recursive descent, **predictive** parsers, **LL(k)**: build the parse tree from the root, using leftmost derivations.
+- **Bottom-up:** **shift-reduce**, **LR**, SLR, LALR, operator-precedence: build the tree from the leaves, reducing handles (reverse rightmost derivation).
+@@ understanding | Understanding the question
+Which of the parsers listed are bottom-up?
+@@ solution | Step-by-step solution
+1. Shift-reduce parser: bottom-up (shift symbols, reduce handles). ✔
+2. Predictive parser: top-down. ✘
+3. LL(1) parser: top-down. ✘
+4. LR parser: bottom-up. ✔
+@@ final | Final answer
+**Options A and D.**
+@@ option A | correct
+A shift-reduce parser shifts input onto a stack and reduces handles: the bottom-up method.
+@@ option B | incorrect
+A predictive parser chooses productions from the lookahead, building the tree from the root, so it is top-down.
+@@ option C | incorrect
+LL(1) scans left to right producing a leftmost derivation: top-down.
+@@ option D | correct
+LR parsers perform a rightmost derivation in reverse by shifting and reducing: bottom-up.
+@@ mistakes | Common mistakes
+- Thinking that "LR" and "LL" are both bottom-up because they share the letter L.
+@@ takeaways | GATE takeaway
+LL = top-down, LR = bottom-up.
+
+=== 2024 | CS-1 | 5 | CS-1 | 27
+status: verified
+derived: B,C
+@@ concept | Concept: probability of unions and differences
+$P(A\cup B) = P(A) + P(B) - P(A\cap B)$; $P(A\cap B^c) = P(A) - P(A\cap B)$; $P(A^c\cap B^c) = 1 - P(A\cup B)$ (De Morgan); independence needs $P(A\cap B) = P(A)P(B)$.
+@@ understanding | Understanding the question
+$P(A) = 0.3$, $P(B) = 0.5$, $P(A\cap B) = 0.1$. Which statements are true?
+@@ solution | Step-by-step solution
+1. **(A)** $P(A)P(B) = 0.15 \ne 0.1$: not independent. False.
+2. **(B)** $P(A\cup B) = 0.3 + 0.5 - 0.1 = 0.7$. True.
+3. **(C)** $P(A\cap B^c) = 0.3 - 0.1 = 0.2$. True.
+4. **(D)** $P(A^c\cap B^c) = 1 - 0.7 = 0.3 \ne 0.4$. False.
+@@ final | Final answer
+**Options B and C.**
+@@ option A | incorrect
+Independence would need $P(A\cap B) = 0.15$, but it is $0.1$.
+@@ option B | correct
+$P(A\cup B) = 0.3 + 0.5 - 0.1 = 0.7$ by inclusion-exclusion.
+@@ option C | correct
+The part of $A$ outside $B$ has probability $0.3 - 0.1 = 0.2$.
+@@ option D | incorrect
+$P(A^c\cap B^c) = 1 - P(A\cup B) = 0.3$, not $0.4$.
+@@ mistakes | Common mistakes
+- Using $1 - 0.6$ for the neither-event probability (adding 0.3 + 0.5 without subtracting the overlap).
+@@ takeaways | GATE takeaway
+Neither-$A$-nor-$B$ is $1 - P(A\cup B)$.
+
+=== 2024 | CS-1 | 5 | CS-1 | 28
+status: verified
+derived: A,C
+@@ concept | Concept: static hazards from unequal path delays
+If a signal reaches a gate along two paths of different delay, the gate can briefly see inconsistent values. $Y = X\cdot\overline{X}$ is **0** for every input value, but with delays a **static-0 hazard** can produce a short pulse of 1.
+@@ understanding | Understanding the question
+$X$ and $\overline{X}$ (through an inverter) feed an AND gate producing $Y$. Which statements hold?
+@@ solution | Step-by-step solution
+1. **No delays:** $X$ and $\overline X$ are always opposite, so $Y = X\overline X = 0$. (A) true, (B) false.
+2. **Delays, $X$: 0 $\to$ 1:** the direct input of the AND rises immediately, but the inverter output falls only after the inverter delay. For a short time both AND inputs are 1, so $Y$ pulses to 1. (C) true.
+3. **Delays, $X$: 1 $\to$ 0:** the direct input falls immediately (so the AND output is 0 from the start) while the inverter output rises later. At no time are both inputs 1, so $Y$ stays 0 and cannot have a transient 0 (it is already 0). (D) false.
+
+```svg
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 220' width='560' height='220'><rect width='560' height='220' fill='#ffffff'/><path d='M60,50 L200,50 L200,30 L460,30' fill='none' stroke='#1d4ed8' stroke-width='2.5'/><text x='10' y='44' text-anchor='start' font-size='12' fill='#1d4ed8' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>X</text><path d='M60,90 L230,90 L230,110 L460,110' fill='none' stroke='#b45309' stroke-width='2.5'/><text x='10' y='104' text-anchor='start' font-size='12' fill='#b45309' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>NOT X</text><path d='M60,170 L200,170 L200,150 L230,150 L230,170 L460,170' fill='none' stroke='#dc2626' stroke-width='2.5'/><text x='10' y='164' text-anchor='start' font-size='12' fill='#dc2626' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>Y = X AND NOT X</text><rect x='200' y='140' width='30' height='38' fill='#fecaca' opacity='0.5'/><text x='330' y='130' text-anchor='start' font-size='11' fill='#374151' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>with gate delays the inverter output still</text><text x='330' y='146' text-anchor='start' font-size='11' fill='#374151' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>shows 1 for a short time after X rises:</text><text x='330' y='162' text-anchor='start' font-size='11' fill='#dc2626' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>both AND inputs are 1 and Y glitches to 1</text><text x='60' y='205' text-anchor='start' font-size='12' fill='#065f46' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>ideal (no delay): Y = X . NOT X = 0 always</text></svg>
+```
+@@ final | Final answer
+**Options A and C.**
+@@ option A | correct
+$Y = X\cdot\overline X = 0$ for every steady value of $X$.
+@@ option B | incorrect
+$X$ and its complement are never both 1 in the ideal circuit, so $Y$ is never 1.
+@@ option C | correct
+After a rising $X$ the inverter output remains 1 for one inverter delay, so both AND inputs are 1 and a glitch appears.
+@@ option D | incorrect
+On a falling $X$ the AND output is already 0 and never leaves 0, so a transient zero cannot occur (the output is a constant zero that is not interrupted).
+@@ mistakes | Common mistakes
+- Assuming that a constant output in the ideal circuit is constant in the real one.
+@@ takeaways | GATE takeaway
+Static-0 hazard: $Y = X\overline X$ glitches to 1 when $X$ rises (inverter slower than the direct path).
+
+=== 2024 | CS-1 | 5 | CS-1 | 29
+status: verified
+derived: A,D
+@@ concept | Concept: TCP three-way handshake
+Client sends SYN with a chosen **initial sequence number** (ISN). The server answers with SYN-ACK carrying its own ISN and an acknowledgement number equal to **client ISN + 1** (SYN occupies one sequence number). The client completes with an ACK.
+@@ understanding | Understanding the question
+$N_P$ is the sequence number in P's SYN and $N_Q$ the acknowledgement number in Q's SYN-ACK. Which statements are correct?
+@@ solution | Step-by-step solution
+1. **(A)** ISNs are chosen unpredictably (randomly) to avoid old duplicates and spoofing. True.
+2. **(B)** "Always 0": false.
+3. **(C)** $N_Q = N_P$: false; the SYN consumes one number.
+4. **(D)** $N_Q = N_P + 1$: true.
+@@ final | Final answer
+**Options A and D.**
+@@ option A | correct
+Implementations choose a (pseudo)random ISN for every new connection.
+@@ option B | incorrect
+The initial sequence number is not fixed at 0; it is chosen per connection.
+@@ option C | incorrect
+The acknowledgement number is the next sequence number expected, which is $N_P + 1$, not $N_P$.
+@@ option D | correct
+The SYN flag consumes one sequence number, so the SYN-ACK acknowledges $N_P + 1$.
+@@ mistakes | Common mistakes
+- Forgetting that SYN and FIN each consume one sequence number.
+@@ takeaways | GATE takeaway
+SYN: seq = x. SYN-ACK: seq = y, ack = x + 1. ACK: ack = y + 1.
+
+=== 2024 | CS-1 | 5 | CS-1 | 30
+status: verified
+derived: A,B,C
+@@ concept | Concept: data forwarding in a pipeline
+When an instruction needs a result that is not yet written back, **forwarding (bypassing)** sends the result from the pipeline register of an earlier stage directly to the input of a later stage of the dependent instruction, avoiding a stall. It needs extra **multiplexers and data paths**. Some hazards (for example a load followed by a use) still need a stall.
+@@ understanding | Understanding the question
+Which statements about forwarding in a 5-stage pipeline are correct?
+@@ solution | Step-by-step solution
+1. **(A)** Forwarding passes the result of a source stage of an earlier instruction to the needed stage of a later one. True.
+2. **(B)** A value at the output of MEM (for example a loaded value or an ALU result in the MEM/WB register) can be forwarded to the EX stage input of the next instruction. True.
+3. **(C)** Forwarding cannot remove all stalls: a load-use dependency needs at least one stall cycle (the loaded data exists only at the end of MEM). True.
+4. **(D)** "No extra hardware": false; the bypass multiplexers, comparators and wires are extra hardware.
+@@ final | Final answer
+**Options A, B and C.**
+@@ option A | correct
+This is the definition of forwarding: the result of an earlier instruction is routed from where it is produced to where a later instruction needs it.
+@@ option B | correct
+The MEM/WB pipeline register can feed the EX stage of the following instruction through a bypass multiplexer.
+@@ option C | correct
+A load followed immediately by an instruction using the loaded register still needs a stall.
+@@ option D | incorrect
+Forwarding needs bypass paths, multiplexers and hazard-detection logic, i.e. extra hardware.
+@@ mistakes | Common mistakes
+- Believing that forwarding removes every data hazard.
+@@ takeaways | GATE takeaway
+Forwarding costs hardware and removes most, not all, data-hazard stalls (load-use remains).
+
+=== 2024 | CS-1 | 5 | CS-1 | 31
+status: verified
+derived: A,C
+@@ concept | Concept: what NAT changes in an outgoing packet
+A NAT device rewrites the **source IP address** (and usually the source port) of packets leaving the private network. Because the header contents change, the **IP header checksum** must be recomputed (and the TCP/UDP checksum too, as it covers the pseudo-header). Destination address and the packet length stay the same.
+@@ understanding | Understanding the question
+Which IP-header fields change for a packet that leaves the internal network through NAT?
+@@ solution | Step-by-step solution
+1. **Source IP:** replaced by the NAT's public address. Modified. ✔
+2. **Destination IP:** unchanged for outbound packets. ✘
+3. **Header checksum:** recomputed because the source address changed. ✔
+4. **Total length:** the payload and header sizes are unchanged. ✘
+@@ final | Final answer
+**Options A and C.**
+@@ option A | correct
+The private source address is replaced by the NAT's public address.
+@@ option B | incorrect
+The destination of an outbound packet is the external server's address, which the NAT leaves as it is.
+@@ option C | correct
+Changing the source address invalidates the old checksum, so the NAT writes a new one.
+@@ option D | incorrect
+Rewriting addresses and ports does not change the length of the datagram.
+@@ mistakes | Common mistakes
+- Forgetting the checksum update.
+@@ takeaways | GATE takeaway
+Outbound NAT: source IP (and port) and the checksums change.

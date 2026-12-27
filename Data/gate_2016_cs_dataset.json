@@ -333,7 +333,7 @@
     "correct_answer": null,
     "accepted_min": 11.0,
     "accepted_max": 11.0,
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Propositional Logic - Simplification and Satisfiability",
     "explanation": "By De Morgan's law, NOT((p => q) AND (NOT r OR NOT s)) <=> NOT(p => q) OR (r AND s) <=> (p AND NOT q) OR (r AND s). No integer x >= 2 is both a perfect square and prime, so (r AND s) is always false. Thus we need (p AND NOT q): x in {8, 9, 10, 11, 12} and x is NOT composite, which uniquely gives x = 11.",
     "difficulty": "Easy",
@@ -360,7 +360,7 @@
     "correct_answer": [
       "B"
     ],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Combinatorics - Recurrence Relations",
     "explanation": "A valid n-bit string either ends in '0' (preceded by any valid (n-1)-bit string: a_{n-1} ways) or ends in '01' (preceded by any valid (n-2)-bit string: a_{n-2} ways). Thus a_n = a_{n-1} + a_{n-2}.",
     "why_others_are_wrong": {
@@ -846,7 +846,7 @@
     "correct_answer": [
       "A"
     ],
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "CPU Scheduling - Optimality of SJF/SRTF",
     "explanation": "When all processes arrive simultaneously, Shortest Remaining Time First (SRTF) behaves identically to Shortest Job First (SJF), which is provably optimal for minimizing average waiting time.",
     "why_others_are_wrong": {
@@ -1033,7 +1033,7 @@
     "correct_answer": null,
     "accepted_min": 10.0,
     "accepted_max": 10.0,
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Combinatorics - Generating Functions",
     "explanation": "Factor out x^3 from each factor: (x^3 + x^4 + ...)^3 = x^9 * (1 + x + x^2 + ...)^3 = x^9 * (1 - x)^(-3). We need the coefficient of x^(12 - 9) = x^3 in (1 - x)^(-3), which is C(3 + 3 - 1, 3) = C(5, 3) = 10.",
     "difficulty": "Easy",
@@ -1055,7 +1055,7 @@
     "correct_answer": null,
     "accepted_min": 197.9,
     "accepted_max": 198.1,
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Combinatorics - Summation and Recurrence Relations",
     "explanation": "Note a_1 = 8 = 6(1)^2 + 2(1). Thus a_n = sum_{k=1}^n (6k^2 + 2k) = 6 * n(n+1)(2n+1)/6 + 2 * n(n+1)/2 = n(n+1)(2n+1) + n(n+1) = n(n+1)(2n+2) = 2n(n+1)^2. For n = 99: a_99 = 2 * 99 * 100^2 = 198 * 10^4. Hence K = 198.",
     "difficulty": "Easy",
@@ -1077,7 +1077,7 @@
     "correct_answer": null,
     "accepted_min": 2.0,
     "accepted_max": 2.0,
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Functions and Number Theory - Equivalence Classes",
     "explanation": "Notice both operations preserve divisibility by 5: dividing an even number by 2 preserves (n mod 5 == 0), and adding 5 preserves (n mod 5 == 0). Every multiple of 5 reduces to f(5) (e.g., 5 -> 10 -> 5; 15 -> 20 -> 10 -> 5). Every non-multiple of 5 reduces to f(1) (e.g., 1 -> 6 -> 3 -> 8 -> 4 -> 2 -> 1; 7 -> 12 -> 6 -> ... -> 1; 9 -> 14 -> 7 -> ... -> 1). Thus f can take at most 2 distinct values: f(1) and f(5).",
     "difficulty": "Medium",
@@ -1235,7 +1235,7 @@
       "D"
     ],
     "subject": "Programming and Data Structures",
-    "topic": "Algorithms - Two-Pointer Invariant",
+    "topic": "Programming and Data Structures - Two-Pointer Invariant",
     "explanation": "Each iteration discards the smaller of p[a] and p[b] by advancing a or decrementing b. The loop must stop as soon as a == b (one candidate left, which is guaranteed to be the maximum), so the condition is 'b != a'.",
     "why_others_are_wrong": {
       "A": "When a == b, p[a] <= p[b] is true, so a increments past b and may access out-of-bounds.",
@@ -1605,7 +1605,7 @@
     "correct_answer": null,
     "accepted_min": 384.0,
     "accepted_max": 384.0,
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "Virtual Memory - Page Table Size",
     "explanation": "Page size = 16 KB = 2^14 bytes. Number of pages (entries) = 2^40 / 2^14 = 2^26 entries. Each entry is 48 bits = 6 bytes. Page table size = 2^26 * 6 bytes = 6 * 64 MB = 384 MB.",
     "difficulty": "Easy",
@@ -1627,7 +1627,7 @@
     "correct_answer": null,
     "accepted_min": 346.0,
     "accepted_max": 346.0,
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "Disk Scheduling - C-LOOK",
     "explanation": "Sorted requests: {10, 11, 38, 47} and {87, 92, 121, 191}. Starting at 63 moving up, C-LOOK services 87 -> 92 -> 121 -> 191 (movement = 191 - 63 = 128), jumps directly to the lowest request 10 (movement = 191 - 10 = 181), then services 10 -> 11 -> 38 -> 47 (movement = 47 - 10 = 37). Total head movement = 128 + 181 + 37 = 346 cylinders.",
     "difficulty": "Easy",
@@ -1649,7 +1649,7 @@
     "correct_answer": null,
     "accepted_min": 1.0,
     "accepted_max": 1.0,
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "Virtual Memory - Page Replacement Policies (LIFO vs OPT)",
     "explanation": "First pass (a_1..a_20): both LIFO and OPT incur 20 page faults. Under LIFO, frames 1..9 hold a_1..a_9 and frame 10 is repeatedly overwritten, ending the first pass with {a_1..a_9, a_20}; in the second pass, a_1..a_9 are hits (9 hits) and a_10..a_20 are misses (11 faults), giving 31 total faults. Under OPT, during the first pass after a_1..a_10 fill memory, OPT evicts the page used farthest in the future, ending with {a_1..a_9, a_20}; in the second pass, a_1..a_9 hit, a_10..a_19 fault (evicting already-used pages a_1..a_9 while keeping a_20 in memory), and a_20 hits, giving 20 + 10 = 30 total faults. Difference = 31 - 30 = 1.",
     "difficulty": "Hard",
@@ -1676,7 +1676,7 @@
     "correct_answer": [
       "A"
     ],
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "Process Synchronization - Lamport's Bakery Algorithm",
     "explanation": "This is Lamport's Bakery algorithm WITHOUT tie-breaking on process IDs (uses t[j] <= t[i] instead of (t[j], j) < (t[i], i)). Because two processes can simultaneously pick the same ticket number t[i] == t[j], both will spin forever in while(t[j] <= t[i]), causing deadlock (violating progress, bounded waiting, and deadlock-freedom). However, mutual exclusion STILL holds: at most one process can be in the critical section at any time.",
     "why_others_are_wrong": {
@@ -2153,7 +2153,7 @@
     "correct_answer": null,
     "accepted_min": 4.0,
     "accepted_max": 4.0,
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Propositional Logic - Logical Implication",
     "explanation": "P AND (P => Q) simplifies to P AND Q (so both P and Q are true). Whenever P = T and Q = T: (i) false is F (not implied); (ii) Q is T (implied); (iii) true is T (implied); (iv) P OR Q is T (implied); (v) NOT Q OR P is T (implied). Thus 4 expressions are logically implied.",
     "difficulty": "Easy",
@@ -2197,7 +2197,7 @@
     "correct_answer": null,
     "accepted_min": 4.0,
     "accepted_max": 4.0,
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Graph Theory - Four Color Theorem",
     "explanation": "By the Four Color Theorem, every planar graph is 4-colorable (and K_4 is planar and requires 4 colors), so the minimum number of colors sufficient for any planar graph is 4.",
     "difficulty": "Easy",
@@ -2656,7 +2656,7 @@
     "correct_answer": [
       "D"
     ],
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "Virtual Memory - Belady's Anomaly",
     "explanation": "FIFO is not a stack algorithm and is the classic page replacement algorithm that suffers from Belady's anomaly (more frames can yield more page faults). LRU, OPT, and MRU all satisfy the stack/inclusion property and are immune to Belady's anomaly.",
     "why_others_are_wrong": {
@@ -2848,7 +2848,7 @@
     "correct_answer": [
       "B"
     ],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Set Theory and Relations - Reflexivity and Transitivity",
     "explanation": "R is reflexive because a <= a holds for all (a, b) (P is true). R is NOT transitive (Q is false): counterexample (3, 1) R (1, 2) (since 1 <= 2) and (1, 2) R (2, 0) (since 1 <= 2), yet (3, 1) is NOT related to (2, 0) because 3 > 2 and 1 > 0.",
     "why_others_are_wrong": {
@@ -2880,7 +2880,7 @@
     "correct_answer": [
       "D"
     ],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "First-Order Logic - Quantifier Distribution",
     "explanation": "Universal quantification does NOT distribute over OR: e.g., over the integers, every integer is even or odd (forall x (Even(x) OR Odd(x)) is TRUE), but it is FALSE that either all integers are even or all integers are odd. Thus option D is NOT valid.",
     "why_others_are_wrong": {
@@ -2912,7 +2912,7 @@
     "correct_answer": [
       "B"
     ],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Graph Theory - Handshaking Lemma and Odd-Degree Vertices",
     "explanation": "Model compounds as vertices and reactions as undirected edges. In any graph, the number of odd-degree vertices must be even. Since S has 9 vertices of odd degree (degree 3), there must be an odd number (hence at least 1) of odd-degree vertices in U \\ S to make the total count of odd-degree vertices even. Thus Statement II is always true, while I and III need not hold.",
     "why_others_are_wrong": {
@@ -2939,7 +2939,7 @@
     "correct_answer": null,
     "accepted_min": 4.0,
     "accepted_max": 4.0,
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Number Theory - Fermat's Little Theorem",
     "explanation": "By Fermat's Little Theorem, since 17 is prime, 13^16 == 1 (mod 17). Since 99 = 16 * 6 + 3, 13^99 == 13^3 == (-4)^3 == -64 (mod 17). Since -64 + 68 = 4, the remainder is 4.",
     "difficulty": "Easy",
@@ -3415,7 +3415,7 @@
     "correct_answer": null,
     "accepted_min": 8.2,
     "accepted_max": 8.3,
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "CPU Scheduling - Preemptive SRTF",
     "explanation": "Gantt chart: P1(0-3, rem=7) -> P2(3-7, rem=2) -> P3(7-8, completes at 8) -> P2(8-10, completes at 10) -> P4(10-13, completes at 13) -> P1(13-20, completes at 20). Turnaround times (CT - AT): P1 = 20 - 0 = 20; P2 = 10 - 3 = 7; P3 = 8 - 7 = 1; P4 = 13 - 8 = 5. Average TAT = (20 + 7 + 1 + 5) / 4 = 33 / 4 = 8.25 ms.",
     "difficulty": "Easy",
@@ -3442,7 +3442,7 @@
     "correct_answer": [
       "C"
     ],
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "Process Synchronization - Strict Alternation",
     "explanation": "Strict alternation guarantees mutual exclusion and bounded wait (at most 1 turn), but violates the Progress requirement: if turn == 0 and Process 0 is in its remainder section (not wanting to enter CS), Process 1 is blocked from entering CS even though CS is free.",
     "why_others_are_wrong": {
@@ -3469,7 +3469,7 @@
     "correct_answer": null,
     "accepted_min": 7.0,
     "accepted_max": 7.0,
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "Process Synchronization - Counting Semaphores",
     "explanation": "For at least one P(S) to remain permanently blocked after all 12 V(S) operations have occurred, the total permits available (initial S + 12) must be strictly less than 20: S + 12 <= 19 => S <= 7. Thus the largest such initial value of S is 7.",
     "difficulty": "Easy",
@@ -3491,7 +3491,7 @@
     "correct_answer": null,
     "accepted_min": 30.0,
     "accepted_max": 30.0,
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "File Systems - Buffer Cache Performance",
     "explanation": "Average read latency = (1 - m) * 1 + m * 10 = 1 + 9m (or 1 + 10m if hierarchical). Requiring latency < 6 ms: 1 + 9m < 6 => m < 5/9 ~= 55.6% (or 1 + 10m < 6 => m < 50%). At 20 MB, m = 60% (latency >= 6.4 ms); at 30 MB, m = 40% (latency = 4.6 ms or 5.0 ms < 6 ms). Thus the smallest cache size is 30 MB.",
     "difficulty": "Easy",

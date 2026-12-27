@@ -1,0 +1,446 @@
+# GATE 2022, paper CS (session 1) - Computer Science Q11-25.
+
+=== 2022 | CS | 1 | CS | 11
+status: verified
+derived: A
+@@ concept | Concept: asymptotic notation applied to $f(n^2)$ versus $f(n)^2$
+$f(n^2)$ means "evaluate $f$ at $n^2$"; $f(n)^2$ means "square the value $f(n)$". For a polynomial of degree $k$ both are $\Theta(n^{2k})$, but for other families they differ a lot. Each option can be tested with a counter-example.
+@@ understanding | Understanding the question
+Which statement is true for all positive $f$ of the type specified?
+@@ solution | Step-by-step solution
+1. **(A) $f$ a polynomial.** If $f(n) = \Theta(n^k)$ then $f(n^2) = \Theta\big((n^2)^k\big) = \Theta(n^{2k})$ and $f(n)^2 = \Theta\big((n^k)^2\big) = \Theta(n^{2k})$. So $f(n^2) = \Theta(f(n)^2)$. True.
+2. **(B) $f(n^2) = o(f(n)^2)$ for all $f$.** Take $f(n) = n$: $f(n^2) = n^2 = f(n)^2$, which is not $o$ of itself. False.
+3. **(C) $f$ exponential.** Take $f(n) = 2^n$: $f(n^2) = 2^{n^2}$ while $f(n)^2 = 2^{2n}$. The ratio $2^{n^2 - 2n} \to \infty$, so $f(n^2)$ is not $O(f(n)^2)$. False.
+4. **(D) $f(n^2) = \Omega(f(n)^2)$ for all $f$.** Take $f(n) = \log n$: $f(n^2) = 2\log n$ but $f(n)^2 = \log^2 n$, which grows faster, so $f(n^2)$ is not $\Omega(f(n)^2)$. False.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+For polynomials $f(n^2)$ and $f(n)^2$ are both $\Theta(n^{2k})$.
+@@ option B | incorrect
+With $f(n) = n$ the two quantities are equal, so $f(n^2) = o(f(n)^2)$ fails.
+@@ option C | incorrect
+For $f(n) = 2^n$, $f(n^2) = 2^{n^2}$ grows much faster than $f(n)^2 = 4^n$, so $f(n^2) \ne O(f(n)^2)$.
+@@ option D | incorrect
+For $f(n) = \log n$ the right side $\log^2 n$ outgrows $f(n^2) = 2\log n$, so $\Omega$ fails.
+@@ mistakes | Common mistakes
+- Confusing "substitute $n^2$ into $f$" with "square $f(n)$".
+@@ takeaways | GATE takeaway
+Test "for all functions" claims with $f = n$, $f = 2^n$ and $f = \log n$.
+
+=== 2022 | CS | 1 | CS | 12
+status: review
+derived: D
+note: The finite automaton is a drawing in the original paper; the dataset only describes it as a 3-state DFA over {a, b} with a non-accepting start state and two accepting states. The key (D) is followed and the method (state elimination) is explained, but the transition structure could not be inspected to re-derive it.
+@@ concept | Concept: regular expression of a finite automaton (state elimination)
+To convert an automaton to a regular expression, remove states one at a time and replace the paths through the removed state by regular-expression labels on the remaining edges. Loops become Kleene stars, parallel edges become unions, and a path is a concatenation.
+@@ understanding | Understanding the question
+Choose the regular expression for the language of the given 3-state automaton over $\{a, b\}$ (non-accepting start state, two accepting states).
+@@ solution | Step-by-step solution
+1. Identify the start state $s$ and the two accepting states.
+2. From $s$ there are two kinds of cycles that return to $s$: one that starts with $a$ and one that starts with $b$. According to the key these cycles have the labels $ab^*b$ and $ba^*a$, so the automaton can go around them any number of times: $(ab^*b + ba^*a)^*$.
+3. After the last cycle, a final path leads to an accepting state: either $ab^*$ (ending in the accepting state reached by $a$) or $ba^*$ (ending in the one reached by $b$), giving the suffix $(ab^* + ba^*)$.
+4. The language is therefore $(ba^*a + ab^*b)^*(ab^* + ba^*)$, which is option (D).
+5. The other expressions fail to combine the cycles with the final path in this "star then suffix" form: (A) has no star around the cycles, (B) stars each cycle separately, and (C) ends with $a^*+b^*$ instead of the two accepting paths.
+@@ final | Final answer
+**Option D** (as per the official key).
+@@ option A | incorrect
+$ab^*bab^* + ba^*aba^*$ uses each cycle exactly once and has no star, so it cannot generate strings that go around the cycles several times.
+@@ option B | incorrect
+$(ab^*b)^*ab^* + (ba^*a)^*ba^*$ never mixes the two kinds of cycle, whereas the automaton can alternate between them.
+@@ option C | incorrect
+$(ab^*b + ba^*a)^*(a^* + b^*)$ ends with $a^* + b^*$, which would accept strings like $\varepsilon$ or $a$ at the end; the accepting paths require $ab^*$ or $ba^*$.
+@@ option D | correct
+The cycles $(ba^*a + ab^*b)$ may be repeated any number of times and are followed by one of the two accepting paths $ab^*$ or $ba^*$.
+@@ mistakes | Common mistakes
+- Forgetting the star over the combined cycles, or applying separate stars to each cycle.
+@@ takeaways | GATE takeaway
+State elimination: (loops)* then the path to a final state, with unions for parallel paths.
+
+=== 2022 | CS | 1 | CS | 13
+status: verified
+derived: D
+@@ concept | Concept: parsing and compiler facts
+- **LR(1)** parsers recognise exactly the deterministic CFLs (every DCFL has an LR(1) grammar).
+- **LALR(1)** merges LR(1) states with the same core; the merge can create reduce-reduce conflicts that the LR(1) parser did not have (but never shift-reduce ones).
+- The **symbol table** is used by many phases, not only lexical analysis.
+- **Data-flow analysis** is a compile-time optimisation technique, not part of run-time memory management.
+@@ understanding | Understanding the question
+Pick the one true statement among four about parsing and compiler phases.
+@@ solution | Step-by-step solution
+1. **(A)** False. Merging LR(1) states with the same core can introduce a reduce-reduce conflict into the LALR(1) table even though the canonical LR(1) table is conflict-free.
+2. **(B)** False. The symbol table is also read and written during syntax analysis, semantic analysis, code generation and optimisation.
+3. **(C)** False. Run-time memory management (stack, heap, activation records) is performed at run time; data-flow analysis happens at compile time and is not necessary for it.
+4. **(D)** True. For every deterministic context-free language there is an LR(1) grammar, so LR(1) parsing is sufficient for all DCFLs.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+LALR(1) state merging can create reduce-reduce conflicts that do not exist in the LR(1) automaton.
+@@ option B | incorrect
+The symbol table is used throughout compilation (parsing actions, type checking, code generation), not only in the lexer.
+@@ option C | incorrect
+Data-flow analysis is an optimisation done at compile time; run-time memory management does not require it.
+@@ option D | correct
+Every DCFL has an LR(1) grammar, so LR(1) parsers can recognise all deterministic CFLs.
+@@ mistakes | Common mistakes
+- Believing that LALR(1) is as powerful as LR(1).
+@@ takeaways | GATE takeaway
+LR(1) $\Leftrightarrow$ DCFL. LALR(1) is strictly weaker than LR(1) because of reduce-reduce conflicts.
+
+=== 2022 | CS | 1 | CS | 14
+status: verified
+derived: A
+@@ concept | Concept: BCNF
+A relation is in **BCNF** if for every non-trivial dependency $X \to Y$ the left side $X$ is a superkey. BCNF decomposition is always lossless but **may not preserve dependencies**.
+@@ understanding | Understanding the question
+Pick the true statement about normal forms.
+@@ solution | Step-by-step solution
+1. **(A)** A relation $R(A, B)$ can only have the non-trivial dependencies $A \to B$ and/or $B \to A$ (and trivial ones). If $A \to B$ holds, $A$ is a superkey ($A^+ = AB$); if $B \to A$ holds, $B$ is a superkey. So every left side is a superkey and $R$ is in BCNF. True.
+2. **(B)** "All attributes prime" guarantees 3NF, not BCNF. Example: $R(A,B,C)$ with $AB \to C$ and $C \to A$: keys $AB$ and $BC$, all attributes prime, but $C \to A$ has a non-superkey left side. False.
+3. **(C)** A relation whose key is all attributes (e.g. $R(A,B)$ with no dependencies) has no non-prime attribute. False.
+4. **(D)** BCNF decompositions are lossless but not always dependency preserving (the classical example $R(A,B,C)$ with $AB \to C$, $C \to B$). False.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+In a two-attribute relation any non-trivial FD has a superkey on its left, so the relation is always in BCNF.
+@@ option B | incorrect
+All-prime relations are in 3NF but need not be in BCNF; $AB \to C, C \to A$ is a counter-example.
+@@ option C | incorrect
+Consider $R(A,B)$ with no dependencies: the only key is $AB$, so both attributes are prime and there is no non-prime attribute.
+@@ option D | incorrect
+BCNF decomposition may lose dependencies: decomposing $R(A,B,C)$ with $AB \to C$, $C \to B$ separates $A, B$ from $C, B$ and the dependency $AB \to C$ is no longer enforceable in one relation.
+@@ mistakes | Common mistakes
+- Equating "BCNF" with "3NF"; BCNF is stricter.
+@@ takeaways | GATE takeaway
+2 attributes $\Rightarrow$ BCNF. All prime $\Rightarrow$ 3NF only. BCNF: lossless yes, dependency-preserving not always.
+
+=== 2022 | CS | 1 | CS | 15
+status: verified
+derived: A
+@@ concept | Concept: in-place reversal of a singly linked list
+Walk the list once and reverse each `next` pointer, using three pointers (`prev`, `curr`, `next`): constant extra space.
+@@ understanding | Understanding the question
+Which statement about the best algorithm that uses $O(1)$ extra space is true?
+@@ solution | Step-by-step solution
+1. Iterative algorithm:
+
+```
+prev = NULL; curr = head;
+while (curr != NULL) { next = curr->next; curr->next = prev; prev = curr; curr = next; }
+head = prev;
+```
+
+2. Each node is visited once with constant work: $\Theta(n)$ time, $O(1)$ extra space.
+3. No algorithm can do better than $\Theta(n)$ because every node's pointer must change (so every node must be touched).
+4. Therefore the best algorithm is $\Theta(n)$ and an $O(1)$-space reversal exists.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The three-pointer loop runs in $\Theta(n)$ time and $O(1)$ space; $n$ is also a lower bound.
+@@ option B | incorrect
+There is no need for $n\log n$ time: a single pass suffices.
+@@ option C | incorrect
+Quadratic time is not necessary; it would result from, say, repeatedly moving the last node to the front, but the best algorithm is linear.
+@@ option D | incorrect
+Reversal in $O(1)$ extra space is possible with the three-pointer technique, so this statement is false.
+@@ mistakes | Common mistakes
+- Saving `curr->next` too late and losing the rest of the list.
+@@ takeaways | GATE takeaway
+Reverse a singly linked list iteratively: $\Theta(n)$ time, $\Theta(1)$ space.
+
+=== 2022 | CS | 1 | CS | 16
+status: verified
+derived: B
+@@ concept | Concept: simple uniform hashing and linearity of expectation
+Under **simple uniform hashing** each key is equally likely to go to any of the $m$ slots, independently of the other keys. The expected number of keys in a given slot is a sum of indicator variables.
+@@ understanding | Understanding the question
+$n$ keys, $m$ slots; odd keys use $h_1$ and even keys use $h_2$, both simple uniform. What is the expected number of keys in a slot?
+@@ solution | Step-by-step solution
+1. Fix a slot $j$ and a key $k$. Whichever of $h_1, h_2$ is used for $k$, it is simple uniform, so $P(\text{key } k \text{ lands in slot } j) = \dfrac1m$.
+2. Let $X_k$ be the indicator of that event. The number of keys in slot $j$ is $\sum_{k=1}^n X_k$.
+3. By linearity of expectation: $E = \sum_{k=1}^n \dfrac1m = \dfrac nm$ (the load factor $\alpha$).
+@@ final | Final answer
+**Option B - $n/m$.**
+@@ option A | incorrect
+$m/n$ is the reciprocal of the load factor; it decreases when more keys are added, which cannot be right.
+@@ option B | correct
+Every key falls in a given slot with probability $1/m$, so the expectation is $n/m$.
+@@ option C | incorrect
+$2n/m$ would double count the keys by adding the contributions of $h_1$ and $h_2$ for every key; each key is hashed by exactly one function.
+@@ option D | incorrect
+$n/(2m)$ would apply if only half of the keys could land in each slot; but every key (odd or even) is equally likely to land in any slot.
+@@ mistakes | Common mistakes
+- Splitting into odd and even keys and halving the expectation, forgetting that each half uses all $m$ slots.
+@@ takeaways | GATE takeaway
+Expected load of a slot under simple uniform hashing is $n/m$ regardless of how many hash functions are mixed.
+
+=== 2022 | CS | 1 | CS | 17
+status: verified
+derived: A
+@@ concept | Concept: I/O transfer techniques
+| Technique | CPU involvement | Typical use |
+|---|---|---|
+| Programmed I/O (polling) | CPU loops checking status, moves every word | slow devices |
+| Interrupt-driven I/O | CPU interrupted per word or block, moves every word | moderate devices |
+| **DMA** | CPU sets up the transfer; the DMA controller moves the whole block to memory | bulk transfer (disks) |
+@@ understanding | Understanding the question
+Which mechanism gives the highest throughput for bulk data from a disk to main memory?
+@@ solution | Step-by-step solution
+1. In programmed and interrupt-driven I/O every word passes through the CPU registers; each word costs instruction time or an interrupt service.
+2. In DMA the controller becomes bus master and copies the block directly to memory, stealing only some bus cycles. The CPU is involved only at the start and at the end (completion interrupt).
+3. Therefore DMA gives the highest throughput for large blocks.
+@@ final | Final answer
+**Option A - DMA.**
+@@ option A | correct
+DMA moves whole blocks between the disk controller and memory without CPU intervention per word.
+@@ option B | incorrect
+Interrupt-driven I/O still moves each word via the CPU and pays interrupt overhead, which lowers throughput.
+@@ option C | incorrect
+Polling keeps the CPU in a busy-wait loop and transfers word by word; it is the least efficient for bulk transfers.
+@@ option D | incorrect
+Programmed I/O makes the CPU execute instructions for each word of the transfer, so it cannot match DMA throughput.
+@@ mistakes | Common mistakes
+- Choosing interrupt-driven I/O because it avoids busy waiting, although it still moves data word by word.
+@@ takeaways | GATE takeaway
+For bulk transfer from a disk to memory, the best throughput comes from DMA.
+
+=== 2022 | CS | 1 | CS | 18
+status: verified
+derived: B
+@@ concept | Concept: overflow in two's complement addition
+A 4-bit two's complement number represents $-8 \ldots +7$. **Overflow** occurs when the true sum lies outside this range, i.e. when two operands with the same sign give a result of the opposite sign (equivalently, carry into the sign bit $\ne$ carry out of it).
+@@ understanding | Understanding the question
+Which pair of 4-bit register values gives an overflow on $R_1 + R_2$?
+@@ solution | Step-by-step solution
+Decode each pair (a leading 1 means negative: value $=$ unsigned $- 16$):
+
+| Option | $R_1$ | $R_2$ | True sum | In $[-8, 7]$? |
+|---|---|---|---|---|
+| A | 1011 = $-5$ | 1110 = $-2$ | $-7$ | yes |
+| B | 1100 = $-4$ | 1010 = $-6$ | $-10$ | **no (overflow)** |
+| C | 0011 = $3$ | 0100 = $4$ | $7$ | yes |
+| D | 1001 = $-7$ | 1111 = $-1$ | $-8$ | yes |
+
+In B, the 4-bit sum $1100 + 1010 = 10110$ drops the carry and gives $0110 = +6$, a positive result from two negative operands: overflow.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+$-5 + (-2) = -7$ lies inside $[-8, 7]$: no overflow.
+@@ option B | correct
+$-4 + (-6) = -10 < -8$: the 4-bit result wraps to $+6$.
+@@ option C | incorrect
+$3 + 4 = 7$ is the largest representable value, so it fits.
+@@ option D | incorrect
+$-7 + (-1) = -8$ is exactly the smallest representable value, so there is no overflow.
+@@ mistakes | Common mistakes
+- Treating $-8$ as out of range: the range is $-8$ to $+7$.
+@@ takeaways | GATE takeaway
+$n$-bit two's complement range: $-2^{n-1}$ to $2^{n-1}-1$. Overflow: same-sign operands, opposite-sign result.
+
+=== 2022 | CS | 1 | CS | 19
+status: review
+derived: C
+note: In the dataset the code of the three threads is printed with the signal targets scrambled (as printed T2 signals S3 and T1 signals S2, which would print B, A, C, B, A, C, ...), while its own parenthetical description says that T2 signals T3's semaphore, T3 signals T1's and T1 signals T2's. The key (C) matches the intended ring B, C, A. The explanation uses the intended ring; the original paper should be checked for the exact code.
+@@ concept | Concept: ordering threads with a ring of binary semaphores
+To force threads into a fixed repeating order, give each thread its own semaphore to wait on and let it signal the next thread's semaphore. Initially **only the thread that must run first** may find its semaphore at 1; all others must start at 0.
+@@ understanding | Understanding the question
+Threads $T_1$, $T_2$, $T_3$ print A, B, C inside infinite loops, each doing `wait(own semaphore); print; signal(next thread's semaphore)`. Which initial values of $S_1, S_2, S_3$ produce $BCABCABCA\ldots$?
+@@ solution | Step-by-step solution
+1. $T_2$ waits on $S_1$, $T_3$ waits on $S_2$ and $T_1$ waits on $S_3$ (their own semaphores).
+2. The first letter printed must be **B**, so $T_2$ must be the only thread able to start: $S_1 = 1$, and the other two semaphores must be $0$.
+3. Then the sequence is forced: $T_2$ prints B and signals $T_3$'s semaphore; $T_3$ prints C and signals $T_1$'s semaphore; $T_1$ prints A and signals $T_2$'s semaphore; and so on: $BCABCA\ldots$.
+4. Check the options by the threads that could start first:
+
+| Option | $S_1, S_2, S_3$ | Threads that can start | First print |
+|---|---|---|---|
+| A | 1, 1, 1 | $T_2, T_3, T_1$ | any of A, B, C |
+| B | 1, 1, 0 | $T_2, T_3$ | B or C |
+| C | 1, 0, 0 | $T_2$ only | **B** |
+| D | 0, 1, 1 | $T_3, T_1$ | C or A |
+@@ final | Final answer
+**Option C - $S_1 = 1, S_2 = 0, S_3 = 0$** (as per the official key).
+@@ option A | incorrect
+With all semaphores 1, every thread can start, so the first letter can be A or C as well as B; the order is not forced.
+@@ option B | incorrect
+With $S_2 = 1$ thread $T_3$ can start before $T_2$, so the output could begin with C.
+@@ option C | correct
+Only $T_2$ can start; each thread then enables exactly the next one, giving B, C, A, B, C, A, ...
+@@ option D | incorrect
+With $S_1 = 0$, $T_2$ cannot run first, so the output cannot begin with B.
+@@ mistakes | Common mistakes
+- Setting several semaphores to 1 "to be safe"; that lets more than one thread start and breaks the order.
+@@ takeaways | GATE takeaway
+For strict alternation among $k$ threads: one semaphore starts at 1 (the first thread's), the others at 0.
+
+=== 2022 | CS | 1 | CS | 20
+status: verified
+derived: C
+@@ concept | Concept: trace of a product
+$\text{tr}(M) = \sum_i M_{ii}$. For $A_{m\times n}$ and $B_{n\times m}$ the products $AB$ ($m\times m$) and $BA$ ($n\times n$) are both square, and their traces are equal even though the matrices have different sizes.
+@@ understanding | Understanding the question
+S1: $\text{tr}(AB) = \text{tr}(BA)$ for $A_{m\times n}, B_{n \times m}$. S2: $\text{tr}(CD) = \text{tr}(DC)$ for square $C, D$ of the same size.
+@@ solution | Step-by-step solution
+1. $\text{tr}(AB) = \sum_{i=1}^m (AB)_{ii} = \sum_{i=1}^m\sum_{j=1}^n A_{ij}B_{ji}$.
+2. $\text{tr}(BA) = \sum_{j=1}^n (BA)_{jj} = \sum_{j=1}^n\sum_{i=1}^m B_{ji}A_{ij}$.
+3. These are the same double sum with the order of summation swapped, so S1 is true.
+4. S2 is the special case $m = n$ of S1, so it is true as well.
+@@ final | Final answer
+**Option C - both are correct.**
+@@ option A | incorrect
+S2 is just S1 with square matrices, so S2 is also correct.
+@@ option B | incorrect
+S1 is true for rectangular matrices: both double sums are equal.
+@@ option C | correct
+Both statements follow from swapping the order of summation in $\sum_{i,j}A_{ij}B_{ji}$.
+@@ option D | incorrect
+Both statements are true, so "both wrong" cannot hold.
+@@ mistakes | Common mistakes
+- Believing that $AB = BA$ is needed. Only the traces are equal, not the matrices.
+@@ takeaways | GATE takeaway
+The trace is cyclic: $\text{tr}(AB) = \text{tr}(BA)$, also for non-square factors.
+
+=== 2022 | CS | 1 | CS | 21
+status: verified
+derived: D
+@@ concept | Concept: pointers and array indexing
+`&x` is the address of `x`; `*p = v` writes through the pointer. For an array `z`, `&z[0] + 1` is the address of `z[1]` (pointer arithmetic moves in units of the element size).
+@@ understanding | Understanding the question
+Trace the program and find the printed values of `x`, `z[0]`, `z[1]`.
+@@ solution | Step-by-step solution
+
+| Statement | Effect |
+|---|---|
+| `x = 1, z = {10, 11}` | $x = 1$; $z[0] = 10$, $z[1] = 11$ |
+| `p = &x; *p = 10;` | $x = 10$ |
+| `p = &z[1];` | `p` points to `z[1]`, no value changes |
+| `*(&z[0] + 1) += 3;` | `&z[0] + 1` is `&z[1]`, so $z[1] = 11 + 3 = 14$ |
+
+Output: `10, 10, 14`.
+@@ final | Final answer
+**Option D - `10, 10, 14`.**
+@@ option A | incorrect
+`1, 10, 11` ignores both modifications: `x` becomes 10 and `z[1]` becomes 14.
+@@ option B | incorrect
+`1, 10, 14` keeps $x = 1$, forgetting that `*p = 10` changed `x` through the pointer.
+@@ option C | incorrect
+`10, 14, 11` puts the increment on `z[0]`; the expression `&z[0] + 1` points to `z[1]`.
+@@ option D | correct
+`x` becomes 10, `z[0]` stays 10 and `z[1]` becomes 14.
+@@ mistakes | Common mistakes
+- Thinking that `p = &z[1]` changes the array; it only reassigns the pointer.
+@@ takeaways | GATE takeaway
+`*(&a[0] + k)` is the same as `a[k]`.
+
+=== 2022 | CS | 1 | CS | 22
+status: review
+derived: C
+note: The network (two Ethernet segments, a web server, a firewall and three routers) is a figure in the original paper and the dataset only lists the components. The key (6) is followed; the individual links could not be counted from the figure.
+@@ concept | Concept: counting subnets in a network diagram
+Each distinct broadcast domain or point-to-point link (the set of interfaces that share one network prefix) is one **subnet**. Routers separate subnets: every router interface belongs to its own subnet together with the other interfaces connected to the same segment.
+@@ understanding | Understanding the question
+An enterprise network with two Ethernet segments, a web server, a firewall and three routers. How many subnets are inside the enterprise network?
+@@ solution | Step-by-step solution
+1. List all links of the figure: the two Ethernet segments (each a subnet shared by the hosts and router interfaces connected to it), the link joining the web server to its router, and the point-to-point links between the routers and the firewall.
+2. Do not count the connection to the outside Internet; it lies outside the enterprise network.
+3. Counting every such network once gives **6 subnets** (as per the official key).
+@@ final | Final answer
+**Option C - 6** (as per the official key).
+@@ option A | incorrect
+3 is smaller than the number of links in the figure; it cannot account for both Ethernet segments and the router-to-router and server links.
+@@ option B | incorrect
+The key counts six subnets, not twelve; 12 is far more than the number of distinct links, because interfaces that sit on the same link share one subnet.
+@@ option C | correct
+The key counts six distinct networks inside the enterprise: the LAN segments and the point-to-point links.
+@@ option D | incorrect
+8 is more than the six networks identified in the key; it over-counts by treating something that is not a separate subnet (for example the link to the Internet, which is outside the enterprise network) as one.
+@@ mistakes | Common mistakes
+- Counting interfaces instead of subnets, or counting the external link to the Internet.
+@@ takeaways | GATE takeaway
+Number of subnets = number of distinct links/segments (each router interface pair on a link shares one subnet).
+
+=== 2022 | CS | 1 | CS | 23
+status: verified
+derived: B,C,D
+@@ concept | Concept: the language hierarchy
+Regular $\subset$ DCFL $\subset$ CFL $\subset$ recursive (decidable) $\subset$ recursively enumerable (RE).
+- Recursive languages are closed under complement.
+- **Post's theorem:** $L$ is recursive iff both $L$ and $\overline L$ are RE.
+@@ understanding | Understanding the question
+Select all the statements that are true about the language classes.
+@@ solution | Step-by-step solution
+1. **(A)** "Every subset of an RE language is recursive." False: $\Sigma^*$ is recursive hence RE, and it has non-recursive subsets such as the halting problem language $H \subseteq \Sigma^*$.
+2. **(B)** True by Post's theorem: if $L$ and $\overline L$ are both RE, run the two recognisers in parallel; exactly one halts, deciding $L$.
+3. **(C)** True. Every CFL is recursive (CYK decides membership), and recursive languages are closed under complement, so $\overline{L}$ is recursive.
+4. **(D)** True. Regular languages are closed under intersection, so $L_1 \cap L_2$ is regular, and every regular language is a deterministic CFL.
+@@ final | Final answer
+**Options B, C and D.**
+@@ option A | incorrect
+$\Sigma^*$ is recursive but contains non-recursive subsets such as the (undecidable) halting language.
+@@ option B | correct
+Post's theorem: run the machines for $L$ and $\overline L$ in parallel; one of them halts, which decides $L$.
+@@ option C | correct
+CFLs are decidable and decidable languages are closed under complement, so the complement of a CFL is recursive.
+@@ option D | correct
+The intersection of two regular languages is regular, and regular languages are deterministic context-free.
+@@ mistakes | Common mistakes
+- Confusing "complement of a CFL is recursive" (true) with "complement of a CFL is context-free" (false in general).
+@@ takeaways | GATE takeaway
+$L$ and $\overline L$ both RE $\Leftrightarrow$ $L$ recursive. CFLs are always decidable.
+
+=== 2022 | CS | 1 | CS | 24
+status: verified
+derived: A,B,D
+@@ concept | Concept: write-back versus write-through caches
+| | Write-through (WT) | Write-back (WB) |
+|---|---|---|
+| Write hit | updates cache **and** memory | updates the cache only; sets the **dirty bit** |
+| Dirty bit per block | not needed (memory always current) | needed |
+| Eviction of a block | nothing to write back | dirty block must be written to memory |
+@@ understanding | Understanding the question
+Find the statements that are **false** (WB = write back, WT = write through, both LRU set associative).
+@@ solution | Step-by-step solution
+1. **(A)** "Each block in WB **and** WT has a dirty bit." A WT cache never has modified data that memory does not have, so it needs no dirty bit. **False.**
+2. **(B)** "Every write hit in WB leads to a data transfer to memory." In WB the write only updates the cache and sets the dirty bit; memory is updated later at eviction. **False.**
+3. **(C)** "Eviction of a block from WT does not lead to a transfer to memory." Memory is already up to date, so nothing is written. **True.**
+4. **(D)** "A read miss in WB never evicts a dirty block." A read miss may select a dirty block as the LRU victim, which must then be written back. **False.**
+@@ final | Final answer
+**Options A, B and D** (the false statements).
+@@ option A | correct
+This statement is false: a write-through cache keeps memory up to date and has no use for a dirty bit.
+@@ option B | correct
+This statement is false: a write hit in a write-back cache only updates the cache line and sets the dirty bit; memory is written when the line is evicted.
+@@ option C | incorrect
+This statement is true (so it is not among the false ones): eviction from a write-through cache needs no write because memory is already current.
+@@ option D | correct
+This statement is false: a read miss can evict a dirty LRU block, which then has to be written back.
+@@ mistakes | Common mistakes
+- Reading the question as "which are true". The question asks for the **false** statements.
+@@ takeaways | GATE takeaway
+Dirty bit only in write-back caches; write-back writes memory at eviction time, write-through at every write.
+
+=== 2022 | CS | 1 | CS | 25
+status: verified
+derived: A,B
+@@ concept | Concept: relational division
+$R(X, Y) \div S(Y)$ returns the $X$ values that are related in $R$ to **every** $Y$ in $S$. Without the operator:
+$$R \div S = \pi_X(R) - \pi_X\big((\pi_X(R) \times S) - R\big).$$
+@@ understanding | Understanding the question
+Relations: Employee(eId, Name), Brand(bId, bName), Own(eId, bId). Which expressions return the eIds that own **all** brands?
+@@ solution | Step-by-step solution
+1. **(A)** $\pi_{eId}\big(\pi_{eId,bId}(Own) \div \pi_{bId}(Brand)\big)$: divides Own by the set of **all** brands. Correct. ✔
+2. **(B)** $\pi_{eId}(Own) - \pi_{eId}\big((\pi_{eId}(Own) \times \pi_{bId}(Brand)) - \pi_{eId,bId}(Own)\big)$: the inner difference lists the (employee, brand) pairs that are **missing**; removing the employees who have a missing pair leaves those who own every brand. This is the expansion of division. Correct. ✔
+3. **(C)** Divides by $\pi_{bId}(Own)$, the brands that are owned by *somebody*. If some brand in `Brand` is owned by nobody, an employee owning all *owned* brands is returned though he does not own all brands. Not equivalent. ✘
+4. **(D)** $(\pi_{eId}(Own) \times \pi_{bId}(Own)) \div \pi_{bId}(Brand)$: the dividend contains **every** pair (owner, owned brand), so every owner has all brands that are owned by someone. Whenever every brand is owned by somebody, every owner qualifies even if he owns just one brand; if some brand has no owner, the result is empty. Not equivalent. ✘
+@@ final | Final answer
+**Options A and B.**
+@@ option A | correct
+It divides $Own$ by the whole set of brands: exactly the employees related to every brand.
+@@ option B | correct
+It subtracts, from all employees who own something, those who lack at least one brand (found through the Cartesian product minus the actual ownership pairs).
+@@ option C | incorrect
+It divides by the brands that appear in $Own$, not by all brands; brands nobody owns are ignored, so it can return employees who do not own all brands.
+@@ option D | incorrect
+The dividend is a Cartesian product, which pairs every owner with every owned brand regardless of who owns what, so the division no longer tests ownership.
+@@ mistakes | Common mistakes
+- Dividing by a projection of `Own` rather than of `Brand`.
+@@ takeaways | GATE takeaway
+"For all" queries: divide by the set that defines "all", or use the double-difference expansion.

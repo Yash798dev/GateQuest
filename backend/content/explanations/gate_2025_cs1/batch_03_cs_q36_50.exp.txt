@@ -1,0 +1,432 @@
+# GATE 2025, paper CS-1 (session 1) - Computer Science Q36-50.
+
+=== 2025 | CS-1 | 1 | CS-1 | 36
+status: verified
+derived: A
+@@ concept | Concept: tag storage of a direct-mapped cache
+Address $=$ tag | index | block offset. Each cache line stores a tag (and usually valid/dirty bits; the question asks only for the tag bits). Total tag storage $=\text{number of lines}\times\text{tag bits}$.
+@@ understanding | Understanding the question
+Main memory 1 MB, cache 16 KB, 20-bit addresses, block size 16 bytes, direct mapped. Total number of bits needed to store all tags?
+@@ solution | Step-by-step solution
+1. Offset $=\log_2 16 = 4$ bits.
+2. Number of lines $=\dfrac{16\ \text{KB}}{16\ \text{B}} = 2^{10}$, so index $=10$ bits.
+3. Tag $=20 - 10 - 4 = 6$ bits per line.
+4. Total tag bits $=6\times 2^{10}$.
+@@ final | Final answer
+**Option A - $6\times 2^{10}$.**
+@@ option A | correct
+Each of the $2^{10}$ lines stores a 6-bit tag ($20 - 10 - 4$), giving $6\times 2^{10}$ bits of tag storage in total.
+@@ option B | incorrect
+$8\times 2^{10}$ would correspond to 8 tag bits per line, i.e. an index of only 8 bits.
+@@ option C | incorrect
+$2^{12}$ is 4096 bits, which is less than the $6\times 1024 = 6144$ bits required.
+@@ option D | incorrect
+$2^{14}$ bits is the size of the cache in bytes, not the number of tag bits.
+@@ mistakes | Common mistakes
+- Forgetting to multiply the tag size by the number of lines.
+@@ takeaways | GATE takeaway
+Tag bits per line $=$ address $-$ index $-$ offset; storage $=$ lines $\times$ tag bits.
+
+=== 2025 | CS-1 | 1 | CS-1 | 37
+status: verified
+derived: B
+@@ concept | Concept: bit budget of an instruction
+Total bits $=$ opcode + register field + immediate. Each field is as wide as needed: $\lceil\log_2(\text{count})\rceil$.
+@@ understanding | Understanding the question
+32-bit instruction, 64 registers, 50 instruction types, `ADD R1, #25` (one register and one immediate). Maximum width of the immediate?
+@@ solution | Step-by-step solution
+1. Opcode: $\lceil\log_2 50\rceil = 6$ bits.
+2. Register field: $\log_2 64 = 6$ bits.
+3. Immediate $=32 - 6 - 6 = 20$ bits.
+@@ final | Final answer
+**Option B - 20.**
+@@ option A | incorrect
+16 would leave 4 bits unused; the largest possible immediate is 20 bits.
+@@ option B | correct
+With a 6-bit opcode and a 6-bit register field, $32 - 6 - 6 = 20$ bits remain, the largest possible immediate field.
+@@ option C | incorrect
+22 bits would need a 4-bit opcode, but 50 instruction types require 6 bits.
+@@ option D | incorrect
+24 bits would leave only 2 bits for both the opcode and the register, which cannot encode 50 types and 64 registers.
+@@ mistakes | Common mistakes
+- Using two register fields for an instruction that names only one register.
+@@ takeaways | GATE takeaway
+Immediate width $=$ word size $-$ opcode bits $-$ register-field bits.
+
+=== 2025 | CS-1 | 1 | CS-1 | 38
+status: verified
+derived: A
+@@ concept | Concept: non-preemptive priority scheduling on two processors
+Each processor, when free, picks the highest-priority waiting process by **its own** priority order. Waiting time $=$ start time $-$ arrival time (here all arrive at 0).
+@@ understanding | Understanding the question
+Bursts: P1 20, P2 16, P3 25, P4 10 ms. M1's order: P1 > P3 > P2 > P4. M2's order: P2 > P3 > P4 > P1. All arrive at 0. Average waiting time?
+@@ solution | Step-by-step solution
+1. $t = 0$: M1 takes its top process P1; M2 takes its top process P2.
+2. $t = 16$: P2 finishes; M2 is free. Waiting: P3, P4. M2 prefers P3 (P3 > P4): P3 starts on M2 (16-41).
+3. $t = 20$: P1 finishes; M1 is free. Waiting: P4 only: P4 starts on M1 (20-30).
+4. Waiting times: P1 0, P2 0, P3 16, P4 20.
+5. Average $=\dfrac{0 + 0 + 16 + 20}{4} = 9.00$ ms.
+
+| Process | Processor | Start | Waiting |
+|---|---|---|---|
+| P1 | M1 | 0 | 0 |
+| P2 | M2 | 0 | 0 |
+| P3 | M2 | 16 | 16 |
+| P4 | M1 | 20 | 20 |
+@@ final | Final answer
+**Option A - 9.00 ms.**
+@@ option A | correct
+Waiting times $0, 0, 16, 20$ average to $9.00$ ms.
+@@ option B | incorrect
+8.75 corresponds to a total waiting time of 35 ms, which no consistent assignment gives.
+@@ option C | incorrect
+6.50 would need a total of 26 ms; with these priority rules P3 and P4 wait 16 and 20 ms, totalling 36 ms.
+@@ option D | incorrect
+7.50 would need a total of 30 ms; the schedule gives 36 ms.
+@@ mistakes | Common mistakes
+- Letting M1 pick P3 at $t = 16$: it is M2 that becomes free then.
+@@ takeaways | GATE takeaway
+Trace each processor's free times and apply its own priority list.
+
+=== 2025 | CS-1 | 1 | CS-1 | 39
+status: verified
+derived: A
+@@ concept | Concept: tuple relational calculus
+A query $\{t \mid \text{condition}(t)\}$ returns tuples (or projected attributes) of the variable $t$ that satisfy the condition. The result variable must range over the relation from which the output attribute comes; other relations enter through $\exists$ with join conditions.
+@@ understanding | Understanding the question
+teams(tid, tname), players(pid, pname, tid). Return the names of players of the team named 'MI'.
+@@ solution | Step-by-step solution
+1. Output attribute: `pname`, so the result variable $p$ ranges over **players**: $p \in players$.
+2. We need the team of the player: $\exists t\,(t \in teams \wedge p.tid = t.tid \wedge t.tname = \text{'MI'})$.
+3. Option A has exactly this form. Options B and D make $p$ range over `teams` (which has no `pname`). Option C omits the join condition $p.tid = t.tid$, so it returns every player whenever any team is called 'MI'.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+$p$ ranges over players and an existing team $t$ with the same tid is named MI.
+@@ option B | incorrect
+It lets $p$ range over `teams` and $t$ over `players`, but `pname` is an attribute of players and `tname` of teams: the roles are swapped.
+@@ option C | incorrect
+Without $p.tid = t.tid$ it returns all players if some team is named MI, whatever team they play for.
+@@ option D | incorrect
+It has $p \in teams$, an attribute `pname` that teams do not have, and no join condition between $p$ and $t$.
+@@ mistakes | Common mistakes
+- Forgetting the join condition between the two tuple variables.
+@@ takeaways | GATE takeaway
+TRC: output variable over the relation of the output attribute; $\exists$ variables for the other relations; explicit join conditions.
+
+=== 2025 | CS-1 | 1 | CS-1 | 40
+status: review
+derived: A
+note: The routing table is a figure on page 40 of the original paper and is not in the dataset (only the prefixes that match the packet are named there: 145.36.0.0/16 and 145.36.64.0/18). The key (A: E3) is followed; the interface of each entry could not be read from the table.
+@@ concept | Concept: longest-prefix match
+A router forwards a packet on the interface of the **most specific** (longest) prefix that contains the destination address.
+@@ understanding | Understanding the question
+Destination $145.36.109.70$; find the outgoing interface from the table in the figure.
+@@ solution | Step-by-step solution
+1. Third octet $109 = 0110\,1101_2$.
+2. $145.36.0.0/16$ contains every address starting 145.36: match.
+3. $145.36.64.0/18$: the third octet must be in $64..127$ (top two bits $01$): $109$ is in range: match.
+4. $145.36.128.0/17$ (third octet $128..255$) and $145.36.255.0/24$ do not contain the address.
+5. The longest matching prefix is $/18$; according to the table (key) it points to interface **E3**.
+@@ final | Final answer
+**Option A - E3** (as per the official key).
+@@ option A | correct
+The /18 entry is the longest prefix matching the destination, and it maps to E3.
+@@ option B | incorrect
+According to the key E1 is not the interface of the longest matching prefix.
+@@ option C | incorrect
+E2 belongs to a different entry than the longest matching /18 prefix, according to the key.
+@@ option D | incorrect
+E5 is not the interface of the longest prefix match, according to the key.
+@@ mistakes | Common mistakes
+- Choosing the first matching row instead of the longest prefix.
+@@ takeaways | GATE takeaway
+Convert prefixes to ranges, find all that contain the address, and take the longest.
+
+=== 2025 | CS-1 | 1 | CS-1 | 41
+status: verified
+derived: D
+@@ concept | Concept: eigenvalues of powers
+If $Av = \lambda v$ then $A^kv = \lambda^kv$: the eigenvalues of $A^k$ are $\lambda_i^k$.
+@@ understanding | Understanding the question
+$A = \begin{pmatrix}1&1\\1&-1\end{pmatrix}$. Find the eigenvalues of $A^{13}$.
+@@ solution | Step-by-step solution
+1. Characteristic equation: $(1-\lambda)(-1-\lambda) - 1 = \lambda^2 - 2 = 0$, so $\lambda = \pm\sqrt2$.
+2. $(\pm\sqrt2)^{13} = \pm(\sqrt2)^{13} = \pm 2^{6}\sqrt2 = \pm 64\sqrt2$.
+3. (Check: $A^2 = 2I$, so $A^{13} = (A^2)^6A = 64A$, whose eigenvalues are $64\cdot(\pm\sqrt2)$.)
+@@ final | Final answer
+**Option D - $64\sqrt2, -64\sqrt2$.**
+@@ option A | incorrect
+$1, -1$ are not eigenvalues of $A$ itself; they would be those of $A^{13}$ only if $\lambda = \pm 1$.
+@@ option B | incorrect
+$\pm 2\sqrt2$ is $(\pm\sqrt2)^3$, the eigenvalues of $A^3$.
+@@ option C | incorrect
+$\pm 4\sqrt2$ is $(\pm\sqrt2)^5$, the eigenvalues of $A^5$.
+@@ option D | correct
+The eigenvalues of $A$ are $\pm\sqrt2$, so those of $A^{13}$ are $(\pm\sqrt2)^{13} = \pm 64\sqrt2$.
+@@ mistakes | Common mistakes
+- Forgetting that an odd power keeps the sign.
+@@ takeaways | GATE takeaway
+$A^2 = 2I$ here, so powers are easy: $A^{13} = 64A$.
+
+=== 2025 | CS-1 | 1 | CS-1 | 42
+status: verified
+derived: A
+@@ concept | Concept: Karnaugh map minimisation
+Group adjacent 1's in blocks of 1, 2, 4, 8 (with wrap-around); the minimal expression is the sum of the prime implicants needed to cover all minterms.
+@@ understanding | Understanding the question
+$F(b_3,b_2,b_1,b_0) = \Sigma(0,2,4,8,10,11,12)$. Find the minimal sum of products.
+@@ solution | Step-by-step solution
+1. Minterms in binary: $0 = 0000$, $2 = 0010$, $4 = 0100$, $8 = 1000$, $10 = 1010$, $11 = 1011$, $12 = 1100$.
+2. Groups:
+   - $\bar b_1\bar b_0$: minterms $0, 4, 8, 12$ (the entire column $b_1b_0 = 00$);
+   - $\bar b_2\bar b_0$: minterms $0, 2, 8, 10$;
+   - $b_3\bar b_2 b_1$: minterms $10, 11$.
+3. Together they cover all seven minterms: $0,4,8,12$; $0,2,8,10$; $10,11$ (minterm 11 is covered only by the third group).
+4. $F = \bar b_1\bar b_0 + \bar b_2\bar b_0 + b_3\bar b_2b_1$ (option A).
+5. Check: option B misses 11; option C misses 4 and 12 and 2; option D includes odd minterms such as 1 and 3 (it contains $\bar b_3$ alone).
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The three groups cover exactly the minterms $0,2,4,8,10,11,12$ (verified over all 16 inputs).
+@@ option B | incorrect
+$\bar b_1\bar b_0 + \bar b_2\bar b_0$ misses minterm 11 ($1011$), which needs the extra term.
+@@ option C | incorrect
+$\bar b_2\bar b_0 + b_1b_2b_3$ does not cover minterm 4 ($0100$) or 12 ($1100$), and $b_1b_2b_3 = 1110$ is not in $F$ at all.
+@@ option D | incorrect
+$\bar b_0\bar b_2 + \bar b_3$ equals 1 for every input with $b_3 = 0$, including minterm 1, which is not in $F$.
+@@ mistakes | Common mistakes
+- Leaving the pair $10, 11$ uncovered or grouping it with a non-adjacent minterm.
+@@ takeaways | GATE takeaway
+Cover every 1 with the largest possible groups; verify the final expression on all minterms.
+
+=== 2025 | CS-1 | 1 | CS-1 | 43
+status: verified
+derived: C
+@@ concept | Concept: BFS tree height, eccentricity, diameter and radius
+A BFS tree rooted at $r$ has height equal to the **eccentricity** of $r$ (the largest distance from $r$). The **radius** is the minimum eccentricity and the **diameter** is the maximum. Always $\text{radius} \ge \lceil\text{diameter}/2\rceil$.
+@@ understanding | Understanding the question
+Connected unweighted graph with 100 vertices and diameter 30; $T$ is any BFS tree. Which statement is true for every such $G$?
+@@ solution | Step-by-step solution
+1. If $u, v$ are at distance 30 and $r$ is any vertex, then $d(r,u) + d(r,v) \ge d(u,v) = 30$, so $\max(d(r,u), d(r,v)) \ge 15$.
+2. Hence every vertex has eccentricity at least 15, and every BFS tree has height at least 15.
+3. It can be larger: rooted at $u$ the height is 30; so "exactly 15" and "exactly 30" are not always true.
+4. "At least 30" fails for a root at the middle of the longest path (height about 15).
+@@ final | Final answer
+**Option C - at least 15.**
+@@ option A | incorrect
+The height is exactly 15 only for a central root; for a root at an end of a longest path it is 30.
+@@ option B | incorrect
+The height is exactly 30 only for roots with eccentricity 30; a central vertex gives a smaller height.
+@@ option C | correct
+The triangle inequality forces every vertex to be at distance at least 15 from one of two vertices that are 30 apart.
+@@ option D | incorrect
+A BFS from a central vertex of a path-like graph has height near 15, not 30.
+@@ mistakes | Common mistakes
+- Equating BFS height with diameter; it equals the eccentricity of the root.
+@@ takeaways | GATE takeaway
+BFS height $=$ eccentricity of the root $\ge \text{radius} \ge \lceil\text{diameter}/2\rceil$.
+
+=== 2025 | CS-1 | 1 | CS-1 | 44
+status: verified
+derived: C
+@@ concept | Concept: regularity of languages defined by prefix-suffix repetition
+A language is regular if finitely many states suffice to decide membership. Matching a **whole word** at the beginning and at the end of unbounded length needs unbounded memory, unless the word is forced to be of a simple form.
+@@ understanding | Understanding the question
+$L_1 = \{\alpha\beta\alpha \mid \alpha, \beta \in \{a,b\}^+\}$ and $L_2 = \{\alpha\beta\alpha \mid \alpha \in \{a\}^+,\ \beta \in \{a,b\}^+\}$.
+@@ solution | Step-by-step solution
+**$L_2$ is regular.**
+1. If $w = \alpha\beta\alpha$ with $\alpha = a^k$ then $w$ starts and ends with $a$ and has length at least 3.
+2. Conversely any string $a\,\beta\,a$ with $\beta$ non-empty is in $L_2$ (take $\alpha = a$).
+3. $L_2 = a(a+b)^+a$, regular.
+
+**$L_1$ is not regular.**
+1. Intersect $L_1$ with the regular language $R = ab^+ab^+$. If $L_1$ were regular, $L_1\cap R$ would be regular.
+2. A string $ab^pab^q$ ($p, q \ge 1$) is in $L_1$ iff it has a border $\alpha$ (a prefix equal to a suffix) with $|\alpha| = k$ and $2k < n$. Because the string ends in $b$ and starts with $a$, $\alpha$ must start with $a$ and so the suffix must start at the second $a$: $\alpha = ab^q$, requiring $q \le p$ and $2(q+1) < p + q + 2$, i.e. $q < p$.
+3. So $L_1 \cap R = \{ab^pab^q \mid p > q \ge 1\}$, which is not regular (pumping lemma, or comparing the counts $p$ and $q$).
+4. Hence $L_1$ is not regular.
+@@ final | Final answer
+**Option C - $L_1$ is not regular, $L_2$ is regular.**
+@@ option A | incorrect
+$L_1$ is not regular, as the intersection with $ab^+ab^+$ shows.
+@@ option B | incorrect
+It reverses the verdicts: $L_2$ is the regular one ($a(a+b)^+a$).
+@@ option C | correct
+$L_2 = a(a+b)^+a$ is regular while $L_1 \cap ab^+ab^+ = \{ab^pab^q : p > q\}$ is not, so $L_1$ is not.
+@@ option D | incorrect
+$L_2$ is regular, so "neither is regular" is false.
+@@ mistakes | Common mistakes
+- Thinking that a language with a repeated prefix and suffix is always non-regular; with $\alpha \in a^+$ a single $a$ suffices.
+@@ takeaways | GATE takeaway
+Regularity test by intersection: intersect with a simple regular language and look for a comparison of two unbounded counts.
+
+=== 2025 | CS-1 | 1 | CS-1 | 45
+status: verified
+derived: C
+@@ concept | Concept: context-free languages and counting
+A PDA has one stack. It can compare **one** pair of counts (push for one block, pop for the next). A language such as $\{a^mb^mc^{m+n}\}$ needs two comparisons ($\#a = \#b$ and then $\#c > \#a$), which cannot be done with one stack.
+@@ understanding | Understanding the question
+$L_1 = \{a^mb^mc^{m+n} \mid m,n \ge 1\}$ and $L_2 = \{a^mb^nc^{m+n} \mid m,n \ge 1\}$.
+@@ solution | Step-by-step solution
+**$L_2$ is context-free.** Push one symbol for every $a$ and every $b$ (the total is $m + n$), then pop one for every $c$. The machine accepts when the stack empties exactly at the end of the input. A grammar: $S \to aSc \mid aBc$, $B \to bBc \mid bc$.
+
+**$L_1$ is not context-free.** Use the pumping lemma with $s = a^pb^pc^{p+1}$ ($m = p$, $n = 1$). In any split $s = uvxyz$ with $|vxy| \le p$ and $vy \ne \varepsilon$:
+- $vxy$ in the $a$'s and $b$'s only: pumping changes $\#a$ or $\#b$ unequally, or, if both change equally, leaves $\#c = p+1 \le m$ after pumping up, which violates $\#c \ge m + 1$.
+- $vxy$ within the $a$'s: pumping up breaks $\#a = \#b$.
+- $vxy$ within the $b$'s and $c$'s: pumping breaks $\#a = \#b$ or pumping down reduces $\#c$ to at most $p = m$.
+- $vxy$ within the $c$'s: pumping down gives $\#c \le p$, violating $\#c \ge m + 1$.
+(The window cannot touch both $a$'s and $c$'s because $b^p$ separates them.) Every case leaves the language, so $L_1$ is not context-free.
+@@ final | Final answer
+**Option C - $L_1$ is not context-free, $L_2$ is context-free.**
+@@ option A | incorrect
+$L_1$ is not context-free: it requires two linked comparisons ($\#a = \#b$ and $\#c > \#a$).
+@@ option B | incorrect
+It reverses the verdicts: $L_2$ is the context-free language (one stack count suffices).
+@@ option C | correct
+$L_2$ is accepted by a PDA that counts $a$'s and $b$'s together; $L_1$ fails the pumping lemma.
+@@ option D | incorrect
+$L_2$ is context-free (one stack count suffices), so "neither language is context-free" is false.
+@@ mistakes | Common mistakes
+- Believing that $a^mb^mc^{m+n}$ is context-free because $a^mb^m$ is.
+@@ takeaways | GATE takeaway
+One stack $\Rightarrow$ one comparison; $\{a^nb^nc^n\}$-like conditions need two.
+
+=== 2025 | CS-1 | 1 | CS-1 | 46
+status: verified
+derived: A,D
+@@ concept | Concept: rules for FIRST and FOLLOW
+- $\varepsilon \in \text{FIRST}(A)$ if $A \to \varepsilon$ (or all symbols of a production can vanish).
+- $\mathdollar \in \text{FOLLOW}(S)$ for the start symbol $S$ (the end marker).
+- $\varepsilon$ never belongs to a FOLLOW set; $\mathdollar$ is not part of FIRST sets (FIRST contains terminals and $\varepsilon$).
+@@ understanding | Understanding the question
+Which statements about computing FIRST and FOLLOW for top-down parsing are true?
+@@ solution | Step-by-step solution
+1. **(A)** $A \to \varepsilon \Rightarrow \varepsilon \in \text{FIRST}(A)$. True.
+2. **(B)** The end marker is added to $\text{FIRST}(S)$: false; it is added to $\text{FOLLOW}(S)$.
+3. **(C)** $\varepsilon$ added to $\text{FOLLOW}(A)$: false; FOLLOW sets contain terminals and $\mathdollar$ only.
+4. **(D)** The end marker is added to $\text{FOLLOW}(S)$. True.
+@@ final | Final answer
+**Options A and D.**
+@@ option A | correct
+A production $A \to \varepsilon$ makes $A$ nullable, so $\varepsilon \in \text{FIRST}(A)$.
+@@ option B | incorrect
+The right-end marker belongs to $\text{FOLLOW}(S)$; FIRST sets contain only terminals and $\varepsilon$.
+@@ option C | incorrect
+$\varepsilon$ is never placed in a FOLLOW set; FOLLOW holds the terminals (and $\mathdollar$) that may come after $A$.
+@@ option D | correct
+Initially $\text{FOLLOW}(S) = \{\mathdollar\}$ for the start symbol.
+@@ mistakes | Common mistakes
+- Mixing the roles of $\varepsilon$ (in FIRST) and $\mathdollar$ (in FOLLOW).
+@@ takeaways | GATE takeaway
+$\varepsilon$ lives in FIRST, $\mathdollar$ lives in FOLLOW.
+
+=== 2025 | CS-1 | 1 | CS-1 | 47
+status: verified
+derived: B,C
+@@ concept | Concept: BCNF, 3NF and lossless decomposition
+A relation is in **BCNF** if the left side of every non-trivial FD is a superkey. A binary decomposition $R \to R_1, R_2$ is **lossless** if $R_1\cap R_2$ is a key of $R_1$ or $R_2$.
+@@ understanding | Understanding the question
+$team(name, city, owner)$ with FDs $name \to city$, $name \to owner$, decomposed into $t_1(name, city)$ and $t_2(name, owner)$.
+@@ solution | Step-by-step solution
+1. $name^+ = \{name, city, owner\}$, so $name$ is a key of $team$.
+2. Both FDs have the key on the left side: $team$ is in BCNF (and in 3NF). So (A) and (D) are false.
+3. In $t_1$ and $t_2$ the only FD is $name \to \text{other attribute}$ with $name$ a key: both in BCNF. (B) true.
+4. $t_1\cap t_2 = \{name\}$, a key of both: the decomposition is lossless. (C) true.
+@@ final | Final answer
+**Options B and C.**
+@@ option A | incorrect
+$team$ is in BCNF because the only determinant, $name$, is a key.
+@@ option B | correct
+In each projection $name$ is a key, so both relations are in BCNF.
+@@ option C | correct
+The common attribute $name$ is a key of $t_1$ (and of $t_2$), so the join returns exactly the original relation.
+@@ option D | incorrect
+BCNF implies 3NF, so a relation in BCNF cannot fail 3NF.
+@@ mistakes | Common mistakes
+- Decomposing a relation that is already in BCNF and then assuming it was not.
+@@ takeaways | GATE takeaway
+A decomposition that splits on a key is lossless and keeps both FDs.
+
+=== 2025 | CS-1 | 1 | CS-1 | 48
+status: verified
+derived: B,D
+@@ concept | Concept: "exactly one" in predicate logic
+"Exactly one $y$ satisfies $P(y)$" means: **some** $y$ satisfies $P$, and **no other** $z \ne y$ satisfies $P$. Existence and uniqueness must both be stated.
+@@ understanding | Understanding the question
+$mother(y,x)$: $y$ is the mother of $x$; $noteq(x,y)$: $x \ne y$. Which formulae say "everyone has exactly one mother"?
+@@ solution | Step-by-step solution
+1. **(A)** $\forall x\exists y\exists z(mother(y,x) \wedge \neg mother(z,x))$: says that $x$ has a mother and that some $z$ is not a mother of $x$: no uniqueness. ✘
+2. **(B)** $\forall x\exists y[mother(y,x) \wedge \forall z(noteq(z,y) \to \neg mother(z,x))]$: existence of $y$ and every different $z$ is not a mother: exactly one. ✔
+3. **(C)** $\forall x\forall y[mother(y,x) \to \exists z(mother(z,x) \wedge \neg noteq(z,y))]$: if $y$ is a mother, there is a mother equal to $y$ (take $z = y$): trivially true; it asserts neither existence nor uniqueness. ✘
+4. **(D)** $\forall x\exists y[mother(y,x) \wedge \neg\exists z(noteq(z,y) \wedge mother(z,x))]$: existence and "no other mother". Equivalent to (B). ✔
+@@ final | Final answer
+**Options B and D.**
+@@ option A | incorrect
+It only claims that a mother exists and that some person is not a mother of $x$, which says nothing about uniqueness.
+@@ option B | correct
+It states a mother $y$ exists and every $z$ different from $y$ is not a mother of $x$.
+@@ option C | incorrect
+The consequent is satisfied by $z = y$, so the formula is trivially true even for people with no mother or two mothers.
+@@ option D | correct
+It states that a mother $y$ exists and that there is no different $z$ who is also a mother (the negated existential form of uniqueness).
+@@ mistakes | Common mistakes
+- Stating existence only, or writing a uniqueness clause that is satisfied by $z = y$.
+@@ takeaways | GATE takeaway
+$\exists!y\,P(y) \equiv \exists y\,[P(y) \wedge \forall z\,(z \ne y \to \neg P(z))]$.
+
+=== 2025 | CS-1 | 1 | CS-1 | 49
+status: verified
+derived: B
+@@ concept | Concept: algebraic structures
+- **Monoid:** closed, associative, with an identity.
+- **Group:** a monoid in which every element has an inverse.
+- **Abelian:** the operation is commutative.
+@@ understanding | Understanding the question
+$\mathcal F$ is the set of functions $\mathbb N_0 \to \mathbb N_0$ with $(f_1\odot f_2)(n) = f_1(n) + f_2(n)$. Which description fits $(\mathcal F, \odot)$?
+@@ solution | Step-by-step solution
+1. **Closure:** the sum of two functions with non-negative integer values has non-negative integer values. ✔
+2. **Associative and commutative:** inherited from addition of integers. ✔
+3. **Identity:** the zero function. ✔
+4. **Inverses:** for $f(n) = 1$ the inverse would have to be $-1$, which is not in $\mathbb N_0$. So there are elements without inverses: not a group.
+5. So $(\mathcal F,\odot)$ is an **Abelian monoid** that is not a group.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+It is not a group: the function $f(n) = 1$ has no additive inverse among functions with non-negative values.
+@@ option B | correct
+It is closed, associative and commutative with identity 0, but lacks inverses.
+@@ option C | incorrect
+It is not a group, because the function $f(n) = 1$ has no inverse with non-negative values, and it is not non-Abelian either.
+@@ option D | incorrect
+It is Abelian because addition of numbers commutes, so the "non-Abelian monoid" description is wrong.
+@@ mistakes | Common mistakes
+- Forgetting that the codomain is non-negative, so negatives are unavailable.
+@@ takeaways | GATE takeaway
+$(\mathbb N_0, +)$ and pointwise sums over $\mathbb N_0$ form monoids, not groups.
+
+=== 2025 | CS-1 | 1 | CS-1 | 50
+status: review
+derived: C
+note: The four-state DFA is a figure on page 50 of the original paper and the dataset gives no transition table. The key (C: strings ending with bab) is followed; the statements could not be tested against the automaton. The explanation gives the standard suffix-tracking DFA for "ends with bab" for comparison.
+@@ concept | Concept: recognising a language from a DFA
+Check whether the machine tracks the **longest suffix that is a prefix of the pattern** (an "ends with" language) or a parity/count, or a "contains" pattern (in which the accepting state is absorbing).
+@@ understanding | Understanding the question
+Which of the four languages does the DFA accept?
+@@ solution | Step-by-step solution
+1. DFA for "ends with $bab$": states $\varepsilon, b, ba, bab$ with transitions $\varepsilon \xrightarrow{b} b$, $\varepsilon \xrightarrow{a} \varepsilon$; $b \xrightarrow{a} ba$, $b \xrightarrow{b} b$; $ba \xrightarrow{b} bab$, $ba \xrightarrow{a} \varepsilon$; $bab \xrightarrow{a} ba$, $bab \xrightarrow{b} b$. The accepting state $bab$ is **left** again on further input.
+2. "Contains $bab$" would have an accepting state with loops on both symbols; "even number of $b$'s" needs only two states; "no $aba$" accepts the empty string and needs the start state to be accepting.
+3. According to the key, the given four-state DFA is the first kind: it accepts exactly the strings ending with $bab$ (C).
+@@ final | Final answer
+**Option C** (as per the official key).
+@@ option A | incorrect
+A parity-of-$b$ language needs only two states; the key says the given four-state machine does not accept this language.
+@@ option B | incorrect
+"Contains $bab$" requires an accepting state with loops on $a$ and $b$; per the key the given DFA leaves its accepting state again.
+@@ option C | correct
+The accepting state is reached exactly when the input ends with $bab$; further input can leave it.
+@@ option D | incorrect
+"No $aba$" accepts the empty string and has a dead state for strings containing $aba$; this is not the machine according to the key.
+@@ mistakes | Common mistakes
+- Confusing "contains" (absorbing accepting state) with "ends with".
+@@ takeaways | GATE takeaway
+In an "ends with" DFA, the accepting state has outgoing transitions that can lead back to non-accepting states.

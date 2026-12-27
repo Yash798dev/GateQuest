@@ -1,0 +1,278 @@
+# GATE 2023, paper CS (session 1) - General Aptitude Q1-10.
+
+=== 2023 | CS | 1 | GA | 1
+status: verified
+derived: B
+@@ concept | Concept: adverbs that modify a verb
+The blank modifies the verb "missed", so an **adverb** is needed. "Nearly" = almost, and fits a sentence about being late.
+@@ understanding | Understanding the question
+"We reached the station late, and ________ missed the train." Choose the word that completes the sentence naturally.
+@@ solution | Step-by-step solution
+1. We arrived late and therefore the train was missed, or almost missed: "nearly missed" means that the train was almost missed.
+2. "near" is an adjective/preposition here: "near missed" is not standard in this context.
+3. "utterly missed" would mean completely missed, which does not fit the idea of the word following "and" describing a near miss.
+4. "mostly missed" is not idiomatic for a single event.
+@@ final | Final answer
+**Option B - nearly.**
+@@ option A | incorrect
+"near" is not the adverb needed to modify "missed" here; the adverbial form is "nearly".
+@@ option B | correct
+"Nearly missed the train" is the standard phrase: it means we almost missed it.
+@@ option C | incorrect
+"utterly" means completely; "utterly missed the train" is not the natural reading of arriving late and almost missing it.
+@@ option D | incorrect
+"mostly" means for the most part and does not suit a single event like missing a train.
+@@ mistakes | Common mistakes
+- Choosing "near" because it looks similar to "nearly".
+@@ takeaways | GATE takeaway
+Ask which part of speech the blank needs, then test the collocation (nearly + verb).
+
+=== 2023 | CS | 1 | GA | 2
+status: verified
+derived: MTA
+@@ concept | Concept: word analogies by meaning, and "marks to all"
+"Kind : ____ :: Often : Frequently". The second pair is a pair of **synonyms** (often = frequently), so the missing word should be a synonym of "Kind". The word "kind" has two unrelated meanings (the noun *a type or sort*, and the adjective *gentle, caring*), which creates ambiguity.
+@@ understanding | Understanding the question
+Pick the option that completes the analogy by word meaning. The official key for this question is **MTA (marks to all)**: the examiners awarded the marks to every candidate because of the ambiguity.
+@@ solution | Step-by-step solution
+1. Reading "kind" as a noun (sort, variety), the synonym is **Type** (option B): "kind : type :: often : frequently".
+2. Reading "kind" as an adjective (caring), its synonym would be something like "kindly" (option D), but "kindly" is an adverb (or an adjective with a different sense), which does not match the other pair's part of speech cleanly. "Mean" and "Cruel" are antonyms of "kind", not synonyms.
+3. Because both readings are defensible, the question was declared ambiguous and every candidate received the marks. No option is the official answer.
+@@ final | Final answer
+**MTA - marks awarded to all candidates** (no single option is the key).
+@@ option A | incorrect
+"Mean" is an antonym of the adjective "kind" and has no synonym relation to the noun "kind" either, so it fails under both readings.
+@@ option B | incorrect
+"Type" is the synonym of the noun "kind", and is the most natural completion; but because the question is ambiguous the key is MTA, so no option is marked as the official answer.
+@@ option C | incorrect
+"Cruel" is an antonym of the adjective "kind", so it cannot complete a synonym analogy.
+@@ option D | incorrect
+"Kindly" is related to the adjective "kind", but it is an adverb or a different sense of the word, and the key does not accept it; the question was withdrawn through MTA.
+@@ mistakes | Common mistakes
+- Fixing on one meaning of a word with multiple senses before checking the other pair's relation.
+@@ takeaways | GATE takeaway
+In analogies, decide the relation (synonym, antonym, part-whole) from the complete pair first; when a word has two senses the question may be ambiguous.
+
+=== 2023 | CS | 1 | GA | 3
+status: verified
+derived: A
+@@ concept | Concept: running a Fibonacci-type recurrence backwards
+$F_{n+1} = F_n + F_{n-1}$ can be reversed: $F_{n-1} = F_{n+1} - F_n$. Starting from two consecutive known terms we can step down term by term.
+@@ understanding | Understanding the question
+$F_6 = 37$ and $F_7 = 60$. Find $F_1$ (the terms are natural numbers).
+@@ solution | Step-by-step solution
+
+| Term | Calculation | Value |
+|---|---|---|
+| $F_5$ | $F_7 - F_6 = 60 - 37$ | 23 |
+| $F_4$ | $F_6 - F_5 = 37 - 23$ | 14 |
+| $F_3$ | $F_5 - F_4 = 23 - 14$ | 9 |
+| $F_2$ | $F_4 - F_3 = 14 - 9$ | 5 |
+| $F_1$ | $F_3 - F_2 = 9 - 5$ | 4 |
+
+Check forwards: $4, 5, 9, 14, 23, 37, 60$ ✓.
+@@ final | Final answer
+**Option A - 4.**
+@@ option A | correct
+Stepping back gives $F_1 = 4$ and the forward check reproduces $37$ and $60$.
+@@ option B | incorrect
+$F_2$ equals $5$, not $F_1$; $5$ is the next term of the sequence.
+@@ option C | incorrect
+$8$ would need $F_2 = 5$ and $F_3 = 13$, but $F_3 = 9$ here; the sequence from $8$ would not give $37$ and $60$.
+@@ option D | incorrect
+$9$ is the value of $F_3$ in this sequence ($4, 5, 9, \dots$), not of $F_1$.
+@@ mistakes | Common mistakes
+- Subtracting in the wrong order ($F_n - F_{n+1}$ would give negative values).
+@@ takeaways | GATE takeaway
+Reverse recurrence: $F_{n-1} = F_{n+1} - F_n$; verify by running the sequence forward.
+
+=== 2023 | CS | 1 | GA | 4
+status: verified
+derived: A
+@@ concept | Concept: percentages of percentages
+"60% of the 90%" means $0.6 \times 0.9$ of **all** pregnant women. Statements that are "inferred with certainty" must follow from the numbers alone.
+@@ understanding | Understanding the question
+90% of pregnant women received care at least once; of these, 60% from doctors and 40% from other providers. Which statement is certain?
+@@ solution | Step-by-step solution
+1. Women who received care from doctors $= 0.60 \times 0.90 = 0.54 = 54\%$ of all pregnant women.
+2. $54\% > 50\%$, so more than half of all pregnant women received care at least once from a doctor. **(A) is certain.**
+3. (B) says less than half: false since $54\% > 50\%$.
+4. (C) and (D) talk about "at most once" from a doctor. That group contains the women who saw a doctor 0 or 1 times, which includes the 46% who saw no doctor, plus an unknown number of the 54% who saw a doctor exactly once. Nothing in the data tells how many of the 54% visited more than once, so neither "more than half" nor "less than half" can be inferred.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+$0.6 \times 0.9 = 54\%$ of all pregnant women saw a doctor at least once, which is more than half.
+@@ option B | incorrect
+It contradicts the computed 54%, which is above half.
+@@ option C | incorrect
+The number of women who saw a doctor "at most once" depends on how many saw a doctor repeatedly, which is not given, so "more than half" cannot be inferred.
+@@ option D | incorrect
+The same missing information (how many saw a doctor more than once) means "less than half" cannot be inferred either.
+@@ mistakes | Common mistakes
+- Treating 60% as a share of all women instead of a share of the 90%.
+@@ takeaways | GATE takeaway
+Multiply the nested percentages ($0.6 \times 0.9$) and compare with 50%.
+
+=== 2023 | CS | 1 | GA | 5
+status: verified
+derived: C
+@@ concept | Concept: smooth surfaces, convexity and concavity
+A **smooth** surface has no edges or corners (no sharp creases). Seen from outside, a region of the surface is **convex** if it bulges outward and **concave** if it curves inward. A single smooth object can have both kinds of regions.
+@@ understanding | Understanding the question
+Which statement is true for the surface of a smooth 3D object seen from the outside?
+@@ solution | Step-by-step solution
+1. Take a smooth torus (doughnut): the outer part bulges outward (convex) while the inner ring around the hole curves inward (concave, saddle-like). Another example is a smooth dumbbell with a narrow waist.
+2. So the surface may have concave regions and convex regions: (C) is true.
+3. (A) and (B) claim that the surface must be everywhere concave or everywhere convex; the torus is a counter-example to both. (A) is also impossible for a closed outer surface seen from outside.
+4. (D) is false because a smooth surface has no edges either.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+A smooth object seen from outside cannot be concave everywhere; for example a sphere is convex everywhere.
+@@ option B | incorrect
+It need not be convex everywhere: a torus or a waisted (dumbbell) shape has concave regions.
+@@ option C | correct
+Smooth shapes such as a torus have convex parts on the outside and concave parts near the hole.
+@@ option D | incorrect
+A smooth surface has no sharp edges (edges are creases where smoothness fails), so it cannot have edges at all.
+@@ mistakes | Common mistakes
+- Equating "smooth" with "convex".
+@@ takeaways | GATE takeaway
+Smooth means no edges or corners; it does not say anything about curvature signs.
+
+=== 2023 | CS | 1 | GA | 6
+status: verified
+derived: D
+@@ concept | Concept: inference "with certainty" from a passage
+A statement can be inferred only if it is **logically forced** by the passage. Options with absolute words ("all", "ensure") or with claims about what an unnamed third party suggested usually go beyond the text.
+@@ understanding | Understanding the question
+Zombieland: over 75% of the working population has serious health issues; experts say that a complete lack of physical exercise is one of the leading causes; the government will give incentives to those who ride bicycles to work. Which inference is certain?
+@@ solution | Step-by-step solution
+1. The government's measure is **aimed at the health problem**, whose cause (lack of exercise) is named in the passage.
+2. A government would not offer incentives for cycling to address a problem caused by lack of exercise unless it believed that cycling is exercise. So (D) follows.
+3. (A) "all will ride bicycles": incentives encourage but do not force everyone.
+4. (B) "ensure all are free of health issues": exercise is only one of several causes.
+5. (C) "experts suggested mandatory cycling": the passage says nothing about experts' recommendations on this measure.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+Incentives do not make everybody cycle; the passage gives no basis for "all".
+@@ option B | incorrect
+Lack of exercise is only "one of the leading causes", so cycling cannot ensure that everyone is free of health issues.
+@@ option C | incorrect
+The passage mentions incentives, not a mandate, and does not say what the experts recommended to the government.
+@@ option D | correct
+Offering incentives for cycling as a remedy for the lack-of-exercise problem implies that the government regards cycling as exercise.
+@@ mistakes | Common mistakes
+- Picking a statement that sounds sensible but is not stated, such as the experts' recommendation.
+@@ takeaways | GATE takeaway
+"Based only on the passage" means: pick the statement whose truth is forced by the text.
+
+=== 2023 | CS | 1 | GA | 7
+status: verified
+derived: C
+@@ concept | Concept: comparing a quadratic with a linear function
+$f(t) = 0.01t^2$ and $g(t) = 4t$. Solve $f(t) > g(t)$: $0.01t^2 > 4t \Leftrightarrow t > 400$ (for $t > 0$).
+@@ understanding | Understanding the question
+(i) $g(t) > f(t)$ for some $t > 0$. (ii) There is a $T$ such that $f(t) > g(t)$ for all $t > T$.
+@@ solution | Step-by-step solution
+1. For $0 < t < 400$: $0.01t^2 < 4t$, e.g. $t = 1$: $f = 0.01$, $g = 4$. So (i) is true.
+2. For $t > 400$: $0.01t^2 > 4t$, e.g. $t = 1000$: $f = 10000$, $g = 4000$. With $T = 400$, (ii) is true.
+3. The curves cross at $t = 400$ where $f = g = 1600$.
+@@ final | Final answer
+**Option C - both are correct.**
+@@ option A | incorrect
+(ii) is also true: beyond $t = 400$ the quadratic stays above the linear function.
+@@ option B | incorrect
+(i) is also true: for small $t$ (for example $t = 1$) $g > f$.
+@@ option C | correct
+$g > f$ on $(0, 400)$ and $f > g$ on $(400, \infty)$.
+@@ option D | incorrect
+Both statements hold ($g > f$ below $t = 400$, $f > g$ above it), so "neither is correct" is false.
+@@ mistakes | Common mistakes
+- Thinking a quadratic is always larger than a linear function, forgetting the small-$t$ region.
+@@ takeaways | GATE takeaway
+Quadratic vs linear: the linear one wins for small $t$, the quadratic wins eventually; find the crossing point.
+
+=== 2023 | CS | 1 | GA | 8
+status: verified
+derived: D
+@@ concept | Concept: ordering sentences into a narrative
+Look for the sentence that introduces the people or the setting (no pronoun without an antecedent), then follow cause and effect and the order of pronoun references ("the man" before "he").
+@@ understanding | Understanding the question
+Four sentences about Mina and a man on a terrace. Choose the coherent order.
+@@ solution | Step-by-step solution
+1. **(iii)** introduces Mina and why her bags are heavy: it must come first (no pronoun refers back).
+2. **(ii)** "She begins to pant ... climbed all the stairs": "She" refers to Mina, and the heavy bags explain the panting.
+3. **(i)** "Once on the terrace ... she notices the man right away": the climb is finished and she reaches the terrace; "the man" is introduced.
+4. **(iv)** "He was leaning against the parapet...": "He" refers to the man just mentioned.
+5. Order: (iii), (ii), (i), (iv) = option D.
+@@ final | Final answer
+**Option D - (iii), (ii), (i), (iv).**
+@@ option A | incorrect
+It starts with (i), which uses "she" and "the man" with no earlier mention of Mina, and puts (iv) before (iii).
+@@ option B | incorrect
+It places (iii) after (ii): "She begins to pant" would appear before Mina is introduced.
+@@ option C | incorrect
+It starts with (iv), "He was leaning...", where "He" has no antecedent.
+@@ option D | correct
+Introduction (iii), effort (ii), arrival and the man (i), description of the man (iv).
+@@ mistakes | Common mistakes
+- Starting with a sentence that contains a pronoun with no antecedent.
+@@ takeaways | GATE takeaway
+In para-jumbles, the opening sentence has no dangling pronoun, and each "he/she" must follow its noun.
+
+=== 2023 | CS | 1 | GA | 9
+status: verified
+derived: B
+@@ concept | Concept: a function of $x$ equal to a function of $y$ for all $x, y$
+If $f(x) = g(y)$ holds for **every** pair $(x, y)$, then the left side cannot depend on $x$ and the right side cannot depend on $y$: both are the same constant.
+@@ understanding | Understanding the question
+Which statement is necessarily true for all $x, y$?
+@@ solution | Step-by-step solution
+1. Fix $y = y_0$: $f(x) = g(y_0)$ for every $x$, so $f$ is constant, equal to $c = g(y_0)$.
+2. Fix $x = x_0$: $g(y) = f(x_0) = c$ for every $y$, so $g$ is constant, the same $c$.
+3. Hence $f(x) = g(y) = c$ for a constant $c$; $c$ need not be zero (for example $f \equiv g \equiv 5$).
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The common constant can be non-zero, such as 5, so $f = g = 0$ is not forced.
+@@ option B | correct
+Fixing one variable shows that each function equals the same constant for all values of its own variable.
+@@ option C | incorrect
+It says that neither is constant, which is the opposite of what is forced.
+@@ option D | incorrect
+$f + g = f - g$ means $g = 0$; but $g$ may be a non-zero constant.
+@@ mistakes | Common mistakes
+- Concluding that the constant must be 0.
+@@ takeaways | GATE takeaway
+Independent variables on both sides of an equality that always holds force a constant.
+
+=== 2023 | CS | 1 | GA | 10
+status: review
+derived: A
+note: Figures P, Q and R are in the original paper; the dataset only describes the rotation and reflection. The key (A) is followed and the method of reading the two operations is shown, but the shapes could not be inspected.
+@@ concept | Concept: rotations and reflections of a plane figure
+- **Rotation** by an angle about an axis perpendicular to the plane turns the figure in its plane (clockwise or counter-clockwise).
+- **Reflection** in a horizontal line flips top and bottom; in a vertical line it flips left and right.
+@@ understanding | Understanding the question
+Figure P is transformed into Q by Operation 1 and Q into R by Operation 2. Which pair of operations describes this?
+@@ solution | Step-by-step solution
+1. Mark a distinctive corner or feature of P (for example the tip of an arm).
+2. See where that feature goes in Q: a quarter-turn in the figure's plane in the clockwise sense means a clockwise rotation of $90^\circ$.
+3. Between Q and R the feature mirrors across a horizontal line (top and bottom are exchanged, left and right unchanged): a reflection about a horizontal line.
+4. According to the key: Operation 1 is a **clockwise rotation by $90^\circ$** and Operation 2 is a **reflection along a horizontal line**.
+@@ final | Final answer
+**Option A** (as per the official key).
+@@ option A | correct
+Clockwise $90^\circ$ rotation for P to Q, then a horizontal-line reflection for Q to R.
+@@ option B | incorrect
+It has the wrong rotation direction (counter-clockwise), which would turn the marked feature the other way.
+@@ option C | incorrect
+The first operation is right but a vertical-line reflection swaps left and right, whereas the figure change is a top-bottom flip.
+@@ option D | incorrect
+A $180^\circ$ rotation followed by a vertical reflection does not produce the figure sequence given by the key.
+@@ mistakes | Common mistakes
+- Confusing "reflection along a horizontal line" (flip top-bottom) with a reflection that swaps left and right.
+@@ takeaways | GATE takeaway
+Track one asymmetric feature through each step to identify the transformations.

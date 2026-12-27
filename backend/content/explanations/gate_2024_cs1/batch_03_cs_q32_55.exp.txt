@@ -1,0 +1,649 @@
+# GATE 2024, paper CS-1 (session 5) - Computer Science Q32-55.
+
+=== 2024 | CS-1 | 5 | CS-1 | 32
+status: verified
+derived: 2
+@@ concept | Concept: cardinality and bijections
+Two finite sets are in bijection iff they have the same size. $|A\times A| = |A|^2$ and $\max(|A|,|B|) \le |A\cup B| \le |A| + |B|$.
+@@ understanding | Understanding the question
+$A, B$ are non-empty finite sets with a bijection $A \to B$ and a bijection $A\times A \to A\cup B$. How many values can $|A|$ take?
+@@ solution | Step-by-step solution
+1. A bijection $A \to B$ gives $|A| = |B| = n \ge 1$.
+2. A bijection $A\times A \to A\cup B$ gives $n^2 = |A\cup B|$.
+3. But $n \le |A\cup B| \le 2n$, so $n \le n^2 \le 2n$, i.e. $n \le 2$ (since $n^2 \le 2n \Rightarrow n \le 2$).
+4. Check both values:
+   - $n = 1$: $A = B = \{x\}$, $|A\cup B| = 1 = 1^2$ ✓.
+   - $n = 2$: $A, B$ disjoint with 2 elements each, $|A\cup B| = 4 = 2^2$ ✓.
+5. So $|A| \in \{1, 2\}$: **two** possible values.
+@@ final | Final answer
+**2**
+@@ mistakes | Common mistakes
+- Forgetting $n = 1$ (it works with $A = B$ since the union can be smaller than $|A| + |B|$).
+@@ takeaways | GATE takeaway
+Combine $|A\times A| = n^2$ with the bounds $n \le |A\cup B| \le 2n$ and test the few integer candidates.
+
+=== 2024 | CS-1 | 5 | CS-1 | 33
+status: verified
+derived: 6
+@@ concept | Concept: evaluating with a custom precedence table
+Operators of higher precedence bind first; equal-precedence operators follow their associativity. Here: $+$ highest (left), $-$ high (right), $*$ medium (right), $/$ low (right).
+@@ understanding | Understanding the question
+Evaluate $3 + 1 + 5 * 2 / 7 + 2 - 4 - 7 - 6 / 2$ with these rules (integers).
+@@ solution | Step-by-step solution
+1. **$+$ first (highest, left to right):** $3 + 1 + 5 = 9$ and $7 + 2 = 9$. The expression becomes $9 * 2 / 9 - 4 - 7 - 6 / 2$.
+2. **$-$ next (right associative):** the chain $9 - 4 - 7 - 6 = 9 - (4 - (7 - 6)) = 9 - (4 - 1) = 9 - 3 = 6$. The expression becomes $9 * 2 / 6 / 2$.
+3. **$*$ next:** $9 * 2 = 18$, giving $18 / 6 / 2$.
+4. **$/$ last, right associative:** $18 / (6 / 2) = 18 / 3 = 6$.
+@@ final | Final answer
+**6**
+@@ mistakes | Common mistakes
+- Using the usual precedence ($*$ and $/$ above $+$ and $-$), or evaluating the $-$ chain from the left (which gives $-4$ instead of $6$).
+@@ takeaways | GATE takeaway
+Parenthesise strictly by the given table: precedence first, then associativity among equal levels.
+
+=== 2024 | CS-1 | 5 | CS-1 | 34
+status: verified
+derived: 16
+@@ concept | Concept: Cayley's formula
+The number of labelled spanning trees of the complete graph $K_n$ is $n^{n-2}$.
+@@ understanding | Understanding the question
+Number of spanning trees of $K_4$ with vertices A, B, C, D.
+@@ solution | Step-by-step solution
+1. Cayley: $4^{4-2} = 16$.
+2. Check by structure: spanning trees of $K_4$ are paths (there are $4!/2 = 12$) and stars (4 of them, one for each centre): $12 + 4 = 16$ ✓.
+@@ final | Final answer
+**16**
+@@ mistakes | Common mistakes
+- Counting unlabelled trees (only 2 shapes).
+@@ takeaways | GATE takeaway
+Cayley's formula: the number of labelled spanning trees of $K_n$ is $\tau(K_n) = n^{n-2}$.
+
+=== 2024 | CS-1 | 5 | CS-1 | 35
+status: verified
+derived: 2
+@@ concept | Concept: join followed by selection
+$R \bowtie_{R.A = S.A} S$ pairs tuples with equal $A$; the selection $\sigma_{B<C}$ then keeps the pairs with $B < C$.
+@@ understanding | Understanding the question
+$R(A,B) = \{(10,20), (20,30), (30,40), (30,50)\}$ and $S(A,C) = \{(10,90), (30,45), (40,80), (50,95)\}$ (the two tables as printed side by side). Count the tuples of $\sigma_{B<C}(R\bowtie S)$.
+@@ solution | Step-by-step solution
+
+| $A$ | $R$ tuples | $S$ tuples | Joined $(A, B, C)$ | $B < C$? |
+|---|---|---|---|---|
+| 10 | $(10,20)$ | $(10,90)$ | $(10,20,90)$ | yes ($20 < 90$) |
+| 20 | $(20,30)$ | none | - | - |
+| 30 | $(30,40), (30,50)$ | $(30,45)$ | $(30,40,45)$, $(30,50,45)$ | yes ($40<45$), no ($50 > 45$) |
+| 40, 50 | none in $R$ | $(40,80), (50,95)$ | - | - |
+
+Two tuples survive: $(10,20,90)$ and $(30,40,45)$.
+@@ final | Final answer
+**2**
+@@ mistakes | Common mistakes
+- Pairing rows by position instead of by the join attribute $A$.
+@@ takeaways | GATE takeaway
+Join first on the equality, list the combined tuples, then filter by the selection predicate.
+
+=== 2024 | CS-1 | 5 | CS-1 | 36
+status: verified
+derived: B
+@@ concept | Concept: store-and-forward pipelining over two links
+Each packet is received completely at $Q$ before $Q$ retransmits it, but $Q$ can receive packet $i+1$ while it sends packet $i$. With equal link speeds and negligible propagation delay, the transfer finishes after the time for the first packet to cross both links plus the time for the remaining packets to leave the first link:
+$$T = (N + 1)\cdot t_{pkt}.$$
+@@ understanding | Understanding the question
+File of $10^6$ bytes in chunks of $10^3$ bytes: $N = 1000$ chunks. Each link has $10^6$ bit/s. When does $R$ receive the last chunk?
+@@ solution | Step-by-step solution
+1. Chunk transmission time on one link: $\dfrac{10^3\times 8}{10^6} = 0.008$ s.
+2. The first chunk is received by $Q$ at $0.008$ s and by $R$ at $0.016$ s.
+3. $P$ sends a chunk every $0.008$ s; $Q$ forwards each as soon as it arrives, so the last chunk (number 1000) arrives at $Q$ at $1000\times 0.008 = 8.000$ s and at $R$ at $8.000 + 0.008 = 8.008$ s.
+4. Same as $(N + 1)\times 0.008 = 1001\times 0.008 = 8.008$ s.
+@@ final | Final answer
+**Option B - 8.008 s.**
+@@ option A | incorrect
+8.000 s is when $Q$ has received the last chunk; $R$ needs one more transmission time of 0.008 s.
+@@ option B | correct
+The pipeline needs $(1000 + 1)\times 0.008 = 8.008$ s: 8.000 s for the last chunk to leave $P$, plus 0.008 s on the second link.
+@@ option C | incorrect
+15.992 is $16 - 0.008$; it does not correspond to any consistent schedule (the transfer is pipelined, not sequential).
+@@ option D | incorrect
+16.000 s would be the time if the whole file were sent over the first link and then over the second link with no overlap.
+@@ mistakes | Common mistakes
+- Adding the two links' full transfer times (no pipelining), which gives 16 s.
+@@ takeaways | GATE takeaway
+Store-and-forward over $k$ equal links: $(N + k - 1)\,t_{pkt}$.
+
+=== 2024 | CS-1 | 5 | CS-1 | 37
+status: verified
+derived: A
+@@ concept | Concept: evaluating a syntax-directed definition by parsing the input
+Parse the input with the grammar, then compute the synthesized attributes bottom-up.
+@@ understanding | Understanding the question
+$S \to D\,H\,T\,U$; $D \to \text{"M"}D_1$ ($D.val = 5 + D_1.val$) or $\varepsilon$ ($-5$); $H \to \text{"L"}H_1$ ($50 + H_1.val$) or $\varepsilon$ ($-10$); $T \to \text{"C"}T_1$ ($500 + T_1.val$) or $\varepsilon$ ($-5$); $U \to \text{"K"}$ (5). Input `MMLK`.
+@@ solution | Step-by-step solution
+1. Split the input: `MM` is matched by $D$, `L` by $H$, nothing by $T$ ($T \to \varepsilon$), `K` by $U$.
+2. $D$: $D \to M D_1$ twice then $\varepsilon$: $D.val = 5 + (5 + (-5)) = 5$.
+3. $H$: $H \to L H_1$, $H_1 \to \varepsilon$: $50 + (-10) = 40$.
+4. $T \to \varepsilon$: $-5$.
+5. $U \to K$: $5$.
+6. $S.val = 5 + 40 + (-5) + 5 = 45$.
+@@ final | Final answer
+**Option A - 45.**
+@@ option A | correct
+$D = 5$, $H = 40$, $T = -5$, $U = 5$, so $S.val = 5 + 40 - 5 + 5 = 45$.
+@@ option B | incorrect
+50 would result from taking $T.val = 0$ instead of $-5$ for the empty $T$.
+@@ option C | incorrect
+55 would need $D.val = 10$ (missing the $-5$ of the final $\varepsilon$) and so on; the correct $D.val$ is 5.
+@@ option D | incorrect
+65 is too large: it ignores the negative constants of the $\varepsilon$ productions.
+@@ mistakes | Common mistakes
+- Forgetting that each $\varepsilon$ production contributes a (negative) constant.
+@@ takeaways | GATE takeaway
+Parse first, then substitute attribute values from the leaves up.
+
+=== 2024 | CS-1 | 5 | CS-1 | 38
+status: verified
+derived: A
+@@ concept | Concept: reconstructing productions from FIRST and FOLLOW
+$\text{FIRST}(A)$ must be the union of the first symbols derivable from the productions of $A$; $\text{FOLLOW}$ sets tell on which lookaheads a nullable non-terminal can vanish.
+@@ understanding | Understanding the question
+$S \to daT \mid (1)$; $T \to aS \mid bT \mid (2)$; $R \to (3) \mid \varepsilon$. Given: $\text{FIRST}(S) = \{c, d, f\}$, $\text{FIRST}(T) = \{a, b, \varepsilon\}$, $\text{FIRST}(R) = \{c, \varepsilon\}$; $\text{FOLLOW}(S) = \text{FOLLOW}(T) = \{c, f, \mathdollar\}$, $\text{FOLLOW}(R) = \{f\}$.
+@@ solution | Step-by-step solution
+1. **(2) for $T$:** $T$ is nullable ($\varepsilon \in \text{FIRST}(T)$) but $aS$ and $bT$ are not. So $(2) = T \to \varepsilon$.
+2. **(1) for $S$:** $S$ must also start with $c$ and $f$ (besides $d$). Since $\text{FOLLOW}(R) = \{f\}$, the production $S \to Rf$ has $\text{FIRST}(Rf) = (\text{FIRST}(R) - \varepsilon) \cup \{f\} = \{c, f\}$ and $f$ follows $R$ ✓. So $(1) = S \to Rf$.
+3. **(3) for $R$:** $\text{FIRST}(R) = \{c, \varepsilon\}$: $R \to \varepsilon$ gives the $\varepsilon$, so the other production starts with $c$. Also $c \in \text{FOLLOW}(T)$ is only possible if some production has $T$ followed by something that can start with $c$; $R \to cTR$ has $T$ followed by $R$, and $\text{FIRST}(R)$ contains $c$. The alternative $R \to cR$ (options C and D) has no $T$ and would not put $c$ into $\text{FOLLOW}(T)$. So $(3) = R \to cTR$.
+4. Result: (1) $S \to Rf$, (2) $T \to \varepsilon$, (3) $R \to cTR$: option A.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+$S \to Rf$ gives $c, f \in \text{FIRST}(S)$; $T \to \varepsilon$ makes $T$ nullable; $R \to cTR$ gives $\text{FIRST}(R) = \{c,\varepsilon\}$ and $c \in \text{FOLLOW}(T)$.
+@@ option B | incorrect
+$S \to fR$ gives $\text{FIRST}(S) \ni f$ but never $c$ (since $S$ would not start with $R$), contradicting $c \in \text{FIRST}(S)$.
+@@ option C | incorrect
+$T \to cT$ would put $c$ into $\text{FIRST}(T)$, but $\text{FIRST}(T) = \{a, b, \varepsilon\}$; also $S \to fR$ misses $c$ in $\text{FIRST}(S)$.
+@@ option D | incorrect
+$T \to cT$ puts $c$ into $\text{FIRST}(T)$, which is not allowed by the given set $\{a, b, \varepsilon\}$.
+@@ mistakes | Common mistakes
+- Forgetting that $\text{FIRST}(S)$ must be exactly $\{c, d, f\}$: all three letters have to be produced.
+@@ takeaways | GATE takeaway
+Check each candidate production against the given FIRST and FOLLOW sets; one violation eliminates it.
+
+=== 2024 | CS-1 | 5 | CS-1 | 39
+status: verified
+derived: D
+@@ concept | Concept: basic blocks and leaders
+A **basic block** is a maximal straight-line sequence with one entry (its first instruction, the *leader*) and one exit. Leaders: (1) the first instruction; (2) the target of any jump; (3) the instruction right after a jump.
+@@ understanding | Understanding the question
+Three-address code $L_1 \ldots L_{15}$ with jumps: $L_9$: `if t8 <= max goto L11`; $L_{12}$: `if t3 < M goto L4`; $L_{14}$: `if t2 < N goto L3`. Count the basic blocks and the size of the largest.
+@@ solution | Step-by-step solution
+1. First instruction: $L_1$.
+2. Jump targets: $L_{11}$, $L_4$, $L_3$.
+3. Instructions after jumps: $L_{10}$ (after $L_9$), $L_{13}$ (after $L_{12}$), $L_{15}$ (after $L_{14}$).
+4. Leaders: $L_1, L_3, L_4, L_{10}, L_{11}, L_{13}, L_{15}$: **7 blocks**.
+
+| Block | Instructions | Size |
+|---|---|---|
+| B1 | $L_1$-$L_2$ | 2 |
+| B2 | $L_3$ | 1 |
+| B3 | $L_4$-$L_9$ | **6** |
+| B4 | $L_{10}$ | 1 |
+| B5 | $L_{11}$-$L_{12}$ | 2 |
+| B6 | $L_{13}$-$L_{14}$ | 2 |
+| B7 | $L_{15}$ | 1 |
+
+The largest block has 6 instructions.
+@@ final | Final answer
+**Option D - 7 blocks and 6 instructions.**
+@@ option A | incorrect
+Six blocks means that one leader was missed; the correct leaders $L_1, L_3, L_4, L_{10}, L_{11}, L_{13}, L_{15}$ give seven blocks.
+@@ option B | incorrect
+With seven leaders there are seven blocks, not six, and the largest block $L_4$-$L_9$ has only 6 instructions, not 7.
+@@ option C | incorrect
+It has the right block count (7) but a largest block of 7, whereas the largest has 6 instructions.
+@@ option D | correct
+Seven leaders give seven blocks; the largest is $L_4$ to $L_9$ with 6 instructions.
+@@ mistakes | Common mistakes
+- Forgetting that a jump target in the middle of a straight-line sequence (like $L_3$) starts a new block.
+@@ takeaways | GATE takeaway
+List leaders first (first instruction, targets, instructions after jumps); blocks run from each leader to the next.
+
+=== 2024 | CS-1 | 5 | CS-1 | 40
+status: verified
+derived: A
+@@ concept | Concept: enumerating interleavings of atomic statements
+Each statement is atomic and statements of one thread keep their order. With 2 statements per thread there are $\binom42 = 6$ interleavings.
+@@ understanding | Understanding the question
+Initially $a = b = 1$. T1: `a = a + 1; b = b + 1;` T2: `b = 2 * b; a = 2 * a;`. List all final $(a, b)$.
+@@ solution | Step-by-step solution
+Write T1 as $A_1$: $a \leftarrow a+1$, $A_2$: $b \leftarrow b+1$; T2 as $B_1$: $b \leftarrow 2b$, $B_2$: $a\leftarrow 2a$.
+
+| Order | $a$ | $b$ |
+|---|---|---|
+| $A_1 A_2 B_1 B_2$ | $2 \to 4$ | $2 \to 4$ |
+| $A_1 B_1 A_2 B_2$ | $2 \to 4$ | $2 \to 3$ |
+| $A_1 B_1 B_2 A_2$ | $2 \to 4$ | $2 \to 3$ |
+| $B_1 A_1 A_2 B_2$ | $2 \to 4$ | $2 \to 3$ |
+| $B_1 A_1 B_2 A_2$ | $2 \to 4$ | $2 \to 3$ |
+| $B_1 B_2 A_1 A_2$ | $2 \to 3$ | $2 \to 3$ |
+
+(computed carefully: e.g. $B_1 B_2 A_1 A_2$: $b = 2$, $a = 2$, then $a = 3$, $b = 3$.)
+
+Distinct results: $(4,4)$, $(4,3)$, $(3,3)$.
+@@ final | Final answer
+**Option A - (4, 4); (3, 3); (4, 3).**
+@@ option A | correct
+The six interleavings give exactly the pairs $(4,4)$, $(4,3)$ and $(3,3)$.
+@@ option B | incorrect
+It lists $(3,4)$, which never occurs: $a = 3$ requires T2's update of $a$ to come first, and then $b$ is 3 as well.
+@@ option C | incorrect
+It also lists $(3,4)$, which is impossible, and it omits $(3,3)$.
+@@ option D | incorrect
+Values such as $(2,2)$ or $(2,3)$ would mean that some statement was not executed; after both threads finish every update has been applied.
+@@ mistakes | Common mistakes
+- Allowing statements of the same thread to be reordered.
+@@ takeaways | GATE takeaway
+Enumerate all $\binom{m+n}{m}$ interleavings and collect the distinct final states.
+
+=== 2024 | CS-1 | 5 | CS-1 | 41
+status: verified
+derived: D
+@@ concept | Concept: building a max-heap in place (heapify)
+Process the internal nodes from the last one ($\lfloor n/2\rfloor - 1$) down to the root, **sifting each node down** while a child is larger.
+@@ understanding | Understanding the question
+Array $[82, 101, 90, 11, 111, 75, 33, 131, 44, 93]$ ($n = 10$, 0-indexed). Which are the first three elements after heapify?
+@@ solution | Step-by-step solution
+1. Internal nodes: indices $4, 3, 2, 1, 0$.
+2. $i = 4$ (111): children index 9 (93): $111 > 93$, no change.
+3. $i = 3$ (11): children 131 (idx 7), 44 (idx 8): swap with 131 $\Rightarrow$ $[\dots, 131, \dots, 11, 44, \dots]$.
+4. $i = 2$ (90): children 75, 33: no change.
+5. $i = 1$ (101): children 131 (idx 3), 111 (idx 4): swap with 131; 101 goes to index 3 with children 11 and 44: no more swaps.
+6. $i = 0$ (82): children 131 and 90: swap with 131; then at idx 1 children 101, 111: swap with 111; then at idx 4 child 93: swap with 93.
+7. Result: $[131, 111, 90, 101, 93, 75, 33, 11, 44, 82]$; the first three elements are $131, 111, 90$.
+
+```svg
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 255' width='600' height='255'><rect width='600' height='255' fill='#ffffff'/><line x1='240' y1='30' x2='130' y2='95' stroke='#6b7280' stroke-width='1.5' /><line x1='240' y1='30' x2='350' y2='95' stroke='#6b7280' stroke-width='1.5' /><line x1='130' y1='95' x2='70' y2='160' stroke='#6b7280' stroke-width='1.5' /><line x1='130' y1='95' x2='190' y2='160' stroke='#6b7280' stroke-width='1.5' /><line x1='350' y1='95' x2='300' y2='160' stroke='#6b7280' stroke-width='1.5' /><line x1='350' y1='95' x2='400' y2='160' stroke='#6b7280' stroke-width='1.5' /><line x1='70' y1='160' x2='40' y2='225' stroke='#6b7280' stroke-width='1.5' /><line x1='70' y1='160' x2='110' y2='225' stroke='#6b7280' stroke-width='1.5' /><line x1='190' y1='160' x2='170' y2='225' stroke='#6b7280' stroke-width='1.5' /><circle cx='240' cy='30' r='17' fill='#bbf7d0' stroke='#1d4ed8' stroke-width='1.5'/><text x='240' y='34' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>131</text><circle cx='130' cy='95' r='17' fill='#bbf7d0' stroke='#1d4ed8' stroke-width='1.5'/><text x='130' y='99' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>111</text><circle cx='350' cy='95' r='17' fill='#bbf7d0' stroke='#1d4ed8' stroke-width='1.5'/><text x='350' y='99' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>90</text><circle cx='70' cy='160' r='17' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='70' y='164' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>101</text><circle cx='190' cy='160' r='17' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='190' y='164' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>93</text><circle cx='300' cy='160' r='17' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='300' y='164' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>75</text><circle cx='400' cy='160' r='17' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='400' y='164' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>33</text><circle cx='40' cy='225' r='17' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='40' y='229' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>11</text><circle cx='110' cy='225' r='17' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='110' y='229' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>44</text><circle cx='170' cy='225' r='17' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='170' y='229' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>82</text><text x='440' y='40' text-anchor='start' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>array after heapify:</text><text x='440' y='58' text-anchor='start' font-size='12' fill='#374151' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>131 111 90 101 93</text><text x='440' y='76' text-anchor='start' font-size='12' fill='#374151' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>75 33 11 44 82</text><text x='440' y='108' text-anchor='start' font-size='12' fill='#065f46' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>first three: 131, 111, 90</text></svg>
+```
+@@ final | Final answer
+**Option D - 131, 111, 90.**
+@@ option A | incorrect
+$82, 90, 101$ leaves the root as 82, but the maximum 131 must be at the root of a max-heap.
+@@ option B | incorrect
+$82, 11, 93$ is not a heap: 82 is smaller than its children and the root cannot be 82.
+@@ option C | incorrect
+$131, 11, 93$ has the right root but the left child 11 is smaller than its own children, violating the max-heap property.
+@@ option D | correct
+Bottom-up heapify gives root 131 with children 111 and 90.
+@@ mistakes | Common mistakes
+- Inserting the elements one by one (a different procedure that can give a different array).
+@@ takeaways | GATE takeaway
+Build-heap: sift down from $\lfloor n/2\rfloor - 1$ to 0; $O(n)$.
+
+=== 2024 | CS-1 | 5 | CS-1 | 42
+status: verified
+derived: A
+@@ concept | Concept: recurrences with square-root subproblems
+Substitute $n = 2^m$ so that $\sqrt n = 2^{m/2}$ and the problem size halves in the exponent, then normalise by dividing by the non-recursive growth.
+@@ understanding | Understanding the question
+$T(n) = \sqrt n\,T(\sqrt n) + n$, $T(1) = 1$.
+@@ solution | Step-by-step solution
+1. Let $n = 2^m$ and $S(m) = T(2^m)/2^m$.
+2. $T(2^m) = 2^{m/2}T(2^{m/2}) + 2^m$. Divide by $2^m$: $\dfrac{T(2^m)}{2^m} = \dfrac{T(2^{m/2})}{2^{m/2}} + 1$, i.e. $S(m) = S(m/2) + 1$.
+3. Solution: $S(m) = \Theta(\log m)$.
+4. Hence $T(n) = n\,S(\log_2 n) = \Theta(n\log\log n)$.
+5. Recursion-tree check: the root costs $n$; the $\sqrt n$ subproblems of size $\sqrt n$ cost $\sqrt n\cdot\sqrt n = n$ at the next level; every level costs $n$, and the depth is $\log\log n$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Every level costs $n$ and there are $\log\log n$ levels.
+@@ option B | incorrect
+$n\log n$ would need $\log n$ levels of cost $n$ each; the size drops to $\sqrt n$ at each step so there are only $\log\log n$ levels.
+@@ option C | incorrect
+$n^2\log n$ is far larger than the total work, which is about $n$ per level.
+@@ option D | incorrect
+$n^2\log\log n$ has the correct number of levels but a per-level cost $n^2$, while the per-level cost is $n$.
+@@ mistakes | Common mistakes
+- Applying the master theorem; it does not handle $\sqrt n$ subproblem sizes.
+@@ takeaways | GATE takeaway
+Size $n \to \sqrt n$ per level gives $\log\log n$ levels.
+
+=== 2024 | CS-1 | 5 | CS-1 | 43
+status: verified
+derived: A
+@@ concept | Concept: where the maximum sits in a min-heap
+In a min-heap every parent is smaller than its children, so the largest of distinct keys cannot have a child: it must be a **leaf**. With 1-based indexing in an array of $n$ elements the leaves are at indices $\lfloor n/2\rfloor + 1, \dots, n$.
+@@ understanding | Understanding the question
+Min-heap with 105 distinct elements: how many array indices can hold the maximum?
+@@ solution | Step-by-step solution
+1. $\lfloor 105/2\rfloor = 52$, so nodes $1..52$ are internal (node 52 has children 104 and 105).
+2. Leaves: indices $53, \dots, 105$: $105 - 52 = 53$ positions.
+3. Any leaf can hold the maximum (put the largest key there and fill the rest consistently), so there are 53 possible values of $k$.
+@@ final | Final answer
+**Option A - 53.**
+@@ option A | correct
+There are 53 leaves ($53..105$) and the maximum must be at one of them.
+@@ option B | incorrect
+52 is the number of internal nodes, where the maximum cannot be stored.
+@@ option C | incorrect
+27 is not the number of leaf positions: every one of the 53 leaves (indices 53 to 105) can hold the maximum.
+@@ option D | incorrect
+The maximum can be at any of the leaves, not at just one fixed index.
+@@ mistakes | Common mistakes
+- Counting leaves as $\lceil n/2\rceil = 53$ but then answering with internal nodes (52).
+@@ takeaways | GATE takeaway
+Maximum of a min-heap: any leaf; leaves are $\lceil n/2\rceil$ in number.
+
+=== 2024 | CS-1 | 5 | CS-1 | 44
+status: verified
+derived: B,C,D
+@@ concept | Concept: Armstrong's axioms
+Reflexivity, augmentation, transitivity, with derived rules: **decomposition** ($X\to YZ \Rightarrow X\to Y$ and $X\to Z$), union, pseudo-transitivity. A dependency on a **subset** of the left side does **not** follow.
+@@ understanding | Understanding the question
+Which implications between functional dependencies are valid?
+@@ solution | Step-by-step solution
+1. **(A)** $(X,Y)\to(Z,W) \Rightarrow X\to(Z,W)$? Not valid: removing $Y$ from the left side needs $X \to Y$. Counter-example: $R(X,Y,Z,W)$ with $Y$ a unique id: $XY \to ZW$ holds but $X \to ZW$ fails if one $X$ value occurs with several $Y$ values.
+2. **(B)** $(X,Y)\to(Z,W) \Rightarrow (X,Y)\to Z$: decomposition. Valid.
+3. **(C)** $(X,Y)\to Z$ and $W\to Y \Rightarrow (X,W)\to Z$: from $W \to Y$ and $XW \to XW$ we get $XW \to XY$ (augmentation/union), then transitivity with $XY \to Z$. Valid.
+4. **(D)** $X\to Y$ and $Y\to Z \Rightarrow X\to Z$: transitivity. Valid.
+@@ final | Final answer
+**Options B, C and D.**
+@@ option A | incorrect
+A dependency cannot be strengthened by dropping part of its left-hand side: $XY \to ZW$ does not give $X \to ZW$.
+@@ option B | correct
+Decomposition: if $XY$ determines $(Z, W)$ it determines $Z$ alone.
+@@ option C | correct
+$XW$ determines $X$ and (via $W \to Y$) $Y$, hence $XY$, hence $Z$.
+@@ option D | correct
+Transitivity: from $X \to Y$ and $Y \to Z$ we get $X \to Z$ (Armstrong's third axiom).
+@@ mistakes | Common mistakes
+- Dropping attributes from the left side of an FD.
+@@ takeaways | GATE takeaway
+Right side may be decomposed; left side may only be enlarged (augmentation), never reduced.
+
+=== 2024 | CS-1 | 5 | CS-1 | 45
+status: verified
+derived: C
+@@ concept | Concept: edges relative to a DFS tree
+In a directed graph the non-tree edges are **back** (to an ancestor), **forward** (to a proper descendant that is not a child) and **cross** (to a vertex in another subtree or an earlier finished branch).
+@@ understanding | Understanding the question
+$T$ is simultaneously a DFS tree and a BFS tree of $G$ rooted at $v$. Which statements hold for every such $G$ and $T$?
+@@ solution | Step-by-step solution
+1. **Forward edges cannot exist.** Let $u \to w$ be an edge with $w$ a proper descendant of $u$ at depth $\ge \text{depth}(u) + 2$. In a BFS tree every vertex has depth $\le \text{depth}(u) + 1$ for each edge $u \to w$ in the graph (BFS depth = shortest-path distance). So $w$ would be at distance at most $\text{depth}(u)+1$, contradicting depth $\ge \text{depth}(u) + 2$ in $T$. Hence no forward edges: (C) true.
+2. **Back edges are possible:** tree $v \to a$, plus an extra edge $a \to v$. It is a back edge; $T$ is still a valid DFS and BFS tree. So (A) is false.
+3. **Cross edges are possible:** tree $v \to a$, $v \to b$ with the DFS visiting $b$ first and then $a$, plus the edge $a \to b$; it goes to an already finished vertex of another branch (cross edge); BFS depths are fine. So (B) is false.
+4. **Other edges exist** (the examples above), so (D) is false.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+An edge from a descendant back to an ancestor ($a \to v$ above) does not change either tree, so back edges can occur.
+@@ option B | incorrect
+An edge between two children of the root can be a cross edge in a DFS that visits them in the opposite order, and BFS depths are unaffected.
+@@ option C | correct
+A forward edge would give its head a shorter BFS distance than its depth in $T$, so it contradicts $T$ being a BFS tree.
+@@ option D | incorrect
+Back and cross edges are allowed, so $G$ may have edges outside $T$.
+@@ mistakes | Common mistakes
+- Assuming that a graph with a BFS tree equal to a DFS tree has only tree edges.
+@@ takeaways | GATE takeaway
+BFS tree $\Rightarrow$ every edge goes down at most one level; so a forward edge to depth $\ge +2$ is impossible.
+
+=== 2024 | CS-1 | 5 | CS-1 | 46
+status: verified
+derived: B,C,D
+@@ concept | Concept: conflict-equivalent serial schedules
+Edge $T_i \to T_j$ for each conflicting pair (same item, different transactions, at least one write) with $T_i$'s operation first. A serial order is conflict equivalent to $S$ iff it respects all edges.
+@@ understanding | Understanding the question
+$S: r_1(z); w_1(z); r_2(x); r_3(y); w_3(y); r_2(y); w_2(x); w_2(y)$. Which serial schedules are conflict equivalent?
+@@ solution | Step-by-step solution
+1. Item $z$: only $T_1$ accesses it: no edges.
+2. Item $x$: only $T_2$ accesses it: no edges.
+3. Item $y$: $r_3(y)$, $w_3(y)$, then $r_2(y)$, $w_2(y)$: $w_3(y)$ before $r_2(y)$ gives $T_3 \to T_2$; $r_3(y)$ before $w_2(y)$ also $T_3 \to T_2$.
+4. The only constraint is $T_3$ before $T_2$; $T_1$ is free.
+5. Orders respecting it: $T_1T_3T_2$ (B), $T_3T_1T_2$ (D), $T_3T_2T_1$ (C). The order $T_1T_2T_3$ (A) violates $T_3 \to T_2$.
+@@ final | Final answer
+**Options B, C and D.**
+@@ option A | incorrect
+$T_1T_2T_3$ puts $T_2$ before $T_3$, but $w_3(y)$ precedes $r_2(y)$ in $S$ (edge $T_3 \to T_2$).
+@@ option B | correct
+$T_1$ is independent and $T_3$ precedes $T_2$: the order respects the only edge.
+@@ option C | correct
+$T_3T_2T_1$ also keeps $T_3$ before $T_2$; $T_1$ may be last because it conflicts with nobody.
+@@ option D | correct
+$T_3T_1T_2$ respects $T_3 \to T_2$ with $T_1$ placed between them.
+@@ mistakes | Common mistakes
+- Adding a dependency from $T_1$ to others because it comes first in $S$.
+@@ takeaways | GATE takeaway
+A transaction that conflicts with nobody can be placed anywhere in the equivalent serial order.
+
+=== 2024 | CS-1 | 5 | CS-1 | 47
+status: verified
+derived: A,B
+@@ concept | Concept: minterms, maxterms and the majority function
+$F = \Sigma m(\ldots)$ equals $\Pi M(\ldots)$ over the **complementary** index set. $\Sigma m(3,5,6,7)$ is 1 when at least two of $X,Y,Z$ are 1: the **majority** function.
+@@ understanding | Understanding the question
+$F(X,Y,Z) = \Sigma(3,5,6,7)$. Which statements are true?
+@@ solution | Step-by-step solution
+1. Minterms 3, 5, 6, 7 = $011, 101, 110, 111$: at least two ones.
+2. **(A)** Zeros are minterms $0, 1, 2, 4$, so $F = \Pi(0,1,2,4)$. True.
+3. **(B)** $XY + YZ + XZ$: true exactly when at least two variables are 1. True.
+4. **(C)** Independent of $Y$? $F(0,0,1) = 0$ but $F(0,1,1) = 1$ (change $Y$ only). False.
+5. **(D)** Independent of $X$? $F(0,1,0) = 0$ but $F(1,1,0) = 1$. False.
+@@ final | Final answer
+**Options A and B.**
+@@ option A | correct
+The zero minterms are 0, 1, 2, 4, so $F = \Pi(0,1,2,4)$.
+@@ option B | correct
+$XY + YZ + XZ$ is 1 exactly for the input combinations 011, 101, 110, 111.
+@@ option C | incorrect
+$Y$ matters: $F(0,0,1) = 0$ while $F(0,1,1) = 1$, so $F$ changes when only $Y$ changes.
+@@ option D | incorrect
+$X$ matters: $F(0,1,0) = 0$ while $F(1,1,0) = 1$, so $F$ changes when only $X$ changes.
+@@ mistakes | Common mistakes
+- Using the same indices in the $\Pi$ form as in the $\Sigma$ form.
+@@ takeaways | GATE takeaway
+$\Sigma$ over the 1-set equals $\Pi$ over the 0-set.
+
+=== 2024 | CS-1 | 5 | CS-1 | 48
+status: review
+derived: A,B,D
+note: The dataset itself flags this item (verification "key conflict"). The statements print the numbers 220 and 210, which in the original paper are almost certainly 2^20 and 2^10 (the superscripts were lost in the text extraction). Read literally (220 and 210 as plain numbers) the true statements are A, B, D, which is the key stored in the dataset and the one derived here; read as 2^20 and 2^10 the true statements are B and D (the usual published key). The stored key is followed and not changed; the original paper should be checked.
+@@ concept | Concept: closed form of a linear loop recurrence
+The loop applies $x \leftarrow x + x + y = 2x + y$ exactly $y$ times. Then $x_k + y = 2(x_{k-1} + y)$, so $x_k + y = 2^k(x_0 + y)$ and
+$$x_{final} = (x_0 + y)\,2^{y} - y.$$
+@@ understanding | Understanding the question
+`int f(int x, int y) { for (int i = 0; i < y; i++) x = x + x + y; return x; }`. Judge four statements about the return value against the printed numbers 220 and 210.
+@@ solution | Step-by-step solution
+1. Closed form: $f(x_0, y) = (x_0 + y)2^y - y$.
+2. $f(20, 10) = 30\cdot 1024 - 10 = 30\,710$.
+3. $f(20, 20) = 40\cdot 2^{20} - 20 = 41\,943\,020$.
+4. $f(10, 20) = 30\cdot 2^{20} - 20 = 31\,457\,260$.
+5. **Literal reading (220 and 210 as numbers):** (A) $30710 > 220$ true; (B) $41\,943\,020 > 220$ true; (C) $30710 < 210$ false; (D) $31\,457\,260 > 220$ true. Result: **A, B, D** (the stored key).
+6. **Reading with exponents ($2^{20}$ and $2^{10}$):** (A) $30710 > 1\,048\,576$? false; (B) true; (C) $30710 < 1024$? false; (D) true. Result: **B, D**.
+@@ final | Final answer
+**Options A, B and D** (as per the stored key, which agrees with the literal text; see the review note).
+@@ option A | correct
+Literally, $f(20,10) = 30\,710 > 220$. (If the bound is $2^{20} = 1\,048\,576$ this statement would be false.)
+@@ option B | correct
+$f(20,20) = 41\,943\,020$ exceeds both 220 and $2^{20}$.
+@@ option C | incorrect
+$f(20,10) = 30\,710$ is larger than 210 and than $2^{10} = 1024$, so "less than 210" is false.
+@@ option D | correct
+$f(10,20) = 31\,457\,260$ exceeds both 220 and $2^{20}$.
+@@ mistakes | Common mistakes
+- Treating the update as $x \leftarrow x + y$ or $2x$, instead of $2x + y$.
+@@ takeaways | GATE takeaway
+Recognise $x \leftarrow 2x + y$ as a doubling recurrence: $(x_0 + y)2^y - y$. Check whether printed numbers may be powers of 2 with lost superscripts.
+
+=== 2024 | CS-1 | 5 | CS-1 | 49
+status: verified
+derived: A
+@@ concept | Concept: rank-nullity theorem
+For an $n\times m$ matrix $A$, $\text{rank}(A) + \text{nullity}(A) = m$ and $\text{rank}(A) \le n$. So the solution space of $Ax = 0$ has dimension $m - \text{rank}(A) \ge m - n$.
+@@ understanding | Understanding the question
+$A$ is $n \times m$ with $m > n$. Which statements about $Ax = 0$ are true?
+@@ solution | Step-by-step solution
+1. **(A)** Nullity $\ge m - n$, so there are at least $m - n$ linearly independent solutions. True.
+2. **(B)** "There exist $m - n$ independent vectors spanning all solutions": only if the nullity equals $m - n$ exactly, i.e. rank $n$. If rank is smaller (for example $A = 0$), the solution space is bigger. False.
+3. **(C)** "A non-zero solution with at least $m - n$ zero variables": take $A = [1\;\;1]$ ($n = 1, m = 2$): solutions are $(t, -t)$; a non-zero solution has no zero component. False.
+4. **(D)** "A solution with at least $n$ non-zero variables": take $A = [\,I_n \mid 0\,]$ with $m = n + 1$: solutions $(0,\dots,0,t)$ have at most one non-zero entry. For $n \ge 2$ false.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The null space has dimension $m - \text{rank}(A) \ge m - n$.
+@@ option B | incorrect
+When the rank is less than $n$ the null space is bigger than $m - n$ and $m - n$ vectors cannot span it.
+@@ option C | incorrect
+For $A = [1\;1]$ every non-zero solution $(t,-t)$ has both variables non-zero, though $m - n = 1$ zero would be required.
+@@ option D | incorrect
+For $A = [I_n \mid 0]$ with $m = n + 1$ every solution has only the last variable free, so at most one non-zero entry.
+@@ mistakes | Common mistakes
+- Replacing "at least" by "exactly": the nullity is at least $m - n$.
+@@ takeaways | GATE takeaway
+More unknowns than equations: a non-trivial solution always exists, of dimension at least $m - n$.
+
+=== 2024 | CS-1 | 5 | CS-1 | 50
+status: review
+derived: B,C
+note: The five-state DFA is a drawing on page 31 of the original paper; the dataset gives no transition table or accepting states. The key (B, C are FALSE) is followed; the statements could not be tested against the automaton, so the explanation gives the method only.
+@@ concept | Concept: distinguishable states of a DFA
+Two states $p, q$ are **distinguishable** if some string $w$ takes exactly one of them to an accepting state. They are **equivalent** if no such string exists, and equivalent states can be merged.
+@@ understanding | Understanding the question
+Five-state DFA $M$ (figure). Which statements are **false**? (A) States 2 and 4 are distinguishable; (B) states 3 and 4 are distinguishable; (C) states 2 and 5 are distinguishable; (D) every $w$ with $n_0(w) = n_1(w)$ is in $L(M)$.
+@@ solution | Step-by-step solution
+1. Separate accepting from non-accepting states: those are distinguishable by the empty string.
+2. For two states of the same kind, apply every input symbol and compare the successor pairs; if a successor pair is distinguishable, so is the original pair (table-filling method).
+3. A statement "states $p$ and $q$ are distinguishable" is **false** exactly when they are equivalent.
+4. According to the key, the false statements are (B) and (C): states 3 and 4 are equivalent, and states 2 and 5 are equivalent (so (A) and (D) are true).
+@@ final | Final answer
+**Options B and C** (the false statements, as per the key).
+@@ option A | incorrect
+This statement is true (not false) by the key: states 2 and 4 are distinguishable by some suffix.
+@@ option B | correct
+This statement is false by the key: states 3 and 4 behave identically for every suffix, so they are not distinguishable.
+@@ option C | correct
+This statement is false by the key: states 2 and 5 are equivalent, so they are not distinguishable.
+@@ option D | incorrect
+This statement is true by the key: every string with equally many 0's and 1's is accepted by the automaton.
+@@ mistakes | Common mistakes
+- Treating the question as "which are true".
+@@ takeaways | GATE takeaway
+Distinguishable = some suffix leads exactly one of the two states to acceptance; equivalent states can be merged in the minimal DFA.
+
+=== 2024 | CS-1 | 5 | CS-1 | 51
+status: verified
+derived: B,C
+@@ concept | Concept: chromatic number and colour classes
+A proper $k$-colouring partitions the vertex set into $k$ **independent sets** (colour classes). If $\chi(G) = k$ then in any optimal colouring there is an edge between every two colour classes (otherwise they could be merged).
+@@ understanding | Understanding the question
+$G$ has $n$ vertices and chromatic number $k$. Which statements are always true?
+@@ solution | Step-by-step solution
+1. **(A)** $G$ contains $K_k$? No: the 5-cycle $C_5$ has $\chi = 3$ but no triangle. (Mycielski graphs give triangle-free graphs of any chromatic number.) False.
+2. **(B)** Independent set of size $\ge n/k$: pigeonhole on the $k$ colour classes (sizes sum to $n$), so one has at least $n/k$ vertices. True.
+3. **(C)** At least $\binom{k}{2}$ edges: between each pair of colour classes there is at least one edge (else merge them), giving $\ge k(k-1)/2$ edges. True.
+4. **(D)** A vertex of degree $\ge k$: the complete graph $K_k$ has $\chi = k$ but all degrees are $k - 1$. False.
+@@ final | Final answer
+**Options B and C.**
+@@ option A | incorrect
+$C_5$ has $\chi = 3$ but contains no triangle, so a $k$-chromatic graph need not contain a $K_k$.
+@@ option B | correct
+By pigeonhole one colour class has at least $n/k$ vertices and it is an independent set.
+@@ option C | correct
+An optimal colouring needs an edge between every two colour classes, so at least $\binom k2$ edges exist.
+@@ option D | incorrect
+$K_k$ has chromatic number $k$ but maximum degree $k - 1$.
+@@ mistakes | Common mistakes
+- Believing that large chromatic number forces a large clique.
+@@ takeaways | GATE takeaway
+$\chi(G) = k$ gives an independent set of size $\ge n/k$ and at least $\binom k2$ edges, but not necessarily a $K_k$.
+
+=== 2024 | CS-1 | 5 | CS-1 | 52
+status: verified
+derived: B,D
+@@ concept | Concept: associativity and distributivity
+$\star$ is associative if $(a\star b)\star c = a\star(b\star c)$. $\star$ distributes over $\circ$ if $a\star(b\circ c) = (a\star b)\circ(a\star c)$.
+@@ understanding | Understanding the question
+$a \lozenge b = a + 2b$ and $a \square b = ab$ on positive integers.
+@@ solution | Step-by-step solution
+1. **(A) $\lozenge$ associative?** $(a\lozenge b)\lozenge c = (a + 2b) + 2c = a + 2b + 2c$; $a\lozenge(b\lozenge c) = a + 2(b + 2c) = a + 2b + 4c$. Different. False.
+2. **(B) $\square$ associative?** Multiplication is associative. True.
+3. **(C) $\lozenge$ over $\square$:** $a\lozenge(b\square c) = a + 2bc$; $(a\lozenge b)\square(a\lozenge c) = (a + 2b)(a + 2c)$. Not equal (for $a=b=c=1$: $3$ versus $9$). False.
+4. **(D) $\square$ over $\lozenge$:** $a\square(b\lozenge c) = a(b + 2c) = ab + 2ac$; $(a\square b)\lozenge(a\square c) = ab + 2ac$. Equal. True.
+@@ final | Final answer
+**Options B and D.**
+@@ option A | incorrect
+$(a\lozenge b)\lozenge c = a + 2b + 2c$ but $a\lozenge(b\lozenge c) = a + 2b + 4c$.
+@@ option B | correct
+$\square$ is ordinary multiplication, which is associative.
+@@ option C | incorrect
+For $a = b = c = 1$: $1 \lozenge (1\cdot 1) = 3$ but $(1\lozenge 1)\square(1\lozenge 1) = 3\cdot 3 = 9$.
+@@ option D | correct
+$a(b + 2c) = ab + 2ac = (ab) \lozenge (ac)$, so multiplication distributes over $\lozenge$.
+@@ mistakes | Common mistakes
+- Confusing the two distributive directions.
+@@ takeaways | GATE takeaway
+Check laws with symbolic expansion, and refute with a tiny numeric counter-example.
+
+=== 2024 | CS-1 | 5 | CS-1 | 53
+status: verified
+derived: B,C
+@@ concept | Concept: write-back versus write-through
+Write-back (WB): writes update only the cache and set the **dirty bit**; a dirty block is written to memory when evicted. Write-through (WT): every write also goes to memory, so cache blocks are never dirty and evictions need no write-back.
+@@ understanding | Understanding the question
+Which statements about WBC (write-back) and WTC (write-through), both with LRU replacement, are true?
+@@ solution | Step-by-step solution
+1. **(A)** "A read miss in WBC never evicts a dirty block": false; the LRU victim may be dirty.
+2. **(B)** "A read miss in WTC never triggers a write-back": true; WT blocks are always consistent with memory.
+3. **(C)** "A write hit in WBC can modify the dirty bit": true; the first write to a clean block sets it.
+4. **(D)** "A write miss in WTC always writes the victim to memory first": false; WT victims need no write-back.
+@@ final | Final answer
+**Options B and C.**
+@@ option A | incorrect
+A read miss may choose a dirty LRU block as victim and must then write it back, so evicting a dirty block is possible.
+@@ option B | correct
+In write-through every block equals the memory copy, so a miss never causes a write-back.
+@@ option C | correct
+A write hit to a clean line in a write-back cache sets its dirty bit.
+@@ option D | incorrect
+A write-through cache has no dirty victims, so it never has to write the victim to memory.
+@@ mistakes | Common mistakes
+- Believing that write-through caches have dirty bits.
+@@ takeaways | GATE takeaway
+Dirty bit and write-back on eviction exist only in write-back caches.
+
+=== 2024 | CS-1 | 5 | CS-1 | 54
+status: verified
+derived: 4096
+@@ concept | Concept: disk capacity
+Capacity $=\text{cylinders}\times\text{surfaces}\times\text{sectors/track}\times\text{bytes/sector}$.
+@@ understanding | Understanding the question
+512 GB disk, 32 surfaces, 4096 sectors/track, 1024 bytes/sector. Find the number of cylinders.
+@@ solution | Step-by-step solution
+1. Bytes per cylinder $=32\times 4096\times 1024 = 2^5\cdot 2^{12}\cdot 2^{10} = 2^{27}$.
+2. Capacity $=512\ \text{GB} = 2^9\cdot 2^{30} = 2^{39}$ bytes.
+3. Cylinders $=2^{39}/2^{27} = 2^{12} = 4096$.
+@@ final | Final answer
+**4096**
+@@ mistakes | Common mistakes
+- Using $10^9$ for 1 GB instead of $2^{30}$.
+@@ takeaways | GATE takeaway
+Work with powers of two; cylinders $=$ capacity / (surfaces $\times$ sectors $\times$ sector size).
+
+=== 2024 | CS-1 | 5 | CS-1 | 55
+status: verified
+derived: 3
+@@ concept | Concept: Amdahl's law with a per-core overhead
+Parallel part divides over $n$ cores; the serial part stays; each additional core adds overhead.
+@@ understanding | Understanding the question
+Baseline 100 ns; 90% parallelisable; overhead of 10 ns for each added core. Find the number of cores minimising the execution time.
+@@ solution | Step-by-step solution
+1. Serial part: $10$ ns. Parallel part: $90/n$ ns. Overhead: $10(n - 1)$ ns.
+2. $T(n) = 10 + \dfrac{90}{n} + 10(n - 1)$.
+
+| $n$ | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| $T(n)$ (ns) | 100 | 65 | **60** | 62.5 | 68 |
+
+3. Calculus check: $T'(n) = -90/n^2 + 10 = 0 \Rightarrow n = 3$.
+@@ final | Final answer
+**3**
+@@ mistakes | Common mistakes
+- Charging overhead for the first core as well ($10n$ instead of $10(n-1)$); the minimum is still at $n=3$ here, but the times differ.
+@@ takeaways | GATE takeaway
+Minimise $T(n) = s + p/n + c(n-1)$: set the derivative to zero and check neighbouring integers.

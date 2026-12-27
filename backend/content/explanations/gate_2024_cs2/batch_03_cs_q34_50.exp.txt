@@ -1,0 +1,474 @@
+# GATE 2024, paper CS-2 (session 6) - Computer Science Q34-50.
+
+=== 2024 | CS-2 | 6 | CS-2 | 34
+status: verified
+derived: 5
+@@ concept | Concept: linear extensions of a partial order
+A **total order containing $P$** is a linear extension: a listing of the elements in which $a$ comes before $b$ whenever $(a, b) \in P$. Count the permutations that respect all the relations.
+@@ understanding | Understanding the question
+$P$ on $\{1,2,3,4\}$ has the relations $1 < 2$, $3 < 2$, $3 < 4$ (plus reflexive pairs). How many total orders contain $P$?
+@@ solution | Step-by-step solution
+1. Constraints: 1 before 2; 3 before 2; 3 before 4.
+2. The first element must be minimal, so it is 1 or 3 (2 and 4 have predecessors).
+3. **Start with 1:** the rest must put 3 before 2 and 4: orders $1,3,2,4$ and $1,3,4,2$ (3 must come next since 2 and 4 both need it). 2 orders.
+4. **Start with 3:** the remaining elements $1,2,4$ with the constraint 1 before 2: $3,1,2,4$; $3,1,4,2$; $3,4,1,2$. 3 orders.
+5. Total $2 + 3 = 5$.
+@@ final | Final answer
+**5**
+@@ mistakes | Common mistakes
+- Counting all $4! / \dots$ divisions or forgetting that 3 must precede both 2 and 4.
+@@ takeaways | GATE takeaway
+Linear extensions = topological orderings of the Hasse diagram.
+
+=== 2024 | CS-2 | 6 | CS-2 | 35
+status: verified
+derived: 3
+@@ concept | Concept: minimum replacements to sort = $n$ minus the longest non-decreasing subsequence
+Elements that are **kept** must already form a non-decreasing subsequence. Every other element can be replaced by a suitable integer (any integer is allowed) to fit between its kept neighbours, so the optimum keeps a longest non-decreasing subsequence (LNDS).
+@@ understanding | Understanding the question
+Array $[2, 5, 3, 1, 4, 2, 6]$. The distance is the minimum number of elements to replace so that the array becomes non-decreasing.
+@@ solution | Step-by-step solution
+1. LNDS length (dynamic programming): the candidate $2, 3, 4, 6$ (positions 1, 3, 5, 7) has length 4. No non-decreasing subsequence of length 5 exists (checked by DP: the best lengths ending at each position are $1, 2, 2, 1, 3, 2, 4$).
+2. Replace the other $7 - 4 = 3$ elements ($5$, $1$, $2$) by values in between, for example $[2, 2, 3, 3, 4, 5, 6]$.
+3. Distance $=3$.
+@@ final | Final answer
+**3**
+@@ mistakes | Common mistakes
+- Using the longest *strictly* increasing subsequence; here equal values are allowed.
+@@ takeaways | GATE takeaway
+Distance to sorted order with free replacement values $= n - \text{LNDS}$.
+
+=== 2024 | CS-2 | 6 | CS-2 | 36
+status: verified
+derived: B
+@@ concept | Concept: pointer subtraction in C
+For two pointers to the same array, `q - p` is the number of **elements** between them (the byte difference divided by `sizeof(*p)`), not the number of bytes.
+@@ understanding | Understanding the question
+`double a[2] = {20.0, 25.0}; p = a; q = p + 1; printf("%d,%d", (int)(q - p), (int)(*q - *p));`
+@@ solution | Step-by-step solution
+1. $q = p + 1$ points to `a[1]`; `q - p` $= 1$ (one element).
+2. `*q - *p` $= 25.0 - 20.0 = 5.0$; cast to `int` gives 5.
+3. Output: `1,5`.
+@@ final | Final answer
+**Option B - 1,5.**
+@@ option A | incorrect
+`4,8` would need `q - p` to be 4 and the value difference to be 8; in fact `q - p` $= 1$ element and `*q - *p` $= 5$.
+@@ option B | correct
+Pointer subtraction counts elements: `q - p` $= 1$, and `(int)(25.0 - 20.0)` $= 5$, so the output is `1,5`.
+@@ option C | incorrect
+`8,5` has the byte distance 8 (size of a double) as the first value, but C divides it by the element size, giving 1.
+@@ option D | incorrect
+`1,8` has the correct first value but `*q - *p` is $5$, not 8.
+@@ mistakes | Common mistakes
+- Expecting the byte difference (8) from pointer subtraction.
+@@ takeaways | GATE takeaway
+`q - p` counts elements; `*q - *p` subtracts the values.
+
+=== 2024 | CS-2 | 6 | CS-2 | 37
+status: verified
+derived: B
+@@ concept | Concept: waiting time under SRTF and non-preemptive SJF
+Waiting time $=$ turnaround time $-$ burst time $=$ (completion $-$ arrival) $-$ burst. SRTF always runs the process with the smallest remaining time (preempting on arrivals); non-preemptive SJF picks the shortest burst among ready processes only when the CPU becomes free.
+@@ understanding | Understanding the question
+Processes (arrival, burst): A (0, 10), B (2, 6), C (4, 3), D (6, 7). Find the average waiting times under SRTF and NP-SJF.
+@@ solution | Step-by-step solution
+**SRTF**
+- $t = 0$-$2$: A runs (8 left). At 2 B (6) arrives: shorter than 8, so B runs 2-4 (4 left). At 4 C (3) arrives, shorter than 4: C runs 4-7. At 6 D (7) arrives, but C (1 left) continues.
+- At 7: ready A (8), B (4), D (7): B runs 7-11; then D (7) 11-18; then A (8) 18-26.
+- Completion times: C 7, B 11, D 18, A 26.
+
+| Process | Completion | Turnaround | Waiting |
+|---|---|---|---|
+| A | 26 | 26 | 16 |
+| B | 11 | 9 | 3 |
+| C | 7 | 3 | 0 |
+| D | 18 | 12 | 5 |
+
+Average $=24/4 = 6$.
+
+**NP-SJF**
+- A is the only process at $t = 0$: runs 0-10. At 10, ready are B (6), C (3), D (7): C runs 10-13; then B 13-19; then D 19-26.
+
+| Process | Start | Waiting |
+|---|---|---|
+| A | 0 | 0 |
+| C | 10 | $10 - 4 = 6$ |
+| B | 13 | $13 - 2 = 11$ |
+| D | 19 | $19 - 6 = 13$ |
+
+Average $=30/4 = 7.5$.
+@@ final | Final answer
+**Option B - SRTF = 6, NP-SJF = 7.5.**
+@@ option A | incorrect
+SRTF is 6 but NP-SJF is 7.5 (not 7): the waiting times 0, 6, 11, 13 sum to 30.
+@@ option B | correct
+SRTF gives $(16 + 3 + 0 + 5)/4 = 6$ and NP-SJF gives $(0 + 6 + 11 + 13)/4 = 7.5$.
+@@ option C | incorrect
+The NP-SJF value 7.5 is right, but the SRTF value is wrong: the waiting times 16, 3, 0, 5 average to 6, not 7.
+@@ option D | incorrect
+SRTF is 6 and NP-SJF is 7.5; the values 7 and 8.5 correspond to no consistent schedule of these four processes.
+@@ mistakes | Common mistakes
+- Forgetting that A is preempted by B at $t = 2$ in SRTF.
+@@ takeaways | GATE takeaway
+Draw the Gantt chart, then waiting $=$ completion $-$ arrival $-$ burst.
+
+=== 2024 | CS-2 | 6 | CS-2 | 38
+status: verified
+derived: A
+@@ concept | Concept: CIDR blocks must be aligned
+A $/p$ block has $2^{32-p}$ addresses and starts at a multiple of its size.
+@@ understanding | Understanding the question
+Which prefix covers exactly $10.12.2.0$ to $10.12.3.255$?
+@@ solution | Step-by-step solution
+1. Number of addresses $=2\times 256 = 512 = 2^9$, so the host part has 9 bits and the prefix is $/23$.
+2. Alignment: the block must start at a multiple of 512, i.e. the third octet must be even: $2$ is even ✓. So $10.12.2.0/23$ covers $10.12.2.0$ to $10.12.3.255$.
+3. Check the others: $10.12.2.0/24$ covers only $10.12.2.0$-$2.255$; $10.12.0.0/22$ covers $10.12.0.0$-$3.255$ (too large); $10.12.2.0/22$ is not aligned (a /22 starts at a multiple of 4 in the third octet).
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+512 addresses starting at an even third octet: $10.12.2.0/23$.
+@@ option B | incorrect
+$10.12.2.0/24$ holds only 256 addresses, covering half of the required range.
+@@ option C | incorrect
+$10.12.0.0/22$ spans $10.12.0.0$ to $10.12.3.255$: 1024 addresses, which also includes $10.12.0.0$-$1.255$.
+@@ option D | incorrect
+$10.12.2.0/22$ is not a valid network (the third octet 2 is not a multiple of 4); the aligned block would start at $10.12.0.0$.
+@@ mistakes | Common mistakes
+- Choosing a prefix that is too short (covers more addresses) or misaligned.
+@@ takeaways | GATE takeaway
+Count addresses $\to$ prefix length $\to$ check alignment.
+
+=== 2024 | CS-2 | 6 | CS-2 | 39
+status: verified
+derived: A
+@@ concept | Concept: traversals of a binary search tree
+**Inorder** of a BST is the sorted order of its keys, whatever the insertion order. Root, preorder and postorder depend on the shape, which depends on the insertion order.
+@@ understanding | Understanding the question
+Only the set $V$ of distinct integers is known (not the insertion sequence). Which of root, inorder, preorder, postorder can be determined from $V$?
+@@ solution | Step-by-step solution
+1. **Inorder:** left subtree smaller, right subtree larger, so inorder is the keys in ascending order: determined by $V$. ✔
+2. **Root:** the first inserted key. Different orders give different roots. ✘
+3. **Preorder / postorder:** these depend on the shape. Example $V = \{1,2,3\}$: insertion order $1,2,3$ gives preorder $1,2,3$; order $2,1,3$ gives preorder $2,1,3$. ✘
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Inorder traversal lists the keys in sorted order, which depends only on $V$.
+@@ option B | incorrect
+The root is the first inserted key: for $V = \{1,2,3\}$ the root can be 1, 2 or 3.
+@@ option C | incorrect
+Preorder depends on the shape: $1,2,3$ gives preorder $(1,2,3)$ while $2,1,3$ gives $(2,1,3)$.
+@@ option D | incorrect
+Postorder also changes with the shape: $1,2,3$ gives $(3,2,1)$ while $2,1,3$ gives $(1,3,2)$.
+@@ mistakes | Common mistakes
+- Assuming that the tree is unique because $V$ is fixed.
+@@ takeaways | GATE takeaway
+BST inorder = sorted keys; the other traversals need the insertion order.
+
+=== 2024 | CS-2 | 6 | CS-2 | 40
+status: verified
+derived: A
+@@ concept | Concept: filling an LL(1) table
+$M[A, a] \gets A \to \alpha$ for $a \in \text{FIRST}(\alpha)$; and, if $\alpha$ is nullable, for $a \in \text{FOLLOW}(A)$.
+@@ understanding | Understanding the question
+$S \to AaAb \mid BbBa$, $A \to cS \mid \varepsilon$, $B \to dS \mid \varepsilon$. Cells: (1) $[S, c]$, (2) $[S, d]$, (3) $[A, b]$, (4) $[B, a]$.
+@@ solution | Step-by-step solution
+1. $\text{FIRST}(AaAb)$: $A$ is nullable, so it is $\{c\}\cup\{a\} = \{c, a\}$. So $S \to AaAb$ goes in $[S, c]$ (cell 1) and $[S, a]$.
+2. $\text{FIRST}(BbBa) = \{d, b\}$: $S \to BbBa$ in $[S, d]$ (cell 2) and $[S, b]$.
+3. $\text{FOLLOW}(A)$: in $AaAb$ the first $A$ is followed by $a$, the second by $b$. So $\text{FOLLOW}(A) = \{a, b\}$ and $A \to \varepsilon$ goes in $[A, a]$ and **$[A, b]$** (cell 3).
+4. $\text{FOLLOW}(B) = \{b, a\}$ similarly, so $B \to \varepsilon$ goes in $[B, b]$ and **$[B, a]$** (cell 4).
+5. Cells: (1) $S \to AaAb$; (2) $S \to BbBa$; (3) $A \to \varepsilon$; (4) $B \to \varepsilon$. No cell has two entries: the grammar is LL(1).
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+(1) $c \in \text{FIRST}(AaAb)$, (2) $d \in \text{FIRST}(BbBa)$, (3) $b \in \text{FOLLOW}(A)$, (4) $a \in \text{FOLLOW}(B)$.
+@@ option B | incorrect
+It exchanges the productions in cells (1) and (2): $c$ starts $AaAb$ (through $A \to cS$) and $d$ starts $BbBa$.
+@@ option C | incorrect
+It leaves (3) and (4) blank, but $b \in \text{FOLLOW}(A)$ and $a \in \text{FOLLOW}(B)$, so both nullable productions are entered.
+@@ option D | incorrect
+It swaps the entries of (1) and (2) and leaves (3) and (4) empty; both mistakes contradict the FIRST/FOLLOW sets.
+@@ mistakes | Common mistakes
+- Forgetting to add the $\varepsilon$-production under FOLLOW symbols.
+@@ takeaways | GATE takeaway
+Nullable productions fill the cells of $\text{FOLLOW}(A)$.
+
+=== 2024 | CS-2 | 6 | CS-2 | 41
+status: verified
+derived: B
+@@ concept | Concept: language of an $\varepsilon$-NFA
+Follow every path from the start state to an accepting state, taking $\varepsilon$ moves for free; combine alternatives with $+$ and cycles with $*$.
+@@ understanding | Understanding the question
+5-state $\varepsilon$-NFA: state 1 (start) has $\varepsilon$-moves to 2 (accepting) and 4; $2 \xrightarrow{0} 3$ and $3 \xrightarrow{0} 2$; $3 \xrightarrow{\varepsilon} 5$ (5 accepting); $4 \xrightarrow{1} 5$ and $5 \xrightarrow{1} 4$.
+@@ solution | Step-by-step solution
+1. **End in 2:** from 1 go (free) to 2, then loop $2 \to 3 \to 2$ reading $00$: $(00)^*$.
+2. **End in 5 via 3:** reach 3 after an odd number of 0's ($0(00)^*$), take $\varepsilon$ to 5, then loop $5 \to 4 \to 5$ reading $11$: $0(00)^*(11)^*$.
+3. **End in 5 via 4:** from 1 go (free) to 4, read $1$ to reach 5, then loops $11$: $1(11)^*$.
+4. Union: $(00)^* + 0(00)^*(11)^* + 1(11)^*$.
+5. Since $(00)^* + 0(00)^* = 0^*$ and $0(00)^*$ also appears with $(11)^*$, this equals $0^* + (1 + 0(00)^*)(11)^*$.
+6. Tests: the empty string is accepted (state 2 is accepting after $\varepsilon$), "11" is **not** accepted (it ends in state 4), "0" is accepted. Option C includes $(00)^*(11)^*$, hence "11", which is wrong; option A misses $0(00)^*(11)^*$ (for example "011").
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+$(00)^* + 1(11)^*$ misses strings such as "011" (accepted through state 3, $\varepsilon$ to 5, then "11").
+@@ option B | correct
+$0^* + (1 + 0(00)^*)(11)^*$ equals the union of the three families of paths computed above.
+@@ option C | incorrect
+$(00)^* + (1 + (00)^*)(11)^*$ contains $11$ (take $(00)^*$ empty and $(11)^*$ once), but the NFA ends in the non-accepting state 4 after reading $11$.
+@@ option D | incorrect
+$0^+ + 1(11)^* + 0(11)^*$ lacks the empty string (accepted via state 2) and strings such as $00011$ (an odd number of zeros followed by $11$), which the NFA accepts.
+@@ mistakes | Common mistakes
+- Forgetting that reaching state 5 through the $\varepsilon$ move from 3 allows further $11$ loops.
+@@ takeaways | GATE takeaway
+List the accepting paths separately, then union them; test the final expression on short strings.
+
+=== 2024 | CS-2 | 6 | CS-2 | 42
+status: verified
+derived: B
+@@ concept | Concept: sliding window with two distinct values
+Keep: `first` = the last element read, `second` = the other value of the current window, `len1` = length of the run of equal values ending at the last element (`first`), `len2` = length of the longest valid subarray ending at the last element.
+@@ understanding | Understanding the question
+Fill in (P) and (Q) so that the code returns the length of the longest subarray with at most two distinct values.
+@@ solution | Step-by-step solution
+For the new element $X[i]$:
+1. **$X[i] = $ `first`:** the run and the window both grow: `len1++`, `len2++` (given).
+2. **$X[i] = $ `second`:** the window grows by 1 (`len2++`). The previous element was `first` $\ne X[i]$, so the new run of the last value has length **1**: (P) $=1$. Then `second = first` (the old last value becomes the other value).
+3. **$X[i]$ is a third value:** the window must drop `second`: it keeps only the trailing run of `first` (length `len1`) plus the new element: `len2 = len1 + 1`: (Q) $=\text{len1} + 1$. Then `len1 = 1`, `second = first`.
+4. At the end of each iteration `first = X[i]`.
+5. Example $X = [1,2,1,3]$: after $1$: len1 = len2 = 1; after $2$ (third value, since second = 0): len2 = len1 + 1 = 2; after $1$ ($=$ second): len2 = 3, len1 = 1; after $3$: len2 = len1 + 1 = 2. maxlen = 3 ✓.
+6. Testing all four options against a brute force on thousands of random arrays confirms that only (P)$=1$, (Q)$=\text{len1}+1$ always gives the right answer.
+@@ final | Final answer
+**Option B - (P) = 1, (Q) = len1 + 1.**
+@@ option A | incorrect
+(P) $=$ len1 + 1 treats the revived value as continuing the old run, which is wrong because the previous element differed; the run restarts at 1.
+@@ option B | correct
+A restart of the run gives $1$, and a new third value keeps only the trailing run plus itself: len1 + 1.
+@@ option C | incorrect
+(Q) $=$ len2 + 1 would keep the whole old window even though a third distinct value makes it invalid.
+@@ option D | incorrect
+Both expressions are wrong: (P) $=$ len2 + 1 resets the run to the window size, and (Q) uses only the run.
+@@ mistakes | Common mistakes
+- Using `len2 + 1` for the new window (it would keep three distinct values).
+@@ takeaways | GATE takeaway
+Third distinct value: keep only the trailing run of the most recent value; revived older value: the run restarts at 1.
+
+=== 2024 | CS-2 | 6 | CS-2 | 43
+status: verified
+derived: A
+@@ concept | Concept: triples for array accesses
+In a triple representation each instruction is $(\text{op}, \text{arg}_1, \text{arg}_2)$ and refers to earlier results by their index. For arrays: `=[] a i` gives the **value** of $a[i]$ (read), and `[]= a i` addresses the **target** $a[i]$ for the following assignment `= (n) value`.
+@@ understanding | Understanding the question
+Translate $x[i] = (p + r) * -s[i] + u / w$. Fill the triples (1), (3), (6).
+@@ solution | Step-by-step solution
+1. $(0)$ `+ p r`: $p + r$.
+2. $(1)$ `=[] s i`: the value $s[i]$.
+3. $(2)$ `uminus (1)`: $-s[i]$.
+4. $(3)$ `* (0) (2)`: $(p + r) * (-s[i])$.
+5. $(4)$ `/ u w`: $u / w$.
+6. $(5)$ `+ (3) (4)`: the right-hand side.
+7. $(6)$ `[]= x i`: the target element $x[i]$.
+8. $(7)$ `= (6) (5)`: assignment.
+@@ final | Final answer
+**Option A - (1) `=[] s i`, (3) `* (0) (2)`, (6) `[]= x i`.**
+@@ option A | correct
+$s[i]$ is read with `=[]`, the product uses triples (0) and (2), and the target $x[i]$ is formed with `[]=`.
+@@ option B | incorrect
+It uses `[]= s i` for the read of $s[i]$ (that operator belongs to assignment targets) and `=[] x (5)` for the target, which is not the correct form.
+@@ option C | incorrect
+Entries (1) and (3) are right, but (6) `[]= x (5)` uses the value (5) as an index instead of $i$.
+@@ option D | incorrect
+It reads $s[i]$ with `[]= s i`, which is the operator for storing into an array element, and forms the target with `=[] x i`, which reads from $x$.
+@@ mistakes | Common mistakes
+- Swapping `=[]` (read) and `[]=` (store).
+@@ takeaways | GATE takeaway
+`=[] a i`: $t = a[i]$. `[]= a i` followed by `= (n) v`: $a[i] = v$.
+
+=== 2024 | CS-2 | 6 | CS-2 | 44
+status: verified
+derived: D
+@@ concept | Concept: monotonicity of expectation
+If $U \le V$ for every outcome then $E[U] \le E[V]$. Covariance decides whether $E[xy]$ is above or below $E[x]E[y]$, which is why that comparison cannot be made without more information.
+@@ understanding | Understanding the question
+$x, y \in [0,1]$ (random, not necessarily independent), $z = xy$. Which statement is always true?
+@@ solution | Step-by-step solution
+1. For every outcome $0 \le y \le 1$ and $x \ge 0$, so $xy \le x$. Taking expectations, $\bar z \le \bar x$ (D). True.
+2. **(A)** $\bar z = \bar x\bar y$ needs $\text{Cov}(x,y) = 0$: false in general.
+3. **(B)** $\bar z \le \bar x\bar y$ needs non-positive covariance. Counter-example: $x = y \in \{0,1\}$ equally likely: $\bar z = \tfrac12 > \tfrac14 = \bar x\bar y$. False.
+4. **(C)** $\bar z \ge \bar x\bar y$ needs non-negative covariance. Counter-example: $y = 1 - x$ with $x \in \{0,1\}$ equally likely: $\bar z = 0 < \tfrac14$. False.
+@@ final | Final answer
+**Option D - $\bar z \le \bar x$.**
+@@ option A | incorrect
+It requires uncorrelated $x$ and $y$; with $y = x \in \{0,1\}$ we get $\bar z = 0.5$ but $\bar x\bar y = 0.25$.
+@@ option B | incorrect
+With perfectly positively related $x = y \in \{0,1\}$, $\bar z = 0.5 > 0.25 = \bar x\bar y$, so $\bar z \le \bar x\bar y$ fails.
+@@ option C | incorrect
+With $y = 1 - x$, $x \in \{0,1\}$, $\bar z = 0 < 0.25 = \bar x\bar y$, so $\bar z \ge \bar x\bar y$ fails.
+@@ option D | correct
+Because $xy \le x$ for every outcome, taking expectations gives $\bar z \le \bar x$.
+@@ mistakes | Common mistakes
+- Assuming independence ($E[xy] = E[x]E[y]$) although the problem says the variables are not necessarily independent.
+@@ takeaways | GATE takeaway
+Without independence, only inequalities that hold outcome by outcome carry over to expectations.
+
+=== 2024 | CS-2 | 6 | CS-2 | 45
+status: verified
+derived: B
+@@ concept | Concept: expressing "at least $k$" with only $\sigma, \pi, \times, \rho$
+Without grouping or counting, "at least $k$ rows with the same value" needs $k$ **copies** of the relation (renamed) joined by cross products and compared by selection.
+@@ understanding | Understanding the question
+$\text{Person}(pid, city)$. Minimum number of cross products to find the cities with at least 3 persons?
+@@ solution | Step-by-step solution
+1. Rename three copies: $P_1, P_2, P_3$.
+2. Cross: $P_1 \times P_2 \times P_3$ uses **2** cross-product operations.
+3. Select $P_1.city = P_2.city \wedge P_2.city = P_3.city$ and $P_1.pid \ne P_2.pid \wedge P_2.pid \ne P_3.pid \wedge P_1.pid \ne P_3.pid$.
+4. Project $P_1.city$.
+5. Fewer than 2 cross products cannot compare three different tuples, so the minimum is 2.
+@@ final | Final answer
+**Option B - 2.**
+@@ option A | incorrect
+One cross product combines only two tuples; two persons cannot establish that three live in the same city.
+@@ option B | correct
+Three copies of the relation need two cross products.
+@@ option C | incorrect
+Three cross products would combine four copies, which is more than needed for "at least 3".
+@@ option D | incorrect
+Four cross products (five copies) would test "at least 5" persons, not 3.
+@@ mistakes | Common mistakes
+- Counting copies instead of the cross-product operations (copies $-$ 1).
+@@ takeaways | GATE takeaway
+"At least $k$" without aggregation: $k$ copies, $k-1$ cross products, pairwise-distinct keys.
+
+=== 2024 | CS-2 | 6 | CS-2 | 46
+status: verified
+derived: B,C
+@@ concept | Concept: ordering and deadlock with two semaphores
+$s_1$ acts as a mutex (initially 1), $s_2$ as a signal (initially 0). $T_1$ waits on $s_2$ while holding $s_1$; $T_2$ signals $s_2$ before releasing $s_1$.
+@@ understanding | Understanding the question
+$T_1$: `wait(s1); x = x + 1; print(x); wait(s2); signal(s1);` $T_2$: `wait(s1); x = x + 1; print(x); signal(s2); signal(s1);`. Which outcomes are possible?
+@@ solution | Step-by-step solution
+1. **$T_1$ takes $s_1$ first:** $x = 1$, prints 1, then `wait(s2)` blocks ($s_2 = 0$) while holding $s_1$. $T_2$ blocks at `wait(s1)`. **Deadlock.** So (B) is possible and (A) ("T2 runs next and prints 2") is impossible.
+2. **$T_2$ takes $s_1$ first:** $x = 1$, prints 1, `signal(s2)` makes $s_2 = 1$, releases $s_1$. Then $T_1$ takes $s_1$, $x = 2$, prints 2, passes `wait(s2)`, releases $s_1$. So (C) is possible; (D) (deadlock after $T_2$ first) is impossible.
+@@ final | Final answer
+**Options B and C.**
+@@ option A | incorrect
+After $T_1$ prints 1 it blocks on $s_2$ while holding $s_1$, so $T_2$ cannot enter and print 2.
+@@ option B | correct
+$T_1$ first: it holds $s_1$ and waits for $s_2$, which only $T_2$ can signal, but $T_2$ waits for $s_1$: deadlock.
+@@ option C | correct
+$T_2$ first: it prints 1, signals $s_2$ and releases $s_1$; then $T_1$ prints 2 and completes.
+@@ option D | incorrect
+$T_2$ never blocks after signalling $s_2$, and $T_1$ can then run to completion, so no deadlock follows.
+@@ mistakes | Common mistakes
+- Forgetting that $T_1$ keeps $s_1$ while waiting for $s_2$.
+@@ takeaways | GATE takeaway
+Waiting for a signal while holding the mutex that the signaller needs causes deadlock.
+
+=== 2024 | CS-2 | 6 | CS-2 | 47
+status: verified
+derived: A,B
+@@ concept | Concept: effect of a row swap
+Swapping two rows multiplies the determinant by $-1$; it keeps the rank (so invertibility is unchanged). It need not preserve symmetry or the trace.
+@@ understanding | Understanding the question
+$B$ is obtained from the $n\times n$ matrix $A$ by swapping two rows. Which statements are true?
+@@ solution | Step-by-step solution
+1. **(A)** $\det B = -\det A$. True.
+2. **(B)** $\det A \ne 0 \Rightarrow \det B \ne 0$: invertibility is preserved. True.
+3. **(C)** Symmetry: take the symmetric $A = \begin{pmatrix}1&2&3\2&1&0\3&0&1\end{pmatrix}$; swapping rows 1 and 2 gives $B = \begin{pmatrix}2&1&0\1&2&3\3&0&1\end{pmatrix}$ with $B_{13} = 0$ but $B_{31} = 3$: not symmetric. False.
+4. **(D)** Trace: $A = \text{diag}(1, -1, 0)$ has trace 0; swapping rows 1 and 3 gives a matrix with diagonal $(0, -1, 0)$ and trace $-1$. False.
+@@ final | Final answer
+**Options A and B.**
+@@ option A | correct
+An elementary row interchange changes the sign of the determinant.
+@@ option B | correct
+$\det B = -\det A \ne 0$ when $A$ is invertible, so $B$ is invertible.
+@@ option C | incorrect
+Swapping rows breaks symmetry: in the example above $B_{13} = 0$ but $B_{31} = 3$.
+@@ option D | incorrect
+The trace depends on the diagonal entries, which change under a row swap: $\text{diag}(1,-1,0)$ with rows 1 and 3 swapped has trace $-1$.
+@@ mistakes | Common mistakes
+- Assuming that every operation preserving the determinant's magnitude also preserves the trace.
+@@ takeaways | GATE takeaway
+Row swap: det changes sign; rank and invertibility stay; symmetry and trace may not.
+
+=== 2024 | CS-2 | 6 | CS-2 | 48
+status: verified
+derived: B,C,D
+@@ concept | Concept: output sequences with an auxiliary bounded stack
+Only the top of S1 can be moved to S2 (capacity 2) or output; S2's top can return to S1. Anything buried more than two deep below the top cannot be reached without outputting.
+@@ understanding | Understanding the question
+S1 (capacity 4) holds 100, 200, 300, 400 (top); S2 (capacity 2) is empty. Operations: PushToS2, PushToS1, GenerateOutput (pops S1). Which output sequences are possible?
+@@ solution | Step-by-step solution
+1. **(A) 100, 200, 400, 300:** the first output 100 needs 100 on top of S1, so 400, 300, 200 must all be moved off S1 into S2, which holds only 2. Impossible.
+2. **(B) 200, 300, 400, 100:** PushToS2 (400), PushToS2 (300) [S2 = 400, 300], output 200, PushToS1 (300), output 300, PushToS1 (400), output 400, output 100. ✔
+3. **(C) 400, 200, 100, 300:** output 400; PushToS2 (300); output 200; output 100; PushToS1 (300); output 300. ✔
+4. **(D) 300, 200, 400, 100:** PushToS2 (400); output 300; output 200; PushToS1 (400); output 400; output 100. ✔
+(An exhaustive search over all states confirms that exactly B, C and D are reachable.)
+@@ final | Final answer
+**Options B, C and D.**
+@@ option A | incorrect
+To output 100 first, three elements (400, 300, 200) must be parked, but S2 can hold only two.
+@@ option B | correct
+Park 400 and 300 in S2, output 200, then bring 300 and 400 back and output them before 100.
+@@ option C | correct
+Output 400, park 300, output 200 and 100, then return 300 and output it.
+@@ option D | correct
+Park 400, output 300 and 200, return 400 and output it, then output 100.
+@@ mistakes | Common mistakes
+- Forgetting that S2 can hold only two elements.
+@@ takeaways | GATE takeaway
+For stack-permutation questions, simulate each target sequence step by step and check capacities.
+
+=== 2024 | CS-2 | 6 | CS-2 | 49
+status: verified
+derived: A,B,D
+@@ concept | Concept: converting to decimal
+Value of digits $d_kd_{k-1}\dots d_0$ in radix $r$: $\sum d_ir^i$.
+@@ understanding | Understanding the question
+Which of the options are equal to $(224)_5$?
+@@ solution | Step-by-step solution
+1. $(224)_5 = 2\cdot 25 + 2\cdot 5 + 4 = 50 + 10 + 4 = 64$.
+2. **(A)** 64 in radix 10: $64$ ✔.
+3. **(B)** $(100)_8 = 1\cdot 64 = 64$ ✔.
+4. **(C)** $(50)_{16} = 5\cdot 16 = 80$ ✘.
+5. **(D)** $(121)_7 = 49 + 14 + 1 = 64$ ✔.
+@@ final | Final answer
+**Options A, B and D.**
+@@ option A | correct
+$(224)_5 = 64$, so the decimal number 64 is equal.
+@@ option B | correct
+$(100)_8 = 1\cdot 8^2 = 64$, which equals $(224)_5 = 64$.
+@@ option C | incorrect
+$(50)_{16} = 5\cdot 16 = 80$, which is not equal to $(224)_5 = 64$.
+@@ option D | correct
+$(121)_7 = 1\cdot 49 + 2\cdot 7 + 1 = 64$, which equals $(224)_5$.
+@@ mistakes | Common mistakes
+- Reading "50 in radix 16" as decimal 50.
+@@ takeaways | GATE takeaway
+Convert everything to decimal first, then compare.
+
+=== 2024 | CS-2 | 6 | CS-2 | 50
+status: verified
+derived: C,D
+@@ concept | Concept: set operations on minterm lists
+AND of functions = intersection of minterm sets; OR = union; XOR = symmetric difference. $\Pi$ (maxterms) lists the **zeros**.
+@@ understanding | Understanding the question
+$f_1 = \Sigma(0,2,3,5,7,8,11,13)$, $f_2 = \Sigma(1,3,5,7,11,13,15)$, $f_3 = \Sigma(0,1,4,11)$, $f_4 = \Sigma(0,2,6,13)$; $Y = (f_1\cdot f_2) \oplus (f_3 + f_4)$.
+@@ solution | Step-by-step solution
+1. $f_1\cdot f_2 = \{3, 5, 7, 11, 13\}$ (common to both).
+2. $f_3 + f_4 = \{0, 1, 2, 4, 6, 11, 13\}$.
+3. XOR (symmetric difference): remove the common elements 11 and 13: $\{3,5,7\}\cup\{0,1,2,4,6\} = \{0,1,2,3,4,5,6,7\}$.
+4. So $Y = \Sigma(0..7)$, which is also $\Pi(8..15)$.
+5. Check the options: (A) $\Sigma(0,1,2,11,13)$ is wrong; (B) $\Pi(3,4,5,6,7,8,9,10,12,14,15)$ means zeros at those places and ones at $0,1,2,11,13$, i.e. the same set as (A): wrong; (C) $\Sigma(0..7)$ ✔; (D) $\Pi(8..15)$ ✔.
+@@ final | Final answer
+**Options C and D.**
+@@ option A | incorrect
+$\Sigma(0,1,2,11,13)$ is not the XOR result; it ignores 3, 5, 7 (only in $f_1f_2$) and 4, 6 (only in $f_3 + f_4$).
+@@ option B | incorrect
+This $\Pi$ form has ones exactly at $0,1,2,11,13$, the same set as (A), which is wrong.
+@@ option C | correct
+The symmetric difference is $\{0,1,2,3,4,5,6,7\}$, i.e. $Y = \Sigma(0,1,\dots,7)$.
+@@ option D | correct
+The function is 0 exactly for minterms $8$ to $15$, so $Y = \Pi(8,9,\dots,15)$.
+@@ mistakes | Common mistakes
+- Using union instead of symmetric difference for the XOR gate.
+@@ takeaways | GATE takeaway
+AND = $\cap$, OR = $\cup$, XOR = $\triangle$ of the minterm sets; $\Pi$ lists the complement.

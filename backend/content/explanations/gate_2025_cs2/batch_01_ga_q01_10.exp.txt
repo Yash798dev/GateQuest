@@ -1,0 +1,266 @@
+# GATE 2025, paper CS-2 (session 2) - General Aptitude Q1-10.
+
+=== 2025 | CS-2 | 2 | GA | 1
+status: verified
+derived: C
+@@ concept | Concept: choosing a word by its meaning in context
+Read the whole sentence, find the idea that the blank must express (here a determination that "never wavered" despite hesitation), and test each option for meaning and grammar.
+@@ understanding | Understanding the question
+"Despite his initial hesitation, Rehman's _________ to contribute to the success of the project never wavered."
+@@ solution | Step-by-step solution
+1. The blank is a noun that can "waver" and is followed by "to contribute": a commitment or determination.
+2. **resolve** means firm determination: "his resolve to contribute never wavered".
+3. "Ambivalence" (mixed feelings) contradicts "never wavered"; "satisfaction" does not go with "to contribute"; "revolve" is a verb and cannot be the subject.
+@@ final | Final answer
+**Option C - resolve.**
+@@ option A | incorrect
+"Ambivalence" means uncertainty between two feelings, which is the opposite of a commitment that never wavered.
+@@ option B | incorrect
+"Satisfaction" does not fit "to contribute ... never wavered"; it describes contentment, not determination.
+@@ option C | correct
+"Resolve" (firm determination) fits both the meaning and the grammar of the sentence.
+@@ option D | incorrect
+"Revolve" is a verb meaning to rotate; the sentence needs a noun here.
+@@ mistakes | Common mistakes
+- Choosing "revolve" because it looks similar to "resolve".
+@@ takeaways | GATE takeaway
+Check the part of speech first, then the meaning, then the collocation.
+
+=== 2025 | CS-2 | 2 | GA | 2
+status: verified
+derived: C
+@@ concept | Concept: analogies of creature and home
+In "Bird : Nest" the relation is *animal : the home it builds and lives in*.
+@@ understanding | Understanding the question
+Complete the analogy "Bird : Nest :: Bee : ______" with the option that names the home of a bee.
+@@ solution | Step-by-step solution
+1. A nest is the home of a bird; the home of a bee is a **hive**.
+2. A kennel is for dogs, a hammock is for resting and a lair is the den of a wild animal such as a lion.
+@@ final | Final answer
+**Option C - Hive.**
+@@ option A | incorrect
+A kennel is a shelter for dogs, so it does not name the home of a bee.
+@@ option B | incorrect
+A hammock is a hanging bed for people; it is not the dwelling of an animal.
+@@ option C | correct
+A hive is the home of a colony of bees, just as a nest is the home of a bird.
+@@ option D | incorrect
+A lair is the den of a wild animal such as a lion or a fox, not of bees.
+@@ mistakes | Common mistakes
+- Picking a place associated with any animal instead of the specific home of bees.
+@@ takeaways | GATE takeaway
+Name the relation in words, then substitute.
+
+=== 2025 | CS-2 | 2 | GA | 3
+status: verified
+derived: A
+@@ concept | Concept: identities that hold for all real $x$
+If $Pe^{x} = Qe^{-x}$ for **every** real $x$, multiply by $e^{x}$ (never zero) to get $Pe^{2x} = Q$ for all $x$. A non-constant function of $x$ cannot equal a constant unless its coefficient vanishes.
+@@ understanding | Understanding the question
+$Pe^x = Qe^{-x}$ for all real $x$; which statement is true?
+@@ solution | Step-by-step solution
+1. $Pe^{2x} = Q$ for all $x$.
+2. If $P \ne 0$ the left side takes different values at $x = 0$ and $x = 1$ ($P$ versus $Pe^2$), but the right side is constant. So $P = 0$.
+3. Then $Q = Pe^{2x} = 0$ as well.
+@@ final | Final answer
+**Option A - $P = Q = 0$.**
+@@ option A | correct
+$Pe^{2x} = Q$ for all $x$ forces $P = 0$ and then $Q = 0$, so $P = Q = 0$ is the only possibility.
+@@ option B | incorrect
+$P = Q = 1$ would give $e^x = e^{-x}$, true only at $x = 0$.
+@@ option C | incorrect
+$P = 1, Q = -1$ would give $e^x = -e^{-x}$, which is never true since both sides have opposite signs.
+@@ option D | incorrect
+$P = 0 \ne Q$ gives $0 = Qe^{-x}$, impossible for $Q \ne 0$ because $e^{-x} > 0$.
+@@ mistakes | Common mistakes
+- Solving for $x$ (as in an equation) instead of requiring the identity for all $x$.
+@@ takeaways | GATE takeaway
+Identity for all $x$: compare at several points or compare the functions' behaviour.
+
+=== 2025 | CS-2 | 2 | GA | 4
+status: review
+derived: A
+note: The net of the cube (a paper with a central triangular face and marks on the other faces) and the four cube drawings are on page 4 of the original paper and are not in the dataset. The key (A) is followed; the faces could not be traced.
+@@ concept | Concept: folding a net into a cube
+Fix one face as the base, fold the neighbours up, and track which faces become adjacent and how each mark is oriented. A correct cube drawing must show three mutually adjacent faces consistent with the net.
+@@ understanding | Understanding the question
+Which of the four cubes can be made from the given net?
+@@ solution | Step-by-step solution
+1. Choose a reference face of the net and note its neighbours across each edge.
+2. Faces that are opposite on the net (separated by exactly one face in a row) become opposite faces of the cube, so they can never be seen together.
+3. For each option check that no two opposite faces appear together and that the orientation of each mark matches.
+4. According to the key, only option A passes both tests.
+@@ final | Final answer
+**Option A** (as per the official key).
+@@ option A | correct
+Its three visible faces are mutually adjacent in the net and the marks have the right orientation (per the key).
+@@ option B | incorrect
+According to the key, it shows two faces that are opposite in the net or a mark with the wrong orientation.
+@@ option C | incorrect
+According to the key, its faces cannot meet at a corner of the cube folded from this net.
+@@ option D | incorrect
+According to the key, it shows an arrangement of marks that this net cannot produce.
+@@ mistakes | Common mistakes
+- Forgetting that faces in a straight row of three or four squares include opposite pairs.
+@@ takeaways | GATE takeaway
+Opposite faces of a cube never appear together in one view.
+
+=== 2025 | CS-2 | 2 | GA | 5
+status: verified
+derived: B
+@@ concept | Concept: properties of primes
+A prime has exactly two divisors, 1 and itself. A product of two primes always has the factors $1, p_1, p_2, p_1p_2$ (at least three divisors), so it is composite.
+@@ understanding | Understanding the question
+Which statement holds for every pair of primes $p_1, p_2$ (not necessarily distinct)?
+@@ solution | Step-by-step solution
+1. **(B)** $p_1p_2$ is divisible by $p_1$, and $p_1 \ne 1, p_1 \ne p_1p_2$ (since $p_2 > 1$): composite for all pairs, including $p_1 = p_2$. Always true.
+2. **(A)** "$p_1 + p_2$ is not prime": $2 + 3 = 5$ is prime. False.
+3. **(C)** "$p_1 + p_2 + 1$ is prime": $2 + 3 + 1 = 6$ is not prime. False.
+4. **(D)** "$p_1p_2 + 1$ is prime": $3\cdot 5 + 1 = 16$ is not prime. False.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+This is not true for all primes: $2 + 3 = 5$ is itself a prime number, a counter-example.
+@@ option B | correct
+A product of two primes has the proper divisors $p_1$ and $p_2$, so it is never prime.
+@@ option C | incorrect
+This is not true for all primes: $2 + 3 + 1 = 6$ is composite, a counter-example.
+@@ option D | incorrect
+Counter-example: $3 \cdot 5 + 1 = 16$ is composite.
+@@ mistakes | Common mistakes
+- Testing only a few primes and generalising.
+@@ takeaways | GATE takeaway
+"For all" claims need a proof; one counter-example refutes the others.
+
+=== 2025 | CS-2 | 2 | GA | 6
+status: verified
+derived: B
+@@ concept | Concept: counterfactual conditionals
+"Even if I had known $X$, I would not have done $Y$" implies that the speaker **did not know** $X$ (the sentence is about a hypothetical, contrary to fact: had she known, which she did not).
+@@ understanding | Understanding the question
+Ramya told Josephine: "Even if I had known that you were in the hospital, I would not have gone there to see you." What can be inferred?
+@@ solution | Step-by-step solution
+1. The past-perfect "had known" signals that Ramya did **not** know at the time.
+2. Nothing is said about their friendship (C) or the reason for the hospital stay (D).
+3. (A) contradicts the counterfactual form.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The sentence is a counterfactual ("had known"), which implies she did not know; it cannot show that she knew.
+@@ option B | correct
+"Even if I had known" is the hypothetical about something that was not the case: Ramya did not know.
+@@ option C | incorrect
+The sentence says nothing about whether they were once close friends.
+@@ option D | incorrect
+The cause of the hospital stay (an injured leg) is not mentioned anywhere.
+@@ mistakes | Common mistakes
+- Inferring a back-story (friendship, injury) that is not in the text.
+@@ takeaways | GATE takeaway
+"If I had known" implies "I did not know".
+
+=== 2025 | CS-2 | 2 | GA | 7
+status: verified
+derived: B
+@@ concept | Concept: deducing a letter code from examples
+Compare each example word with its code, letter by letter, and look for a rule that works for **all** examples (reversal, shifting, swapping).
+@@ understanding | Understanding the question
+IMAGE $\to$ FHBNJ and FIELD $\to$ EMFJG. Find the code of BEACH.
+@@ solution | Step-by-step solution
+1. IMAGE reversed is EGAMI; shifting each letter one step forward (E$\to$F, G$\to$H, A$\to$B, M$\to$N, I$\to$J) gives **FHBNJ** ✓.
+2. FIELD reversed is DLEIF; shifting each letter by one (D$\to$E, L$\to$M, E$\to$F, I$\to$J, F$\to$G) gives **EMFJG** ✓.
+3. BEACH reversed is HCAEB; shifting each letter by one (H$\to$I, C$\to$D, A$\to$B, E$\to$F, B$\to$C) gives **IDBFC**.
+@@ final | Final answer
+**Option B - IDBFC.**
+@@ option A | incorrect
+CEADP is not obtained by reversing and shifting; for example its first letter C does not follow from H.
+@@ option B | correct
+Reverse BEACH to HCAEB and advance each letter by one: IDBFC.
+@@ option C | incorrect
+JGIBC begins with J, which would be H shifted by two; the rule shifts by one only.
+@@ option D | incorrect
+IBCEC does not agree with the letters I, D, B, F, C given by the rule (positions 2 to 5 differ).
+@@ mistakes | Common mistakes
+- Shifting before reversing and forgetting the reversal.
+@@ takeaways | GATE takeaway
+Test a candidate rule on every example before applying it.
+
+=== 2025 | CS-2 | 2 | GA | 8
+status: verified
+derived: A
+@@ concept | Concept: recognising recurrences from a table
+For each row compare the new output with the previous output and the current input: look for $+I(i)$ or $\times I(i)$.
+@@ understanding | Understanding the question
+Iterations 0-3, inputs $I = 20, -4, 10, 15$; $X = 20, 16, 26, 41$; $Y = 20, -80, -800, -12000$.
+@@ solution | Step-by-step solution
+1. $X$: $20 \to 16 = 20 + (-4)$; $16 \to 26 = 16 + 10$; $26 \to 41 = 26 + 15$. So $X(i) = X(i-1) + I(i)$.
+2. $Y$: $20 \to -80 = 20\times(-4)$; $-80 \to -800 = -80 \times 10$; $-800 \to -12000 = -800\times 15$. So $Y(i) = Y(i-1)\,I(i)$.
+3. This is option A. In D the product uses $I(i-1)$, which fails: $Y(1) = 20\cdot I(0) = 400 \ne -80$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+$X$ accumulates sums and $Y$ accumulates products of the current input.
+@@ option B | incorrect
+It exchanges the operations: $X$ is a running sum, not a product (e.g. $X(1) = 20\cdot(-4) = -80 \ne 16$).
+@@ option C | incorrect
+It makes both columns running products, but $X(1) = 16 = 20 + (-4)$ is a sum.
+@@ option D | incorrect
+It uses $I(i-1)$ for $Y$, which would give $Y(1) = 20 \times 20 = 400$ instead of $-80$.
+@@ mistakes | Common mistakes
+- Using the previous input instead of the current one.
+@@ takeaways | GATE takeaway
+Check the first transition of each column against every candidate formula.
+
+=== 2025 | CS-2 | 2 | GA | 9
+status: verified
+derived: D
+@@ concept | Concept: area of a rectangle as base times height from a point to a line
+For a rectangle $PLMN$, the side $MN$ is parallel to $PL$, so the distance between the lines $PL$ and $MN$ equals the length of the side $PN$. Therefore $\text{area} = |PL|\times d(S, \text{line }PL)$ when $S$ lies on $MN$.
+@@ understanding | Understanding the question
+Square $PQRS$ of side 2; rectangle $PLMN$ with $L$ on side $QR$ and side $MN$ passing through $S$. Find the area of the rectangle.
+@@ solution | Step-by-step solution
+1. Place $P = (0,0)$, $Q = (2,0)$, $R = (2,2)$, $S = (0,2)$ and $L = (2, t)$ with $0 \le t \le 2$.
+2. $|PL| = \sqrt{4 + t^2}$.
+3. Distance from $S$ to the line $PL$ (direction $(2, t)$): $\dfrac{|2\cdot 2 - t\cdot 0|}{\sqrt{4 + t^2}} = \dfrac{4}{\sqrt{4+t^2}}$.
+4. Since $MN \parallel PL$ passes through $S$, this distance is the width $|PN|$ of the rectangle.
+5. Area $=\sqrt{4+t^2}\cdot\dfrac{4}{\sqrt{4+t^2}} = 4$ for every position of $L$ (for example $t = 2$, $L = R$: the rectangle is the $2\sqrt2 \times \sqrt2$ rectangle with area 4).
+@@ final | Final answer
+**Option D - 4 cm$^2$.**
+@@ option A | incorrect
+$2\sqrt2$ is the length of the diagonal $PR$ of the square, not an area.
+@@ option B | incorrect
+An area of 2 would be half of the square's area 4; the computation gives 4.
+@@ option C | incorrect
+8 is twice the area of the square; the rectangle has the same area as the square.
+@@ option D | correct
+The factor $\sqrt{4 + t^2}$ cancels in $|PL|\cdot d(S, PL)$, leaving the constant area $4$ cm$^2$ whatever the position of $L$.
+@@ mistakes | Common mistakes
+- Assuming that $L$ is the midpoint of $QR$ and calculating with a particular value (it works, but the result is independent of $L$).
+@@ takeaways | GATE takeaway
+Rectangle area $=$ one side $\times$ distance between the two parallel sides.
+
+=== 2025 | CS-2 | 2 | GA | 10
+status: review
+derived: C
+note: The river system (7 segments P to V and 5 land zones Z1 to Z5) is a figure on page 10 of the original paper and the dataset gives no adjacency list of segments and zones. The key (C: bridges on Q, R, T and V) is followed; whether each listed segment really joins the zones needed could not be checked.
+@@ concept | Concept: connecting regions with the fewest bridges
+Treat each land zone as a vertex and each river segment as an edge between the two zones that it separates. A bridge over a segment joins its two zones. To connect $k$ zones you need at least $k - 1$ bridges, and the chosen segments must form a connected graph over all zones (a spanning tree for the minimum).
+@@ understanding | Understanding the question
+Five zones $Z_1$ to $Z_5$; which set of river segments carries bridges that connect all zones with the least number of bridges?
+@@ solution | Step-by-step solution
+1. Minimum number of bridges for 5 zones: $5 - 1 = 4$. This eliminates (A) (only 3 bridges, cannot connect 5 zones) and (D) (5 bridges, more than needed).
+2. Between (B) and (C), both with 4 bridges, only one set connects all five zones without leaving a zone isolated or forming a cycle.
+3. According to the key, the segments Q, R, T and V connect all five zones: option C.
+@@ final | Final answer
+**Option C** (as per the official key).
+@@ option A | incorrect
+Three bridges cannot connect five zones: at least $5 - 1 = 4$ are needed.
+@@ option B | incorrect
+It has four bridges but, according to the key, they do not connect all five zones (a zone stays cut off or two bridges join the same pair).
+@@ option C | correct
+Q, R, T and V form a spanning tree over the five zones (per the key), using the minimum four bridges.
+@@ option D | incorrect
+Five bridges connect the zones but are not the least number: four suffice.
+@@ mistakes | Common mistakes
+- Choosing the bridges on the longest segments instead of checking which zones each segment separates.
+@@ takeaways | GATE takeaway
+Fewest bridges $=$ spanning tree of the zone graph: $k - 1$ edges.

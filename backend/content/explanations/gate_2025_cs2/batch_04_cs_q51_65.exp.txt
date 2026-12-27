@@ -1,0 +1,324 @@
+# GATE 2025, paper CS-2 (session 2) - Computer Science Q51-65.
+
+=== 2025 | CS-2 | 2 | CS-2 | 51
+status: verified
+derived: C,D
+@@ concept | Concept: LL(1) grammars and ambiguity
+A grammar is **LL(1)** only if, for every non-terminal, its alternatives begin with disjoint sets of terminals (and nullable alternatives obey the FOLLOW rule). Two alternatives that start with the same terminal sequence, such as `if E then ...`, make a grammar non-LL(1) (they need left factoring) and may also make it ambiguous.
+@@ understanding | Understanding the question
+$G_1$: $S \to \text{if } E \text{ then } S \mid \text{if } E \text{ then } S \text{ else } S \mid a$; $E \to b$. $G_2$: $S \to \text{if } E \text{ then } S \mid M$; $M \to \text{if } E \text{ then } M \text{ else } S \mid c$; $E \to b$.
+@@ solution | Step-by-step solution
+1. **$G_1$:** the first two alternatives of $S$ both begin with `if`: FIRST sets overlap: **not LL(1)**. The string `if b then if b then a else a` has two parse trees (the `else` can attach to the inner or to the outer `if`): **ambiguous**.
+2. **$G_2$:** the alternatives $S \to \text{if } E \text{ then } S$ and $S \to M$ with $M \to \text{if} \ldots$ both start with `if`: FIRST sets overlap: **not LL(1)**.
+3. $G_2$ is also ambiguous: the string `if b then if b then c else if b then c else c` has two parse trees:
+   - outer `S → if E then S` (no else), with inner $M$ = `if b then c else (if b then c else c)`;
+   - outer $M$ = `if b then (M = if b then c else S[if b then c]) else c`.
+   (An exhaustive parse count over all derivable strings up to length 16 finds this ambiguity.)
+4. So both grammars are not LL(1) and both are ambiguous: options C and D.
+@@ final | Final answer
+**Options C and D.**
+@@ option A | incorrect
+$G_2$ is not LL(1): its start alternatives $S \to \text{if}\ldots$ and $S \to M$ (which also begins with `if`) have overlapping FIRST sets.
+@@ option B | incorrect
+$G_1$ is not LL(1): its first two alternatives begin with the same tokens `if E then S`.
+@@ option C | correct
+Both grammars have alternatives starting with `if`, so neither is LL(1).
+@@ option D | correct
+Both grammars admit two different parse trees for suitable strings (dangling else), so both are ambiguous.
+@@ mistakes | Common mistakes
+- Assuming that the "matched/unmatched" style of $G_2$ is the standard unambiguous grammar: here the `else` branch of $M$ is $S$ (not $M$), which restores the ambiguity.
+@@ takeaways | GATE takeaway
+Common prefix $\Rightarrow$ not LL(1); dangling else $\Rightarrow$ ambiguity unless the grammar is restructured carefully.
+
+=== 2025 | CS-2 | 2 | CS-2 | 52
+status: verified
+derived: A,C
+@@ concept | Concept: regular languages and counting
+A DFA has finitely many states, so it can track counts only **modulo a constant**; it cannot compare two unbounded counts.
+@@ understanding | Understanding the question
+$\Sigma = \{a, b, c\}$. Which languages are regular?
+@@ solution | Step-by-step solution
+1. **(A)** $\{a^mb^n \mid m, n \ge 0\} = a^*b^*$: regular. ✔
+2. **(B)** $\{a,b\}^*\cap\{a^mb^nc^{m-n} \mid m \ge n \ge 0\}$: strings with no $c$ force $m - n = 0$, leaving $\{a^nb^n\}$: not regular. ✘
+3. **(C)** $\#_a \equiv 2 \pmod 7$ and $\#_b \equiv 3 \pmod 9$: a DFA with $7 \times 9$ states remembers both residues: regular. ✔
+4. **(D)** $\#_a \equiv 2 \pmod 7$ and $\#_a = \#_b$: equal counts of unbounded size: not regular (intersect with $a^*b^*$ to obtain $\{a^nb^n : n \equiv 2 \bmod 7\}$). ✘
+@@ final | Final answer
+**Options A and C.**
+@@ option A | correct
+$\{a^mb^n \mid m, n \ge 0\}$ is exactly $a^*b^*$, which a three-state DFA accepts, so the language is regular.
+@@ option B | incorrect
+Over $\{a, b\}$ the language reduces to $\{a^nb^n\}$, which is not regular.
+@@ option C | correct
+A product DFA with $7\cdot 9 = 63$ states tracks $\#_a \bmod 7$ and $\#_b \bmod 9$.
+@@ option D | incorrect
+Requiring $\#_a = \#_b$ needs unbounded memory: intersected with $a^*b^*$ it gives $\{a^nb^n \mid n \equiv 2 \pmod 7\}$, not regular.
+@@ mistakes | Common mistakes
+- Treating "equal number of $a$'s and $b$'s" as a modular condition.
+@@ takeaways | GATE takeaway
+Modular counts are regular; equality of unbounded counts is not.
+
+=== 2025 | CS-2 | 2 | CS-2 | 53
+status: verified
+derived: B
+@@ concept | Concept: conflict serializability via the precedence graph
+Draw $T_i \to T_j$ when an operation of $T_i$ conflicts with a **later** operation of $T_j$ on the same item (at least one write). The schedule is conflict serializable iff the graph has no cycle.
+@@ understanding | Understanding the question
+$T_1$: $R_1(X)$, $W_1(Y)$, $R_1(X)$, $W_1(X)$, commit. $T_2$: $W_2(X)$, $W_2(Y)$, commit. Which of the four interleavings are conflict serializable?
+@@ solution | Step-by-step solution
+
+| Schedule | Conflicts on $X$ | Conflicts on $Y$ | Edges | Cycle? |
+|---|---|---|---|---|
+| A: $R_1(X)\,W_2(X)\,W_1(Y)\,W_2(Y)\,R_1(X)\,W_1(X)$ | $R_1(X) < W_2(X)$: $T_1\to T_2$; $W_2(X) < R_1(X)$: $T_2\to T_1$ | $W_1(Y) < W_2(Y)$: $T_1 \to T_2$ | both directions | **yes** |
+| B: $W_2(X)\,R_1(X)\,W_2(Y)\,W_1(Y)\,R_1(X)\,W_1(X)$ | $W_2(X)$ before all of $T_1$'s accesses: $T_2 \to T_1$ | $W_2(Y) < W_1(Y)$: $T_2\to T_1$ | only $T_2\to T_1$ | **no** |
+| C: $R_1(X)\,W_1(Y)\,W_2(X)\,W_2(Y)\,R_1(X)\,W_1(X)$ | $R_1(X) < W_2(X)$: $T_1\to T_2$; $W_2(X) < R_1(X)$: $T_2\to T_1$ | $T_1 \to T_2$ | both | **yes** |
+| D: $W_2(X)\,R_1(X)\,W_1(Y)\,W_2(Y)\,R_1(X)\,W_1(X)$ | $T_2 \to T_1$ | $W_1(Y) < W_2(Y)$: $T_1\to T_2$ | both | **yes** |
+
+Only B is acyclic (equivalent to the serial schedule $T_2T_1$).
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+$T_1 \to T_2$ (through $R_1(X)$ before $W_2(X)$) and $T_2 \to T_1$ (through $W_2(X)$ before the second $R_1(X)$) form a cycle.
+@@ option B | correct
+Every conflicting pair has $T_2$'s operation first, so the only edge is $T_2 \to T_1$ and the graph is acyclic.
+@@ option C | incorrect
+$R_1(X)$ before $W_2(X)$ gives $T_1 \to T_2$ while $W_2(X)$ before the second $R_1(X)$ gives $T_2 \to T_1$: a cycle.
+@@ option D | incorrect
+$W_2(X)$ before $R_1(X)$ gives $T_2\to T_1$ but $W_1(Y)$ before $W_2(Y)$ gives $T_1 \to T_2$: a cycle.
+@@ mistakes | Common mistakes
+- Forgetting the second read $R_1(X)$, which creates the back edge.
+@@ takeaways | GATE takeaway
+List every conflicting pair and check the precedence graph for cycles.
+
+=== 2025 | CS-2 | 2 | CS-2 | 54
+status: verified
+derived: A,C,D
+@@ concept | Concept: ways to express "exists a matching row" in SQL
+Equivalent standard forms: `EXISTS (subquery)`, `0 < (SELECT COUNT(*) ...)`, `IN`, or a join with a filter. `SIZEOF` is not an SQL function.
+@@ understanding | Understanding the question
+Which queries return the names of the students enrolled in course 1470?
+@@ solution | Step-by-step solution
+1. **(A)** `WHERE EXISTS (SELECT * FROM Enrolled E WHERE E.courseno = 1470 AND E.rollno = S.rollno)`: correlated EXISTS; correct. ✔
+2. **(B)** uses `SIZEOF(subquery) > 0`: not valid SQL. ✘
+3. **(C)** `0 < (SELECT COUNT(*) FROM Enrolled E WHERE ...)`: counts the matching enrolments and requires at least one; correct. ✔
+4. **(D)** `Students S NATURAL JOIN Enrolled E WHERE E.courseno = 1470`: the common attribute is `rollno`; the join pairs each student with the enrolments and the filter keeps course 1470: correct. ✔
+@@ final | Final answer
+**Options A, C and D.**
+@@ option A | correct
+The correlated `EXISTS` test is true exactly for students with an enrolment in course 1470.
+@@ option B | incorrect
+`SIZEOF` is not a standard SQL function, so this query is not valid SQL.
+@@ option C | correct
+The subquery counts the student's enrolments in course 1470, and the outer condition keeps students with a positive count.
+@@ option D | correct
+The natural join on the shared attribute `rollno` followed by the filter on `courseno` returns exactly those students.
+@@ mistakes | Common mistakes
+- Believing that a non-standard function such as `SIZEOF` exists in SQL.
+@@ takeaways | GATE takeaway
+For "has at least one matching row": `EXISTS`, `COUNT(*) > 0`, `IN` or a join.
+
+=== 2025 | CS-2 | 2 | CS-2 | 55
+status: verified
+derived: 4.0
+@@ concept | Concept: average memory access time with penalties
+$$\text{AMAT} = t_{L1} + m_1\big(t_{pen,1} + m_2\,t_{pen,2}\big),$$
+where $m_1$ is the L1 miss rate, $m_2$ the L2 miss rate (among L1 misses), $t_{pen,1}$ the L1 miss penalty (time to bring data from L2) and $t_{pen,2}$ the L2 miss penalty (time from main memory).
+@@ understanding | Understanding the question
+L1 hit time 1 ns, L1 hit rate 90%; L2 hit rate 80%; L1 miss penalty (L2 to L1) 10 ns; L2 miss penalty (memory to L2) 100 ns. (The dataset's text of this question also contains a sentence about a 5-stage pipeline: it belongs to the next question, Q56.)
+@@ solution | Step-by-step solution
+1. The L1 miss rate is $m_1 = 1 - 0.9 = 0.1$ and the L2 miss rate (among L1 misses) is $m_2 = 1 - 0.8 = 0.2$.
+2. $\text{AMAT} = 1 + 0.1\,(10 + 0.2\times 100) = 1 + 0.1\times 30 = 1 + 3 = 4.0$ ns.
+3. In words: every access pays 1 ns; 10% of them also pay 10 ns for the L2 transfer; and 2% (10% x 20%) also pay 100 ns for the memory transfer: $1 + 1 + 2 = 4.0$ ns.
+@@ final | Final answer
+**4.0 ns**
+@@ mistakes | Common mistakes
+- Multiplying the memory penalty by the overall miss probability only ($0.1\times 100$) and omitting the L2 miss rate.
+@@ takeaways | GATE takeaway
+AMAT: add the penalty of each level weighted by the probability of reaching it.
+
+=== 2025 | CS-2 | 2 | CS-2 | 56
+status: verified
+derived: 261.04
+@@ concept | Concept: pipeline time without stalls
+Clock period $=\max(\text{stage delays}) + \text{latch delay}$. Time for $n$ instructions on a $k$-stage pipeline $=(k + n - 1)\times$ clock period.
+@@ understanding | Understanding the question
+Five stages with delays $180, 250, 150, 170, 250$ ns and inter-stage latch delay 10 ns (given in the shared text of Q55 and Q56 in the dataset). 1000 instructions, no stalls. Total time in microseconds?
+@@ solution | Step-by-step solution
+1. Clock period $=250 + 10 = 260$ ns.
+2. Number of cycles $=5 + 1000 - 1 = 1004$.
+3. Time $=1004\times 260 = 261\,040$ ns $=261.04\ \mu$s.
+@@ final | Final answer
+**261.04**
+@@ mistakes | Common mistakes
+- Using $1000\times 260$ (ignoring the pipeline fill time) or omitting the latch delay.
+@@ takeaways | GATE takeaway
+$T = (k + n - 1)(t_{max} + t_{latch})$.
+
+=== 2025 | CS-2 | 2 | CS-2 | 57
+status: verified
+derived: 33
+@@ concept | Concept: B+ tree insertion with leaf and internal splits
+A leaf overflows when it would hold more than the maximum number of keys: it is split, and (by the stated convention) the **smallest key of the new right leaf is copied up** into the parent. An internal node that overflows is split and its **middle key moves up** (not copied).
+@@ understanding | Understanding the question
+Each node holds at most 4 keys. Path: root $A = (49, 77, 83)$; internal node $B = (7, 19, 33, 44)$; leaf $C = (20^*, 22^*, 25^*, 26^*)$. Insert 23. What is the smallest key in the parent of the leaf containing $25^*$?
+@@ solution | Step-by-step solution
+1. Pointers of $B$: $[<7), [7,19), [19,33), [33,44), [44,\ldots)$. Key 23 lies in $[19,33)$: it goes to leaf $C$, which is full.
+2. Insert 23 into $C$: $20, 22, 23, 25, 26$ (5 keys). Split into $C_1 = (20, 22)$ and $C_2 = (23, 25, 26)$; copy the smallest key of $C_2$, namely 23, into the parent $B$.
+3. $B$ now has 5 keys $(7, 19, 23, 33, 44)$ and overflows: split into $B_1 = (7, 19)$ with children $[<7), [7,19), [19,23)$ and $B_2 = (33, 44)$ with children $[23,33), [33,44), [44,\ldots)$; the middle key **23** moves up into $A$.
+4. The leaf containing $25^*$ is $C_2 = [23,33)$, which is the **first child of $B_2$**. Its parent is $B_2 = (33, 44)$, whose smallest key is **33**.
+@@ final | Final answer
+**33**
+@@ mistakes | Common mistakes
+- Taking the parent to be the old node $B$ (smallest key 7) or the new root entry 23.
+@@ takeaways | GATE takeaway
+Leaf split: copy up; internal split: push up the middle key; then re-identify the parent of the leaf in question.
+
+=== 2025 | CS-2 | 2 | CS-2 | 58
+status: verified
+derived: 11
+@@ concept | Concept: bit allocation in two-level paging
+Offset $=\log_2(\text{page size})$. An inner page-table page must fit in one page, so it holds $\text{page size}/\text{entry size}$ entries and the inner index has $\log_2$ of that many bits. The outer index takes the remaining bits.
+@@ understanding | Understanding the question
+32-bit logical addresses, page size 4096 B, inner page-table entries of 8 bytes, every page-table page has the page size. Find the width $b$ of the outer index.
+@@ solution | Step-by-step solution
+1. Offset $=\log_2 4096 = 12$ bits.
+2. Entries per inner table $=4096/8 = 512 = 2^9$: inner index $=9$ bits.
+3. $b = 32 - 12 - 9 = 11$.
+@@ final | Final answer
+**11**
+@@ mistakes | Common mistakes
+- Using 4-byte entries (10 inner bits), which would give $b = 10$.
+@@ takeaways | GATE takeaway
+Outer index bits $=$ address bits $-$ offset $-$ inner index bits.
+
+=== 2025 | CS-2 | 2 | CS-2 | 59
+status: review
+derived: 6
+note: The tree is a figure on page 44 of the original paper and is not in the dataset. The key (6) is followed: the two-BFS procedure returns the diameter (the number of edges on a longest path) of the tree, which the key gives as 6; the tree itself could not be checked.
+@@ concept | Concept: finding the diameter of a tree with two BFS runs
+In a **tree**, a BFS from any vertex $v$ ends at a vertex $u$ that is an endpoint of some longest path. A second BFS from $u$ reaches a farthest vertex $z$ at distance equal to the **diameter**.
+@@ understanding | Understanding the question
+`someAlgo(T)` outputs the distance between $u$ and $z$ for the tree $T$ in the figure.
+@@ solution | Step-by-step solution
+1. Pick any vertex $v$ and run BFS: the farthest vertex $u$ is an end of a longest path.
+2. Run BFS from $u$: the farthest vertex $z$ is the other end of a longest path.
+3. The output $d(u,z)$ is the diameter of $T$: the number of edges on a longest path.
+4. For the tree of the figure the diameter is 6 edges (per the key).
+@@ final | Final answer
+**6** (as per the key).
+@@ mistakes | Common mistakes
+- Believing that the algorithm gives the diameter for any graph; it is guaranteed only for trees.
+@@ takeaways | GATE takeaway
+Tree diameter: BFS from any vertex, then BFS from the farthest vertex found.
+
+=== 2025 | CS-2 | 2 | CS-2 | 60
+status: verified
+derived: 6
+@@ concept | Concept: a DFA that tracks a running product modulo 7
+The state is the current product residue. Because the alphabet $\{1,2,3,4\}$ has no multiple of 7, the product is never $0 \pmod 7$: only the residues $1, \dots, 6$ occur. Two residues $r \ne r'$ are distinguishable if some suffix $s$ makes one product equal 2 and the other not.
+@@ understanding | Understanding the question
+$L = \{x \in \{1,2,3,4\}^* \mid \text{prod}(x) \equiv 2 \pmod 7\}$, with $\text{prod}(\varepsilon) = 1$. Minimum number of DFA states?
+@@ solution | Step-by-step solution
+1. **Reachable states:** start at 1; $1\cdot 2 = 2$, $1\cdot3 = 3$, $1\cdot 4 = 4$, $2\cdot 3 = 6$, $3\cdot 4 = 12 \equiv 5$: all residues $1..6$ are reachable. Residue $0$ is unreachable, so there is **no dead state**.
+2. **Distinguishability:** let $r \ne r'$ be two residues. Since $2$ and $3$ generate all non-zero residues mod 7 (3 is a primitive root: $3, 2, 6, 4, 5, 1$), there is a string $s$ with $\text{prod}(s) \equiv 2r^{-1}$. Then $r\cdot\text{prod}(s) = 2$ (accepted) while $r'\cdot\text{prod}(s) = 2r'/r \ne 2$ (rejected).
+3. So the six residues are pairwise distinguishable: 6 states are necessary and sufficient.
+@@ final | Final answer
+**6**
+@@ mistakes | Common mistakes
+- Adding a seventh (dead) state for residue 0, which can never occur here.
+@@ takeaways | GATE takeaway
+Minimal DFA states $=$ reachable, pairwise distinguishable classes; here one per non-zero residue.
+
+=== 2025 | CS-2 | 2 | CS-2 | 61
+status: verified
+derived: 3.0
+@@ concept | Concept: clock cycle time from total cycles
+Total cycles $=\sum(\text{instruction count}\times\text{CPI})$; execution time $=\text{total cycles}\times\text{cycle time}$.
+@@ understanding | Understanding the question
+$6.4\times 10^8$ instructions in 6.3 s. Branch: CPI 2, $2.25\times10^8$; load: CPI 5, $1.20\times 10^8$; store: CPI 4, $1.65\times10^8$; arithmetic: CPI 3, $1.30\times10^8$. Clock cycle time in ns?
+@@ solution | Step-by-step solution
+1. Cycles (in $10^8$): branch $2\times 2.25 = 4.5$; load $5\times 1.20 = 6.0$; store $4\times 1.65 = 6.6$; arithmetic $3\times 1.30 = 3.9$. Sum $=21.0$, i.e. $2.1\times 10^9$ cycles.
+2. (Check: instructions $2.25 + 1.20 + 1.65 + 1.30 = 6.4$ ✓.)
+3. Cycle time $=\dfrac{6.3\ \text{s}}{2.1\times 10^9} = 3.0\times 10^{-9}$ s $=3.0$ ns.
+@@ final | Final answer
+**3.0 ns**
+@@ mistakes | Common mistakes
+- Dividing the time by the number of instructions (9.8 ns per instruction) instead of by the number of cycles.
+@@ takeaways | GATE takeaway
+Cycle time $=\text{execution time}/\sum(\text{count}\times\text{CPI})$.
+
+=== 2025 | CS-2 | 2 | CS-2 | 62
+status: verified
+derived: 111
+@@ concept | Concept: pointer arithmetic and increments
+`&arr[0] + 1` is `&arr[1]`. `(*ptr)++` increments the **value** pointed to; `ptr++` moves the pointer to the next element.
+@@ understanding | Understanding the question
+`int arr[5] = {30, 50, 10};` (remaining elements 0). `ptr = &arr[0] + 1; a = *ptr; (*ptr)++; ptr++; printf("%d", a + (*ptr) + arr[1]);`
+@@ solution | Step-by-step solution
+1. `ptr` points to `arr[1]` (50); `a = 50`.
+2. `(*ptr)++` makes `arr[1] = 51`.
+3. `ptr++` makes `ptr` point to `arr[2]`, so `*ptr = 10`.
+4. Output: $a + *ptr + arr[1] = 50 + 10 + 51 = 111$.
+@@ final | Final answer
+**111**
+@@ mistakes | Common mistakes
+- Confusing `(*ptr)++` (increment the value) with `*ptr++` (move the pointer).
+@@ takeaways | GATE takeaway
+Parentheses decide whether an increment applies to the pointer or to the pointed-to value.
+
+=== 2025 | CS-2 | 2 | CS-2 | 63
+status: verified
+derived: 46
+@@ concept | Concept: composing simple functions
+Substitute step by step; the loop calls `g(f(n))` for $n = 1, 2$.
+@@ understanding | Understanding the question
+`g(n) = n + 10`, `f(n) = g(2n)`, `main` sums `g(f(n))` for `n = 1, 2`.
+@@ solution | Step-by-step solution
+1. $f(n) = g(2n) = 2n + 10$.
+2. $g(f(n)) = f(n) + 10 = 2n + 20$.
+3. $n = 1$: 22; $n = 2$: 24 (the loop stops when $n = 3$).
+4. Sum $=22 + 24 = 46$.
+@@ final | Final answer
+**46**
+@@ mistakes | Common mistakes
+- Including $n = 3$ (the condition is `n < 3`).
+@@ takeaways | GATE takeaway
+Resolve nested calls from the inside out and check the loop bounds.
+
+=== 2025 | CS-2 | 2 | CS-2 | 64
+status: verified
+derived: 0.5
+@@ concept | Concept: polynomials fixed by squaring the roots
+$(x-\alpha)(x-\beta) = x^2 - sx + p$ with $s = \alpha + \beta$ and $p = \alpha\beta$. Squaring the roots gives sum $\alpha^2 + \beta^2 = s^2 - 2p$ and product $p^2$. Equality of the two polynomials means equal sum and equal product.
+@@ understanding | Understanding the question
+Among all "square-invariant" monic quadratics over $\mathbb C$, one is chosen at random. Probability that its roots are equal?
+@@ solution | Step-by-step solution
+1. Product: $p = p^2 \Rightarrow p \in \{0, 1\}$.
+2. Sum: $s = s^2 - 2p$.
+   - $p = 0$: $s = s^2 \Rightarrow s \in \{0, 1\}$: polynomials $x^2$ (roots $0, 0$) and $x^2 - x$ (roots $0, 1$).
+   - $p = 1$: $s = s^2 - 2 \Rightarrow s^2 - s - 2 = 0 \Rightarrow s \in \{2, -1\}$: $x^2 - 2x + 1 = (x - 1)^2$ (roots $1, 1$) and $x^2 + x + 1$ (roots $\omega, \omega^2$).
+3. There are **4** square-invariant polynomials; those with equal roots are $x^2$ and $(x-1)^2$: **2** of them.
+4. Probability $=2/4 = 0.5$.
+@@ final | Final answer
+**0.5**
+@@ mistakes | Common mistakes
+- Forgetting the complex pair $\omega, \omega^2$ (the cube roots of unity other than 1).
+@@ takeaways | GATE takeaway
+Translate "same polynomial" into equal elementary symmetric functions (sum and product of roots).
+
+=== 2025 | CS-2 | 2 | CS-2 | 65
+status: verified
+derived: 0.74
+@@ concept | Concept: expectation by splitting at the cut point
+Let $U$ be uniform on $(0,1)$. The cut at $U$ splits the interval into $(0, U)$ and $(U, 1)$; the point $0.4$ lies in $(0,U)$ if $U > 0.4$ and in $(U, 1)$ if $U < 0.4$.
+@@ understanding | Understanding the question
+Expected length of the sub-interval that contains $0.4$.
+@@ solution | Step-by-step solution
+1. If $U < 0.4$: the interval containing 0.4 is $(U, 1)$ of length $1 - U$.
+2. If $U > 0.4$: it is $(0, U)$ of length $U$.
+3. $E = \displaystyle\int_0^{0.4}(1 - u)\,du + \int_{0.4}^{1}u\,du = (0.4 - 0.08) + \dfrac{1 - 0.16}{2} = 0.32 + 0.42 = 0.74$.
+@@ final | Final answer
+**0.74**
+@@ mistakes | Common mistakes
+- Using the symmetric answer $2/3$ for an interval containing a *random* point; the point here is fixed at 0.4.
+@@ takeaways | GATE takeaway
+Condition on which side of the fixed point the random cut falls, then integrate.

@@ -1,0 +1,503 @@
+# GATE 2025, paper CS-2 (session 2) - Computer Science Q32-50.
+
+=== 2025 | CS-2 | 2 | CS-2 | 32
+status: verified
+derived: 13
+@@ concept | Concept: counting add/subtract steps in Booth's algorithm
+Booth's algorithm scans the multiplier bits together with an extra bit $Q_{-1} = 0$ appended on the right. For each pair $(Q_i, Q_{i-1})$: $01$ means **add** the multiplicand, $10$ means **subtract**, $00$ and $11$ mean no operation. The multiplicand does not influence the number of operations.
+@@ understanding | Understanding the question
+Multiplier $Q = 1010\,0100\,1010\,1010$ (16 bits). Count the additions and subtractions.
+@@ solution | Step-by-step solution
+1. Write the multiplier followed by the extra bit: $1010\,0100\,1010\,1010\,|\,0$ (17 bits).
+2. Every pair of neighbouring bits that **differ** gives one operation ($10 \to$ subtract, $01 \to$ add); equal neighbours give none.
+3. The 16 neighbouring pairs, from the left: $10, 01, 10, 00, 01, 10, 00, 01, 10, 01, 10, 01, 10, 01, 10, 00$.
+4. The pairs $00$ (positions 4, 7 and 16) give no operation; the other $16 - 3 = 13$ pairs differ.
+5. So 13 additions and subtractions are performed (a direct count in code gives the same result).
+@@ final | Final answer
+**13**
+@@ mistakes | Common mistakes
+- Forgetting the extra bit $Q_{-1} = 0$ at the right end, or counting the multiplicand's bits.
+@@ takeaways | GATE takeaway
+Number of Booth operations $=$ number of bit changes in the multiplier (with a 0 appended on the right).
+
+=== 2025 | CS-2 | 2 | CS-2 | 33
+status: verified
+derived: 21
+@@ concept | Concept: subtractive Euclidean algorithm
+Repeatedly replacing the larger of two numbers by the difference keeps their gcd unchanged, and the loop stops when both are equal; that common value is the gcd.
+@@ understanding | Understanding the question
+`x = 126, y = 105; do { if (x > y) x = x - y; else y = y - x; } while (x != y); printf("%d", x);`
+@@ solution | Step-by-step solution
+
+| step | $x$ | $y$ |
+|---|---|---|
+| start | 126 | 105 |
+| $x > y$ | 21 | 105 |
+| $x \le y$ | 21 | 84 |
+| | 21 | 63 |
+| | 21 | 42 |
+| | 21 | 21 |
+
+The loop stops with $x = y = 21 = \gcd(126, 105)$.
+@@ final | Final answer
+**21**
+@@ mistakes | Common mistakes
+- Stopping early at the first iteration; continue until $x = y$.
+@@ takeaways | GATE takeaway
+Subtractive Euclid computes $\gcd$; the printed value is the gcd of the initial pair.
+
+=== 2025 | CS-2 | 2 | CS-2 | 34
+status: verified
+derived: 250
+@@ concept | Concept: frequency division in a ripple counter
+A ripple counter's flip-flops each divide the frequency by 2. For a 4-bit counter the output of the last flip-flop has frequency $f/2^4 = f/16$, i.e. a period 16 times the clock period.
+@@ understanding | Understanding the question
+The waveform of the last flip-flop has period $64\ \mu$s. What is the clock (input) frequency?
+@@ solution | Step-by-step solution
+1. Period of the last flip-flop $=16\times T_{clk} = 64\ \mu s \Rightarrow T_{clk} = 4\ \mu s$.
+2. $f_{clk} = 1/(4\ \mu s) = 250\ \text{kHz}$.
+@@ final | Final answer
+**250**
+@@ mistakes | Common mistakes
+- Reporting the output frequency (15.625 kHz) instead of the clock frequency.
+@@ takeaways | GATE takeaway
+$n$-bit ripple counter: output of the last stage $=f_{clk}/2^n$.
+
+=== 2025 | CS-2 | 2 | CS-2 | 35
+status: verified
+derived: 4
+@@ concept | Concept: insertion into a binary search tree
+Insert each key by comparing with nodes from the root: go left if smaller, right if larger. The depth of a node equals the number of edges on the path from the root.
+@@ understanding | Understanding the question
+Insert $10, -4, 15, 30, 20, 5, 60, 19$ in that order. How many edges lie between the node 19 and the root?
+@@ solution | Step-by-step solution
+1. 10 is the root. $-4 < 10$: left child of 10. $15 > 10$: right child of 10.
+2. $30 > 10$, $> 15$: right child of 15. $20 > 10, > 15$, $< 30$: left child of 30.
+3. $5 < 10$, $> -4$: right child of $-4$. $60 > 30$: right child of 30.
+4. $19 > 10, > 15, < 30, < 20$: left child of 20.
+5. Path: $10 \to 15 \to 30 \to 20 \to 19$: **4 edges**.
+@@ final | Final answer
+**4**
+@@ mistakes | Common mistakes
+- Counting nodes (5) instead of edges (4).
+@@ takeaways | GATE takeaway
+Depth in edges $=$ nodes on the path minus one.
+
+=== 2025 | CS-2 | 2 | CS-2 | 36
+status: verified
+derived: A
+@@ concept | Concept: stop-and-wait utilisation
+$$U = \frac{T_t}{T_t + 2T_p}\quad(\text{acknowledgement time ignored}).$$
+@@ understanding | Understanding the question
+Frame 3000 bits, rate 2000 bps, one-way propagation 100 ms, negligible ACK and processing times.
+@@ solution | Step-by-step solution
+1. $T_t = 3000/2000 = 1.5$ s.
+2. $T_p = 0.1$ s, so $2T_p = 0.2$ s.
+3. $U = \dfrac{1.5}{1.5 + 0.2} = \dfrac{1.5}{1.7} = 0.88235 \to 88.23\%$.
+@@ final | Final answer
+**Option A - 88.23%.**
+@@ option A | correct
+$T_t = 1.5$ s and the cycle is $1.5 + 2(0.1) = 1.7$ s, so $U = 1.5/1.7 = 0.8823$, i.e. 88.23%.
+@@ option B | incorrect
+93.75% would result from $T_t/(T_t + T_p)$-type formulas that use only one propagation delay in the cycle.
+@@ option C | incorrect
+85.44% does not follow from $1.5/(1.5 + 0.2)$; it needs a cycle of about 1.755 s.
+@@ option D | incorrect
+66.67% would need a cycle of 2.25 s, i.e. $2T_p = 0.75$ s, which is not the case here.
+@@ mistakes | Common mistakes
+- Using a propagation delay of 100 s or forgetting to convert milliseconds.
+@@ takeaways | GATE takeaway
+Stop-and-wait: cycle $=T_t + 2T_p$.
+
+=== 2025 | CS-2 | 2 | CS-2 | 37
+status: verified
+derived: C
+@@ concept | Concept: effect of a uniform increase of all edge weights
+Every spanning tree has exactly $|V| - 1$ edges, so adding $\alpha$ to each edge adds the same amount $\alpha(|V|-1)$ to every spanning tree: the **order of spanning trees by weight is unchanged**. A path with $k$ edges gains $k\alpha$, so paths with different numbers of edges change relative order.
+@@ understanding | Understanding the question
+Positive weights; a positive constant $\alpha$ is added to **every** edge. What happens to MSTs and shortest paths?
+@@ solution | Step-by-step solution
+1. **MSTs:** all spanning trees shift by the same constant: every MST stays an MST.
+2. **Shortest paths:** consider $s$ to $t$ with a direct edge of weight 5 and a two-edge path with weights $2$ and $2$ (total 4, the shortest). Adding $\alpha = 2$: the direct edge costs 7 and the two-edge path costs $4 + 4 = 8$. The shortest path changes.
+3. So MSTs are preserved and shortest paths need not be.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+Shortest paths do not always survive: in the example the two-edge path loses to the direct edge after adding 2.
+@@ option B | incorrect
+It reverses the facts: MSTs are preserved by the uniform shift, while shortest paths are not.
+@@ option C | correct
+Every spanning tree gains the same constant, so MSTs are unchanged, but a path's increase depends on its number of edges.
+@@ option D | incorrect
+MSTs are preserved by a uniform shift, so "MSTs need not remain MSTs" is false.
+@@ mistakes | Common mistakes
+- Assuming that shortest paths behave like spanning trees under a uniform shift.
+@@ takeaways | GATE takeaway
+Uniform shift: MST unchanged; shortest paths may change (they depend on the number of edges).
+
+=== 2025 | CS-2 | 2 | CS-2 | 38
+status: verified
+derived: A
+@@ concept | Concept: cost of merging data structures
+- **Unsorted doubly linked list with head and tail pointers:** concatenate by linking the tail of one to the head of the other: $\Theta(1)$.
+- **Array-based min-heap:** append one array to the other and run build-heap: $\Theta(n)$ (it can also be done with $n + n$ insertions in $\Theta(n\log n)$, but build-heap is linear).
+- **Binary search tree:** in-order traversal of both trees gives two sorted lists ($\Theta(n)$), merge them ($\Theta(n)$), and build a balanced BST from the sorted list ($\Theta(n)$): $\Theta(n)$ in total (and $\Omega(n)$ is needed to touch all keys).
+@@ understanding | Understanding the question
+Worst-case time of **meld** (combine two instances of size $n$) for P (list), Q (min-heap in an array) and R (BST).
+@@ solution | Step-by-step solution
+1. P: $\Theta(1)$.
+2. Q: $\Theta(n)$ with build-heap.
+3. R: $\Theta(n)$ via inorder lists, merge and rebuild.
+4. Matching option: P: $\Theta(1)$, Q: $\Theta(n)$, R: $\Theta(n)$ (option A).
+(The dataset's note describes the BST case as $\Theta(n\log n)$, but the linear method above exists, and the key states $\Theta(n)$.)
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+List $\Theta(1)$, array heap $\Theta(n)$ (build-heap), BST $\Theta(n)$ (merge inorder sequences and rebuild).
+@@ option B | incorrect
+It says that the heap needs $\Theta(n\log n)$, but build-heap on the concatenated array is linear.
+@@ option C | incorrect
+It makes the list linear and the BST quadratic; the list concatenation is constant time and a BST can be melded in linear time.
+@@ option D | incorrect
+It takes $\Theta(n\log n)$ for the BST; a linear-time merge of the two inorder sequences with a rebuild is possible.
+@@ mistakes | Common mistakes
+- Inserting the elements of one structure into the other one by one, which costs $\Theta(n\log n)$.
+@@ takeaways | GATE takeaway
+Meld: list $O(1)$; heap $O(n)$ by rebuilding; BST $O(n)$ by merging sorted traversals.
+
+=== 2025 | CS-2 | 2 | CS-2 | 39
+status: verified
+derived: A
+@@ concept | Concept: address fields and sizes
+Address bits $=$ tag + index + offset. Memory size $=2^{\text{address bits}}$ bytes; a direct-mapped cache has $2^{\text{index}}$ lines.
+@@ understanding | Understanding the question
+Direct-mapped cache: 4 tag bits, 12 index bits, block size 1 byte (0 offset bits), no extra bits per block. Find main-memory and cache sizes.
+@@ solution | Step-by-step solution
+1. Address width $=4 + 12 + 0 = 16$ bits: memory $=2^{16}$ bytes $=64$ KB.
+2. Cache lines $=2^{12}$, each 1 byte: cache $=4096$ bytes $=4$ KB.
+@@ final | Final answer
+**Option A - 64 KB and 4 KB.**
+@@ option A | correct
+16 address bits give 64 KB of memory, and $2^{12}$ one-byte lines give a 4 KB cache.
+@@ option B | incorrect
+128 KB would need 17 address bits, and a 16 KB cache would need 14 index bits.
+@@ option C | incorrect
+The memory size 64 KB is right but a 8 KB cache would need $2^{13}$ lines, i.e. 13 index bits.
+@@ option D | incorrect
+128 KB of memory needs a 17-bit address, and 6 KB is not a power of two, so it cannot be a direct-mapped cache with one-byte blocks.
+@@ mistakes | Common mistakes
+- Adding the tag bits to the cache size or forgetting that the offset is 0 bits for 1-byte blocks.
+@@ takeaways | GATE takeaway
+Cache size $=2^{\text{index}}\times\text{block size}$; memory size $=2^{\text{tag+index+offset}}$.
+
+=== 2025 | CS-2 | 2 | CS-2 | 40
+status: verified
+derived: C
+@@ concept | Concept: SLR(1) versus LALR(1) conflicts
+SLR(1) reduces by $A \to \alpha$ on every symbol in $\text{FOLLOW}(A)$, which is coarse. LR(1)/LALR(1) use more precise lookaheads per state. LALR(1) merges LR(1) states with identical LR(0) cores.
+@@ understanding | Understanding the question
+$S \to Aa \mid bAc \mid dc \mid bda$; $A \to d$. Which statement is true?
+@@ solution | Step-by-step solution
+1. $\text{FOLLOW}(A) = \{a, c\}$ ($A$ is followed by $a$ in $Aa$ and by $c$ in $bAc$).
+2. **State after reading `d` at the start:** items $A \to d\bullet$ and $S \to d\bullet c$. SLR would reduce on $a, c$; but $S \to d\bullet c$ shifts $c$: a **shift-reduce conflict on $c$** in SLR(1). In LR(1) the lookahead of $A \to d\bullet$ here is only $\{a\}$ (since $A$ comes from $S \to \bullet Aa$), so there is no conflict.
+3. **State after `bd`:** items $A \to d\bullet$ (lookahead $c$ from $bAc$) and $S \to bd\bullet a$: SLR reduces on $\{a, c\}$ and shifts $a$: conflict on $a$; LR(1) reduces only on $c$: no conflict.
+4. The two states have different LR(0) cores ($\{A \to d\bullet, S \to d\bullet c\}$ versus $\{A \to d\bullet, S \to bd\bullet a\}$), so LALR(1) does not merge them: **the grammar is LALR(1) but not SLR(1)**.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+$G$ is LALR(1): the conflicts of the SLR table disappear with the precise lookaheads.
+@@ option B | incorrect
+$G$ is LALR(1) as well; the two conflicting states have different cores and are never merged, so LALR(1) equals CLR(1) here.
+@@ option C | correct
+The SLR conflicts on $c$ and $a$ disappear with LALR(1) lookaheads, so $G$ is LALR(1) but not SLR(1).
+@@ option D | incorrect
+$G$ is not SLR(1): $\text{FOLLOW}(A) = \{a, c\}$ creates shift-reduce conflicts.
+@@ mistakes | Common mistakes
+- Using FOLLOW sets (SLR) where precise lookaheads (LR(1)) are needed.
+@@ takeaways | GATE takeaway
+$\text{LR}(0) \subset \text{SLR}(1) \subset \text{LALR}(1) \subset \text{LR}(1)$; check conflicts using the lookahead sets of each style.
+
+=== 2025 | CS-2 | 2 | CS-2 | 41
+status: verified
+derived: D
+@@ concept | Concept: searching a bitonic array
+A bitonic array increases and then decreases. Binary search finds the **peak** (compare $A[m]$ with $A[m+1]$: if increasing, the peak is to the right; otherwise to the left), then two ordinary binary searches (ascending and descending parts) look for the key.
+@@ understanding | Understanding the question
+Best worst-case number of comparisons to search for an element in a bitonic array of $n$ distinct elements.
+@@ solution | Step-by-step solution
+1. Find the peak: $O(\log n)$ comparisons.
+2. Binary search in the increasing part and in the decreasing part: $O(\log n)$.
+3. Total $O(\log n)$; this is also a lower bound, because the answer may be at any of the $n$ positions and each comparison has at most two useful outcomes ($\Omega(\log n)$ by the decision-tree argument).
+4. So the best worst-case bound is $\Theta(\log n)$. Note that $\Theta(\log_2 n) = \Theta(\log n)$ (option C is the same bound written with an explicit base).
+@@ final | Final answer
+**Option D - $\Theta(\log n)$.**
+@@ option A | incorrect
+$\Theta(n)$ is the cost of a linear scan; the bitonic structure allows an exponentially faster search.
+@@ option B | incorrect
+A constant number of comparisons cannot locate a key among $n$ possible positions.
+@@ option C | incorrect
+$\Theta(\log_2 n)$ is numerically the same growth as $\Theta(\log n)$ (the base is a constant), but the key expects the form $\Theta(\log n)$ as the final answer.
+@@ option D | correct
+Peak finding plus two binary searches takes $\Theta(\log n)$ comparisons.
+@@ mistakes | Common mistakes
+- Using a linear scan, or assuming that the array can be binary searched without finding the peak.
+@@ takeaways | GATE takeaway
+Bitonic search: binary search for the peak, then binary searches on both sides: $\Theta(\log n)$.
+
+=== 2025 | CS-2 | 2 | CS-2 | 42
+status: verified
+derived: B,C
+@@ concept | Concept: the pointwise order on Boolean functions
+For $f, g: \{1..n\} \to \{0,1\}$ define $f \preceq g$ iff $f(x) \le g(x)$ for all $x$. This is the order of subsets under inclusion (a function is the characteristic vector of a subset).
+@@ understanding | Understanding the question
+Which statements about $\preceq$ are true?
+@@ solution | Step-by-step solution
+1. **Reflexive, antisymmetric, transitive:** $f \le f$; $f \le g$ and $g \le f$ imply $f = g$; transitivity follows from $\le$ on $\{0,1\}$. So $\preceq$ is a **partial order** (B true).
+2. **(A) symmetric:** $f \preceq g$ does not imply $g \preceq f$ (e.g. $0 \preceq 1$ but not conversely). False.
+3. **(C) lattice:** any two functions have a least upper bound (pointwise max) and a greatest lower bound (pointwise min). True. (It is the Boolean lattice $2^n$.)
+4. **(D) equivalence relation:** not symmetric. False.
+@@ final | Final answer
+**Options B and C.**
+@@ option A | incorrect
+The relation is antisymmetric, not symmetric: the constant function 0 is below the constant function 1 but not conversely.
+@@ option B | correct
+The pointwise comparison is reflexive, antisymmetric and transitive.
+@@ option C | correct
+Pointwise maximum and minimum give the join and the meet of any two functions, so the poset is a lattice.
+@@ option D | incorrect
+An equivalence relation must be symmetric, which this order is not.
+@@ mistakes | Common mistakes
+- Confusing "partial order" with "equivalence relation": the first is antisymmetric, the second symmetric.
+@@ takeaways | GATE takeaway
+$\{0,1\}^n$ with the pointwise order is the Boolean lattice (subsets under $\subseteq$).
+
+=== 2025 | CS-2 | 2 | CS-2 | 43
+status: review
+derived: A,D
+note: The Karnaugh map of F(w, x, y, z) is a figure on page 32 of the original paper and is not in the dataset. The key (A, D) is followed. As a consistency check, options A and D are algebraically equal to x'z' + xz (XNOR of x and z) while options B and C contain a term with x'z or xz' that is not part of it, in agreement with the key.
+@@ concept | Concept: comparing expressions with a K-map
+First read the minimal expression from the map (group adjacent 1's), then expand or simplify every option and compare truth tables.
+@@ understanding | Understanding the question
+Which expressions represent $F$? According to the key $F = \bar x\bar z + xz$.
+@@ solution | Step-by-step solution
+1. **(D)** $\bar x\bar z + xz$ is the expression itself. ✔
+2. **(A)** $\bar w\bar x\bar y\bar z + w\bar x\bar y\bar z + \bar w\bar x y\bar z + w\bar x y\bar z + xz$: the first four terms combine to $\bar x\bar z(\bar w\bar y + w\bar y + \bar w y + wy) = \bar x\bar z$, so (A) $=\bar x\bar z + xz$. ✔
+3. **(B)** contains $w\bar x yz$ (with $\bar x = 1$ and $z = 1$): that minterm is not in $\bar x\bar z + xz$. ✘
+4. **(C)** contains $w\bar x\bar y z$ (also $\bar x = 1, z = 1$): not in $F$. ✘
+@@ final | Final answer
+**Options A and D** (as per the key).
+@@ option A | correct
+Its first four terms add up to $\bar x\bar z$ (all four combinations of $w$ and $y$), so the expression equals $\bar x\bar z + xz$.
+@@ option B | incorrect
+The term $w\bar x yz$ has $\bar x = 1$ and $z = 1$, a combination where $\bar x\bar z + xz$ is 0, so it adds a wrong minterm.
+@@ option C | incorrect
+The term $w\bar x\bar y z$ has $\bar x = 1$ and $z = 1$, again a minterm outside $F$.
+@@ option D | correct
+$\bar x\bar z + xz$ is the XNOR of $x$ and $z$, the function read from the map (per the key).
+@@ mistakes | Common mistakes
+- Not expanding the four-minterm group of option A into a single product term.
+@@ takeaways | GATE takeaway
+Four minterms differing in two variables combine into one product of the remaining variables.
+
+=== 2025 | CS-2 | 2 | CS-2 | 44
+status: verified
+derived: A,B,C
+@@ concept | Concept: LU decomposition
+$P = LU$ with $L$ unit lower triangular and $U$ upper triangular. Solving $PX = Q$: forward substitution $LY = Q$, back substitution $UX = Y$. $\det P = \det L\cdot\det U = \prod u_{ii}$ because $\det L = 1$.
+@@ understanding | Understanding the question
+Which statements about $P = LU$ (with $L$ having ones on the diagonal) are true?
+@@ solution | Step-by-step solution
+1. **(A)** Solve $LY = Q$, then $UX = Y$: this is the standard method. True.
+2. **(B)** $P$ invertible $\Rightarrow$ $\det P = \det U \ne 0$, and $\det L = 1$: both $L$ and $U$ invertible. True.
+3. **(C)** $P$ singular $\Rightarrow$ $\det U = u_{11}u_{22}u_{33} = 0$: some diagonal entry of $U$ is zero. True.
+4. **(D)** $P$ symmetric $\Rightarrow$ $L$ and $U$ symmetric: false. A unit lower triangular matrix is symmetric only if it is $I$, and a symmetric upper triangular matrix is diagonal; in general (for example $P = \begin{pmatrix}1&2\\2&5\end{pmatrix} = \begin{pmatrix}1&0\\2&1\end{pmatrix}\begin{pmatrix}1&2\\0&1\end{pmatrix}$) neither factor is symmetric.
+@@ final | Final answer
+**Options A, B and C.**
+@@ option A | correct
+Forward substitution with $L$ followed by back substitution with $U$ solves $PX = Q$.
+@@ option B | correct
+$\det L = 1$ and $\det U = \det P \ne 0$, so both factors are invertible.
+@@ option C | correct
+$\det P = u_{11}u_{22}u_{33} = 0$ forces at least one zero on the diagonal of $U$.
+@@ option D | incorrect
+In the example $P = \begin{pmatrix}1&2\\2&5\end{pmatrix}$ the factors $L$ and $U$ are not symmetric.
+@@ mistakes | Common mistakes
+- Assuming that symmetry of $P$ carries over to the triangular factors (it does for the $LDL^T$ form, not for $LU$ with unit $L$).
+@@ takeaways | GATE takeaway
+$\det P = \prod u_{ii}$ for a unit-lower $L$.
+
+=== 2025 | CS-2 | 2 | CS-2 | 45
+status: verified
+derived: A
+@@ concept | Concept: a stack that reports its minimum in $O(1)$
+Keep, with every stored record, a pointer to the minimum record **at or below that position**. On push the new minimum is $\min(\text{new key}, \text{min of the record below})$; on pop the previous minimum is already stored in the record now on top.
+@@ understanding | Understanding the question
+Which augmentations support an $O(1)$ MIN operation without making PUSH or POP slower?
+@@ solution | Step-by-step solution
+1. **(A)** Per-record pointer to the smallest record below it: push, pop and MIN are all $O(1)$. ✔
+2. **(B)** A single pointer to the current minimum: after popping the minimum we cannot find the next one in $O(1)$. ✘
+3. **(C)** A sorted auxiliary array: pushing requires inserting into a sorted array, $O(n)$. ✘
+4. **(D)** A min-heap of the keys: push and pop cost $O(\log n)$, slower than the standard $O(1)$. ✘
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Each record stores the minimum of the stack below it, so MIN, PUSH and POP are all $O(1)$.
+@@ option B | incorrect
+After the minimum is popped, the next smallest record is unknown and would take a scan, so MIN would no longer be $O(1)$.
+@@ option C | incorrect
+Maintaining a sorted array needs $O(n)$ shifting per push, which violates the requirement of not increasing the complexity.
+@@ option D | incorrect
+A heap makes push and pop $O(\log n)$, more than the constant time of the plain stack operations.
+@@ mistakes | Common mistakes
+- Using one global pointer to the minimum, which breaks on pop.
+@@ takeaways | GATE takeaway
+Min-stack: store the running minimum with each element.
+
+=== 2025 | CS-2 | 2 | CS-2 | 46
+status: verified
+derived: C,D
+@@ concept | Concept: 3NF
+$R$ is in **3NF** if for every non-trivial FD $X \to A$, either $X$ is a superkey or $A$ is a **prime** attribute (part of some candidate key).
+@@ understanding | Understanding the question
+R1(A,B,C,D,E): $D \to E$, $EA \to B$, $EB \to C$. R2(A,B,C,D): $A \to D$, $A \to B$, $C \to A$.
+@@ solution | Step-by-step solution
+**R1.**
+1. $\{A, D\}^+$: $D \to E$ gives $E$; $EA \to B$ gives $B$; $EB \to C$ gives $C$: all attributes. $AD$ is a key; no proper subset is (neither $A^+ = A$ nor $D^+ = DE$). Candidate key $AD$ only; prime attributes $A, D$.
+2. $D \to E$: $D$ is not a superkey and $E$ is not prime: **violates 3NF**. R1 is not in 3NF.
+
+**R2.**
+1. $C^+$: $C \to A \to D, B$: all attributes. $C$ is a key. Other keys? $A^+ = ABD$, not all: no. Only $C$ is a candidate key; prime attribute: $C$.
+2. $A \to D$: $A$ is not a superkey and $D$ is not prime: **violates 3NF**. R2 is not in 3NF.
+@@ final | Final answer
+**Options C and D.**
+@@ option A | incorrect
+R1 violates 3NF through $D \to E$ ($D$ is not a superkey and $E$ is not a prime attribute).
+@@ option B | incorrect
+R2 violates 3NF through $A \to D$ and $A \to B$, with $A$ not a superkey and $D, B$ not prime.
+@@ option C | correct
+R1 is not in 3NF because of the dependency $D \to E$.
+@@ option D | correct
+R2 is not in 3NF because $A \to D$ has a non-superkey determinant and a non-prime dependent.
+@@ mistakes | Common mistakes
+- Forgetting to compute the candidate keys before judging 3NF.
+@@ takeaways | GATE takeaway
+Find the keys first; then check each FD for "superkey on the left or prime attribute on the right".
+
+=== 2025 | CS-2 | 2 | CS-2 | 47
+status: verified
+derived: D
+@@ concept | Concept: identifying a page-replacement policy from a trace
+Reproduce each replacement decision under each policy. Optimal replaces the page whose **next use is farthest in the future** (or never). LRU replaces the least recently used; LFU the least frequently used; MFU the most frequently used.
+@@ understanding | Understanding the question
+3 frames, references $1,2,3,4,5,4,1,6,4,5,1,3,2$. The table of frame contents shows replacements at the references marked *: 4 (evicting 2), 5 (evicting 3), 6 (evicting 1), 1 (evicting 4), 3 (evicting 5), 2 (evicting 6). Which policies could produce it?
+@@ solution | Step-by-step solution
+Decisions: at ref 4 the frames are $\{1,2,3\}$ and **2** is evicted; at ref 5, $\{1,4,3\}$ and **3** is evicted; at ref 6, $\{1,4,5\}$ and **1** is evicted; at ref 1, $\{6,4,5\}$ and **4**; at ref 3, $\{6,1,5\}$ and **5**; at ref 2, $\{6,1,3\}$ and **6**.
+1. **LRU** evicts the least recently used page. At ref 4 the order of use is 1, 2, 3, so LRU evicts **1**, not 2. ✘
+2. **LFU:** at ref 6 the counts are $1: 2$ (hits at refs 1 and 7), $4: 2$, $5: 1$. LFU evicts the least frequent, **5**, not 1. ✘
+3. **MFU:** at refs 4 and 5 all pages have count 1, so MFU would need an arbitrary tie-break (evicting 2 although 1 is the oldest and least recently used); with the usual tie-breaks (oldest or least recently used) it evicts 1 at ref 4. ✘ (per the key)
+4. **Optimal:** at ref 4 the next uses are 1 (ref 7), 2 (ref 13), 3 (ref 12): evict **2** ✔. At ref 5: $\{1,4,3\}$: next uses 4 (ref 6), 1 (ref 7), 3 (ref 12): evict **3** ✔. At ref 6 (the page 6): $\{1,4,5\}$: next uses 4 (ref 9), 5 (ref 10), 1 (ref 11): evict **1** ✔. At refs 1, 3, 2: the resident pages are not used again (or last used), so any of them may be evicted: 4, 5, 6 ✔.
+@@ final | Final answer
+**Option D - Optimal.**
+@@ option A | incorrect
+At the reference to 4 the least recently used page is 1, but the table evicts page 2.
+@@ option B | incorrect
+At the reference to 6, page 5 has the lowest frequency (1 use) but the table evicts page 1 (2 uses).
+@@ option C | incorrect
+Most-frequently-used replacement would need the tie at the early replacements to be broken by evicting 2 and then 3, which contradicts the usual oldest/least-recently-used tie-breaks; the key accepts only the optimal policy.
+@@ option D | correct
+Every eviction in the table removes the page whose next use is farthest away (or never).
+@@ mistakes | Common mistakes
+- Judging a policy from a single decision; every eviction must match.
+@@ takeaways | GATE takeaway
+Check the first replacement under each policy; eliminate those that disagree, then verify the rest.
+
+=== 2025 | CS-2 | 2 | CS-2 | 48
+status: verified
+derived: C,D
+@@ concept | Concept: deadlock in a single-instance resource-allocation graph
+With single-instance resources a **cycle** in the graph is necessary and sufficient for deadlock. To make the system deadlock-free by aborting processes, the aborted set must hit **every** cycle.
+@@ understanding | Understanding the question
+Assignment edges: $R_1\to P_1$, $R_2\to P_2$, $R_3\to P_3$, $R_4\to P_4$. Waiting (claim) edges: $P_1\to R_2$, $P_2\to R_3$, $P_3\to R_1$, $P_2\to R_4$, $P_4\to R_2$.
+@@ solution | Step-by-step solution
+1. Wait-for relations: $P_1$ waits for $P_2$ (holds $R_2$); $P_2$ waits for $P_3$ ($R_3$) and for $P_4$ ($R_4$); $P_3$ waits for $P_1$ ($R_1$); $P_4$ waits for $P_2$ ($R_2$).
+2. Cycles: $P_1 \to P_2 \to P_3 \to P_1$ and $P_2 \to P_4 \to P_2$.
+3. **(A)** Abort $P_1$: the second cycle $P_2 \leftrightarrow P_4$ remains. ✘
+4. **(B)** Abort $P_3$: the second cycle remains. ✘
+5. **(C)** Abort $P_2$: $P_2$ is in both cycles. ✔
+6. **(D)** Abort $P_1$ and $P_4$: $P_1$ breaks the first cycle and $P_4$ the second. ✔
+@@ final | Final answer
+**Options C and D.**
+@@ option A | incorrect
+Aborting $P_1$ breaks the cycle $P_1P_2P_3$ but the cycle $P_2P_4$ survives.
+@@ option B | incorrect
+Aborting $P_3$ breaks the first cycle only; $P_2$ and $P_4$ still wait for each other.
+@@ option C | correct
+Both cycles pass through $P_2$, so removing it leaves no cycle.
+@@ option D | correct
+Removing $P_1$ and $P_4$ kills one vertex of each cycle, so no cycle remains.
+@@ mistakes | Common mistakes
+- Stopping after breaking one cycle.
+@@ takeaways | GATE takeaway
+Deadlock recovery: the victim set must intersect every cycle of the wait-for graph.
+
+=== 2025 | CS-2 | 2 | CS-2 | 49
+status: verified
+derived: A,B,C
+@@ concept | Concept: decoding IEEE 754 single precision
+$(-1)^S\times 1.F\times 2^{E-127}$ with 1 sign bit, 8 exponent bits, 23 fraction bits.
+@@ understanding | Understanding the question
+$R_X = \text{0xC1100000}$, $R_Y = \text{0x40C00000}$, $R_Z = \text{0x41400000}$.
+@@ solution | Step-by-step solution
+
+| Register | Sign | Exponent | Fraction | Value |
+|---|---|---|---|---|
+| X = C1100000 | 1 | $\text{0x82} = 130 \to 3$ | $.001_2 \to 1.125$ | $-1.125\times 8 = -9$ |
+| Y = 40C00000 | 0 | $\text{0x81} = 129 \to 2$ | $.1_2 \to 1.5$ | $+1.5\times 4 = 6$ |
+| Z = 41400000 | 0 | $\text{0x82} = 130 \to 3$ | $.1_2 \to 1.5$ | $+1.5\times 8 = 12$ |
+
+1. **(A)** $4(X + Y) + Z = 4(-3) + 12 = 0$ ✔.
+2. **(B)** $2Y - Z = 12 - 12 = 0$ ✔.
+3. **(C)** $4X + 3Z = -36 + 36 = 0$ ✔.
+4. **(D)** $X + Y + Z = -9 + 6 + 12 = 9 \ne 0$ ✘.
+@@ final | Final answer
+**Options A, B and C.**
+@@ option A | correct
+$4(X + Y) + Z = 4(-9 + 6) + 12 = -12 + 12 = 0$, so the identity holds.
+@@ option B | correct
+$2Y - Z = 2\cdot 6 - 12 = 0$, so the identity holds.
+@@ option C | correct
+$4X + 3Z = 4(-9) + 3(12) = -36 + 36 = 0$, so the identity holds.
+@@ option D | incorrect
+$X + Y + Z = -9 + 6 + 12 = 9$, which is not zero, so the equation is false.
+@@ mistakes | Common mistakes
+- Misreading the exponent field (0x82 is 130, giving $2^3$).
+@@ takeaways | GATE takeaway
+Decode hex to sign, exponent, fraction; then check the algebra with the decoded values.
+
+=== 2025 | CS-2 | 2 | CS-2 | 50
+status: review
+derived: B,C,D
+note: Statements B and C were verified by truth table (they are identities) and A was verified to be false. Statement D could not be reproduced: its complement bar spans a long expression whose exact extent was lost in the dataset's text, and the tested readings (bar over the whole product of the four sums, or over any subset of the factors) do not equal the right side. The stored key (B, C, D) is followed.
+@@ concept | Concept: checking Boolean identities
+Verify by Boolean algebra (absorption, consensus, De Morgan) or a truth table; one differing row refutes an identity.
+@@ understanding | Understanding the question
+Which of the four equations are correct identities?
+@@ solution | Step-by-step solution
+1. **(A)** Left side: minterms $\bar ABC = 011$, $A\bar B\bar C = 100$, $\bar A\bar B\bar C = 000$, $A\bar BC = 101$, $ABC = 111$, i.e. $\{0, 3, 4, 5, 7\}$. Right side $BC + \bar B\bar C + \bar A\bar B$: $BC = \{3, 7\}$, $\bar B\bar C = \{0, 4\}$, $\bar A\bar B = \{0, 1\}$, i.e. $\{0, 1, 3, 4, 7\}$. They differ at $1$ ($001$) and at $5$ ($101$): **false**.
+2. **(B)** $AB + \bar AC + BC = AB + \bar AC$: the consensus theorem. **True.**
+3. **(C)** $(A + C)(\bar A + B) = A\bar A + AB + \bar AC + BC = AB + \bar AC + BC = AB + \bar AC$ (consensus). **True.**
+4. **(D)** as printed (a complemented product of four sums on the left, $\bar AD + \bar C\bar D$ on the right): not reproducible from the text; the key marks it as correct.
+@@ final | Final answer
+**Options B, C and D** (as per the key; see the review note for D).
+@@ option A | incorrect
+The left side is true at minterm 5 ($101$) but the right side is not, and the right side is true at minterm 1 ($001$) but the left side is not.
+@@ option B | correct
+This is the consensus theorem: the term $BC$ is redundant.
+@@ option C | correct
+Expanding the product gives $AB + \bar AC + BC$, and the consensus term $BC$ is absorbed.
+@@ option D | correct
+Marked correct by the key; the printed form of the complemented product could not be reconstructed from the dataset text.
+@@ mistakes | Common mistakes
+- Ignoring the consensus theorem when simplifying.
+@@ takeaways | GATE takeaway
+Consensus: $AB + \bar AC + BC = AB + \bar AC$.

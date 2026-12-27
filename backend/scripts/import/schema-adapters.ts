@@ -30,6 +30,12 @@ export interface NormalizedQuestion {
   schemaVersion: string;
 }
 
+/** Paper code as stored in the database: "CS" becomes "CS-1" for the single-paper years 2018-2023. */
+export function normalizePaperCode(paper: string, year: number): string {
+  if (paper === 'CS' && year >= 2018 && year <= 2023) return 'CS-1';
+  return paper;
+}
+
 interface SchemaAdapter {
   version: string;
   detect(json: any): boolean;
@@ -71,11 +77,7 @@ class SchemaAdapter2021_2023 implements SchemaAdapter {
   }
 
   private normalizePaperCode(paper: string, year: number): string {
-    // Convert "CS" to "CS-1" for single-paper years (2018-2023) to match the existing DB convention
-    if (paper === 'CS' && year >= 2018 && year <= 2023) {
-      return 'CS-1';
-    }
-    return paper;
+    return normalizePaperCode(paper, year);
   }
 }
 

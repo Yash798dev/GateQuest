@@ -1,0 +1,291 @@
+# GATE 2021, paper CS-1 (session 5) - General Aptitude Q1-10.
+
+=== 2021 | CS-1 | 5 | GA | 1
+status: verified
+derived: C
+@@ concept | Concept: ratios and divisibility
+If two quantities are in the ratio $7 : 3$, then they can be written as $7k$ and $3k$ for some positive number $k$. Since the number of people must be a whole number, the *total* $7k + 3k = 10k$ has to be a multiple of $10$ (for whole $k$).
+@@ understanding | Understanding the question
+Boys : girls $= 7 : 3$. We must pick the only option that can be the total number of students.
+@@ solution | Step-by-step solution
+1. Let the numbers of boys and girls be $7k$ and $3k$ with $k$ a positive integer.
+2. Total $= 7k + 3k = 10k$, so the total must be divisible by $10$.
+3. Test the options:
+
+| Option | Total | Divisible by 10? | $k$ |
+|---|---|---|---|
+| A | 21 | no | 2.1 |
+| B | 37 | no | 3.7 |
+| C | 50 | **yes** | 5 (35 boys, 15 girls) |
+| D | 73 | no | 7.3 |
+@@ final | Final answer
+**Option C - 50** (35 boys and 15 girls).
+@@ option A | incorrect
+$21$ would need $k = 2.1$, giving $14.7$ boys: not a whole number of students.
+@@ option B | incorrect
+$37$ is not a multiple of $10$ (it would need $k = 3.7$), so the boys and girls cannot both be whole numbers.
+@@ option C | correct
+$50 = 10 \times 5$, giving $7 \times 5 = 35$ boys and $3 \times 5 = 15$ girls: both whole numbers and in the ratio $7:3$.
+@@ option D | incorrect
+$73$ is not divisible by $10$ ($k = 7.3$), so it cannot be split in the ratio $7 : 3$ into whole persons.
+@@ mistakes | Common mistakes
+- Checking divisibility by $7$ or $3$ separately instead of by the sum $7 + 3 = 10$.
+@@ takeaways | GATE takeaway
+For a ratio $a : b$, the total is always a multiple of $a + b$ (when $a$ and $b$ have no common factor).
+
+=== 2021 | CS-1 | 5 | GA | 2
+status: review
+derived: A
+note: The four polygons are drawn in the original paper and the dataset only says that polygon (A) is concave and the others convex. The key (A) is followed; the shapes themselves could not be inspected.
+@@ concept | Concept: convex and concave polygons
+A polygon is **convex** if for every two points $P, Q$ inside it the whole segment $PQ$ stays inside (or on the boundary). Equivalent tests: every interior angle is at most $180^\circ$, or the polygon has no "dent". A polygon with at least one **reflex** interior angle (more than $180^\circ$) is **concave**, because a segment joining points on either side of the dent leaves the polygon.
+@@ understanding | Understanding the question
+Pick the polygon that is **not** convex, that is, the one with an inward dent.
+@@ solution | Step-by-step solution
+1. For each of the four drawings, walk along the boundary and look for a vertex where the boundary turns inward (an interior angle larger than $180^\circ$).
+2. A convex polygon has no such vertex; a concave polygon has at least one.
+3. Using the dataset's description of the figure, polygons (B), (C) and (D) have only angles below $180^\circ$ (convex), while polygon (A) has a reflex angle, so a segment between two points near that dent leaves the polygon.
+4. Hence (A) is the one that is not convex (as per the official key).
+@@ final | Final answer
+**Option A** (as per the official key).
+@@ option A | correct
+Polygon (A) has an inward dent (a reflex interior angle), so some chord between two of its points runs outside the polygon: it is not convex.
+@@ option B | incorrect
+According to the figure description, polygon (B) has no reflex angle, so every chord stays inside it; it is convex and cannot be the answer.
+@@ option C | incorrect
+Polygon (C) is convex according to the figure description (all interior angles are at most $180^\circ$), so it is not the odd one out.
+@@ option D | incorrect
+Polygon (D) is convex according to the figure description, so it does not satisfy "NOT convex".
+@@ mistakes | Common mistakes
+- Judging by how "irregular" a polygon looks. A very lopsided triangle is still convex; only an inward dent makes a polygon concave.
+@@ takeaways | GATE takeaway
+Convexity test: no interior angle above $180^\circ$, equivalently every chord stays inside.
+
+=== 2021 | CS-1 | 5 | GA | 3
+status: verified
+derived: C
+@@ concept | Concept: subject-verb agreement and pronoun ambiguity
+- **Everybody**, **everyone**, **each** are grammatically singular and take a singular verb ("Everybody **is**...").
+- A pronoun is **ambiguous** when it can refer to more than one noun in the sentence.
+@@ understanding | Understanding the question
+Judge two sentences: is (i) grammatically correct, and is (ii) clear in meaning or ambiguous?
+@@ solution | Step-by-step solution
+1. **Sentence (i):** "Everybody in the class **is** prepared for the exam." "Everybody" is singular, so "is" is correct. The sentence is grammatically correct.
+2. **Sentence (ii):** "Babu invited Danish to his home because **he** enjoys playing chess." The pronoun *he* may refer to Babu (he invited Danish because Babu likes chess) or to Danish (he was invited because Danish likes chess). The reader cannot tell: the sentence is **ambiguous**. (*His home* is clearly Babu's.)
+3. So: (i) correct and (ii) ambiguous.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+It calls (ii) unambiguous, but "he" can be Babu or Danish.
+@@ option B | incorrect
+It calls (i) grammatically incorrect and (ii) unambiguous: both claims are wrong ("Everybody is" is correct, and "he" is ambiguous).
+@@ option C | correct
+(i) uses the singular verb with "Everybody", which is right, and (ii) has an ambiguous pronoun.
+@@ option D | incorrect
+It rightly says (ii) is ambiguous but wrongly marks (i) as grammatically incorrect; "Everybody ... is" is standard usage.
+@@ mistakes | Common mistakes
+- Treating "everybody" as plural because it refers to many people.
+@@ takeaways | GATE takeaway
+Check agreement first, then ask of every pronoun: "who exactly does it point to?"
+
+=== 2021 | CS-1 | 5 | GA | 4
+status: review
+derived: A
+note: The fold sequence, the punch position and the four candidate patterns are drawn in the original paper; the dataset has only a one-line description. The key (A) is followed and the method is explained, but the patterns could not be compared.
+@@ concept | Concept: paper folding and punching
+Unfold in the **reverse order** of the folds. Every hole made in a folded state is **reflected across each fold line** when that fold is opened, so one punch produces $2^k$ holes after $k$ folds (fewer if a hole lies on a fold line).
+@@ understanding | Understanding the question
+A circular sheet is folded along the shown lines, punched, and then unfolded. Choose the resulting hole pattern.
+@@ solution | Step-by-step solution
+1. Start from the folded state with the punched hole.
+2. Undo the **last** fold: mirror the hole(s) in the line of that fold.
+3. Undo the previous fold the same way, mirroring *all* holes obtained so far.
+4. Continue until the full circle is flat. The final arrangement of holes is symmetric about every fold line used.
+5. According to the official key, the pattern obtained this way is the one in option (A).
+@@ final | Final answer
+**Option A** (as per the official key).
+@@ option A | correct
+The mirror images obtained by unfolding in reverse order give the symmetric hole arrangement shown in pattern (A), according to the key.
+@@ option B | incorrect
+Pattern (B) does not have the hole arrangement produced by reflecting the punch across each fold line in reverse order, so it is not the unfolded sheet.
+@@ option C | incorrect
+Pattern (C) has the wrong number or placement of holes compared with the mirrored result of the folds, so it cannot be the answer.
+@@ option D | incorrect
+Pattern (D) violates the mirror symmetry that unfolding must produce, so it is rejected.
+@@ mistakes | Common mistakes
+- Unfolding in the same order as the folds were made instead of the reverse order.
+- Mirroring only one hole after the second unfolding and forgetting the others.
+@@ takeaways | GATE takeaway
+Reverse the folds one at a time and reflect every existing hole in each fold line.
+
+=== 2021 | CS-1 | 5 | GA | 5
+status: verified
+derived: C
+@@ concept | Concept: verbal analogies
+In "$X$ is to $Y$ as $P$ is to $Q$" the relation between the first pair must be the same as between the second. Name the relation in words first (here: *a person who performs an activity : the product or outcome*), then test every option with that sentence.
+@@ understanding | Understanding the question
+"________ is to surgery as writer is to ________." Fill the blanks so that the two pairs have the same relation.
+@@ solution | Step-by-step solution
+1. A **doctor** performs **surgery**; a **writer** produces a **book**. Pattern: *practitioner : work they do or produce*.
+2. Check the options in the form "(first blank) is to surgery as writer is to (second blank)":
+   - Plan, outline: a plan is not a person who does surgery.
+   - Hospital, library: places, not the doer.
+   - **Doctor, book**: doctor $\to$ surgery, writer $\to$ book. Matches.
+   - Medicine, grammar: neither is the agent of the action.
+3. Only option C keeps the relation.
+@@ final | Final answer
+**Option C - Doctor, book.**
+@@ option A | incorrect
+"Plan" and "outline" are both documents or ideas; a plan is not the person who performs surgery, and an outline is not what a writer is "to" in the same way.
+@@ option B | incorrect
+Hospital and library are places. Surgery is done *in* a hospital, but the sentence needs the agent (a doctor), and a writer works with books, not "in a library" in the same sense.
+@@ option C | correct
+A doctor carries out surgery just as a writer produces a book: the agent and the work they do.
+@@ option D | incorrect
+Medicine is a field and grammar is a set of rules; neither is the person performing surgery nor a work product of the writer.
+@@ mistakes | Common mistakes
+- Picking pairs that are merely "related" (hospital-library) instead of pairs with the *same* relation.
+@@ takeaways | GATE takeaway
+State the relation as a sentence, then substitute each option into it.
+
+=== 2021 | CS-1 | 5 | GA | 6
+status: verified
+derived: C
+@@ concept | Concept: volume of a cylinder and a cube from a paper sheet
+Rolling a rectangle of dimensions $a \times b$ by joining the two edges of length $b$ gives a cylinder whose **circumference** is $b$ and whose **height** is $a$ (the other side). Volume of a cylinder $=\pi r^2 h$ with $2\pi r = $ circumference. A closed cube of side $s$ has six faces of area $s^2$ and volume $s^3$.
+@@ understanding | Understanding the question
+Two sheets $6 \times 1$ cm: M is rolled into an open cylinder by bringing the **short edges** together (the ends are then closed); N is cut into equal square patches and assembled into the largest possible closed cube. Find volume(cylinder) : volume(cube).
+@@ solution | Step-by-step solution
+1. **Cylinder.** The short edges are the 1 cm sides. Bringing them together means the 6 cm side wraps around: circumference $=6$ cm, height $=1$ cm.
+   $$2\pi r = 6 \Rightarrow r = \frac{3}{\pi},\qquad V_{cyl} = \pi r^2 h = \pi\cdot\frac{9}{\pi^2}\cdot 1 = \frac{9}{\pi}\ \text{cm}^3.$$
+2. **Cube.** A cube has 6 faces. Sheet N has area $6\ \text{cm}^2$, so the largest equal squares have area $1$ cm$^2$ (six $1\times 1$ squares). Side $s = 1$ cm, $V_{cube} = 1$ cm$^3$.
+3. **Ratio:** $\dfrac{V_{cyl}}{V_{cube}} = \dfrac{9/\pi}{1} = \dfrac{9}{\pi}$.
+@@ final | Final answer
+**Option C - $9/\pi$.**
+@@ option A | incorrect
+$\pi/2$ does not follow from $r = 3/\pi$, $h = 1$; it would need a very different radius.
+@@ option B | incorrect
+$3/\pi$ would come from using $r = 3/\pi$ but forgetting to square it in $\pi r^2 h$ (this gives $\pi \cdot 3/\pi = 3$, not $3/\pi$), or from an incorrect cube volume.
+@@ option C | correct
+$V_{cyl} = 9/\pi$ and $V_{cube} = 1$, so the ratio is $9/\pi$.
+@@ option D | incorrect
+$3\pi$ would result from rolling the sheet the other way (circumference $1$, height $6$), but the question says the short edges are brought together.
+@@ mistakes | Common mistakes
+- Rolling along the wrong edge: bringing the **short** edges together makes the long side (6 cm) the circumference.
+- Using the sheet area 6 for the cube's side instead of for six faces.
+@@ takeaways | GATE takeaway
+Circumference $=2\pi r$ gives $r$; cube from a rectangle: area $=6 s^2$ for a closed cube.
+
+=== 2021 | CS-1 | 5 | GA | 7
+status: verified
+derived: C
+@@ concept | Concept: cost, selling price, marked price, discount and profit
+$\text{Profit \%} = \dfrac{SP - CP}{CP}\times 100$, so $SP = CP\,(1 + \text{profit}\%/100)$. $\text{Discount} = MP - SP$, and discount percentage is measured on the **marked price**.
+@@ understanding | Understanding the question
+Item P: cost $5400$. Item Q: marked price $10000$, profit $25\%$. Cost of P : cost of Q $= 3:4$. Find Q's discount as a percentage of its marked price.
+@@ solution | Step-by-step solution
+1. $\dfrac{CP_P}{CP_Q} = \dfrac34 \Rightarrow CP_Q = \dfrac43\times 5400 = 7200$.
+2. Profit $25\%$: $SP_Q = 7200 \times 1.25 = 9000$.
+3. Discount $= MP - SP = 10000 - 9000 = 1000$.
+4. Discount \% $=\dfrac{1000}{10000}\times 100 = 10\%$.
+@@ final | Final answer
+**Option C - 10.**
+@@ option A | incorrect
+$25$ is the profit percentage, not the discount percentage.
+@@ option B | incorrect
+$12.5$ would result from taking the discount on a wrong base (e.g. $1000$ over $8000$), but the discount is measured on the marked price $10000$.
+@@ option C | correct
+Discount $=1000$ on a marked price of $10000$ is $10\%$.
+@@ option D | incorrect
+$5$ would need a discount of only $500$, i.e. a selling price of $9500$, which does not give a $25\%$ profit on a cost of $7200$.
+@@ mistakes | Common mistakes
+- Computing profit on the selling price instead of the cost price.
+- Using the marked price of P instead of the cost ratio to find Q's cost.
+@@ takeaways | GATE takeaway
+Chain: ratio $\to$ cost; cost $\times (1 + p) \to$ SP; MP $-$ SP $\to$ discount; divide by MP.
+
+=== 2021 | CS-1 | 5 | GA | 8
+status: verified
+derived: C
+@@ concept | Concept: complementary probability
+$P(\text{at least one coincidence}) = 1 - P(\text{all different})$. When one item is picked independently from each of several identical sets, the picks are independent and each equally likely.
+@@ understanding | Understanding the question
+Five bags, each with the same ten distinct chocolates. One chocolate is picked from each bag. Find the probability that at least two of the five picks are identical.
+@@ solution | Step-by-step solution
+1. Total outcomes: $10^5 = 100000$ (10 choices in each of 5 bags).
+2. All five different: choose distinct chocolates in order: $10\times 9\times 8\times 7\times 6 = 30240$.
+3. $P(\text{all different}) = \dfrac{30240}{100000} = 0.3024$.
+4. $P(\text{at least two identical}) = 1 - 0.3024 = 0.6976$.
+@@ final | Final answer
+**Option C - 0.6976.**
+@@ option A | incorrect
+$0.3024$ is the probability that all five are **different**, the complement of the required event.
+@@ option B | incorrect
+$0.4235$ does not result from any correct count: the required probability is $1 - 0.3024$.
+@@ option C | correct
+$1 - \dfrac{10\cdot 9\cdot 8\cdot 7\cdot 6}{10^5} = 0.6976$.
+@@ option D | incorrect
+$0.8125$ is not produced by the correct count; the all-different probability is exactly $0.3024$, so the answer is $0.6976$.
+@@ mistakes | Common mistakes
+- Using combinations $\binom{10}{5}$ for the numerator but ordered $10^5$ outcomes in the denominator (mixing ordered and unordered counts).
+@@ takeaways | GATE takeaway
+"At least" with repetition questions: compute the complement (all distinct) and subtract from 1.
+
+=== 2021 | CS-1 | 5 | GA | 9
+status: verified
+derived: C
+@@ concept | Concept: syllogisms and what a conclusion needs
+A conclusion is valid only if it **must** be true in every situation allowed by the statements. Draw Venn diagrams for all possible arrangements of the sets.
+@@ understanding | Understanding the question
+Statements: all bacteria are microorganisms; all pathogens are microorganisms. Conclusion I: some pathogens are bacteria. Conclusion II: all pathogens are not bacteria. Which option about I and II is logically correct?
+@@ solution | Step-by-step solution
+1. Both statements place *bacteria* and *pathogens* inside *microorganisms*. Nothing is said about how bacteria and pathogens relate to each other: they may overlap, be disjoint, or one may contain the other.
+2. Conclusion I ("some pathogens are bacteria") and Conclusion II ("all pathogens are not bacteria", read as "no pathogen is a bacterium") are **contradictory**: exactly one of them is true in any arrangement (if at least one pathogen is a bacterium, I is true; otherwise II is true).
+3. Therefore *either I or II* must be correct, even though neither is individually forced.
+4. (If II is read instead as "not all pathogens are bacteria", then I and II still cover all cases: either some pathogen is a bacterium or some pathogen is not, and at least one of these always holds.)
+5. This supports option C, the official key. The dataset notes that the official keys also accepted D; the key stored here is C.
+
+| Arrangement | I | II |
+|---|---|---|
+| bacteria and pathogens overlap | true | false |
+| disjoint | false | true |
+@@ final | Final answer
+**Option C - either conclusion I or II is correct** (official key).
+@@ option A | incorrect
+"Only I" would hold only in arrangements where pathogens and bacteria overlap; in the disjoint arrangement II is true instead, so I cannot be the only conclusion that is guaranteed.
+@@ option B | incorrect
+"Only II" fails when some pathogens are bacteria (overlapping sets), where I is true and II is false.
+@@ option C | correct
+The two conclusions are complementary, so in every arrangement one of them is true: "either I or II".
+@@ option D | incorrect
+Neither conclusion follows individually, which is why this option is tempting (the dataset records that D was also accepted by the examiners), but because exactly one of the two complementary conclusions always holds, "neither" is not the key answer.
+@@ mistakes | Common mistakes
+- Looking only at whether each conclusion is individually forced, instead of whether one of the two must hold.
+@@ takeaways | GATE takeaway
+If two conclusions are complementary, "either ... or ..." is the answer whenever neither is individually certain.
+
+=== 2021 | CS-1 | 5 | GA | 10
+status: verified
+derived: D
+@@ concept | Concept: summarising a passage
+A good summary states the author's main claim. Read the last sentence for the point being made and reject options that reverse it or add ideas that are not in the passage.
+@@ understanding | Understanding the question
+Passage: anti-obesity measures such as calorie labels on menus **sidestep the core problems** of obesity (poverty and income inequality). Pick the statement that summarises it.
+@@ solution | Step-by-step solution
+1. The passage's claim: AOM *sidestep* (avoid dealing with) the real causes: poverty and inequality.
+2. So AOM do not solve the root problem; they treat only the surface.
+3. Compare: (A) and (C) say AOM address the core problem: opposite. (B) says obesity causes poverty: reversed causality and not stated. (D) AOM address the problem only superficially: exactly the claim.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+It says the measures address the core problems, which contradicts "sidestep addressing the core problems".
+@@ option B | incorrect
+The passage says poverty and inequality cause obesity, not that obesity causes poverty; it also never claims that reducing obesity will reduce poverty.
+@@ option C | incorrect
+It claims the measures address the core problems and will succeed, the opposite of the passage's criticism.
+@@ option D | correct
+Measures that sidestep the root causes only deal with the problem superficially, which is the passage's point.
+@@ mistakes | Common mistakes
+- Choosing an option that reverses cause and effect.
+@@ takeaways | GATE takeaway
+Paraphrase the author's thesis in your own words and pick the option that matches it, not one that merely shares keywords.

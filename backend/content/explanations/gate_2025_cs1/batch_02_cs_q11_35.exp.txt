@@ -1,0 +1,614 @@
+# GATE 2025, paper CS-1 (session 1) - Computer Science Q11-35.
+
+=== 2025 | CS-1 | 1 | CS-1 | 11
+status: verified
+derived: A
+@@ concept | Concept: interrupt handling on a non-pipelined processor
+An interrupt is recognised only at an **instruction boundary**. The processor then saves the return address (program counter) and jumps to the interrupt service routine.
+@@ understanding | Understanding the question
+Order the three steps: (i) save the PC, (ii) load the PC with the ISR's start address, (iii) finish the present instruction.
+@@ solution | Step-by-step solution
+1. First **(iii)**: complete the instruction being executed (otherwise its effects would be half done and the saved PC meaningless).
+2. Then **(i)**: save the PC, which now points to the next instruction to be executed after the ISR.
+3. Finally **(ii)**: load the PC with the ISR address, transferring control.
+4. Order: (iii), (i), (ii).
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Finish the current instruction, save the return PC, then jump to the ISR.
+@@ option B | incorrect
+It saves the PC before finishing the instruction, so the saved value would not be the address of the next instruction to execute.
+@@ option C | incorrect
+It jumps to the ISR (ii) before finishing the instruction, abandoning the present instruction half done.
+@@ option D | incorrect
+It loads the ISR address before saving the PC, so the return address would be lost.
+@@ mistakes | Common mistakes
+- Saving the PC before the current instruction completes.
+@@ takeaways | GATE takeaway
+Interrupt response: complete instruction $\to$ save PC (and flags) $\to$ load ISR address.
+
+=== 2025 | CS-1 | 1 | CS-1 | 12
+status: verified
+derived: C
+@@ concept | Concept: role of the symbol table
+The symbol table records identifiers with their scope, type, storage and other attributes. It is created early and **used by every later phase**: semantic analysis, intermediate-code generation, optimisation, code generation. It can be implemented with hash tables, balanced or unbalanced search trees, or lists.
+@@ understanding | Understanding the question
+Find the **false** statement about the symbol table.
+@@ solution | Step-by-step solution
+1. **(A)** It tracks the scope of variables. True.
+2. **(B)** It can be implemented with a binary search tree. True.
+3. **(C)** "Not required after the parsing phase": false: type checking and code generation need it.
+4. **(D)** "Created during lexical analysis": true (identifiers are entered when the lexer recognises them; many compilers also fill in attributes later).
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+This is true: the symbol table keeps scope information so that names can be resolved correctly.
+@@ option B | incorrect
+This is true: a symbol table may be implemented as a BST, as a hash table or in other ways.
+@@ option C | correct
+This is the false statement: semantic analysis, code generation and optimisation all consult the symbol table after parsing.
+@@ option D | incorrect
+This is true: identifiers are installed in the symbol table when the lexical analyser first meets them.
+@@ mistakes | Common mistakes
+- Thinking that the symbol table belongs only to the front end.
+@@ takeaways | GATE takeaway
+Symbol table: built in the front end, used by all later phases.
+
+=== 2025 | CS-1 | 1 | CS-1 | 13
+status: verified
+derived: B
+@@ concept | Concept: live-variable analysis and register allocation
+A variable is **live** at a point if its value may be used later. Two variables that are never live at the same time can share a register; a variable that is no longer live frees its register. Hence live-variable analysis drives **register allocation/assignment**.
+@@ understanding | Understanding the question
+Which code-optimisation technique uses live-variable analysis?
+@@ solution | Step-by-step solution
+1. **Register assignment:** uses liveness to build the interference graph and to know when a register can be reused. ✔
+2. **Run-time function call management:** deals with activation records, not liveness. ✘
+3. **Strength reduction:** replaces expensive operations by cheaper ones (such as multiplication by addition); it relies on induction-variable analysis. ✘
+4. **Constant folding:** evaluates constant expressions at compile time; it needs constant propagation, not liveness. ✘
+@@ final | Final answer
+**Option B - register assignment to variables.**
+@@ option A | incorrect
+Call management concerns stack frames and calling conventions and does not depend on which variables are live.
+@@ option B | correct
+Register assignment uses liveness to decide which variables can share a register.
+@@ option C | incorrect
+Strength reduction is based on loop and induction-variable analysis, not on liveness.
+@@ option D | incorrect
+Constant folding evaluates constant expressions at compile time and uses constant information, not liveness.
+@@ mistakes | Common mistakes
+- Confusing liveness (used later?) with reaching definitions or constant propagation.
+@@ takeaways | GATE takeaway
+Liveness: register allocation and dead-code elimination.
+
+=== 2025 | CS-1 | 1 | CS-1 | 14
+status: verified
+derived: A
+@@ concept | Concept: maximum size of a page table
+A page table has one entry for every virtual page: $\dfrac{\text{virtual address space}}{\text{page size}}$. The physical address width does not matter for the number of entries.
+@@ understanding | Understanding the question
+32-bit logical addresses, 20-bit physical addresses, page size 2048 bytes. Maximum number of page-table entries?
+@@ solution | Step-by-step solution
+1. Virtual space $=2^{32}$ bytes; page size $=2^{11}$ bytes.
+2. Entries $=2^{32}/2^{11} = 2^{21}$.
+3. The physical memory has only $2^{20}/2^{11} = 2^9$ frames, but the table still needs one entry per virtual page (demand paging marks most as not present).
+@@ final | Final answer
+**Option A - $2^{21}$.**
+@@ option A | correct
+$2^{32}/2^{11} = 2^{21}$ virtual pages, so the page table needs at most $2^{21}$ entries.
+@@ option B | incorrect
+$2^{20}$ is the size of the physical memory in bytes, not the number of virtual pages.
+@@ option C | incorrect
+$2^{22}$ would result from using a page size of 1 KB instead of 2 KB.
+@@ option D | incorrect
+$2^{24}$ would need a page size of 256 bytes, but the page size is 2048 bytes.
+@@ mistakes | Common mistakes
+- Using the physical address bits (20) to count the number of entries.
+@@ takeaways | GATE takeaway
+Entries $=2^{\text{VA bits} - \text{offset bits}}$.
+
+=== 2025 | CS-1 | 1 | CS-1 | 15
+status: verified
+derived: C
+@@ concept | Concept: cascading rollback
+If $T_j$ reads a value written by $T_i$ before $T_i$ commits (a **dirty read**) and $T_i$ aborts, then $T_j$ must be rolled back too, and so must every transaction that read from $T_j$.
+@@ understanding | Understanding the question
+Schedule: $R_1(X)\ W_1(Y)\ R_2(X)\ R_2(Y)\ R_3(Y)\ \text{ABORT}(T_1)$. Which other transactions must be rolled back?
+@@ solution | Step-by-step solution
+1. $T_1$ writes $Y$ and has not committed.
+2. $T_2$ reads $Y$ after $W_1(Y)$: dirty read $\Rightarrow$ $T_2$ must roll back.
+3. $T_3$ reads $Y$ after $W_1(Y)$: dirty read $\Rightarrow$ $T_3$ must roll back.
+4. $R_2(X)$ is irrelevant: $T_1$ only reads $X$.
+@@ final | Final answer
+**Option C - both $T_2$ and $T_3$.**
+@@ option A | incorrect
+$T_3$ also read $Y$ from $T_1$ and must be rolled back as well.
+@@ option B | incorrect
+$T_2$ also read $Y$ from $T_1$ and must be rolled back.
+@@ option C | correct
+Both $T_2$ and $T_3$ read $Y$ after the uncommitted write $W_1(Y)$, so both must be rolled back when $T_1$ aborts.
+@@ option D | incorrect
+Aborting $T_1$ invalidates the value of $Y$ that both $T_2$ and $T_3$ read, so they cannot stay.
+@@ mistakes | Common mistakes
+- Counting the read of $X$ (not written by $T_1$) as a dependency.
+@@ takeaways | GATE takeaway
+Abort of $T_i$ $\Rightarrow$ roll back every transaction that read data written by $T_i$ (transitively).
+
+=== 2025 | CS-1 | 1 | CS-1 | 16
+status: verified
+derived: B
+@@ concept | Concept: functions of the OSI layers
+- **Network layer:** routing and forwarding of packets.
+- **Transport layer:** end-to-end (host-to-host / process-to-process) delivery, reliability, flow and congestion control.
+- **Data-link layer:** framing, error detection and handling on a single link, medium access.
+@@ understanding | Understanding the question
+Match (a) network, (b) transport, (c) data link with (I) packet routing, (II) framing and error handling, (III) host-to-host communication.
+@@ solution | Step-by-step solution
+1. (a) Network $\leftrightarrow$ (I) packet routing.
+2. (b) Transport $\leftrightarrow$ (III) host-to-host communication.
+3. (c) Data link $\leftrightarrow$ (II) framing and error handling.
+@@ final | Final answer
+**Option B - (a)-(I), (b)-(III), (c)-(II).**
+@@ option A | incorrect
+It gives framing and error handling to the transport layer and host-to-host communication to the data link layer, which swaps their roles.
+@@ option B | correct
+Network $\to$ routing, transport $\to$ host-to-host, data link $\to$ framing and error handling.
+@@ option C | incorrect
+It assigns framing to the network layer and routing to the transport layer, both wrong.
+@@ option D | incorrect
+It gives host-to-host communication to the network layer and routing to the data link layer, which reverses the layers' roles.
+@@ mistakes | Common mistakes
+- Confusing "host-to-host" (transport) with "node-to-node" (data link).
+@@ takeaways | GATE takeaway
+Link: frames. Network: packets and routes. Transport: end-to-end segments.
+
+=== 2025 | CS-1 | 1 | CS-1 | 17
+status: verified
+derived: D
+@@ concept | Concept: surjectivity of compositions
+If $f\circ g$ is onto then $f$ is onto. The converse direction does not give any information about $g$: $g$ need not be onto or one-to-one.
+@@ understanding | Understanding the question
+$g: A\to B$, $f: B\to C$, with $f$ and $f\circ g$ both onto. What must be true of $g$?
+@@ solution | Step-by-step solution
+1. Counter-example showing that $g$ need not be onto: $A = \{1\}$, $B = \{1,2\}$, $C = \{c\}$, $g(1) = 1$, $f(1) = f(2) = c$. Then $f$ is onto, $f\circ g$ is onto, but $g$ misses 2.
+2. Counter-example showing that $g$ need not be one-to-one: $A = \{1,2\}$, $B = C = \{1\}$, $g$ maps both to 1, $f(1) = 1$. Both $f$ and $f\circ g$ are onto but $g$ is not injective.
+3. So (A), (B), (C) are not forced: only (D) is correct.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+$g(1) = 1$ with $B = \{1,2\}$ is not onto although $f$ and $f \circ g$ are onto.
+@@ option B | incorrect
+A function sending two elements of $A$ to the same element of $B$ can still compose with an onto $f$ to an onto map, so $g$ need not be injective.
+@@ option C | incorrect
+Bijectivity would need both onto and injective, and the examples show neither is forced.
+@@ option D | correct
+$g$ need be neither one-to-one nor onto: the two small examples show both properties can fail while $f$ and $f\circ g$ stay onto.
+@@ mistakes | Common mistakes
+- Thinking that $f\circ g$ onto forces $g$ onto (it forces only $f$ onto).
+@@ takeaways | GATE takeaway
+$f\circ g$ onto $\Rightarrow$ $f$ onto; $f\circ g$ one-to-one $\Rightarrow$ $g$ one-to-one.
+
+=== 2025 | CS-1 | 1 | CS-1 | 18
+status: verified
+derived: B
+@@ concept | Concept: shortest paths in a graph versus in a subgraph
+A spanning tree $T$ is a subgraph of $G$: every path in $T$ is also a path in $G$. A shortest path in $G$ minimises over a larger set of paths, so it cannot be longer.
+@@ understanding | Understanding the question
+$d_1$ = shortest distance in $G$, $d_2$ = shortest distance in an MST $T$ of $G$. Which relation holds always?
+@@ solution | Step-by-step solution
+1. Every $u$-$v$ path in $T$ is a path in $G$: $d_1(u,v) \le d_2(u,v)$.
+2. Equality can fail: in a triangle with weights $1, 1, 1.5$ the MST drops the heaviest edge; the distance between its endpoints is $1.5$ in $G$ (direct edge) but $2$ in $T$: $d_1 < d_2$. So (A) and (C) fail; (D) fails when $u,v$ are joined by a tree edge that is also shortest.
+@@ final | Final answer
+**Option B - $d_1 \le d_2$.**
+@@ option A | incorrect
+Equality is not guaranteed: in the triangle example $d_1 = 1.5 < 2 = d_2$.
+@@ option B | correct
+$T \subseteq G$, so the shortest path in $G$ is at most as long as the shortest path in $T$.
+@@ option C | incorrect
+$d_1 \ge d_2$ would require paths in $G$ to be longer than those in a subgraph, which is impossible.
+@@ option D | incorrect
+For two vertices joined by an MST edge that is also their shortest path, $d_1 = d_2$, so inequality is not always true.
+@@ mistakes | Common mistakes
+- Believing that an MST preserves shortest-path distances; it minimises total weight, not distances.
+@@ takeaways | GATE takeaway
+Distances in a subgraph are never smaller than in the full graph.
+
+=== 2025 | CS-1 | 1 | CS-1 | 19
+status: verified
+derived: A
+@@ concept | Concept: the language of a grammar from its productions
+Compute the language of each non-terminal from the bottom up; then combine alternatives of the start symbol by union.
+@@ understanding | Understanding the question
+$S \to aaB \mid Abb$; $A \to a \mid aA$; $B \to b \mid bB$.
+@@ solution | Step-by-step solution
+1. $A \to a \mid aA$ generates $a^n$, $n \ge 1$. $B \to b \mid bB$ generates $b^n$, $n \ge 1$.
+2. $S \to aaB$ gives $aa\,b^n = a^2b^n$, $n \ge 1$.
+3. $S \to Abb$ gives $a^n\,bb = a^nb^2$, $n \ge 1$.
+4. $L(G) = \{a^2b^n \mid n \ge 1\} \cup \{a^nb^2 \mid n \ge 1\}$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Union of $a^2b^n$ ($n \ge 1$) and $a^nb^2$ ($n \ge 1$).
+@@ option B | incorrect
+$a^nb^{2n}$ and $a^{2n}b^n$ require counting matched numbers, but this grammar has no rule that links the counts.
+@@ option C | incorrect
+$a^nb^n$ needs equal numbers; the grammar fixes one of the two exponents at 2.
+@@ option D | incorrect
+$a^{2n}b^{2n}$ again requires linked counts, which no production of $G$ provides.
+@@ mistakes | Common mistakes
+- Reading "aa" and "bb" as counts that grow with $n$.
+@@ takeaways | GATE takeaway
+Right-linear or left-linear recursion adds an unbounded run without counting.
+
+=== 2025 | CS-1 | 1 | CS-1 | 20
+status: verified
+derived: A
+@@ concept | Concept: solving a recurrence by normalising
+For $T(n) = 2T(n-1) + n2^n$ divide by $2^n$: $S(n) = T(n)/2^n$ satisfies $S(n) = S(n-1) + n$.
+@@ understanding | Understanding the question
+$T(0) = 1$, $T(n) = 2T(n-1) + n2^n$ for $n > 0$. Find $\Theta$ of $T(n)$.
+@@ solution | Step-by-step solution
+1. $S(n) = \dfrac{2T(n-1) + n2^n}{2^n} = \dfrac{T(n-1)}{2^{n-1}} + n = S(n-1) + n$, with $S(0) = 1$.
+2. $S(n) = 1 + (1 + 2 + \dots + n) = 1 + \dfrac{n(n+1)}{2} = \Theta(n^2)$.
+3. $T(n) = 2^nS(n) = \Theta(n^22^n)$.
+4. Check: $T(1) = 2 + 2 = 4 = 2\cdot(1 + 1)$ ✓.
+@@ final | Final answer
+**Option A - $\Theta(n^22^n)$.**
+@@ option A | correct
+$T(n) = 2^n(1 + n(n+1)/2)$, which is $\Theta(n^2 2^n)$: the sum $1 + 2 + \dots + n$ is quadratic.
+@@ option B | incorrect
+$n2^n$ would arise if $S(n)$ grew linearly, but it is a sum of $n$ terms each about $n$.
+@@ option C | incorrect
+$(\log n)^22^n$ has too small a polynomial factor; $S(n)$ is quadratic in $n$.
+@@ option D | incorrect
+$4^n$ would require $S(n) = 2^n$-type growth, but $S(n)$ is only polynomial.
+@@ mistakes | Common mistakes
+- Using the master theorem, which does not apply to $T(n-1)$ recurrences.
+@@ takeaways | GATE takeaway
+For $T(n) = aT(n-1) + f(n)a^n$, divide by $a^n$ and sum.
+
+=== 2025 | CS-1 | 1 | CS-1 | 21
+status: verified
+derived: B,D
+@@ concept | Concept: B+ tree insertion with splitting
+Insert into the correct leaf. If the leaf overflows (more than the maximum of 3 keys) it splits into two leaves, and a separator key is copied up to the parent. If the parent overflows too, it splits and pushes a key up, possibly creating a new root and increasing the height.
+@@ understanding | Understanding the question
+B+ tree with 5 nodes: root $[6, 12, 19]$ and four leaves; the rightmost leaf is $[20, 21, 22]$; at most 3 keys per node. Insert 23.
+@@ solution | Step-by-step solution
+1. 23 is greater than all separators in the root, so it belongs to the **rightmost leaf** $[20, 21, 22]$, which is full.
+2. The leaf splits: $[20, 21]$ and $[22, 23]$; the separator 22 must be inserted in the parent.
+3. The parent is the root $[6, 12, 19]$, which is also **full**: it splits too, and a new root is created above it. The **height increases by one**.
+4. Node count goes up (new leaf, new internal node and new root).
+5. Statements: (A) false; (B) true; (C) false (more nodes); (D) true.
+@@ final | Final answer
+**Options B and D.**
+@@ option A | incorrect
+The rightmost leaf is full, so it must split when 23 is inserted.
+@@ option B | correct
+The leaf splits and, since the root is full as well, the root also splits.
+@@ option C | incorrect
+Splits create new nodes (at least a new leaf, a new internal node and a new root), so the node count increases from 5.
+@@ option D | correct
+A root split adds a new level above it, increasing the height.
+@@ mistakes | Common mistakes
+- Forgetting that the separator pushed up may overflow a full parent.
+@@ takeaways | GATE takeaway
+In a B+ tree the height grows only when the root splits.
+
+=== 2025 | CS-1 | 1 | CS-1 | 22
+status: verified
+derived: B,D
+@@ concept | Concept: TCP three-way handshake flags
+1. P1 (client $\to$ server): **SYN**.
+2. P2 (server $\to$ client): **SYN + ACK**.
+3. P3 (client $\to$ server): **ACK**.
+@@ understanding | Understanding the question
+Which statements about the flags in P1, P2, P3 are true?
+@@ solution | Step-by-step solution
+1. (A) P3 has SYN = 1, ACK = 1: false; P3 is a pure ACK (SYN = 0).
+2. (B) P2 has SYN = 1, ACK = 1: true.
+3. (C) P2 has SYN = 0, ACK = 1: false (the server also sets SYN).
+4. (D) P1 has SYN = 1: true.
+@@ final | Final answer
+**Options B and D.**
+@@ option A | incorrect
+The third packet only acknowledges the server's SYN; its SYN flag is 0.
+@@ option B | correct
+The second packet is the SYN-ACK: both flags are set.
+@@ option C | incorrect
+The second packet must also carry SYN, since the server opens its direction of the connection.
+@@ option D | correct
+The first packet P1 is the client's SYN: SYN = 1 (and ACK = 0), which opens the connection.
+@@ mistakes | Common mistakes
+- Thinking that the final ACK repeats the SYN flag.
+@@ takeaways | GATE takeaway
+The handshake is SYN, then SYN+ACK, then ACK: only the first packet has ACK = 0.
+=== 2025 | CS-1 | 1 | CS-1 | 23
+status: verified
+derived: A,D
+@@ concept | Concept: number of solutions of a $2\times 2$ linear system
+A square system has a unique solution iff the coefficient determinant is non-zero. When it is zero, the system is either inconsistent (no solution) or has infinitely many solutions.
+@@ understanding | Understanding the question
+Decide, for each statement, for how many real values of $k$ the system $x + ky = 1$, $kx + y = -1$ has no, exactly one, or infinitely many solutions.
+@@ solution | Step-by-step solution
+1. $\det = 1\cdot 1 - k\cdot k = 1 - k^2$.
+2. $k \ne \pm 1$: unique solution (for **all** real $k$ other than $\pm 1$).
+3. $k = 1$: $x + y = 1$ and $x + y = -1$: inconsistent, no solution.
+4. $k = -1$: $x - y = 1$ and $-x + y = -1$ (the same equation): infinitely many solutions.
+5. So: exactly one $k$ with no solution (A true); infinitely many $k$ with no solution (B false); infinitely many $k$ with a unique solution (so C false); exactly one $k$ with infinitely many solutions (D true).
+@@ final | Final answer
+**Options A and D.**
+@@ option A | correct
+Only $k = 1$ makes the equations $x + y = 1$ and $x + y = -1$ inconsistent, so exactly one value of $k$ gives no solution.
+@@ option B | incorrect
+No solution occurs for the single value $k = 1$, not for infinitely many $k$.
+@@ option C | incorrect
+A unique solution exists for every $k \ne \pm 1$, which is infinitely many values.
+@@ option D | correct
+Only $k = -1$ makes the two equations identical ($x - y = 1$), giving infinitely many solutions for exactly one value of $k$.
+@@ mistakes | Common mistakes
+- Forgetting to separate $k = 1$ (inconsistent) from $k = -1$ (dependent equations).
+@@ takeaways | GATE takeaway
+$\det = 0$: check consistency to distinguish "no solution" from "infinitely many".
+
+=== 2025 | CS-1 | 1 | CS-1 | 24
+status: verified
+derived: B,D
+@@ concept | Concept: the majority function
+$X(u,v,w) = uv + vw + uw$ is 1 iff at least two inputs are 1. Identities about nested majorities can be verified by checking all input combinations.
+@@ understanding | Understanding the question
+Which identities involving $X$ hold for all Boolean values of $a, b, c, d, e$?
+@@ solution | Step-by-step solution
+1. **(A)** $X(a,b,X(c,d,e)) = X(X(a,b,c),d,e)$: take $a = b = 1$ and $c = d = e = 0$. Left: $X(1,1,X(0,0,0)) = X(1,1,0) = 1$. Right: $X(X(1,1,0),0,0) = X(1,0,0) = 0$. Not equal. **False.**
+2. **(B)** $X(a,b,X(a,b,c)) = X(a,b,c)$: if $a = b = 1$ both sides are 1; if $a = b = 0$ both are 0 (the left: $X(0,0,0) = 0$, the right $X(0,0,c) = 0$); if $a \ne b$ the result is $c$ on both sides. **True.**
+3. **(C)** $X(a,b,X(a,c,d)) = X(a,b,a)\cdot X(c,d,c)$: $X(a,b,a) = a$ and $X(c,d,c) = c$, so the right side is $a c$. For $a = 1, b = 1, c = 0$: left $=X(1,1,\cdot) = 1$ but right $=0$. **False.**
+4. **(D)** $X(a,b,c) = X(a, X(a,b,c), X(a,c,c))$ with $X(a,c,c) = c$: if $a = 0$ both sides reduce to $b\wedge c$; if $a = 1$ both reduce to $b \vee c$. **True** (confirmed by checking all 32 inputs).
+@@ final | Final answer
+**Options B and D.**
+@@ option A | incorrect
+With $a = b = 1$ and $c = d = e = 0$ the left side is 1 and the right side is 0.
+@@ option B | correct
+Checking $a = b$ and $a \ne b$ cases shows both sides always equal $X(a,b,c)$.
+@@ option C | incorrect
+Since $X(a,b,a) = a$ and $X(c,d,c) = c$, the right side is $ac$; for $a = b = 1$, $c = 0$ the left side is 1.
+@@ option D | correct
+Case analysis on $a$ gives $b\wedge c$ for $a = 0$ and $b\vee c$ for $a = 1$ on both sides.
+@@ mistakes | Common mistakes
+- Testing a single input instead of all combinations.
+@@ takeaways | GATE takeaway
+For Boolean identities, verify by cases or by a truth table; one counter-example kills an identity.
+
+=== 2025 | CS-1 | 1 | CS-1 | 25
+status: verified
+derived: B,D
+@@ concept | Concept: sign extension in two's complement
+To widen a two's-complement number, **copy the sign bit** into the new high-order bits; the value stays the same.
+@@ understanding | Understanding the question
+$-6 = 1010$ in 4 bits. Which patterns also represent $-6$?
+@@ solution | Step-by-step solution
+1. Sign bit is 1, so extend with 1's: 8 bits: $1111\,1010$; 16 bits: $1111\,1111\,1111\,1010$.
+2. Check 8 bits: $11111010_2 = 250 - 256 = -6$ ✓.
+3. Options starting with a 1 followed by 0's ($1000\,1010 = 138 - 256 = -118$ and $1000\,0000\,0000\,1010 = 32778 - 65536 = -32758$) are zero-padded after the sign bit, giving very different values.
+@@ final | Final answer
+**Options B and D.**
+@@ option A | incorrect
+$1000\,1010$ equals $-118$, because zeros were inserted after the sign bit instead of copies of the sign.
+@@ option B | correct
+$1111\,1010_2 = 250 - 256 = -6$: the sign bit has been copied into the new high-order bits.
+@@ option C | incorrect
+$1000\,0000\,0000\,1010$ equals $-32758$, not $-6$.
+@@ option D | correct
+$1111\,1111\,1111\,1010 = -6$ in 16-bit two's complement.
+@@ mistakes | Common mistakes
+- Padding with zeros after the sign bit, which keeps the sign but changes the magnitude.
+@@ takeaways | GATE takeaway
+Sign-extend with copies of the sign bit.
+
+=== 2025 | CS-1 | 1 | CS-1 | 26
+status: verified
+derived: A,B
+@@ concept | Concept: binary search trees
+Inorder traversal yields sorted order. The shape depends on insertion order, so the height can range from about $\log_2 n$ to $n - 1$. Search takes time proportional to the height.
+@@ understanding | Understanding the question
+Which statements hold for any BST with $n$ distinct integers?
+@@ solution | Step-by-step solution
+1. **(A)** The longest root-to-node path has at most $n - 1$ edges, and a completely skewed tree achieves it. True.
+2. **(B)** Inorder gives ascending order. True.
+3. **(C)** Worst-case search is $O(\log n)$: false; a skewed BST needs $\Theta(n)$.
+4. **(D)** Every BST is a min-heap: false; for instance root 2 with left child 1 violates the heap order.
+@@ final | Final answer
+**Options A and B.**
+@@ option A | correct
+A completely skewed BST has a path of $n - 1$ edges, which is the maximum possible.
+@@ option B | correct
+Left subtree keys are smaller and right subtree keys larger, so inorder traversal is sorted.
+@@ option C | incorrect
+A BST built from sorted input is a chain and a search takes $\Theta(n)$ time.
+@@ option D | incorrect
+In a BST the left child is smaller than its parent, which violates the min-heap property.
+@@ mistakes | Common mistakes
+- Assuming BSTs are balanced.
+@@ takeaways | GATE takeaway
+BST: inorder sorted; operations cost $O(h)$, with $h$ up to $n-1$.
+
+=== 2025 | CS-1 | 1 | CS-1 | 27
+status: verified
+derived: A,B,C
+@@ concept | Concept: operand selection in a datapath
+A multiplexer in front of each ALU input can choose between a register and an immediate. If both ALU inputs have such a multiplexer, any combination (register/register, register/immediate, immediate/register, immediate/immediate) is possible.
+@@ understanding | Understanding the question
+Partial datapath with registers RA, RB, RZ (32 bits), two operand multiplexers (one before each ALU input, each selecting a register or a 32-bit immediate) and the ALU. Which statements are correct?
+@@ solution | Step-by-step solution
+1. Each mux can pass its register or the immediate; the two muxes work independently.
+2. **(A)** Two registers: both muxes select RA/RB. ✔
+3. **(B)** One register and one immediate: one mux selects a register and the other an immediate. ✔
+4. **(C)** Two immediates: both muxes select the immediate (the operation is possible, though usually pointless). ✔
+5. **(D)** "Can only implement register-immediate": false, since (A) is also possible. ✘
+@@ final | Final answer
+**Options A, B and C.**
+@@ option A | correct
+Both operand muxes can select the registers RA and RB.
+@@ option B | correct
+One mux selects a register and the other the immediate value.
+@@ option C | correct
+Both muxes can select immediate values, so the ALU can combine two immediates.
+@@ option D | incorrect
+The data path also supports register-register operations, so it is not restricted to register-immediate operations.
+@@ mistakes | Common mistakes
+- Assuming that only one operand can come from the immediate field.
+@@ takeaways | GATE takeaway
+Count the multiplexers on the ALU inputs: each gives an independent choice.
+
+=== 2025 | CS-1 | 1 | CS-1 | 28
+status: verified
+derived: D
+@@ concept | Concept: size of DFAs versus NFAs
+Subset construction turns an $n$-state NFA into a DFA with at most $2^n$ states. DFAs and NFAs for the same language may have fewer states than $n$ or $2^n$.
+@@ understanding | Understanding the question
+A regular language $L$ is accepted by an NFA with $n$ states. Which statements are **false**?
+@@ solution | Step-by-step solution
+1. **(A)** $L$ may have an NFA with fewer than $n$ states: true (the given NFA may be non-minimal).
+2. **(B)** $L$ may have a DFA with fewer than $n$ states: true (for example an NFA with redundant states for $a^*$).
+3. **(C)** There is a DFA with at most $2^n$ states: true (subset construction).
+4. **(D)** "Every DFA accepting $L$ has more than $2^n$ states": false (subset construction gives at most $2^n$).
+@@ final | Final answer
+**Option D** (the false statement).
+@@ option A | incorrect
+This is true: an NFA given with extra states can often be reduced.
+@@ option B | incorrect
+This is true: for example, $L = a^*$ has a 1-state DFA but could be given by a bigger NFA.
+@@ option C | incorrect
+This is true by the subset construction, which gives at most $2^n$ DFA states.
+@@ option D | correct
+This is false: the subset construction produces a DFA with at most $2^n$ states, so not every DFA needs more than $2^n$.
+@@ mistakes | Common mistakes
+- Reading the bound $2^n$ as a lower bound; it is an upper bound.
+@@ takeaways | GATE takeaway
+NFA $\to$ DFA: at most $2^n$ states, sometimes exactly $2^n$ is needed.
+
+=== 2025 | CS-1 | 1 | CS-1 | 29
+status: verified
+derived: 21
+@@ concept | Concept: process life cycle and I/O
+Every I/O request moves the running process to the I/O (waiting) queue; when the I/O completes it returns to the **ready queue**. So each I/O operation adds one entry to the ready queue after its completion.
+@@ understanding | Understanding the question
+The program calls `scanf` once and `printf` 20 times (inside the loop). How many times does the process enter the ready queue, not counting its first entry?
+@@ solution | Step-by-step solution
+1. One input operation (`scanf`): the process blocks, then returns to ready: 1.
+2. Twenty output operations (`printf`): 20 blocks and 20 returns to ready.
+3. Total $=1 + 20 = 21$.
+@@ final | Final answer
+**21**
+@@ mistakes | Common mistakes
+- Counting both the blocking and the return events, which doubles the number.
+@@ takeaways | GATE takeaway
+One I/O request = one wait and one return to the ready queue.
+
+=== 2025 | CS-1 | 1 | CS-1 | 30
+status: verified
+derived: 195
+@@ concept | Concept: complementary counting
+Count all strings, subtract the strings with **no** equal adjacent symbols.
+@@ understanding | Understanding the question
+Ternary strings of length 5 containing at least one of "aa", "bb", "cc".
+@@ solution | Step-by-step solution
+1. All strings: $3^5 = 243$.
+2. Strings with no two equal adjacent symbols: 3 choices for the first symbol and 2 (anything except the previous symbol) for each of the other four: $3\cdot 2^4 = 48$.
+3. Required: $243 - 48 = 195$.
+@@ final | Final answer
+**195**
+@@ mistakes | Common mistakes
+- Using inclusion-exclusion on the three patterns directly instead of the complement.
+@@ takeaways | GATE takeaway
+"At least one repetition" $\Leftrightarrow$ total minus "all adjacent symbols different".
+
+=== 2025 | CS-1 | 1 | CS-1 | 31
+status: verified
+derived: -2.0
+@@ concept | Concept: differentiability of a piecewise function
+At the junction $x = 1$ the pieces must have equal values (continuity) and equal derivatives (differentiability).
+@@ understanding | Understanding the question
+$f(x) = ax + b$ for $x < 1$ and $x^3 + x^2 + 1$ for $x \ge 1$. Find $b$ if $f$ is differentiable everywhere.
+@@ solution | Step-by-step solution
+1. Continuity: $a + b = 1 + 1 + 1 = 3$.
+2. Derivatives at 1: left $=a$, right $=3x^2 + 2x$ at $x = 1$ $=5$, so $a = 5$.
+3. $b = 3 - 5 = -2$.
+@@ final | Final answer
+**-2.0**
+@@ mistakes | Common mistakes
+- Using only continuity (one equation for two unknowns).
+@@ takeaways | GATE takeaway
+Smooth join: match the value and the first derivative.
+
+=== 2025 | CS-1 | 1 | CS-1 | 32
+status: verified
+derived: 0.5
+@@ concept | Concept: Bayes' theorem
+$P(\text{fake}\mid HH) = \dfrac{P(HH\mid \text{fake})P(\text{fake})}{P(HH)}$ with $P(HH) = \sum P(HH\mid \text{coin})P(\text{coin})$.
+@@ understanding | Understanding the question
+5 coins: 4 regular ($P(H) = 0.5$) and 1 fake ($P(H) = 1$). A random coin is tossed twice and shows two heads. Probability that it is the fake coin?
+@@ solution | Step-by-step solution
+1. $P(\text{fake}) = \tfrac15$, $P(HH\mid\text{fake}) = 1$.
+2. $P(\text{regular}) = \tfrac45$, $P(HH\mid\text{regular}) = \tfrac14$.
+3. $P(HH) = \tfrac15\cdot 1 + \tfrac45\cdot\tfrac14 = 0.2 + 0.2 = 0.4$.
+4. $P(\text{fake}\mid HH) = 0.2/0.4 = 0.50$.
+@@ final | Final answer
+**0.50**
+@@ mistakes | Common mistakes
+- Answering 0.2 (the prior).
+@@ takeaways | GATE takeaway
+Posterior $\propto$ prior $\times$ likelihood.
+
+=== 2025 | CS-1 | 1 | CS-1 | 33
+status: verified
+derived: 435
+@@ concept | Concept: swaps of bubble sort equal inversions
+Each swap of two adjacent elements removes exactly one inversion, and bubble sort stops when there are none. So the number of swaps equals the number of inversions of the input.
+@@ understanding | Understanding the question
+Array of 30 distinct integers in descending order, sorted ascending by bubble sort. Number of swaps?
+@@ solution | Step-by-step solution
+1. In a strictly descending array every pair is an inversion: $\binom{30}{2} = \dfrac{30\cdot 29}{2} = 435$.
+2. Per pass: $29 + 28 + \dots + 1 = 435$ swaps (every comparison swaps).
+@@ final | Final answer
+**435**
+@@ mistakes | Common mistakes
+- Counting comparisons and swaps separately: here they are equal.
+@@ takeaways | GATE takeaway
+Bubble sort swaps = number of inversions; reversed input has $n(n-1)/2$.
+
+=== 2025 | CS-1 | 1 | CS-1 | 34
+status: verified
+derived: 25
+@@ concept | Concept: pass by value with a pointer
+`foo(int *p, int x)` receives a copy of the pointer and a copy of the value. Writing through `*p` modifies the original variable that the pointer refers to.
+@@ understanding | Understanding the question
+`z = &a; foo(z, b);` with `a = 20`, `b = 25`; `foo` does `*p = x;`. What does `printf("%d", a)` print?
+@@ solution | Step-by-step solution
+1. `z` points to `a`; the pointer value is copied into `p`.
+2. `x` is a copy of `b` $=25$.
+3. `*p = x` stores 25 into `a`.
+4. `a` prints as **25**.
+@@ final | Final answer
+**25**
+@@ mistakes | Common mistakes
+- Thinking that `a` stays 20 because arguments are passed by value; the pointee changes.
+@@ takeaways | GATE takeaway
+C passes pointers by value, but writes through them change the caller's data.
+
+=== 2025 | CS-1 | 1 | CS-1 | 35
+status: verified
+derived: 5
+@@ concept | Concept: height of a heap
+A heap is a **complete** binary tree: all levels are full except possibly the last, which is filled from the left. With $n$ nodes its height (maximum edges from root to a leaf) is $\lfloor\log_2 n\rfloor$.
+@@ understanding | Understanding the question
+The min-heap stores 32 keys, so it is a complete binary tree with 32 nodes; we want its height (maximum number of edges from the root to a leaf).
+@@ solution | Step-by-step solution
+1. Levels 0 to 4 hold $1 + 2 + 4 + 8 + 16 = 31$ nodes.
+2. The 32nd node starts level 5 (as the left child of the leftmost level-4 node).
+3. Height $=5$ (also $\lfloor\log_2 32\rfloor = 5$).
+@@ final | Final answer
+**5**
+@@ mistakes | Common mistakes
+- Using the ceiling of $\log_2 n$: for $n = 31$ it gives 5, but the height is 4. Use the floor.
+@@ takeaways | GATE takeaway
+Heap height $=\lfloor\log_2 n\rfloor$.

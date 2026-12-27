@@ -1,0 +1,321 @@
+# GATE 2024, paper CS-2 (session 6) - Computer Science Q51-65.
+
+=== 2024 | CS-2 | 6 | CS-2 | 51
+status: verified
+derived: D
+@@ concept | Concept: parity and the spanning-tree exchange argument
+If $T$ is a spanning tree, $e \in T$ and $f \notin T$ is an edge that reconnects the two components of $T - e$, then $T' = T - e + f$ is again a spanning tree, and $w(T') = w(T) - w(e) + w(f)$. If $w(e)$ and $w(f)$ have different parity, $w(T)$ and $w(T')$ have different parity.
+@@ understanding | Understanding the question
+$G$ is connected with positive integer weights, and **every** spanning tree has even weight. Which statements hold for every such $G$?
+@@ solution | Step-by-step solution
+1. **Claim: all edges of any cycle $C$ have the same parity.** Suppose $C$ has an even edge $e$ and an odd edge $f$. The path $P = C - f$ is acyclic and contains $e$; extend it to a spanning tree $T$ (it contains $e$ and not $f$). Removing $e$ splits $P$ in two parts, and the endpoints of $f$ lie in different parts, so $T' = T - e + f$ is a spanning tree. Its weight differs from $w(T)$ by an odd number, so $T$ and $T'$ cannot both be even: contradiction. Hence (D) is true.
+2. **(A)** "All edges even": false. A path with two edges of weight 1 has one spanning tree (itself) of weight 2.
+3. **(B)** "All even or all odd": false. A path with weights $2, 1, 1$ is its only spanning tree, weight 4 (even), and its edges have mixed parity.
+4. **(C)** "Every cycle has only even edges": false. A triangle with edge weights $1, 1, 1$: every spanning tree has two edges, weight 2 (even), but the cycle has odd edges.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+Counter-example: a path with two edges of weight 1 has total weight 2, but its edges are odd.
+@@ option B | incorrect
+A path with edge weights 2, 1, 1 is its own unique spanning tree with even weight 4, yet its edges are of both parities.
+@@ option C | incorrect
+A triangle with weights 1, 1, 1 has all spanning trees of weight 2 (even) but its cycle consists of odd edges.
+@@ option D | correct
+A cycle with edges of different parities would allow an edge exchange that changes the parity of a spanning tree's weight.
+@@ mistakes | Common mistakes
+- Concluding that all edges must be even from "all spanning trees are even".
+@@ takeaways | GATE takeaway
+Exchange argument: swapping one edge of a spanning tree for a cycle edge changes the weight by the difference of the two edge weights.
+
+=== 2024 | CS-2 | 6 | CS-2 | 52
+status: verified
+derived: B,C
+@@ concept | Concept: invariants of grammar derivations
+Count how many unexpanded $S$ symbols remain. Starting from one $S$: $S \to aS$ leaves the count unchanged, $S \to aSbS$ increases it by one, and $S \to c$ decreases it by one. A finished string has no $S$ left.
+@@ understanding | Understanding the question
+$S \to aS \mid aSbS \mid c$. For $w \in L(G)$, which statements about the counts $n_a, n_b, n_c$ are true?
+@@ solution | Step-by-step solution
+1. Let $x$ = number of uses of $S \to aSbS$, $y$ = uses of $S \to aS$, and $z$ = uses of $S \to c$.
+2. $b$ appears only in $aSbS$: $n_b = x$. $c$ appears only in $S \to c$: $n_c = z$. $n_a = x + y$.
+3. $S$-balance: $1 + x = z$ (start with one $S$, each $aSbS$ adds one, each $c$ removes one), so $n_c = n_b + 1$. **(C) true.**
+4. $n_a = x + y \ge x = n_b = n_c - 1 > n_c - 2$. **(B) true.**
+5. **(A)** $n_a > n_b$ fails for $w = c$ ($0 > 0$ false) and for $w = acbc$ ($1 > 1$ false).
+6. **(D)** $n_c = 2n_b$ fails for $w = c$ ($1 \ne 0$).
+@@ final | Final answer
+**Options B and C.**
+@@ option A | incorrect
+$w = c$ has $n_a = n_b = 0$, so $n_a > n_b$ is false.
+@@ option B | correct
+Since $n_a = x + y \ge x = n_b$ and $n_b = n_c - 1$, we get $n_a \ge n_c - 1 > n_c - 2$.
+@@ option C | correct
+Every $aSbS$ creates one extra $S$ that ends in a $c$, so $n_c = n_b + 1$.
+@@ option D | incorrect
+For $w = c$, $n_c = 1$ while $2n_b = 0$, so the relation fails.
+@@ mistakes | Common mistakes
+- Forgetting the extra $S$ produced by $aSbS$.
+@@ takeaways | GATE takeaway
+Track the number of pending non-terminals to relate terminal counts.
+
+=== 2024 | CS-2 | 6 | CS-2 | 53
+status: verified
+derived: 30.06
+@@ concept | Concept: disk access time for randomly placed sectors
+Each random sector costs $\text{seek} + \text{rotational latency} + \text{transfer}$. With "average rotational latency" it is half a rotation; transfer time of one sector is rotation time divided by the number of sectors per track.
+@@ understanding | Understanding the question
+6000 RPM, average seek 5 ms, 500 sectors per track, 512-byte sectors. A file occupies 3000 sectors placed randomly. Time to read it?
+@@ solution | Step-by-step solution
+1. Rotation time $=60/6000 = 10$ ms; average rotational latency $=5$ ms.
+2. Transfer time per sector $=10/500 = 0.02$ ms.
+3. Per sector: $5 + 5 + 0.02 = 10.02$ ms.
+4. For 3000 sectors: $3000\times 10.02 = 30\,060$ ms $=30.06$ s.
+@@ final | Final answer
+**30.06 s**
+@@ mistakes | Common mistakes
+- Reading the file as one contiguous run (a single seek).
+@@ takeaways | GATE takeaway
+Random sectors: pay seek and rotational latency for **every** sector.
+
+=== 2024 | CS-2 | 6 | CS-2 | 54
+status: verified
+derived: 4
+@@ concept | Concept: TCP Tahoe/Reno behaviour on a timeout
+On a **timeout**: $ssthresh \leftarrow cwnd/2$ and $cwnd \leftarrow 1$ MSS; the sender re-enters **slow start**, doubling $cwnd$ each RTT until $ssthresh$, after which growth is linear.
+@@ understanding | Understanding the question
+$cwnd = 12$ MSS when a timeout occurs; the next two RTTs are lossless. What is $cwnd$ during the third RTT?
+@@ solution | Step-by-step solution
+
+| RTT | $cwnd$ during the RTT | After its ACKs |
+|---|---|---|
+| after timeout | 1 | $ssthresh = 6$ |
+| 1st | 1 | 2 |
+| 2nd | 2 | 4 |
+| 3rd | **4** | 8 (capped at $ssthresh = 6$ if the limit is reached) |
+
+During the third RTT the window is 4 MSS (still below $ssthresh = 6$, so still slow start).
+@@ final | Final answer
+**4**
+@@ mistakes | Common mistakes
+- Setting $cwnd = ssthresh = 6$ after the timeout (that is fast recovery after triple duplicate ACKs, not a timeout).
+@@ takeaways | GATE takeaway
+Timeout: $ssthresh = cwnd/2$, $cwnd = 1$, slow start again.
+
+=== 2024 | CS-2 | 6 | CS-2 | 55
+status: verified
+derived: 500
+@@ concept | Concept: minimum frame size for CSMA/CD
+A sender must still be transmitting when the collision signal returns: $T_t \ge 2T_p$, so $L_{min} = 2T_p\times B$.
+@@ understanding | Understanding the question
+Bandwidth $B = 10^8$ bit/s, segment length 500 m, propagation speed $2\times 10^8$ m/s. Find the minimum frame size.
+@@ solution | Step-by-step solution
+1. $T_p = \dfrac{500}{2\times 10^8} = 2.5\ \mu s$.
+2. $2T_p = 5\ \mu s$.
+3. $L_{min} = 5\times 10^{-6}\times 10^8 = 500$ bits.
+@@ final | Final answer
+**500**
+@@ mistakes | Common mistakes
+- Using $T_p$ instead of the round trip $2T_p$ (250 bits).
+@@ takeaways | GATE takeaway
+CSMA/CD: $L_{min} = 2\,T_p\,B$.
+
+=== 2024 | CS-2 | 6 | CS-2 | 56
+status: verified
+derived: 50
+@@ concept | Concept: counting disjoint pairs of attribute sets
+A "useful" FD $X \to Y$ has non-empty, **disjoint** $X$ and $Y$. Each attribute is in $X$, in $Y$, or in neither.
+@@ understanding | Understanding the question
+Relation with 4 attributes: count the pairs $(X, Y)$ with $X \ne \varnothing$, $Y \ne \varnothing$, $X\cap Y = \varnothing$.
+@@ solution | Step-by-step solution
+1. Assign each of the 4 attributes to one of three places ($X$, $Y$, neither): $3^4 = 81$ disjoint pairs (including empty ones).
+2. Pairs with $X = \varnothing$: each attribute is in $Y$ or neither: $2^4 = 16$. Pairs with $Y = \varnothing$: $16$. Pairs with both empty: $1$.
+3. By inclusion-exclusion: $81 - 16 - 16 + 1 = 50$.
+@@ final | Final answer
+**50**
+@@ mistakes | Common mistakes
+- Subtracting only one of the "empty" families, or forgetting to add back the pair $(\varnothing, \varnothing)$.
+@@ takeaways | GATE takeaway
+Disjoint ordered pairs: $3^n$; excluding the empty sides: $3^n - 2\cdot 2^n + 1$.
+
+=== 2024 | CS-2 | 6 | CS-2 | 57
+status: verified
+derived: 32
+@@ concept | Concept: bit budget of an instruction word
+The word is the sum of its fields: opcode + addressing-mode bits + register fields + scalar field $=32$. $\lceil\log_2(\#\text{registers})\rceil$ bits per register field and $\lceil\log_2(\#\text{modes})\rceil$ for the mode field.
+@@ understanding | Understanding the question
+32-bit instructions with an opcode field, an addressing mode field (8 modes), two register fields (16 registers) and a 16-bit scalar field. How many unique opcodes are possible per addressing mode?
+@@ solution | Step-by-step solution
+1. Addressing-mode field: $\log_2 8 = 3$ bits.
+2. Two register fields: $2\times\log_2 16 = 8$ bits.
+3. Scalar field: 16 bits.
+4. Opcode bits $=32 - (3 + 8 + 16) = 5$.
+5. Unique opcodes $=2^5 = 32$.
+@@ final | Final answer
+**32**
+@@ mistakes | Common mistakes
+- Dividing by the number of addressing modes again: the mode has its own field, so the opcode field gives all $2^5$ opcodes for each mode.
+@@ takeaways | GATE takeaway
+Subtract the other fields from the word length; the remainder is the opcode field.
+
+=== 2024 | CS-2 | 6 | CS-2 | 58
+status: verified
+derived: 3.0
+@@ concept | Concept: speed-up of a pipeline from CPI
+Same clock rate $\Rightarrow$ speed-up $=\text{CPI}_{old}/\text{CPI}_{new}$. The pipeline's CPI is $1 + \sum(\text{fraction}\times\text{stall cycles})$.
+@@ understanding | Understanding the question
+Non-pipelined: 6 cycles per instruction at 2 GHz. Pipelined (5 stages, ideal CPI 1): 20% of instructions have 2 stall cycles (data hazards) and 20% have 3 stall cycles (control hazards).
+@@ solution | Step-by-step solution
+1. Both designs run at 2 GHz, so the clock period is the same and the speed-up is the ratio of cycles per instruction.
+2. $\text{CPI}_{pipe} = 1 + 0.20\times 2 + 0.20\times 3 = 1 + 0.4 + 0.6 = 2.0$.
+3. Speed-up $=6/2.0 = 3.0$ (the ideal 5-stage speed-up of about 5-6 is reduced by the stalls).
+@@ final | Final answer
+**3.0**
+@@ mistakes | Common mistakes
+- Using the number of stages (5) as the speed-up: stalls and the 6-cycle baseline change it.
+@@ takeaways | GATE takeaway
+Speed-up $=\text{CPI}_{\text{non-pipelined}}/\text{CPI}_{\text{pipelined}}$ at equal clock.
+
+=== 2024 | CS-2 | 6 | CS-2 | 59
+status: verified
+derived: 9
+@@ concept | Concept: counting minimum spanning trees
+Take the cheapest edges that cannot form a cycle; the MST is not unique only when tied edges can be exchanged. Count the independent choices.
+@@ understanding | Understanding the question
+Edges: weight 1: $ab, af, cd, de$; weight 2: $ag, bg, fg, cg, dg, eg$; weight 3: $bc, fe$. Seven vertices, so a spanning tree has 6 edges.
+@@ solution | Step-by-step solution
+1. The four weight-1 edges form no cycle (they make the paths $b-a-f$ and $c-d-e$). They belong to every MST. Components: $\{a,b,f\}$, $\{c,d,e\}$, $\{g\}$.
+2. Two more edges are needed. Weight 2 is the cheapest weight that joins different components: $\{a,b,f\}$-$g$ via $ag, bg$ or $fg$ (3 choices) and $\{c,d,e\}$-$g$ via $cg, dg$ or $eg$ (3 choices).
+3. Choosing one edge from each group joins all three components: $3\times 3 = 9$ trees, each of weight $4\cdot 1 + 2\cdot 2 = 8$.
+4. The weight-3 edges would join $\{a,b,f\}$ with $\{c,d,e\}$ directly, but then $g$ would still need a weight-2 edge, so the tree would cost more.
+5. Brute force over all 6-edge subsets confirms 9 trees of minimum weight 8.
+@@ final | Final answer
+**9**
+@@ mistakes | Common mistakes
+- Counting also the $g$-edges inside a component (such as $ag$ and $bg$ together), which would close a cycle.
+@@ takeaways | GATE takeaway
+After the forced cheapest edges, the number of MSTs is the product of the numbers of tied choices for each merge.
+
+=== 2024 | CS-2 | 6 | CS-2 | 60
+status: review
+derived: 2
+note: The graph (8 vertices, drawn as an octagon with internal chords) is a figure in the original paper; the dataset only describes it as a bipartite 4-regular graph and does not list its edges. The key (2) is followed; whether the chords really join only vertices of opposite colours could not be checked.
+@@ concept | Concept: chromatic number of a bipartite graph
+A graph with at least one edge has chromatic number $\ge 2$. It equals 2 exactly when it is **bipartite**, i.e. when it contains no odd cycle. Test it by colouring the vertices alternately around a cycle and checking every other edge.
+@@ understanding | Understanding the question
+Find the chromatic number of the given 8-vertex graph.
+@@ solution | Step-by-step solution
+1. Colour the vertices of the outer octagon alternately with two colours (red, blue, red, blue, ...).
+2. Check each internal chord: if every chord joins a red vertex to a blue vertex (chords between vertices at odd distance along the octagon), the colouring is proper.
+3. According to the figure description and the key, all chords join opposite colours, so two colours suffice and the graph has an edge: chromatic number 2.
+4. A single chord between two vertices of the same colour (an even distance apart) would create an odd cycle and force three colours; the key says that this does not happen.
+@@ final | Final answer
+**2** (as per the key).
+@@ mistakes | Common mistakes
+- Answering 3 or 4 because the graph is dense (4-regular); density does not force more colours for bipartite graphs.
+@@ takeaways | GATE takeaway
+2-colourable $\Leftrightarrow$ bipartite $\Leftrightarrow$ no odd cycle; test with alternate colouring.
+
+=== 2024 | CS-2 | 6 | CS-2 | 61
+status: verified
+derived: 34
+@@ concept | Concept: encoding an instruction set
+Opcode bits: $\lceil\log_2(\text{number of operations})\rceil$ plus bits that tell the instruction type. Register field: $\lceil\log_2(\#\text{registers})\rceil$. Unused bits fill the rest of the word.
+@@ understanding | Understanding the question
+32-bit instructions; 150 instructions split equally into R-type and I-type (75 each); 1 opcode bit distinguishes the types; 50 registers; all register fields have equal size. R-type: OPCODE | UNUSED | DST | SRC1 | SRC2. I-type: OPCODE | DST | SRC | immediate. $X$ = unused bits, $Y$ = opcode bits, $Z$ = immediate bits. Find $X + 2Y + Z$.
+@@ solution | Step-by-step solution
+1. Operations per type $=75$: $\lceil\log_2 75\rceil = 7$ bits; plus 1 type bit: $Y = 8$.
+2. Registers: $\lceil\log_2 50\rceil = 6$ bits per register field.
+3. R-type: $32 = Y + X + 3\times 6 \Rightarrow X = 32 - 8 - 18 = 6$.
+4. I-type: $32 = Y + 2\times 6 + Z \Rightarrow Z = 32 - 8 - 12 = 12$.
+5. $X + 2Y + Z = 6 + 16 + 12 = 34$.
+@@ final | Final answer
+**34**
+@@ mistakes | Common mistakes
+- Using $\lceil\log_2 150\rceil = 8$ directly and forgetting that the type bit is part of the 8 bits only by coincidence; here $7 + 1 = 8$ anyway.
+@@ takeaways | GATE takeaway
+Compute each field's width from counts, then get the leftover field from the 32-bit total.
+
+=== 2024 | CS-2 | 6 | CS-2 | 62
+status: verified
+derived: 15
+@@ concept | Concept: reading a regular expression and counting strings by length
+$b^*ab^*(ab^*ab^*)^*$: one $a$ placed among $b$'s, followed by any number of pairs of $a$'s (each with $b$'s around): the number of $a$'s is $1 + 2k$, i.e. **odd**; any odd number of $a$'s can occur with any number of $b$'s.
+@@ understanding | Understanding the question
+$L_1 = b^*ab^*(ab^*ab^*)^*$ and $L_2 = \{w \in \{a,b\}^* \mid |w| \le 4\}$. How many strings are in both?
+@@ solution | Step-by-step solution
+1. $L_1$ = all strings with an odd number of $a$'s.
+2. Count strings of length $n$ with an odd number of $a$'s: $\sum_{k\text{ odd}}\binom nk = 2^{n-1}$ for $n \ge 1$.
+
+| Length | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| Count | 0 | 1 | 2 | 4 | 8 |
+
+3. Total $=1 + 2 + 4 + 8 = 15$.
+@@ final | Final answer
+**15**
+@@ mistakes | Common mistakes
+- Counting the empty string (it has zero $a$'s, an even number).
+@@ takeaways | GATE takeaway
+Strings of length $n$ with a given parity of one letter: $2^{n-1}$.
+
+=== 2024 | CS-2 | 6 | CS-2 | 63
+status: verified
+derived: 4
+@@ concept | Concept: self-inverse elements of a direct product
+In $G_1\times G_2\times G_3$ an element is its own inverse iff each component is: $a = -a$ in $\mathbb Z_n$, i.e. $2a \equiv 0 \pmod n$.
+@@ understanding | Understanding the question
+How many elements of $\mathbb Z_2\times\mathbb Z_3\times\mathbb Z_4$ satisfy $g = g^{-1}$?
+@@ solution | Step-by-step solution
+1. $\mathbb Z_2$: $2x \equiv 0 \pmod 2$ for $x \in \{0, 1\}$: **2** solutions.
+2. $\mathbb Z_3$: $2y \equiv 0 \pmod 3 \Rightarrow y = 0$: **1** solution.
+3. $\mathbb Z_4$: $2z \equiv 0 \pmod 4 \Rightarrow z \in \{0, 2\}$: **2** solutions.
+4. Total $=2\times 1\times 2 = 4$.
+@@ final | Final answer
+**4**
+@@ mistakes | Common mistakes
+- Counting all $24$ elements or only the identity.
+@@ takeaways | GATE takeaway
+Number of self-inverse elements in $\mathbb Z_n$: 1 if $n$ is odd, 2 if $n$ is even; multiply over the factors.
+
+=== 2024 | CS-2 | 6 | CS-2 | 64
+status: verified
+derived: 1028
+@@ concept | Concept: size of a two-level page table
+With 4 KB pages and 4-byte entries, a page holds $1024$ entries. The outer directory is always allocated (1 page); an inner table page is allocated only if it holds a valid entry for at least one of the process's pages.
+@@ understanding | Understanding the question
+32-bit addresses, 4 KB pages, 4-byte PTEs, two-level table. A process touches 2000 distinct pages. Let $X$ be the minimum and $Y$ the maximum total number of page-table pages (both levels). Find $X + Y$.
+@@ solution | Step-by-step solution
+1. Each inner page maps 1024 virtual pages; the directory has 1024 entries.
+2. **Minimum:** pack the 2000 pages into consecutive virtual pages: $\lceil 2000/1024\rceil = 2$ inner pages. $X = 1 + 2 = 3$.
+3. **Maximum:** spread the pages so that each lies in a different inner page: at most one inner page per directory entry, i.e. $\min(2000, 1024) = 1024$ inner pages. $Y = 1 + 1024 = 1025$.
+4. $X + Y = 3 + 1025 = 1028$.
+@@ final | Final answer
+**1028**
+@@ mistakes | Common mistakes
+- Counting 2000 inner pages in the maximum case: the directory has only 1024 entries.
+@@ takeaways | GATE takeaway
+Inner pages needed range from $\lceil n/\text{entries per page}\rceil$ to $\min(n, \text{directory size})$.
+
+=== 2024 | CS-2 | 6 | CS-2 | 65
+status: verified
+derived: 9
+@@ concept | Concept: closure and goto for SLR/LR(0) items
+$\text{GOTO}(I, X)$ moves the dot over $X$ in every item of $I$ that has the dot before $X$, then takes the closure (adding $B \to \bullet\gamma$ for each non-terminal $B$ after a dot).
+@@ understanding | Understanding the question
+Grammar: $S' \to S$; $S \to SS \mid Aa \mid bAc \mid Bc \mid bBa$; $A \to d\#$; $B \to d@$. Count the items in $\text{GOTO}(I_0, S)$, with $I_0 = \text{CLOSURE}(\{S' \to \bullet S\})$.
+@@ solution | Step-by-step solution
+1. $I_0$ contains $S' \to \bullet S$ and, by closure, all $S$-productions with the dot at the start (including $S \to \bullet SS$) and then $A \to \bullet d\#$, $B \to \bullet d@$.
+2. Items with the dot before $S$: $S' \to \bullet S$ and $S \to \bullet SS$. Moving the dot over $S$ gives the kernel $\{S' \to S\bullet,\ S \to S\bullet S\}$.
+3. Closure of $S \to S\bullet S$ (dot before $S$) adds the five items $S \to \bullet SS$, $S \to \bullet Aa$, $S \to \bullet bAc$, $S \to \bullet Bc$, $S \to \bullet bBa$.
+4. The items $S \to \bullet Aa$ and $S \to \bullet Bc$ have the dot before $A$ and $B$: add $A \to \bullet d\#$ and $B \to \bullet d@$.
+5. Total: $2 + 5 + 2 = 9$ items.
+
+| Group | Items | Count |
+|---|---|---|
+| kernel | $S' \to S\bullet$, $S \to S\bullet S$ | 2 |
+| $S$ closure | $S \to \bullet SS$, $\bullet Aa$, $\bullet bAc$, $\bullet Bc$, $\bullet bBa$ | 5 |
+| $A$, $B$ closure | $A \to \bullet d\#$, $B \to \bullet d@$ | 2 |
+@@ final | Final answer
+**9**
+@@ mistakes | Common mistakes
+- Forgetting that closure keeps adding items when a dot sits before $A$ or $B$ (the last two).
+@@ takeaways | GATE takeaway
+GOTO = move the dot, then close; count kernel items plus all closure items.

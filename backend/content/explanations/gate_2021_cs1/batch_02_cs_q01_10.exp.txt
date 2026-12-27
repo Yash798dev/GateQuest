@@ -1,0 +1,302 @@
+# GATE 2021, paper CS-1 (session 5) - Computer Science Q1-10.
+
+=== 2021 | CS-1 | 5 | CS-1 | 1
+status: verified
+derived: C
+@@ concept | Concept: closure of context-free languages under regular operations
+Context-free languages (CFLs) are closed under union, concatenation and Kleene star, and the **intersection of a CFL with a regular language is a CFL**. They are **not** closed under complement or general intersection. Set difference hides a complement: $L_1 - L_2 = L_1 \cap \overline{L_2}$.
+@@ understanding | Understanding the question
+$L_1$ is regular and $L_2$ is context-free. Which of the four languages is **not necessarily** context-free?
+@@ solution | Step-by-step solution
+1. $L_1 \cap L_2$: regular $\cap$ CFL is a CFL (run the PDA of $L_2$ and the DFA of $L_1$ in parallel). Always CFL.
+2. $L_1 \cdot L_2$: regular languages are CFLs and CFLs are closed under concatenation. Always CFL.
+3. $L_1 \cup L_2$: CFLs are closed under union. Always CFL.
+4. $L_1 - L_2 = L_1 \cap \overline{L_2}$: the complement $\overline{L_2}$ need not be context-free, so the intersection need not be either. **Counter-example:** take $L_1 = a^*b^*c^*$ (regular) and $L_2 = \{a^ib^jc^k \mid i \ne j \text{ or } j \ne k\}$, which is context-free (a PDA can guess which of the two inequalities to verify). Then
+   $$L_1 - L_2 = \{a^nb^nc^n \mid n \ge 0\},$$
+   which is **not** context-free (pumping lemma for CFLs).
+5. A simpler way to see it: with $L_1 = \Sigma^*$ we get $L_1 - L_2 = \overline{L_2}$, and CFLs are not closed under complement.
+@@ final | Final answer
+**Option C - $L_1 - L_2$.**
+@@ option A | incorrect
+Intersection of a regular language with a CFL is always context-free (product of a DFA and a PDA), so it is always a CFL.
+@@ option B | incorrect
+Concatenation of a regular language (which is a CFL) with a CFL is a CFL, since CFLs are closed under concatenation.
+@@ option C | correct
+$L_1 - L_2 = L_1 \cap \overline{L_2}$ needs the complement of a CFL, and CFLs are not closed under complement. The example above gives $\{a^nb^nc^n\}$, which is not a CFL.
+@@ option D | incorrect
+Union of two CFLs is a CFL (add a new start symbol with $S \to S_1 \mid S_2$), and a regular language is a CFL.
+@@ mistakes | Common mistakes
+- Forgetting that difference contains a complement, and assuming that "regular $\cap$ CFL" makes every combination safe.
+@@ takeaways | GATE takeaway
+$L_{regular} - L_{CFL}$ can leave the class of CFLs, but $L_{CFL} - L_{regular}$ stays a CFL (because $\overline{L_{regular}}$ is regular).
+
+=== 2021 | CS-1 | 5 | CS-1 | 2
+status: verified
+derived: C
+@@ concept | Concept: minimum and maximum of $n$ numbers by comparisons
+Comparing the elements in **pairs** first, then comparing the winners of the pairs with each other (for the maximum) and the losers (for the minimum), finds both the minimum and the maximum with
+$$\left\lceil \frac{3n}{2}\right\rceil - 2$$
+comparisons. This number is also the lower bound, so it is the exact worst-case cost.
+@@ understanding | Understanding the question
+$t$ is the lowest upper bound on the number of comparisons needed to find both the minimum and the maximum of $n$ elements. Choose the correct range for $t$.
+@@ solution | Step-by-step solution
+1. Pair up the elements: $\lfloor n/2 \rfloor$ comparisons.
+2. Among the $\lceil n/2 \rceil$ "winners", find the maximum: about $n/2 - 1$ comparisons. Among the "losers", find the minimum: about $n/2 - 1$ comparisons.
+3. Total $\approx \dfrac n2 + \dfrac n2 - 1 + \dfrac n2 - 1 = \dfrac{3n}{2} - 2$.
+4. Compare with the options (for $n$ large enough, $n \ge 5$):
+   - $t = \lceil 3n/2\rceil - 2$ is **more than $n$** (it exceeds $n$ once $n > 4$) and **at most $3\lceil n/2 \rceil$**. This is option C.
+   - $t > 2n - 2$ (A) is false: $2n-2$ is the cost of the naive method, which is larger.
+   - $t > 3\lceil n/2\rceil$ (B) is false: $t$ is below $3\lceil n/2 \rceil$.
+   - $t \le n$ (D) is false: finding both needs about $1.5n$ comparisons.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+$2n-2$ comparisons (find the maximum, then the minimum separately) is only an upper bound for the naive method. The best method needs $\lceil 3n/2\rceil - 2 < 2n - 2$.
+@@ option B | incorrect
+It says $t > 3\lceil n/2\rceil$, but $t = \lceil 3n/2 \rceil - 2$ is below $3\lceil n/2 \rceil$.
+@@ option C | correct
+$n < \lceil 3n/2 \rceil - 2 \le 3\lceil n/2\rceil$ for all sufficiently large $n$, which is exactly the range of the tight bound.
+@@ option D | incorrect
+Even the maximum alone needs $n - 1$ comparisons, and the pair method needs about $1.5n$ for both, so $t \le n$ cannot hold.
+@@ mistakes | Common mistakes
+- Using the naive bound $2n-2$ as "the" answer, forgetting the pairing trick.
+@@ takeaways | GATE takeaway
+Simultaneous min and max: $\lceil 3n/2 \rceil - 2$ comparisons, which is optimal.
+
+=== 2021 | CS-1 | 5 | CS-1 | 3
+status: verified
+derived: D
+@@ concept | Concept: comparing growth rates by taking logarithms
+When functions have the form $a^{g(n)}$ or $n^{g(n)}$, take $\log$ of both: if $\log f_1 = o(\log f_2)$ then $f_1 = o(f_2)$. Comparing exponents is much easier than comparing the functions themselves.
+@@ understanding | Understanding the question
+$f_1 = 10^n$, $f_2 = n^{\log n}$, $f_3 = n^{\sqrt n}$. Order them by increasing asymptotic growth.
+@@ solution | Step-by-step solution
+1. Take logarithms (base 2, constants do not change the order):
+   - $\log f_1 = n \log 10 = \Theta(n)$,
+   - $\log f_2 = \log n \cdot \log n = (\log n)^2$,
+   - $\log f_3 = \sqrt{n}\,\log n$.
+2. Compare the three: $(\log n)^2 \ll \sqrt n \log n \ll n$ for large $n$ ($\log n \ll \sqrt n \ll n/\log n$).
+
+| Function | $\log f$ | Growth |
+|---|---|---|
+| $f_2$ | $(\log n)^2$ | slowest |
+| $f_3$ | $\sqrt n \log n$ | middle |
+| $f_1$ | $n \log 10$ | fastest |
+
+3. So the increasing order is $f_2, f_3, f_1$.
+@@ final | Final answer
+**Option D - $f_2, f_3, f_1$.**
+@@ option A | incorrect
+$f_3, f_2, f_1$ puts $n^{\sqrt n}$ before $n^{\log n}$. But $\sqrt n \gg \log n$, so $f_3$ grows faster than $f_2$.
+@@ option B | incorrect
+$f_2, f_1, f_3$ claims $10^n$ is smaller than $n^{\sqrt n}$. Their logs are $\Theta(n)$ and $\sqrt n \log n$, and $n \gg \sqrt n \log n$, so $10^n$ is the largest.
+@@ option C | incorrect
+$f_1, f_2, f_3$ starts with the exponential $10^n$, which eventually outgrows both others.
+@@ option D | correct
+$(\log n)^2 < \sqrt n \log n < n\log 10$ asymptotically, so $f_2 < f_3 < f_1$.
+@@ mistakes | Common mistakes
+- Thinking that $n^{\text{anything}}$ is always smaller than an exponential; it is true here, but only because the exponent $\sqrt n$ grows slower than $n/\log n$.
+@@ takeaways | GATE takeaway
+Compare $\log f$: $(\log n)^2 \ll \sqrt n \log n \ll n$.
+
+=== 2021 | CS-1 | 5 | CS-1 | 4
+status: verified
+derived: C
+@@ concept | Concept: activation tree
+Each procedure call creates a node in the **activation tree**; the callees of a procedure are its children, ordered left to right by call time. The tree is built while the program runs: a node is created at the call and finished at the return.
+@@ understanding | Understanding the question
+S1: the sequence of calls is a preorder traversal of the activation tree. S2: the sequence of returns is a postorder traversal.
+@@ solution | Step-by-step solution
+1. **Calls.** A procedure is called *before* any of its callees (children), and its first child is called before its second, and so on: parent, then children left to right, each with its subtree. This is exactly **preorder**. S1 true.
+2. **Returns.** A procedure returns only *after* all its callees have returned: children (with their subtrees) first, then the parent. This is **postorder**. S2 true.
+
+Example: `main` calls `f` then `g`; `f` calls `h`.
+- Calls: main, f, h, g (preorder).
+- Returns: h, f, g, main (postorder).
+@@ final | Final answer
+**Option C - both S1 and S2 are true.**
+@@ option A | incorrect
+S2 is true as well: returns happen after all callees finish, which is postorder.
+@@ option B | incorrect
+S1 is true: calls are made parent first, so the call order is preorder.
+@@ option C | correct
+Calls follow preorder and returns follow postorder.
+@@ option D | incorrect
+Both statements are true, so "both false" is wrong.
+@@ mistakes | Common mistakes
+- Mixing up the order of calls and returns with in-order traversal.
+@@ takeaways | GATE takeaway
+Call order = preorder of the activation tree; return order = postorder. The control stack holds the path from the root to the current node.
+
+=== 2021 | CS-1 | 5 | CS-1 | 5
+status: verified
+derived: C
+@@ concept | Concept: SLR(1) grammars and the cost of general parsing
+- A grammar is **SLR(1)** if the SLR parsing table has no conflicts. An ambiguous grammar always produces a conflict in any LR table, so every SLR(1) grammar is unambiguous.
+- The converse is false: many unambiguous grammars are not SLR(1) (or even LR(1) in general; some are not deterministic at all).
+- Any context-free grammar can be parsed by the **CYK** algorithm (after conversion to Chomsky normal form) or by **Earley's** algorithm in $O(n^3)$ time.
+@@ understanding | Understanding the question
+S1: every SLR(1) grammar is unambiguous, but some unambiguous grammars are not SLR(1). S2: every CFG has a parser taking at most $O(n^3)$ time.
+@@ solution | Step-by-step solution
+1. **S1.** SLR(1) $\subset$ LR(1) $\subset$ unambiguous grammars. First half true (no conflicts $\Rightarrow$ unambiguous). Second half: for example $S \to L = R \mid R,\ L \to *R \mid id,\ R \to L$ is unambiguous but has a shift-reduce conflict in the SLR table. So S1 is true.
+2. **S2.** CYK fills a table of $O(n^2)$ cells, each needing $O(n)$ work (and a constant factor for the grammar size): $O(n^3)$. Earley's algorithm is also $O(n^3)$ in general. So a cubic-time parser exists for every CFG. S2 true.
+@@ final | Final answer
+**Option C - both true.**
+@@ option A | incorrect
+S2 is true because CYK and Earley's parsers handle every CFG in $O(n^3)$.
+@@ option B | incorrect
+S1 is true: SLR(1) cannot have a conflict-free table for an ambiguous grammar, and there are unambiguous grammars (such as the pointer-assignment grammar) that are not SLR(1).
+@@ option C | correct
+Both statements are standard results: SLR(1) grammars are unambiguous (but not conversely), and CYK/Earley parse any CFG in cubic time.
+@@ option D | incorrect
+Both statements are true, so "both false" is wrong.
+@@ mistakes | Common mistakes
+- Believing that "unambiguous" implies "LR parsable" (it does not).
+@@ takeaways | GATE takeaway
+$\text{LR}(0) \subset \text{SLR}(1) \subset \text{LALR}(1) \subset \text{LR}(1) \subset \text{unambiguous}$; general CFG parsing costs $O(n^3)$.
+
+=== 2021 | CS-1 | 5 | CS-1 | 6
+status: verified
+derived: A
+@@ concept | Concept: base conversion
+A numeral $d_k\dots d_1d_0$ in base $b$ has value $\sum d_i b^i$. To write a value in base 16, divide by 16 repeatedly and read the remainders from last to first.
+@@ understanding | Understanding the question
+$(210)_3$ is given. Find its hexadecimal representation.
+@@ solution | Step-by-step solution
+1. Base 3 to decimal: $2\cdot 3^2 + 1 \cdot 3^1 + 0 \cdot 3^0 = 18 + 3 + 0 = 21$.
+2. Decimal to hexadecimal: $21 = 1 \times 16 + 5$, so $21 = (15)_{16}$.
+3. Check: $1 \cdot 16 + 5 = 21$ ✓.
+@@ final | Final answer
+**Option A - 15.**
+@@ option A | correct
+$(210)_3 = 2\cdot 9 + 1\cdot 3 = 21_{10}$, and $21 = 1\cdot 16 + 5$, so the hexadecimal form is $(15)_{16}$.
+@@ option B | incorrect
+$(21)_{16} = 2\cdot16 + 1 = 33$. This comes from reading the decimal value 21 as if it were already hexadecimal.
+@@ option C | incorrect
+$(D2)_{16} = 13 \cdot 16 + 2 = 210$, which is the digit string "210" read as a decimal number, not the value of $(210)_3$.
+@@ option D | incorrect
+$(528)_{16} = 1320$, far larger than 21; it does not correspond to $(210)_3$.
+@@ mistakes | Common mistakes
+- Using powers of 2 or 10 instead of powers of 3 in the first step.
+@@ takeaways | GATE takeaway
+Convert to decimal first, then to the target base.
+
+=== 2021 | CS-1 | 5 | CS-1 | 7
+status: verified
+derived: B
+@@ concept | Concept: tautologies by simplification
+A formula is a **tautology** if it is true under every assignment. Simplify with absorption and distribution; to show a formula is not a tautology, give one falsifying assignment.
+@@ understanding | Understanding the question
+$S_1: (\neg p \wedge (p \vee q)) \to q$ and $S_2: q \to (\neg p \wedge (p \vee q))$. Decide which one is a tautology.
+@@ solution | Step-by-step solution
+1. Simplify the common part: $\neg p \wedge (p \vee q) \equiv (\neg p \wedge p) \vee (\neg p \wedge q) \equiv \text{False} \vee (\neg p \wedge q) \equiv \neg p \wedge q$.
+2. $S_1 \equiv (\neg p \wedge q) \to q$. A conjunction implies each of its conjuncts, so this is always true: **tautology**.
+3. $S_2 \equiv q \to (\neg p \wedge q)$. Try $p = T, q = T$: antecedent $q = T$, consequent $\neg p \wedge q = F \wedge T = F$, so $S_2 = F$: **not a tautology**.
+
+| $p$ | $q$ | $\neg p \wedge (p\vee q)$ | $S_1$ | $S_2$ |
+|---|---|---|---|---|
+| T | T | F | T | **F** |
+| T | F | F | T | T |
+| F | T | T | T | T |
+| F | F | F | T | T |
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+$S_2$ is falsified by $p = q = T$, so both cannot be tautologies.
+@@ option B | correct
+$S_1$ is true in all four rows (tautology); $S_2$ is false when $p = q = T$.
+@@ option C | incorrect
+$S_1$ is true in every row, so it cannot be "not a tautology".
+@@ option D | incorrect
+$S_1$ is true in all four rows of the truth table, so it is a tautology; "neither is a tautology" is therefore wrong.
+@@ mistakes | Common mistakes
+- Assuming that if $A \to B$ is a tautology then so is $B \to A$.
+@@ takeaways | GATE takeaway
+$(A \wedge B) \to B$ is always a tautology; its converse generally is not.
+
+=== 2021 | CS-1 | 5 | CS-1 | 8
+status: verified
+derived: C
+@@ concept | Concept: ARP (Address Resolution Protocol)
+ARP maps an IP address to a MAC address on a local network.
+- **ARP request:** "Who has IP X?" is sent to the **broadcast** MAC address `FF:FF:FF:FF:FF:FF`, so every host on the LAN receives it.
+- **ARP reply:** the owner of X answers with its own MAC address directly to the requester's MAC (**unicast**).
+@@ understanding | Understanding the question
+S1: destination MAC of an ARP reply is a broadcast address. S2: destination MAC of an ARP request is a broadcast address.
+@@ solution | Step-by-step solution
+1. The requester does not yet know the target's MAC, so the request must be broadcast: S2 true.
+2. The reply is sent to the requester, whose MAC the target learned from the request, so it is unicast: S1 false.
+@@ final | Final answer
+**Option C - S1 is false and S2 is true.**
+@@ option A | incorrect
+S1 is false: the reply goes to one host, not to everybody.
+@@ option B | incorrect
+It has the two statements swapped: the request is broadcast, the reply is not.
+@@ option C | correct
+The request must be broadcast (target MAC unknown) while the reply is unicast to the requester, so S2 is true and S1 is false.
+@@ option D | incorrect
+S2 is true: a request has to be broadcast because the destination MAC is unknown.
+@@ mistakes | Common mistakes
+- Confusing ARP with the gratuitous ARP or RARP variants. For plain ARP the reply is unicast.
+@@ takeaways | GATE takeaway
+ARP request: broadcast. ARP reply: unicast.
+
+=== 2021 | CS-1 | 5 | CS-1 | 9
+status: verified
+derived: C
+@@ concept | Concept: comparison counts of sorting algorithms on an already sorted input
+| Algorithm | Comparisons on sorted input of size $n$ |
+|---|---|
+| Insertion sort | $n - 1$ (each element is compared once and stays in place) |
+| Selection sort | $n(n-1)/2$ always |
+| Merge sort | about $\frac n2 \log_2 n$ (best case) |
+| Quicksort, last element as pivot | $n(n-1)/2$ (worst case on sorted input) |
+@@ understanding | Understanding the question
+The array $23, 32, 45, 69, 72, 73, 89, 97$ (already sorted, $n = 8$). Which algorithm uses the fewest element comparisons?
+@@ solution | Step-by-step solution
+1. **Insertion sort:** each new element is compared with the one before it and found already in position: $n - 1 = 7$ comparisons.
+2. **Selection sort:** it scans the unsorted part each time: $7 + 6 + \dots + 1 = 28$.
+3. **Merge sort:** merging two sorted halves where every element of the left half is smaller than the right needs (left size) comparisons. Counting: 4 merges of size $1+1$ (4 comparisons), 2 merges of $2 + 2$ (4), 1 merge of $4 + 4$ (4): total $12$.
+4. **Quicksort (last element as pivot):** on a sorted array the pivot is always the maximum, so each partition compares all other elements and splits $(n-1, 0)$: $7 + 6 + \dots + 1 = 28$.
+5. Fewest: insertion sort with $7$.
+@@ final | Final answer
+**Option C - insertion sort.**
+@@ option A | incorrect
+Selection sort always makes $28$ comparisons for $n = 8$, regardless of the input order.
+@@ option B | incorrect
+Merge sort needs $12$ comparisons on this input, more than the $7$ of insertion sort.
+@@ option C | correct
+Insertion sort needs only $n - 1 = 7$ comparisons on a sorted array.
+@@ option D | incorrect
+With the last element as pivot, a sorted array is the worst case: $28$ comparisons.
+@@ mistakes | Common mistakes
+- Assuming merge sort is always the cheapest because its worst case is the best; on a sorted input, insertion sort wins.
+@@ takeaways | GATE takeaway
+Sorted input: insertion sort is linear; quicksort with an end pivot is quadratic.
+
+=== 2021 | CS-1 | 5 | CS-1 | 10
+status: verified
+derived: D
+@@ concept | Concept: structure of a binary search tree
+In a BST every key in the left subtree is smaller than the root and every key in the right subtree is larger. So the **maximum** is the rightmost node, and any node that has a larger key somewhere in the tree is not the maximum.
+@@ understanding | Understanding the question
+The tree has $n$ distinct elements (so $n \ge 2$ for the question to make sense). We want *any* element smaller than the maximum: what is the cheapest way to find one?
+@@ solution | Step-by-step solution
+1. Look only at the root.
+2. **If the root has a right child**, the right subtree contains a larger key, so the root is smaller than the maximum. Return the root.
+3. **If the root has no right child**, the root is the maximum (everything else is in the left subtree, hence smaller). Because $n \ge 2$ the left subtree is non-empty; return the root's left child, which is smaller than the root = maximum.
+4. Both cases take a constant number of steps: $\Theta(1)$.
+@@ final | Final answer
+**Option D - $\Theta(1)$.**
+@@ option A | incorrect
+$\Theta(n\log n)$ would be the cost of sorting; nothing like that is needed to find one element that is not the maximum.
+@@ option B | incorrect
+Scanning all $n$ nodes is unnecessary; the root (or its left child) already answers the question.
+@@ option C | incorrect
+Walking down a path of length $\log n$ is what finding the maximum itself would need (in a balanced tree); we need only some element below the maximum, and looking at the root is enough.
+@@ option D | correct
+Inspecting the root and at most its left child gives an element smaller than the maximum in constant time.
+@@ mistakes | Common mistakes
+- Assuming that we must first find the maximum and then pick another element.
+@@ takeaways | GATE takeaway
+Read the question carefully: "any element smaller than the maximum" is much weaker than "find the maximum".

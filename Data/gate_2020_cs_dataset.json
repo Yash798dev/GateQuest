@@ -659,7 +659,7 @@
     "correct_answer": [
       "C"
     ],
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "Memory Management - Contiguous Allocation Strategies",
     "explanation": "Best fit selects the smallest existing hole large enough for the process, so the leftover hole (hole_size - process_size) is the minimum possible among all feasible holes. Therefore, it can never be larger than the leftover hole produced by first fit (it is less than or equal).",
     "why_others_are_wrong": {
@@ -691,7 +691,7 @@
     "correct_answer": [
       "C"
     ],
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "Process Management - Process State Transitions",
     "explanation": "In a preemptive system: Running -> Ready occurs on preemption or time-quantum expiry (I is true); Ready -> Running occurs when dispatched by the scheduler (II is true); Blocked -> Ready occurs when the awaited I/O or event completes (IV is true). A blocked process cannot transition directly to Running without first entering the Ready state (III is false).",
     "why_others_are_wrong": {
@@ -846,7 +846,7 @@
     "correct_answer": null,
     "accepted_min": 0.125,
     "accepted_max": 0.125,
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Set Theory and Relations - Reflexive Relations",
     "explanation": "For a set of size n = 3, there are 2^(n^2) = 2^9 = 512 binary relations. A reflexive relation must contain (1,1), (2,2), and (3,3), leaving 9 - 3 = 6 pairs free, so there are 2^6 = 64 reflexive relations. Probability = 64 / 512 = 1/8 = 0.125.",
     "difficulty": "Easy",
@@ -868,7 +868,7 @@
     "correct_answer": null,
     "accepted_min": 7,
     "accepted_max": 7,
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Group Theory - Lagrange's Theorem",
     "explanation": "By Lagrange's theorem, the order of any subgroup divides |G| = 35. The positive divisors of 35 are 1, 5, 7, and 35. Thus the largest proper subgroup order is at most 7, and by Cauchy's theorem (since 7 is prime and divides 35), a subgroup of order 7 always exists.",
     "difficulty": "Easy",
@@ -978,7 +978,7 @@
     "correct_answer": null,
     "accepted_min": 13,
     "accepted_max": 13,
-    "subject": "Programming and Data Structures",
+    "subject": "Algorithms",
     "topic": "Hashing - Double Hashing",
     "explanation": "For k = 90: h1(90) = 90 mod 23 = 21, and h2(90) = 1 + (90 mod 19) = 1 + 14 = 15. For probe i = 1, address = (h1(k) + 1 * h2(k)) mod 23 = (21 + 15) mod 23 = 36 mod 23 = 13.",
     "difficulty": "Easy",
@@ -1145,7 +1145,7 @@
     "correct_answer": [
       "B"
     ],
-    "subject": "Computer Organization and Architecture",
+    "subject": "Digital Logic",
     "topic": "Floating Point Representation - IEEE 754 Single Precision",
     "explanation": "R1 = 0x42200000 -> sign 0 (+), exponent 0x84 = 132 (unbiased 5), fraction 0.25 -> +1.25 * 2^5 = +40. R2 = 0xC1200000 -> sign 1 (-), exponent 0x82 = 130 (unbiased 3), fraction 0.25 -> -1.25 * 2^3 = -10. Thus R3 = 40 / (-10) = -4 = -1.0 * 2^2. Encoding -4: sign = 1, biased exponent = 2 + 127 = 129 (10000001), fraction = 0, giving 1100 0000 1000 0000 0000 0000 0000 0000 = 0xC0800000.",
     "why_others_are_wrong": {
@@ -1305,7 +1305,7 @@
     "correct_answer": [
       "A"
     ],
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "Process Synchronization - Semaphores and Barrier Synchronization",
     "explanation": "Semaphore 'a' provides mutual exclusion for incrementing 'count'. The first n - 1 processes block at wait(b) because b is initialized to 0. When the n-th process finishes P, count reaches n and it executes signal(b). Each unblocked process executes wait(b) followed immediately by signal(b) (a turnstile), releasing all n processes into Q only after all n have completed P.",
     "why_others_are_wrong": {
@@ -1337,7 +1337,7 @@
     "correct_answer": [
       "B"
     ],
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "Disk Scheduling - SSTF",
     "explanation": "Starting at 100, SSTF picks the closest cylinder at each step: 100 -> R(110, dist 10) -> T(115, dist 5) -> Q(85, dist 30 vs P dist 40) -> S(30, dist 55 vs P dist 70) -> P(155, dist 125). The service order is R, T, Q, S, P. Statement B claims Q is serviced after S and before T, which is false (Q is serviced after T and before S).",
     "why_others_are_wrong": {
@@ -1465,7 +1465,7 @@
     "correct_answer": [
       "C"
     ],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "First-Order Logic - Quantifier Equivalences",
     "explanation": "Rewriting the LHS of C: forall x (p(x) -> W) <=> forall x (NOT p(x) OR W) <=> (forall x NOT p(x)) OR W <=> (NOT exists x p(x)) OR W <=> (exists x p(x)) -> W, which is NOT equivalent to (forall x p(x)) -> W. Counterexample: let W be False, and let p(x) be True for one element and False for another; then LHS is False while RHS (False -> False) is True.",
     "why_others_are_wrong": {
@@ -1556,7 +1556,7 @@
     "correct_answer": null,
     "accepted_min": 12,
     "accepted_max": 12,
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Combinatorics - Derangements with Indistinguishable Objects",
     "explanation": "Original positions are 1:L, 2:I, 3:L, 4:A, 5:C. Neither L can be in positions 1 or 3, so the two L's must occupy 2 of the 3 positions {2, 4, 5}, giving C(3, 2) = 3 choices. In each choice, the remaining 3 positions contain exactly one of {2, 4, 5}, so exactly one of {I, A, C} has a forbidden position. Out of 3! = 6 permutations of {I, A, C}, 2! = 2 violate that restriction, leaving 4 valid arrangements per choice. Total = 3 * 4 = 12.",
     "difficulty": "Medium",
@@ -1732,7 +1732,7 @@
     "correct_answer": null,
     "accepted_min": 5.25,
     "accepted_max": 5.25,
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "CPU Scheduling - SJF and Round Robin",
     "explanation": "All arrive at t = 0, so Turnaround Time = Completion Time. For SJF (order P3, P4, P2, P1): completion times are 2, 6, 13, 21 -> avg TAT = (2 + 6 + 13 + 21) / 4 = 10.5 ms. For RR (quantum 4): P1(0-4), P2(4-8), P3(8-10), P4(10-14), P1(14-18), P2(18-21) -> completion times are P1=18, P2=21, P3=10, P4=14 -> avg TAT = (18 + 21 + 10 + 14) / 4 = 15.75 ms. Absolute difference = |15.75 - 10.5| = 5.25 ms.",
     "difficulty": "Easy",
@@ -1776,7 +1776,7 @@
     "correct_answer": null,
     "accepted_min": 7,
     "accepted_max": 7,
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Graph Theory - Edge Colouring",
     "explanation": "Vertex s is adjacent to all 3 + 4 = 7 vertices of K_{3,4}, so maximum degree Delta(G) = 7, which implies at least 7 edge colours are required. Since G has 8 vertices, G is a subgraph of K_8. For any even n, the chromatic index of K_n is n - 1, so K_8 (and hence its subgraph G) can be edge-coloured with 7 colours. Therefore the minimum number of colours is 7.",
     "difficulty": "Medium",
@@ -1798,7 +1798,7 @@
     "correct_answer": null,
     "accepted_min": 154.5,
     "accepted_max": 155.5,
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "Virtual Memory - TLB and Effective Memory Access Time",
     "explanation": "Page fault disk service time = 0.80 * 5000 + 0.20 * (5000 + 5000) = 6000 ns. Three cases: (1) TLB hit (0.95): 20 + 100 = 120 ns. (2) TLB miss, no page fault (0.05 * 0.90 = 0.045): 20 + 100 (page table) + 100 (data) = 220 ns. (3) TLB miss, page fault (0.05 * 0.10 = 0.005): 20 + 100 (page table) + 6000 (disk) + 100 (data) = 6220 ns. EMAT = 0.95(120) + 0.045(220) + 0.005(6220) = 114 + 9.9 + 31.1 = 155.0 ns.",
     "difficulty": "Medium",

@@ -11,6 +11,7 @@ import { PrismaClient, ExplanationStatus } from '@prisma/client';
 import { AuthoredEntry, DatasetQuestion, datasetKey, entryKey, keyMatches, parseAuthoredFile, toContent, validateEntry } from '../../src/services/explanations/format';
 
 import { loadDatasetFile } from '../import/load-dataset';
+import { normalizePaperCode } from '../import/schema-adapters';
 
 dotenv.config();
 
@@ -82,7 +83,7 @@ async function main() {
       for (const e of entries) {
         const q = dsMap.get(entryKey(e))!;
         const row = await prisma.question.findFirst({
-          where: { questionNumber: e.number, section: e.section, session: { sessionNumber: e.session, paper: { paperCode: e.paper, exam: { year: e.year } } } },
+          where: { questionNumber: e.number, section: e.section, session: { sessionNumber: e.session, paper: { paperCode: normalizePaperCode(e.paper, e.year), exam: { year: e.year } } } },
           include: { answerKeys: true }
         });
         // Identity guard: the stored statement must be the dataset statement, never a different question.

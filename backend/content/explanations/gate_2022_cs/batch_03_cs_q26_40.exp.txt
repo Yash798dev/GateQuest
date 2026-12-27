@@ -1,0 +1,373 @@
+# GATE 2022, paper CS (session 1) - Computer Science Q26-40.
+
+=== 2022 | CS | 1 | CS | 26
+status: verified
+derived: A,D
+@@ concept | Concept: deadlock conditions and graphs
+- **Coffman conditions** (all four are necessary): mutual exclusion, hold and wait, no preemption, **circular wait**.
+- **Resource-allocation graph (RAG):** a *request edge* $P \to R$ means that $P$ waits for $R$; an *assignment edge* $R \to P$ means that $P$ holds an instance of $R$.
+- Single-instance resources: a cycle $\Leftrightarrow$ deadlock. Multiple instances: a cycle is only necessary, not sufficient.
+- **Unsafe** state means deadlock is *possible*, not certain.
+@@ understanding | Understanding the question
+Select all true statements about deadlocks.
+@@ solution | Step-by-step solution
+1. **(A)** Circular wait is one of the four necessary conditions. True.
+2. **(B)** A wait-for graph is only meaningful when each resource has a single instance. With multiple instances, a cycle does not guarantee deadlock (an instance may be released by a process outside the cycle). False.
+3. **(C)** An unsafe state may still avoid deadlock, e.g. if some process releases resources early or never requests its maximum. False.
+4. **(D)** If every edge is an assignment edge, no process is waiting for anything, and deadlock requires waiting processes. True.
+@@ final | Final answer
+**Options A and D.**
+@@ option A | correct
+Deadlock cannot occur without a circular wait; it is a necessary condition.
+@@ option B | incorrect
+With several instances per resource a cycle only means that deadlock may exist; a process outside the cycle may release an instance and break it.
+@@ option C | incorrect
+An unsafe state only means that no safe completion order is guaranteed; processes may still finish without deadlock.
+@@ option D | correct
+Without request edges no process is blocked, so a deadlock (a set of processes all waiting) cannot exist.
+@@ mistakes | Common mistakes
+- Equating "unsafe" with "deadlocked".
+@@ takeaways | GATE takeaway
+Safe $\Rightarrow$ no deadlock; unsafe $\Rightarrow$ deadlock possible; deadlock $\Rightarrow$ unsafe.
+
+=== 2022 | CS | 1 | CS | 27
+status: verified
+derived: A,B,C
+@@ concept | Concept: abelian (commutative) groups
+A group is **abelian** if $xy = yx$ for all $x, y$. Useful tools: cancellation laws ($xa = xb \Rightarrow a = b$) and the fact that groups of prime order are cyclic.
+@@ understanding | Understanding the question
+Which statements are true for a group $G$?
+@@ solution | Step-by-step solution
+1. **(A)** Assume $(xy)^2 = x^2y^2$ for all $x, y$. Then $xyxy = xxyy$. Cancel $x$ on the left and $y$ on the right: $yx = xy$. So $G$ is commutative. True.
+2. **(B)** If $x^2 = 1$ for all $x$, then $(xy)^2 = 1 = 1\cdot 1 = x^2y^2$, which is the hypothesis of (A). So $G$ is commutative. True.
+3. **(C)** A group of order $2$ has prime order, so it is cyclic and hence commutative. True.
+4. **(D)** "If $G$ is commutative, a subgroup need not be commutative": any two elements of a subgroup are elements of $G$ and commute. Subgroups of abelian groups are abelian. False.
+@@ final | Final answer
+**Options A, B and C.**
+@@ option A | correct
+$xyxy = xxyy$ gives $yx = xy$ after cancelling $x$ on the left and $y$ on the right.
+@@ option B | correct
+If every element squares to the identity, $(xy)^2 = e = x^2y^2$, so the condition of (A) holds and the group is abelian.
+@@ option C | correct
+A group of order 2 is $\{e, a\}$ and is cyclic, so it is commutative.
+@@ option D | incorrect
+Elements of a subgroup are elements of $G$ and commute there, so a subgroup of an abelian group is abelian.
+@@ mistakes | Common mistakes
+- Cancelling on the wrong side in $xyxy = xxyy$ (groups are not commutative while proving commutativity).
+@@ takeaways | GATE takeaway
+$(xy)^2 = x^2y^2$ for all $x,y$ $\Leftrightarrow$ the group is abelian; groups of exponent 2 are abelian.
+
+=== 2022 | CS | 1 | CS | 28
+status: verified
+derived: 509
+@@ concept | Concept: complete binary tree in an array, and BST order
+In a complete binary tree stored in an array (index from 0), the node at index $i$ has children $2i + 1$ and $2i + 2$. In a BST the largest key is the rightmost node, and the next larger keys follow the **reverse in-order** sequence.
+@@ understanding | Understanding the question
+A BST with 1000 distinct elements is also a complete binary tree stored in an array indexed from 0. At which index is the **3rd largest** element?
+@@ solution | Step-by-step solution
+1. Indices are $0 \ldots 999$. A node $i$ has a left child only if $2i + 1 \le 999$.
+2. **Largest** = rightmost node: follow right children from the root: $0 \to 2 \to 6 \to 14 \to 30 \to 62 \to 126 \to 254 \to 510$. Index $510$ has children $1021, 1022 > 999$: it is a leaf. So the maximum is at index $510$.
+3. **2nd largest** = in-order predecessor of the maximum. The maximum is a leaf with no left subtree, so its predecessor is its parent: index $254$.
+4. **3rd largest** = in-order predecessor of node 254. Node $254$ has a left subtree (root $509$), and the predecessor is the **maximum of the left subtree**: from $509$ follow right children: $2\cdot 509 + 2 = 1020 > 999$, so $509$ has no right child. The 3rd largest is at index **509**.
+@@ final | Final answer
+**509**
+@@ mistakes | Common mistakes
+- Taking the sibling or the 1-indexed position; here indices start at 0 and children are $2i+1$, $2i+2$.
+@@ takeaways | GATE takeaway
+k-th largest in a BST: walk reverse in-order from the rightmost node (right child, then parent, then the rightmost of the left subtree).
+
+=== 2022 | CS | 1 | CS | 29
+status: verified
+derived: 5
+@@ concept | Concept: LR(0) items, closure and goto
+An LR(0) item is a production with a dot (for example $S \to S\,\bullet + R$). $\text{closure}(I)$ adds $B \to \bullet\gamma$ for every item with a non-terminal $B$ right after the dot. $\text{goto}(I, X)$ moves the dot over $X$ in all items of $I$ that have the dot before $X$, then takes the closure.
+@@ understanding | Understanding the question
+Grammar: $S' \to S$; $S \to S + R \mid R$; $R \to R * P \mid P$; $P \to (S) \mid \text{id}$. $I_0 = \{[S' \to S\bullet],\ [S \to S\bullet + R]\}$. How many items are in $\text{goto}(\text{closure}(I_0), +)$?
+@@ solution | Step-by-step solution
+1. $\text{closure}(I_0) = I_0$: in both items the symbol after the dot is either nothing or the terminal $+$, so no new items are added.
+2. $\text{goto}(I_0, +)$: only $[S \to S \bullet + R]$ has the dot before $+$; the kernel becomes $[S \to S + \bullet R]$.
+3. Closure: the dot is before the non-terminal $R$, so add $R \to \bullet R * P$ and $R \to \bullet P$. The latter has the dot before $P$, so add $P \to \bullet(S)$ and $P \to \bullet\text{id}$. No new non-terminal follows a dot.
+4. Items:
+
+| # | Item |
+|---|---|
+| 1 | $S \to S + \bullet R$ |
+| 2 | $R \to \bullet R * P$ |
+| 3 | $R \to \bullet P$ |
+| 4 | $P \to \bullet (S)$ |
+| 5 | $P \to \bullet \text{id}$ |
+@@ final | Final answer
+**5**
+@@ mistakes | Common mistakes
+- Forgetting the items of $P$ that come from the closure of $R \to \bullet P$.
+@@ takeaways | GATE takeaway
+Count the kernel item plus everything added by repeated closure over non-terminals after the dot.
+
+=== 2022 | CS | 1 | CS | 30
+status: verified
+derived: 36
+@@ concept | Concept: maximum number of edges of a disconnected graph
+A disconnected graph has at least two components. To maximise edges, make one component as large as possible and keep it complete: $K_{n-1}$ plus one isolated vertex.
+@@ understanding | Understanding the question
+Simple undirected graph on 10 vertices, disconnected. What is the maximum number of edges?
+@@ solution | Step-by-step solution
+1. Split the vertices as $a + b = 10$ with both parts non-empty. The edge count is at most $\binom a2 + \binom b2$.
+2. This is largest for the most unbalanced split $a = 9, b = 1$: $\binom92 + \binom12 = 36 + 0 = 36$.
+3. Check against other splits: $(8, 2)$ gives $28 + 1 = 29$; $(5,5)$ gives $10 + 10 = 20$.
+4. Any graph with $37$ edges on 10 vertices ($\binom{10}{2} - 8$) would be connected.
+@@ final | Final answer
+**36**
+@@ mistakes | Common mistakes
+- Splitting the vertices evenly (5 + 5 gives only 20 edges); the extreme split 9 + 1 is the best.
+@@ takeaways | GATE takeaway
+A graph with more than $\binom{n-1}{2}$ edges is always connected.
+
+=== 2022 | CS | 1 | CS | 31
+status: verified
+derived: 8
+@@ concept | Concept: candidate keys and superkeys from functional dependencies
+Attributes that never occur on a right-hand side must be in every key. A **superkey** is any attribute set whose closure is all attributes, i.e. any superset of a candidate key.
+@@ understanding | Understanding the question
+$R(A,B,C,D,E)$ with $AB \to C$, $BC \to D$, $C \to E$. How many superkeys?
+@@ solution | Step-by-step solution
+1. $A$ and $B$ are on no right-hand side, so every key contains $AB$.
+2. $(AB)^+$: $AB \to C$ gives $C$; $BC \to D$ gives $D$; $C \to E$ gives $E$. So $(AB)^+ = ABCDE$ and $AB$ is the only candidate key.
+3. Superkeys are $AB$ plus any subset of $\{C, D, E\}$: $2^3 = 8$.
+@@ final | Final answer
+**8**
+@@ mistakes | Common mistakes
+- Counting all attribute sets with a closure of size 5 without first fixing that $A, B$ are mandatory.
+@@ takeaways | GATE takeaway
+One candidate key with $k$ attributes in a relation of $n$ attributes gives $2^{n-k}$ superkeys.
+
+=== 2022 | CS | 1 | CS | 32
+status: verified
+derived: 7
+@@ concept | Concept: distributing identical objects into identical bins
+When both balls and bins are identical, a distribution is just an unordered list of bin sizes, i.e. an **integer partition** of the number of balls into at most (number of bins) parts.
+@@ understanding | Understanding the question
+Six identical balls into three identical bins (bins may be empty). Count the arrangements.
+@@ solution | Step-by-step solution
+Partitions of $6$ into at most $3$ parts:
+
+| Parts | Partition |
+|---|---|
+| 1 part | 6 |
+| 2 parts | 5+1, 4+2, 3+3 |
+| 3 parts | 4+1+1, 3+2+1, 2+2+2 |
+
+Total $1 + 3 + 3 = 7$.
+@@ final | Final answer
+**7**
+@@ mistakes | Common mistakes
+- Using stars and bars ($\binom{8}{2} = 28$), which counts distinguishable bins.
+@@ takeaways | GATE takeaway
+Identical balls and identical bins: count partitions, not compositions.
+
+=== 2022 | CS | 1 | CS | 33
+status: verified
+derived: 0.85
+@@ concept | Concept: average memory access time (AMAT)
+$$\text{AMAT} = t_{hit} + (1 - h)\times \text{miss penalty}.$$
+@@ understanding | Understanding the question
+Original cache: hit rate $0.8$, hit time $10$ ns, miss penalty $100$ ns. After optimisation the hit time is $15$ ns with the same penalty. Find the minimum hit rate so that AMAT does not increase.
+@@ solution | Step-by-step solution
+1. Original: $10 + 0.2\times 100 = 30$ ns.
+2. Optimised: $15 + (1 - h)\times 100 \le 30$.
+3. $(1 - h)\times 100 \le 15 \Rightarrow 1 - h \le 0.15 \Rightarrow h \ge 0.85$.
+@@ final | Final answer
+**0.85**
+@@ mistakes | Common mistakes
+- Forgetting that the hit time is paid on **every** access, hits and misses alike; the miss penalty is extra.
+@@ takeaways | GATE takeaway
+Equate the new AMAT to the old AMAT and solve for the hit rate.
+
+=== 2022 | CS | 1 | CS | 34
+status: verified
+derived: -0.5
+@@ concept | Concept: limits by substitution and Taylor expansion
+Substitute $t = \sqrt x$ to remove the square root, then use $e^{u} = 1 + u + \dots$ or L'Hôpital's rule for the $0/0$ form.
+@@ understanding | Understanding the question
+Evaluate $\displaystyle \lim_{x\to 0^+}\frac{\sqrt x}{1 - e^{2\sqrt x}}$.
+@@ solution | Step-by-step solution
+1. Let $t = \sqrt x$; $x \to 0^+$ means $t \to 0^+$. The limit is $\displaystyle\lim_{t\to 0^+}\frac{t}{1 - e^{2t}}$, of the form $0/0$.
+2. Taylor: $1 - e^{2t} = -2t - 2t^2 - \dots$, so $\dfrac{t}{1 - e^{2t}} = \dfrac{t}{-2t(1 + t + \dots)} \to -\dfrac12$.
+3. L'Hôpital agrees: $\dfrac{1}{-2e^{2t}} \to -\dfrac12$.
+@@ final | Final answer
+**-0.5**
+@@ mistakes | Common mistakes
+- Dropping the minus sign: $1 - e^{2t}$ is **negative** for $t > 0$.
+@@ takeaways | GATE takeaway
+Near 0, $1 - e^{u} \approx -u$.
+
+=== 2022 | CS | 1 | CS | 35
+status: verified
+derived: 4
+@@ concept | Concept: iterative DNS resolution
+In iterative resolution the resolver itself contacts each server in the hierarchy; every server either answers or refers the resolver to the next server. With empty caches the resolver starts at a root server.
+@@ understanding | Understanding the question
+How many query-response pairs are needed to resolve `www.gate.org.in` completely (iterative queries, no caching)?
+@@ solution | Step-by-step solution
+
+| # | Server asked | Reply |
+|---|---|---|
+| 1 | Root server | refers to the `.in` TLD servers |
+| 2 | `.in` server | refers to the `org.in` servers |
+| 3 | `org.in` server | refers to the `gate.org.in` servers |
+| 4 | `gate.org.in` authoritative server | returns the IP address of `www.gate.org.in` |
+
+Four query-response pairs (the pair between the application and the local resolver is not counted).
+@@ final | Final answer
+**4**
+@@ mistakes | Common mistakes
+- Counting the stub resolver's own query to the local resolver as an extra pair.
+@@ takeaways | GATE takeaway
+Iterative resolution with empty caches: one query per level of the name (root plus each label from the right) down to the authoritative server.
+
+=== 2022 | CS | 1 | CS | 36
+status: verified
+derived: A
+@@ concept | Concept: generating functions
+$G(x) = \sum_{n \ge 0} a_n x^n$. Useful series: $\dfrac1{1-x} = \sum x^n$ and $\dfrac{x}{1 - x^2} = x + x^3 + x^5 + \dots$. Differentiating a known series (and multiplying by $x$) multiplies the coefficient of $x^n$ by $n$.
+@@ understanding | Understanding the question
+$a_n = n + 1$ for odd $n$ and $a_n = 1$ for even $n$. Find the closed form of $G(x)$.
+@@ solution | Step-by-step solution
+1. Write $a_n = 1 + b_n$ with $b_n = n$ for odd $n$ and $0$ for even $n$.
+2. $\sum 1\cdot x^n = \dfrac1{1-x}$.
+3. $\sum_{n \text{ odd}} n x^n = x\dfrac{d}{dx}\Big(\dfrac{x}{1-x^2}\Big) = x\cdot\dfrac{1 + x^2}{(1 - x^2)^2} = \dfrac{x(1+x^2)}{(1-x^2)^2}$.
+4. Hence $G(x) = \dfrac{x(1 + x^2)}{(1 - x^2)^2} + \dfrac{1}{1 - x}$.
+5. Check the first coefficients: $1 + 2x + x^2 + 4x^3 + x^4 + 6x^5 + \dots$, i.e. $a_0 = 1, a_1 = 2, a_2 = 1, a_3 = 4, a_4 = 1, a_5 = 6$ ✓.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Its series is $1 + 2x + x^2 + 4x^3 + x^4 + 6x^5 + \dots$, matching $a_n$.
+@@ option B | incorrect
+Its expansion starts $1 + 4x + \dots$, so the coefficient of $x$ is $4$, but $a_1 = 1 + 1 = 2$.
+@@ option C | incorrect
+Its expansion starts $1 + 3x + \dots$, so the coefficient of $x$ is $3$, but $a_1 = 2$.
+@@ option D | incorrect
+The coefficient of $x$ is $2$ (correct) but the coefficient of $x^3$ is $3$, while $a_3 = 4$.
+@@ mistakes | Common mistakes
+- Using $\sum n x^n = x/(1-x)^2$ (all $n$) instead of restricting to odd $n$.
+@@ takeaways | GATE takeaway
+Check candidate closed forms by expanding the first few coefficients.
+
+=== 2022 | CS | 1 | CS | 37
+status: verified
+derived: D
+@@ concept | Concept: powers of the adjacency matrix
+$(A^k)_{ij}$ is the number of **walks of length $k$** from $i$ to $j$. So $\text{tr}(A^3)$ counts closed walks of length 3.
+@@ understanding | Understanding the question
+In a simple undirected graph, the number of 3-cycles (triangles) equals the trace of which expression?
+@@ solution | Step-by-step solution
+1. In a simple graph (no loops, no multi-edges) a closed walk of length 3 must visit three distinct vertices, so it is exactly a triangle traversal.
+2. A triangle $\{u, v, w\}$ gives $3 \times 2 = 6$ closed walks of length 3: three possible starting vertices and two directions.
+3. Therefore $\text{tr}(A^3) = 6\times(\text{number of triangles})$, so the number of triangles is $\text{tr}(A^3)/6$.
+4. Example: $K_3$ has $A^3$ with diagonal entries 2 each: $\text{tr} = 6$, one triangle ✓.
+@@ final | Final answer
+**Option D - $\text{tr}(A^3)/6$.**
+@@ option A | incorrect
+$\text{tr}(A^3)$ counts every triangle six times (3 starting points, 2 directions).
+@@ option B | incorrect
+Dividing by 2 only removes the direction; the three starting vertices still multiply the count by 3.
+@@ option C | incorrect
+Dividing by 3 only removes the starting-vertex multiplicity; the two directions remain.
+@@ option D | correct
+Each triangle is counted $3\times 2 = 6$ times, so $\text{tr}(A^3)/6$ is exact.
+@@ mistakes | Common mistakes
+- Forgetting that undirected edges can be traversed in both directions.
+@@ takeaways | GATE takeaway
+Triangles $=\text{tr}(A^3)/6$ for a simple undirected graph.
+
+=== 2022 | CS | 1 | CS | 38
+status: verified
+derived: C
+@@ concept | Concept: TLB, cache, inverted and hashed page tables
+- A **TLB** is a small associative memory: all valid entries are compared with the page number **in parallel**.
+- A TLB hit means a valid translation exists, i.e. the page is **resident** in main memory.
+- An **inverted page table** has one entry per physical frame; it must be searched for the (process, page) pair, usually through a hash chain, so the time depends on the position in the chain.
+- A **hashed page table** resolves collisions by chaining: different keys that hash to the same slot sit at different positions in the chain.
+@@ understanding | Understanding the question
+Find the **false** statement among the four statements about address translation.
+@@ solution | Step-by-step solution
+1. **(A)** True: TLB lookup is a parallel associative search of all valid entries.
+2. **(B)** True: a TLB hit means the page is in memory, so even after a cache miss the word is found in main memory.
+3. **(C)** The access time through an inverted page table is **not** the same for all addresses: it depends on the length of the search or hash chain until the entry is found. The statement "always the same" is **false**.
+4. **(D)** True: two addresses with the same hash value are at different positions in the chain, so one needs more probes than the other.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+This is true: a TLB compares the page number with all valid entries in parallel.
+@@ option B | incorrect
+This is true: a TLB hit implies the page is in main memory, so a cache miss is served from memory.
+@@ option C | correct
+This is the false statement: lookups in an inverted page table need a search (hash chain), so the time varies from one address to another.
+@@ option D | incorrect
+This is true: colliding addresses sit at different places in the chain and need different numbers of probes.
+@@ mistakes | Common mistakes
+- Assuming that hashing always gives constant-time access; chains make it variable.
+@@ takeaways | GATE takeaway
+Inverted page table: smaller table, slower and variable lookup (hash plus chain search).
+
+=== 2022 | CS | 1 | CS | 39
+status: verified
+derived: A
+@@ concept | Concept: conflict-equivalent serial schedule
+Build the precedence graph: draw $T_i \to T_j$ if an operation of $T_i$ conflicts with, and precedes, an operation of $T_j$ on the same item (at least one is a write, different transactions). A serial schedule is conflict equivalent iff it is a topological order of the graph.
+@@ understanding | Understanding the question
+$S: R_4(x)\,R_2(x)\,R_3(x)\,R_1(y)\,W_1(y)\,W_2(x)\,W_3(y)\,R_4(y)$. Which serial order is conflict equivalent?
+@@ solution | Step-by-step solution
+1. **Item $x$:** reads by $T_4, T_2, T_3$ come before $W_2(x)$. Edges: $T_4 \to T_2$ and $T_3 \to T_2$.
+2. **Item $y$:** $R_1(y), W_1(y)$ come before $W_3(y)$, which comes before $R_4(y)$. Edges: $T_1 \to T_3$, $T_1 \to T_4$ ($W_1(y)$ before $R_4(y)$), $T_3 \to T_4$.
+3. Graph edges: $1\to3,\ 1\to4,\ 3\to4,\ 3\to2,\ 4\to2$. It is acyclic.
+4. Topological order: $T_1$ has no incoming edge; then $T_3$ (only needs $T_1$); then $T_4$ (needs $T_1, T_3$); finally $T_2$ (needs $T_3, T_4$). The order is unique: **$T_1 \to T_3 \to T_4 \to T_2$**.
+
+| Option | Order | Respects all edges? |
+|---|---|---|
+| A | 1, 3, 4, 2 | yes |
+| B | 1, 4, 3, 2 | no ($3 \to 4$ violated) |
+| C | 4, 1, 3, 2 | no ($1 \to 4$ violated) |
+| D | 3, 1, 4, 2 | no ($1 \to 3$ violated) |
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+$T_1 \to T_3 \to T_4 \to T_2$ is the only topological order of the precedence graph.
+@@ option B | incorrect
+It puts $T_4$ before $T_3$, but the conflict $W_3(y)$ before $R_4(y)$ requires $T_3 \to T_4$.
+@@ option C | incorrect
+It puts $T_4$ before $T_1$, but $W_1(y)$ precedes $R_4(y)$, requiring $T_1 \to T_4$.
+@@ option D | incorrect
+It puts $T_3$ before $T_1$, but $R_1(y), W_1(y)$ precede $W_3(y)$, requiring $T_1 \to T_3$.
+@@ mistakes | Common mistakes
+- Adding an edge for read-read pairs on $x$.
+@@ takeaways | GATE takeaway
+Unique topological order of the precedence graph = the equivalent serial schedule.
+
+=== 2022 | CS | 1 | CS | 40
+status: verified
+derived: C
+@@ concept | Concept: decoder, multiplexer and address selection
+- An $n : 2^n$ **decoder** converts an $n$-bit address into a one-hot select of $2^n$ words (used to address memory words).
+- A **multiplexer** ($k : 1$) selects one of $k$ inputs under control of select lines (used to choose between data sources).
+- An encoder does the reverse of a decoder; a demultiplexer routes one input to one of several outputs.
+@@ understanding | Understanding the question
+A 16-bit code word loads register $X$ from $S$ (a 1024-word memory) or $R$ (a 32-word register file). Mode bit $M$ selects the source through $T$; $P$ and $Q$ use the address bits of the code word to pick a word in $S$ and $R$. What are $P$, $Q$, $T$?
+@@ solution | Step-by-step solution
+1. $S$ has $1024 = 2^{10}$ words: 10 address bits $\rightarrow$ $P$ is a $10 : 2^{10}$ **decoder**.
+2. $R$ has $32 = 2^5$ words: 5 address bits $\rightarrow$ $Q$ is a $5 : 2^5$ **decoder**.
+3. The code word carries $10 + 5 + 1 = 16$ bits: 10 for $S$, 5 for $R$, 1 for $M$ ✓.
+4. $T$ must choose one of two data words (from $S$ or from $R$) according to $M$: a **$2:1$ multiplexer**.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+Multiplexers select one input out of many; $P$ and $Q$ must instead turn an address into a select of one word, which is a decoder's job.
+@@ option B | incorrect
+$T$ cannot be an encoder: an encoder produces a binary code from a one-hot input, while here one of two data words has to be chosen.
+@@ option C | correct
+Address decoders $10 : 2^{10}$ and $5 : 2^5$ for $S$ and $R$, and a $2 : 1$ multiplexer controlled by $M$ for $T$.
+@@ option D | incorrect
+Demultiplexers route a single input to one of many outputs; $P$ and $Q$ need to select one stored word from an address, which is a decoder.
+@@ mistakes | Common mistakes
+- Using $2^{10}$ select lines instead of 10 address bits for $P$.
+@@ takeaways | GATE takeaway
+Address $\to$ word select: decoder. Choose between data sources: multiplexer.

@@ -1,0 +1,470 @@
+# GATE 2022, paper CS (session 1) - Computer Science Q41-55.
+
+=== 2022 | CS | 1 | CS | 41
+status: verified
+derived: B
+@@ concept | Concept: decoding IEEE 754 single precision from hexadecimal
+Layout: 1 sign bit, 8 exponent bits (bias 127), 23 fraction bits. Value $=(-1)^S\times 1.F \times 2^{E-127}$. Convert the hex word to binary, split it into fields, and decode.
+@@ understanding | Understanding the question
+$R_A = \text{0xC1400000}$, $R_B = \text{0x42100000}$, $R_C = \text{0x41400000}$. Which relation is **false**?
+@@ solution | Step-by-step solution
+
+| Register | Binary (S, E, F) | Exponent | Mantissa | Value |
+|---|---|---|---|---|
+| $R_A$ = C1400000 | 1, 10000010, 100 0000… | $130 - 127 = 3$ | $1.1_2 = 1.5$ | $-1.5\times 8 = -12$ |
+| $R_B$ = 42100000 | 0, 10000100, 001 0000… | $132 - 127 = 5$ | $1.001_2 = 1.125$ | $+1.125 \times 32 = +36$ |
+| $R_C$ = 41400000 | 0, 10000010, 100 0000… | $130 - 127 = 3$ | $1.5$ | $+12$ |
+
+Evaluate the options with $A = -12$, $B = 36$, $C = 12$:
+1. **(A)** $A + C = -12 + 12 = 0$. True.
+2. **(B)** $C = A + B$? $A + B = 24 \ne 12$. **False.**
+3. **(C)** $B = 3C$: $36 = 36$. True.
+4. **(D)** $B - C = 24 > 0$. True.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+$-12 + 12 = 0$, so the statement is true and is not the answer.
+@@ option B | correct
+$A + B = -12 + 36 = 24$, not $12$, so "$C = A + B$" is false.
+@@ option C | incorrect
+$3C = 3\times 12 = 36 = B$, so the statement $B = 3C$ is true and is not the answer.
+@@ option D | incorrect
+$B - C = 36 - 12 = 24 > 0$, so the statement is true.
+@@ mistakes | Common mistakes
+- Reading the exponent from the wrong bits: the exponent field is bits 30 to 23 (for 0x41400000: 10000010).
+@@ takeaways | GATE takeaway
+Hex $\to$ binary $\to$ (sign, exponent, fraction) $\to$ value. Note that $A = -C$.
+
+=== 2022 | CS | 1 | CS | 42
+status: verified
+derived: D
+@@ concept | Concept: round robin scheduling and context switches
+Round robin runs each ready process for at most one quantum ($q = 4$), then moves it to the back of the queue. A **context switch** occurs each time the CPU passes from one process to a *different* one (also after a process terminates). Simulate each burst vector and count the switches.
+@@ understanding | Understanding the question
+Processes P, Q, R, S arrive at time 0 in this order, quantum 4. The schedule must contain exactly one switch S $\to$ Q, one R $\to$ Q, two Q $\to$ R and no S $\to$ P. Which burst vector is **not** possible?
+@@ solution | Step-by-step solution
+Simulate (queue order P, Q, R, S):
+
+| Option | Bursts P, Q, R, S | Execution sequence (process: time used) | Switches |
+|---|---|---|---|
+| A | 4, 10, 6, 2 | P4 · Q4 · R4 · S2 · Q4 · R2 · Q2 | P-Q, Q-R, R-S, S-Q, Q-R, R-Q |
+| B | 2, 9, 5, 1 | P2 · Q4 · R4 · S1 · Q4 · R1 · Q1 | P-Q, Q-R, R-S, S-Q, Q-R, R-Q |
+| C | 4, 12, 5, 4 | P4 · Q4 · R4 · S4 · Q4 · R1 · Q4 | P-Q, Q-R, R-S, S-Q, Q-R, R-Q |
+| D | 3, 7, 7, 3 | P3 · Q4 · R4 · S3 · Q3 · R3 | P-Q, Q-R, R-S, S-Q, Q-R |
+
+Required: S-Q once, R-Q once, Q-R twice, S-P never.
+- A, B, C: S-Q $\times 1$, R-Q $\times 1$, Q-R $\times 2$ ✓.
+- D: both $Q$ and $R$ finish in the same round and $R$ is last; there is **no R $\to$ Q** switch (only 5 switches). ✗
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+The sequence P Q R S Q R Q has switches S-Q once, R-Q once and Q-R twice, so it satisfies the conditions and is possible.
+@@ option B | incorrect
+The sequence is again P Q R S Q R Q (P and S end in their first slice), giving the required switches: possible.
+@@ option C | incorrect
+P, Q (4 of 12), R (4 of 5), S (4, done), Q (4), R (1, done), Q (4, done): the required switches all occur once or twice as demanded.
+@@ option D | correct
+$Q$ and $R$ both need only two slices, and after $R$ finishes in round 2 no process remains: there is no R $\to$ Q switch, so this vector violates the condition.
+@@ mistakes | Common mistakes
+- Forgetting that the switch to the next ready process after a termination also counts.
+@@ takeaways | GATE takeaway
+Simulate each option; count only switches between different processes.
+
+=== 2022 | CS | 1 | CS | 43
+status: verified
+derived: A
+@@ concept | Concept: initialisation and indexing of 3-D arrays in C
+`int a[3][3][3] = {{...9 values...}, {...9 values...}, {...9 values...}}` fills the array in row-major order. With brace nesting, each outer brace group initialises one $3\times 3$ plane; if a group has 9 values and the inner level is not braced, the values fill that plane row by row.
+@@ understanding | Understanding the question
+The loops fix $j = 0$ and print $a[i][0][k]$ for $i, k = 0..2$.
+@@ solution | Step-by-step solution
+1. Plane $i = 0$ holds $1, \dots, 9$ as rows $(1,2,3), (4,5,6), (7,8,9)$; plane 1 holds $10..18$; plane 2 holds $19..27$.
+2. With $j = 0$ we read the **first row** of each plane: $(1,2,3)$, $(10,11,12)$, $(19,20,21)$.
+3. Each plane's row is printed on a line.
+
+```
+1 2 3
+10 11 12
+19 20 21
+```
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+First rows of the three planes: `1 2 3`, `10 11 12`, `19 20 21`.
+@@ option B | incorrect
+`1 4 7` would be the first *column* of the first plane (varying $j$), but $j$ is fixed and $k$ varies.
+@@ option C | incorrect
+`1 2 3 / 4 5 6 / 7 8 9` would need the loop to vary $j$ and fix $i = 0$.
+@@ option D | incorrect
+`13 14 15` and `25 26 27` are the *second* rows of the planes (they would need $j = 1$ for $i = 1$ and $j = 2$ for $i = 2$).
+@@ mistakes | Common mistakes
+- Mixing up which subscript is fixed by the loops.
+@@ takeaways | GATE takeaway
+`a[i][j][k]` has address offset $(9i + 3j + k)$ elements from the start.
+
+=== 2022 | CS | 1 | CS | 44
+status: verified
+derived: A
+@@ concept | Concept: bitwise operators on `char`
+`&` keeps bits that are 1 in both operands, `|` keeps bits that are 1 in either, `^` keeps bits that differ. `%c` prints the character with the given ASCII code.
+@@ understanding | Understanding the question
+`a = 'P'` (80), `b = 'x'` (120); `c = (a&b) + '*'`, `d = (a|b) - '-'`, `e = (a^b) + '+'`. What is printed?
+@@ solution | Step-by-step solution
+1. $a = 80 = 0101\,0000_2$, $b = 120 = 0111\,1000_2$.
+2. $a \,\&\, b = 0101\,0000_2 = 80$; $c = 80 + 42 = 122 = \text{'z'}$.
+3. $a \,|\, b = 0111\,1000_2 = 120$; $d = 120 - 45 = 75 = \text{'K'}$.
+4. $a \,\wedge\, b = 0010\,1000_2 = 40$; $e = 40 + 43 = 83 = \text{'S'}$.
+5. Output: `z K S`.
+@@ final | Final answer
+**Option A - `z K S`.**
+@@ option A | correct
+The three values 122, 75 and 83 print as `z`, `K` and `S`.
+@@ option B | incorrect
+`122 75 83` would be printed with `%d`; the program uses `%c`.
+@@ option C | incorrect
+`* - +` would be the result if the bitwise results were 0, i.e. it ignores the operands entirely.
+@@ option D | incorrect
+`P x +` prints the original characters `a` and `b`; the program prints the computed values `c`, `d`, `e` instead.
+@@ mistakes | Common mistakes
+- Using the logical operators `&&`, `||` instead of the bitwise ones.
+@@ takeaways | GATE takeaway
+Write ASCII codes in binary before applying `&`, `|`, `^`; remember `%c` prints characters.
+
+=== 2022 | CS | 1 | CS | 45
+status: verified
+derived: D
+@@ concept | Concept: LU decomposition (Doolittle)
+$A = LU$ with $L$ unit lower triangular and $U$ upper triangular. Eliminate below the pivot in each column; the multipliers are the entries of $L$, the reduced matrix is $U$. Then solve $Ly = b$ (forward) and $Ux = y$ (backward).
+@@ understanding | Understanding the question
+$A = \begin{pmatrix}1&1&-2\\1&3&-1\\2&1&-5\end{pmatrix}$, $b = (4, 7, 7)^T$. Find $L_{32}$, $U_{33}$ and $x_1$.
+@@ solution | Step-by-step solution
+1. Column 1 pivot $=1$: $L_{21} = 1$, $L_{31} = 2$.
+   - $R_2 \leftarrow R_2 - 1\cdot R_1 = (0, 2, 1)$,
+   - $R_3 \leftarrow R_3 - 2R_1 = (0, -1, -1)$.
+2. Column 2 pivot $=2$: $L_{32} = \dfrac{-1}{2} = -\dfrac12$.
+   - $R_3 \leftarrow R_3 + \tfrac12 R_2 = (0, 0, -1 + \tfrac12) = (0, 0, -\tfrac12)$.
+3. So $U = \begin{pmatrix}1&1&-2\\0&2&1\\0&0&-\tfrac12\end{pmatrix}$, giving $U_{33} = -\tfrac12$.
+4. Forward substitution $Ly = b$ with $L_{21} = 1$, $L_{31} = 2$, $L_{32} = -\tfrac12$: $y_1 = 4$; $y_2 = 7 - 1\cdot 4 = 3$; $y_3 = 7 - 2\cdot 4 - \left(-\tfrac12\right)\cdot 3 = -1 + \tfrac32 = \tfrac12$.
+5. Back substitution $Ux = y$: $-\tfrac12 x_3 = \tfrac12 \Rightarrow x_3 = -1$; $2x_2 + x_3 = 3 \Rightarrow x_2 = 2$; $x_1 + x_2 - 2x_3 = 4 \Rightarrow x_1 = 4 - 2 - 2 = 0$.
+6. Verify in the original equations: $0 + 2 + 2 = 4$ ✓; $0 + 6 + 1 = 7$ ✓; $0 + 2 + 5 = 7$ ✓.
+@@ final | Final answer
+**Option D - $L_{32} = -\tfrac12$, $U_{33} = -\tfrac12$, $x_1 = 0$.**
+@@ option A | incorrect
+$L_{32}$ is $-1/2$, not $2$ (the multiplier is $-1/2$ from the reduced entries), and $x_1 = 0$, not $-1$.
+@@ option B | incorrect
+It has the wrong multiplier ($L_{32} = 2$) and wrong pivot $U_{33} = 2$; the computed values are $-1/2$ and $-1/2$.
+@@ option C | incorrect
+It has the right $L_{32} = -1/2$ and $x_1 = 0$ but a wrong $U_{33} = 2$; elimination gives $U_{33} = -1/2$.
+@@ option D | correct
+Elimination gives $L_{32} = -1/2$ and $U_{33} = -1/2$, and the solution is $(x_1, x_2, x_3) = (0, 2, -1)$.
+@@ mistakes | Common mistakes
+- Using $R_3 - R_2$ type updates with the wrong multiplier and mixing up the sign of $L_{32}$.
+@@ takeaways | GATE takeaway
+Multipliers go into $L$, the eliminated matrix is $U$; verify the final solution in the original system.
+
+=== 2022 | CS | 1 | CS | 46
+status: verified
+derived: A,B,C
+@@ concept | Concept: decidability of Turing machine properties
+**Rice's theorem:** every non-trivial property of the *language* $L(M)$ is undecidable. Properties of the machine's *behaviour within a fixed number of steps* can be decided by simulation.
+@@ understanding | Understanding the question
+Which of the four problems is/are undecidable?
+@@ solution | Step-by-step solution
+1. **(A)** $L(M_1) = L(M_2)$: equivalence of TMs is undecidable (it is a non-trivial property of a pair of languages; one can reduce emptiness or halting to it). Undecidable.
+2. **(B)** "$L(M)$ is regular": a non-trivial property of $L(M)$ (some TM languages are regular, others are not). Undecidable by Rice's theorem.
+3. **(C)** "$M$ accepts all strings" ($L(M) = \Sigma^*$): non-trivial property of $L(M)$. Undecidable.
+4. **(D)** "$M$ takes more than 1073 steps on every string": in 1073 steps $M$ can read at most the first 1073 input cells, so it suffices to simulate $M$ for 1073 steps on all of the finitely many inputs of length $\le 1073$. Decidable.
+@@ final | Final answer
+**Options A, B and C.**
+@@ option A | correct
+Deciding whether two Turing machines accept the same language is undecidable (Rice-type argument for pairs of machines).
+@@ option B | correct
+Regularity of $L(M)$ is a non-trivial language property, so Rice's theorem makes it undecidable.
+@@ option C | correct
+Universality of $L(M)$ is a non-trivial property of the language and is undecidable.
+@@ option D | incorrect
+Only finitely many inputs and a bounded number of steps need to be examined, so the question is decidable by simulation.
+@@ mistakes | Common mistakes
+- Applying Rice's theorem to a property of the machine's running time rather than of its language.
+@@ takeaways | GATE takeaway
+Semantic property of $L(M)$: undecidable. Bounded-step behaviour: decidable.
+
+=== 2022 | CS | 1 | CS | 47
+status: verified
+derived: A,B,C
+@@ concept | Concept: recognising when a language is regular
+Languages that look complicated are sometimes regular because of a degenerate choice (like $n = 0$) or because only the first and last symbols matter.
+@@ understanding | Understanding the question
+$L_1 = \{a^n w a^n \mid w \in \{a,b\}^*\}$ and $L_2 = \{w x w^R \mid w, x \in \{a,b\}^*,\ |w|, |x| > 0\}$.
+@@ solution | Step-by-step solution
+1. **$L_1$:** take $n = 0$: the string is just $w$, which can be any string over $\{a, b\}$. So $L_1 \supseteq \{a,b\}^*$, and $L_1 \subseteq \{a,b\}^*$ trivially, hence $L_1 = \{a,b\}^*$: **regular**.
+2. **$L_2$:** a string is in $L_2$ iff it can be written $w x w^R$ with $|w| \ge 1$, $|x| \ge 1$. The first symbol of $w$ is the first symbol of the string and equals the last symbol of $w^R$, i.e. the last symbol of the string. Conversely, any string of length $\ge 3$ whose first and last symbols are equal can be written with $|w| = 1$ (take $w$ = first symbol) and $x$ = the middle part (non-empty). So
+   $$L_2 = \{s : |s| \ge 3,\ s_{first} = s_{last}\} = a(a+b)^+a + b(a+b)^+b,$$
+   which is **regular**.
+3. Every regular language is context-free. So A (both regular), B (both CF) and C ($L_1$ regular and $L_2$ CF) are all true; D ("context-free but not regular") is false.
+@@ final | Final answer
+**Options A, B and C.**
+@@ option A | correct
+$L_1 = \{a,b\}^*$ (take $n = 0$) and $L_2 = a(a+b)^+a + b(a+b)^+b$ are both regular.
+@@ option B | correct
+Both languages are regular, and every regular language is context-free.
+@@ option C | correct
+$L_1$ is regular and $L_2$ is regular, hence context-free; the statement holds.
+@@ option D | incorrect
+It claims that both languages are *not* regular, but both are regular, so this is false.
+@@ mistakes | Common mistakes
+- Assuming that anything with $w \ldots w^R$ is non-regular. When only the first and last symbols matter, it is regular.
+@@ takeaways | GATE takeaway
+Check degenerate parameters ($n = 0$) and whether the "matching" part is really unbounded.
+
+=== 2022 | CS | 1 | CS | 48
+status: verified
+derived: B,C,D
+@@ concept | Concept: context-free languages and closure
+- $\{a^nb^nc^m\}$ and $\{a^mb^nc^n\}$ are (deterministic) context-free: a stack compares the equal block, the other block is free.
+- Their intersection $\{a^nb^nc^n\}$ is **not** context-free (CFLs are not closed under intersection).
+- $\{ww\}$ is not context-free, but its **complement** is context-free.
+@@ understanding | Understanding the question
+$L_1 = \{ww\}$, $L_2 = \{a^nb^nc^m\}$, $L_3 = \{a^mb^nc^n\}$. Which statements are **false**?
+@@ solution | Step-by-step solution
+1. **(A)** $L_1$ is not CF, $L_2$ and $L_3$ are DCFL. All three claims are true, so (A) is **true**.
+2. **(B)** "Neither $L_1$ nor $L_2$ is context-free": $L_2$ **is** context-free, so (B) is **false**.
+3. **(C)** "$L_2$, $L_3$ and $L_2 \cap L_3$ are all context-free": $L_2 \cap L_3 = \{a^nb^nc^n\}$ is not context-free, so (C) is **false**.
+4. **(D)** "Neither $L_1$ nor its complement is CF": the complement of $\{ww\}$ is context-free (a PDA can guess a position where the symbol at distance $|s|/2$ differs, or detect odd length), so (D) is **false**.
+@@ final | Final answer
+**Options B, C and D** (the false statements).
+@@ option A | incorrect
+This statement is true ($\{ww\}$ is not context-free, while $L_2$ and $L_3$ are DCFLs), so it is not among the false ones.
+@@ option B | correct
+This statement is false: $L_2 = \{a^nb^nc^m\}$ is context-free (indeed deterministic context-free).
+@@ option C | correct
+This statement is false: $L_2 \cap L_3 = \{a^nb^nc^n \mid n \ge 0\}$ is not context-free.
+@@ option D | correct
+This statement is false: the complement of $\{ww\}$ is context-free, even though $\{ww\}$ itself is not.
+@@ mistakes | Common mistakes
+- Reading the question as "which are true".
+@@ takeaways | GATE takeaway
+CFLs are not closed under intersection or complement, but the complement of $\{ww\}$ happens to be a CFL.
+
+=== 2022 | CS | 1 | CS | 49
+status: verified
+derived: A,B,C
+@@ concept | Concept: Kruskal's algorithm and the cut property with distinct weights
+With **distinct** weights the MST is **unique**. Kruskal adds edges in increasing order, skipping an edge only if it closes a cycle with edges already chosen. **Cut property:** the lightest edge crossing any cut belongs to the MST.
+@@ understanding | Understanding the question
+$G$ is a simple undirected graph with distinct edge weights. Which statements about its MSTs are true?
+@@ solution | Step-by-step solution
+1. **(A)** Edges $e_1, e_2$ (the two lightest) cannot form a cycle, since a cycle in a simple graph needs at least 3 edges. Kruskal accepts both. True.
+2. **(B)** Suppose $e_3$ is rejected: it closes a cycle with already accepted edges, so $e_1, e_2, e_3$ form a triangle. Now consider $e_4$: to be rejected it would close a cycle with $e_1, e_2$ alone (since $e_3$ was not accepted), i.e. join the same two vertices that $e_3$ joins. That would be a parallel edge, impossible in a simple graph. So $e_4$ is accepted. Hence at least one of $e_3, e_4$ is in the MST. True.
+3. **(C)** The lightest edge across any cut $(S, V\setminus S)$ is in the MST (cut property; with distinct weights it is in *every* MST). True.
+4. **(D)** With distinct weights the MST is unique, so $G$ cannot have several MSTs. False.
+@@ final | Final answer
+**Options A, B and C.**
+@@ option A | correct
+The two lightest edges can never form a cycle, so Kruskal always accepts them.
+@@ option B | correct
+If the third lightest edge closes a triangle with the first two, the fourth edge cannot close another cycle among them in a simple graph and is therefore accepted.
+@@ option C | correct
+This is the cut property: the minimum-weight edge crossing a cut is in the MST.
+@@ option D | incorrect
+Distinct weights make the MST unique, so multiple MSTs are impossible.
+@@ mistakes | Common mistakes
+- Believing that a graph always has several MSTs. That requires repeated weights.
+@@ takeaways | GATE takeaway
+Distinct weights $\Rightarrow$ unique MST; cut property $\Rightarrow$ lightest crossing edge is in.
+
+=== 2022 | CS | 1 | CS | 50
+status: review
+derived: A,B,C
+note: Statement (C) refers to a second 10-vertex drawing that is not available in the dataset (only its description as a 3-regular drawing is given), so isomorphism with the Petersen graph could not be checked. Statements (A), (B) and (D) were verified by computation (chromatic number 3, Hamiltonian path exists, largest independent set has 4 vertices). The key (A, B, C) is followed.
+@@ concept | Concept: properties of the Petersen graph
+The Petersen graph has 10 vertices, is 3-regular and has girth 5. Its well-known properties: chromatic number 3, independence number 4, it has a Hamiltonian **path** but no Hamiltonian **cycle** (hypohamiltonian), and it is very symmetric (many drawings are isomorphic).
+@@ understanding | Understanding the question
+Select all true statements about the given (Petersen) graph.
+@@ solution | Step-by-step solution
+1. **(A) Chromatic number 3.** It contains 5-cycles (odd cycles), so 2 colours are impossible; a proper 3-colouring exists (shown in the figure). True.
+2. **(B) Hamiltonian path.** A path through all 10 vertices exists even though there is no Hamiltonian cycle. True (checked by exhaustive search).
+3. **(C) The second graph is isomorphic to the Petersen graph.** The second drawing is not available here; the key says it is a re-drawing of the Petersen graph. Accepted from the key.
+4. **(D) Largest independent set has size 3.** The Petersen graph has independent sets of size 4 (for example the outlined vertices in the figure) and no larger one, so the maximum is 4 and the statement is false.
+
+```svg
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 275' width='640' height='275'><rect width='640' height='275' fill='#ffffff'/><line x1='160.0' y1='25.0' x2='55.383783207533114' y2='101.00813061875577' stroke='#6b7280' stroke-width='1.8' /><line x1='55.383783207533114' y1='101.00813061875577' x2='95.34362224782794' y2='223.99186938124421' stroke='#6b7280' stroke-width='1.8' /><line x1='95.34362224782794' y1='223.99186938124421' x2='224.65637775217203' y2='223.99186938124421' stroke='#6b7280' stroke-width='1.8' /><line x1='224.65637775217203' y1='223.99186938124421' x2='264.6162167924669' y2='101.00813061875581' stroke='#6b7280' stroke-width='1.8' /><line x1='264.6162167924669' y1='101.00813061875581' x2='160.0' y2='25.0' stroke='#6b7280' stroke-width='1.8' /><line x1='160.0' y1='80.0' x2='127.67181112391397' y2='179.4959346906221' stroke='#6b7280' stroke-width='1.8' /><line x1='107.69189160376655' y1='118.00406530937789' x2='192.32818887608602' y2='179.4959346906221' stroke='#6b7280' stroke-width='1.8' /><line x1='127.67181112391397' y1='179.4959346906221' x2='212.30810839623345' y2='118.0040653093779' stroke='#6b7280' stroke-width='1.8' /><line x1='192.32818887608602' y1='179.4959346906221' x2='160.0' y2='80.0' stroke='#6b7280' stroke-width='1.8' /><line x1='212.30810839623345' y1='118.0040653093779' x2='107.69189160376655' y2='118.00406530937789' stroke='#6b7280' stroke-width='1.8' /><line x1='160.0' y1='25.0' x2='160.0' y2='80.0' stroke='#6b7280' stroke-width='1.8' /><line x1='55.383783207533114' y1='101.00813061875577' x2='107.69189160376655' y2='118.00406530937789' stroke='#6b7280' stroke-width='1.8' /><line x1='95.34362224782794' y1='223.99186938124421' x2='127.67181112391397' y2='179.4959346906221' stroke='#6b7280' stroke-width='1.8' /><line x1='224.65637775217203' y1='223.99186938124421' x2='192.32818887608602' y2='179.4959346906221' stroke='#6b7280' stroke-width='1.8' /><line x1='264.6162167924669' y1='101.00813061875581' x2='212.30810839623345' y2='118.0040653093779' stroke='#6b7280' stroke-width='1.8' /><circle cx='160.0' cy='25.0' r='15' fill='#fecaca' stroke='#111827' stroke-width='3'/><text x='160.0' y='29.0' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>0</text><circle cx='160.0' cy='80.0' r='15' fill='#bbf7d0' stroke='#6b7280' stroke-width='1.5'/><text x='160.0' y='84.0' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>5</text><circle cx='55.4' cy='101.0' r='15' fill='#bbf7d0' stroke='#6b7280' stroke-width='1.5'/><text x='55.4' y='105.0' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>1</text><circle cx='107.7' cy='118.0' r='15' fill='#fecaca' stroke='#6b7280' stroke-width='1.5'/><text x='107.7' y='122.0' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>6</text><circle cx='95.3' cy='224.0' r='15' fill='#fecaca' stroke='#111827' stroke-width='3'/><text x='95.3' y='228.0' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>2</text><circle cx='127.7' cy='179.5' r='15' fill='#bfdbfe' stroke='#6b7280' stroke-width='1.5'/><text x='127.7' y='183.5' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>7</text><circle cx='224.7' cy='224.0' r='15' fill='#bbf7d0' stroke='#6b7280' stroke-width='1.5'/><text x='224.7' y='228.0' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>3</text><circle cx='192.3' cy='179.5' r='15' fill='#bfdbfe' stroke='#111827' stroke-width='3'/><text x='192.3' y='183.5' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>8</text><circle cx='264.6' cy='101.0' r='15' fill='#bfdbfe' stroke='#6b7280' stroke-width='1.5'/><text x='264.6' y='105.0' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>4</text><circle cx='212.3' cy='118.0' r='15' fill='#bbf7d0' stroke='#111827' stroke-width='3'/><text x='212.3' y='122.0' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>9</text><text x='330' y='40' text-anchor='start' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>Petersen graph: 10 vertices, 3-regular</text><text x='330' y='66' text-anchor='start' font-size='12' fill='#374151' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>fill colour = one proper 3-colouring</text><text x='330' y='86' text-anchor='start' font-size='12' fill='#374151' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>(an odd cycle forces at least 3 colours)</text><text x='330' y='116' text-anchor='start' font-size='12' fill='#374151' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>thick dark outline = a largest</text><text x='330' y='134' text-anchor='start' font-size='12' fill='#374151' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>independent set (4 vertices),</text><text x='330' y='152' text-anchor='start' font-size='12' fill='#b91c1c' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>so the largest size is 4, not 3</text></svg>
+```
+@@ final | Final answer
+**Options A, B and C** (as per the official key; see the review note for C).
+@@ option A | correct
+Odd cycles force 3 colours and a proper 3-colouring exists.
+@@ option B | correct
+A Hamiltonian path exists (the graph just has no Hamiltonian cycle).
+@@ option C | correct
+According to the key the alternative drawing is isomorphic to the Petersen graph; the drawing itself is not in the dataset.
+@@ option D | incorrect
+The maximum independent set has 4 vertices, not 3.
+@@ mistakes | Common mistakes
+- Confusing "no Hamiltonian cycle" with "no Hamiltonian path".
+@@ takeaways | GATE takeaway
+Petersen graph: $\chi = 3$, $\alpha = 4$, Hamiltonian path yes, Hamiltonian cycle no.
+
+=== 2022 | CS | 1 | CS | 51
+status: verified
+derived: A,B,C
+@@ concept | Concept: the Josephus recurrence
+$f(1) = 1$, $f(2n) = 2f(n) - 1$, $f(2n+1) = 2f(n) + 1$ has the closed form
+$$f(2^k + l) = 2l + 1\qquad (0 \le l < 2^k).$$
+Proof by induction: write $n = 2^{k-1} + l'$ and check both recurrences.
+@@ understanding | Understanding the question
+Which of the four statements about $f$ are true?
+@@ solution | Step-by-step solution
+1. **(A)** $2^n - 1 = 2^{n-1} + (2^{n-1} - 1)$, so $l = 2^{n-1} - 1$ and $f = 2l + 1 = 2^n - 1$. True.
+2. **(B)** $2^n = 2^n + 0$, $l = 0$: $f = 1$. True.
+3. **(C)** $5\cdot 2^n = 2^{n+2} + 2^n$, so $l = 2^n$ and $f = 2\cdot 2^n + 1 = 2^{n+1} + 1$. True.
+4. **(D)** $2^n + 1$: $l = 1$, $f = 3$, which equals $2^n + 1$ only for $n = 1$. In general false (for example $f(5) = 3 \ne 5$).
+
+| $n$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| $f(n)$ | 1 | 1 | 3 | 1 | 3 | 5 | 7 | 1 |
+@@ final | Final answer
+**Options A, B and C.**
+@@ option A | correct
+$f(2^n - 1) = 2^n - 1$ from the closed form with $l = 2^{n-1} - 1$.
+@@ option B | correct
+$2^n = 2^n + 0$, so $l = 0$ and $f(2^n) = 2\cdot 0 + 1 = 1$ (every power of two gives 1).
+@@ option C | correct
+$5\cdot 2^n = 2^{n+2} + 2^n$ gives $f = 2\cdot 2^n + 1 = 2^{n+1} + 1$.
+@@ option D | incorrect
+$f(2^n + 1) = 3$, which equals $2^n + 1$ only when $n = 1$; for $n = 2$, $f(5) = 3 \ne 5$.
+@@ mistakes | Common mistakes
+- Using the closed form with $l$ outside the range $0 \le l < 2^k$.
+@@ takeaways | GATE takeaway
+Josephus: write $n = 2^k + l$, then $f(n) = 2l + 1$ (rotate the leading binary 1 to the end).
+
+=== 2022 | CS | 1 | CS | 52
+status: verified
+derived: A
+@@ concept | Concept: the adjacency matrix of a simple undirected graph
+$A$ is symmetric 0/1 with zero diagonal. $(A^k)_{ij}$ counts walks of length exactly $k$ from $i$ to $j$.
+@@ understanding | Understanding the question
+Which properties hold for every simple undirected unweighted graph on $n$ vertices?
+@@ solution | Step-by-step solution
+1. **(A)** $(A^2)_{ii} = \sum_k A_{ik}A_{ki} = \sum_k A_{ik}^2 = \sum_k A_{ik} = \deg(i)$. True.
+2. **(B)** For a connected graph, entries of $A^{n-1} + I$ are all positive? Counter-example: the path $1 - 2 - 3$ ($n = 3$). $A^2$ has $(1,2)$ entry $0$ (no walk of length exactly 2 between adjacent vertices in a bipartite graph), and $I$ has $0$ off the diagonal, so $(A^2 + I)_{12} = 0$. False.
+3. **(C)** Sum of entries $\le 2(n-1)$ means at most $n-1$ edges, which does not prevent a cycle: a triangle plus isolated vertices (for $n = 5$: 3 edges $\le 4$) has a cycle. False.
+4. **(D)** "No row or column is all zero" means no isolated vertex, but the graph can still be disconnected: two disjoint edges on 4 vertices. False.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+$(A^2)_{ii}$ counts closed walks of length 2 from $i$, i.e. the number of neighbours, which equals $\deg(i)$.
+@@ option B | incorrect
+In a bipartite connected graph like the path $1-2-3$, adjacent vertices have no walk of length exactly $n - 1 = 2$, so $A^{n-1} + I$ still has zero entries.
+@@ option C | incorrect
+A graph with at most $n-1$ edges can contain a cycle (a triangle with two isolated vertices has 3 edges for $n = 5$) so it need not be acyclic.
+@@ option D | incorrect
+Two disjoint edges on four vertices have no isolated vertex, yet the graph is disconnected.
+@@ mistakes | Common mistakes
+- Forgetting parity: in a bipartite graph there are no walks of some lengths between some pairs.
+@@ takeaways | GATE takeaway
+$\text{diag}(A^2) = $ degrees; $(A^k)_{ij}$ counts walks of length exactly $k$, not at most $k$.
+
+=== 2022 | CS | 1 | CS | 53
+status: verified
+derived: A,C,D
+@@ concept | Concept: eigenvectors
+A non-zero vector $v$ is an eigenvector of $A$ if $Av = \lambda v$ for some scalar $\lambda$, i.e. $Av$ is a scalar multiple of $v$.
+@@ understanding | Understanding the question
+$A = \begin{pmatrix}-9&-6&-2&-4\\-8&-6&-3&-1\\20&15&8&5\\32&21&7&12\end{pmatrix}$. Which of the given vectors are eigenvectors?
+@@ solution | Step-by-step solution
+Compute $Av$ for each vector:
+
+| Option | $v$ | $Av$ | Multiple of $v$? |
+|---|---|---|---|
+| A | $(-1, 1, 0, 1)$ | $(-1, 1, 0, 1)$ | yes, $\lambda = 1$ |
+| B | $(1, 0, -1, 0)$ | $(-7, -5, 12, 25)$ | no |
+| C | $(-1, 0, 2, 2)$ | $(-3, 0, 6, 6)$ | yes, $\lambda = 3$ |
+| D | $(0, 1, -3, 0)$ | $(0, 3, -9, 0)$ | yes, $\lambda = 3$ |
+
+Example for B: first row $-9\cdot 1 + (-2)(-1) = -7$; the vector would have to be a multiple of $(1,0,-1,0)$ but $Av$ has non-zero second and fourth entries.
+@@ final | Final answer
+**Options A, C and D.**
+@@ option A | correct
+$Av = v$, so $v$ is an eigenvector with eigenvalue 1.
+@@ option B | incorrect
+$Av = (-7, -5, 12, 25)^T$ is not a multiple of $(1, 0, -1, 0)^T$.
+@@ option C | correct
+$A(-1,0,2,2)^T = (-3, 0, 6, 6)^T = 3\,(-1,0,2,2)^T$, so it is an eigenvector with eigenvalue 3.
+@@ option D | correct
+$A(0,1,-3,0)^T = (0, 3, -9, 0)^T = 3\,(0,1,-3,0)^T$, so it is also an eigenvector with eigenvalue 3.
+@@ mistakes | Common mistakes
+- Checking only some entries of $Av$; all four must be proportional to $v$.
+@@ takeaways | GATE takeaway
+To test an eigenvector, multiply and compare with a scalar multiple of the same vector.
+
+=== 2022 | CS | 1 | CS | 54
+status: verified
+derived: A,B,D
+@@ concept | Concept: direct-mapped cache address decomposition
+Address $=$ tag | index | offset. Two addresses conflict iff they have the same index but different tags; addresses in the same block (same tag and index) share a cache line.
+@@ understanding | Understanding the question
+2 KB direct-mapped cache, 64-byte blocks, 16-bit physical addresses. The access pattern is P, Q, R, S repeated 10 times. Addresses: P = 0xA248, Q = 0xC28A, R = 0xCA8A, S = 0xA262.
+@@ solution | Step-by-step solution
+1. Lines $= 2048/64 = 32$ (5 index bits); offset $= 6$ bits; tag $= 16 - 5 - 6 = 5$ bits.
+2. Decode:
+
+| Word | Address | Block number (addr/64) | Index | Tag |
+|---|---|---|---|---|
+| P | 0xA248 | 649 | 9 | 20 |
+| Q | 0xC28A | 778 | 10 | 24 |
+| R | 0xCA8A | 810 | 10 | 25 |
+| S | 0xA262 | 649 | 9 | 20 |
+
+3. P and S lie in the **same block** (index 9, tag 20); Q and R map to the same line (index 10) with different tags.
+4. **(A) Every access to S is a hit:** P loads the block first; S is in that block and nothing else uses index 9. True.
+5. **(B) P is never evicted:** index 9 is used only by the P/S block. True.
+6. **(C) At the end only R and S reside:** after the last round the cache holds the P/S block at index 9 and the block of R at index 10. P is resident too (it shares the block of S), so "only R and S" is false.
+7. **(D) Every access to R evicts Q:** Q and R conflict at index 10, and the order is Q then R in each round, so each R evicts Q (and each next Q evicts R). True.
+@@ final | Final answer
+**Options A, B and D.**
+@@ option A | correct
+S is in the block that P brought in, and no other word maps to index 9, so every access to S hits.
+@@ option B | correct
+Only the P/S block uses index 9, so once loaded it is never replaced.
+@@ option C | incorrect
+The cache also holds P (it shares a block with S), so the resident data are the P/S block and R; saying that "only R and S" reside is false because P is resident too.
+@@ option D | correct
+Q and R share index 10 with different tags, and R is accessed right after Q in each round, replacing Q.
+@@ mistakes | Common mistakes
+- Forgetting that words in the same 64-byte block are cached together.
+@@ takeaways | GATE takeaway
+Decode tag, index and block first; same block means shared line, same index with different tags means conflict.
+
+=== 2022 | CS | 1 | CS | 55
+status: verified
+derived: B,D
+@@ concept | Concept: CIDR blocks and route aggregation
+A prefix $a.b.c.d/p$ is a valid network only if the host bits are all zero, i.e. the address is a multiple of the block size. Several blocks are aggregated by a single prefix only if together they form one aligned block.
+@@ understanding | Understanding the question
+Routing table: $12.20.164.0/22$ (R1), $12.20.170.0/23$ (R2), $12.20.168.0/23$ (Interface 0), $12.20.166.0/23$ (Interface 1), default (R3). Which prefixes can be used to aggregate all the subnets?
+@@ solution | Step-by-step solution
+1. Ranges in the third octet: $164.0/22$ covers $164$ to $167$; $166.0/23$ covers $166$ to $167$ (inside the first block); $168.0/23$ covers $168$ and $169$; $170.0/23$ covers $170$ and $171$.
+2. All addresses are in $12.20.164.0$ to $12.20.171.255$: third octet $164..171$ (8 values).
+3. This is **not** one aligned block of size 8: a /21 block must start at a multiple of 8 ($160$ or $168$), and $164$ is not. So we need two aligned blocks:
+   - $12.20.164.0/22$ (third octet 164 to 167),
+   - $12.20.168.0/22$ (third octet 168 to 171).
+4. Check the options:
+   - **(A) $12.20.164.0/20$:** a /20 must start at a multiple of 16 in the third octet ($160$), so $164.0/20$ has non-zero host bits: not a valid network.
+   - **(B) $12.20.164.0/22$:** valid, covers the first four values. ✔
+   - **(C) $12.20.164.0/21$:** not aligned ($164$ is not a multiple of 8): invalid.
+   - **(D) $12.20.168.0/22$:** valid, covers the last four values. ✔
+@@ final | Final answer
+**Options B and D.**
+@@ option A | incorrect
+$12.20.164.0/20$ is not a valid prefix: for /20 the third octet must be a multiple of 16, and 164 is not.
+@@ option B | correct
+$12.20.164.0/22$ is aligned and covers $12.20.164.0$ to $12.20.167.255$ (the R1 and Interface 1 subnets).
+@@ option C | incorrect
+$12.20.164.0/21$ is not aligned: a /21 block begins at third-octet multiples of 8 ($160$ or $168$), not $164$.
+@@ option D | correct
+$12.20.168.0/22$ is aligned and covers $12.20.168.0$ to $12.20.171.255$ (the Interface 0 and R2 subnets).
+@@ mistakes | Common mistakes
+- Choosing a /21 because there are 8 consecutive third-octet values, ignoring alignment.
+@@ takeaways | GATE takeaway
+Aggregation needs aligned power-of-two blocks; check that the network address is a multiple of the block size.

@@ -496,7 +496,7 @@
       "D": "Neither S_1 nor S_2 is a tautology."
     },
     "correct_answer": ["B"],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Propositional Logic - Tautologies",
     "explanation": "Since ¬p ∧ (p ∨ q) ≡ (¬p ∧ p) ∨ (¬p ∧ q) ≡ ¬p ∧ q, S_1 becomes (¬p ∧ q) → q, which is always true (a tautology). S_2 becomes q → (¬p ∧ q), which is false when p = True and q = True.",
     "why_others_are_wrong": {
@@ -586,7 +586,7 @@
       "D": "Θ(1)"
     },
     "correct_answer": ["D"],
-    "subject": "Data Structures",
+    "subject": "Programming and Data Structures",
     "topic": "Binary Search Trees - Properties",
     "explanation": "Assuming n >= 2, inspect the root: if root->right is non-NULL, the root itself is strictly smaller than the maximum element; if root->right is NULL, the root is the maximum and root->left is strictly smaller than the maximum. This takes Θ(1) time.",
     "why_others_are_wrong": {
@@ -760,7 +760,7 @@
     "correct_answer": null,
     "accepted_min": 11,
     "accepted_max": 11,
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Graph Theory - Planar Graphs (Euler's Formula)",
     "explanation": "By Euler's formula for connected planar graphs, V - E + F = 2. Substituting V = 8 and F = 5 gives 8 - E + 5 = 2, so E = 11.",
     "difficulty": "Easy",
@@ -826,7 +826,7 @@
     "correct_answer": null,
     "accepted_min": 65,
     "accepted_max": 65,
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Combinatorics - Counting Assignments",
     "explanation": "The toughest job is fixed to the fastest computer and the easiest job to the slowest computer. The remaining 4 jobs can each be assigned to any of the 3 computers in 3^4 = 81 ways. Subtracting the 2^4 = 16 assignments where the middle-speed computer gets no job gives 81 - 16 = 65.",
     "difficulty": "Easy",
@@ -870,7 +870,7 @@
     "correct_answer": null,
     "accepted_min": 86,
     "accepted_max": 86,
-    "subject": "Data Structures",
+    "subject": "Programming and Data Structures",
     "topic": "Stacks and Queues - Basic Operations",
     "explanation": "Stack trace: [54] -> [54,52] -> [54] -> [54,55] -> [54,55,62] -> s = 62. Queue trace: [21] -> [21,24] -> [24] -> [24,28] -> [24,28,32] -> q = 24. Therefore s + q = 62 + 24 = 86.",
     "difficulty": "Easy",
@@ -938,7 +938,7 @@
     "correct_answer": null,
     "accepted_min": -7.75,
     "accepted_max": -7.75,
-    "subject": "Computer Organization and Architecture",
+    "subject": "Digital Logic",
     "topic": "Floating Point Representation - IEEE 754",
     "explanation": "S = 1 (negative). E = 129 => unbiased exponent = 129 - 127 = 2. Value = -(1.1111)_2 * 2^2 = -(111.11)_2 = -(4 + 2 + 1 + 0.5 + 0.25) = -7.75.",
     "difficulty": "Easy",
@@ -1225,7 +1225,7 @@
       "D": "Both G and H may not be cyclic."
     },
     "correct_answer": ["B"],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Group Theory - Lagrange's Theorem and Cyclic Groups",
     "explanation": "By Lagrange's theorem, |H| divides 6 and 1 < |H| < 6, so |H| is either 2 or 3 (both prime), making H always cyclic. However, G of order 6 can be S_3, which is non-abelian and therefore not cyclic.",
     "why_others_are_wrong": {
@@ -1285,7 +1285,7 @@
       "D": "diam(G) < diam(G_2) <= 2 diam(G)"
     },
     "correct_answer": ["A"],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Graph Theory - Graph Powers and Diameter",
     "explanation": "G_2 connects any two vertices at distance 1 or 2 in G. Thus any shortest path of length d in G can be traversed in ceil(d/2) steps in G_2, giving diam(G_2) = ceil(diam(G)/2) <= ceil(diam(G)/2).",
     "why_others_are_wrong": {
@@ -1315,7 +1315,7 @@
       "D": "The program will compile successfully and output 13 when executed."
     },
     "correct_answer": ["B"],
-    "subject": "Programming in C",
+    "subject": "Programming and Data Structures",
     "topic": "Operators - Short-Circuit Evaluation",
     "explanation": "For j = -3, -2, -1, (j >= 0) is false, so short-circuit && skips i++ (i stays 0). For j = 0, (j >= 0) is true and i++ returns 0 (false) while setting i = 1. For j = 1, 2, 3, i++ returns 1, 2, 3 (all true), adding 1 + 2 + 3 = 6 to count and leaving i = 4. After the loop, count = 6 + 4 = 10.",
     "why_others_are_wrong": {
@@ -1492,7 +1492,7 @@
       "D": "If a relation S is transitive and circular, then S is an equivalence relation."
     },
     "correct_answer": ["C"],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Relations - Equivalence Relations",
     "explanation": "If S is reflexive and circular: for symmetry, aSb and bSb (reflexive) imply bSa (circular); for transitivity, aSb and bSc imply cSa (circular), which implies aSc (symmetric). Thus S is an equivalence relation (C).",
     "why_others_are_wrong": {
@@ -1607,7 +1607,7 @@
       "D": "9, 5, 13, 6, 10, 14"
     },
     "correct_answer": ["C"],
-    "subject": "Databases",
+    "subject": "Algorithms",
     "topic": "Hashing - Dynamic Hashing",
     "explanation": "Checking binary keys in C: 10 (1010) and 6 (0110) map to bucket 10 and split on 3rd LSB; 7 (0111) maps alone to bucket 11; 9 (1001), 5 (0101), and 13 (1101) map to bucket 01, splitting on 3rd LSB (9 vs {5,13}) and then 4th LSB (5 vs 13); bucket 00 stays empty. This matches the diagram exactly.",
     "why_others_are_wrong": {
@@ -1634,7 +1634,7 @@
     "correct_answer": null,
     "accepted_min": 1023,
     "accepted_max": 1023,
-    "subject": "Programming in C",
+    "subject": "Programming and Data Structures",
     "topic": "Loops and Horner's Method",
     "explanation": "The function evaluates the polynomial Σ_{i=0}^{n-1} Y[i] x^(n-1-i) using Horner's rule. For n = 10, x = 2, and all Y[i] = 1, the result is 1 + 2 + 4 + ... + 2^9 = 2^10 - 1 = 1023.",
     "difficulty": "Easy",

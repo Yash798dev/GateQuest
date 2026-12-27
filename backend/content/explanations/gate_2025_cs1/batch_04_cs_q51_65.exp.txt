@@ -1,0 +1,344 @@
+# GATE 2025, paper CS-1 (session 1) - Computer Science Q51-65.
+
+=== 2025 | CS-1 | 1 | CS-1 | 51
+status: verified
+derived: 65468
+@@ concept | Concept: internal fragmentation with linked allocation
+With linked allocation every block reserves some bytes for the pointer, so the **data capacity** per block is $B - p$. A file occupies $\lceil\text{size}/\text{capacity}\rceil$ blocks, and the unused part of the **last** block is internal fragmentation. (The pointer bytes of the last block are used: they hold the NULL pointer.)
+@@ understanding | Understanding the question
+Disk blocks of 64 KB ($=2^{16}$ bytes); a file of 1 MB ($=2^{20}$ bytes); each block stores a 4-byte pointer (also in the last block).
+@@ solution | Step-by-step solution
+1. Data per block $=65\,536 - 4 = 65\,532$ bytes.
+2. Blocks needed $=\lceil 1\,048\,576/65\,532\rceil = 17$ (16 blocks hold $16\times 65\,532 = 1\,048\,512$ bytes).
+3. Bytes left for the last block: $1\,048\,576 - 1\,048\,512 = 64$.
+4. Wasted space in the last block $=65\,532 - 64 = 65\,468$ bytes.
+@@ final | Final answer
+**65468**
+@@ mistakes | Common mistakes
+- Dividing the file size by 65 536 (16 blocks): the pointers reduce the data capacity.
+@@ takeaways | GATE takeaway
+Linked allocation: capacity $=B - p$; fragmentation $=\text{capacity} - (\text{size} \bmod \text{capacity})$.
+
+=== 2025 | CS-1 | 1 | CS-1 | 52
+status: verified
+derived: 6
+@@ concept | Concept: leaders of basic blocks
+Leaders: (1) the first instruction; (2) every **target** of a jump; (3) every instruction **following** a jump. A basic block runs from a leader up to the instruction before the next leader.
+@@ understanding | Understanding the question
+Three-address code 1001 to 1017 with jumps: 1009 `if j <= 10 goto 1003`; 1011 `if i <= 10 goto 1002`; 1017 `if i <= 10 goto 1013`. How many basic blocks?
+@@ solution | Step-by-step solution
+1. First instruction: 1001.
+2. Targets: 1003, 1002, 1013.
+3. After jumps: 1010 (after 1009), 1012 (after 1011); 1017 is the last instruction.
+4. Leaders: 1001, 1002, 1003, 1010, 1012, 1013.
+
+| Block | Instructions |
+|---|---|
+| B1 | 1001 |
+| B2 | 1002 |
+| B3 | 1003-1009 |
+| B4 | 1010-1011 |
+| B5 | 1012 |
+| B6 | 1013-1017 |
+
+Six blocks.
+@@ final | Final answer
+**6**
+@@ mistakes | Common mistakes
+- Forgetting that a jump target (1002) in the middle of a straight-line run starts a new block.
+@@ takeaways | GATE takeaway
+List the leaders first, then count them: blocks = leaders.
+
+=== 2025 | CS-1 | 1 | CS-1 | 53
+status: verified
+derived: 11.85
+@@ concept | Concept: average memory access time of a two-level cache
+Weight each access time by the probability that the access is resolved at that level:
+$$\text{AMAT} = h_1 t_1 + (1 - h_1)h_2 t_2 + (1 - h_1)(1 - h_2)t_{mem}.$$
+Here the times are the *cumulative* access times shown in the figure (the time of an access that ends in that level, including the lookups of the upper levels).
+@@ understanding | Understanding the question
+Values read from the figure (as recorded in the dataset): L1 hit rate 0.95, time 10 ns; L2 hit rate 0.85 (of the accesses that miss L1), time 20 ns; main memory 200 ns.
+@@ solution | Step-by-step solution
+1. Resolved in L1: $0.95\times 10 = 9.5$ ns.
+2. Missed L1, hit L2: $0.05\times 0.85\times 20 = 0.85$ ns.
+3. Missed both: $0.05\times 0.15\times 200 = 1.5$ ns.
+4. AMAT $=9.5 + 0.85 + 1.5 = 11.85$ ns.
+@@ final | Final answer
+**11.85**
+@@ mistakes | Common mistakes
+- Using the hit rate of L2 as an overall rate instead of a conditional rate (given an L1 miss).
+@@ takeaways | GATE takeaway
+Multiply the miss probabilities of the upper levels by the hit probability of the current level.
+
+=== 2025 | CS-1 | 1 | CS-1 | 54
+status: verified
+derived: 6
+@@ concept | Concept: page replacement with limited lookahead
+At each page fault with all frames full, look at the **next four references** (including the current one). Among the resident pages evict the one whose next use inside this window is **farthest**; a page that does not appear in the window is the best victim.
+@@ understanding | Understanding the question
+Reference string $1,3,2,4,2,3,1,2,4,3,1,4$ with three initially empty frames. Count the page faults.
+@@ solution | Step-by-step solution
+
+| # | Ref | Frames (before $\to$ after) | Fault? | Decision (window of the next 4 references) |
+|---|---|---|---|---|
+| 1 | 1 | - $\to$ 1 | yes | free frame |
+| 2 | 3 | 1 $\to$ 1,3 | yes | free frame |
+| 3 | 2 | 1,3 $\to$ 1,2,3 | yes | free frame |
+| 4 | 4 | 1,2,3 | yes | window 4,2,3,1: next uses 2 at 2nd, 3 at 3rd, 1 at 4th: evict **1** $\to$ 2,3,4 |
+| 5 | 2 | 2,3,4 | no | |
+| 6 | 3 | 2,3,4 | no | |
+| 7 | 1 | 2,3,4 | yes | window 1,2,4,3: 2 at 2nd, 4 at 3rd, 3 at 4th: evict **3** $\to$ 1,2,4 |
+| 8 | 2 | 1,2,4 | no | |
+| 9 | 4 | 1,2,4 | no | |
+| 10 | 3 | 1,2,4 | yes | window 3,1,4: 1 at 2nd, 4 at 3rd, 2 not in the window: evict **2** $\to$ 1,3,4 |
+| 11 | 1 | 1,3,4 | no | |
+| 12 | 4 | 1,3,4 | no | |
+
+Faults at references 1, 2, 3, 4, 7, 10: **6** page faults.
+@@ final | Final answer
+**6**
+@@ mistakes | Common mistakes
+- Using the full future (true optimal replacement) or a window that excludes the current reference.
+@@ takeaways | GATE takeaway
+Bounded lookahead: restrict the "next use" search to the window; pages absent from it are the first victims.
+
+=== 2025 | CS-1 | 1 | CS-1 | 55
+status: review
+derived: 26
+note: The instances of the tables player, coach, team and members are shown in a figure on page 55 of the original paper and are not in the dataset's question text. The values below (coach Mark has cid = 102; the team with that coach has tid = 10; its members have pids 1 and 3 with ages 31 and 26) come from the dataset's own solution note and reproduce the key (26), but the tables themselves could not be checked.
+@@ concept | Concept: evaluating a nested SQL query
+Work from the inner query outward: find the matching rows, form the set for `IN`, and apply the aggregate to the filtered outer rows.
+@@ understanding | Understanding the question
+`SELECT MIN(P.age) FROM player P WHERE P.pid IN (SELECT M.pid FROM team T, coach C, members M WHERE C.cname = 'Mark' AND T.cid = C.cid AND M.tid = T.tid)`.
+@@ solution | Step-by-step solution
+1. Inner query: the coach named Mark ($cid = 102$), the team(s) he coaches (team MI, $tid = 10$), and the members of that team: $pid \in \{1, 3\}$.
+2. Outer query: the players with $pid \in \{1, 3\}$ have ages 31 and 26.
+3. $\text{MIN} = 26$.
+@@ final | Final answer
+**26** (as per the key).
+@@ mistakes | Common mistakes
+- Taking the minimum age over all players, or over all members of all teams.
+@@ takeaways | GATE takeaway
+Evaluate subqueries first; `IN` keeps only the listed keys.
+
+=== 2025 | CS-1 | 1 | CS-1 | 56
+status: verified
+derived: 0.951
+@@ concept | Concept: independent events
+For independent events the probability of all of them is the product of the probabilities.
+@@ understanding | Understanding the question
+5 bits, each flipped with probability 0.01, independently. Probability that the message arrives error-free?
+@@ solution | Step-by-step solution
+1. Each bit is received correctly with probability $1 - 0.01 = 0.99$, independently of the other bits.
+2. The message is error-free only if all 5 bits are correct: $P = 0.99^5 = 0.9509900499\ldots$.
+3. Rounded to three decimals this is $0.951$.
+@@ final | Final answer
+**0.951**
+@@ mistakes | Common mistakes
+- Using $1 - 5\times 0.01 = 0.95$ (first-order approximation), which is close but not exact.
+@@ takeaways | GATE takeaway
+Error-free probability $=(1-p)^n$.
+
+=== 2025 | CS-1 | 1 | CS-1 | 57
+status: verified
+derived: 7
+@@ concept | Concept: fragmenting at two routers
+Fragment data sizes must be multiples of 8 bytes (except for the last fragment); each fragment gets a 20-byte header. A later router fragments the fragments again if its MTU is smaller.
+@@ understanding | Understanding the question
+A message of 15 000 bytes (taken as a datagram with a 20-byte header, so 14 980 bytes of data) goes through Router 1 (MTU 5000) and Router 2 (MTU 3000). How many fragments reach the destination?
+@@ solution | Step-by-step solution
+1. **MTU 5000:** data per fragment $\le 4980$, rounded down to a multiple of 8: $4976$. $14\,980 = 3\times 4976 + 52$: **4 fragments** (data $4976, 4976, 4976, 52$).
+2. **MTU 3000:** data per fragment $\le 2980$, multiple of 8: $2976$. Each 4976-byte fragment splits into $2976 + 2000$ (2 fragments). The 52-byte fragment is small enough to stay whole.
+3. Total $=3\times 2 + 1 = 7$ fragments.
+4. (If the 15 000 bytes were treated as data only, the split is $3\times 4976 + 72$ and the count is again $3\times 2 + 1 = 7$.)
+@@ final | Final answer
+**7**
+@@ mistakes | Common mistakes
+- Fragmenting the original data directly for MTU 3000 instead of fragmenting each fragment.
+@@ takeaways | GATE takeaway
+Fragment at every link whose MTU is smaller than the packet; round data sizes down to multiples of 8.
+
+=== 2025 | CS-1 | 1 | CS-1 | 58
+status: verified
+derived: 0.302
+@@ concept | Concept: normalising a probability density
+$\int p(x)\,dx = 1$ determines the constant; probabilities are integrals of the density.
+@@ understanding | Understanding the question
+$p(x) = Cx^2$ on $[1,4]$, 0 elsewhere. Find $P(2 \le x \le 3)$.
+@@ solution | Step-by-step solution
+1. $\displaystyle C\int_1^4x^2dx = C\cdot\frac{64 - 1}{3} = 21C = 1 \Rightarrow C = \frac1{21}$.
+2. $\displaystyle P(2\le x\le 3) = \frac1{21}\cdot\frac{27 - 8}{3} = \frac{19}{63}\approx 0.3016$.
+@@ final | Final answer
+**0.302**
+@@ mistakes | Common mistakes
+- Forgetting to find $C$ first (using $C = 1$).
+@@ takeaways | GATE takeaway
+Normalise first, then integrate over the interval of interest.
+
+=== 2025 | CS-1 | 1 | CS-1 | 59
+status: verified
+derived: 5
+@@ concept | Concept: minimising a Mealy machine
+Two states are equivalent if they give the same outputs for both inputs and lead to equivalent states. Start with the partition by output vectors and refine until it is stable.
+@@ understanding | Understanding the question
+States $A..H$ with (next state, output) for $X = 0$ and $X = 1$: $A$: $F,B$ / $0,0$; $B$: $D,C$ / $0,0$; $C$: $F,E$ / $0,0$; $D$: $G,A$ / $1,0$; $E$: $D,C$ / $0,0$; $F$: $F,B$ / $1,1$; $G$: $G,H$ / $0,1$; $H$: $G,A$ / $1,0$.
+@@ solution | Step-by-step solution
+1. **Partition by outputs $(f_{X=0}, f_{X=1})$:** $\{A,B,C,E\}$ with $(0,0)$; $\{D,H\}$ with $(1,0)$; $\{F\}$ with $(1,1)$; $\{G\}$ with $(0,1)$.
+2. **Refine $\{A,B,C,E\}$ by next states:**
+
+| State | next on 0 (class) | next on 1 (class) |
+|---|---|---|
+| A | F ($\{F\}$) | B ($\{A,B,C,E\}$) |
+| B | D ($\{D,H\}$) | C ($\{A,B,C,E\}$) |
+| C | F ($\{F\}$) | E ($\{A,B,C,E\}$) |
+| E | D ($\{D,H\}$) | C ($\{A,B,C,E\}$) |
+
+   $A$ and $C$ agree; $B$ and $E$ agree; so the class splits into $\{A, C\}$ and $\{B, E\}$.
+3. **$\{D, H\}$:** both go to $G$ on 0 and to $A$ on 1: they stay together.
+4. The partition is now stable: $\{A,C\}, \{B,E\}, \{D,H\}, \{F\}, \{G\}$: **5 classes**.
+@@ final | Final answer
+**5**
+@@ mistakes | Common mistakes
+- Comparing only the next states and ignoring the outputs.
+@@ takeaways | GATE takeaway
+Minimal states $=$ number of classes of the stable output-and-successor partition.
+
+=== 2025 | CS-1 | 1 | CS-1 | 60
+status: review
+derived: 8
+note: The circuit (four D flip-flops) is a figure on page 60 of the original paper and is not in the dataset. The dataset describes it as a four-stage twisted-ring (Johnson) counter and its key accepts 7 or 8; the value 8 is derived here from that description, but the wiring could not be checked.
+@@ concept | Concept: Johnson (twisted-ring) counter
+A shift register of $n$ flip-flops whose last output (inverted) feeds the first input cycles through $2n$ distinct states, starting from any initial state that is on the cycle (for example $0000$).
+@@ understanding | Understanding the question
+Number of distinct states the circuit goes through before returning to its initial state.
+@@ solution | Step-by-step solution
+1. For four stages the cycle from $0000$ is: $0000 \to 1000 \to 1100 \to 1110 \to 1111 \to 0111 \to 0011 \to 0001 \to 0000$.
+2. That is 8 distinct states ($2n = 8$) before the initial state repeats.
+3. The key accepts 7 or 8, which allows for counting the initial state or not.
+@@ final | Final answer
+**8** (within the accepted range 7 to 8).
+@@ mistakes | Common mistakes
+- Using $n = 4$ states (a ring counter) or $2^4 = 16$ (a binary counter).
+@@ takeaways | GATE takeaway
+$n$-stage ring counter: $n$ states; Johnson counter: $2n$ states; binary counter: $2^n$ states.
+
+=== 2025 | CS-1 | 1 | CS-1 | 61
+status: verified
+derived: 5
+@@ concept | Concept: tracing a recursive function on an array
+`foo(S, size)` returns 0 for an empty array, 1 for a single element; otherwise it adds 1 if the first two elements differ and recurses on the rest. So it counts the number of **runs** of equal adjacent values.
+@@ understanding | Understanding the question
+`A = {0,1,2,2,2,0,0,1,1}`; value of `foo(A, 9)`.
+@@ solution | Step-by-step solution
+1. Compare neighbours: $(0,1)$ differ, $(1,2)$ differ, $(2,2)$ same, $(2,2)$ same, $(2,0)$ differ, $(0,0)$ same, $(0,1)$ differ, $(1,1)$ same.
+2. Number of differing pairs $=4$.
+3. The base case `size == 1` adds the final 1.
+4. `foo(A,9)` $=4 + 1 = 5$ (the five runs: $0 \mid 1 \mid 222 \mid 00 \mid 11$).
+@@ final | Final answer
+**5**
+@@ mistakes | Common mistakes
+- Counting the pairs that are equal or forgetting the base case 1.
+@@ takeaways | GATE takeaway
+Number of runs $=1 + $ number of positions where neighbours differ.
+
+=== 2025 | CS-1 | 1 | CS-1 | 62
+status: review
+derived: 5
+note: The contents of the linked lists L1 and L2 are shown in a figure on page 62 of the original paper; the dataset's solution note gives L1 = [1, 7, 12, 3, 9, 5, 11, 15, 8] and L2 = [1, 11, 6, 9, 15, 12, 4]. These values reproduce the key (5) but the figure itself could not be checked.
+@@ concept | Concept: deleting list nodes while traversing
+The loop examines `ptr1->next` each time. If its value occurs in L2, it is **unlinked** (and `ptr1` stays); otherwise `ptr1` advances. The head node of L1 is never examined.
+@@ understanding | Understanding the question
+How many nodes does L1 contain after the segment runs?
+@@ solution | Step-by-step solution
+1. L1 $=1, 7, 12, 3, 9, 5, 11, 15, 8$ (9 nodes). The head $1$ is not tested (although $1 \in L_2$).
+2. Test each following node against L2 $=\{1, 11, 6, 9, 15, 12, 4\}$:
+
+| Node | in L2? | action |
+|---|---|---|
+| 7 | no | keep |
+| 12 | yes | delete |
+| 3 | no | keep |
+| 9 | yes | delete |
+| 5 | no | keep |
+| 11 | yes | delete |
+| 15 | yes | delete |
+| 8 | no | keep |
+
+3. Four nodes deleted: $9 - 4 = 5$ remain ($1, 7, 3, 5, 8$).
+@@ final | Final answer
+**5** (as per the key).
+@@ mistakes | Common mistakes
+- Deleting the head because $1 \in L_2$; the loop starts at `ptr1->next`.
+@@ takeaways | GATE takeaway
+Check which node the loop compares: here `next` of the current node, never the head.
+
+=== 2025 | CS-1 | 1 | CS-1 | 63
+status: verified
+derived: 46
+@@ concept | Concept: digit extraction with a toggle
+`t` is the largest power of 10 not exceeding `n`. Each iteration extracts the leading digit `d` and removes it from `n`; `turn` toggles between 0 and 1 and only digits extracted when `turn == 1` are appended to `newnum`.
+@@ understanding | Understanding the question
+Trace the C function `gate(14362)` digit by digit and find the integer that it returns and `main` prints.
+@@ solution | Step-by-step solution
+1. $t$ starts at 1 and is multiplied by 10 while `n >= t`: $t = 100000$; then `t /= 10` gives $t = 10000$.
+
+| $t$ | $d$ | $n$ after | `turn` before | appended? | `newnum` |
+|---|---|---|---|---|---|
+| 10000 | 1 | 4362 | 0 | no | 0 |
+| 1000 | 4 | 362 | 1 | yes | 4 |
+| 100 | 3 | 62 | 0 | no | 4 |
+| 10 | 6 | 2 | 1 | yes | 46 |
+| 1 | 2 | 0 | 0 | no | 46 |
+
+2. The function returns $46$.
+@@ final | Final answer
+**46**
+@@ mistakes | Common mistakes
+- Starting `turn` at 1 (which would select digits 1, 3, 2 and give 132).
+@@ takeaways | GATE takeaway
+Alternate digits are selected: the 2nd and 4th from the left.
+
+=== 2025 | CS-1 | 1 | CS-1 | 64
+status: review
+derived: 5
+note: The weighted graph (four vertices, with the edge B-C labelled x) is a figure on page 64 of the original paper and is not in the dataset. The key (5) is followed, using the best alternative B-C path B-D-A-C with edge weights 1, 6, 3 (bottleneck 6) given in the dataset's solution note; the graph could not be checked.
+@@ concept | Concept: when an edge is in every MST
+An edge $e = (u,v)$ of weight $x$ is in **every** MST iff there is no alternative $u$-$v$ path all of whose edges weigh **at most** $x$ (otherwise $e$ is a heaviest edge of a cycle and an MST can avoid it). Equivalently, $x$ must be **strictly smaller** than the bottleneck (the minimum, over alternative paths, of the maximum edge weight).
+@@ understanding | Understanding the question
+Find the largest integer $x$ such that the edge $BC$ of weight $x$ is in every MST.
+@@ solution | Step-by-step solution
+1. Find the alternative paths from $B$ to $C$ avoiding the edge $BC$ and compute the maximum edge weight on each.
+2. According to the dataset's note the best alternative path is $B \to D \to A \to C$ with edge weights $1, 6, 3$: bottleneck $6$.
+3. $BC$ is in every MST iff $x < 6$. The largest integer is $x = 5$.
+@@ final | Final answer
+**5** (as per the key).
+@@ mistakes | Common mistakes
+- Allowing $x = 6$: then a tie makes an MST without $BC$ possible.
+@@ takeaways | GATE takeaway
+"In every MST" needs strictness against the min-bottleneck alternative path.
+
+=== 2025 | CS-1 | 1 | CS-1 | 65
+status: verified
+derived: 10
+@@ concept | Concept: double hashing
+Probe sequence: $h(k, i) = (h_1(k) + i\,h_2(k)) \bmod m$ for $i = 0, 1, 2, \dots$ until a free slot is found.
+@@ understanding | Understanding the question
+$h_1(k) = k \bmod 11$, $h_2(k) = 1 + (k \bmod 7)$, $m = 11$. Insert 63, 50, 25, 79, 67, 24 in this order; find the slot of 24.
+@@ solution | Step-by-step solution
+
+| Key | $h_1$ | $h_2$ | Probes | Slot |
+|---|---|---|---|---|
+| 63 | 8 | 1 | 8 | 8 |
+| 50 | 6 | 2 | 6 | 6 |
+| 25 | 3 | 5 | 3 | 3 |
+| 79 | 2 | 3 | 2 | 2 |
+| 67 | 1 | 5 | 1 | 1 |
+| 24 | 2 | 4 | 2 (full), 6 (full), 10 | **10** |
+
+For 24: $h_1 = 24 \bmod 11 = 2$; $h_2 = 1 + (24 \bmod 7) = 1 + 3 = 4$; probes $2, 6, 10, \dots$; slots 2 and 6 are occupied, slot 10 is free.
+@@ final | Final answer
+**10**
+@@ mistakes | Common mistakes
+- Using $h_2 = k \bmod 7$ without the $+1$ (which can be zero).
+@@ takeaways | GATE takeaway
+Add $h_2(k)$ at every probe; stop at the first empty slot.

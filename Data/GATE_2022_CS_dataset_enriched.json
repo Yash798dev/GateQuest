@@ -436,7 +436,7 @@
       "D": "It is not possible to reverse a singly linked list in O(1) space."
     },
     "correct_answer": ["A"],
-    "subject": "Data Structures",
+    "subject": "Programming and Data Structures",
     "topic": "Linked Lists - In-Place Reversal",
     "explanation": "Using three pointers (prev, curr, next), a singly linked list of n nodes can be reversed iteratively in-place in Θ(n) time and O(1) auxiliary space.",
     "why_others_are_wrong": {
@@ -466,7 +466,7 @@
       "D": "n/(2m)"
     },
     "correct_answer": ["B"],
-    "subject": "Data Structures",
+    "subject": "Algorithms",
     "topic": "Hashing - Simple Uniform Hashing",
     "explanation": "Each key—whether odd (hashed via h_1) or even (hashed via h_2)—maps to any given slot with probability 1/m. By linearity of expectation, the expected number of keys in a slot is Σ_{i=1}^n (1/m) = n/m.",
     "why_others_are_wrong": {
@@ -616,7 +616,7 @@
       "D": "10, 10, 14"
     },
     "correct_answer": ["D"],
-    "subject": "Programming in C",
+    "subject": "Programming and Data Structures",
     "topic": "Pointers and Arrays",
     "explanation": "p = &x; *p = 10 updates x to 10. &z[0] + 1 points to z[1], so *(&z[0] + 1) += 3 increments z[1] from 11 to 14 while z[0] remains 10. Thus it prints 10, 10, 14.",
     "why_others_are_wrong": {
@@ -790,7 +790,7 @@
       "D": "If G is commutative, then a subgroup of G need not be commutative."
     },
     "correct_answer": ["A", "B", "C"],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Group Theory - Abelian Groups",
     "explanation": "A: xyxy = xxyy implies yx = xy after left-cancelling x and right-cancelling y. B: x^2 = 1 for all x implies (xy)^2 = 1 = x^2 y^2, so G is commutative by A. C: Every group of prime order 2 is cyclic and hence commutative.",
     "why_others_are_wrong": {
@@ -815,7 +815,7 @@
     "correct_answer": null,
     "accepted_min": 509,
     "accepted_max": 509,
-    "subject": "Data Structures",
+    "subject": "Programming and Data Structures",
     "topic": "Binary Search Trees - Array Representation",
     "explanation": "For 1000 nodes (indices 0..999), levels 0..8 fill indices 0..510 and level 9 fills 511..999. Following right children from root 0 gives 0 → 2 → 6 → 14 → 30 → 62 → 126 → 254 → 510. Since 510 has no children (2*510+1 = 1021 > 999), 510 is the largest element, its parent 254 is the 2nd largest, and the left child of 254 (index 2*254 + 1 = 509, also a leaf) is the 3rd largest.",
     "difficulty": "Medium",
@@ -859,7 +859,7 @@
     "correct_answer": null,
     "accepted_min": 36,
     "accepted_max": 36,
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Graph Theory - Connectivity",
     "explanation": "A disconnected simple graph on n vertices has the maximum number of edges when it consists of K_{n-1} and one isolated vertex, giving C(n - 1, 2) edges. For n = 10, C(9, 2) = 9 * 8 / 2 = 36.",
     "difficulty": "Easy",
@@ -903,7 +903,7 @@
     "correct_answer": null,
     "accepted_min": 7,
     "accepted_max": 7,
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Combinatorics - Integer Partitions",
     "explanation": "This equals the number of integer partitions of 6 into at most 3 non-negative parts: (6,0,0), (5,1,0), (4,2,0), (4,1,1), (3,3,0), (3,2,1), and (2,2,2), giving 7 arrangements.",
     "difficulty": "Easy",
@@ -994,7 +994,7 @@
       "D": "x / (1 - x^2)^2 + 1 / (1 - x)"
     },
     "correct_answer": ["A"],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Combinatorics - Generating Functions",
     "explanation": "Write a_n = 1 + b_n, where b_n = n for odd n and 0 for even n. Then Σ a_n x^n = 1/(1-x) + (x + 3x^3 + 5x^5 + ...). Since d/dx (x / (1 - x^2)) = (1 + x^2)/(1 - x^2)^2 = 1 + 3x^2 + 5x^4 + ..., multiplying by x gives x(1 + x^2)/(1 - x^2)^2 + 1/(1 - x).",
     "why_others_are_wrong": {
@@ -1024,7 +1024,7 @@
       "D": "A^3 divided by 6"
     },
     "correct_answer": ["D"],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Graph Theory - Adjacency Matrix Powers",
     "explanation": "In a simple graph, (A^3)_{ii} counts closed walks of length 3 starting and ending at vertex i, which correspond strictly to triangles containing i. Each 3-cycle has 3 starting vertices and 2 traversal directions (clockwise and counter-clockwise), so tr(A^3) counts every 3-cycle 6 times. Dividing by 6 gives the exact count.",
     "why_others_are_wrong": {
@@ -1144,7 +1144,7 @@
       "D": "(B - C) > 0"
     },
     "correct_answer": ["B"],
-    "subject": "Computer Organization and Architecture",
+    "subject": "Digital Logic",
     "topic": "Floating Point Representation - IEEE 754",
     "explanation": "Decoding each register: R_A = -1.5 * 2^3 = -12.0; R_B = +1.125 * 2^5 = +36.0; R_C = +1.5 * 2^3 = +12.0. Checking B: A + B = -12 + 36 = 24 != C (12), so C = A + B is FALSE.",
     "why_others_are_wrong": {
@@ -1204,7 +1204,7 @@
       "D": "1 2 3\n13 14 15\n25 26 27"
     },
     "correct_answer": ["A"],
-    "subject": "Programming in C",
+    "subject": "Programming and Data Structures",
     "topic": "Multidimensional Arrays",
     "explanation": "Since j stays fixed at 0, the nested loops print row 0 of each of the three 3×3 slices: a[0][0][0..2] = 1 2 3, a[1][0][0..2] = 10 11 12, and a[2][0][0..2] = 19 20 21.",
     "why_others_are_wrong": {
@@ -1234,7 +1234,7 @@
       "D": "P x +"
     },
     "correct_answer": ["A"],
-    "subject": "Programming in C",
+    "subject": "Programming and Data Structures",
     "topic": "Bitwise Operators and ASCII Encoding",
     "explanation": "'P' = 80 (01010000_2) and 'x' = 120 (01111000_2). Computing: (a & b) = 80, so c = 80 + 42 = 122 ('z'); (a | b) = 120, so d = 120 - 45 = 75 ('K'); (a ^ b) = 40, so e = 40 + 43 = 83 ('S'). Printed with %c, the output is 'z K S'.",
     "why_others_are_wrong": {
@@ -1406,7 +1406,7 @@
       "D": "The size of the largest independent set of the given graph is 3. (A subset of vertices of a graph form an independent set if no two vertices of the subset are adjacent.)"
     },
     "correct_answer": ["A", "B", "C"],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Graph Theory - Petersen Graph",
     "explanation": "The Petersen graph contains 5-cycles (so chromatic number >= 3) and is 3-colorable (A). Although non-Hamiltonian, it is hypohamiltonian and contains a Hamiltonian path (B). The alternative drawing in option C is a standard isomorphic embedding of the Petersen graph (C).",
     "why_others_are_wrong": {
@@ -1434,7 +1434,7 @@
       "D": "f(2^n + 1) = 2^n + 1"
     },
     "correct_answer": ["A", "B", "C"],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Recurrence Relations - Josephus Problem",
     "explanation": "This is the Josephus recurrence with closed form f(2^k + l) = 2l + 1 for 0 <= l < 2^k. Thus: f(2^n - 1) = f(2^(n-1) + 2^(n-1) - 1) = 2^n - 1 (A); f(2^n) = 2(0) + 1 = 1 (B); f(5 * 2^n) = f(2^(n+2) + 2^n) = 2^(n+1) + 1 (C).",
     "why_others_are_wrong": {
@@ -1462,7 +1462,7 @@
       "D": "If there is at least a 1 in each of A's rows and columns, then the graph must be connected."
     },
     "correct_answer": ["A"],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Graph Theory - Adjacency Matrix Properties",
     "explanation": "(A^2)_{ii} = Σ_k A_{ik} A_{ki} = Σ_k (A_{ik})^2 = deg(v_i), so the diagonal entries of A^2 equal the vertex degrees (A).",
     "why_others_are_wrong": {
@@ -1618,7 +1618,7 @@
     "correct_answer": null,
     "accepted_min": 24,
     "accepted_max": 24,
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Graph Theory - Directed Spanning Trees (Arborescences)",
     "explanation": "Ignoring self-loops, edges go from i to j whenever i > j (a DAG). To form an arborescence rooted at 5, each vertex j ∈ {1, 2, 3, 4} independently chooses exactly one incoming edge from a vertex i > j (no cycles can form since all edges strictly decrease vertex indices). Choices: 1 for vertex 4, 2 for vertex 3, 3 for vertex 2, and 4 for vertex 1, giving 1 * 2 * 3 * 4 = 24.",
     "difficulty": "Medium",
@@ -1706,7 +1706,7 @@
     "correct_answer": null,
     "accepted_min": 0,
     "accepted_max": 0,
-    "subject": "Data Structures",
+    "subject": "Programming and Data Structures",
     "topic": "Queues - Queue Manipulation",
     "explanation": "Each time an element x is dequeued from Q1 and enqueued at the rear of Q2, all previously inserted elements in Q2 can be rotated behind x by dequeuing from Q2 and enqueuing back into Q2 (0 rotations for 1, 1 for 2, 2 for 3, 3 for 4). This reverses Q1 into Q2 using 0 Enqueue operations on Q1.",
     "difficulty": "Medium",

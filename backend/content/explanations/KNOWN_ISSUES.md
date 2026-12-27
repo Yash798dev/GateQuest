@@ -32,3 +32,32 @@ independently. They are stored as NEEDS_REVIEW with the reason in `note:`; the e
 * CS-1 Q53: the SDD1/SDD2 comparison table is missing.
 The CS-2 book (65 questions) has no review items; its figure-based questions were checked against the PDF.
 The 2026 datasets have no numbering collision, so all 130 questions import.
+
+## 4. Review items in the 2021-2025 books (official keys untouched)
+All figure-based items whose figure is not in the dataset are stored as NEEDS_REVIEW with the reason in `note:`
+(43 in total over all books). The explanation still teaches the method.
+* 2021 CS-1: GA 2, GA 4 (figures); Q28 (T flip-flop circuit); Q38 (four DFA drawings).
+* 2022 CS: GA 5, GA 10 (figures); Q12 (DFA), Q22 (network figure), Q56 (table instances); Q19 (the printed thread code
+  signals the wrong semaphores: as printed it would print BACBAC, the key BCA matches the intended ring); Q50 (second drawing).
+* 2023 CS: GA 10 (figure); Q19 (NFA drawings), Q37 (CFG edges reconstructed from the key), Q43 (circuit).
+* 2024 CS-1: GA 10 (figure); Q20 (ER diagrams), Q50 (DFA); Q48 (the numbers 220 and 210 are almost certainly 2^20 and
+  2^10 with lost superscripts: read literally the key is A, B, D as stored; with exponents it is B, D).
+* 2024 CS-2: Q60 (graph figure).
+* 2025 CS-1: GA 5, GA 9 (figures); Q40 (routing table), Q50 (DFA), Q55 (table instances), Q60 (circuit), Q62 (list
+  figure), Q64 (graph figure).
+* 2025 CS-2: GA 4, GA 10 (figures); Q31 (circuit), Q43 (K-map), Q59 (tree); Q50 (statement D's complement bar was lost in the dataset text).
+* 2026: see item 3.
+
+## 5. Other data quirks noticed while writing (nothing was changed)
+* 2024 CS-1: most option D texts end with the page footer "Computer Science and Information Technology Set 1 (CS1)", and
+  some questions have the options run together in the question text.
+* 2025 CS-2 Q55: the question text also contains the first sentence of Q56 (the pipeline stage delays belong to Q56).
+* 2021 CS-1: CS-section questions 1-10 collide with the GA numbers 1-10 on import (item 1); their explanations are kept in
+  `gate_2021_cs1` and are stored once the numbering question is resolved.
+* GA2 of 2023 and Q7 of 2020 have the official key "MTA" (marks to all); the books explain this and mark every option "incorrect".
+* In the 2025 CS-2 dataset GA3 and GA5 (and in 2026 CS-1 GA1) had a CS-style subject; GA-section questions now use "General Aptitude".
+
+## 6. Repaired while working
+* Two 2016 files (`batch_07_cs2_ga`, `batch_12_cs2_q41_55`) contained a carriage return where `\rvert` / `\rceil` had been
+  mis-escaped; fixed. Re-import the 2016 explanations to update the stored copies.
+* `explanations:import` could not match 2018-2023 questions (header `CS`, stored `CS-1`); fixed with `normalizePaperCode`.

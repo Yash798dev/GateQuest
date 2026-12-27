@@ -1,0 +1,277 @@
+# GATE 2024, paper CS-1 (session 5) - General Aptitude Q1-10.
+
+=== 2024 | CS-1 | 5 | GA | 1
+status: verified
+derived: A
+@@ concept | Concept: analogies of intensity
+In "dry $\to$ arid $\to$ parched" each word is a stronger version of the previous one. The second sequence must follow the same pattern: a mild act, a stronger act, the strongest act.
+@@ understanding | Understanding the question
+Complete "diet $\to$ fast $\to$ ________" so that the three words increase in intensity just like dry, arid, parched.
+@@ solution | Step-by-step solution
+1. **Diet:** eat less or eat selectively.
+2. **Fast:** eat nothing for a period (stronger).
+3. The next, strongest degree of going without food is **starve** (suffering from lack of food).
+4. *Feast*, *reject* and *deny* do not continue the "eating less and less" progression.
+@@ final | Final answer
+**Option A - starve.**
+@@ option A | correct
+Diet, fast, starve is a rising scale of food deprivation, parallel to dry, arid, parched.
+@@ option B | incorrect
+"Reject" is about refusing something, not a stronger degree of eating less than fasting.
+@@ option C | incorrect
+"Feast" means eating a great deal, the opposite direction of the sequence.
+@@ option D | incorrect
+"Deny" means to refuse to admit or to give; it does not continue the scale of food deprivation.
+@@ mistakes | Common mistakes
+- Choosing a word merely related to food or eating (such as "feast") rather than one that continues the intensity scale.
+@@ takeaways | GATE takeaway
+For intensity analogies, find the quality that increases (here, deprivation) and pick the next, stronger word.
+
+=== 2024 | CS-1 | 5 | GA | 2
+status: verified
+derived: D
+@@ concept | Concept: proportionality
+"$u$ is proportional to $v$" means $u = k\,v$ for a constant $k$. Substituting this relation and solving for the ratio gives a quantity that depends only on $k$.
+@@ understanding | Understanding the question
+$x, y$ are distinct, non-zero reals and $(x + y)$ is proportional to $(x - y)$. What can be said about the value of $x/y$?
+@@ solution | Step-by-step solution
+1. $x + y = k(x - y)$ for a constant $k$ (with $k \ne 1$, otherwise $y = 0$).
+2. Expand: $x + y = kx - ky \Rightarrow x(1 - k) = -y(1 + k)$, so $x(k - 1) = y(k + 1)$.
+3. Therefore $\dfrac{x}{y} = \dfrac{k + 1}{k - 1}$, which depends only on the constant of proportionality $k$.
+4. So the ratio is a constant, not depending on $x$ or $y$ individually.
+@@ final | Final answer
+**Option D - $x/y$ is a constant.**
+@@ option A | incorrect
+The ratio $\frac{x}{y} = \frac{k+1}{k-1}$ does not depend on the product $xy$; it is fixed once $k$ is fixed.
+@@ option B | incorrect
+It is not a function of $x$ alone: any pair $(x, y)$ in this proportion has the same ratio.
+@@ option C | incorrect
+It is not a function of $y$ alone either: the ratio is the same constant for every admissible pair.
+@@ option D | correct
+$x/y = (k+1)/(k-1)$ is a constant determined by the constant of proportionality.
+@@ mistakes | Common mistakes
+- Treating $k$ as a variable. It is a fixed constant for the given relation.
+@@ takeaways | GATE takeaway
+A proportionality statement between two linear expressions fixes the ratio of the variables.
+
+=== 2024 | CS-1 | 5 | GA | 3
+status: verified
+derived: A
+@@ concept | Concept: median
+The median is the middle value of the sorted data. For an even number $n$ of values it is the average of the two middle values (positions $n/2$ and $n/2 + 1$). It is not affected by extreme values such as 69 here.
+@@ understanding | Understanding the question
+Sample: 9, 18, 11, 14, 15, 17, 10, 69, 11, 13 ($n = 10$). Find the median.
+@@ solution | Step-by-step solution
+1. Sort: $9, 10, 11, 11, 13, 14, 15, 17, 18, 69$.
+2. $n = 10$ is even: the middle values are the 5th and 6th: $13$ and $14$.
+3. Median $=\dfrac{13 + 14}{2} = 13.5$.
+@@ final | Final answer
+**Option A - 13.5.**
+@@ option A | correct
+The average of the 5th and 6th values of the sorted sample.
+@@ option B | incorrect
+14 is the 6th value only; with ten observations the median is the average of the 5th and 6th.
+@@ option C | incorrect
+11 is the mode of the sample (it occurs twice), not its median; the median is the middle of the sorted list.
+@@ option D | incorrect
+18.7 is the arithmetic mean ($187/10$), pulled up by the outlier 69; it is not the median.
+@@ mistakes | Common mistakes
+- Forgetting to sort first, or confusing mean, median and mode.
+@@ takeaways | GATE takeaway
+Sort, then take the middle value (or the mean of the two middle values).
+
+=== 2024 | CS-1 | 5 | GA | 4
+status: verified
+derived: C
+@@ concept | Concept: amount versus number of coins
+The ratio of coin **counts** is not the ratio of **money**. Multiply each count by its denomination to get the money in that coin type.
+@@ understanding | Understanding the question
+Coins of Rs 1, Rs 5, Rs 10 are in the ratio $5:3:13$. What percentage of the total amount is in Rs 5 coins?
+@@ solution | Step-by-step solution
+1. Let the counts be $5k, 3k, 13k$.
+2. Money: $5k\times 1 = 5k$; $3k \times 5 = 15k$; $13k\times 10 = 130k$.
+3. Total $= 5k + 15k + 130k = 150k$.
+4. Share of Rs 5 coins $=\dfrac{15k}{150k} = 10\%$.
+@@ final | Final answer
+**Option C - 10%.**
+@@ option A | incorrect
+21% does not come from any correct count: the Rs 5 coins are about $14.3\%$ of the coins ($3/21$) and exactly 10% of the money.
+@@ option B | incorrect
+$14\tfrac27\%$ is the share of **coins** that are Rs 5 coins ($3/21$), not the share of the amount of money.
+@@ option C | correct
+$15k/150k = 10\%$ of the total amount is in Rs 5 coins.
+@@ option D | incorrect
+30% does not follow from the amounts $5k, 15k, 130k$; the Rs 5 coins make up only one tenth of the money.
+@@ mistakes | Common mistakes
+- Using the count ratio $3/21$ instead of the value ratio.
+@@ takeaways | GATE takeaway
+Money $=$ count $\times$ denomination; compute the percentage on amounts, not counts.
+
+=== 2024 | CS-1 | 5 | GA | 5
+status: verified
+derived: A
+@@ concept | Concept: logarithm rules
+$\log a + \log b = \log(ab)$ and $n\log a = \log a^n$. If $\log X = \log Y$ then $X = Y$.
+@@ understanding | Understanding the question
+$\log(p^2 + q^2) = \log p + \log q + 2\log 3$ for positive $p, q$. Find $\dfrac{p^4 + q^4}{p^2q^2}$.
+@@ solution | Step-by-step solution
+1. Right side $=\log(pq) + \log 9 = \log(9pq)$.
+2. So $p^2 + q^2 = 9pq$.
+3. Square both sides: $p^4 + 2p^2q^2 + q^4 = 81p^2q^2$.
+4. Hence $p^4 + q^4 = 79\,p^2q^2$ and $\dfrac{p^4 + q^4}{p^2q^2} = 79$.
+@@ final | Final answer
+**Option A - 79.**
+@@ option A | correct
+Squaring $p^2 + q^2 = 9pq$ gives $p^4 + q^4 = 81p^2q^2 - 2p^2q^2 = 79p^2q^2$.
+@@ option B | incorrect
+81 is $(p^2+q^2)^2/(p^2q^2)$; the required expression excludes the cross term $2p^2q^2$.
+@@ option C | incorrect
+9 is the value of $(p^2 + q^2)/(pq)$, not of $(p^4 + q^4)/(p^2q^2)$.
+@@ option D | incorrect
+83 would result from adding $2$ instead of subtracting it: $(p^4+q^4) = (p^2+q^2)^2 - 2p^2q^2$.
+@@ mistakes | Common mistakes
+- Forgetting the $2p^2q^2$ cross term when squaring $p^2 + q^2$.
+@@ takeaways | GATE takeaway
+$p^4 + q^4 = (p^2 + q^2)^2 - 2p^2q^2$.
+
+=== 2024 | CS-1 | 5 | GA | 6
+status: verified
+derived: C
+@@ concept | Concept: idioms with "head"
+- **keep one's head down:** stay out of trouble, concentrate on one's task;
+- **head out:** leave for a place;
+- **have a head for something:** have a talent for it;
+- **a cool head on one's shoulders:** a calm, sensible character.
+@@ understanding | Understanding the question
+"Steve was advised to keep his head (i) before heading (ii) to bat; for, while he had a head (iii) batting, he could only do so with a cool head (iv) his shoulders."
+@@ solution | Step-by-step solution
+1. (i) **down**: keep his head down (stay focused) before going out to bat.
+2. (ii) **out**: "heading out to bat" (going out onto the field).
+3. (iii) **for**: "a head for batting" (a talent for batting).
+4. (iv) **on**: "a cool head on his shoulders".
+5. The combination down, out, for, on is option C.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+It has "heading down to bat" (not idiomatic), "a head on batting" and "head for his shoulders": the prepositions are wrong in (ii), (iii) and (iv).
+@@ option B | incorrect
+It has "keep his head on" in (i), where the idiom is "keep one's head down", and "a head down batting" in (ii) and (iii).
+@@ option C | correct
+down / out / for / on gives the four standard phrases.
+@@ option D | incorrect
+It has "keep his head on" in (i), "a head on batting" in (iii) and "a cool head for his shoulders" in (iv), all unidiomatic.
+@@ mistakes | Common mistakes
+- Using "on" with "a head for batting" (talent) instead of "for".
+@@ takeaways | GATE takeaway
+Fixed preposition collocations decide idiom questions: learn them as phrases.
+
+=== 2024 | CS-1 | 5 | GA | 7
+status: verified
+derived: A
+@@ concept | Concept: tube and cube from a sheet
+Joining two opposite edges of a rectangle gives a cylinder: the **joined edges' length is the height** and the other side becomes the **circumference**. Cylinder volume $\pi r^2h$ with $2\pi r =$ circumference. A cube of side $s$ has surface area $6s^2$.
+@@ understanding | Understanding the question
+Sheet $54\times 4$ cm. The two longer edges (54 cm) are joined, so the tube's height is $54$ cm and its circumference $4$ cm. A cube has surface area equal to the sheet's area. Find the ratio of volumes.
+@@ solution | Step-by-step solution
+1. Cylinder: $2\pi r = 4 \Rightarrow r = \dfrac{2}{\pi}$; $V_{cyl} = \pi r^2 h = \pi\cdot\dfrac{4}{\pi^2}\cdot 54 = \dfrac{216}{\pi}$.
+2. Cube: surface area $= 54\times 4 = 216 = 6s^2 \Rightarrow s^2 = 36,\ s = 6$; $V_{cube} = 216$.
+3. Ratio $=\dfrac{216/\pi}{216} = \dfrac1\pi$.
+@@ final | Final answer
+**Option A - $1/\pi$.**
+@@ option A | correct
+$V_{cyl} = 216/\pi$ and $V_{cube} = 216$, so the ratio is $1/\pi$.
+@@ option B | incorrect
+$2/\pi$ would need a cylinder volume of $432/\pi$, i.e. twice what the data give.
+@@ option C | incorrect
+$3/\pi$ does not follow from $r = 2/\pi$, $h = 54$, and a cube of side 6.
+@@ option D | incorrect
+$4/\pi$ would need a cylinder volume of $864/\pi$, four times the computed $216/\pi$.
+@@ mistakes | Common mistakes
+- Using the 54 cm side as the circumference (that corresponds to joining the shorter edges).
+@@ takeaways | GATE takeaway
+Joined edges give the height; the perpendicular side gives the circumference.
+
+=== 2024 | CS-1 | 5 | GA | 8
+status: verified
+derived: C
+@@ concept | Concept: energy share to mass
+Mass of a nutrient $=\dfrac{\text{energy from it}}{\text{energy density}}$. Percentages in the pie chart refer to the share of the **energy**.
+@@ understanding | Understanding the question
+A 2000 kcal diet; the chart gives energy shares: carbohydrates 35%, proteins 20%, unsaturated fat 20%, saturated fat 20%, trans fat 5%. All three fats have energy density 9 kcal/g. Find the grams of fat.
+@@ solution | Step-by-step solution
+1. Fat energy share $=20\% + 20\% + 5\% = 45\%$.
+2. Fat energy $=0.45\times 2000 = 900$ kcal.
+3. Fat mass $=\dfrac{900}{9} = 100$ g.
+@@ final | Final answer
+**Option C - 100 g.**
+@@ option A | incorrect
+44.4 g $= 400/9$ corresponds to counting only one of the 20% fat slices (400 kcal); the three fats together contribute 45%.
+@@ option B | incorrect
+77.8 g $= 700/9$ corresponds to the 35% share of carbohydrates (700 kcal) divided by 9, which is not the fat share.
+@@ option C | correct
+Fat gives $45\%$ of $2000 = 900$ kcal, and $900\ \text{kcal} / 9\ \text{kcal/g} = 100$ g.
+@@ option D | incorrect
+3600 is $900 \times 4$: it multiplies the fat energy by 4 instead of dividing it by 9 kcal/g.
+@@ mistakes | Common mistakes
+- Adding only two of the three fat types.
+@@ takeaways | GATE takeaway
+Sum the shares, convert to energy, divide by the energy density.
+
+=== 2024 | CS-1 | 5 | GA | 9
+status: verified
+derived: A
+@@ concept | Concept: folding a sheet along a line of symmetry
+A fold along the line of symmetry perpendicular to the **long** edge halves that edge and leaves the other dimension unchanged. After each fold, the roles of "long" and "short" edge are re-evaluated.
+@@ understanding | Understanding the question
+A $20\times 8$ cm sheet is folded 3 times, each time along the line of symmetry perpendicular to its long edge. Find the perimeter of the folded sheet.
+@@ solution | Step-by-step solution
+
+| Fold | Before | Long edge | After |
+|---|---|---|---|
+| 1 | $20 \times 8$ | 20 | $10 \times 8$ |
+| 2 | $10 \times 8$ | 10 | $5 \times 8$ |
+| 3 | $5 \times 8$ | 8 | $5 \times 4$ |
+
+Perimeter of the final $5\times 4$ rectangle $=2(5 + 4) = 18$ cm.
+@@ final | Final answer
+**Option A - 18.**
+@@ option A | correct
+The sheet is $5\times 4$ after three folds, perimeter $18$.
+@@ option B | incorrect
+24 is the perimeter of an $8\times 4$ rectangle; the third fold halves the 8 cm edge and leaves 5 cm unchanged, giving $5\times 4$.
+@@ option C | incorrect
+20 is the perimeter of a $6\times 4$ rectangle; the final sheet is $5\times 4$, whose perimeter is 18.
+@@ option D | incorrect
+21 is odd, but the perimeter of a rectangle is $2(l + w)$, always even; here it is $2(5+4) = 18$.
+@@ mistakes | Common mistakes
+- Halving the 20 cm side three times (giving $2.5\times 8$) instead of folding the current long edge each time.
+@@ takeaways | GATE takeaway
+Re-identify the long edge after every fold.
+
+=== 2024 | CS-1 | 5 | GA | 10
+status: review
+derived: A
+note: The figure (a unit-square arrangement and the line AB) is on page 7 of the original paper and the dataset only describes it as a figure that is reflected about AB. The key (A) is followed; the number of squares to add could not be counted from the figure.
+@@ concept | Concept: making a figure symmetric about a line
+For a line of symmetry AB, every shaded square must have a **mirror image** shaded on the other side of AB at the same distance. The least number of squares to add equals the number of shaded squares whose mirror image is not yet shaded (squares on AB itself need no partner).
+@@ understanding | Understanding the question
+How many squares must be added so that AB becomes a line of symmetry?
+@@ solution | Step-by-step solution
+1. For every shaded square, locate its mirror image across AB.
+2. Count the mirror positions that are not shaded yet; shading each of them is necessary.
+3. No other squares are needed, so this count is the minimum.
+4. According to the official key, the count for the given figure is 6.
+@@ final | Final answer
+**Option A - 6** (as per the official key).
+@@ option A | correct
+According to the key, 6 mirror positions are still empty in the figure, so 6 squares must be added.
+@@ option B | incorrect
+4 squares are fewer than the number of unmatched mirror positions in the figure (6 according to the key).
+@@ option C | incorrect
+5 squares would leave one mirror position unfilled, so AB would still not be a line of symmetry (key: 6).
+@@ option D | incorrect
+7 is more than necessary: the least number is 6 according to the key.
+@@ mistakes | Common mistakes
+- Counting squares on the line AB itself, which are their own mirror images.
+@@ takeaways | GATE takeaway
+Reflect every shaded square across the axis and count the positions still empty.

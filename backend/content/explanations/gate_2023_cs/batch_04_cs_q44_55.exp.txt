@@ -1,0 +1,357 @@
+# GATE 2023, paper CS (session 1) - Computer Science Q44-55.
+
+=== 2023 | CS | 1 | CS | 44
+status: verified
+derived: C
+@@ concept | Concept: implementing a Boolean function with multiplexers
+A $2^k : 1$ multiplexer with select lines $S$ outputs the data input addressed by $S$. To realise a function, tie each data input to the **value of the function** for the corresponding select combination. A 2:1 multiplexer M3 on top selects between the outputs of M1 and M2 using the third variable.
+@@ understanding | Understanding the question
+M1 (inputs $X_0$ to $X_3$) and M2 (inputs $X_4$ to $X_7$) are 4:1 multiplexers with selects $(S_1, S_0) = (A, C)$. M3 chooses M1 when $B = 0$ and M2 when $B = 1$. Find $X_0 \ldots X_7$ realising $F = A' + A'C' + AB'C$.
+@@ solution | Step-by-step solution
+1. Simplify: $A' + A'C' = A'$ (absorption), so $F = A' + AB'C$.
+2. **$B = 0$ (M1):** $F = A' + AC$. For $(A, C) = 00, 01, 10, 11$: $1,\ 1,\ 0,\ 1$. So $X_0..X_3 = 1, 1, 0, 1$.
+3. **$B = 1$ (M2):** $B' = 0$ so $F = A'$. For $(A, C) = 00, 01, 10, 11$: $1,\ 1,\ 0,\ 0$. So $X_4..X_7 = 1, 1, 0, 0$.
+4. Together: $(X_0, \dots, X_7) = (1, 1, 0, 1, 1, 1, 0, 0)$.
+
+| $B$ | $(A,C)$ | 00 | 01 | 10 | 11 |
+|---|---|---|---|---|---|
+| 0 | $F$ | 1 | 1 | 0 | 1 |
+| 1 | $F$ | 1 | 1 | 0 | 0 |
+@@ final | Final answer
+**Option C - (1, 1, 0, 1, 1, 1, 0, 0).**
+@@ option A | incorrect
+$(1,1,0,0,1,1,1,0)$ has $X_3 = 0$ (should be 1 since $F(A{=}1, B{=}0, C{=}1) = 1$) and $X_6 = 1$ (should be 0).
+@@ option B | incorrect
+$(1,1,0,0,1,1,0,1)$ has $X_3 = 0$ instead of 1 and $X_7 = 1$ instead of 0.
+@@ option C | correct
+It matches the truth table of $F$ in all eight positions.
+@@ option D | incorrect
+$(0,0,1,1,0,1,1,1)$ gives $F = 0$ for $A = 0$, but $F = A' + \dots$ equals 1 whenever $A = 0$.
+@@ mistakes | Common mistakes
+- Using $B$ as a select of M1 and M2 instead of M3.
+@@ takeaways | GATE takeaway
+Fill the data inputs with the truth-table values, ordered exactly as the select lines count.
+
+=== 2023 | CS | 1 | CS | 45
+status: verified
+derived: C
+@@ concept | Concept: multiplying IEEE 754 numbers
+Value $=(-1)^S\times 1.F\times 2^{E-127}$. For a product: the sign is the XOR of the signs, the exponents add, and the mantissas multiply (renormalise if the product $\ge 2$). When one operand is a power of two its mantissa is exactly 1.0, so the product just changes the exponent (and possibly the sign).
+@@ understanding | Understanding the question
+$P = \text{0xC1800000}$, $Q = \text{0x3F5C2EF4}$. Find the hex word of $P\times Q$.
+@@ solution | Step-by-step solution
+1. $P$: sign 1, exponent $\text{0x83} = 131 \to 131 - 127 = 4$, fraction 0, so $P = -1.0\times 2^4 = -16$.
+2. $Q$: sign 0, exponent $\text{0x7E} = 126 \to -1$, fraction $\text{0x5C2EF4}$ (so $Q = 1.72\ldots\times 2^{-1} \approx 0.86$).
+3. Product: sign $= 1\oplus 0 = 1$; exponent $= 126 + 4 = 130$ (i.e. $2^{-1}\cdot 2^{4} = 2^3$); mantissa $= 1.0\times 1.F_Q$ unchanged, no renormalisation.
+4. Assemble: sign 1, exponent $130 = 10000010_2$, fraction unchanged $\text{0x5C2EF4}$:
+   $1\,10000010\,1011100\ldots = \text{0xC15C2EF4}$.
+5. Check numerically: $-16 \times 0.8601 = -13.76$; $\text{0xC15C2EF4}$ decodes to $-13.76$ ✓.
+@@ final | Final answer
+**Option C - 0xC15C2EF4.**
+@@ option A | incorrect
+0x404C2EF4 is positive (sign 0) and has exponent $0x80 = 128$, so its value is about $+3.2$; the product is negative.
+@@ option B | incorrect
+0x405C2EF4 is positive and equals about $+3.44$; it has the correct fraction but the wrong sign and exponent.
+@@ option C | correct
+Sign negative, exponent 130, fraction of $Q$ unchanged: $-13.76$.
+@@ option D | incorrect
+0xC14C2EF4 has the right sign and exponent, but its fraction field begins $\text{0x4C}\ldots$ instead of $\text{0x5C}\ldots$, so the mantissa is wrong.
+@@ mistakes | Common mistakes
+- Forgetting to flip the sign bit when multiplying by a negative number.
+@@ takeaways | GATE takeaway
+Multiplying by $\pm 2^k$ only adds $k$ to the exponent field and may flip the sign bit.
+
+=== 2023 | CS | 1 | CS | 46
+status: verified
+derived: B
+@@ concept | Concept: heap operations
+A max-heap stored in an array of $n$ elements has height $\lfloor \log_2 n\rfloor$.
+- **INSERT:** put the key at the end, then **sift up** along the path to the root: $O(\log n)$.
+- **EXTRACT-MAX:** remove the root, move the last element to the root, then **sift down** (max-heapify): $O(\log n)$.
+@@ understanding | Understanding the question
+Which statement describes the worst-case running times of INSERT and EXTRACT-MAX correctly?
+@@ solution | Step-by-step solution
+1. Finding the maximum is $O(1)$, but extracting it must restore the heap property, which takes up to one swap per level: $O(\log n)$.
+2. Inserting needs up to one swap per level too: $O(\log n)$.
+3. Hence both are $O(\log n)$: option B.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+Neither operation can be constant-time in the worst case: each may have to move an element across all $\log n$ levels.
+@@ option B | correct
+Both operations walk a root-to-leaf path at most once: $O(\log n)$.
+@@ option C | incorrect
+INSERT is not $O(n)$: sift-up follows one path. And EXTRACT-MAX is not $O(1)$ because the heap must be repaired.
+@@ option D | incorrect
+EXTRACT-MAX is not $O(1)$: after removing the root, the replacement must be sifted down.
+@@ mistakes | Common mistakes
+- Treating "get the maximum" ($O(1)$) as the same as "extract the maximum" ($O(\log n)$).
+@@ takeaways | GATE takeaway
+Binary heap: peek $O(1)$, insert and extract $O(\log n)$, build $O(n)$.
+
+=== 2023 | CS | 1 | CS | 47
+status: verified
+derived: C
+@@ concept | Concept: postorder recursion that returns a subtree sum
+`foo(p)` computes `p->val + foo(left) + foo(right)` and **prints this value after both recursive calls have returned**: so the printing order is **postorder** (left, right, node), and the number printed for a node is the **sum of its subtree**.
+@@ understanding | Understanding the question
+Tree: root 10; left child 5 (with children 3 and 8); right child 11 (with child 13).
+
+```svg
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 240' width='500' height='240'><rect width='500' height='240' fill='#ffffff'/><line x1='240' y1='30' x2='130' y2='100' stroke='#6b7280' stroke-width='1.6' /><line x1='240' y1='30' x2='350' y2='100' stroke='#6b7280' stroke-width='1.6' /><line x1='130' y1='100' x2='70' y2='175' stroke='#6b7280' stroke-width='1.6' /><line x1='130' y1='100' x2='190' y2='175' stroke='#6b7280' stroke-width='1.6' /><line x1='350' y1='100' x2='350' y2='175' stroke='#6b7280' stroke-width='1.6' /><circle cx='240' cy='30' r='17' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='240' y='34' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>10</text><text x='266' y='18' text-anchor='start' font-size='11' fill='#065f46' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>prints 50</text><text x='214' y='54' text-anchor='middle' font-size='11' fill='#b45309' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>#6</text><circle cx='130' cy='100' r='17' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='130' y='104' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>5</text><text x='156' y='88' text-anchor='start' font-size='11' fill='#065f46' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>prints 16</text><text x='104' y='124' text-anchor='middle' font-size='11' fill='#b45309' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>#3</text><circle cx='350' cy='100' r='17' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='350' y='104' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>11</text><text x='376' y='88' text-anchor='start' font-size='11' fill='#065f46' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>prints 24</text><text x='324' y='124' text-anchor='middle' font-size='11' fill='#b45309' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>#5</text><circle cx='70' cy='175' r='17' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='70' y='179' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>3</text><text x='96' y='163' text-anchor='start' font-size='11' fill='#065f46' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>prints 3</text><text x='44' y='199' text-anchor='middle' font-size='11' fill='#b45309' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>#1</text><circle cx='190' cy='175' r='17' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='190' y='179' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>8</text><text x='216' y='163' text-anchor='start' font-size='11' fill='#065f46' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>prints 8</text><text x='164' y='199' text-anchor='middle' font-size='11' fill='#b45309' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>#2</text><circle cx='350' cy='175' r='17' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='350' y='179' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>13</text><text x='376' y='163' text-anchor='start' font-size='11' fill='#065f46' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>prints 13</text><text x='324' y='199' text-anchor='middle' font-size='11' fill='#b45309' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>#4</text><text x='20' y='222' text-anchor='start' font-size='12' fill='#374151' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>print order (postorder): 3, 8, 16, 13, 24, 50</text></svg>
+```
+@@ solution | Step-by-step solution
+1. Postorder: $3, 8, 5, 13, 11, 10$.
+2. Printed values (subtree sums): leaf 3 prints 3; leaf 8 prints 8; node 5 prints $5 + 3 + 8 = 16$; leaf 13 prints 13; node 11 prints $11 + 13 = 24$; root 10 prints $10 + 16 + 24 = 50$.
+3. Output: `3 8 16 13 24 50`.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+`3 8 5 13 11 10` prints the node values in postorder, but the function prints subtree sums, not node values.
+@@ option B | incorrect
+`3 5 8 10 11 13` is the sorted order (an inorder-like listing); the function does postorder with sums.
+@@ option C | correct
+The function prints subtree sums in postorder: 3, 8, 16 (node 5), 13, 24 (node 11), 50 (root).
+@@ option D | incorrect
+`3 16 8 50 24 13` is not a postorder sequence: it prints the sum of node 5 (16) before leaf 8.
+@@ mistakes | Common mistakes
+- Printing the plain node value instead of `retval`.
+@@ takeaways | GATE takeaway
+`printf` after the recursive calls = postorder; the printed number is the returned subtree sum.
+
+=== 2023 | CS | 1 | CS | 48
+status: verified
+derived: D
+@@ concept | Concept: counting permutations with block constraints
+Choose where the constrained elements go, arrange them in the allowed ways, and arrange the others freely.
+@@ understanding | Understanding the question
+$U = \{1..n\}$, disjoint $A, B \subseteq U$ with $|A| = |B| = k$. A permutation of $U$ separates $A$ from $B$ if all of $A$ comes before all of $B$, or all of $B$ before all of $A$. Count such permutations.
+@@ solution | Step-by-step solution
+1. Choose the $2k$ positions that will be occupied by the elements of $A \cup B$: $\binom{n}{2k}$ ways.
+2. The remaining $n - 2k$ elements fill the other positions in any order: $(n-2k)!$.
+3. In the chosen $2k$ positions (read left to right): either the first $k$ are $A$ and the last $k$ are $B$, or the other way round: **2** choices.
+4. Arrange $A$'s elements in their $k$ positions: $k!$; $B$'s: $k!$.
+5. Total $=2\binom{n}{2k}(n-2k)!\,(k!)^2$.
+6. Check with $n = 2k$: it gives $2(k!)^2$, the permutations with all of $A$ before all of $B$ or the reverse ✓.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+$n!$ counts all permutations; most of them mix elements of $A$ and $B$.
+@@ option B | incorrect
+It selects positions and arranges the rest but does not count the arrangements of $A$ and $B$ inside their positions.
+@@ option C | incorrect
+It includes $(k!)^2$ for the orders inside $A$ and $B$ but only one of the two orders of the blocks ($A$ before $B$); the reverse is also allowed.
+@@ option D | correct
+The factor 2 accounts for the two block orders; $(k!)^2$ for the internal orders; $\binom{n}{2k}(n-2k)!$ for the placement of the rest.
+@@ mistakes | Common mistakes
+- Forgetting the factor 2 (A before B or B before A).
+@@ takeaways | GATE takeaway
+Pick positions, then arrange: positions $\times$ allowed patterns $\times$ internal orders.
+
+=== 2023 | CS | 1 | CS | 49
+status: verified
+derived: B,C,D
+@@ concept | Concept: the quotient of a function by its fibres
+For a surjection $f : A \to B$ the relation $a_1 \sim a_2 \Leftrightarrow f(a_1) = f(a_2)$ partitions $A$ into the fibres $f^{-1}(b)$. The induced map $F([x]) = f(x)$ from the set of classes to $B$ is the standard "first isomorphism theorem for sets": a bijection.
+@@ understanding | Understanding the question
+Which statements about $F: E \to B$ are true?
+@@ solution | Step-by-step solution
+1. **Well-defined:** if $[x_1] = [x_2]$ then $x_1 \sim x_2$ so $f(x_1) = f(x_2)$: the value does not depend on the representative. So (A) "F is NOT well-defined" is false.
+2. **Onto (B):** for $b \in B$ pick $x$ with $f(x) = b$ ($f$ is onto); then $F([x]) = b$. True.
+3. **One-to-one (C):** $F([x_1]) = F([x_2]) \Rightarrow f(x_1) = f(x_2) \Rightarrow x_1 \sim x_2 \Rightarrow [x_1] = [x_2]$. True.
+4. **Bijective (D):** one-to-one and onto. True.
+@@ final | Final answer
+**Options B, C and D.**
+@@ option A | incorrect
+$F$ is well-defined because elements of the same class have equal $f$-values by the definition of $\sim$.
+@@ option B | correct
+Every $b \in B$ has a pre-image $x$, and $F([x]) = b$, so $F$ is onto.
+@@ option C | correct
+Equal images mean equal $f$-values, which means the same class, so $F$ is injective.
+@@ option D | correct
+$F$ is both injective and surjective, hence bijective.
+@@ mistakes | Common mistakes
+- Confusing "well-defined" with "injective".
+@@ takeaways | GATE takeaway
+$A/{\sim}\ \cong\ B$ for a surjection $f$; $F$ is the induced bijection.
+
+=== 2023 | CS | 1 | CS | 50
+status: verified
+derived: B,C,D
+@@ concept | Concept: how long must the sequence number be?
+TCP-like protocols number every byte. A sequence number must not be reused while an old copy of the same number may still be alive in the network, which can be up to one **maximum segment lifetime (MSL)**. So the sequence space must exceed the number of bytes sent in an MSL: $2^n > \text{rate}\times\text{MSL}$. (The more conservative rule uses $2\times$MSL to cover the round trip of the ACK.)
+@@ understanding | Understanding the question
+100 Mbps, RTT 150 ms, MSL $2$ min. Which sequence-number field lengths are valid?
+@@ solution | Step-by-step solution
+1. Rate $=100\ \text{Mbps} = 12.5\times 10^6$ bytes/s.
+2. Bytes in one MSL ($120$ s): $12.5\times 10^6\times 120 = 1.5\times 10^9$. With $2\times$MSL: $3\times 10^9$.
+3. Powers of two: $2^{30} = 1.07\times 10^9$, $2^{31} = 2.15\times 10^9$, $2^{32} = 4.29\times 10^9$.
+4. $2^{30} < 1.5\times 10^9$: **30 bits are too few** (the space wraps within one MSL). $2^{31} > 1.5\times 10^9$, and $2^{32} > 3\times 10^9$, so at least 31 bits (32 under the conservative $2\times$MSL rule) are needed.
+5. Valid lengths among the options: 32, 34, 36 (any length that is at least the minimum is valid; longer fields only add header overhead).
+@@ final | Final answer
+**Options B, C and D.**
+@@ option A | incorrect
+$2^{30} \approx 1.07\times 10^9 < 1.5\times 10^9$ bytes sent in one MSL, so the sequence numbers would wrap around within the segment lifetime.
+@@ option B | correct
+$2^{32} = 4.29\times 10^9$ exceeds both $1.5\times 10^9$ and $3\times 10^9$ bytes, so there is no wrap-around.
+@@ option C | correct
+34 bits give $1.7\times 10^{10}$ numbers, comfortably above the bytes sent in an MSL.
+@@ option D | correct
+36 bits give $6.9\times 10^{10}$ numbers, which is more than enough (just a longer field than necessary).
+@@ mistakes | Common mistakes
+- Counting bits instead of bytes per second.
+@@ takeaways | GATE takeaway
+$n_{\min} = \lceil\log_2(\text{bytes per second}\times\text{MSL})\rceil$; any longer field is also valid.
+
+=== 2023 | CS | 1 | CS | 51
+status: verified
+derived: A,D
+@@ concept | Concept: the symmetric difference group
+For sets $A, B$: $A \,\Delta\, B = (A - B)\cup(B - A)$. On the power set $2^X$ this operation is associative and commutative with identity $\varnothing$, and every set is its own inverse.
+@@ understanding | Understanding the question
+Is $(2^X, \Delta)$ a group, and what are the inverses?
+@@ solution | Step-by-step solution
+1. **Closure:** the symmetric difference of two subsets of $X$ is a subset of $X$.
+2. **Associativity:** $(A \Delta B)\Delta C = A \Delta (B \Delta C)$ (an element is in both sides iff it belongs to an odd number of $A, B, C$).
+3. **Identity:** $A \Delta \varnothing = A$, so $\varnothing$ is the identity.
+4. **Inverses:** $A \Delta A = \varnothing$, so $A^{-1} = A$.
+5. Hence $H$ is a group (abelian): (A) true. Inverses: (D) true; the complement of $A$ is **not** the inverse, since $A \Delta A^c = X \ne \varnothing$ (for $X \ne \varnothing$): (C) false; (B) false.
+@@ final | Final answer
+**Options A and D.**
+@@ option A | correct
+Closure, associativity, identity $\varnothing$ and inverses are all satisfied.
+@@ option B | incorrect
+Every element has an inverse and the other group axioms hold, so $H$ is a group; the statement "NOT a group" is false.
+@@ option C | incorrect
+$A \Delta A^c = X$, which is not the identity $\varnothing$ (unless $X$ is empty), so the complement is not the inverse.
+@@ option D | correct
+$A \Delta A = \varnothing$, so every set is its own inverse.
+@@ mistakes | Common mistakes
+- Confusing the inverse under $\Delta$ (the set itself) with the complement.
+@@ takeaways | GATE takeaway
+$(2^X, \Delta)$ is an abelian group of exponent 2: every element is its own inverse.
+
+=== 2023 | CS | 1 | CS | 52
+status: verified
+derived: C,D
+@@ concept | Concept: page-load latency in RTTs
+Count round trips on the critical path:
+- DNS lookup (iterative, empty caches, 3-tier hierarchy): the resolver queries the root, the TLD and the authoritative server: **3 RTT**.
+- TCP handshake before the first request: **1 RTT**.
+- Each HTTP request/response on an open connection: **1 RTT** (transmission and rendering time negligible).
+- **Non-persistent HTTP:** every object needs a **new** connection: 1 RTT (handshake) + 1 RTT (request).
+- **Persistent HTTP with pipelining:** one connection; requests for all objects are sent back to back.
+@@ understanding | Understanding the question
+Page with a base HTML file and 10 small objects on the same server; empty caches. Minimum time from click to full rendering for the given settings.
+@@ solution | Step-by-step solution
+1. **DNS:** 3 RTT (all cases).
+2. **Non-persistent, 5 parallel connections:**
+   - base HTML: handshake 1 + request 1 = 2 RTT;
+   - 10 objects over 5 parallel connections = 2 rounds, each round needs handshake + request = 2 RTT, so 4 RTT;
+   - total $3 + 2 + 4 = 9$ RTT. (Option C.)
+3. **Persistent with pipelining:** handshake 1 RTT, base HTML 1 RTT, all 10 objects pipelined in 1 RTT; total $3 + 1 + 1 + 1 = 6$ RTT. (Option D.)
+4. Options A (7 RTT, non-persistent) and B (5 RTT, persistent) are smaller than these minimum values and are not achievable.
+
+| Scheme | DNS | TCP + base page | Objects | Total |
+|---|---|---|---|---|
+| Non-persistent, 5 parallel | 3 | 2 | 4 | **9** |
+| Persistent, pipelined | 3 | 2 | 1 | **6** |
+@@ final | Final answer
+**Options C and D.**
+@@ option A | incorrect
+Non-persistent HTTP with 5 parallel connections cannot finish in 7 RTT: the two rounds of objects alone need 4 RTT after DNS (3) and the base page (2).
+@@ option B | incorrect
+5 RTT is impossible even for persistent pipelined HTTP: DNS (3) + handshake (1) + base page (1) + objects (1) = 6.
+@@ option C | correct
+$3 + 2 + 4 = 9$ RTT for non-persistent HTTP with 5 parallel connections.
+@@ option D | correct
+$3 + 1 + 1 + 1 = 6$ RTT for persistent HTTP with pipelining.
+@@ mistakes | Common mistakes
+- Forgetting the TCP handshake RTT on each new non-persistent connection.
+@@ takeaways | GATE takeaway
+Non-persistent: 2 RTT per object (per round of parallel connections). Persistent with pipelining: 1 RTT for all objects after the handshake.
+
+=== 2023 | CS | 1 | CS | 53
+status: verified
+derived: C,D
+@@ concept | Concept: independence of events
+$A$ and $B$ are independent iff $P(A\cap B) = P(A)P(B)$, equivalently $P(A\mid B) = P(A)$ when $P(B) > 0$.
+@@ understanding | Understanding the question
+Two fair coins. $A$ = both heads, $B$ = head on the first, $C$ = head on the second.
+@@ solution | Step-by-step solution
+Sample space $\{HH, HT, TH, TT\}$ (each $\tfrac14$): $P(A) = \tfrac14$, $P(B) = P(C) = \tfrac12$.
+
+| Pair | $P(\cap)$ | Product | Independent? |
+|---|---|---|---|
+| $A, B$ | $P(HH) = \tfrac14$ | $\tfrac14\cdot\tfrac12 = \tfrac18$ | no |
+| $A, C$ | $\tfrac14$ | $\tfrac18$ | no |
+| $B, C$ | $P(HH) = \tfrac14$ | $\tfrac12\cdot\tfrac12 = \tfrac14$ | **yes** |
+
+$P(B \mid C) = \dfrac{P(B\cap C)}{P(C)} = \dfrac{1/4}{1/2} = \dfrac12 = P(B)$, so (D) is true (it is the definition of independence).
+@@ final | Final answer
+**Options C and D.**
+@@ option A | incorrect
+$P(A \cap B) = \tfrac14 \ne \tfrac18 = P(A)P(B)$: knowing the first toss is a head raises the chance of "both heads" from $\tfrac14$ to $\tfrac12$.
+@@ option B | incorrect
+$P(A\cap C) = \tfrac14 \ne \tfrac18$: knowing the second toss is a head changes the probability of "both heads".
+@@ option C | correct
+$P(B\cap C) = P(HH) = \tfrac14 = \tfrac12\cdot\tfrac12 = P(B)P(C)$, so $B$ and $C$ are independent.
+@@ option D | correct
+$P(B\mid C) = \tfrac12 = P(B)$, which restates the independence of $B$ and $C$.
+@@ mistakes | Common mistakes
+- Thinking that $A$ is independent of $B$ because the coins are fair and independent. The event $A$ itself involves both tosses.
+@@ takeaways | GATE takeaway
+Test independence with $P(X\cap Y) = P(X)P(Y)$; events that include the other event's coin are not independent.
+
+=== 2023 | CS | 1 | CS | 54
+status: verified
+derived: A,D
+@@ concept | Concept: counting loop iterations
+For a loop whose bound halves each time, the total work is a geometric series: $n + n/2 + n/4 + \dots \le 2n$.
+@@ understanding | Understanding the question
+Function_1: `while n > 1: for i = 1..n: x++; n = floor(n/2)`. Function_2: `for i = 1..100n: x++`. $f_1(n), f_2(n)$ are the numbers of executions of `x = x + 1`.
+@@ solution | Step-by-step solution
+1. $f_1(n) = n + \lfloor n/2\rfloor + \lfloor n/4\rfloor + \dots$ (until the value reaches 1). So $n \le f_1(n) \le 2n$: $f_1 = \Theta(n)$.
+2. $f_2(n) = 100n = \Theta(n)$.
+3. Same order of growth: $f_1 \in \Theta(f_2)$ (A) true; $f_1 \in o(f_2)$ (B) false, since $f_1/f_2 \ge 1/100$; $f_1 \in \omega(f_2)$ (C) false, since $f_1/f_2 \le 2/100$; $f_1 \in O(n)$ (D) true.
+@@ final | Final answer
+**Options A and D.**
+@@ option A | correct
+$f_1 = \Theta(n)$ and $f_2 = 100n = \Theta(n)$, so $f_1 \in \Theta(f_2)$.
+@@ option B | incorrect
+$f_1(n)/f_2(n) \ge n/(100n) = 1/100$ does not tend to 0, so $f_1 \notin o(f_2)$.
+@@ option C | incorrect
+$f_1(n)/f_2(n) \le 2n/(100n) = 1/50$ stays bounded, so $f_1 \notin \omega(f_2)$.
+@@ option D | correct
+$f_1(n) \le n + n/2 + n/4 + \dots \le 2n$, so $f_1 \in O(n)$ (indeed $\Theta(n)$).
+@@ mistakes | Common mistakes
+- Reading the nested loops as $O(n\log n)$ (the inner bound shrinks with every pass).
+@@ takeaways | GATE takeaway
+Geometric shrinking loop bounds sum to a constant multiple of the first term.
+
+=== 2023 | CS | 1 | CS | 55
+status: verified
+derived: A,B
+@@ concept | Concept: greedy (first-fit) vertex colouring
+Process the vertices in a fixed order; give each vertex the smallest colour not used by an already-coloured neighbour. A vertex has at most $\Delta$ neighbours, so at most $\Delta$ colours are forbidden and one of $1, \dots, \Delta + 1$ is free.
+@@ understanding | Understanding the question
+Which statements about the greedy colouring are true?
+@@ solution | Step-by-step solution
+1. **(A)** Each vertex avoids the colours of its neighbours that were coloured earlier, and later neighbours avoid its colour: no edge has equal end colours. A proper colouring. True.
+2. **(B)** At most $\Delta$ forbidden colours $\Rightarrow$ the chosen colour is $\le \Delta + 1$. True.
+3. **(C)** "At most $\Delta$": false for a complete graph $K_n$ ($\Delta = n - 1$) which needs $n = \Delta + 1$ colours; or an odd cycle ($\Delta = 2$, needs 3).
+4. **(D)** "Equals the chromatic number": false in general. Example: the path $a - b - c - d$ with order $a, d, b, c$: $a \to 1$, $d \to 1$, $b \to 2$ (adjacent to $a$), $c$ is adjacent to $b$ (2) and $d$ (1), so $c \to 3$, while the path is 2-colourable.
+@@ final | Final answer
+**Options A and B.**
+@@ option A | correct
+Each vertex takes a colour not used by an earlier neighbour, so adjacent vertices never share a colour.
+@@ option B | correct
+At most $\Delta$ colours can be blocked, so a colour from $\{1, \dots, \Delta+1\}$ is always available.
+@@ option C | incorrect
+A triangle has $\Delta = 2$ but needs 3 colours, so "at most $\Delta$" fails.
+@@ option D | incorrect
+Greedy depends on the vertex order; on the path $a-b-c-d$ ordered $a, d, b, c$ it uses 3 colours although the chromatic number is 2.
+@@ mistakes | Common mistakes
+- Assuming that greedy colouring is optimal. Only some orders give the chromatic number.
+@@ takeaways | GATE takeaway
+Greedy colouring uses at most $\Delta + 1$ colours (Brooks' theorem improves this to $\Delta$ for most connected graphs).

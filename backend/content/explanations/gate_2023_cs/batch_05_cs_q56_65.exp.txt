@@ -1,0 +1,220 @@
+# GATE 2023, paper CS (session 1) - Computer Science Q56-65.
+
+=== 2023 | CS | 1 | CS | 56
+status: verified
+derived: 5040
+@@ concept | Concept: BFS orderings
+In BFS from a source $s$, vertices are visited level by level. All vertices of level 1 (neighbours of $s$) come right after $s$, in **any** order that the adjacency lists allow. Different tie-breaking choices give different valid BFS orderings.
+@@ understanding | Understanding the question
+Vertices: the 8 subsets of $U = \{1,2,3\}$. Two distinct subsets are adjacent iff one is a proper subset of the other. How many different BFS orderings start at $\varnothing$?
+@@ solution | Step-by-step solution
+1. $\varnothing$ is a proper subset of every other subset, so it is adjacent to all 7 other vertices.
+2. In BFS from $\varnothing$, all 7 vertices are at distance 1 and are discovered when $\varnothing$ is processed. There is no vertex at distance 2.
+3. The BFS ordering is $\varnothing$ followed by those 7 vertices in some order. Any of the $7!$ orders can be produced (by choosing the order of the neighbours when scanning $\varnothing$'s adjacency list).
+4. Number of orderings $=7! = 5040$.
+@@ final | Final answer
+**5040**
+@@ mistakes | Common mistakes
+- Counting edges or levels instead of the orderings; here the whole BFS is one level.
+@@ takeaways | GATE takeaway
+A source adjacent to $m$ vertices that exhaust the graph gives $m!$ BFS orders.
+
+=== 2023 | CS | 1 | CS | 57
+status: verified
+derived: 4096
+@@ concept | Concept: page faults of a column-wise array traversal under LRU
+Row-major storage puts consecutive elements of a **row** next to each other. Walking down a column touches a different row each time, hence a different page every few steps. With LRU and fewer frames than pages in the cycle, every pass through the cycle misses.
+@@ understanding | Understanding the question
+`int D[128][128]` (row-major), a page holds 512 elements, 30 frames, LRU. The loops run over $i$ (outer, column) and $j$ (inner, row) accessing `D[j][i]`. How many page faults?
+@@ solution | Step-by-step solution
+1. A row has 128 elements, a page 512 elements, so a page holds **4 rows**. The array has $128/4 = 32$ pages; row $j$ is on page $\lfloor j/4\rfloor$.
+2. For a fixed column $i$ the inner loop visits rows $0..127$, i.e. pages $0, 0, 0, 0, 1, 1, 1, 1, \dots, 31$: the 32 pages in order, 4 accesses each.
+3. Within a group of 4 accesses the first one may fault and the other three hit (same page, most recently used).
+4. Next column $i+1$: it again visits pages $0..31$ in order. With only 30 frames and LRU, when the sweep returns to page 0 the least recently used pages are exactly the ones needed next: the sweep over 32 pages cyclically evicts each page just before it is needed (**thrashing under LRU for a cyclic scan larger than memory**). So every page access (once per page per column) faults: 32 faults per column.
+5. Total $=128\ \text{columns}\times 32 = 4096$.
+@@ final | Final answer
+**4096**
+@@ mistakes | Common mistakes
+- Counting only 32 faults in total (the array has 32 pages) as though each page stayed in memory: 30 frames cannot hold 32 pages cyclically.
+@@ takeaways | GATE takeaway
+A cyclic sweep over $N$ pages with fewer than $N$ LRU frames faults on every page of every sweep.
+
+=== 2023 | CS | 1 | CS | 58
+status: verified
+derived: 5
+@@ concept | Concept: number of levels in multi-level paging
+Each page-table page must fit in one page. A page of $P$ bytes holds $P/E$ entries and consumes $\log_2(P/E)$ bits of the virtual address. Levels $=\left\lceil\dfrac{\text{VPN bits}}{\text{bits per level}}\right\rceil$.
+@@ understanding | Understanding the question
+57-bit virtual addresses, 4 KB pages, 8-byte page table entries. Find the number of levels $L$.
+@@ solution | Step-by-step solution
+1. Offset bits $=\log_2 4096 = 12$, so the virtual page number has $57 - 12 = 45$ bits.
+2. Entries per page-table page $=4096/8 = 512 = 2^9$, so each level resolves 9 bits.
+3. $L = \lceil 45/9\rceil = 5$ levels (exactly $5\times 9 = 45$ bits).
+@@ final | Final answer
+**5**
+@@ mistakes | Common mistakes
+- Forgetting that each page-table page must itself fit in one page, which is what limits the bits resolved per level to 9.
+@@ takeaways | GATE takeaway
+Bits per level $=\log_2(\text{page size}/\text{entry size})$; levels $=\lceil\text{VPN bits}/\text{bits per level}\rceil$.
+
+=== 2023 | CS | 1 | CS | 59
+status: verified
+derived: 8
+@@ concept | Concept: tracing a stack and a queue together
+Stack: last in, first out. Queue: first in, first out. Keep both contents after every step.
+@@ understanding | Understanding the question
+$a = (1, 5, 7, 8, 9, 2)$. Operations I to X as listed. The "repeat VII three times" in VIII means three **more** executions after VII, so VII is executed four times in total.
+@@ solution | Step-by-step solution
+
+| Step | Operation | Stack $S$ (top at the right) | Queue $Q$ (front at the left) |
+|---|---|---|---|
+| I, II | push all to $S$; enqueue all to $Q$ | 1 5 7 8 9 2 | 1 5 7 8 9 2 |
+| III | pop $S$ (2) | 1 5 7 8 9 | |
+| IV | dequeue $Q$ (1) | | 5 7 8 9 2 |
+| V | pop $S$ (9) | 1 5 7 8 | |
+| VI | dequeue $Q$ (5) | | 7 8 9 2 |
+| VII | dequeue 7, push on $S$ | 1 5 7 8 7 | 8 9 2 |
+| VIII | three more times: 8, 9, 2 | 1 5 7 8 7 8 9 2 | (empty) |
+| IX | pop $S$ (2) | 1 5 7 8 7 8 9 | |
+| X | pop $S$ (9) | 1 5 7 8 7 8 | |
+
+The top element of $S$ is **8**.
+@@ final | Final answer
+**8**
+@@ mistakes | Common mistakes
+- Executing VII only three times in total: the stack's top would then be 7 (that reading gives a different answer).
+@@ takeaways | GATE takeaway
+Tabulate both structures after each operation; keep the stack top and queue front clear.
+
+=== 2023 | CS | 1 | CS | 60
+status: verified
+derived: 2.375
+@@ concept | Concept: reading a syntax-directed definition
+Compute the attribute of each non-terminal from the productions bottom-up. Here the grammar describes a binary number with a "radix point" `#`: $I$ is the integer part and $F$ the fractional part.
+@@ understanding | Understanding the question
+Rules: $I \to I_1 B$: $I.val = 2\,I_1.val + B.val$; $I \to B$: $I.val = B.val$; $F \to B\,F_1$: $F.val = \tfrac12(B.val + F_1.val)$; $F \to B$: $F.val = \tfrac12 B.val$; $N \to I\,\#\,F$: $N.val = I.val + F.val$. Evaluate $10\#011$.
+@@ solution | Step-by-step solution
+1. **Integer part $10$:** $I \to B$ with $B = 1$: $I.val = 1$; then $I \to I_1B$ with $B = 0$: $I.val = 2\cdot 1 + 0 = 2$.
+2. **Fraction part $011$** (parse $F \to B\,F_1$ from the left):
+   - last digit: $F \to B$ with $B = 1$: $F.val = \tfrac12\cdot 1 = 0.5$;
+   - next: $B = 1$, $F_1 = 0.5$: $F.val = \tfrac12(1 + 0.5) = 0.75$;
+   - first digit: $B = 0$, $F_1 = 0.75$: $F.val = \tfrac12(0 + 0.75) = 0.375$.
+   This is the binary fraction $0.011_2 = \tfrac14 + \tfrac18 = 0.375$ ✓.
+3. $N.val = 2 + 0.375 = 2.375$.
+@@ final | Final answer
+**2.375**
+@@ mistakes | Common mistakes
+- Evaluating the fraction from the left with weights $\tfrac12, \tfrac14, \dots$ and mixing up the recursion order.
+@@ takeaways | GATE takeaway
+$F.val = \tfrac12(B.val + F_1.val)$ evaluates a binary fraction from the right end by repeated halving.
+
+=== 2023 | CS | 1 | CS | 61
+status: verified
+derived: 2
+@@ concept | Concept: SQL `WHERE` with `AND` and strict inequalities
+`WHERE p AND q` keeps the rows that satisfy both conditions. `marks > 65` is strict: 65 itself is not included.
+@@ understanding | Understanding the question
+Student rows (rollNum, name, gender, marks): (1, Naman, M, 62), (2, Aliya, F, 70), (3, Aliya, F, 80), (4, James, M, 82), (5, Swati, F, 65). Query: `gender = 'F' AND marks > 65`.
+@@ solution | Step-by-step solution
+
+| rollNum | gender = 'F' | marks > 65 | kept |
+|---|---|---|---|
+| 1 | no | no (62) | no |
+| 2 | yes | yes (70) | **yes** |
+| 3 | yes | yes (80) | **yes** |
+| 4 | no | yes (82) | no |
+| 5 | yes | no (65) | no |
+
+Two rows are returned.
+@@ final | Final answer
+**2**
+@@ mistakes | Common mistakes
+- Including Swati (marks exactly 65) as if the inequality were $\ge$.
+@@ takeaways | GATE takeaway
+Check each row against every condition of the `AND`; pay attention to strict versus non-strict inequalities.
+
+=== 2023 | CS | 1 | CS | 62
+status: verified
+derived: 6
+@@ concept | Concept: primary (sparse) index on an ordered file
+In an ordered file with a **primary index** there is one index entry for each **data block** (the key of its first record plus a pointer to the block). The index file is itself stored in blocks and searched by binary search: $\lceil\log_2 b\rceil$ block accesses for an index of $b$ blocks.
+@@ understanding | Understanding the question
+25 000 records of 100 bytes (key 15 bytes), block size 1024 B, block pointer 5 B. How many block accesses are needed in the worst case to find the data block that may contain a given key, using binary search on the index?
+@@ solution | Step-by-step solution
+1. Records per data block $=\lfloor 1024/100\rfloor = 10$ (a record cannot span blocks).
+2. Data blocks $=25000/10 = 2500$.
+3. One index entry per data block: 2500 entries, each $15 + 5 = 20$ bytes.
+4. Index entries per block $=\lfloor 1024/20\rfloor = 51$. Index blocks $b = \lceil 2500/51\rceil = 50$.
+5. Binary search on 50 blocks: $\lceil\log_2 50\rceil = 6$ block accesses.
+@@ final | Final answer
+**6**
+@@ mistakes | Common mistakes
+- Indexing every record (a dense index with 25 000 entries, 1250 blocks, 11 accesses) instead of one entry per block.
+@@ takeaways | GATE takeaway
+Primary index: one entry per data block; $b_{index} = \lceil b_{data}/\text{entries per block}\rceil$; search cost $\lceil\log_2 b_{index}\rceil$.
+
+=== 2023 | CS | 1 | CS | 63
+status: verified
+derived: 4
+@@ concept | Concept: minimal DFA by Myhill-Nerode classes
+Two prefixes are equivalent iff they have the same set of good continuations. The minimal DFA has one state per equivalence class. Here only the number of **trailing 1's** matters (0, 1, 2), and a prefix that already contains $111$ is dead.
+@@ understanding | Understanding the question
+$L$ = binary strings that do **not** contain three or more consecutive 1's. Minimum number of DFA states?
+@@ solution | Step-by-step solution
+1. Classes of prefixes:
+   - $q_0$: no trailing 1 (including $\varepsilon$), accepting;
+   - $q_1$: ends with exactly one 1, accepting;
+   - $q_2$: ends with exactly two 1's, accepting;
+   - $q_3$: contains $111$, rejecting, and a trap: no continuation can fix it.
+2. Transitions: $q_0 \xrightarrow{0} q_0$, $q_0 \xrightarrow{1} q_1$; $q_1 \xrightarrow{0} q_0$, $q_1 \xrightarrow{1} q_2$; $q_2 \xrightarrow{0} q_0$, $q_2 \xrightarrow{1} q_3$; $q_3$ loops.
+3. The classes are pairwise distinguishable: the suffix $11$ separates $q_0$ (then $q_2$, accepted) from $q_1$ (then $q_3$, rejected); the suffix $1$ separates $q_1$ (then $q_2$, accepted) from $q_2$ (then $q_3$, rejected); and the empty suffix separates $q_3$ from the three accepting classes.
+4. So 4 states are necessary and sufficient.
+@@ final | Final answer
+**4**
+@@ mistakes | Common mistakes
+- Forgetting the dead state, which gives 3 states (an incomplete DFA); a complete DFA needs the trap.
+@@ takeaways | GATE takeaway
+"Avoid a substring of length $k$ of the same letter" needs $k + 1$ states in a complete DFA.
+
+=== 2023 | CS | 1 | CS | 64
+status: verified
+derived: 19
+@@ concept | Concept: tag bits of a set-associative cache
+Address $=$ tag | index | block offset, and $\text{index}+\text{offset} = \log_2(\text{cache size}/\text{associativity})$ because $\text{sets}\times\text{block size} = \text{cache size}/\text{ways}$. So the tag length does not depend on the block size.
+@@ understanding | Understanding the question
+8-way set associative cache of 64 KB, 32-bit addresses, block size not given. Number of tag bits?
+@@ solution | Step-by-step solution
+1. Size of one way $=64\ \text{KB}/8 = 8\ \text{KB} = 2^{13}$ bytes.
+2. $\text{index} + \text{offset} = 13$ bits (for any block size $B$: $\log_2(\text{sets}) + \log_2 B = \log_2(2^{13}/B) + \log_2 B = 13$).
+3. Tag $=32 - 13 = 19$ bits.
+@@ final | Final answer
+**19**
+@@ mistakes | Common mistakes
+- Trying to guess the block size. It cancels out.
+@@ takeaways | GATE takeaway
+Tag $=\text{address bits} - \log_2(\text{cache size}/\text{associativity})$.
+
+=== 2023 | CS | 1 | CS | 65
+status: verified
+derived: 3
+@@ concept | Concept: longest prefix match
+A router compares the destination with every entry: `dest AND mask == network`. Among matching entries it picks the one with the **longest mask** (most specific prefix); the default route is used only if nothing matches.
+@@ understanding | Understanding the question
+Table: $200.150.0.0/16 \to 1$, $200.150.64.0/19 \to 2$, $200.150.68.0/24 \to 3$, $200.150.68.64/27 \to 4$, default $\to 0$. Destination $200.150.68.118$.
+@@ solution | Step-by-step solution
+Masks: $255.255.0.0$ ($/16$), $255.255.224.0$ ($/19$), $255.255.255.0$ ($/24$), $255.255.255.224$ ($/27$).
+
+| Entry | Dest AND mask | Network | Match? |
+|---|---|---|---|
+| /16 → 1 | 200.150.0.0 | 200.150.0.0 | yes |
+| /19 → 2 | 200.150.64.0 ($68 \,\&\, 224 = 64$) | 200.150.64.0 | yes |
+| /24 → 3 | 200.150.68.0 | 200.150.68.0 | yes |
+| /27 → 4 | 200.150.68.96 ($118 \,\&\, 224 = 96$) | 200.150.68.64 | **no** |
+
+The longest matching prefix is the /24 entry: interface **3**.
+@@ final | Final answer
+**3**
+@@ mistakes | Common mistakes
+- Picking interface 4 because 118 looks "close" to 64; $118 \,\&\, 224 = 96 \ne 64$, so the /27 block (64..95) does not contain 118.
+@@ takeaways | GATE takeaway
+AND with each mask, then choose the longest matching prefix.

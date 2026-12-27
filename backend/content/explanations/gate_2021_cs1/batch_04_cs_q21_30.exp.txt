@@ -1,0 +1,288 @@
+# GATE 2021, paper CS-1 (session 5) - Computer Science Q21-30.
+
+=== 2021 | CS-1 | 5 | CS-1 | 21
+status: verified
+derived: 86
+@@ concept | Concept: stack (LIFO) and queue (FIFO)
+A **stack** removes the most recently inserted element; a **queue** removes the oldest. Trace each structure after every operation.
+@@ understanding | Understanding the question
+Stack operations: `push(54); push(52); pop(); push(55); push(62); s = pop();` Queue operations: `enqueue(21); enqueue(24); dequeue(); enqueue(28); enqueue(32); q = dequeue();` Find $s + q$.
+@@ solution | Step-by-step solution
+1. **Stack** (top on the right):
+
+| Operation | Stack |
+|---|---|
+| push 54 | [54] |
+| push 52 | [54, 52] |
+| pop | [54] (removes 52) |
+| push 55 | [54, 55] |
+| push 62 | [54, 55, 62] |
+| s = pop | [54, 55], **s = 62** |
+
+2. **Queue** (front on the left):
+
+| Operation | Queue |
+|---|---|
+| enqueue 21 | [21] |
+| enqueue 24 | [21, 24] |
+| dequeue | [24] (removes 21) |
+| enqueue 28 | [24, 28] |
+| enqueue 32 | [24, 28, 32] |
+| q = dequeue | [28, 32], **q = 24** |
+
+3. $s + q = 62 + 24 = 86$.
+@@ final | Final answer
+**86**
+@@ mistakes | Common mistakes
+- Treating the queue like a stack (taking 32 instead of 24).
+@@ takeaways | GATE takeaway
+Stack: last in, first out. Queue: first in, first out. Write the contents after each operation.
+
+=== 2021 | CS-1 | 5 | CS-1 | 22
+status: verified
+derived: 17
+@@ concept | Concept: direct-mapped cache address fields
+An address splits into **tag | index | block offset**.
+- offset bits $=\log_2(\text{block size})$,
+- index bits $=\log_2(\text{number of blocks})$ (direct mapped: one block per line),
+- tag bits $=$ address bits $-$ index $-$ offset.
+@@ understanding | Understanding the question
+Byte-addressable memory of $2^{32}$ bytes, direct-mapped cache of 32 KB, block size 64 bytes. Find the tag size.
+@@ solution | Step-by-step solution
+1. Address width $=32$ bits.
+2. Block offset $=\log_2 64 = 6$ bits.
+3. Number of blocks $=\dfrac{32\ \text{KB}}{64\ \text{B}} = \dfrac{2^{15}}{2^6} = 2^9 = 512$, so index $=9$ bits.
+4. Tag $=32 - 9 - 6 = 17$ bits.
+
+| Field | Bits |
+|---|---|
+| Tag | 17 |
+| Index | 9 |
+| Offset | 6 |
+@@ final | Final answer
+**17**
+@@ mistakes | Common mistakes
+- Forgetting the block offset or using 15 bits for the index.
+@@ takeaways | GATE takeaway
+Tag $=\text{address} - \log_2(\text{cache size}/\text{associativity})$; for direct-mapped, $32 - 15 = 17$.
+
+=== 2021 | CS-1 | 5 | CS-1 | 23
+status: verified
+derived: 820
+@@ concept | Concept: selectivity estimation for a selection
+Under the assumption of **uniform and independent** attributes, the estimated number of tuples satisfying a condition is $N \times P(\text{condition})$. For an OR of independent conditions:
+$$P(C_1 \vee C_2) = P(C_1) + P(C_2) - P(C_1)P(C_2).$$
+@@ understanding | Understanding the question
+$r(A,B)$ has $1200$ tuples; $A \in [6, 20]$ and $B \in [1, 20]$ are independent integers. Estimate the size of $\sigma_{(A>10)\vee(B=18)}(r)$.
+@@ solution | Step-by-step solution
+1. $A$ has $20 - 6 + 1 = 15$ values. $A > 10$ means $A \in \{11,\dots,20\}$: $10$ values, so $P(A>10) = \dfrac{10}{15} = \dfrac23$.
+2. $B$ has $20$ values; $P(B = 18) = \dfrac1{20}$.
+3. $P(\text{OR}) = \dfrac23 + \dfrac1{20} - \dfrac23\cdot\dfrac1{20} = \dfrac{40 + 3 - 2}{60} = \dfrac{41}{60}$.
+4. Estimated tuples: $1200 \times \dfrac{41}{60} = 820$.
+5. The official key accepts $819$ to $820$ (the difference comes from rounding intermediate probabilities).
+@@ final | Final answer
+**820**
+@@ mistakes | Common mistakes
+- Adding the probabilities without subtracting the overlap.
+- Counting $A > 10$ as $9$ values or taking the range as 14 values.
+@@ takeaways | GATE takeaway
+OR of independent predicates: add the selectivities and subtract the product.
+
+=== 2021 | CS-1 | 5 | CS-1 | 24
+status: verified
+derived: -7.75
+@@ concept | Concept: decoding an IEEE 754 single-precision number
+Format: 1 sign bit, 8 exponent bits (bias 127), 23 fraction bits. For a normalised number
+$$(-1)^S \times 1.F \times 2^{E - 127}.$$
+@@ understanding | Understanding the question
+$S = 1$, $E = 10000001$, $F = 11110000000000000000000$. Find the decimal value.
+@@ solution | Step-by-step solution
+1. $S = 1$: the number is negative.
+2. $E = 10000001_2 = 129$, so the unbiased exponent is $129 - 127 = 2$.
+3. Mantissa: $1.F = 1.1111_2 = 1 + \tfrac12 + \tfrac14 + \tfrac18 + \tfrac1{16} = 1.9375$.
+4. Value $= -1.9375 \times 2^2 = -7.75$.
+5. Check by shifting the binary point: $1.1111_2 \times 2^2 = 111.11_2 = 4 + 2 + 1 + 0.5 + 0.25 = 7.75$.
+@@ final | Final answer
+**-7.75**
+@@ mistakes | Common mistakes
+- Forgetting the hidden leading 1 of the mantissa.
+- Using bias 128 instead of 127.
+@@ takeaways | GATE takeaway
+Normalised IEEE 754 single: $(-1)^S(1.F)\,2^{E-127}$.
+
+=== 2021 | CS-1 | 5 | CS-1 | 25
+status: verified
+derived: 12
+@@ concept | Concept: shortest job first minimises average waiting time
+Among all non-preemptive schedules of jobs that arrive together, running them in **increasing order of burst time** (SJF) gives the smallest average waiting time. The waiting time of a job is the total burst time of the jobs before it.
+@@ understanding | Understanding the question
+Three processes arrive at $t = 0$ with bursts $16, 20, 10$ ms. Find the minimum achievable average waiting time (non-preemptive).
+@@ solution | Step-by-step solution
+1. Order by burst: $10, 16, 20$.
+2. Waiting times: first job $0$; second job $10$; third job $10 + 16 = 26$.
+3. Average $=\dfrac{0 + 10 + 26}{3} = \dfrac{36}{3} = 12$ ms.
+
+| Job (burst) | Starts at | Waiting |
+|---|---|---|
+| 10 | 0 | 0 |
+| 16 | 10 | 10 |
+| 20 | 26 | 26 |
+@@ final | Final answer
+**12**
+@@ mistakes | Common mistakes
+- Using turnaround time ($\,(10+26+46)/3 \approx 27.3\,$) instead of waiting time.
+@@ takeaways | GATE takeaway
+For simultaneous arrivals, SJF is optimal for average waiting time.
+
+=== 2021 | CS-1 | 5 | CS-1 | 26
+status: verified
+derived: B
+@@ concept | Concept: type checking with syntax-directed translation
+In an SDT the semantic actions attached to productions record and check types. A correct type checker must look up the **declared** type of an identifier in the symbol table when it appears in an expression.
+@@ understanding | Understanding the question
+Grammar: $P \to D^*E^*$; declarations record `ID.lexeme` as `int` or `bool`; $E \to E_1 + E_2$ requires both operands `int`; $E \to !E_1$ requires `bool`; $E \to \text{ID}$ sets `E.type := int`. Which statement is correct?
+@@ solution | Step-by-step solution
+1. The rule $E \to \text{ID}$ **always** assigns the type `int`, ignoring the declaration in the symbol table.
+2. Consequences:
+   - For `int` variables the assigned type is right. So integer declarations and integer expressions like `a + b` are checked correctly.
+   - For a `bool` variable `b`, the expression `!b` fails the check "$E_1$.type = bool" because `b` was given the type `int`: a correct program is rejected. And `b + 1` would be accepted although `b` is `bool`.
+3. So the actions are correct only for integer declarations and expressions, option B.
+4. They do not loop: the grammar has no left recursion and the actions only set attributes (D is false).
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The actions mistype boolean identifiers (they are always `int`), so they cannot check every syntactically correct program.
+@@ option B | correct
+Integer identifiers get the right type `int`, so integer declarations and integer expressions are checked correctly.
+@@ option C | incorrect
+For a boolean identifier `b`, $E \to \text{ID}$ sets the type `int`, so `!b` wrongly fails the check "operand is `bool`": boolean expressions cannot be checked correctly.
+@@ option D | incorrect
+The actions are simple assignments and checks attached to productions of a non-recursive-descent grammar; nothing in them can loop forever.
+@@ mistakes | Common mistakes
+- Assuming that declaring types is enough; the lookup of the identifier's declared type in $E \to \text{ID}$ is what makes type checking work.
+@@ takeaways | GATE takeaway
+`E.type := lookup(ID.lexeme)` is needed for identifiers; hard-coding the type makes the checker correct only for one type.
+
+=== 2021 | CS-1 | 5 | CS-1 | 27
+status: verified
+derived: C
+@@ concept | Concept: theta-join with renaming (self join)
+$\rho_{empNo1, age1}(\text{empAge})$ makes a copy of the table with renamed columns so that a tuple can be compared with another tuple of the *same* table. $\text{empAge} \bowtie_{age > age1} \rho(\text{empAge})$ pairs every employee with every employee who is **strictly younger**.
+@@ understanding | Understanding the question
+$\Pi_{empNo}\big(\text{empAge} \bowtie_{age > age1} \rho_{empNo1,age1}(\text{empAge})\big)$: what does it return?
+@@ solution | Step-by-step solution
+1. A tuple $(e, a)$ of the left table appears in the join iff some tuple $(e', a')$ of the right copy satisfies $a > a'$.
+2. That happens exactly when someone has a strictly smaller age than $a$, i.e. when $a$ is **not the minimum** age.
+3. Projecting `empNo` returns every employee whose age is not the minimum (duplicates disappear because `empNo` is a key and projection removes duplicates in a set).
+4. Test with ages $20, 25, 25, 30$: employees aged 25, 25 and 30 appear (each has someone younger); the employee aged 20 does not.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+That would need "no one older" ($age \ge age1$ for all); the join only checks for the existence of a younger employee, and the maximum is just one of many employees who qualify.
+@@ option B | incorrect
+The join keeps an employee if at least one employee is younger, not exactly one; with three younger colleagues the tuple is still in the result.
+@@ option C | correct
+Every employee who has at least one strictly younger colleague is returned, i.e. everyone except those of minimum age.
+@@ option D | incorrect
+Employees of minimum age have nobody younger, so they are exactly the ones missing from the result, not the ones returned.
+@@ mistakes | Common mistakes
+- Reading the existential condition as "for all" and answering "maximum".
+@@ takeaways | GATE takeaway
+A theta self-join with $<$ or $>$ followed by projection keeps tuples that have *some* partner satisfying the condition; the complement of the result gives min/max.
+
+=== 2021 | CS-1 | 5 | CS-1 | 28
+status: review
+derived: A
+note: The circuit (three T flip-flops P, Q, R with feedback logic) is a figure in the original paper and the dataset only describes it in words, so the next-state equations could not be read and the key (A) could not be re-derived. The explanation shows the method.
+@@ concept | Concept: analysing a counter built with T flip-flops
+A **T flip-flop** toggles when $T = 1$ and holds when $T = 0$: $Q^{+} = Q \oplus T$. To find the sequence of a synchronous counter:
+1. read the logic equation of each $T$ input from the circuit,
+2. for the current state $PQR$ evaluate $T_P, T_Q, T_R$,
+3. XOR each with the current bit to get the next state.
+@@ understanding | Understanding the question
+Starting at $PQR = 000$, find the next three states of the 3-bit counter in the figure.
+@@ solution | Step-by-step solution
+1. Write the input equations from the figure (they combine $Q$, $R$ and complemented outputs).
+2. At $000$ evaluate them to get $T_PT_QT_R$ and toggle those bits.
+3. Repeat from the new state.
+4. According to the official key the visited states are $000 \to 011 \to 101 \to 000$: from $000$ the flip-flops $Q$ and $R$ toggle (giving $011$), then $P$ and $Q$ toggle (giving $101$), then $P$ and $R$ toggle back to $000$. The counter has a cycle of length $3$ in this part of the sequence.
+
+| Present state $PQR$ | Toggling bits | Next state |
+|---|---|---|
+| 000 | Q, R | 011 |
+| 011 | P, Q | 101 |
+| 101 | P, R | 000 |
+@@ final | Final answer
+**Option A - 011, 101, 000** (as per the official key).
+@@ option A | correct
+The state sequence $000 \to 011 \to 101 \to 000$ is the one given by the key for the circuit.
+@@ option B | incorrect
+$001, 010, 111$ would be a counter in which only one flip-flop toggles in the first step; the key says $Q$ and $R$ toggle together at $000$.
+@@ option C | incorrect
+$011, 101, 111$ agrees with the key for the first two states but differs in the third: from $101$ the key sequence returns to $000$, not $111$.
+@@ option D | incorrect
+$001, 010, 000$ begins with a single toggle ($R$ only) from $000$, which is not the behaviour of this counter according to the key.
+@@ mistakes | Common mistakes
+- Confusing T and D flip-flops: for T, the next state is $Q \oplus T$, not $T$.
+@@ takeaways | GATE takeaway
+For T flip-flops: evaluate every $T$ input in the present state, then toggle exactly those bits.
+
+=== 2021 | CS-1 | 5 | CS-1 | 29
+status: verified
+derived: A
+@@ concept | Concept: Hamming code with even parity
+In a Hamming code the check bits sit at positions that are powers of two (1, 2, 4, 8). Check bit $c_{2^k}$ covers every position whose binary representation has bit $k$ set, and is chosen so that the total number of 1s in its group is **even** (even parity).
+@@ understanding | Understanding the question
+Codeword (positions 12 down to 1): $d_8\,d_7\,d_6\,d_5\,c_8\,d_4\,d_3\,d_2\,c_4\,d_1\,c_2\,c_1$ with $d_8{=}1, d_7{=}1, d_6{=}0, d_5{=}x, d_4{=}0, d_3{=}1, d_2{=}0, d_1{=}1$ and $c_8{=}y, c_4{=}0, c_2{=}1, c_1{=}0$. Find $x$ and $y$.
+@@ solution | Step-by-step solution
+1. Position map: $12{=}d_8,\ 11{=}d_7,\ 10{=}d_6,\ 9{=}d_5,\ 8{=}c_8,\ 7{=}d_4,\ 6{=}d_3,\ 5{=}d_2,\ 4{=}c_4,\ 3{=}d_1,\ 2{=}c_2,\ 1{=}c_1$.
+2. **$c_1$ group** (positions with bit 0 set: 1, 3, 5, 7, 9, 11) $=\{c_1, d_1, d_2, d_4, d_5, d_7\} = \{0, 1, 0, 0, x, 1\}$. Even parity: $0 + 1 + 0 + 0 + x + 1 \equiv x \equiv 0 \pmod 2$, so $x = 0$.
+3. **$c_8$ group** (positions 8–12) $=\{c_8, d_5, d_6, d_7, d_8\} = \{y, 0, 0, 1, 1\}$. Parity: $y + 0 + 0 + 1 + 1 \equiv y \equiv 0$, so $y = 0$.
+4. **Check the other two groups.** $c_2$ group (2, 3, 6, 7, 10, 11) $=\{1, 1, 1, 0, 0, 1\}$: four 1s, even ✓. $c_4$ group (4, 5, 6, 7, 12) $=\{0, 0, 1, 0, 1\}$: two 1s, even ✓.
+5. Hence $x = 0, y = 0$ (an exhaustive check of all four $(x, y)$ pairs confirms that only this one satisfies all four parity checks).
+@@ final | Final answer
+**Option A - $x = 0$ and $y = 0$.**
+@@ option A | correct
+With $x = 0$ and $y = 0$ all four even-parity groups contain an even number of 1s.
+@@ option B | incorrect
+$y = 1$ makes the $c_8$ group $\{1,0,0,1,1\}$ contain three 1s (odd), violating parity.
+@@ option C | incorrect
+$x = 1$ makes the $c_1$ group $\{0,1,0,0,1,1\}$ contain three 1s, violating even parity.
+@@ option D | incorrect
+Both $x = 1$ and $y = 1$ break the parity of the $c_1$ and $c_8$ groups at once.
+@@ mistakes | Common mistakes
+- Assigning wrong positions to the data bits (the check bits are not at the ends of the codeword).
+@@ takeaways | GATE takeaway
+Each check bit covers the positions whose index has its bit set; write the position table first, then XOR.
+
+=== 2021 | CS-1 | 5 | CS-1 | 30
+status: verified
+derived: C
+@@ concept | Concept: recurrences with several unequal subproblems
+For $T(n) = T(a_1 n) + T(a_2 n) + g(n)$: look at the sum $a_1 + a_2$.
+- If $a_1 + a_2 < 1$ and $g(n) = \Theta(n)$, the work per level shrinks geometrically, so the **root dominates**: $T(n) = \Theta(n)$.
+- If $a_1 + a_2 = 1$, every level costs the same: $\Theta(n \log n)$.
+(Akra-Bazzi: find $p$ with $\sum a_i^p = 1$; then $T(n) = \Theta\big(n^p(1 + \int_1^n g(u)/u^{p+1}du)\big)$.)
+@@ understanding | Understanding the question
+$T(n) = T(n/2) + T(2n/5) + 7n$ for $n > 0$, $T(0) = 1$.
+@@ solution | Step-by-step solution
+1. Recursion tree: level 0 costs $7n$. At level 1 the subproblems have sizes $n/2$ and $2n/5$, costing $7(n/2 + 2n/5) = 7n\cdot\dfrac{9}{10}$.
+2. In general the total cost of level $k$ is at most $7n\left(\dfrac9{10}\right)^k$.
+3. Sum: $T(n) \le 7n\sum_{k\ge 0}\left(\dfrac{9}{10}\right)^k = 7n\cdot 10 = 70n = O(n)$.
+4. Also $T(n) \ge 7n$ (the root alone), so $T(n) = \Theta(n)$.
+5. Akra-Bazzi check: $(1/2)^p + (2/5)^p = 1$ at $p<1$ (at $p = 1$ the sum is $0.9 < 1$), and then $\int_1^n 7u/u^{p+1}\,du = \Theta(n^{1-p})$, so $T = \Theta(n^p \cdot n^{1-p}) = \Theta(n)$.
+@@ final | Final answer
+**Option C - $\Theta(n)$.**
+@@ option A | incorrect
+$\Theta(n^{5/2})$ is far larger than the total work, which is bounded by $70n$.
+@@ option B | incorrect
+$\Theta(n\log n)$ would need $a_1 + a_2 = 1$ (every level costing $7n$). Here the fractions add to $0.9$, so the cost per level decays geometrically.
+@@ option C | correct
+The geometric series gives $7n\cdot 10 = 70n$ as an upper bound and $7n$ as a lower bound.
+@@ option D | incorrect
+$\Theta((\log n)^{5/2})$ is smaller than $n$, but every call already does $7n$ work at the root, so $T(n) \ge 7n$.
+@@ mistakes | Common mistakes
+- Applying the master theorem (it does not handle two different subproblem sizes).
+- Concluding $n\log n$ because there are two recursive calls.
+@@ takeaways | GATE takeaway
+Fractions summing to less than 1 with linear work: $\Theta(n)$. Summing to exactly 1: $\Theta(n\log n)$.

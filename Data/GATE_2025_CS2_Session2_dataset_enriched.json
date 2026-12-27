@@ -82,7 +82,7 @@
     "correct_answer": [
       "A"
     ],
-    "subject": "Engineering Mathematics",
+    "subject": "General Aptitude",
     "topic": "Exponential Functions - Identity for All Real x",
     "explanation": "Since P e^x = Q e^{-x} for every real x, multiply by e^x to obtain P e^{2x}=Q. The left side varies with x unless P=0; hence Q=0 as well.",
     "difficulty": "Easy",
@@ -149,7 +149,7 @@
     "correct_answer": [
       "B"
     ],
-    "subject": "Engineering Mathematics",
+    "subject": "General Aptitude",
     "topic": "Number Theory - Prime Numbers",
     "explanation": "The product of two primes is composite: it has the two prime factors p1 and p2 (including the case p1=p2). Thus p1p2 is never prime.",
     "difficulty": "Easy",
@@ -411,7 +411,7 @@
     "correct_answer": [
       "B"
     ],
-    "subject": "Data Structures",
+    "subject": "Programming and Data Structures",
     "topic": "Trees - Full Binary Tree Property",
     "explanation": "Let I be the number of internal nodes and L the number of leaves. A full binary tree has 2I child edges, while any tree with n nodes has n−1 edges. Thus 2I=n−1 and I=(n−1)/2.",
     "difficulty": "Easy",
@@ -475,7 +475,7 @@
     "correct_answer": [
       "A"
     ],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Mathematical Logic - Principle of Induction",
     "explanation": "Option A is the standard induction principle: the base case P(0) and implication P(x)⇒P(x+1) for all natural x establish P for every natural number.",
     "difficulty": "Easy",
@@ -860,7 +860,7 @@
       "B",
       "C"
     ],
-    "subject": "Database Management Systems",
+    "subject": "Databases",
     "topic": "Transactions - ACID Properties and Isolation",
     "explanation": "Both transfers read the same old balance and both credit B, while only one debit is reflected. This is a lost-update/concurrency anomaly (isolation violation) and it breaks the account-balance invariant (consistency violation).",
     "difficulty": "Easy",
@@ -957,7 +957,7 @@
       "C"
     ],
     "subject": "Theory of Computation",
-    "topic": "Formal Languages - Closure Properties",
+    "topic": "Theory of Computation - Closure Properties",
     "explanation": "The correct pairings are: CFLs are closed under union (a) but not complement (b); recursive languages are closed under intersection (c); regular languages are closed under union (a) and intersection (c). The official key accepts B and C under the listed matching interpretation.",
     "difficulty": "Easy",
     "diagram": null,
@@ -989,7 +989,7 @@
       "B",
       "C"
     ],
-    "subject": "Computer Organization and Architecture",
+    "subject": "Digital Logic",
     "topic": "Digital Logic - Boolean Circuit Analysis",
     "explanation": "The circuit output simplifies to the NAND function ¬(XY)=X̅+Y̅. Options A, B and C are algebraically equivalent forms of this function; D is not.",
     "difficulty": "Easy",
@@ -1061,7 +1061,7 @@
     "correct_answer": null,
     "accepted_min": 250,
     "accepted_max": 250,
-    "subject": "Computer Organization and Architecture",
+    "subject": "Digital Logic",
     "topic": "Digital Logic - Ripple Counter Frequency Division",
     "explanation": "A 4-bit binary ripple counter divides the input frequency by 2⁴=16. The last flip-flop output period is 64 μs, so its frequency is 1/64 μs=15.625 kHz; the input/counter clock frequency is 16×15.625=250 kHz.",
     "difficulty": "Easy",
@@ -1083,7 +1083,7 @@
     "correct_answer": null,
     "accepted_min": 4,
     "accepted_max": 4,
-    "subject": "Data Structures",
+    "subject": "Programming and Data Structures",
     "topic": "Binary Search Trees - Insertion and Depth",
     "explanation": "Insertion gives the search path for 19 as 10 → 15 → 30 → 20 → 19. There are four edges from 19 to the root.",
     "difficulty": "Easy",
@@ -1174,7 +1174,7 @@
     "correct_answer": [
       "A"
     ],
-    "subject": "Data Structures",
+    "subject": "Programming and Data Structures",
     "topic": "Data Structure Operations - Meld Complexity",
     "explanation": "Two unsorted doubly linked lists can be concatenated by pointer changes in Θ(1). Two array heaps can be combined and heapified in Θ(n). Merging two arbitrary BSTs can require sorting/rebuilding or repeated insertion, Θ(n log n) worst case.",
     "difficulty": "Medium",
@@ -1303,7 +1303,7 @@
       "B",
       "C"
     ],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Relations - Partial Orders and Lattices",
     "explanation": "Pointwise order on Boolean-valued functions is a partial order: reflexive, antisymmetric and transitive. It is a lattice because meet and join are pointwise minimum and maximum.",
     "difficulty": "Medium",
@@ -1335,7 +1335,7 @@
       "A",
       "D"
     ],
-    "subject": "Computer Organization and Architecture",
+    "subject": "Digital Logic",
     "topic": "Digital Logic - Karnaugh Maps and Boolean Minimization",
     "explanation": "The K-map has ones in the two outer columns and the two middle rows (Gray-code ordering). Grouping yields the equivalent compact form X̅Z̅+XZ, which is XNOR(X,Z); option D is that expression, and option A is an equivalent sum-of-products form according to the official key.",
     "difficulty": "Medium",
@@ -1401,7 +1401,7 @@
     "correct_answer": [
       "A"
     ],
-    "subject": "Data Structures",
+    "subject": "Programming and Data Structures",
     "topic": "Stacks - Supporting Constant-time Minimum",
     "explanation": "Store at each stack record a pointer to the minimum record beneath it. On push, compute the new minimum pointer in O(1); on pop, the previous minimum is immediately available. This supports MIN in O(1) without worsening push/pop.",
     "difficulty": "Medium",
@@ -1434,7 +1434,7 @@
       "C",
       "D"
     ],
-    "subject": "Database Management Systems",
+    "subject": "Databases",
     "topic": "Relational Database Design - Third Normal Form",
     "explanation": "For R1, candidate key AD; D→E violates 3NF because D is not a superkey and E is non-prime. For R2, candidate key C; A→D and A→B violate 3NF because A is not a superkey and D,B are non-prime. Thus both are not in 3NF.",
     "difficulty": "Medium",
@@ -1531,7 +1531,7 @@
       "B",
       "C"
     ],
-    "subject": "Computer Organization and Architecture",
+    "subject": "Digital Logic",
     "topic": "Floating Point - IEEE 754 Single Precision",
     "explanation": "Decode the bit patterns: X=−9, Y=6 and Z=12. Then 4(X+Y)+Z=4(−3)+12=0; 2Y−Z=12−12=0; and 4X+3Z=−36+36=0. The sum X+Y+Z=9, not zero.",
     "difficulty": "Medium",
@@ -1563,7 +1563,7 @@
       "C",
       "D"
     ],
-    "subject": "Computer Organization and Architecture",
+    "subject": "Digital Logic",
     "topic": "Digital Logic - Boolean Algebra Identities",
     "explanation": "Check each identity using Boolean algebra/truth-table evaluation. The official key identifies B, C and D as valid identities; A fails for at least one assignment.",
     "difficulty": "Medium",
@@ -1657,7 +1657,7 @@
     "correct_answer": [
       "B"
     ],
-    "subject": "Database Management Systems",
+    "subject": "Databases",
     "topic": "Transaction Processing - Conflict Serializability",
     "explanation": "Construct the precedence graph by adding an edge for each conflicting pair on the same item in different transactions. Only schedule B yields an acyclic precedence graph, so it is conflict-serializable.",
     "difficulty": "Medium",
@@ -1691,7 +1691,7 @@
       "C",
       "D"
     ],
-    "subject": "Database Management Systems",
+    "subject": "Databases",
     "topic": "SQL - EXISTS, COUNT and JOIN",
     "explanation": "A uses EXISTS correctly; C uses COUNT(*)>0 correctly; D uses a natural join on the common rollno attribute and filters course 1470. B uses SIZEOF, which is not standard SQL.",
     "difficulty": "Medium",
@@ -1760,7 +1760,7 @@
     "correct_answer": null,
     "accepted_min": 33,
     "accepted_max": 33,
-    "subject": "Database Management Systems",
+    "subject": "Databases",
     "topic": "Indexing - B+ Tree Insertion and Node Split",
     "explanation": "The target leaf overflows after inserting 23. Splitting the leaf promotes its smallest key to the parent; the parent then overflows and is split according to the specified separator convention. The parent of the leaf containing 25* has smallest key 33.",
     "difficulty": "Medium",
@@ -1917,7 +1917,7 @@
     "correct_answer": null,
     "accepted_min": 0.5,
     "accepted_max": 0.5,
-    "subject": "Probability and Statistics",
+    "subject": "Engineering Mathematics",
     "topic": "Probability - Square-invariant Quadratic Polynomials",
     "explanation": "Square invariance requires the unordered root multiset {α,β} to equal {α²,β²}. Matching roots directly gives α,β∈{0,1}, producing (0,0), (0,1), and (1,1). Matching them crosswise gives α=β² and β=α², whose additional nontrivial solution is {ω,ω²}, where ω³=1 and ω≠1; the 0 and 1 cases are already counted. Thus there are four distinct square-invariant quadratics, and two have equal roots: probability 2/4=0.5.",
     "difficulty": "Medium",
@@ -1939,7 +1939,7 @@
     "correct_answer": null,
     "accepted_min": 0.7,
     "accepted_max": 0.8,
-    "subject": "Probability and Statistics",
+    "subject": "Engineering Mathematics",
     "topic": "Probability - Expected Length of Randomly Cut Interval",
     "explanation": "Let U be the uniform cut point. The segment containing 0.4 has length 1−U when U<0.4 and U when U>0.4. Its expectation is ∫₀^.4(1−u)du+∫_.4^1u du=0.74, which lies in the official accepted range.",
     "difficulty": "Medium",

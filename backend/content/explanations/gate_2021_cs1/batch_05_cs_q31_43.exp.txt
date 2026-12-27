@@ -1,0 +1,426 @@
+# GATE 2021, paper CS-1 (session 5) - Computer Science Q31-40.
+
+=== 2021 | CS-1 | 5 | CS-1 | 31
+status: verified
+derived: A
+@@ concept | Concept: building an LL(1) parsing table
+For a production $A \to \alpha$ put it in cell $[A, a]$ for every terminal $a \in \text{FIRST}(\alpha)$; if $\alpha$ can derive $\varepsilon$ also put it in $[A, b]$ for every $b \in \text{FOLLOW}(A)$ (including `$`).
+@@ understanding | Understanding the question
+Grammar: $S \to daT \mid Rf$; $T \to aS \mid baT \mid \varepsilon$; $R \to caTR \mid \varepsilon$. Fill cells $[S,c]$, $[S,f]$, $[T,c]$, $[T,f]$.
+@@ solution | Step-by-step solution
+1. **FIRST sets.** $\text{FIRST}(R) = \{c, \varepsilon\}$. $\text{FIRST}(Rf) = (\text{FIRST}(R) - \varepsilon) \cup \text{FIRST}(f) = \{c, f\}$ (because $R$ can vanish, $f$ is reached). $\text{FIRST}(daT) = \{d\}$.
+2. **Cells for $S$.** $S \to Rf$ goes to $[S, c]$ and $[S, f]$ (cells 1 and 2). $S \to daT$ goes to $[S, d]$.
+3. **FOLLOW sets.**
+   - $\text{FOLLOW}(S) \ni \mathdollar$ (the end marker, since $S$ is the start symbol). From $T \to aS$ (S at the end of the production): $\text{FOLLOW}(S) \supseteq \text{FOLLOW}(T)$.
+   - From $S \to daT$: $\text{FOLLOW}(T) \supseteq \text{FOLLOW}(S)$.
+   - From $R \to caTR$: after $T$ comes $R$, so $\text{FOLLOW}(T) \supseteq \text{FIRST}(R) - \varepsilon = \{c\}$, and since $R$ is nullable $\text{FOLLOW}(T) \supseteq \text{FOLLOW}(R)$.
+   - From $S \to Rf$: $\text{FOLLOW}(R) \ni f$. So $\text{FOLLOW}(T) \ni f$.
+   - Result: $\text{FOLLOW}(T) = \text{FOLLOW}(S) = \{\mathdollar, c, f\}$.
+4. **Cells for $T$.** $T \to \varepsilon$ goes under every symbol of $\text{FOLLOW}(T)$: $[T, c]$, $[T, f]$ and $[T, \mathdollar]$ (cells 3 and 4).
+
+| Cell | Entry |
+|---|---|
+| (1) $[S, c]$ | $S \to Rf$ |
+| (2) $[S, f]$ | $S \to Rf$ |
+| (3) $[T, c]$ | $T \to \varepsilon$ |
+| (4) $[T, f]$ | $T \to \varepsilon$ |
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+$c, f \in \text{FIRST}(Rf)$ so both $S$-cells hold $S \to Rf$; $c, f \in \text{FOLLOW}(T)$ so both $T$-cells hold $T \to \varepsilon$.
+@@ option B | incorrect
+It leaves $[S, c]$ blank, but $c \in \text{FIRST}(Rf)$ because $R$ can start with $c$.
+@@ option C | incorrect
+It leaves $[S,f]$ and $[T,c]$ blank. $f \in \text{FIRST}(Rf)$ (when $R \to \varepsilon$) and $c \in \text{FOLLOW}(T)$ (from $R \to caTR$, $T$ is followed by $R$ which starts with $c$).
+@@ option D | incorrect
+It leaves cells (1), (3) and (4) blank, but all three receive entries: $S \to Rf$ on $c$, and $T \to \varepsilon$ on $c$ and $f$.
+@@ mistakes | Common mistakes
+- Forgetting that a nullable $R$ makes $f$ part of $\text{FIRST}(Rf)$.
+- Forgetting that $\text{FOLLOW}(T)$ inherits $\text{FOLLOW}(S)$.
+@@ takeaways | GATE takeaway
+Nullable symbols propagate: FIRST of a string skips nullable prefixes, and FOLLOW of the last symbol inherits FOLLOW of the head.
+
+=== 2021 | CS-1 | 5 | CS-1 | 32
+status: verified
+derived: B
+@@ concept | Concept: conflict serializability and the precedence graph
+Two operations of different transactions **conflict** if they touch the same item and at least one is a write. Draw an edge $T_i \to T_j$ if a conflicting operation of $T_i$ precedes one of $T_j$. The schedule is conflict serializable iff the graph is **acyclic**.
+@@ understanding | Understanding the question
+$S_1: r_1(x)\,r_1(y)\,r_2(x)\,r_2(y)\,w_2(y)\,w_1(x)$ and $S_2: r_1(x)\,r_2(x)\,r_2(y)\,w_2(y)\,r_1(y)\,w_1(x)$. Which are conflict serializable?
+@@ solution | Step-by-step solution
+**$S_1$**
+1. Item $y$: $r_1(y)$ comes before $w_2(y)$: edge $T_1 \to T_2$.
+2. Item $x$: $r_2(x)$ comes before $w_1(x)$: edge $T_2 \to T_1$.
+3. Cycle $T_1 \to T_2 \to T_1$: **not** conflict serializable.
+
+**$S_2$**
+1. Item $x$: $r_2(x)$ before $w_1(x)$: $T_2 \to T_1$ (the read $r_1(x)$ and read $r_2(x)$ do not conflict).
+2. Item $y$: $w_2(y)$ before $r_1(y)$: $T_2 \to T_1$.
+3. Only edges $T_2 \to T_1$: acyclic, so $S_2$ is conflict serializable (equivalent to $T_2$ followed by $T_1$).
+
+| Schedule | Edges | Cycle? |
+|---|---|---|
+| $S_1$ | $T_1\to T_2,\ T_2\to T_1$ | yes |
+| $S_2$ | $T_2 \to T_1$ | no |
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+It reverses the verdicts. $S_1$ has the cycle $T_1 \leftrightarrow T_2$, so it is not conflict serializable.
+@@ option B | correct
+$S_1$ has a cycle in its precedence graph; $S_2$ has only the edge $T_2 \to T_1$.
+@@ option C | incorrect
+$S_1$ contains the conflicting pairs $r_1(y), w_2(y)$ and $r_2(x), w_1(x)$ in opposite directions, so it is not serializable.
+@@ option D | incorrect
+$S_2$ is serial-equivalent to $T_2 T_1$, so "neither is serializable" is wrong.
+@@ mistakes | Common mistakes
+- Adding edges for read-read pairs, which never conflict.
+@@ takeaways | GATE takeaway
+Only R-W, W-R and W-W on the same item create edges; test the graph for a cycle.
+
+=== 2021 | CS-1 | 5 | CS-1 | 33
+status: verified
+derived: A
+@@ concept | Concept: lossless-join decomposition
+A decomposition of $R$ into $R_1, \dots, R_k$ is **lossless** if joining the parts gives back exactly $R$. For a binary decomposition $R_1, R_2$ it suffices that $R_1 \cap R_2$ is a key of $R_1$ or $R_2$ (i.e. $R_1 \cap R_2 \to R_1$ or $\to R_2$). For more parts, join them one by one so that each join satisfies this test (or use the tableau/chase).
+@@ understanding | Understanding the question
+$R(P,Q,S,T,X,Y,Z,W)$ with $PQ \to X$, $P \to YX$, $Q \to Y$, $Y \to ZW$.
+$D_1 = \{(P,Q,S,T), (P,T,X), (Q,Y), (Y,Z,W)\}$, $D_2 = \{(P,Q,S), (T,X), (Q,Y), (Y,Z,W)\}$.
+@@ solution | Step-by-step solution
+1. **Key of $R$:** $S$ and $T$ appear on no right-hand side, so they belong to every key. $\{P,Q,S,T\}^+$: $P \to YX$ gives $X, Y$; $Y \to ZW$ gives $Z, W$. So $PQST$ is a key.
+2. **$D_1$:**
+   - $(P,Q,S,T) \bowtie (P,T,X)$: common attributes $PT$. $PT^+ = \{P,T,Y,X,Z,W\} \supseteq \{P,T,X\}$, so $PT$ is a key of $(P,T,X)$: lossless. Result $(P,Q,S,T,X)$.
+   - $\bowtie (Q,Y)$: common $Q$; $Q \to Y$, so $Q$ is a key of $(Q,Y)$: lossless. Result adds $Y$.
+   - $\bowtie (Y,Z,W)$: common $Y$; $Y \to ZW$: lossless. Result has all attributes.
+   So $D_1$ is **lossless**.
+3. **$D_2$:** the relation $(T, X)$ shares no attribute with any other relation, so joining it with the rest is a Cartesian product. $T$ occurs on no right-hand side of any dependency, so no dependency can tie a $T$ value to the other attributes; the join produces spurious tuples. So $D_2$ is **lossy**. (The chase table never gets a fully distinguished row.)
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+$D_1$ passes the key test at each of three joins (on $PT$, then $Q$, then $Y$); $D_2$ contains $(T,X)$ with no common attribute, so it is lossy.
+@@ option B | incorrect
+It swaps the verdicts. $D_2$ is the lossy one, because $(T,X)$ is disconnected from the rest.
+@@ option C | incorrect
+$D_2$ cannot be lossless: $T$ never appears in a functional dependency, and $(T,X)$ shares nothing with the other relations.
+@@ option D | incorrect
+$D_1$ is lossless: every join in the chain is on an attribute set that is a key of one of the two relations being joined.
+@@ mistakes | Common mistakes
+- Checking only whether the pieces cover all attributes (that is necessary but not sufficient).
+@@ takeaways | GATE takeaway
+A relation that shares no attributes with the others makes a decomposition lossy unless the join is trivially a product that is already the original relation.
+
+=== 2021 | CS-1 | 5 | CS-1 | 34
+status: verified
+derived: B
+@@ concept | Concept: Lagrange's theorem and groups of small order
+**Lagrange:** the order of a subgroup divides the order of the group. A group of **prime order** is cyclic (every non-identity element generates it). A group of order 6 is either cyclic ($\mathbb Z_6$) or non-abelian ($S_3$).
+@@ understanding | Understanding the question
+$|G| = 6$ and $H \le G$ with $1 < |H| < 6$. Which statement about cyclicity of $G$ and $H$ is correct?
+@@ solution | Step-by-step solution
+1. $|H|$ divides $6$ and lies strictly between $1$ and $6$, so $|H| \in \{2, 3\}$, both prime.
+2. A group of prime order is cyclic, so **$H$ is always cyclic**.
+3. $G$ need not be cyclic: the symmetric group $S_3$ has order $6$ but is non-abelian, and every cyclic group is abelian.
+4. Therefore "$G$ may not be cyclic, but $H$ is always cyclic".
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+$G$ need not be cyclic: $S_3$ is a group of order 6 that is non-abelian.
+@@ option B | correct
+Subgroups of order 2 or 3 have prime order and are cyclic; the group $S_3$ shows that $G$ may fail to be cyclic.
+@@ option C | incorrect
+It says $G$ is always cyclic (false for $S_3$) and that $H$ may fail to be cyclic (false: prime order forces cyclic).
+@@ option D | incorrect
+$H$ cannot fail to be cyclic, since its order is the prime 2 or 3.
+@@ mistakes | Common mistakes
+- Forgetting the non-abelian group $S_3$ of order 6.
+@@ takeaways | GATE takeaway
+Prime order $\Rightarrow$ cyclic. Order 6 has exactly two groups up to isomorphism: $\mathbb Z_6$ and $S_3$.
+
+=== 2021 | CS-1 | 5 | CS-1 | 35
+status: verified
+derived: D
+@@ concept | Concept: covariance and the Cauchy-Schwarz inequality
+$\text{Cov}[X,Y] = E[(X - E X)(Y - E Y)]$. Cauchy-Schwarz gives $\text{Cov}[X,Y]^2 \le \text{Var}[X]\,\text{Var}[Y]$, i.e. $|\rho| \le 1$.
+@@ understanding | Understanding the question
+S1: some $X, Y$ have $\text{Cov}[X,Y]^2 > \text{Var}[X]\text{Var}[Y]$. S2: for all $X, Y$, $\text{Cov}[X,Y] = E\big[|X - EX|\,|Y - EY|\big]$.
+@@ solution | Step-by-step solution
+1. **S1** contradicts Cauchy-Schwarz, which always gives $\text{Cov}^2 \le \text{Var}\,\text{Var}$. S1 is false.
+2. **S2:** the right side is an expectation of a product of absolute values, hence **non-negative**. The covariance can be negative: take $Y = -X$ with $\text{Var}[X] > 0$; then $\text{Cov}[X, Y] = -\text{Var}[X] < 0$, while the right side is $\text{Var}[X] > 0$. S2 is false.
+@@ final | Final answer
+**Option D - both are false.**
+@@ option A | incorrect
+S1 violates Cauchy-Schwarz and S2 fails for negatively related variables, so both cannot be true.
+@@ option B | incorrect
+S1 is false: no pair of random variables can have a squared covariance larger than the product of the variances.
+@@ option C | incorrect
+S2 is false: for $Y = -X$ the covariance is negative but the expectation of absolute values is positive.
+@@ option D | correct
+Cauchy-Schwarz rules out S1, and a counter-example with $Y = -X$ rules out S2.
+@@ mistakes | Common mistakes
+- Forgetting that covariance can be negative.
+@@ takeaways | GATE takeaway
+$|\text{Cov}(X,Y)| \le \sigma_X\sigma_Y$ always; covariance equals $E|\cdot||\cdot|$ only when the deviations never have opposite signs.
+
+=== 2021 | CS-1 | 5 | CS-1 | 36
+status: verified
+derived: A
+@@ concept | Concept: the square of a graph
+$G_2$ has an edge between $u$ and $v$ if $d_G(u,v) \le 2$ (the entry of $M + M^2$ is positive exactly when there is a path of length 1 or 2). A walk of length $d$ in $G$ can be covered by hops that skip every other vertex.
+@@ understanding | Understanding the question
+$G$ is connected; $G_2$ joins vertices at distance 1 or 2 in $G$. Compare $\text{diam}(G_2)$ with $\text{diam}(G)$.
+@@ solution | Step-by-step solution
+1. **Upper bound.** Take any $u, v$ with $d_G(u,v) = d \le \text{diam}(G)$ and a shortest path $u = v_0, v_1, \dots, v_d = v$. In $G_2$ the vertices $v_0, v_2, v_4, \dots$ are adjacent, so $u$ reaches $v$ in at most $\lceil d/2\rceil$ steps. Hence $\text{diam}(G_2) \le \lceil \text{diam}(G)/2 \rceil$.
+2. **Lower bound.** An edge of $G_2$ spans at most 2 edges of $G$, so $d_{G_2}(u,v) \ge \lceil d_G(u,v)/2\rceil$. So in fact $\text{diam}(G_2) = \lceil \text{diam}(G)/2\rceil$.
+3. Example: the path $P_4$ ($1-2-3-4$) has diameter 3. In its square, $1$ and $4$ need two hops ($1 \to 3 \to 4$), so $\text{diam}(G_2) = 2 = \lceil 3/2 \rceil$.
+4. Check the options: A holds (with equality). B requires strict inequality on the left, which fails because of the equality. C holds only when the diameter is 1. D says $G_2$ has a larger diameter than $G$, impossible since $G_2$ has more edges.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+$\text{diam}(G_2) = \lceil \text{diam}(G)/2 \rceil$, so the inequality $\le \lceil \text{diam}(G)/2\rceil$ always holds.
+@@ option B | incorrect
+It demands $\text{diam}(G_2) > \lceil \text{diam}(G)/2\rceil$ but the two are equal, so the strict inequality fails.
+@@ option C | incorrect
+Equality $\text{diam}(G_2) = \text{diam}(G)$ holds only for diameter 1; for the path $P_4$ it is $2 \ne 3$.
+@@ option D | incorrect
+$G_2$ contains all edges of $G$ and more, so distances can only shrink; its diameter cannot exceed that of $G$.
+@@ mistakes | Common mistakes
+- Thinking that adding edges can increase the diameter.
+@@ takeaways | GATE takeaway
+Squaring a graph halves distances (rounded up): $\text{diam}(G^2) = \lceil \text{diam}(G)/2\rceil$.
+
+=== 2021 | CS-1 | 5 | CS-1 | 37
+status: verified
+derived: B
+@@ concept | Concept: short-circuit evaluation of `&&` and post-increment
+In C, `a && b` evaluates `b` **only if `a` is non-zero**. The expression `i++` yields the **old** value of `i` and then increments it.
+@@ understanding | Understanding the question
+Loop `for (j = -3; j <= 3; j++)` with `if ((j >= 0) && (i++)) count = count + j;`. Initially `i = 0`, `count = 0`. Find the output.
+@@ solution | Step-by-step solution
+
+| $j$ | `j >= 0` | `i++` evaluated? | value of `i++` | $i$ after | `count` |
+|---|---|---|---|---|---|
+| -3 | 0 | no (short-circuit) | - | 0 | 0 |
+| -2 | 0 | no | - | 0 | 0 |
+| -1 | 0 | no | - | 0 | 0 |
+| 0 | 1 | yes | 0 (false) | 1 | 0 |
+| 1 | 1 | yes | 1 (true) | 2 | 0 + 1 = 1 |
+| 2 | 1 | yes | 2 (true) | 3 | 1 + 2 = 3 |
+| 3 | 1 | yes | 3 (true) | 4 | 3 + 3 = 6 |
+
+After the loop: `count = count + i = 6 + 4 = 10`. The program compiles and prints `10`.
+@@ final | Final answer
+**Option B - compiles and prints 10.**
+@@ option A | incorrect
+The code is valid ANSI C: it uses standard declarations, a for loop and an if with a logical expression.
+@@ option B | correct
+The trace gives `count = 6` and `i = 4`, so the final value is $6 + 4 = 10$.
+@@ option C | incorrect
+Output 8 would arise if `i++` were also evaluated for negative `j` (making `i` too large) or if the first non-zero case were wrongly skipped; the trace above gives 10.
+@@ option D | incorrect
+13 would come from counting `i++` as true at $j = 0$ as well (adding $0$ plus extra increments) or from evaluating `i++` for all seven iterations; short-circuiting prevents this.
+@@ mistakes | Common mistakes
+- Incrementing `i` even when `j < 0`, forgetting that `&&` does not evaluate its right operand when the left is false.
+@@ takeaways | GATE takeaway
+For `a && b++`, the increment happens only when `a` is true; post-increment returns the old value.
+
+=== 2021 | CS-1 | 5 | CS-1 | 38
+status: review
+derived: D
+note: The four DFAs are drawings in the original paper and the dataset only says that they have four states over {0, 1}. The key (D) is followed; the transition tables of the four options could not be compared. The explanation derives the correct automaton.
+@@ concept | Concept: DFA for "ends with a given substring"
+For $L = \{w \mid w \text{ ends with } 011\}$ use states that remember the **longest suffix of the input read so far that is a prefix of $011$**: $q_\varepsilon, q_0, q_{01}, q_{011}$ (accepting).
+@@ understanding | Understanding the question
+Pick the drawing that is a DFA accepting exactly the strings ending in $011$.
+@@ solution | Step-by-step solution
+1. States: $q_\varepsilon$ (start, no useful suffix), $q_0$ (suffix $0$), $q_{01}$ (suffix $01$), $q_{011}$ (suffix $011$, accepting).
+2. Transitions (longest suffix that is a prefix of $011$ after reading the symbol):
+
+| State | on 0 | on 1 |
+|---|---|---|
+| $q_\varepsilon$ | $q_0$ | $q_\varepsilon$ |
+| $q_0$ | $q_0$ | $q_{01}$ |
+| $q_{01}$ | $q_0$ | $q_{011}$ |
+| $q_{011}$ | $q_0$ | $q_\varepsilon$ |
+
+3. Reading $0$ always moves to $q_0$ (the newest $0$ may start a new $011$); reading $1$ advances only along $0 \to 01 \to 011$, otherwise the suffix is lost and we return to $q_\varepsilon$.
+4. The official key says that DFA (D) is the one with this behaviour.
+@@ final | Final answer
+**Option D** (as per the official key).
+@@ option A | incorrect
+Drawing (A) is not the suffix-tracking automaton above, so it must misroute some transition (for example the move out of the accepting state), and does not accept exactly the strings ending in $011$ according to the key.
+@@ option B | incorrect
+Drawing (B) fails the key: it accepts or rejects some string incorrectly, for example by not returning to the "$0$" state when a $0$ follows $01$ or $011$.
+@@ option C | incorrect
+Drawing (C) has four states but not the transitions of the suffix automaton; according to the key it is not the DFA for this language.
+@@ option D | correct
+The key marks (D) as the DFA with the suffix-tracking transitions given in the table.
+@@ mistakes | Common mistakes
+- Making a transition on $0$ from $q_{01}$ go back to the start state instead of to $q_0$ (the new $0$ can begin a new $011$).
+@@ takeaways | GATE takeaway
+Check every state for **both** inputs. In "ends with" DFAs, the transitions are given by the longest matching prefix-suffix.
+
+=== 2021 | CS-1 | 5 | CS-1 | 39
+status: verified
+derived: A
+@@ concept | Concept: bounded-step properties of Turing machines are decidable
+Rice's theorem says that non-trivial *semantic* properties of the language of $M$ are undecidable. But here the property is about **running time bounded by a constant (2021 steps)**, and that can be checked by simulation for a bounded number of steps.
+@@ understanding | Understanding the question
+$L_1 = \{\langle M\rangle \mid M \text{ takes more than 2021 steps on all inputs}\}$, $L_2 = \{\langle M\rangle \mid M \text{ takes more than 2021 steps on some input}\}$. Are they decidable?
+@@ solution | Step-by-step solution
+1. In $t$ steps a Turing machine head moves at most $t$ cells from the start, so in 2021 steps it can read at most the **first 2021 symbols** of its input.
+2. Therefore what $M$ does in its first 2021 steps depends only on the first 2021 input symbols (and the number of symbols if the input is shorter, since blanks follow).
+3. There are finitely many inputs of length $\le 2021$ over the finite input alphabet. For each, simulate $M$ for at most $2021$ steps. This always halts after finitely many steps.
+4. **$L_1$:** accept iff for every such input the simulation does not halt within $2021$ steps. **$L_2$:** accept iff for *some* such input the simulation does not halt within $2021$ steps. (Longer inputs behave, for the first 2021 steps, like their prefixes of length 2021.)
+5. Both procedures are algorithms that always halt, so both languages are decidable.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+A bounded simulation over a finite set of input prefixes decides both languages.
+@@ option B | incorrect
+$L_2$ is not undecidable: "takes more than 2021 steps on some input" only needs the finitely many inputs of length at most 2021 to be tried.
+@@ option C | incorrect
+$L_1$ is not undecidable for the same reason; the 2021-step bound makes it a finite check.
+@@ option D | incorrect
+Because of the step bound neither language needs an unbounded search, so neither is undecidable.
+@@ mistakes | Common mistakes
+- Applying Rice's theorem blindly. It covers properties of the *language* accepted, not bounded-time behaviour.
+@@ takeaways | GATE takeaway
+"Runs more than $k$ steps for a fixed constant $k$" is decidable (finite simulation); "halts at all" is not.
+
+=== 2021 | CS-1 | 5 | CS-1 | 40
+status: verified
+derived: A,C
+@@ concept | Concept: rod cutting by dynamic programming
+$R_n = \max_{1\le i \le n}\big(p[i] + R_{n-i}\big)$ with $R_0 = 0$. To list the optimal solutions, enumerate partitions of $n$ whose prices sum to $R_n$.
+@@ understanding | Understanding the question
+Prices $p[1..7] = 1, 5, 8, 9, 10, 17, 18$. Statements about $R_7$.
+@@ solution | Step-by-step solution
+1. Compute $R_n$:
+
+| $n$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| $R_n$ | 1 | 5 | 8 | 10 | 13 | 17 | **18** |
+
+   For example $R_4 = \max(p_1 + R_3, p_2 + R_2, p_3 + R_1, p_4) = \max(9, 10, 9, 9) = 10$ and $R_7 = \max(1 + 17,\ 5 + 13,\ 8 + 10,\ 9 + 8,\ 10 + 5,\ 17 + 1,\ 18) = 18$.
+2. **(A)** $R_7 = 18$: true. **(B)** $R_7 = 19$: false.
+3. **Optimal solutions (as multisets of piece lengths) with revenue 18:**
+   - $\{7\}$: $18$,
+   - $\{6, 1\}$: $17 + 1 = 18$,
+   - $\{3, 2, 2\}$: $8 + 5 + 5 = 18$.
+   An exhaustive search over all partitions of 7 finds exactly these three. So **(C)** is true.
+4. **(D)** says that no optimal solution uses three pieces, but $\{3,2,2\}$ has three pieces. False.
+@@ final | Final answer
+**Options A and C.**
+@@ option A | correct
+The recurrence gives $R_7 = 18$ (for example by not cutting at all, or by cutting 6 + 1).
+@@ option B | incorrect
+No partition of 7 earns 19: the best is 18, as the table shows.
+@@ option C | correct
+Exactly three partitions earn 18: $\{7\}$, $\{6,1\}$ and $\{3,2,2\}$.
+@@ option D | incorrect
+The optimum 18 *is* achieved with three pieces, namely $3 + 2 + 2$ ($8 + 5 + 5$), so this statement is false.
+@@ mistakes | Common mistakes
+- Counting ordered arrangements ($3+2+2$, $2+3+2$, $2+2+3$) as different solutions; the standard counting treats the pieces as a multiset.
+@@ takeaways | GATE takeaway
+Compute the DP table, then enumerate partitions to count optimal solutions.
+
+=== 2021 | CS-1 | 5 | CS-1 | 41
+status: verified
+derived: B
+@@ concept | Concept: articulation points and the DFS tree
+In a DFS of a connected **undirected** graph there are only tree and back edges (no cross edges). Consequences:
+- The **root** is an articulation point iff it has $\ge 2$ children.
+- A non-root $u$ is an articulation point iff it has a child $v$ with $\text{low}[v] \ge \text{disc}[u]$ (the subtree of $v$ cannot reach above $u$).
+- A **leaf** of the DFS tree is never an articulation point.
+@@ understanding | Understanding the question
+Which of four statements about the DFS tree $T$ and articulation points is correct?
+@@ solution | Step-by-step solution
+1. **(A) "Root can never be an articulation point."** False: a star graph with centre as DFS root has $\ge 2$ children and the centre is an articulation point.
+2. **(B) "Root is an articulation point iff it has 2 or more children."** True. With $\ge 2$ children the subtrees are not connected to each other except through the root (no cross edges), so removing the root disconnects them. With one child, removing the root leaves the child's subtree connected (it is a connected tree plus extra back edges).
+3. **(C) "A leaf of $T$ can be an articulation point."** False: removing a leaf leaves the rest of the tree $T$ intact, so the graph stays connected.
+4. **(D) "If $u$ is an articulation point, $x$ an ancestor and $y$ a descendant of $u$, then all paths from $x$ to $y$ pass through $u$."** False. $u$ may be an articulation point because of some *other* child subtree, while $y$ lies in a subtree with a back edge to $x$ that bypasses $u$.
+   Example: root $x$, child $u$, with $u$ having children $y$ and $w$; add back edge $y - x$. Then $w$ is cut off if $u$ is removed ($u$ is an articulation point), but the path $x - y$ (direct edge) avoids $u$.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+A root with two or more DFS children is an articulation point (for example the centre of a star), so "never" is wrong.
+@@ option B | correct
+Without cross edges, different child subtrees of the root are connected only through the root, so it is a cut vertex iff it has at least two children.
+@@ option C | incorrect
+A leaf of the DFS tree has no descendants; deleting it leaves the rest of the tree connected, so it cannot be an articulation point.
+@@ option D | incorrect
+A back edge from a descendant $y$ to the ancestor $x$ can provide a path that avoids $u$, as in the example with edge $y - x$.
+@@ mistakes | Common mistakes
+- Using the root rule ("two children") for non-root vertices; for them the low-value test is needed.
+@@ takeaways | GATE takeaway
+Root: articulation iff $\ge 2$ DFS children. Non-root $u$: articulation iff some child $v$ has $\text{low}[v] \ge \text{disc}[u]$. Leaves never are.
+
+=== 2021 | CS-1 | 5 | CS-1 | 42
+status: verified
+derived: B,C,D
+@@ concept | Concept: complement of a product of sums
+By De Morgan: $(A\cdot B\cdot C)' = A' + B' + C'$ and $(X + Y + Z)' = X'Y'Z'$. After complementing, simplify with absorption $A + AB = A$ and the consensus/redundancy identities, or verify each option against a truth table.
+@@ understanding | Understanding the question
+$F = (X + Y + Z)(X' + Y)(Y' + Z)$. Which expressions are equal to $F'$?
+@@ solution | Step-by-step solution
+1. $F' = (X+Y+Z)' + (X'+Y)' + (Y'+Z)' = X'Y'Z' + XY' + YZ'$. This is **option D**.
+2. Simplify: $X'Y'Z' + YZ' = Z'(X'Y' + Y) = Z'(X' + Y)$. So $F' = XY' + X'Z' + YZ'$.
+3. The term $XZ'$ is already covered: $XZ' = XY'Z' + XYZ' \subseteq XY' + YZ'$. Adding it changes nothing, and then $F' = XY' + XZ' + X'Z' + YZ' = XY' + Z'(X + X' + Y) = XY' + Z'$. This is **option B**.
+4. **Option C:** $(X + Z')(Y' + Z') = XY' + XZ' + Y'Z' + Z' = XY' + Z'$ (the terms $XZ'$ and $Y'Z'$ are absorbed by $Z'$). Equal to $F'$.
+5. **Option A:** $(X' + Y' + Z')(X + Y')(Y + Z')$ at $X = 0, Y = 1, Z = 0$ gives $(1)(0 + 0)(\dots) = 0$, but $F'(0,1,0) = YZ' = 1$. Not equivalent.
+
+| $X Y Z$ | $F'$ | A | B | C | D |
+|---|---|---|---|---|---|
+| 000 | 1 | 1 | 1 | 1 | 1 |
+| 001 | 0 | 0 | 0 | 0 | 0 |
+| 010 | 1 | **0** | 1 | 1 | 1 |
+| 011 | 0 | 0 | 0 | 0 | 0 |
+| 100 | 1 | 1 | 1 | 1 | 1 |
+| 101 | 1 | **0** | 1 | 1 | 1 |
+| 110 | 1 | 1 | 1 | 1 | 1 |
+| 111 | 0 | 0 | 0 | 0 | 0 |
+@@ final | Final answer
+**Options B, C and D.**
+@@ option A | incorrect
+It differs from $F'$ at $XYZ = 010$ and $101$ (the table shows $0$ where $F'$ is $1$), so it is not equivalent.
+@@ option B | correct
+$XY' + Z'$ agrees with $F'$ in all eight rows of the truth table.
+@@ option C | correct
+Multiplying out $(X + Z')(Y' + Z')$ gives $XY' + Z'$, the same function as $F'$.
+@@ option D | correct
+It is the direct De Morgan expansion $X'Y'Z' + XY' + YZ'$ of $F'$.
+@@ mistakes | Common mistakes
+- Complementing only the variables and not swapping AND with OR (or the other way round).
+@@ takeaways | GATE takeaway
+Use a truth table to decide equivalence of several candidate expressions: it is the most reliable check.
+
+=== 2021 | CS-1 | 5 | CS-1 | 43
+status: verified
+derived: C
+@@ concept | Concept: reflexive, symmetric, transitive and circular relations
+- reflexive: $aRa$; symmetric: $aRb \Rightarrow bRa$; transitive: $aRb, bRc \Rightarrow aRc$;
+- **circular:** $aRb$ and $bRc \Rightarrow cRa$.
+An equivalence relation is reflexive, symmetric and transitive.
+@@ understanding | Understanding the question
+Which statement correctly gives a pair of properties that forces $S$ to be an equivalence relation?
+@@ solution | Step-by-step solution
+1. **(A) reflexive + symmetric:** not enough. On $\{1,2,3\}$ take $S = \{(1,1),(2,2),(3,3),(1,2),(2,1),(2,3),(3,2)\}$: reflexive and symmetric, but $1S2$, $2S3$ and not $1S3$. Not transitive.
+2. **(B) circular + symmetric:** the empty relation on a non-empty set is circular and symmetric (vacuously) but not reflexive.
+3. **(D) transitive + circular:** again the empty relation satisfies both vacuously but is not reflexive.
+4. **(C) reflexive + circular:**
+   - *Symmetric:* from $aSb$ and $bSb$ (reflexive) the circular rule gives $bSa$.
+   - *Transitive:* from $aSb$ and $bSc$ the circular rule gives $cSa$; by symmetry $aSc$.
+   So $S$ is reflexive, symmetric and transitive: an equivalence relation.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+The relation $\{(1,1),(2,2),(3,3),(1,2),(2,1),(2,3),(3,2)\}$ is reflexive and symmetric but not transitive.
+@@ option B | incorrect
+The empty relation on a non-empty set is vacuously circular and symmetric, yet it is not reflexive.
+@@ option C | correct
+Reflexivity plus circularity gives symmetry and then transitivity, as shown above.
+@@ option D | incorrect
+The empty relation is vacuously transitive and circular but fails reflexivity.
+@@ mistakes | Common mistakes
+- Forgetting that reflexivity is not implied by symmetry and transitivity (the empty relation is a counter-example).
+@@ takeaways | GATE takeaway
+Reflexive + circular is equivalent to being an equivalence relation.

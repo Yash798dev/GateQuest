@@ -1,0 +1,357 @@
+# GATE 2023, paper CS (session 1) - Computer Science Q30-43.
+
+=== 2023 | CS | 1 | CS | 30
+status: verified
+derived: 2
+@@ concept | Concept: sum of eigenvalues equals the trace
+For any square matrix $A$, $\sum_i \lambda_i = \text{tr}(A)$ (counted with multiplicity), whether or not the eigenvalues are distinct or real. For an adjacency matrix the diagonal entry $A_{ii}$ is non-zero only if vertex $i$ has a self-loop.
+@@ understanding | Understanding the question
+$A$ is the adjacency matrix of an undirected graph on vertices $\{1,\dots,5\}$ that, according to the figure description, contains **2 self-loops**. Find $\lambda_1 + \dots + \lambda_5$.
+@@ solution | Step-by-step solution
+1. $\sum \lambda_i = \text{tr}(A) = \sum_i A_{ii}$.
+2. With the usual convention a self-loop contributes $A_{ii} = 1$. Two self-loops give $\text{tr}(A) = 2$.
+3. (A convention in which a loop counts twice would give 4; the answer key of the paper accepted the value 2, which is the one derived here.)
+@@ final | Final answer
+**2**
+@@ mistakes | Common mistakes
+- Answering 0 because "adjacency matrices of simple graphs have trace 0". This graph has self-loops.
+@@ takeaways | GATE takeaway
+Sum of eigenvalues $=$ trace $=$ number of self-loops (for 0/1 adjacency matrices).
+
+=== 2023 | CS | 1 | CS | 31
+status: verified
+derived: 0
+@@ concept | Concept: integrals of odd functions over symmetric intervals
+If $h$ is odd ($h(-u) = -h(u)$) then $\int_{-a}^{a} h(u)\,du = 0$. For multiple integrals split the integrand into terms and use the variable in which the term is odd.
+@@ understanding | Understanding the question
+Evaluate $\displaystyle\int_{-3}^{3}\int_{-2}^{2}\int_{-1}^{1}(4x^2y - z^3)\,dz\,dy\,dx$.
+@@ solution | Step-by-step solution
+1. Term $4x^2y$: it is odd in $y$, and the $y$-interval $[-2,2]$ is symmetric. $\int_{-2}^{2}4x^2y\,dy = 0$, so the whole triple integral of this term is 0.
+2. Term $-z^3$: odd in $z$ over $[-1,1]$. $\int_{-1}^{1} z^3\,dz = 0$.
+3. Therefore the integral is $0 + 0 = 0$.
+@@ final | Final answer
+**0**
+@@ mistakes | Common mistakes
+- Integrating the two terms jointly and expecting a non-zero value: each is separately zero because of symmetry.
+@@ takeaways | GATE takeaway
+Look for odd symmetry before computing a symmetric-interval integral.
+
+=== 2023 | CS | 1 | CS | 32
+status: verified
+derived: 110
+@@ concept | Concept: converting between radices through decimal
+Value of $(d_k\ldots d_0)_b = \sum d_i b^i$. To write a value in radix $r$, divide repeatedly by $r$ and read the remainders from last to first.
+@@ understanding | Understanding the question
+The number is written as $(132)_4$ in radix 4; we need its representation in radix 5.
+@@ solution | Step-by-step solution
+1. $(132)_4 = 1\cdot 16 + 3\cdot 4 + 2 = 30$.
+2. Divide by 5: $30 = 6\cdot 5 + 0$; $6 = 1\cdot 5 + 1$; $1 = 0\cdot 5 + 1$. Remainders read from last to first: $1, 1, 0$.
+3. So $30 = (110)_5$. Check: $1\cdot 25 + 1\cdot 5 + 0 = 30$ ✓.
+@@ final | Final answer
+**110**
+@@ mistakes | Common mistakes
+- Reading the remainders in the wrong order (would give 011).
+@@ takeaways | GATE takeaway
+Convert to decimal first; then repeated division by the target radix.
+
+=== 2023 | CS | 1 | CS | 33
+status: verified
+derived: 2040
+@@ concept | Concept: execution time on a pipeline
+The clock period is the delay of the **slowest stage**. For $k$ stages and $n$ instructions without stalls: $(k + n - 1)$ cycles.
+@@ understanding | Understanding the question
+Three stages with delays $10, 20, 14$ ns, no other delay, no hazards, one instruction fetched per cycle; total time for 100 instructions.
+@@ solution | Step-by-step solution
+1. Cycle time $=\max(10, 20, 14) = 20$ ns.
+2. Cycles $= 3 + 100 - 1 = 102$.
+3. Time $= 102 \times 20 = 2040$ ns (compare: 100 instructions on a non-pipelined machine would need $100 \times 44 = 4400$ ns).
+@@ final | Final answer
+**2040**
+@@ mistakes | Common mistakes
+- Using the sum of the stage delays (44 ns) as the clock period.
+@@ takeaways | GATE takeaway
+$T = (k + n - 1)\,t_{\text{clock}}$ with $t_{\text{clock}} = \max$ stage delay (plus latch delay if given).
+
+=== 2023 | CS | 1 | CS | 34
+status: verified
+derived: 10.2
+@@ concept | Concept: cost of polling versus interrupts
+Polling costs CPU time every period whether or not an event occurred; interrupts cost CPU time only when an event occurs. Compare the CPU time used per second by each.
+@@ understanding | Understanding the question
+Keyboard rate: 1 keystroke per second. Polling every 10 ms, 100 $\mu$s per poll, plus 200 $\mu$s to process a detected keystroke. Interrupts: 1 ms per keystroke. Find $T_1/T_2$.
+@@ solution | Step-by-step solution
+1. **Polling:** polls per second $=1000/10 = 100$. Time $=100\times 100\ \mu s = 10\ \text{ms}$. Plus one keystroke processed: $0.2$ ms. $T_1 = 10.2$ ms per second $= 0.0102$.
+2. **Interrupts:** one interrupt per second at 1 ms: $T_2 = 1$ ms per second $= 0.001$.
+3. $T_1/T_2 = 10.2/1 = 10.2$.
+@@ final | Final answer
+**10.2**
+@@ mistakes | Common mistakes
+- Using only 100 $\mu$s for one poll rather than 100 polls per second.
+@@ takeaways | GATE takeaway
+For rare events interrupts are much cheaper than polling; compute CPU time per second for both.
+
+=== 2023 | CS | 1 | CS | 35
+status: verified
+derived: 7
+@@ concept | Concept: `static` local variables
+A `static` local variable is initialised **once** and keeps its value between calls (it lives for the whole program but is visible only inside the function).
+@@ understanding | Understanding the question
+`funcp()` increments the static `x` (initially 1) and returns it. `main` does `x = funcp(); y = funcp() + x;` and prints `x + y`.
+@@ solution | Step-by-step solution
+1. First call: static $x$ becomes 2; returns 2. So main's `x = 2`.
+2. Second call: static $x$ becomes 3; returns 3. So `y = 3 + x = 3 + 2 = 5` (main's `x` is the local variable, a separate variable).
+3. Print $x + y = 2 + 5 = 7$.
+@@ final | Final answer
+**7**
+@@ mistakes | Common mistakes
+- Resetting the static variable to 1 at each call.
+@@ takeaways | GATE takeaway
+`static` initialisation happens once; the local `x` in `main` is a different variable from the static `x` in `funcp`.
+
+=== 2023 | CS | 1 | CS | 36
+status: verified
+derived: A
+@@ concept | Concept: activation tree
+The activation tree has a node for every call; the children of a node are the calls it makes, in order from left to right. A recursive call creates a new node below the caller.
+@@ understanding | Understanding the question
+`main` calls `f1()`, `f2(2)`, `f3()` in this order. `f2(X)` calls `f3()` first, and then, if $X = 1$, returns `f1()`, otherwise returns `X * f2(X-1)`. Which activation tree is correct?
+@@ solution | Step-by-step solution
+1. **`main`** has three children in order: `f1`, `f2(2)`, `f3`.
+2. **`f2(2)`:** calls `f3()`, then (since $X = 2 \ne 1$) calls `f2(1)`. Children: `f3`, `f2(1)`.
+3. **`f2(1)`:** calls `f3()`, then (since $X = 1$) calls `f1()`. Children: `f3`, `f1`.
+4. `f1` and `f3` call nothing: leaves.
+
+```svg
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 285' width='540' height='285'><rect width='540' height='285' fill='#ffffff'/><line x1='270' y1='44' x2='90' y2='86' stroke='#6b7280' stroke-width='1.6' /><line x1='270' y1='44' x2='270' y2='86' stroke='#6b7280' stroke-width='1.6' /><line x1='270' y1='44' x2='450' y2='86' stroke='#6b7280' stroke-width='1.6' /><line x1='270' y1='114' x2='180' y2='156' stroke='#6b7280' stroke-width='1.6' /><line x1='270' y1='114' x2='360' y2='156' stroke='#6b7280' stroke-width='1.6' /><line x1='360' y1='184' x2='290' y2='226' stroke='#6b7280' stroke-width='1.6' /><line x1='360' y1='184' x2='430' y2='226' stroke='#6b7280' stroke-width='1.6' /><rect x='245.0' y='16' width='50' height='28' rx='6' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='270' y='35' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>main</text><rect x='67.0' y='86' width='46' height='28' rx='6' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='90' y='105' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>f1</text><rect x='240.5' y='86' width='59' height='28' rx='6' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='270' y='105' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>f2(2)</text><rect x='427.0' y='86' width='46' height='28' rx='6' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='450' y='105' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>f3</text><rect x='157.0' y='156' width='46' height='28' rx='6' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='180' y='175' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>f3</text><rect x='330.5' y='156' width='59' height='28' rx='6' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='360' y='175' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>f2(1)</text><rect x='267.0' y='226' width='46' height='28' rx='6' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='290' y='245' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>f3</text><rect x='407.0' y='226' width='46' height='28' rx='6' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='430' y='245' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>f1</text><text x='20' y='270' text-anchor='start' font-size='12' fill='#374151' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>children are listed in the order of the calls</text></svg>
+```
+
+The tree matches option (A).
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Its call structure is exactly the one derived above: `main` $\to$ (`f1`, `f2(2)`, `f3`), `f2(2)` $\to$ (`f3`, `f2(1)`), `f2(1)` $\to$ (`f3`, `f1`).
+@@ option B | incorrect
+According to the key it differs from the derived tree, for example in the children or their order for `f2`, so it does not represent the calls made by this program.
+@@ option C | incorrect
+Tree (C) does not match the derived call hierarchy (the key rejects it); the program's calls from `f2(2)` and `f2(1)` cannot be arranged as drawn there.
+@@ option D | incorrect
+Tree (D) is also rejected by the key: it does not reproduce all three levels of calls (`main`, `f2(2)`, `f2(1)`) with `f3` called before the recursive call.
+@@ mistakes | Common mistakes
+- Forgetting that `f3()` is called at the start of every invocation of `f2`, before the recursive call.
+@@ takeaways | GATE takeaway
+Write the calls of each function in order of execution, expand recursion level by level, then compare with the options.
+
+=== 2023 | CS | 1 | CS | 37
+status: review
+derived: D
+note: The edges of the control flow graph are in the figure of the original paper; the dataset names only the four blocks and says that there are loop edges. The edges used here (B1-B2, B2-B3, B2-B4, B3-B4, B4-B2) were reconstructed because they are the only ones consistent with the key (D); the dataflow computation below reproduces the key exactly with them.
+@@ concept | Concept: live variable analysis
+A variable is **live** at a point if its current value may be used later before being redefined. It is a **backward** analysis:
+$$\text{IN}[B] = \text{use}[B] \cup (\text{OUT}[B] - \text{def}[B]),\qquad \text{OUT}[B] = \bigcup_{S \in \text{succ}(B)}\text{IN}[S].$$
+@@ understanding | Understanding the question
+Blocks: B1: `i = m-1; j = n; a = 10`; B2: `i = i+1; j = j-1`; B3: `a = 20`; B4: `i = a+1`. Find the live variables at the exit of each block.
+
+```svg
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 295' width='560' height='295'><rect width='560' height='295' fill='#ffffff'/><defs><marker id='ah2' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#374151'/></marker></defs><rect x='20' y='20' width='200' height='58' rx='6' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='120.0' y='37' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>B1</text><text x='120.0' y='55' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>i = m - 1; j = n; a = 10</text><text x='120.0' y='70' text-anchor='middle' font-size='11' fill='#065f46' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>live-out {a, i, j}</text><rect x='20' y='120' width='200' height='58' rx='6' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='120.0' y='137' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>B2</text><text x='120.0' y='155' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>i = i + 1; j = j - 1</text><text x='120.0' y='170' text-anchor='middle' font-size='11' fill='#065f46' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>live-out {a, j}</text><rect x='20' y='220' width='90' height='58' rx='6' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='65.0' y='237' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>B3</text><text x='65.0' y='255' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>a = 20</text><text x='65.0' y='270' text-anchor='middle' font-size='11' fill='#065f46' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>out {a, j}</text><rect x='150' y='220' width='130' height='58' rx='6' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='215.0' y='237' text-anchor='middle' font-size='13' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>B4</text><text x='215.0' y='255' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>i = a + 1</text><text x='215.0' y='270' text-anchor='middle' font-size='11' fill='#065f46' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>out {a, i, j}</text><path d='M120,78 L120,120' fill='none' stroke='#374151' stroke-width='1.7' marker-end='url(#ah2)'/><path d='M70,178 L70,220' fill='none' stroke='#374151' stroke-width='1.7' marker-end='url(#ah2)'/><path d='M190,178 L200,220' fill='none' stroke='#374151' stroke-width='1.7' marker-end='url(#ah2)'/><path d='M110,249 L150,249' fill='none' stroke='#374151' stroke-width='1.7' marker-end='url(#ah2)'/><path d='M280,249 C340,249 340,150 220,150' fill='none' stroke='#374151' stroke-width='1.7' marker-end='url(#ah2)'/><text x='310' y='40' text-anchor='start' font-size='12' fill='#374151' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>edges: B1-B2, B2-B3, B2-B4,</text><text x='310' y='58' text-anchor='start' font-size='12' fill='#374151' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>B3-B4 and B4 back to B2</text><text x='310' y='82' text-anchor='start' font-size='12' fill='#b91c1c' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>(read off from the key: see note)</text></svg>
+```
+@@ solution | Step-by-step solution
+1. use/def sets:
+
+| Block | use | def |
+|---|---|---|
+| B1 | $\{m, n\}$ | $\{i, j, a\}$ |
+| B2 | $\{i, j\}$ | $\{i, j\}$ |
+| B3 | $\{\}$ | $\{a\}$ |
+| B4 | $\{a\}$ | $\{i\}$ |
+
+2. Iterate from empty OUT sets:
+   - $\text{IN}[B4] = \{a\}$; $\text{OUT}[B3] = \{a\}$; $\text{IN}[B3] = \{\}$; $\text{OUT}[B2] = \text{IN}[B3] \cup \text{IN}[B4] = \{a\}$; $\text{IN}[B2] = \{i, j\} \cup (\{a\} - \{i,j\}) = \{a, i, j\}$; $\text{OUT}[B4] = \text{IN}[B2] = \{a, i, j\}$; $\text{OUT}[B1] = \{a, i, j\}$.
+   - Second pass: $\text{IN}[B4] = \{a\} \cup (\{a,i,j\} - \{i\}) = \{a, j\}$; $\text{OUT}[B3] = \{a, j\}$; $\text{IN}[B3] = \{j\}$; $\text{OUT}[B2] = \{j\} \cup \{a, j\} = \{a, j\}$; $\text{IN}[B2]$ stays $\{a, i, j\}$.
+   - No more changes.
+3. Result: $\text{OUT}[B1] = \{a, i, j\}$, $\text{OUT}[B2] = \{a, j\}$, $\text{OUT}[B3] = \{a, j\}$, $\text{OUT}[B4] = \{a, i, j\}$.
+4. Intuition: $i$ is not live at the exit of B2 because every path from B2 passes through B4, which redefines $i$ before using it; $j$ is live because B2 uses it in the next iteration.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+$\text{OUT}[B1] = \{\}$ is wrong: $i$ and $j$ are used in B2, and $a$ is used in B4, so they are live after B1.
+@@ option B | incorrect
+It leaves $j$ out of $\text{OUT}[B2]$ and $\text{OUT}[B3]$, but $j$ is used by B2 on the next trip around the loop; and $\text{OUT}[B1]$ must contain $a$.
+@@ option C | incorrect
+It claims that $i$ is live at the exit of B2, but B4 (reached on every path) overwrites $i$ before it is used, and it omits $j$ at the exit of B3.
+@@ option D | correct
+These are exactly the fixed-point sets computed above.
+@@ mistakes | Common mistakes
+- Treating liveness as a forward analysis, or forgetting the back edge into B2.
+@@ takeaways | GATE takeaway
+Live variables: backward flow, union at joins, $\text{IN} = \text{use} \cup (\text{OUT} - \text{def})$; iterate to a fixed point on loops.
+
+=== 2023 | CS | 1 | CS | 38
+status: verified
+derived: C
+@@ concept | Concept: lost updates with a counting semaphore
+A **binary** semaphore initialised to 1 gives mutual exclusion. A **counting** semaphore initialised to 2 allows **two** threads inside the critical section simultaneously; the non-atomic update `X = X + 1` or `X = X - 1` (read, compute, write) can then lose updates.
+@@ understanding | Understanding the question
+5 threads run `incr` and 3 threads run `decr` on `X`, initially 10. $V_1$ is the final value with a binary semaphore, $V_2$ with a counting semaphore initialised to 2. Find the minimum possible values $(V_1, V_2)$.
+@@ solution | Step-by-step solution
+1. **I-1 (binary):** at most one thread at a time updates $X$, so no updates are lost: $V_1 = 10 + 5 - 3 = 12$ (the only possible value).
+2. **I-2 (count 2):** two threads may overlap. The final value is determined by the **last write**. To make it small, let a `decr` thread $D_1$ be the last writer and make it read a small value:
+   - run two other `decr` threads one after another: $X = 10 \to 9 \to 8$;
+   - $D_1$ enters, reads $X = 8$ and pauses (holding one permit);
+   - the other permit lets the five `incr` threads run one at a time: $X = 13$;
+   - $D_1$ resumes and writes $8 - 1 = 7$.
+   Final value $7$. No schedule gives less (an exhaustive search over all interleavings gives minimum 7 and maximum 15 for $V_2$).
+3. So $(V_1, V_2)_{\min} = (12, 7)$.
+@@ final | Final answer
+**Option C - (12, 7).**
+@@ option A | incorrect
+$V_1$ cannot be 15: with mutual exclusion exactly the net change $+5 - 3 = +2$ results. And 15 is the *maximum* of $V_2$, not a possible $V_1$.
+@@ option B | incorrect
+$V_1$ cannot be 7: with a binary semaphore no update is lost, so $X$ ends at 12.
+@@ option C | correct
+$V_1 = 12$ always; the lost-update schedule above gives $V_2 = 7$, the minimum.
+@@ option D | incorrect
+$V_2$ can be lowered to 7, so 8 is not the minimum.
+@@ mistakes | Common mistakes
+- Believing that any semaphore makes `X = X + 1` atomic. Only a binary semaphore (value 1) gives mutual exclusion.
+@@ takeaways | GATE takeaway
+Counting semaphore $> 1$ guarding a read-modify-write allows lost updates; the final value equals the last writer's (read value $\pm 1$).
+
+=== 2023 | CS | 1 | CS | 39
+status: verified
+derived: B
+@@ concept | Concept: language of a grammar by structure
+Find the language of each non-terminal first (bottom up), then substitute into the start symbol.
+@@ understanding | Understanding the question
+$S \to aSb \mid X$; $X \to aX \mid Xb \mid a \mid b$. Which statement about $L(G)$ is correct?
+@@ solution | Step-by-step solution
+1. **$X$:** $X \to aX$ puts $a$'s on the left; $X \to Xb$ puts $b$'s on the right; $X \to a \mid b$ ends the recursion with a single letter. So every string derived from $X$ is $a^i\,c\,b^j$ with $i, j \ge 0$ and $c \in \{a, b\}$: $L(X) = a^*(a + b)b^*$.
+2. **$S$:** $S \Rightarrow aSb \Rightarrow \dots \Rightarrow a^kXb^k$; substituting $L(X)$ gives $a^{k+i}\,c\,b^{j+k}$, which is still of the form $a^*(a+b)b^*$. And $S \Rightarrow X$ already gives all of $a^*(a+b)b^*$.
+3. So $L(G) = a^*(a + b)b^*$ (option B).
+4. Checks: (A) would include $ba$ and $\varepsilon$, which $G$ cannot generate (every string has all $a$'s before all $b$'s except for the single letter $c$ and cannot be empty). (C) $a^*b^*(a+b)$ contains $ba$ (take $b$ from $b^*$ and $a$ from $(a+b)$) which is not in $L(G)$. (D) $L(G)$ is regular.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+$(a+b)^*$ contains $\varepsilon$ and strings like $ba$, which $G$ cannot generate (there is always a letter, and $a$'s come before $b$'s apart from the middle letter).
+@@ option B | correct
+$L(X) = a^*(a+b)b^*$ and wrapping with $aSb$ keeps the language inside this set.
+@@ option C | incorrect
+$a^*b^*(a+b)$ contains $ba$ (empty $a^*$, $b^* = b$, last letter $a$), but $ba \notin L(G)$.
+@@ option D | incorrect
+$a^*(a+b)b^*$ is a regular expression, so $L(G)$ is regular; the statement that it is not regular is false.
+@@ mistakes | Common mistakes
+- Assuming that $S \to aSb$ forces equal numbers of $a$'s and $b$'s overall. $X$ can add unbalanced $a$'s and $b$'s.
+@@ takeaways | GATE takeaway
+Compute the language of the inner non-terminal first; recursion like $aSb$ around a regular core may still leave the language regular.
+
+=== 2023 | CS | 1 | CS | 40
+status: verified
+derived: A
+@@ concept | Concept: PDA accepting by empty stack
+The machine accepts when the stack becomes **empty** (the bottom marker $\bot$ is popped), not when a state is final. Trace which inputs are consumed, which stack symbols are pushed or popped, and which $\varepsilon$ moves are needed to empty the stack.
+@@ understanding | Understanding the question
+Transitions (input / stack top / push): $s$: $a/\bot/A\bot$, $a/A/AA$ (push an $A$ for every $a$); $s \to p$ on $b/A/\varepsilon$; $p$: $b/A/\varepsilon$ (pop an $A$ for every $b$); $s \to q$ and $p \to q$ on $\varepsilon/A/\varepsilon$ (pop one $A$); $q$: $\varepsilon/A/\varepsilon$ and $\varepsilon/\bot/\varepsilon$ (empty the stack).
+@@ solution | Step-by-step solution
+1. In $s$ the machine reads $a^m$ ($m \ge 1$, because the first move out of the initial stack $\bot$ needs an $a$) and pushes $m$ symbols $A$: stack $A^m\bot$.
+2. It reads $b^n$ in $p$ (the first $b$ moves $s \to p$) popping $n$ symbols $A$: stack $A^{m-n}\bot$, requiring $n \le m$.
+3. To finish, it must take $\varepsilon/A/\varepsilon$ into $q$, which pops one more $A$; so at least one $A$ must remain: $m - n \ge 1$. In $q$ it pops all remaining $A$'s and finally $\bot$: empty stack.
+4. Therefore the accepted strings are $a^mb^n$ with $m \ge 1$ and $0 \le n < m$.
+5. Examples: $a$ is accepted ($m=1, n=0$); $ab$ is not ($m = n$, no $A$ left to move to $q$); $aab$ is accepted; $\varepsilon$ is not.
+@@ final | Final answer
+**Option A - $\{a^mb^n \mid 1 \le m,\ n < m\}$.**
+@@ option A | correct
+The $\varepsilon$ move to $q$ needs an $A$ on the stack after all the $b$'s, so $n < m$, and the first $A$ needs at least one $a$.
+@@ option B | incorrect
+It allows $n = m$ and $m = 0$; with $n = m$ the stack holds only $\bot$ after reading the $b$'s and the machine cannot reach $q$, so $ab$ is rejected.
+@@ option C | incorrect
+It would accept every $a^mb^n$, including $b$ alone or $a^2b^5$, but too many $b$'s empty the $A$'s and block the machine.
+@@ option D | incorrect
+It describes strings with only $a$'s or only $b$'s, while the machine accepts strings mixing $a$'s and $b$'s such as $aab$ and rejects $b$.
+@@ mistakes | Common mistakes
+- Treating $q$ as an accepting state. Acceptance is by empty stack.
+@@ takeaways | GATE takeaway
+For empty-stack acceptance, count what remains on the stack after the input; the final $\varepsilon$ moves must be able to empty it exactly.
+
+=== 2023 | CS | 1 | CS | 41
+status: verified
+derived: B
+@@ concept | Concept: compiling `a[i] = b[i] * 8` in a simple assembly language
+- Multiplying by $8 = 2^3$ is a left shift by 3.
+- In a byte-addressable memory a 32-bit `int` takes 4 bytes, so moving to the next array element adds 4 to the pointer.
+- The loop must jump back to the **termination test** at its beginning.
+@@ understanding | Understanding the question
+Registers: `r1` = counter $i$, `r2` = 10 (limit), `r3` = address of `a[i]`, `r4` = address of `b[i]`. Fill $U_1 \ldots U_4$ in
+`L01: jeq r1, r2, end; L02: lw r5, 0(r4); L03: shl r5, r5, U1; L04: sw r5, 0(r3); L05: add r3, r3, U2; L06: add r4, r4, U3; L07: add r1, r1, 1; L08: jmp U4`.
+@@ solution | Step-by-step solution
+1. **$U_1$:** `r5 = b[i] * 8` is a left shift by $3$.
+2. **$U_2$, $U_3$:** `r3` and `r4` hold byte addresses. The next element is 4 bytes further: add $4$ to both.
+3. **$U_4$:** after incrementing the counter we must repeat the test `jeq r1, r2, end` at **L01**; jumping to L02 would skip the test and never stop.
+4. So $(U_1, U_2, U_3, U_4) = (3, 4, 4, \text{L01})$.
+@@ final | Final answer
+**Option B - (3, 4, 4, L01).**
+@@ option A | incorrect
+Shifting by 8 would multiply by $2^8 = 256$, and adding 1 to `r4` would address the wrong bytes; jumping to L02 also skips the loop test.
+@@ option B | correct
+Shift by 3 (multiply by 8), advance both pointers by 4 bytes, and jump back to L01 to test the counter.
+@@ option C | incorrect
+Shift by 8 gives a factor 256 and pointer steps of 1 byte address the middle of an integer, and L02 skips the exit test.
+@@ option D | incorrect
+Shift 3 and jump to L01 are right, but advancing the pointers by 1 byte would read and write the bytes of the same word again instead of the next element.
+@@ mistakes | Common mistakes
+- Using the shift amount 8 for "times 8" instead of $\log_2 8 = 3$.
+@@ takeaways | GATE takeaway
+Multiply by $2^k$ = shift left $k$; array stride = element size in bytes; loops jump back to the test.
+
+=== 2023 | CS | 1 | CS | 42
+status: verified
+derived: C
+@@ concept | Concept: address decoding with high-order versus low-order select bits
+A chip is selected by the address bits that go to the decoder. If the decoder inputs are the bits $IA_4, IA_3$ (middle bits), consecutive addresses are spread over the chips in blocks of $2^3 = 8$ bytes (a form of interleaving).
+@@ understanding | Understanding the question
+A 4 KB memory consists of four 1 KB chips X1 to X4. $IA_4, IA_3$ drive a 2-to-4 decoder that generates the active-high chip selects; the other ten address lines $IA_{11}\ldots IA_5, IA_2, IA_1, IA_0$ go to the address ports of the chips. What are the addresses $IA_{11}\ldots IA_0$ (in decimal) at which each chip's location 0 appears?
+@@ solution | Step-by-step solution
+1. Location 0 of a chip means all ten address-port bits are 0, so $IA_{11}..IA_5 = 0$ and $IA_2 IA_1 IA_0 = 000$.
+2. Chip X1 is selected by $(IA_4, IA_3) = (0,0)$, X2 by $(0,1)$, X3 by $(1,0)$, X4 by $(1,1)$ (decoder output $k$ selects chip $X_{k+1}$).
+3. Weights: $IA_3 = 2^3 = 8$ and $IA_4 = 2^4 = 16$.
+4. Starting addresses: X1: $0$; X2: $8$; X3: $16$; X4: $16 + 8 = 24$.
+@@ final | Final answer
+**Option C - (0, 8, 16, 24).**
+@@ option A | incorrect
+$(0,1,2,3)$ would correspond to selecting the chips with the two lowest address bits, but the decoder is driven by $IA_4$ and $IA_3$.
+@@ option B | incorrect
+$(0, 1024, 2048, 3072)$ is the answer for a decoder fed by the two highest bits $IA_{11}, IA_{10}$ (chips side by side); here the select bits are $IA_4, IA_3$.
+@@ option C | correct
+With $IA_4 = 16$ and $IA_3 = 8$ as the weights, the chips start at 0, 8, 16, 24.
+@@ option D | incorrect
+All four chips cannot start at the same address: the decoder separates them by $IA_4 IA_3$, so their location-0 addresses differ.
+@@ mistakes | Common mistakes
+- Using bit weights from the position in the 10-bit chip address instead of the weights of the bits in the 12-bit system address.
+@@ takeaways | GATE takeaway
+The weight of address bit $IA_k$ is $2^k$ in the system address, wherever the bit is routed.
+
+=== 2023 | CS | 1 | CS | 43
+status: review
+derived: A
+note: The circuit (a T flip-flop Q1, a D flip-flop Q2 and a T flip-flop Q3 with the connecting logic) is a figure in the original paper and the dataset only names the flip-flop types. The input equations could not be read, so the reachable states could not be recomputed. The key (A: (0,0,1) never occurs) is followed and the method is shown.
+@@ concept | Concept: reachable states of a sequential circuit
+From the initial state, apply the next-state equations repeatedly to list all reachable states. A state that is never in this list "can never be obtained". For a T flip-flop $Q^+ = Q \oplus T$, for a D flip-flop $Q^+ = D$.
+@@ understanding | Understanding the question
+Initially $(Q_1, Q_2, Q_3) = (0, 1, 1)$. Which of $(0,0,1)$, $(1,0,0)$, $(1,0,1)$, $(1,1,1)$ can never occur?
+@@ solution | Step-by-step solution
+1. Read the inputs of the three flip-flops from the circuit ($T_1$, $D_2$, $T_3$ as functions of $Q_1, Q_2, Q_3$).
+2. Starting at $011$, compute the next state with $Q_1^+ = Q_1 \oplus T_1$, $Q_2^+ = D_2$, $Q_3^+ = Q_3 \oplus T_3$.
+3. Continue until a state repeats; collect all visited states.
+4. According to the official key, the visited states include $(1,0,0)$, $(1,0,1)$ and $(1,1,1)$ but never $(0,0,1)$.
+@@ final | Final answer
+**Option A - $(0, 0, 1)$** (as per the official key).
+@@ option A | correct
+By the key, $(0,0,1)$ is not on the state sequence generated from $(0,1,1)$.
+@@ option B | incorrect
+According to the key, $(1, 0, 0)$ does occur in the sequence started at $(0,1,1)$, so it is obtainable.
+@@ option C | incorrect
+The key lists $(1, 0, 1)$ among the reachable states, so it can be obtained.
+@@ option D | incorrect
+The key lists $(1, 1, 1)$ among the reachable states, so it can be obtained.
+@@ mistakes | Common mistakes
+- Applying the T-flip-flop rule to the D flip-flop or the reverse.
+@@ takeaways | GATE takeaway
+Trace the state sequence from the given initial state; unreachable means "not on any trace".

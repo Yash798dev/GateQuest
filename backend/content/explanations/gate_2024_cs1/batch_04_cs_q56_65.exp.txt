@@ -1,0 +1,213 @@
+# GATE 2024, paper CS-1 (session 5) - Computer Science Q56-65.
+
+=== 2024 | CS-1 | 5 | CS-1 | 56
+status: verified
+derived: 3
+@@ concept | Concept: CPI with cache-miss stalls
+$$\text{CPI} = \text{CPI}_{ideal} + \text{(memory accesses per instruction)}\times\text{miss rate}\times\text{miss penalty}.$$
+Every instruction makes one **instruction fetch**; only load/store instructions make a **data access**.
+@@ understanding | Understanding the question
+Ideal CPI $=2$; 25% loads/stores; I-cache miss rate 2%, D-cache miss rate 8%; miss penalty 100 cycles. Speed-up of a perfect cache.
+@@ solution | Step-by-step solution
+1. Instruction-fetch stalls per instruction: $1\times 0.02\times 100 = 2$ cycles.
+2. Data stalls per instruction: $0.25\times 0.08\times 100 = 2$ cycles.
+3. Actual CPI $=2 + 2 + 2 = 6$.
+4. With a perfect cache the CPI is 2, so the speed-up is $6/2 = 3.00$.
+@@ final | Final answer
+**3.00**
+@@ mistakes | Common mistakes
+- Multiplying the data miss rate by 1 instead of 0.25 (only loads/stores access data).
+@@ takeaways | GATE takeaway
+Stall CPI $=\sum(\text{accesses/instruction})\times\text{miss rate}\times\text{penalty}$; speed-up is the CPI ratio.
+
+=== 2024 | CS-1 | 5 | CS-1 | 57
+status: verified
+derived: 14
+@@ concept | Concept: `fork()` in a loop with `wait()`
+`fork()` creates a child that continues from the same point with the same variables. Here both parent and child print `hello` and continue the loop with `x` decremented, so the number of processes doubles in every iteration. `wait(NULL)` only makes the parent wait; it does not change the count.
+@@ understanding | Understanding the question
+`int x = 3; while (x > 0) { fork(); printf("hello"); wait(NULL); x--; }` How many times is `printf` executed in total?
+@@ solution | Step-by-step solution
+
+| Iteration | Processes entering | After `fork()` | `printf` executions |
+|---|---|---|---|
+| 1 ($x = 3$) | 1 | 2 | 2 |
+| 2 ($x = 2$) | 2 | 4 | 4 |
+| 3 ($x = 1$) | 4 | 8 | 8 |
+
+Total $=2 + 4 + 8 = 14$. (After the third iteration $x = 0$ and every process leaves the loop.)
+@@ final | Final answer
+**14**
+@@ mistakes | Common mistakes
+- Counting only the parents' prints or forgetting that the child continues the loop with the same decremented value.
+@@ takeaways | GATE takeaway
+Fork inside a loop where both processes continue: $2 + 4 + \dots + 2^n = 2^{n+1} - 2$ prints for $n$ iterations.
+
+=== 2024 | CS-1 | 5 | CS-1 | 58
+status: verified
+derived: 40
+@@ concept | Concept: longest prefix match
+A destination matches an entry if its high-order bits equal the prefix. If several entries match, the **longest prefix** wins.
+@@ understanding | Understanding the question
+Table: $10.1.1.0/24 \to R1$; $10.1.1.128/25 \to R2$; $10.1.1.64/26 \to R3$; $10.1.1.192/26 \to R4$. Twenty packets each go to the hosts $.16, .72, .132, .191, .205$ (all in $10.1.1.0/24$). How many packets go via R2?
+@@ solution | Step-by-step solution
+Address ranges of the last octet: $/25$ at 128: $128..255$; $/26$ at 64: $64..127$; $/26$ at 192: $192..255$.
+
+| Host | Matching entries | Longest | Next hop |
+|---|---|---|---|
+| .16 | /24 | /24 | R1 |
+| .72 | /24, /26 (64-127) | /26 | R3 |
+| .132 | /24, /25 (128-255) | /25 | **R2** |
+| .191 | /24, /25 | /25 | **R2** |
+| .205 | /24, /25, /26 (192-255) | /26 | R4 |
+
+Hosts $.132$ and $.191$ (both in $128..191$) use R2: $2\times 20 = 40$ packets.
+
+```svg
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 580 210' width='580' height='210'><rect width='580' height='210' fill='#ffffff'/><text x='300' y='20' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>last octet of 10.1.1.x (0 to 255)</text><rect x='30' y='36' width='512' height='20' fill='#e5e7eb' stroke='#374151'/><text x='286' y='51' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>/24 -> R1  (0 to 255)</text><rect x='158' y='70' width='126' height='34' fill='#bfdbfe' stroke='#374151'/><text x='221.0' y='92' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>R3 /26</text><rect x='286' y='70' width='126' height='34' fill='#bbf7d0' stroke='#374151'/><text x='349.0' y='92' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>R2 /25</text><rect x='414' y='70' width='126' height='34' fill='#fde68a' stroke='#374151'/><text x='477.0' y='92' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>R4 /26</text><line x1='62' y1='106' x2='62' y2='126' stroke='#111827' stroke-width='1.5' /><text x='62' y='142' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>.16</text><line x1='174' y1='106' x2='174' y2='126' stroke='#111827' stroke-width='1.5' /><text x='174' y='142' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>.72</text><line x1='294' y1='106' x2='294' y2='126' stroke='#111827' stroke-width='1.5' /><text x='294' y='142' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>.132</text><line x1='412' y1='106' x2='412' y2='126' stroke='#111827' stroke-width='1.5' /><text x='412' y='142' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>.191</text><line x1='440' y1='106' x2='440' y2='126' stroke='#111827' stroke-width='1.5' /><text x='440' y='142' text-anchor='middle' font-size='11' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>.205</text><text x='300' y='175' text-anchor='middle' font-size='12' fill='#065f46' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>hosts .132 and .191 lie in 128 to 191 (R2, not in the R4 block 192 to 255)</text><text x='300' y='195' text-anchor='middle' font-size='12' fill='#374151' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>.16 -> R1, .72 -> R3, .205 -> R4;  R2 gets 2 hosts x 20 = 40 packets</text></svg>
+```
+@@ final | Final answer
+**40**
+@@ mistakes | Common mistakes
+- Sending .191 to R4: the block of R4 starts at 192, so 191 is just outside it.
+@@ takeaways | GATE takeaway
+Convert each prefix to an address range, then take the longest matching prefix for every destination.
+
+=== 2024 | CS-1 | 5 | CS-1 | 59
+status: verified
+derived: 179
+@@ concept | Concept: length of a derivation in Chomsky normal form
+In CNF every production is $A \to BC$ or $A \to a$. A derivation of a string of length $n \ge 1$ uses exactly $n - 1$ rules of the first kind (each splits one symbol into two, so $n - 1$ splits turn 1 symbol into $n$) and exactly $n$ rules of the second kind (one per terminal): $2n - 1$ steps.
+@@ understanding | Understanding the question
+CNF grammar; $w = a^{30}b^{30}c^{30}$ has length $90$. How many rule applications derive $w$ from $S$?
+@@ solution | Step-by-step solution
+1. Binary rules: $90 - 1 = 89$.
+2. Terminal rules: $90$.
+3. Total $= 89 + 90 = 179$.
+4. (The number of variables, 10, does not matter.)
+@@ final | Final answer
+**179**
+@@ mistakes | Common mistakes
+- Answering $2n = 180$ or $n = 90$.
+@@ takeaways | GATE takeaway
+CNF derivation of a length-$n$ string: $2n - 1$ steps.
+
+=== 2024 | CS-1 | 5 | CS-1 | 60
+status: verified
+derived: 60
+@@ concept | Concept: spanning forest of an undirected graph
+A DFS of an undirected graph produces a spanning tree for each connected component. A forest with $V$ vertices and $c$ components (trees) has $V - c$ edges.
+@@ understanding | Understanding the question
+The DFS forest of a graph with 100 vertices has 40 edges. How many connected components does $G$ have?
+@@ solution | Step-by-step solution
+1. Each tree on $v_i$ vertices has $v_i - 1$ edges, so the total number of forest edges is $\sum(v_i - 1) = V - c$.
+2. $40 = 100 - c \Rightarrow c = 60$.
+@@ final | Final answer
+**60**
+@@ mistakes | Common mistakes
+- Answering 40 (the number of edges) or 61.
+@@ takeaways | GATE takeaway
+Components $=V -$ (edges of a spanning forest).
+
+=== 2024 | CS-1 | 5 | CS-1 | 61
+status: verified
+derived: 44
+@@ concept | Concept: counting strings in unions of regular languages
+Count the strings of each language up to the length bound, subtract overlaps, and subtract the union from the total number of binary strings.
+@@ understanding | Understanding the question
+$r = 0^* + 1^*$ and $s = 01^* + 10^*$ over $\{0, 1\}$. How many strings of length $\le 5$ are in neither?
+@@ solution | Step-by-step solution
+1. Total binary strings of length $0..5$: $2^0 + \dots + 2^5 = 63$.
+2. **$r$:** $0^k$ for $k = 0..5$ (6 strings, including $\varepsilon$) and $1^k$ for $k = 1..5$ (5 strings): $11$.
+3. **$s$:** $01^k$ for $k = 0..4$ (5 strings: $0, 01, 011, 0111, 01111$) and $10^k$ for $k = 0..4$ (5 strings: $1, 10, 100, 1000, 10000$): $10$.
+4. **Overlap $r\cap s$:** the strings $0$ and $1$ (they are in both): $2$.
+5. $|r \cup s| = 11 + 10 - 2 = 19$.
+6. Neither: $63 - 19 = 44$.
+@@ final | Final answer
+**44**
+@@ mistakes | Common mistakes
+- Forgetting the empty string or double-counting the strings $0$ and $1$.
+@@ takeaways | GATE takeaway
+Inclusion-exclusion on small finite slices of regular languages: list each family with its length range.
+
+=== 2024 | CS-1 | 5 | CS-1 | 62
+status: verified
+derived: 6596
+@@ concept | Concept: paging address translation
+Virtual address $=$ page number $\times$ page size $+$ offset. The physical address replaces the page number with the frame number: $PA = \text{frame}\times\text{page size} + \text{offset}$.
+@@ understanding | Understanding the question
+Page size 2 KB $= 2048$; pages $0,1,2,3$ are in frames $1,3,2,0$. Translate virtual address 2500.
+@@ solution | Step-by-step solution
+1. Page number $=\lfloor 2500/2048\rfloor = 1$; offset $=2500 - 2048 = 452$.
+2. Page 1 is in frame 3.
+3. $PA = 3\times 2048 + 452 = 6144 + 452 = 6596$.
+@@ final | Final answer
+**6596**
+@@ mistakes | Common mistakes
+- Using the page number as the frame number.
+@@ takeaways | GATE takeaway
+Split the address into (page, offset), look up the frame, recombine.
+
+=== 2024 | CS-1 | 5 | CS-1 | 63
+status: verified
+derived: 0.375
+@@ concept | Concept: conditional probability without replacement
+Given the first ball is red, the bag has one red ball fewer and one ball fewer in total.
+@@ understanding | Understanding the question
+10 red and 15 blue balls; two are drawn without replacement. Given that the first ball is red, find the probability that both are red, which is the probability that the second ball is red as well.
+@@ solution | Step-by-step solution
+1. After a red first draw: 9 red and 15 blue remain, 24 balls.
+2. $P(\text{second red}\mid\text{first red}) = \dfrac{9}{24} = 0.375$.
+3. (The unconditional probability of both red would be $\frac{10}{25}\cdot\frac{9}{24} = 0.15$, but the question conditions on the first ball being red.)
+@@ final | Final answer
+**0.375**
+@@ mistakes | Common mistakes
+- Answering 0.15, the unconditional probability that both are red.
+@@ takeaways | GATE takeaway
+"Given the first is red" removes the factor $P(\text{first red})$ from the product.
+
+=== 2024 | CS-1 | 5 | CS-1 | 64
+status: verified
+derived: 4
+@@ concept | Concept: output of a multiplexer tree
+A 2-to-1 multiplexer outputs one of its two data inputs under control of its select line. If both data inputs are equal, its output equals that value regardless of the select.
+@@ understanding | Understanding the question
+M1 has data inputs $X_1, X_2$ (select $A$); M2 has $X_3, X_4$ (select $B$); M3 selects between the outputs of M1 and M2 with select $C$. With $X_1 = X_2 = 1$ and $X_3 = X_4 = 0$, for how many of the 8 combinations of $(A, B, C)$ is $Y = 1$?
+@@ solution | Step-by-step solution
+1. M1: both inputs are 1, so $Q_1 = 1$ for **both** values of $A$.
+2. M2: both inputs are 0, so $Q_2 = 0$ for **both** values of $B$.
+3. M3 outputs $Q_1$ for one value of $C$ and $Q_2$ for the other. So $Y = 1$ exactly for the value of $C$ that selects M1's output, whatever $A$ and $B$ are.
+4. Count: $A$ and $B$ free ($2\times 2 = 4$ combinations) times 1 value of $C$ $=4$.
+
+| $C$ selects | $Y$ | combinations $(A,B)$ |
+|---|---|---|
+| M1 output ($Q_1 = 1$) | 1 | 4 |
+| M2 output ($Q_2 = 0$) | 0 | 4 |
+@@ final | Final answer
+**4**
+@@ mistakes | Common mistakes
+- Counting all eight $(A,B,C)$ combinations, forgetting that half of them select the constant-0 branch.
+@@ takeaways | GATE takeaway
+When both data inputs of a multiplexer are equal, its select line is irrelevant.
+
+=== 2024 | CS-1 | 5 | CS-1 | 65
+status: verified
+derived: 6
+@@ concept | Concept: IP fragmentation across two links
+Fragments carry a multiple of 8 bytes of data (except the last) and each has its own 20-byte header. A router fragments again when the next link has a smaller MTU. Fragments are **not** reassembled by routers, only by the destination.
+@@ understanding | Understanding the question
+Datagram of 1420 bytes (20-byte header, 1400-byte payload); MTU of the first link 542, of the second 360. How many fragments reach the receiver?
+@@ solution | Step-by-step solution
+1. **First link (MTU 542):** data per fragment $\le 542 - 20 = 522$, rounded down to a multiple of 8: $520$.
+   Payload $1400 = 520 + 520 + 360$: **3 fragments** (datagrams of 540, 540, 380 bytes).
+2. **Second link (MTU 360):** data per fragment $\le 360 - 20 = 340$, multiple of 8: $336$.
+   - 520 bytes $\to$ $336 + 184$: 2 fragments;
+   - 520 bytes $\to$ 2 fragments;
+   - 360 bytes $\to$ $336 + 24$: 2 fragments.
+3. Total fragments delivered $=2 + 2 + 2 = 6$.
+@@ final | Final answer
+**6**
+@@ mistakes | Common mistakes
+- Fragmenting the original 1400 bytes directly for the second MTU (5 fragments). The fragments from the first link are fragmented individually.
+@@ takeaways | GATE takeaway
+Fragment at every link whose MTU is too small, using data sizes that are multiples of 8 bytes.

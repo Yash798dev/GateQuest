@@ -405,7 +405,7 @@
     "correct_answer": [
       "B"
     ],
-    "subject": "Computer Organization and Architecture",
+    "subject": "Digital Logic",
     "topic": "Two's Complement Arithmetic",
     "explanation": "A=10 and B=−6. A−B=16 exceeds the 5-bit signed maximum 15, causing overflow.",
     "why_others_are_wrong": {
@@ -629,7 +629,7 @@
     "correct_answer": [
       "D"
     ],
-    "subject": "Database Management Systems",
+    "subject": "Databases",
     "topic": "ER Modeling",
     "explanation": "Diagram (iv) correctly models Instructor, Course, Student, Classroom and the four specified relationships.",
     "why_others_are_wrong": {
@@ -664,7 +664,7 @@
     "correct_answer": [
       "A"
     ],
-    "subject": "Database Management Systems",
+    "subject": "Databases",
     "topic": "B+ Trees",
     "explanation": "Only the root is exempt from the minimum half-full occupancy requirement.",
     "why_others_are_wrong": {
@@ -697,7 +697,7 @@
       "A",
       "C"
     ],
-    "subject": "Database Management Systems",
+    "subject": "Databases",
     "topic": "First Normal Form",
     "explanation": "A relation may have a composite key, but 1NF requires atomic attribute values and disallows composite-valued attributes.",
     "why_others_are_wrong": {
@@ -1012,7 +1012,7 @@
     "question": "Let 𝐴 and 𝐵 be non-empty finite sets such that there exist one-to-one and onto functions (i) from 𝐴 to 𝐵 and (ii) from 𝐴 × 𝐴 to 𝐴 ∪ 𝐵. The number of possible values of |𝐴| is __________",
     "options": null,
     "correct_answer": null,
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Set Cardinality",
     "explanation": "Bijection A↔B gives equal size n; n²=|A∪B| with n≤|A∪B|≤2n. Positive solutions n=1,2, so there are two possible values.",
     "why_others_are_wrong": null,
@@ -1058,7 +1058,7 @@
     "question": "The number of spanning trees in a complete graph of 4 vertices labelled A, B, C, and D is _________",
     "options": null,
     "correct_answer": null,
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Cayley's Formula",
     "explanation": "The number of spanning trees in K4 is 4^(4−2)=16.",
     "why_others_are_wrong": null,
@@ -1081,7 +1081,7 @@
     "question": "Consider the following two relations, R(A,B) and S(A,C): 𝑹 𝑺 𝑨 𝑩 𝑨 𝑪 10 20 10 90 20 30 30 45 30 40 40 80 30 50 50 95 The total number of tuples obtained by evaluating the following expression 𝝈𝑩<𝑪(𝑹 ⋈𝑹.𝑨=𝑺.𝑨 𝑺) is _________ Computer Science and Information Technology Set 1 (CS1)",
     "options": null,
     "correct_answer": null,
-    "subject": "Database Management Systems",
+    "subject": "Databases",
     "topic": "Relational Algebra",
     "explanation": "Join on A, then apply B<C. Two joined tuples satisfy the predicate.",
     "why_others_are_wrong": null,
@@ -1369,7 +1369,7 @@
       "C",
       "D"
     ],
-    "subject": "Database Management Systems",
+    "subject": "Databases",
     "topic": "Functional Dependencies",
     "explanation": "Decomposition, augmentation and transitivity establish B,C,D; (X,Y)→Z,W does not imply X→Z,W.",
     "why_others_are_wrong": {
@@ -1433,7 +1433,7 @@
       "C",
       "D"
     ],
-    "subject": "Database Management Systems",
+    "subject": "Databases",
     "topic": "Conflict Equivalence",
     "explanation": "T1 is independent of T2,T3; the conflict on y forces T3 before T2. The valid serial orders are B,C,D.",
     "why_others_are_wrong": {
@@ -1593,7 +1593,7 @@
       "B",
       "C"
     ],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Chromatic Number",
     "explanation": "A k-colouring partitions vertices into k independent sets, one of size at least n/k. A k-chromatic graph has at least k(k−1)/2 edges.",
     "why_others_are_wrong": {
@@ -1625,7 +1625,7 @@
       "B",
       "D"
     ],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Associativity and Distributivity",
     "explanation": "Multiplication is associative, and a□(b◊c)=ab+2ac=(a□b)◊(a□c). The ◊ operation is not associative.",
     "why_others_are_wrong": {

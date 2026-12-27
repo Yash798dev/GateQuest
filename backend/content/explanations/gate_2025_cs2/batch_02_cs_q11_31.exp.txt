@@ -1,0 +1,586 @@
+# GATE 2025, paper CS-2 (session 2) - Computer Science Q11-31.
+
+=== 2025 | CS-2 | 2 | CS-2 | 11
+status: verified
+derived: C
+@@ concept | Concept: powers of a matrix with $A^2 = \lambda I$
+If $A^2$ is a scalar matrix $kI$ then $A^{2m} = k^mI$. Computing one square avoids eight multiplications.
+@@ understanding | Understanding the question
+$A = \begin{pmatrix}1&2\\2&-1\end{pmatrix}$. Find $A^8$.
+@@ solution | Step-by-step solution
+1. $A^2 = \begin{pmatrix}1\cdot1+2\cdot2 & 1\cdot2 + 2\cdot(-1)\\ 2\cdot 1 + (-1)\cdot 2 & 2\cdot2 + (-1)(-1)\end{pmatrix} = \begin{pmatrix}5&0\\0&5\end{pmatrix} = 5I$.
+2. $A^8 = (A^2)^4 = (5I)^4 = 5^4I = 625I$.
+@@ final | Final answer
+**Option C - $625\,I_2$.**
+@@ option A | incorrect
+$25I = (5I)^2 = A^4$, the fourth power of $A$, not the eighth.
+@@ option B | incorrect
+$125I = 5^3 I = A^6$, the sixth power of $A$, not the eighth.
+@@ option C | correct
+$A^8 = (A^2)^4 = (5I)^4 = 5^4 I = 625I$, which is exactly the matrix in option C.
+@@ option D | incorrect
+$3125I = 5^5 I = A^{10}$, the tenth power of $A$, not the eighth.
+@@ mistakes | Common mistakes
+- Taking $A^8$ as $8A$ or forgetting that every second power is a multiple of $I$ here.
+@@ takeaways | GATE takeaway
+Compute $A^2$ first: patterns such as $A^2 = kI$ make high powers trivial.
+
+=== 2025 | CS-2 | 2 | CS-2 | 12
+status: verified
+derived: A
+@@ concept | Concept: integration by parts
+$\int t\ln t\,dt = \dfrac{t^2}{2}\ln t - \int\dfrac{t^2}{2}\cdot\dfrac1t\,dt = \dfrac{t^2}{2}\ln t - \dfrac{t^2}{4}$.
+@@ understanding | Understanding the question
+Find $x > 1$ with $\displaystyle\int_1^x t\ln t\,dt = \tfrac14$.
+@@ solution | Step-by-step solution
+1. $\left[\dfrac{t^2}{2}\ln t - \dfrac{t^2}{4}\right]_1^x = \dfrac{x^2}{2}\ln x - \dfrac{x^2}{4} - \left(0 - \dfrac14\right)$.
+2. Setting it equal to $\tfrac14$: $\dfrac{x^2}{2}\ln x - \dfrac{x^2}{4} = 0 \Rightarrow \ln x = \dfrac12$.
+3. $x = e^{1/2} = \sqrt e$ (which is greater than 1).
+@@ final | Final answer
+**Option A - $\sqrt e$.**
+@@ option A | correct
+$\ln x = \frac12$ gives $x = e^{1/2} = \sqrt e > 1$, which satisfies the integral equation.
+@@ option B | incorrect
+For $x = e$ the integral is $\frac{e^2}{2} - \frac{e^2}{4} + \frac14 = \frac{e^2 + 1}{4} \approx 2.1$, not $\frac14$.
+@@ option C | incorrect
+For $x = e^2$ the integral equals $(3e^4 + 1)/4 \approx 41$, far larger than $\frac14$.
+@@ option D | incorrect
+$e - 1 \approx 1.72$ does not satisfy $\ln x = \frac12$ ($\ln 1.72 \approx 0.54$).
+@@ mistakes | Common mistakes
+- Forgetting the lower-limit contribution $-(-\tfrac14)$.
+@@ takeaways | GATE takeaway
+$\int t\ln t\,dt = \frac{t^2}{2}\ln t - \frac{t^2}{4}$.
+
+=== 2025 | CS-2 | 2 | CS-2 | 13
+status: verified
+derived: B
+@@ concept | Concept: full binary trees
+In a binary tree in which every node has 0 or 2 children, let $I$ be the number of internal nodes and $L$ the number of leaves. Counting edges in two ways: the tree has $n - 1$ edges, and each internal node contributes 2 child edges: $2I = n - 1$.
+@@ understanding | Understanding the question
+$T$ has $n > 0$ nodes, each with 0 or 2 children. How many nodes have exactly two children?
+@@ solution | Step-by-step solution
+1. Number of edges $= n - 1$.
+2. Every edge goes from an internal node to one of its two children: $2I$ edges.
+3. $I = (n - 1)/2$ (also $L = I + 1 = (n+1)/2$).
+4. Check: $n = 3$ (a root with two leaves): $I = 1$ ✓.
+@@ final | Final answer
+**Option B - $(n-1)/2$.**
+@@ option A | incorrect
+$(n-2)/2$ would give $I = 0.5$ for $n = 3$; the root with two leaves has exactly one internal node.
+@@ option B | correct
+A full binary tree has $I = (n-1)/2$ internal nodes (nodes with two children), by counting the $n - 1$ edges two ways.
+@@ option C | incorrect
+$n/2$ is not even an integer when $n$ is odd, and a full binary tree has an odd number of nodes.
+@@ option D | incorrect
+$(n+1)/2$ is the number of **leaves**, not of nodes with two children.
+@@ mistakes | Common mistakes
+- Giving the number of leaves instead of the internal nodes.
+@@ takeaways | GATE takeaway
+Full binary tree: $L = I + 1$ and $n = 2I + 1$.
+
+=== 2025 | CS-2 | 2 | CS-2 | 14
+status: verified
+derived: A
+@@ concept | Concept: powers and the determinant of the zero matrix
+If $L^2 = L^{-1}$ then multiplying by $L$ gives $L^3 = I$; every higher power reduces modulo 3.
+@@ understanding | Understanding the question
+$L$ non-singular $3\times3$ with $L^2 = L^{-1}$; $M = L^8$, $N = L^2$. Find $\det(M - N)$.
+@@ solution | Step-by-step solution
+1. $L^2 = L^{-1} \Rightarrow L^3 = I$.
+2. $L^8 = L^{3\cdot 2 + 2} = (L^3)^2L^2 = L^2$.
+3. So $M = L^2 = N$ and $M - N = 0$ (the zero matrix).
+4. $\det(0) = 0$.
+@@ final | Final answer
+**Option A - 0.**
+@@ option A | correct
+$M - N$ is the zero matrix, whose determinant is 0.
+@@ option B | incorrect
+$\det = 1$ would need $M - N = I$-like behaviour; instead $M = N$.
+@@ option C | incorrect
+2 is not a possible value since $M - N$ vanishes identically.
+@@ option D | incorrect
+3 (the order of the matrices) is irrelevant; the determinant of the zero matrix is 0.
+@@ mistakes | Common mistakes
+- Computing $\det(M) - \det(N)$ instead of $\det(M - N)$.
+@@ takeaways | GATE takeaway
+$L^3 = I$: exponents reduce modulo 3.
+
+=== 2025 | CS-2 | 2 | CS-2 | 15
+status: verified
+derived: A
+@@ concept | Concept: the principle of mathematical induction
+To prove $P(n)$ for **all natural numbers**, show a **base case** $P(0)$ and an **induction step** $P(x) \Rightarrow P(x+1)$ for every $x$. The domino effect then reaches every natural number.
+@@ understanding | Understanding the question
+Which statement (an implication) is true for every predicate $P$ on $\mathbb N$?
+@@ solution | Step-by-step solution
+1. **(A)** Base $P(0)$ and step $P(x) \Rightarrow P(x+1)$: induction. True for every $P$.
+2. **(B)** Step downwards ($P(x)\Rightarrow P(x-1)$) from $P(0)$: it proves nothing about larger $x$ (take $P(x) \Leftrightarrow x = 0$: the premise holds, the conclusion fails).
+3. **(C)** Starting from $P(1000)$ and going down gives $P(0..1000)$ only, not all $x$ (take $P(x) \Leftrightarrow x \le 1000$).
+4. **(D)** Starting from $P(1000)$ and going up gives $P(x)$ for $x \ge 1000$ only (take $P(x) \Leftrightarrow x \ge 1000$).
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+This is exactly the induction principle for the natural numbers.
+@@ option B | incorrect
+With $P(x) \Leftrightarrow (x = 0)$ the hypothesis holds (the implication to $P(x-1)$ is vacuous or true) but $P(1)$ is false.
+@@ option C | incorrect
+With $P(x) \Leftrightarrow x \le 1000$ the hypotheses hold but $P(1001)$ fails.
+@@ option D | incorrect
+With $P(x) \Leftrightarrow x \ge 1000$ the hypotheses hold but $P(0)$ fails.
+@@ mistakes | Common mistakes
+- Choosing a version that starts the chain at a different number: it covers only part of $\mathbb N$.
+@@ takeaways | GATE takeaway
+Induction needs a base case and an upward step covering all of $\mathbb N$.
+
+=== 2025 | CS-2 | 2 | CS-2 | 16
+status: verified
+derived: B
+@@ concept | Concept: ARP and TCP piggybacking
+- **ARP** maps an IP address to the link-layer (MAC) address on the local network.
+- A TCP connection is **full duplex**: each segment can carry data in one direction and, in the same segment, an acknowledgement for data received from the other side (**piggybacking**).
+@@ understanding | Understanding the question
+(i) ARP maps IP addresses to hardware addresses. (ii) A single TCP segment from S to R cannot carry both data and an acknowledgement for a segment from R to S.
+@@ solution | Step-by-step solution
+1. (i) is true: that is the purpose of ARP.
+2. (ii) is false: the TCP header has an ACK field and flag, and a segment with a payload and ACK = 1 carries both.
+3. So (i) true, (ii) false.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+Statement (ii) is false because TCP segments can piggyback acknowledgements on data.
+@@ option B | correct
+ARP resolves IP to MAC addresses and TCP segments may carry data together with an acknowledgement.
+@@ option C | incorrect
+It reverses both truth values: (i) is true and (ii) is false.
+@@ option D | incorrect
+Statement (i) is true, so "both false" cannot hold.
+@@ mistakes | Common mistakes
+- Believing that acknowledgements always travel in separate segments.
+@@ takeaways | GATE takeaway
+ARP: IP $\to$ MAC. TCP: data and ACK can share a segment.
+
+=== 2025 | CS-2 | 2 | CS-2 | 17
+status: verified
+derived: A
+@@ concept | Concept: algorithms behind routing protocols
+- **Distance-vector** routing: each router updates its distances using neighbours' vectors: this is the **Bellman-Ford** algorithm (distributed).
+- **Link-state** routing: each router knows the whole topology and computes shortest paths with **Dijkstra's** algorithm.
+@@ understanding | Understanding the question
+Match distance vector and link state with Bellman-Ford and Dijkstra.
+@@ solution | Step-by-step solution
+1. In distance-vector routing each router repeatedly updates its distance estimates using the vectors received from its neighbours: this is the distributed Bellman-Ford relaxation.
+2. In link-state routing each router floods its links, obtains the whole topology and computes shortest paths with Dijkstra's algorithm.
+3. So distance vector matches (a) Bellman-Ford and link state matches (b) Dijkstra.
+@@ final | Final answer
+**Option A - (i)-(a), (ii)-(b).**
+@@ option A | correct
+Distance vector relaxes edges like Bellman-Ford; link state runs Dijkstra on the full map.
+@@ option B | incorrect
+It pairs link-state routing with Bellman-Ford, but link state uses Dijkstra's algorithm.
+@@ option C | incorrect
+It swaps both pairs: distance vector is Bellman-Ford and link state is Dijkstra.
+@@ option D | incorrect
+It matches distance vector with Dijkstra, but a distance-vector protocol such as RIP relies on Bellman-Ford updates.
+@@ mistakes | Common mistakes
+- Mixing the two: RIP/distance vector uses Bellman-Ford, OSPF/link state uses Dijkstra.
+@@ takeaways | GATE takeaway
+DV = Bellman-Ford (RIP); LS = Dijkstra (OSPF).
+
+=== 2025 | CS-2 | 2 | CS-2 | 18
+status: verified
+derived: D
+@@ concept | Concept: the IPv4 protocol field
+The protocol field names the protocol of the payload carried directly in the IP datagram: 1 (ICMP), 2 (IGMP), 6 (TCP), 17 (UDP), 89 (OSPF) and so on. **RIP** is an application-layer protocol that runs over **UDP** (port 520), so an IPv4 datagram never has "RIP" as its protocol number (it would show UDP, 17).
+@@ understanding | Understanding the question
+Which one cannot be the protocol named in the IPv4 protocol field?
+@@ solution | Step-by-step solution
+1. ICMP is carried directly in IP (protocol 1). ✔ possible.
+2. IGMP is carried directly in IP (protocol 2). ✔ possible.
+3. OSPF runs directly over IP (protocol 89). ✔ possible.
+4. RIP is carried inside UDP datagrams. ✘ not possible.
+@@ final | Final answer
+**Option D - RIP.**
+@@ option A | incorrect
+ICMP messages are encapsulated directly in IP datagrams, protocol number 1.
+@@ option B | incorrect
+IGMP messages are encapsulated directly in IP datagrams, protocol number 2.
+@@ option C | incorrect
+OSPF does not use TCP or UDP; it is carried directly in IP with protocol number 89.
+@@ option D | correct
+RIP messages travel inside UDP, so the IP protocol field is 17 (UDP), never a number for RIP itself.
+@@ mistakes | Common mistakes
+- Assuming that all routing protocols run directly over IP.
+@@ takeaways | GATE takeaway
+OSPF is directly over IP (89); RIP over UDP; BGP over TCP.
+
+=== 2025 | CS-2 | 2 | CS-2 | 19
+status: verified
+derived: D
+@@ concept | Concept: copying overlapping strings forwards
+`stringcopy(s, t)` copies characters while `*t` is non-zero but does **not** copy the terminating NUL. When the destination starts before the source (`s = a`, `t = a + 2`) a forward copy is safe, but the tail of the original string stays where the copy ends.
+@@ understanding | Understanding the question
+`char a[30] = "@#Hello World!"; stringcopy(a, a+2); printf("%s\n", a);`.
+@@ solution | Step-by-step solution
+1. Indices of `a`: `@`(0) `#`(1) `H`(2) `e`(3) `l`(4) `l`(5) `o`(6) space(7) `W`(8) `o`(9) `r`(10) `l`(11) `d`(12) `!`(13) NUL(14).
+2. The loop copies the 12 characters at positions $2..13$ to positions $0..11$: `Hello World!` now occupies positions $0..11$.
+3. Positions 12 and 13 are **not** overwritten: they still contain `d` and `!`. The NUL at position 14 is unchanged.
+4. `printf` prints from position 0 up to the NUL: `Hello World!` followed by `d!`.
+@@ final | Final answer
+**Option D - `Hello World!d!`.**
+@@ option A | incorrect
+The first two characters `@#` are overwritten by the copy, so the output no longer starts with them.
+@@ option B | incorrect
+`Hello World!` alone would require the string to end at position 12, but the NUL is still at position 14 so the old characters `d!` are printed too.
+@@ option C | incorrect
+The copy starts with `H` (position 2), so the output begins with `H`, not `e`.
+@@ option D | correct
+`Hello World!` (12 characters) plus the leftover `d!` from positions 12 and 13.
+@@ mistakes | Common mistakes
+- Assuming that the NUL terminator is copied as well.
+@@ takeaways | GATE takeaway
+A copy loop `while (*t) *s++ = *t++;` leaves the old tail in place and does not terminate the destination.
+
+=== 2025 | CS-2 | 2 | CS-2 | 20
+status: verified
+derived: A
+@@ concept | Concept: certainty from one comparison
+Among distinct numbers the **smaller** of any two is certainly not the maximum, because the other is bigger.
+@@ understanding | Understanding the question
+Unordered list of $N$ distinct integers ($N \ge 2$). Minimum number of comparisons needed to find an element that is **not** the largest?
+@@ solution | Step-by-step solution
+1. Compare any two elements $x, y$ with one comparison.
+2. The smaller one is not the maximum of the whole list (the larger one exceeds it).
+3. So **one comparison** suffices, and zero comparisons cannot identify such an element with certainty.
+@@ final | Final answer
+**Option A - 1.**
+@@ option A | correct
+One comparison of any two elements exposes a non-maximal element.
+@@ option B | incorrect
+$N - 1$ comparisons are needed to find the maximum itself, not an element that is merely not the maximum.
+@@ option C | incorrect
+$N$ comparisons are more than needed; one is enough for this task.
+@@ option D | incorrect
+$2N - 1$ comparisons is far more than necessary: a single comparison already exposes a non-maximal element.
+@@ mistakes | Common mistakes
+- Confusing this task with finding the maximum (which needs $N - 1$ comparisons).
+@@ takeaways | GATE takeaway
+Read the exact task: "any element that is not the largest" is much easier than "the largest".
+
+=== 2025 | CS-2 | 2 | CS-2 | 21
+status: verified
+derived: C
+@@ concept | Concept: backpatching
+When generating code in one pass, jump targets may not be known yet. Backpatching keeps **lists of incomplete jumps** (true-list, false-list, next-list) and fills in their targets when the labels become known. It is used for Boolean expressions and flow-of-control statements.
+@@ understanding | Understanding the question
+Which statements about backpatching are correct?
+@@ solution | Step-by-step solution
+1. (I) One-pass code generation for Boolean expressions with short-circuit jumps uses backpatching: true.
+2. (II) One-pass code generation for `if`, `while` and similar statements also uses backpatching: true.
+3. Both are correct.
+@@ final | Final answer
+**Option C - both (I) and (II).**
+@@ option A | incorrect
+Backpatching is also used for flow-of-control statements such as `if` and `while`, so (II) is correct as well.
+@@ option B | incorrect
+Backpatching is also used for Boolean expressions (true and false lists), so (I) is correct as well.
+@@ option C | correct
+Backpatching supports one-pass generation of both Boolean expressions and control-flow statements.
+@@ option D | incorrect
+Both statements are correct, so "neither" cannot be right.
+@@ mistakes | Common mistakes
+- Thinking that backpatching applies only to loops.
+@@ takeaways | GATE takeaway
+Backpatching = fill in jump targets later, enabling one-pass code generation.
+
+=== 2025 | CS-2 | 2 | CS-2 | 22
+status: verified
+derived: C
+@@ concept | Concept: S-attributed and L-attributed rules
+- **S-attributed:** only synthesized attributes (computed from children).
+- **L-attributed:** each inherited attribute of a right-side symbol depends only on the parent's inherited attributes and on symbols **to its left**.
+@@ understanding | Understanding the question
+Rule 1: $R \to AB$ with $B.i = R.i - 1$, $A.i = B.i$, $R.i = A.i + 1$. Rule 2: $P \to CD$ with $P.i = C.i + D.i$, $D.i = C.i + 2$. Rule 3: $Q \to EF$ with $Q.i = E.i + F.i$.
+@@ solution | Step-by-step solution
+1. **Rule 1:** $B.i$ and $A.i$ are inherited (they are attributes of children defined from the parent or siblings). $A.i = B.i$ depends on the sibling **to its right** ($B$): this violates the L-attributed condition. It is not S-attributed either (it has inherited attributes). So Rule 1 is **neither**.
+2. **Rule 2:** $D.i = C.i + 2$ is inherited from the sibling to its left ($C$): allowed for L-attributed. It is not S-attributed because $D.i$ is inherited. So Rule 2 is **L-attributed but not S-attributed**.
+3. **Rule 3:** only the synthesized $Q.i$: **S-attributed and L-attributed**.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+It calls Rule 1 S- and L-attributed, although Rule 1 has inherited attributes (so it is not S-attributed) and $A.i$ depends on a right sibling.
+@@ option B | incorrect
+It calls Rule 2 S-attributed, but $D.i$ is an inherited attribute, so Rule 2 is not S-attributed.
+@@ option C | correct
+Rule 1 is neither, Rule 2 is L- but not S-attributed, Rule 3 is both.
+@@ option D | incorrect
+It says that Rule 1 is S-attributed, but Rule 1 contains inherited attributes ($B.i$ and $A.i$).
+@@ mistakes | Common mistakes
+- Treating any rule that uses sibling attributes as L-attributed: only siblings on the left are allowed.
+@@ takeaways | GATE takeaway
+Inherited attributes depending on a right sibling break the L-attributed property.
+
+=== 2025 | CS-2 | 2 | CS-2 | 23
+status: verified
+derived: D
+@@ concept | Concept: IPv4 fragmentation arithmetic
+Each fragment's data length (except the last) is a multiple of 8 bytes. The IP payload of a datagram carrying UDP is the UDP header (8 bytes) plus the data.
+@@ understanding | Understanding the question
+Ethernet frames carry at most 1500 bytes of data (MTU 1500), no IP options (20-byte header). UDP payload 7488 bytes. Number of fragments and the size of the last fragment including header?
+@@ solution | Step-by-step solution
+1. UDP segment $=7488 + 8 = 7496$ bytes: this is the IP payload.
+2. Maximum data per fragment $=1500 - 20 = 1480$ (a multiple of 8, as 1480 = 185 × 8).
+3. $7496 = 5\times 1480 + 96$: five full fragments (7400 bytes) and a last one with 96 bytes: 6 fragments.
+4. Last fragment size $=96 + 20 = 116$ bytes.
+@@ final | Final answer
+**Option D - 6 fragments, last of 116 bytes.**
+@@ option A | incorrect
+Five fragments could carry at most $5\times 1480 = 7400 < 7496$ bytes, so a sixth fragment is necessary.
+@@ option B | incorrect
+88 bytes would be the last fragment if the 8-byte UDP header were left out ($7488 - 7400 = 88$ is the data left, but the header adds the 8 bytes of UDP and 20 of IP).
+@@ option C | incorrect
+108 bytes would be the answer if the IP header only were added to the 88 bytes of data, forgetting the UDP header: $88 + 20 = 108$.
+@@ option D | correct
+$7496 - 7400 = 96$ bytes of payload plus the 20-byte IP header gives 116 bytes.
+@@ mistakes | Common mistakes
+- Forgetting the 8-byte UDP header in the IP payload.
+@@ takeaways | GATE takeaway
+Number of fragments $=\lceil\text{IP payload}/\text{max data per fragment}\rceil$.
+
+=== 2025 | CS-2 | 2 | CS-2 | 24
+status: verified
+derived: A
+@@ concept | Concept: deterministic pushdown automata
+Language classes: regular $\subset$ DCFL $\subset$ CFL. Every regular language is accepted by a DFA, which is a DPDA that ignores its stack. DPDAs are strictly weaker than NPDAs.
+@@ understanding | Understanding the question
+Which language class is always accepted by a deterministic PDA?
+@@ solution | Step-by-step solution
+1. **(A)** Any regular language: yes (a DFA is a DPDA).
+2. **(B)** Any CFL: no; for example $\{ww^R\}$ needs non-determinism.
+3. **(C)** Any language accepted by an NPDA: that is exactly the CFLs; same as (B).
+4. **(D)** Any decidable language: no; many decidable languages are not even context-free, such as $\{a^nb^nc^n\}$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+A DFA is a DPDA with an unused stack, so every regular language is accepted.
+@@ option B | incorrect
+The palindrome language $\{ww^R\}$ is context-free but not accepted by any deterministic PDA.
+@@ option C | incorrect
+NPDAs accept exactly the context-free languages, and DPDAs are strictly weaker, so some of these languages cannot be accepted deterministically.
+@@ option D | incorrect
+$\{a^nb^nc^n\}$ is decidable but not context-free, so no PDA of any kind accepts it.
+@@ mistakes | Common mistakes
+- Assuming that determinism does not matter for pushdown automata.
+@@ takeaways | GATE takeaway
+DFA $\subset$ DPDA $\subset$ NPDA; $\{ww^R\}$ separates DPDA and NPDA.
+
+=== 2025 | CS-2 | 2 | CS-2 | 25
+status: verified
+derived: D
+@@ concept | Concept: decision problems about context-free grammars
+Decidable: membership, emptiness, finiteness. **Undecidable:** equivalence of two CFGs, universality, ambiguity, emptiness of the intersection of two CFLs, equality of a CFL with a given regular language is also undecidable in general (it contains universality).
+@@ understanding | Understanding the question
+Decide which of the four questions about context-free grammars and a regular expression can be answered by an algorithm that always halts.
+@@ solution | Step-by-step solution
+1. **(A)** $L(G_1) = L(G_2)$: undecidable.
+2. **(B)** $L(G_1)\cap L(G_2) = \varnothing$: undecidable (reduces from Post's correspondence problem).
+3. **(C)** $L(G_1) = L(R)$: undecidable (taking $R = \Sigma^*$ gives universality of a CFG).
+4. **(D)** $L(G_1) = \varnothing$: decidable (mark productive variables; the language is empty iff $S$ is not productive).
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+Equivalence of context-free grammars is undecidable.
+@@ option B | incorrect
+Emptiness of the intersection of two CFLs is undecidable (the intersection need not even be context-free).
+@@ option C | incorrect
+With $R = \Sigma^*$ this question asks whether $G_1$ generates every string, which is undecidable.
+@@ option D | correct
+Emptiness is decided by checking whether the start symbol can derive a terminal string.
+@@ mistakes | Common mistakes
+- Assuming that every property that is decidable for regular languages stays decidable for CFLs.
+@@ takeaways | GATE takeaway
+CFG: emptiness, finiteness, membership decidable; equivalence, universality, intersection-emptiness undecidable.
+
+=== 2025 | CS-2 | 2 | CS-2 | 26
+status: verified
+derived: D
+@@ concept | Concept: SRTF scheduling
+Shortest Remaining Time First is the preemptive version of SJF: whenever a process arrives, the one with the smallest remaining time runs. Turnaround time $=$ completion $-$ arrival.
+@@ understanding | Understanding the question
+Arrivals/bursts: P1 (0, 10), P2 (1, 13), P3 (2, 6), P4 (8, 9). Average turnaround time?
+@@ solution | Step-by-step solution
+1. $t = 0$-$2$: P1 runs (8 left). At $t = 1$, P2 (13) arrives but is longer. At $t = 2$, P3 (6) arrives and is shorter than P1's 8: P3 runs.
+2. $t = 2$-$8$: P3 runs and completes at 8. P4 (9) arrives at 8; P1 has 8 left, which is less than 9, so P1 continues.
+3. $t = 8$-$16$: P1 completes at 16.
+4. $t = 16$-$25$: P4 (9) completes at 25. Then $t = 25$-$38$: P2 (13) completes at 38.
+
+| Process | Arrival | Completion | Turnaround |
+|---|---|---|---|
+| P1 | 0 | 16 | 16 |
+| P2 | 1 | 38 | 37 |
+| P3 | 2 | 8 | 6 |
+| P4 | 8 | 25 | 17 |
+
+Average $=\dfrac{16 + 37 + 6 + 17}{4} = \dfrac{76}{4} = 19$ ms.
+@@ final | Final answer
+**Option D - 19 ms.**
+@@ option A | incorrect
+22 ms would be the average under a different policy; with SRTF the turnaround times sum to 76 ms.
+@@ option B | incorrect
+15 ms is smaller than the average of the four turnaround times 16, 37, 6, 17 (19 ms).
+@@ option C | incorrect
+37 ms is the turnaround time of P2 alone, not the average.
+@@ option D | correct
+The turnaround times 16, 37, 6 and 17 average to 19 ms.
+@@ mistakes | Common mistakes
+- Letting P4 preempt P1 at $t = 8$: P1's remaining time (8) is smaller than P4's burst (9).
+@@ takeaways | GATE takeaway
+Compare remaining times at each arrival; equal or smaller remaining time keeps the CPU.
+
+=== 2025 | CS-2 | 2 | CS-2 | 27
+status: verified
+derived: B,C
+@@ concept | Concept: ACID properties and the lost-update anomaly
+- **Isolation:** concurrent transactions must behave as if they ran one after another.
+- **Consistency:** each transaction maintains the database invariants (here: money is neither created nor destroyed).
+- **Atomicity:** a transaction's effects are all or nothing.
+- **Durability:** committed effects survive failures.
+@@ understanding | Understanding the question
+Two simultaneous transfers of Rs. 10000 from $A$ to $B$; both read balance 11000 in $A$; $B$ is credited twice but $A$ is debited only once and ends at 1000. Which properties were violated for certain?
+@@ solution | Step-by-step solution
+1. The two transactions interfered: each read the same old balance of $A$ and one overwrote the other's debit. This is a **lost update**: an **isolation** violation. ✔
+2. After the execution total money increased by Rs. 10000 ($B$ gained 20000, $A$ lost 10000): the invariant "total money is constant" is broken: a **consistency** violation. ✔
+3. Nothing indicates that a transaction was partially executed (each did all its steps as far as described) or that committed data were lost after a crash: atomicity and durability are not certain to be violated.
+@@ final | Final answer
+**Options B and C.**
+@@ option A | incorrect
+Atomicity is not certain to be violated: each transfer completed all of its operations; the anomaly arose from interleaving.
+@@ option B | correct
+Money was created (B got 20000, A lost only 10000), so the consistency constraint was broken.
+@@ option C | correct
+The lost update is the classic result of missing isolation between concurrent transactions.
+@@ option D | incorrect
+Nothing here says that committed changes were lost after a failure, so durability is not shown to be violated.
+@@ mistakes | Common mistakes
+- Naming atomicity because "something half-happened"; atomicity concerns partial execution of one transaction.
+@@ takeaways | GATE takeaway
+Lost update $\Rightarrow$ isolation (and, via the broken invariant, consistency).
+
+=== 2025 | CS-2 | 2 | CS-2 | 28
+status: verified
+derived: D
+@@ concept | Concept: what belongs to an ISA
+The **instruction set architecture** is the interface between software and hardware: instructions, registers visible to the programmer, addressing modes, data types, memory model. Cache size, clock frequency and number of cache levels are **implementation (microarchitecture)** details.
+@@ understanding | Understanding the question
+Decide which of the listed features belong to the instruction set architecture (what programs see) rather than to the implementation.
+@@ solution | Step-by-step solution
+1. Cache size: implementation detail. ✘
+2. Clock frequency: implementation detail. ✘
+3. Number of cache levels: implementation detail. ✘
+4. Total number of (architectural) registers: visible to programs and encoded in instructions: part of the ISA. ✔
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+Cache size can change between processors implementing the same ISA without affecting programs' correctness.
+@@ option B | incorrect
+The clock frequency is a hardware implementation parameter, not an architectural feature.
+@@ option C | incorrect
+The number of cache levels is a microarchitectural choice invisible to the programmer.
+@@ option D | correct
+The register set is programmer-visible and instructions name registers, so its size belongs to the ISA.
+@@ mistakes | Common mistakes
+- Including performance-related features in the ISA.
+@@ takeaways | GATE takeaway
+ISA: what programs can see and use; microarchitecture: how it is built.
+
+=== 2025 | CS-2 | 2 | CS-2 | 29
+status: verified
+derived: B,C,D
+@@ concept | Concept: BFS and DFS on undirected graphs
+- DFS tree: every non-tree edge connects an **ancestor and a descendant** (a back edge when seen from the descendant, a forward edge from the ancestor); there are no cross edges.
+- BFS tree: levels give shortest-path distances; an edge joins vertices whose levels differ by at most 1.
+- Both traversals find connected components.
+@@ understanding | Understanding the question
+Which statements about BFS and DFS on an undirected simple graph $G$ are true?
+@@ solution | Step-by-step solution
+1. **(A)** A DFS tree is a shortest-path tree: false. Counter-example: a triangle $s, a, b$: DFS from $s$ may go $s\to a\to b$, which makes $b$ at depth 2 while its distance from $s$ is 1.
+2. **(B)** Every non-tree edge is a forward/back edge (ancestor-descendant): true for undirected DFS.
+3. **(C)** For a non-tree edge $(u,v)$ in a BFS tree, $|d(s,u) - d(s,v)| \le 1$: true (the BFS levels are the true distances and edges cannot skip a level).
+4. **(D)** Both traversals can compute the connected components: true (start a new search at each unvisited vertex).
+@@ final | Final answer
+**Options B, C and D.**
+@@ option A | incorrect
+In a triangle a DFS can go $s \to a \to b$, giving $b$ depth 2 although $d(s,b) = 1$.
+@@ option B | correct
+In an undirected DFS every non-tree edge joins an ancestor and a descendant (back/forward edge); cross edges cannot occur.
+@@ option C | correct
+BFS levels equal the shortest distances from $s$, and an edge cannot join vertices more than one level apart, so the distances differ by at most 1.
+@@ option D | correct
+Starting a BFS or DFS from every still-unvisited vertex enumerates the connected components of $G$.
+@@ mistakes | Common mistakes
+- Assuming that DFS finds shortest paths.
+@@ takeaways | GATE takeaway
+BFS: shortest paths and levels differing by $\le 1$; DFS: only tree and ancestor-descendant edges in undirected graphs.
+
+=== 2025 | CS-2 | 2 | CS-2 | 30
+status: verified
+derived: B,C
+@@ concept | Concept: closure properties
+| Class | Union | Intersection | Complement |
+|---|---|---|---|
+| Regular | yes | yes | yes |
+| Context-free | yes | **no** | **no** |
+| Recursive | yes | yes | yes |
+@@ understanding | Understanding the question
+Match List I (CFLs, recursive languages, regular languages) with List II ((a) closed under union, (b) not closed under complementation, (c) closed under intersection). Which options give correct pairings (several matchings can be correct)?
+@@ solution | Step-by-step solution
+1. CFLs: closed under union (true for (a)); **not** closed under complementation (true for (b)); not closed under intersection (false for (c)).
+2. Recursive languages: closed under union (true for (a)) and intersection (true for (c)); closed under complement, so (b) is false.
+3. Regular languages: closed under union (a) true; intersection (c) true; complement is closed, so (b) false.
+4. Check the options:
+   - **(A)** (i)-(a) ✔, (ii)-(b) ✘ (recursive languages **are** closed under complement), (iii)-(c) ✔: invalid.
+   - **(B)** (i)-(b) ✔, (ii)-(a) ✔, (iii)-(c) ✔: valid.
+   - **(C)** (i)-(b) ✔, (ii)-(c) ✔, (iii)-(a) ✔: valid.
+   - **(D)** (i)-(a) ✔, (ii)-(c) ✔, (iii)-(b) ✘ (regular languages are closed under complement): invalid.
+@@ final | Final answer
+**Options B and C.**
+@@ option A | incorrect
+It pairs recursive languages with "not closed under complementation", which is false: the complement of a recursive language is recursive.
+@@ option B | correct
+All three pairings are true statements: CFLs not closed under complement, recursive closed under union, regular closed under intersection.
+@@ option C | correct
+All three pairings are true: CFLs not closed under complement, recursive closed under intersection, regular closed under union.
+@@ option D | incorrect
+It pairs regular languages with "not closed under complementation", but regular languages are closed under complement.
+@@ mistakes | Common mistakes
+- Taking "recursive" to be like "recursively enumerable", which is not closed under complement.
+@@ takeaways | GATE takeaway
+CFL: $\cup$ yes, $\cap$ and complement no. Recursive and regular: closed under all three. RE: closed under $\cup, \cap$ only.
+
+=== 2025 | CS-2 | 2 | CS-2 | 31
+status: review
+derived: A,B,C
+note: The logic circuit is a figure in the original paper and is not in the dataset, so the output function F could not be derived from the gates. The key (A, B, C) is followed. As a consistency check, the three correct expressions are algebraically equal to X' + Y' (the NAND of X and Y) while option D is not, which agrees with the key.
+@@ concept | Concept: equivalence of Boolean expressions
+Two expressions are equivalent if they have the same truth table. Simplify with absorption ($A + AB = A$), $A + \bar A B = A + B$ and De Morgan's laws.
+@@ understanding | Understanding the question
+Which of the given expressions represent the output $F$ of the circuit?
+@@ solution | Step-by-step solution
+1. The key identifies $F = \overline{XY} = \bar X + \bar Y$.
+2. **(A)** $\overline{XY} = \bar X + \bar Y$. ✔
+3. **(B)** $\bar X + \bar Y + X\bar Y = \bar X + \bar Y(1 + X) = \bar X + \bar Y$. ✔
+4. **(C)** $\overline{XY} + \bar X + X\bar Y = (\bar X + \bar Y) + \bar X + X\bar Y = \bar X + \bar Y$. ✔
+5. **(D)** $X + \bar Y$ at $X = 0, Y = 1$ gives 0, but $\bar X + \bar Y = 1$. ✘
+@@ final | Final answer
+**Options A, B and C** (as per the key).
+@@ option A | correct
+$\overline{XY}$ is the NAND function that the key identifies as the circuit output.
+@@ option B | correct
+$\bar X + \bar Y + X\bar Y$ simplifies to $\bar X + \bar Y$ by absorption.
+@@ option C | correct
+Adding the redundant terms $\bar X$ and $X\bar Y$ to $\overline{XY}$ leaves the function $\bar X + \bar Y$ unchanged.
+@@ option D | incorrect
+$X + \bar Y$ differs from $\bar X + \bar Y$ at $X = 0, Y = 1$ (0 versus 1).
+@@ mistakes | Common mistakes
+- Not simplifying before comparing: all three correct options reduce to $\bar X + \bar Y$.
+@@ takeaways | GATE takeaway
+Reduce each candidate to a minimal form (or a truth table) before comparing.

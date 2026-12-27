@@ -20,6 +20,8 @@
         "smoke": "node scripts/smoke.mjs",
         "plan:set": "node scripts/set-plan.mjs",
         "import:repair": "ts-node -T scripts/import/repair-missing-options.ts",
+        "data:subjects:normalize": "ts-node -T scripts/data/normalize-subjects.ts",
+        "data:subjects:sync": "ts-node -T scripts/data/sync-subjects.ts",
         "explanations:validate": "ts-node -T scripts/explanations/cli.ts validate",
         "explanations:import": "ts-node -T scripts/explanations/cli.ts import",
         "explanations:progress": "ts-node -T scripts/explanations/cli.ts progress"

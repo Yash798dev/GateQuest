@@ -1,0 +1,269 @@
+# GATE 2025, paper CS-1 (session 1) - General Aptitude Q1-10.
+
+=== 2025 | CS-1 | 1 | GA | 1
+status: verified
+derived: A
+@@ concept | Concept: choosing the article "a" or "an"
+The article depends on the **sound** that starts the next word, not on its spelling: "an" before a vowel sound, "a" before a consonant sound.
+@@ understanding | Understanding the question
+"Ravi had ______ younger brother who taught at ______ university. He was widely regarded as ______ honorable man."
+@@ solution | Step-by-step solution
+1. "younger brother": **a** (a brother introduced for the first time; "younger" begins with a consonant sound).
+2. "university": begins with the sound /ju:/ (a consonant sound), so **a** university.
+3. "honorable": the *h* is silent, so the word starts with a vowel sound: **an** honorable man.
+4. Sequence: a, a, an.
+@@ final | Final answer
+**Option A - a; a; an.**
+@@ option A | correct
+"a younger brother", "a university" (/ju:/ sound), "an honorable man" (silent h).
+@@ option B | incorrect
+"the younger brother" is wrong because the brother is introduced for the first time, and "an university" is wrong since "university" begins with a consonant sound.
+@@ option C | incorrect
+"an university" is wrong (consonant /j/ sound) and "a honorable man" is wrong (silent h gives a vowel sound).
+@@ option D | incorrect
+"an younger brother" is wrong because "younger" starts with a consonant sound, and "an university" is wrong for the same reason.
+@@ mistakes | Common mistakes
+- Going by the first letter (u, h) instead of the sound.
+@@ takeaways | GATE takeaway
+Use "an" only before vowel sounds: an hour, an honour, a university, a one-time offer.
+
+=== 2025 | CS-1 | 1 | GA | 2
+status: verified
+derived: B
+@@ concept | Concept: synonyms from context
+"Myopic" literally means short-sighted. Figuratively it describes a person or decision lacking foresight, focused on the immediate.
+@@ understanding | Understanding the question
+"The CEO's decision to downsize the workforce was considered myopic because it sacrificed long-term stability to accommodate short-term gains." Which option can replace "myopic" without changing the meaning?
+@@ solution | Step-by-step solution
+1. The sentence criticises the decision for sacrificing the long term for the short term.
+2. That is a lack of foresight: **shortsighted**.
+3. "Visionary", "progressive" and "innovative" are all positive words and contradict the criticism.
+@@ final | Final answer
+**Option B - shortsighted.**
+@@ option A | incorrect
+"Visionary" means having great foresight, the opposite of myopic.
+@@ option B | correct
+"Shortsighted" means lacking long-term thinking, exactly what the sentence criticises.
+@@ option C | incorrect
+"Progressive" is a favourable word about reform and forward movement, not a criticism of short-term thinking.
+@@ option D | incorrect
+"Innovative" praises new ideas; it does not describe a decision that ignores long-term stability.
+@@ mistakes | Common mistakes
+- Not noticing the negative tone of the sentence ("considered myopic because it sacrificed").
+@@ takeaways | GATE takeaway
+Use the explanation after "because" to decide the sentiment and meaning of the word.
+
+=== 2025 | CS-1 | 1 | GA | 3
+status: verified
+derived: C
+@@ concept | Concept: effect of a correction on the mean
+Sum $=\text{mean}\times n$. Changing one entry changes the sum by the difference, so the mean changes by (difference)/$n$.
+@@ understanding | Understanding the question
+Mean $30.8$; one mark entered as 24 instead of 42; corrected mean $31.4$. Find $n$.
+@@ solution | Step-by-step solution
+1. The sum increases by $42 - 24 = 18$.
+2. The mean increases by $31.4 - 30.8 = 0.6$.
+3. $18/n = 0.6 \Rightarrow n = 30$.
+4. Check: old sum $=30.8\times 30 = 924$; new sum $=942$; $942/30 = 31.4$ ✓.
+@@ final | Final answer
+**Option C - 30.**
+@@ option A | incorrect
+$n = 25$ would give a mean change of $18/25 = 0.72$, not $0.6$.
+@@ option B | incorrect
+$n = 28$ would give $18/28 \approx 0.643$, not $0.6$.
+@@ option C | correct
+$18/30 = 0.6$ matches the increase of the mean, and the check $942/30 = 31.4$ confirms a class of 30 students.
+@@ option D | incorrect
+$n = 32$ would give an increase of $18/32 = 0.5625$ in the mean, not the observed $0.6$.
+@@ mistakes | Common mistakes
+- Subtracting in the wrong direction (24 - 42).
+@@ takeaways | GATE takeaway
+$\Delta\text{mean} = \Delta\text{value}/n$.
+
+=== 2025 | CS-1 | 1 | GA | 4
+status: verified
+derived: A
+@@ concept | Concept: family relations from statements
+Derive only what the statements force; do not assume extra facts (such as the number of children of a person).
+@@ understanding | Understanding the question
+P is the brother of Q; S is the daughter of Q; T is the sister of S; R is the mother of Q. Which of the statements (1) R is the grandmother of S, (2) P is the uncle of S and T, (3) R has only one son, (4) Q has only one daughter are true?
+@@ solution | Step-by-step solution
+1. **(1)** R is Q's mother and S is Q's daughter, so R is S's grandmother. True.
+2. **(2)** P is Q's brother and S, T are Q's children (T is S's sister, hence also Q's daughter), so P is their uncle. True.
+3. **(3)** R has the son P (P is a brother of Q) and possibly also Q if Q is male. Nothing says that P is the only son: not established.
+4. **(4)** S and T are both daughters of Q (T is a sister of S), so Q has at least **two** daughters: false.
+5. Only (1) and (2) are true.
+@@ final | Final answer
+**Option A - both (1) and (2) are true.**
+@@ option A | correct
+(1) and (2) follow directly from the given relations.
+@@ option B | incorrect
+(3) is not established: Q might also be a son of R, giving R at least two sons.
+@@ option C | incorrect
+(3) cannot be concluded, and (1) and (2) are also true, so "only (3)" is wrong.
+@@ option D | incorrect
+(4) is false: S and T are two daughters of Q, so Q has more than one daughter.
+@@ mistakes | Common mistakes
+- Assuming the number of children from the number of people named.
+@@ takeaways | GATE takeaway
+Accept only what the relations force; "only" claims need explicit support.
+
+=== 2025 | CS-1 | 1 | GA | 5
+status: review
+derived: C
+note: The campus map (with a north arrow and the positions of the library, canteen, hospital, physics lab, chemistry lab and classrooms) is a figure on page 5 of the original paper and is not in the dataset. The key (C) is followed; the positions could not be checked against the map.
+@@ concept | Concept: reading directions from a map
+Use the north arrow to fix the compass: up is north unless the arrow says otherwise; right is east. "Southeast of $X$" means below and to the right of $X$.
+@@ understanding | Understanding the question
+Which statement about the places on the map is correct?
+@@ solution | Step-by-step solution
+1. Locate the north arrow and orient the map.
+2. For each statement place the two named buildings and compare their relative positions (above/below for north/south, left/right for west/east).
+3. According to the key, only statement (C) holds: the chemistry lab is below and to the right of the physics lab, i.e. to its southeast.
+@@ final | Final answer
+**Option C** (as per the official key).
+@@ option A | incorrect
+The library is not to the northwest of the canteen according to the map and key.
+@@ option B | incorrect
+The hospital is not to the east of the chemistry lab according to the map and key.
+@@ option C | correct
+The chemistry lab lies to the southeast of the physics lab (below and to the right).
+@@ option D | incorrect
+The classrooms and the canteen are not adjacent buildings on the map, according to the key.
+@@ mistakes | Common mistakes
+- Treating "up" as north without checking the arrow.
+@@ takeaways | GATE takeaway
+Orient the map with the north arrow first, then test each directional claim.
+
+=== 2025 | CS-1 | 1 | GA | 6
+status: verified
+derived: C
+@@ concept | Concept: statements supported by the text
+A "true" statement must be stated in the passage or follow from it. Statements that add new facts, or distort what is said, are wrong.
+@@ understanding | Understanding the question
+Passage (Chesterton, *A Piece of Chalk*): the author puts brown paper in his pocket with chalks; says that things in one's pocket are primeval and poetical, "the pocket-knife, for instance, the type of all human tools, the infant of the sword"; planned a book of poems about the things in his pocket but it would be too long: "the age of the great epics is past".
+@@ solution | Step-by-step solution
+1. **(A)** A mirror in the pocket: no mirror is mentioned ("reflected" is used in the sense of "thought"). False.
+2. **(B)** He decided to write a poem on epics: he planned poems about pocket things, and epics are mentioned only as belonging to the past. False.
+3. **(C)** "the pocket-knife ... the infant of the sword": stated explicitly. True.
+4. **(D)** Epics as "too inconvenient to write": the passage says the book of poems would be too long and that the age of epics is past; it does not call epics inconvenient. False.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+The passage never mentions a mirror; "reflected" means "thought about".
+@@ option B | incorrect
+The author planned poems about pocket items, not a poem on epics.
+@@ option C | correct
+The passage calls the pocket-knife "the infant of the sword".
+@@ option D | incorrect
+The passage says that the planned book would be too long and that the age of epics is past, not that epics are inconvenient to write.
+@@ mistakes | Common mistakes
+- Taking the word "reflected" literally.
+@@ takeaways | GATE takeaway
+Check each option for a sentence in the passage that says the same thing.
+
+=== 2025 | CS-1 | 1 | GA | 7
+status: verified
+derived: A
+@@ concept | Concept: similar triangles and area ratios
+If $ST \parallel QR$ then $\triangle PST \sim \triangle PQR$, and areas are in the ratio of the **squares** of corresponding lengths (or altitudes from $P$).
+@@ understanding | Understanding the question
+$QR \parallel ST$ with $ST$ between $P$ and $QR$ (so $SQRT$ is a trapezium). The distance between the two lines is half the distance $h$ from $P$ to $QR$. Find $\text{area}(PST) : \text{area}(SQRT)$.
+@@ solution | Step-by-step solution
+1. Let the distance from $P$ to $QR$ be $h$. The lines are $h/2$ apart, so the distance from $P$ to $ST$ is $h - h/2 = h/2$.
+2. Similarity ratio $\dfrac{ST}{QR} = \dfrac{h/2}{h} = \dfrac12$.
+3. $\dfrac{\text{area}(PST)}{\text{area}(PQR)} = \left(\dfrac12\right)^2 = \dfrac14$.
+4. Trapezium $=\text{area}(PQR) - \text{area}(PST) = \dfrac34\,\text{area}(PQR)$.
+5. Ratio $=\dfrac{1/4}{3/4} = \dfrac13$.
+@@ final | Final answer
+**Option A - $1/3$.**
+@@ option A | correct
+The areas are in the ratio $\frac14 : \frac34$ of $\triangle PQR$, i.e. $1 : 3$, so the ratio of $PST$ to the trapezium is $1/3$.
+@@ option B | incorrect
+$1/4$ is the ratio of triangle $PST$ to the whole triangle $PQR$, not to the trapezium.
+@@ option C | incorrect
+$2/5$ does not follow from the similarity ratio $1/2$; the area ratio is $1:3$.
+@@ option D | incorrect
+$1/2$ would result from using the linear ratio instead of the area ratio.
+@@ mistakes | Common mistakes
+- Using the ratio of the sides (1/2) instead of the squared ratio for areas.
+@@ takeaways | GATE takeaway
+Similar figures: area ratio is the square of the length ratio.
+
+=== 2025 | CS-1 | 1 | GA | 8
+status: verified
+derived: A
+@@ concept | Concept: binomial probability
+$P(\text{exactly } k \text{ successes in } n \text{ trials}) = \binom nk p^k(1-p)^{n-k}$.
+@@ understanding | Understanding the question
+A fair die is rolled three times; probability of exactly one "6".
+@@ solution | Step-by-step solution
+1. $n = 3$, $k = 1$, $p = 1/6$.
+2. $P = \binom31\cdot\dfrac16\cdot\left(\dfrac56\right)^2 = 3\cdot\dfrac{25}{216} = \dfrac{75}{216}$.
+@@ final | Final answer
+**Option A - 75/216.**
+@@ option A | correct
+$3\times\frac16\times\frac{25}{36} = \frac{75}{216}$.
+@@ option B | incorrect
+$1/6$ is the probability of a six in a single roll, not exactly one six in three rolls.
+@@ option C | incorrect
+$1/18 = 12/216$ is far smaller than the correct $75/216$; it ignores the three positions and the factor $(5/6)^2$.
+@@ option D | incorrect
+$25/216$ omits the factor 3 for the three positions where the six can appear.
+@@ mistakes | Common mistakes
+- Forgetting the $\binom31 = 3$ placements of the six.
+@@ takeaways | GATE takeaway
+Exactly one success in three trials: $3p(1-p)^2$.
+
+=== 2025 | CS-1 | 1 | GA | 9
+status: review
+derived: A
+note: The folding and cutting figures (I) to (IV) and the four candidate patterns are on page 9 of the original paper; the dataset only says "visual option A to D". The key (A) is followed; the patterns could not be compared.
+@@ concept | Concept: paper folding and cutting
+Unfold in reverse order and **reflect every cut** across the fold line of each fold. A cut on a layer of the folded packet appears once for each layer, mirrored in the fold lines.
+@@ understanding | Understanding the question
+A square sheet is folded along dotted lines (figures II and III), cut (figure IV) and unfolded. Which pattern results?
+@@ solution | Step-by-step solution
+1. Start from the folded packet with the cuts.
+2. Undo the last fold: mirror all cuts across that fold line.
+3. Undo the earlier fold: mirror the whole set again.
+4. The resulting arrangement is symmetric about each fold line; according to the key it is the pattern of option A.
+@@ final | Final answer
+**Option A** (as per the official key).
+@@ option A | correct
+Reflecting the cuts across both fold lines gives the symmetric pattern shown in option A (per the key).
+@@ option B | incorrect
+It does not have the symmetry produced by reflecting the cuts across both folds, according to the key.
+@@ option C | incorrect
+The number or placement of the cuts differs from what two reflections of the folded cuts give, according to the key.
+@@ option D | incorrect
+It is not the pattern obtained by unfolding in reverse order, according to the key.
+@@ mistakes | Common mistakes
+- Reflecting the cuts only once or across the wrong fold line.
+@@ takeaways | GATE takeaway
+Number of cut copies = number of layers at the cut; their positions are mirror images in the fold lines.
+
+=== 2025 | CS-1 | 1 | GA | 10
+status: verified
+derived: B
+@@ concept | Concept: combinations with repetition
+Choosing $r$ items from $n$ types with repetition, order irrelevant: $\binom{n + r - 1}{r}$ (stars and bars).
+@@ understanding | Understanding the question
+4 flavours; buy 3 scoops, any flavours, order irrelevant. How many different purchases?
+@@ solution | Step-by-step solution
+1. $n = 4$, $r = 3$: $\binom{4+3-1}{3} = \binom63 = 20$.
+2. Check by cases: all three the same: 4; two of one flavour and one of another: $4\times 3 = 12$; three different: $\binom43 = 4$. Total $4 + 12 + 4 = 20$ ✓.
+@@ final | Final answer
+**Option B - 20.**
+@@ option A | incorrect
+4 counts only the purchases of three scoops of the same flavour.
+@@ option B | correct
+$\binom63 = 20$, confirmed by the case count $4 + 12 + 4$.
+@@ option C | incorrect
+24 would be the number of ordered selections of 3 different flavours ($4\times3\times2$), not unordered selections with repetition.
+@@ option D | incorrect
+48 is not produced by any correct counting of unordered selections; the correct total is 20.
+@@ mistakes | Common mistakes
+- Counting ordered selections ($4^3 = 64$) or forgetting that repetition is allowed ($\binom43 = 4$).
+@@ takeaways | GATE takeaway
+Unordered, with repetition: $\binom{n+r-1}{r}$.

@@ -466,7 +466,7 @@
     "correct_answer": [
       "C"
     ],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Combinatorics - Double Counting and Binomial Identities",
     "explanation": "Counting by choosing x first (n choices) and then choosing a subset of the remaining n - 1 elements (2^(n-1) choices) gives |A| = n * 2^(n-1) (I is true). Counting by choosing a subset X of size k (C(n, k) choices) and then choosing x in X (k choices) gives |A| = sum_{k=1}^n k * C(n, k) (II is true).",
     "why_others_are_wrong": {
@@ -626,7 +626,7 @@
     "correct_answer": [
       "B"
     ],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Group Theory - Equivalence Relations and Conjugacy",
     "explanation": "R1 (conjugacy) is reflexive (choose g = e), symmetric (b = (g^(-1))^(-1) a g^(-1)), and transitive (if a = g^(-1)bg and b = h^(-1)ch, then a = (hg)^(-1)c(hg)), so R1 is always an equivalence relation. R2 is not reflexive in an arbitrary group because a = a^(-1) does not hold for elements of order > 2 (e.g., in (Z, +), 1 != -1).",
     "why_others_are_wrong": {
@@ -691,7 +691,7 @@
       "C",
       "D"
     ],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Graph Theory - Hamiltonian Cycles",
     "explanation": "In a labeled undirected complete graph K_n (n > 2), fixing a starting vertex gives (n - 1)! cyclic orderings, and dividing by 2 (since reversing a cycle yields the same undirected cycle) gives (n - 1)! / 2 distinct Hamiltonian cycles (Option D). Under an unlabeled (up to isomorphism) interpretation, all Hamiltonian cycles in K_n are isomorphic to C_n, giving 1 (Option C). The official GATE 2019 key accepted both C and D (C OR D).",
     "why_others_are_wrong": {
@@ -845,7 +845,7 @@
     "correct_answer": null,
     "accepted_min": 31,
     "accepted_max": 31,
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "Process Management - fork() System Call",
     "explanation": "The condition i % 2 == 0 is true for i = 0, 2, 4, 6, 8 (5 times). Each fork() doubles the total number of processes, producing 2^5 = 32 total processes. Excluding the original parent process, 32 - 1 = 31 child processes are created.",
     "difficulty": "Easy",
@@ -933,7 +933,7 @@
     "correct_answer": null,
     "accepted_min": 2,
     "accepted_max": 2,
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "Number Theory - Modular Arithmetic",
     "explanation": "By Fermat's Little Theorem, 3^4 = 81 ≡ 1 (mod 5). Since 51 = 4 * 12 + 3, 3^51 = (3^4)^12 * 3^3 ≡ 1^12 * 27 ≡ 2 (mod 5).",
     "difficulty": "Easy",
@@ -977,7 +977,7 @@
     "correct_answer": null,
     "accepted_min": 80,
     "accepted_max": 80,
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "Process Synchronization - Race Conditions",
     "explanation": "Without synchronization, each update is a read-modify-write sequence. Minimum value X = 50: P2 reads D = 100, then P1 and P3 complete, and finally P2 writes 100 - 50 = 50. Maximum value Y = 130: P1 reads D = 100, P2 completes, P1 writes 100 + 20 = 120, and then P3 reads 120 and writes 120 + 10 = 130. Therefore Y - X = 130 - 50 = 80.",
     "difficulty": "Medium",
@@ -1272,7 +1272,7 @@
     "correct_answer": [
       "B"
     ],
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "Virtual Memory - TLB Reach",
     "explanation": "Each page is 8 kB = 8192 bytes. Since memory is word-addressable with a 4-byte word, each page contains 8192 / 4 = 2048 = 2 x 2^10 distinct word addresses. With 128 valid TLB entries (each mapping 1 page), at most 128 * (2 x 2^10) = 256 x 2^10 distinct virtual addresses can be translated without a TLB miss.",
     "why_others_are_wrong": {
@@ -1336,7 +1336,7 @@
     "correct_answer": [
       "C"
     ],
-    "subject": "Discrete Mathematics",
+    "subject": "Engineering Mathematics",
     "topic": "First-Order Logic - Models and Interpretations",
     "explanation": "The predicate (forall z (z|x => z=x OR z=1)) characterizes prime numbers (and 1) in positive integers, so phi states that for every prime x there exists a strictly larger prime w (no largest prime). S1 fails phi because 97 is the largest prime in {1, ..., 100} with no larger prime w in S1. S2 satisfies phi because there are infinitely many positive primes. Per the official GATE 2019 key, S3 also satisfies phi (interpreting divisibility over positive divisors / vacuously when negative divisors exist for all x != -1).",
     "why_others_are_wrong": {
@@ -1464,7 +1464,7 @@
     "correct_answer": [
       "A"
     ],
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "Deadlocks - Resource Allocation and Banker's Safety Condition",
     "explanation": "Initially 0 instances are available. Only p and q need 0 additional instances, so they can finish and release Xp + Xq instances. If Xp + Xq is strictly less than the minimum need among all remaining processes k != p, q, then no remaining process can have its maximum request satisfied, guaranteeing deadlock for all processes other than p and q.",
     "why_others_are_wrong": {
@@ -1523,7 +1523,7 @@
     "correct_answer": null,
     "accepted_min": 2,
     "accepted_max": 2,
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "CPU Scheduling - Preemptive SRTF",
     "explanation": "t=0..1: P1 runs (remaining 2). t=1..2: P2 arrives (BT=1 < 2), runs and completes at t=2 (WT_P2 = 0). t=2..4: P1 resumes and completes at t=4 (WT_P1 = 4 - 0 - 3 = 1). At t=4, P3 (AT=3, rem=3) and P4 (AT=4, rem=Z) are ready. If Z >= 3, P3 runs t=4..7 (WT_P3 = 1) and P4 runs t=7..7+Z (WT_P4 = 3), giving avg WT = 5/4 = 1.25 != 1. If Z < 3, P4 runs t=4..4+Z (WT_P4 = 0) and P3 runs t=4+Z..7+Z (WT_P3 = (7+Z) - 3 - 3 = 1 + Z). Total WT = 1 + 0 + (1 + Z) + 0 = 2 + Z. Setting (2 + Z)/4 = 1 gives Z = 2.",
     "difficulty": "Medium",
@@ -1545,7 +1545,7 @@
     "correct_answer": null,
     "accepted_min": 3.7,
     "accepted_max": 4.1,
-    "subject": "Operating System",
+    "subject": "Operating Systems",
     "topic": "File Systems - Unix Inode Structure",
     "explanation": "With 4 kB = 4096 bytes and 32-bit (4-byte) addresses, pointers per block = 4096 / 4 = 1024 = 2^10. Max data blocks = 12 + 2^10 + 2^20 = 1,049,612. Max file size = 1,049,612 * 4096 bytes = 4,299,210,752 bytes ≈ 4.004 GiB (4.0 GB). Using 1 kB = 1000 bytes (1000 pointers/block) and dividing by 2^30 gives 3.73 GB. Note: The official key accepts 3.7 to 3.8 OR 4.0 to 4.1.",
     "difficulty": "Medium",

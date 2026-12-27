@@ -1,0 +1,634 @@
+# GATE 2024, paper CS-2 (session 6) - Computer Science Q11-33.
+
+=== 2024 | CS-2 | 6 | CS-2 | 11
+status: verified
+derived: C
+@@ concept | Concept: DMA cycle stealing and data rate
+In cycle stealing the DMA controller takes the bus for single cycles. If a fraction $f$ of the processor cycles is used by DMA, the number of DMA cycles per second is $f\times\text{clock rate}$. Each DMA cycle moves a fixed amount of data.
+@@ understanding | Understanding the question
+4 MHz processor; the DMA controller moves 8 bytes per cycle; 1% of the processor cycles go to DMA. Find the data rate in bits per second.
+@@ solution | Step-by-step solution
+1. Cycles per second $=4\times 10^6$; DMA cycles $=1\% = 4\times 10^4$ per second.
+2. Bits per DMA cycle $=8\times 8 = 64$.
+3. Rate $=4\times 10^4\times 64 = 2\,560\,000$ bits/s.
+@@ final | Final answer
+**Option C - 25,60,000 bits/s.**
+@@ option A | incorrect
+2,56,000 is a factor of ten too small; it would follow from 0.1% of the cycles being used by DMA.
+@@ option B | incorrect
+3,200 would result from counting 8 bits per cycle for only 400 cycles: it ignores both the 8 bytes and the 40 000 DMA cycles.
+@@ option C | correct
+$40\,000\ \text{cycles/s}\times 64\ \text{bits} = 2\,560\,000$ bits per second.
+@@ option D | incorrect
+32,000 $= 4\,000 \times 8$ uses only 0.1% of the cycles and counts 8 bits per cycle instead of 64.
+@@ mistakes | Common mistakes
+- Forgetting to convert 8 bytes to 64 bits.
+@@ takeaways | GATE takeaway
+DMA rate $=f\times\text{clock}\times\text{bits per DMA cycle}$.
+
+=== 2024 | CS-2 | 6 | CS-2 | 12
+status: verified
+derived: A
+@@ concept | Concept: translating English into propositional logic
+"$A$ when $B$" means "if $B$ then $A$" ($B \to A$). "cannot" is negation of the possibility.
+@@ understanding | Understanding the question
+$p$: a fail grade can be given. $q$: the student scores more than 50%. Statement: "Fail grade cannot be given when student scores more than 50% marks."
+@@ solution | Step-by-step solution
+1. Condition: the student scores more than 50%: $q$.
+2. Consequence: a fail grade cannot be given: $\neg p$.
+3. "Consequence when condition" = $q \to \neg p$.
+@@ final | Final answer
+**Option A - $q \to \neg p$.**
+@@ option A | correct
+If the student scores above 50%, a fail grade cannot be given: $q \to \neg p$.
+@@ option B | incorrect
+$q \to p$ would say that scoring above 50% allows a fail grade, the opposite of the statement.
+@@ option C | incorrect
+$p \to q$ would say that a possible fail grade implies a score above 50%, which reverses the roles.
+@@ option D | incorrect
+$\neg p \to q$ would say that if a fail grade is not possible then the student scored above 50%: the converse-type reversal.
+@@ mistakes | Common mistakes
+- Reversing the implication of "when".
+@@ takeaways | GATE takeaway
+"$A$ when/if $B$" is $B \to A$; "$A$ only if $B$" is $A \to B$.
+
+=== 2024 | CS-2 | 6 | CS-2 | 13
+status: verified
+derived: A
+@@ concept | Concept: order of evaluation of function arguments
+C does not define the order, but the question fixes it: arguments are evaluated from **right to left**. Side effects (the `printf` calls) therefore occur in that order, before the called function starts.
+@@ understanding | Understanding the question
+`f(g(10), h(20))`; `g` and `h` print their argument and return it; `f(x, y)` calls `g(x)` then `h(y)`.
+@@ solution | Step-by-step solution
+1. Evaluate arguments right to left: `h(20)` first: prints `20`, returns 20.
+2. Then `g(10)`: prints `10`, returns 10.
+3. Call `f(10, 20)`: `g(10)` prints `10`, then `h(20)` prints `20`.
+4. Output: `20 10 10 20` = `20101020`.
+@@ final | Final answer
+**Option A - 20101020.**
+@@ option A | correct
+Right-to-left argument evaluation gives 20, 10, then the body of `f` gives 10, 20.
+@@ option B | incorrect
+10202010 prints the arguments left to right (10, 20) and then 20 before 10 in the body, but `f` calls `g(x)` before `h(y)` and the arguments are evaluated right to left.
+@@ option C | incorrect
+20102010 evaluates the arguments right to left (20, 10) correctly but then prints 20 before 10 in the body, whereas `f` calls `g(x)` first and so prints 10 first.
+@@ option D | incorrect
+10201020 corresponds to evaluating the arguments from left to right, which contradicts the right-to-left assumption.
+@@ mistakes | Common mistakes
+- Evaluating arguments left to right out of habit.
+@@ takeaways | GATE takeaway
+Trace side effects in the stated evaluation order: arguments first, then the function body.
+
+=== 2024 | CS-2 | 6 | CS-2 | 14
+status: verified
+derived: B
+@@ concept | Concept: ordering IEEE 754 single-precision values
+Format: sign, exponent (8 bits, bias 127), fraction (23 bits). Exponent all 1s ($255$) is **reserved** for $\infty$ (fraction 0) and **NaN** (fraction $\ne 0$). The largest **finite** number has exponent $254$ and fraction all 1s.
+@@ understanding | Understanding the question
+Which of the four positive bit patterns is the largest floating-point number?
+@@ solution | Step-by-step solution
+
+| Option | Exponent | Fraction | Value |
+|---|---|---|---|
+| A | $0111\,1111 = 127$ (unbiased 0) | all 1s | $\approx 1.99999988 \times 2^0 \approx 2$ |
+| **B** | $1111\,1110 = 254$ (unbiased 127) | all 1s | $\approx 3.4028\times 10^{38}$ (the largest finite) |
+| C | $1111\,1111$ with fraction $\ne 0$ | all 1s | **NaN** (not a number, not ordered) |
+| D | $0111\,1111$ | 0 | $1.0$ |
+
+So B is the largest valid number; C is NaN and is not a number.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+Its value is about 2 (exponent 0), far smaller than $3.4\times 10^{38}$.
+@@ option B | correct
+Exponent 254 and an all-ones fraction is the largest finite single-precision number, about $3.4\times 10^{38}$.
+@@ option C | incorrect
+Exponent 255 with a non-zero fraction encodes NaN, which is not a number and is unordered, so it cannot be the largest value.
+@@ option D | incorrect
+It encodes exactly $1.0$, which is far below the value of about $3.4\times 10^{38}$ of option B.
+@@ mistakes | Common mistakes
+- Picking the pattern with all bits 1 without remembering that exponent 255 is reserved.
+@@ takeaways | GATE takeaway
+Largest finite float: exponent $0xFE$, fraction all ones ($\approx 3.4\times 10^{38}$).
+
+=== 2024 | CS-2 | 6 | CS-2 | 15
+status: verified
+derived: A
+@@ concept | Concept: linear recurrences with constant coefficients
+$T(n) = 5T(n-1) - 6T(n-2)$ has characteristic equation $r^2 - 5r + 6 = 0$ with roots $2$ and $3$. The general solution is $T(n) = c_1 2^n + c_2 3^n$; the constants come from the initial values.
+@@ understanding | Understanding the question
+$T(0) = 1$, $T(1) = 2$. Which asymptotic statement holds?
+@@ solution | Step-by-step solution
+1. $T(0) = c_1 + c_2 = 1$ and $T(1) = 2c_1 + 3c_2 = 2$.
+2. From the first, $c_1 = 1 - c_2$: $2(1 - c_2) + 3c_2 = 2 \Rightarrow 2 + c_2 = 2 \Rightarrow c_2 = 0$, so $c_1 = 1$.
+3. $T(n) = 2^n$ exactly: check $T(2) = 5\cdot 2 - 6\cdot 1 = 4$ ✓, $T(3) = 5\cdot 4 - 6\cdot 2 = 8$ ✓.
+4. Hence $T(n) = \Theta(2^n)$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The coefficient of $3^n$ vanishes, leaving $T(n) = 2^n$.
+@@ option B | incorrect
+$n2^n$ would appear only for a repeated root; here the roots are distinct and $c_2 = 0$.
+@@ option C | incorrect
+$3^n$ would dominate only if $c_2 \ne 0$; the initial conditions give $c_2 = 0$.
+@@ option D | incorrect
+$n3^n$ needs a repeated root 3, which does not occur.
+@@ mistakes | Common mistakes
+- Assuming the larger root 3 always dominates without computing its coefficient.
+@@ takeaways | GATE takeaway
+Always solve for the constants: a dominant root can have zero coefficient.
+
+=== 2024 | CS-2 | 6 | CS-2 | 16
+status: verified
+derived: B
+@@ concept | Concept: symmetry trick for definite integrals
+Replace $x$ by $a + b - x$ (here $2 - x$): $\int_a^b f(x)\,dx = \int_a^b f(a+b-x)\,dx$. Adding the two forms often collapses the integrand.
+@@ understanding | Understanding the question
+$f$ is continuous with $f(x) = 1 - f(2-x)$. Find $I = \int_0^2 f(x)\,dx$.
+@@ solution | Step-by-step solution
+1. $I = \int_0^2 f(x)\,dx$ and, by the substitution $u = 2 - x$, $I = \int_0^2 f(2 - x)\,dx$.
+2. Adding: $2I = \int_0^2 [f(x) + f(2-x)]\,dx = \int_0^2 1\,dx = 2$.
+3. So $I = 1$.
+4. Example: $f(x) = x/2$ satisfies $f(x) + f(2-x) = x/2 + (2-x)/2 = 1$ and $\int_0^2 x/2\,dx = 1$ ✓.
+@@ final | Final answer
+**Option B - 1.**
+@@ option A | incorrect
+0 would be the integral of an odd-symmetric function about the midpoint; here $f(x) + f(2-x) = 1$ gives a positive average.
+@@ option B | correct
+Adding the two forms of the integral gives $2I = \int_0^2 1\,dx = 2$, so $I = 1$.
+@@ option C | incorrect
+2 is the integral of the constant 1 over $[0,2]$, which equals $2I$, not $I$.
+@@ option D | incorrect
+$-1$ contradicts the example $f(x) = x/2$, which satisfies the condition and has integral $+1$.
+@@ mistakes | Common mistakes
+- Reporting $2I$ instead of $I$.
+@@ takeaways | GATE takeaway
+For $f(x) + f(a+b-x) = c$: $\int_a^b f = c(b-a)/2$.
+
+=== 2024 | CS-2 | 6 | CS-2 | 17
+status: verified
+derived: B
+@@ concept | Concept: powers of the adjacency matrix
+$(A^2)_{ii}$ counts closed walks of length 2 at vertex $i$, which equals $\deg(i)$ in a simple graph. $A = A^{-1}$ means $A^2 = I$.
+@@ understanding | Understanding the question
+$A$ is the adjacency matrix of a simple undirected graph and $A^{-1} = A$. What must be true of $G$?
+@@ solution | Step-by-step solution
+1. $A^2 = I$, so the diagonal entries are 1: every vertex has degree 1.
+2. A graph in which every vertex has degree 1 is a disjoint union of single edges: a **perfect matching**.
+3. Conversely, for a perfect matching $A$ is a permutation matrix of an involution, so $A^2 = I$ ✓.
+4. A cycle has degree 2, a complete graph (with at least 3 vertices) has degree $\ge 2$, so (A) and (C) fail; and such graphs do exist, so (D) fails.
+@@ final | Final answer
+**Option B - $G$ is a perfect matching.**
+@@ option A | incorrect
+In a cycle every vertex has degree 2, so $(A^2)_{ii} = 2 \ne 1$.
+@@ option B | correct
+Degree 1 at every vertex means that the graph is a collection of disjoint edges covering all vertices.
+@@ option C | incorrect
+A complete graph on $n \ge 3$ vertices has degree $n - 1 \ge 2$; only $K_2$ would work, and that is also a perfect matching.
+@@ option D | incorrect
+Such graphs exist: $K_2$ has adjacency matrix $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ whose square is $I$.
+@@ mistakes | Common mistakes
+- Forgetting that the diagonal of $A^2$ gives degrees.
+@@ takeaways | GATE takeaway
+$A^2 = I$ for a simple undirected graph $\Leftrightarrow$ the graph is a perfect matching.
+
+=== 2024 | CS-2 | 6 | CS-2 | 18
+status: verified
+derived: B
+@@ concept | Concept: classical probability with dice
+$P = \dfrac{\text{favourable outcomes}}{\text{total outcomes}}$ for equally likely outcomes.
+@@ understanding | Understanding the question
+Six dice are rolled; find the probability that all six faces $1..6$ are different.
+@@ solution | Step-by-step solution
+1. Total outcomes $=6^6 = 46\,656$.
+2. Favourable: each face appears exactly once, i.e. a permutation of $\{1,\dots,6\}$: $6! = 720$.
+3. $P = \dfrac{720}{46\,656} = \dfrac{5}{324}$ (divide both by 144).
+@@ final | Final answer
+**Option B - $5/324$.**
+@@ option A | incorrect
+$1/324$ would correspond to only 144 favourable outcomes; there are 720.
+@@ option B | correct
+The probability is $720/46656 = 5/324 \approx 0.0154$, using 720 favourable outcomes out of 46 656.
+@@ option C | incorrect
+$7/324$ corresponds to 1008 favourable outcomes, more than the $6!$ available.
+@@ option D | incorrect
+$11/324$ would need 1584 favourable outcomes; only 720 exist.
+@@ mistakes | Common mistakes
+- Using $\binom{6}{6}$ or $6$ for the favourable count (ignoring that the dice are distinguishable).
+@@ takeaways | GATE takeaway
+All faces distinct with $n$ dice and $n$ faces: $n!/n^n$.
+
+=== 2024 | CS-2 | 6 | CS-2 | 19
+status: verified
+derived: A
+@@ concept | Concept: ACID properties
+- **Atomicity:** all or nothing.
+- **Consistency:** a transaction takes the database from one valid state to another.
+- **Isolation:** concurrent transactions do not interfere.
+- **Durability:** once committed, effects survive crashes (ensured by logging and recovery).
+@@ understanding | Understanding the question
+Which property says that a committed transaction's effect persists even if the system crashes before the data reach the disk?
+@@ solution | Step-by-step solution
+1. "Persist after the commit message, even after a crash" is exactly **durability**.
+2. The DBMS achieves it with a write-ahead log flushed at commit; redo recovery rebuilds the changes after a crash.
+@@ final | Final answer
+**Option A - durability.**
+@@ option A | correct
+Durability guarantees that committed updates survive crashes.
+@@ option B | incorrect
+Atomicity concerns executing all operations of a transaction or none, not persistence after commit.
+@@ option C | incorrect
+Consistency is about preserving integrity constraints from one valid state to the next.
+@@ option D | incorrect
+Isolation is about hiding the intermediate effects of concurrent transactions from each other.
+@@ mistakes | Common mistakes
+- Mixing up atomicity (undo/redo on failure) with durability (persist after commit).
+@@ takeaways | GATE takeaway
+Committed $\Rightarrow$ durable; implemented by write-ahead logging.
+
+=== 2024 | CS-2 | 6 | CS-2 | 20
+status: verified
+derived: A
+@@ concept | Concept: weak entity sets
+A **weak entity set** has no key of its own; its entities are identified by a **partial key** together with the key of an **owner** entity through an **identifying relationship** (the relationship is many-to-one from weak to owner). A weak entity cannot exist without an owner.
+@@ understanding | Understanding the question
+Which participation constraint is mandatory in the identifying relationship?
+@@ solution | Step-by-step solution
+1. Every weak entity must be related to an owner entity (otherwise it could not be identified): the weak entity set has **total participation**.
+2. An owner entity may have no dependent entities: the owner side can be **partial**.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Each weak entity depends on exactly one owner, so total participation of the weak entity set is mandatory.
+@@ option B | incorrect
+An owner can exist without any weak entities (for example an employee with no dependants), so its participation is not required to be total.
+@@ option C | incorrect
+Only the weak side must be total; the owner's participation may be partial.
+@@ option D | incorrect
+The weak entity set cannot be partial: a weak entity without an owner would have no identity.
+@@ mistakes | Common mistakes
+- Believing that the owner must also participate totally.
+@@ takeaways | GATE takeaway
+Weak entity set: total participation in the identifying relationship (double line in ER diagrams).
+
+=== 2024 | CS-2 | 6 | CS-2 | 21
+status: verified
+derived: B
+@@ concept | Concept: outputs of compiler phases
+- Lexical analyser $\to$ **tokens**.
+- Syntax analyser $\to$ **parse tree** (or syntax tree).
+- Intermediate code generator works on a tree such as an **abstract syntax tree** and produces three-address code.
+- Code optimiser performs transformations such as **constant folding**.
+@@ understanding | Understanding the question
+Match P (Lexical Analyzer), Q (Syntax Analyzer), R (Intermediate Code Generator), S (Code Optimizer) with 1 (Abstract Syntax Tree), 2 (Token), 3 (Parse Tree), 4 (Constant Folding).
+@@ solution | Step-by-step solution
+1. P $\to$ 2: the lexical analyser produces tokens.
+2. Q $\to$ 3: the syntax analyser builds the parse tree.
+3. R $\to$ 1: the intermediate code generator works with the abstract syntax tree (the key's pairing).
+4. S $\to$ 4: constant folding is an optimisation.
+5. Matching: P-2, Q-3, R-1, S-4.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+It matches the lexical analyser with constant folding (P-4), the syntax analyser with the abstract syntax tree (Q-1) and the optimiser with tokens (S-2): several wrong pairs.
+@@ option B | correct
+P-2, Q-3, R-1, S-4 pairs each phase with its characteristic product or technique.
+@@ option C | incorrect
+It matches the syntax analyser with the abstract syntax tree and the intermediate code generator with the parse tree, but the key pairs Q with the parse tree.
+@@ option D | incorrect
+It pairs the lexical analyser with constant folding (P-4), gives tokens to the intermediate code generator (R-2) and the abstract syntax tree to the optimiser (S-1): wrong pairs.
+@@ mistakes | Common mistakes
+- Swapping parse tree and abstract syntax tree.
+@@ takeaways | GATE takeaway
+Lexer: tokens. Parser: parse tree. IR generator: AST $\to$ three-address code. Optimiser: constant folding etc.
+
+=== 2024 | CS-2 | 6 | CS-2 | 22
+status: verified
+derived: A
+@@ concept | Concept: regular expression of a parity DFA
+A two-state DFA that toggles on each 1 and stays on 0 tracks the **parity of the number of 1's**.
+@@ understanding | Understanding the question
+DFA: start state (non-accepting) loops on 0 and goes to the accepting state on 1; the accepting state loops on 0 and returns to the start state on 1. Which regular expression is equivalent?
+@@ solution | Step-by-step solution
+1. The accepting state is reached after an odd number of 1's: $L = \{w \mid w \text{ has an odd number of 1's}\}$.
+2. Write it as: some 0's, a first 1, then any sequence of blocks that either add a 0 or add two more 1's with 0's between: $0^*\,1\,(0 + 10^*1)^*$.
+3. Test the other expressions:
+   - (B) $0^*(10^*11)^*0^*$: the string $1$ (one 1, accepted by the DFA) cannot be generated.
+   - (C) $0^*1(010^*1)^*0^*$: $111$ (three 1's) cannot be generated (after the first 1 every further block starts with 0).
+   - (D) $0(1 + 0^*10^*1)^*0^*$: it must start with 0, so the string $1$ is not generated.
+@@ final | Final answer
+**Option A - $0^*1(0 + 10^*1)^*$.**
+@@ option A | correct
+It generates exactly the strings with an odd number of 1's.
+@@ option B | incorrect
+The string $1$ has an odd number of 1's and is accepted by the DFA, but $0^*(10^*11)^*0^*$ cannot produce it (a block needs three 1's).
+@@ option C | incorrect
+The string $111$ is accepted by the DFA (three 1's) but is not generated by this expression.
+@@ option D | incorrect
+It requires the string to start with 0, but the DFA accepts $1$ which begins with 1.
+@@ mistakes | Common mistakes
+- Forgetting the optional leading 0's in the regular expression.
+@@ takeaways | GATE takeaway
+Odd number of 1's: $0^*1(0 + 10^*1)^*$.
+
+=== 2024 | CS-2 | 6 | CS-2 | 23
+status: verified
+derived: B
+@@ concept | Concept: addresses in a routed path
+A packet carries two kinds of addresses: the **IP addresses** (end-to-end, unchanged along the path) and the **MAC addresses** (hop-by-hop, rewritten at each router). A switch forwards frames but does not change addresses.
+@@ understanding | Understanding the question
+$X$ sends a packet to $Y$ through router $R$; $S$ is the first Ethernet switch between $X$ and $R$. What are the destination IP and MAC addresses when the packet leaves $X$?
+@@ solution | Step-by-step solution
+1. **Destination IP** $=$ IP of $Y$ (end to end).
+2. **Destination MAC** $=$ MAC of $R$'s interface (the next hop at layer 2), found by ARP for the default gateway. It is not $S$'s MAC (a switch is transparent) and not $Y$'s MAC (not on the same LAN).
+3. So only (B) is true.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The destination IP is that of $Y$; the router's address appears only in the MAC header as the next hop.
+@@ option B | correct
+The IP destination stays $Y$'s address for the whole journey.
+@@ option C | incorrect
+A switch has no role in addressing; frames are addressed to the next-hop router, not to the switch.
+@@ option D | incorrect
+$Y$ is not on $X$'s LAN, so the frame leaving $X$ carries the router's MAC address as destination.
+@@ mistakes | Common mistakes
+- Putting the router's IP in the IP destination field.
+@@ takeaways | GATE takeaway
+IP addresses are end-to-end; MAC addresses change at every hop.
+
+=== 2024 | CS-2 | 6 | CS-2 | 24
+status: verified
+derived: B,C,D
+@@ concept | Concept: what the MMU does
+The memory management unit is **hardware**: it translates virtual addresses to physical addresses using the page table (with the TLB) and checks access rights; it raises **traps** (page fault, protection fault). The **operating system** decides allocation and page replacement.
+@@ understanding | Understanding the question
+Which tasks are the MMU's responsibility in a paging system?
+@@ solution | Step-by-step solution
+1. **(A)** Allocating memory for a new process is an OS decision (software). ✘
+2. **(B)** Address translation via the page table. ✔
+3. **(C)** Trap when the page is not present (invalid entry). ✔
+4. **(D)** Trap when a write hits a read-only page (protection violation). ✔
+@@ final | Final answer
+**Options B, C and D.**
+@@ option A | incorrect
+Choosing frames for a new process is done by the operating system's memory allocator, not by the MMU hardware.
+@@ option B | correct
+Translating each virtual address using the page table (and the TLB) is the main job of the MMU.
+@@ option C | correct
+When no valid mapping exists the MMU raises a page-fault trap so that the OS can handle it.
+@@ option D | correct
+The MMU checks the permission bits in the page table entry and traps on a write to a read-only page.
+@@ mistakes | Common mistakes
+- Assigning policy decisions (allocation, replacement) to the hardware MMU.
+@@ takeaways | GATE takeaway
+MMU: translate, check, trap. OS: allocate, replace, handle faults.
+
+=== 2024 | CS-2 | 6 | CS-2 | 25
+status: verified
+derived: A,B
+@@ concept | Concept: events that always make the running process stop running
+A process leaves the CPU **always** when it blocks (it must wait for something) or terminates; a timer or other interrupt only **may** cause preemption, depending on the scheduler.
+@@ understanding | Understanding the question
+Which events will always trigger a context switch that moves $P$ out of the running state?
+@@ solution | Step-by-step solution
+1. **(A)** A blocking disk-read system call: $P$ must wait for the I/O, so it moves to the waiting state and another process is scheduled. ✔
+2. **(B)** A page fault on a page in swap space: the page must be read from disk; $P$ blocks until the I/O finishes. ✔
+3. **(C)** A disk interrupt for another process: the interrupt handler runs and wakes the other process, but $P$ may simply continue afterwards. ✘
+4. **(D)** A timer interrupt: the scheduler may decide that $P$ keeps the CPU (time slice not over, or $P$ has highest priority). ✘
+@@ final | Final answer
+**Options A and B.**
+@@ option A | correct
+The process must wait for the disk, so it is blocked and the CPU is given to another process.
+@@ option B | correct
+A fault on a swapped-out page needs a disk read; $P$ cannot continue until it completes, so it blocks.
+@@ option C | incorrect
+The interrupt serves another process; after the handler returns $P$ can continue running unless the scheduler preempts it.
+@@ option D | incorrect
+A timer tick does not guarantee preemption: the scheduler may let $P$ continue if its quantum has not expired or it has priority.
+@@ mistakes | Common mistakes
+- Assuming that every interrupt forces a context switch.
+@@ takeaways | GATE takeaway
+Blocking requests always cause a switch; interrupts only cause a switch if the scheduler decides so.
+
+=== 2024 | CS-2 | 6 | CS-2 | 26
+status: verified
+derived: A,B
+@@ concept | Concept: file organisations and full scans
+A **scan** reads every record. It is cheapest when the data pages are densely packed and read sequentially: heap files and sorted files. Index structures add access paths for selective lookups, not for full scans.
+@@ understanding | Understanding the question
+Which organisations are efficient for a scan operation?
+@@ solution | Step-by-step solution
+1. **Heap file:** records packed in pages; sequential scan of all pages. ✔
+2. **Sorted file:** also packed in pages; a scan reads them in order. ✔
+3. **Hash index:** efficient for equality lookups; a scan of the whole table through the hash structure is not efficient (buckets, overflow chains). ✘
+4. **Unclustered B+ tree index:** the leaves can be scanned in key order, but each entry points to a record on a random page: roughly one I/O per record. ✘
+@@ final | Final answer
+**Options A and B.**
+@@ option A | correct
+A heap file stores records densely in consecutive pages, so a full scan is a cheap sequential read.
+@@ option B | correct
+A sorted file is also densely packed, so scanning it page by page is efficient.
+@@ option C | incorrect
+A hash index is built for point lookups; scanning through hash buckets and overflow chains is not efficient for scans.
+@@ option D | incorrect
+With an unclustered index the data records are scattered, so a scan costs about one random page access per record.
+@@ mistakes | Common mistakes
+- Assuming that any index speeds up a scan.
+@@ takeaways | GATE takeaway
+Scans: heap or sorted files. Lookups: hash (equality) or B+ tree (ranges).
+
+=== 2024 | CS-2 | 6 | CS-2 | 27
+status: verified
+derived: A,C,D
+@@ concept | Concept: two-phase locking (2PL)
+A transaction first **acquires** locks (growing phase) and then **releases** them (shrinking phase); after the first unlock it may not acquire any further lock. 2PL guarantees **conflict serializability** but not freedom from **deadlock**.
+@@ understanding | Understanding the question
+Which statements about the two-phase locking (2PL) protocol are true?
+@@ solution | Step-by-step solution
+1. **(A)** 2PL schedules are conflict serializable, hence serializable. True.
+2. **(B)** "Lock just before each operation and release just after it" violates the two-phase rule (it releases before acquiring other locks). False.
+3. **(C)** After the first release no new lock may be obtained: this is the definition. True.
+4. **(D)** Deadlocks are possible: $T_1$ locks $A$ then wants $B$, while $T_2$ locks $B$ then wants $A$. True.
+@@ final | Final answer
+**Options A, C and D.**
+@@ option A | correct
+Locks held until the lock point order conflicting transactions consistently, so all 2PL schedules are conflict serializable.
+@@ option B | incorrect
+Releasing a lock immediately after each operation allows later acquisitions, which 2PL forbids once any lock is released.
+@@ option C | correct
+This is the rule that defines the shrinking phase.
+@@ option D | correct
+Two transactions can each wait for a lock held by the other, so deadlock is possible under 2PL.
+@@ mistakes | Common mistakes
+- Believing that 2PL prevents deadlocks (only conservative 2PL does).
+@@ takeaways | GATE takeaway
+2PL: serializable yes, deadlock-free no.
+
+=== 2024 | CS-2 | 6 | CS-2 | 28
+status: verified
+derived: B,C
+@@ concept | Concept: where IPv4 fragments and reassembles
+IPv4 routers may **fragment** a datagram when the outgoing link's MTU is smaller (if DF is not set). **Reassembly** is done only at the **destination host**, because fragments may take different routes.
+@@ understanding | Understanding the question
+Which statements about IPv4 fragmentation are true?
+@@ solution | Step-by-step solution
+1. **(A)** Fragmentation only at the source: false (routers fragment too). ✘
+2. **(B)** Any router can fragment when the datagram exceeds the next link's MTU. ✔
+3. **(C)** Reassembly only at the destination. ✔
+4. **(D)** Reassembly at all intermediate routers: false. ✘
+@@ final | Final answer
+**Options B and C.**
+@@ option A | incorrect
+Routers also fragment datagrams that are too big for the outgoing link, so fragmentation is not confined to the source.
+@@ option B | correct
+An IPv4 router splits a datagram that exceeds the next link's MTU (when the DF flag allows).
+@@ option C | correct
+Only the destination host reassembles the fragments, since all of them must arrive there.
+@@ option D | incorrect
+Intermediate routers forward fragments independently; fragments may follow different paths, so routers do not reassemble.
+@@ mistakes | Common mistakes
+- Thinking that routers reassemble to reduce overhead.
+@@ takeaways | GATE takeaway
+IPv4: fragment anywhere, reassemble only at the destination.
+
+=== 2024 | CS-2 | 6 | CS-2 | 29
+status: verified
+derived: B,D
+@@ concept | Concept: S-attributed and L-attributed definitions
+- An **attribute grammar** is an SDD whose semantic rules have no side effects.
+- **S-attributed:** only synthesized attributes; evaluable bottom-up during LR parsing.
+- **L-attributed:** inherited attributes depend only on the parent and on siblings to the left. They can **always** be evaluated in a single **depth-first, left-to-right** traversal.
+- L-attributed definitions on an **LL(1)** grammar can be done during top-down parsing; on an **LR(1)** grammar this is not guaranteed in general (embedding the actions with marker non-terminals may destroy the LR property).
+@@ understanding | Understanding the question
+Which of the following statements about attribute grammars are **false**?
+@@ solution | Step-by-step solution
+1. **(A)** True: this is the textbook definition of an attribute grammar. So (A) is not false.
+2. **(B)** "Attributes of an L-attributed definition cannot always be evaluated in depth-first order": **false**, because they can always be evaluated in depth-first left-to-right order.
+3. **(C)** True: synthesized attributes are computed at the reductions of a bottom-up parser. Not false.
+4. **(D)** "All L-attributed definitions based on an LR(1) grammar can be evaluated bottom-up": **false** as a general claim; the marker non-terminals needed for inherited attributes can introduce conflicts, so the guarantee holds for LL(1)-based definitions, not for all LR(1)-based ones.
+@@ final | Final answer
+**Options B and D** (the false statements).
+@@ option A | incorrect
+This is a true statement (an attribute grammar is an SDD without side effects), so it is not among the false ones.
+@@ option B | correct
+This statement is false: by definition L-attributed attributes can always be computed in one depth-first left-to-right pass.
+@@ option C | incorrect
+This statement is true: a bottom-up parser can compute synthesized attributes at each reduction using the attribute values stored on its stack.
+@@ option D | correct
+This statement is false as a general claim: translating L-attributed definitions into bottom-up evaluation may need marker non-terminals that can break the LR(1) property.
+@@ mistakes | Common mistakes
+- Reading the question as "which are true".
+@@ takeaways | GATE takeaway
+L-attributed $\Rightarrow$ one DFS pass; LL(1) grammar $\Rightarrow$ top-down evaluation possible; LR(1) does not always give bottom-up evaluation.
+
+=== 2024 | CS-2 | 6 | CS-2 | 30
+status: verified
+derived: B,C
+@@ concept | Concept: Boolean identities
+Identity: $x\cdot 1 = x$, $x + 0 = x$. Dominance (null): $x + 1 = 1$, $x\cdot 0 = 0$. Idempotent: $x + x = x$, $x\cdot x = x$. Complement: $x + x' = 1$, $x\cdot x' = 0$.
+@@ understanding | Understanding the question
+Which of the four statements are **false**?
+@@ solution | Step-by-step solution
+1. **(A)** $x\cdot 1 = x$: true (identity).
+2. **(B)** $x + 1 = x$: false; by dominance $x + 1 = 1$.
+3. **(C)** $x\cdot x = 0$: false; by idempotency $x\cdot x = x$ (it is $x\cdot x' = 0$).
+4. **(D)** $x + x' = 1$: true (complement law).
+@@ final | Final answer
+**Options B and C.**
+@@ option A | incorrect
+$x\cdot 1 = x$ is the identity law, so it is true and not among the false statements.
+@@ option B | correct
+$x + 1 = 1$ for both $x = 0$ and $x = 1$; so the statement $x + 1 = x$ is false when $x = 0$.
+@@ option C | correct
+$x\cdot x = x$; the claim $x\cdot x = 0$ fails for $x = 1$.
+@@ option D | incorrect
+$x + x' = 1$ is the complement law and is always true.
+@@ mistakes | Common mistakes
+- Confusing $x\cdot x$ with $x\cdot x'$.
+@@ takeaways | GATE takeaway
+Check each identity with $x = 0$ and $x = 1$.
+
+=== 2024 | CS-2 | 6 | CS-2 | 31
+status: verified
+derived: A
+@@ concept | Concept: data dependencies between instructions
+For two instructions $I_i$ before $I_j$:
+- **RAW** (read after write): $I_j$ reads a register that $I_i$ writes.
+- **WAR** (write after read): $I_j$ writes a register that $I_i$ reads.
+- **WAW** (write after write): both write the same register.
+@@ understanding | Understanding the question
+I1: `DIV R3, R1, R2` (writes R3, reads R1, R2). I2: `SUB R5, R3, R4` (writes R5, reads R3, R4). I3: `ADD R3, R5, R6` (writes R3, reads R5, R6). I4: `MUL R7, R3, R8` (writes R7, reads R3, R8).
+@@ solution | Step-by-step solution
+1. **(A)** I1 writes R3, I2 reads R3: **RAW** on R3. True.
+2. **(B)** "WAR on R3 between I1 and I3": I1 only writes R3 (it does not read it); I3 also writes R3: that is a **WAW** relation, not WAR. False.
+3. **(C)** "RAW on R3 between I2 and I3": I2 reads R3 and I3 writes R3 (WAR); the RAW between I2 and I3 is on R5 (I2 writes R5, I3 reads it). False.
+4. **(D)** "WAW on R3 between I3 and I4": I4 only reads R3 (RAW), it writes R7. False.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+I1 produces R3 and I2 consumes it: a true RAW dependency.
+@@ option B | incorrect
+I1 does not read R3, so there is no WAR; the I1/I3 relation on R3 is write-after-write (WAW).
+@@ option C | incorrect
+I3 writes R3 after I2 reads it (that is WAR); the RAW between I2 and I3 concerns R5, not R3.
+@@ option D | incorrect
+I4 reads R3 (a RAW on I3's result) and writes only R7, so there is no WAW with I3.
+@@ mistakes | Common mistakes
+- Mixing up the order of the reads and writes in the definitions.
+@@ takeaways | GATE takeaway
+For each pair list reads and writes of every register; classify by (first access, second access).
+
+=== 2024 | CS-2 | 6 | CS-2 | 32
+status: verified
+derived: C,D
+@@ concept | Concept: what a router changes in the IPv4 header
+Each router **decrements the TTL** and therefore must **recompute the header checksum**. Addresses and the protocol field are left unchanged (except by NAT or tunnelling devices).
+@@ understanding | Understanding the question
+Which fields are always modified by any router before forwarding?
+@@ solution | Step-by-step solution
+1. Source IP address: unchanged by an ordinary router. ✘
+2. Protocol: unchanged. ✘
+3. TTL: decremented by every router. ✔
+4. Header checksum: changes because the TTL changed. ✔
+@@ final | Final answer
+**Options C and D.**
+@@ option A | incorrect
+A plain router forwards the source address unchanged (only NAT devices rewrite it).
+@@ option B | incorrect
+The protocol field (TCP, UDP, ...) is not touched by forwarding.
+@@ option C | correct
+Every router subtracts one from the TTL to prevent endless looping.
+@@ option D | correct
+The checksum covers the header, which changed (TTL), so it is recomputed at every hop.
+@@ mistakes | Common mistakes
+- Forgetting that the checksum must be updated when the TTL changes.
+@@ takeaways | GATE takeaway
+Per-hop changes in IPv4: TTL and header checksum (and fragmentation fields if fragmenting).
+
+=== 2024 | CS-2 | 6 | CS-2 | 33
+status: verified
+derived: A,B,D
+@@ concept | Concept: pointer arithmetic on C strings
+`while (*b) b++;` advances `b` to the terminating NUL; `b - a` is then the number of characters (pointer difference counts elements). The function only **reads** the string, so it works on string literals, character arrays and pointers to literals.
+@@ understanding | Understanding the question
+`int fX(char *a) { char *b = a; while (*b) b++; return b - a; }`. Which statements are true?
+@@ solution | Step-by-step solution
+1. **(A)** `fX("abcd")`: the literal is a NUL-terminated array; returns 4. True.
+2. **(B)** `char c[] = "abcd"; fX(c)`: returns 4. True.
+3. **(C)** The function compiles: `b - a` is a valid `ptrdiff_t`, converted to `int`. So "will not compile" is false.
+4. **(D)** `char *c = "abcd"; fX(c)`: returns 4 (read-only access to the literal is fine). True.
+@@ final | Final answer
+**Options A, B and D.**
+@@ option A | correct
+Reading a string literal is allowed, and the loop stops at its terminating NUL, returning 4.
+@@ option B | correct
+A character array initialised from "abcd" contains the NUL terminator, so the call returns 4.
+@@ option C | incorrect
+The code is valid C: pointer subtraction of two `char *` pointers into the same array is allowed.
+@@ option D | correct
+A pointer to a string literal can be read, so the function returns 4 (it would only be a problem to write through it).
+@@ mistakes | Common mistakes
+- Thinking that using a string literal is illegal; only modifying it is undefined behaviour.
+@@ takeaways | GATE takeaway
+`while (*b) b++; return b - a;` is `strlen`.

@@ -1,0 +1,254 @@
+# GATE 2021, paper CS-1 (session 5) - Computer Science Q11-20.
+
+=== 2021 | CS-1 | 5 | CS-1 | 11
+status: verified
+derived: A,C
+@@ concept | Concept: paging, fragmentation and page-table overhead
+**Paging** divides logical memory into fixed-size pages and physical memory into frames of the same size; any page can go into any free frame.
+- No external fragmentation (all frames are interchangeable).
+- Internal fragmentation: on average half of the last page of a process is wasted, so it depends on the page size.
+- Overhead: every process needs a **page table**, and each reference needs a table lookup (hence TLBs).
+@@ understanding | Understanding the question
+Select all correct statements about paging.
+@@ solution | Step-by-step solution
+1. **(A)** Frames are all the same size and non-contiguous allocation is allowed, so no free space is lost to unusable holes between allocations. External fragmentation disappears. True.
+2. **(B)** A process of $s$ bytes needs $\lceil s/p\rceil$ pages, wasting up to $p-1$ bytes in the last page. A larger page size gives more waste, so page size **does** affect internal fragmentation. False.
+3. **(C)** Page tables occupy memory (e.g. $2^{20}$ entries $\times$ 4 bytes $=4$ MB for a 32-bit space with 4 KB pages) and each access pays for translation. Paging has memory overhead. True.
+4. **(D)** Multi-level paging is used to keep the page table small; it does not allow pages of different sizes (all pages in a scheme are the same size). False.
+@@ final | Final answer
+**Options A and C.**
+@@ option A | correct
+Because all frames are the same size and need not be contiguous, no memory is lost between allocations, so external fragmentation is eliminated.
+@@ option B | incorrect
+The unused tail of the last page is internal fragmentation, and it grows with the page size, so the page size does matter.
+@@ option C | correct
+Page tables take memory and translation needs extra lookups, so paging does have a memory (and time) overhead.
+@@ option D | incorrect
+Multi-level paging only splits the page table into levels to save space; every page still has the same size. Supporting different page sizes needs a different mechanism (such as segmentation or multiple page-size support).
+@@ mistakes | Common mistakes
+- Saying paging has *no* fragmentation at all: it removes external but keeps internal fragmentation.
+@@ takeaways | GATE takeaway
+Paging: no external fragmentation, some internal fragmentation (about half a page per process), extra memory for page tables.
+
+=== 2021 | CS-1 | 5 | CS-1 | 12
+status: verified
+derived: D
+@@ concept | Concept: decision problems for automata
+| Problem | DFA | PDA |
+|---|---|---|
+| Emptiness $L(M) = \varnothing$ | decidable (reachability) | decidable (CFG emptiness) |
+| Universality $L(M) = \Sigma^*$ | decidable (complement, then emptiness) | **undecidable** |
+A language is **recursive** if some algorithm (always halting) decides membership. Here the "language" is the set of encodings $\langle M\rangle$ having the property.
+@@ understanding | Understanding the question
+Which of the four sets of encodings is **not recursive** (not decidable)?
+@@ solution | Step-by-step solution
+1. **(A)** DFA with $L = \varnothing$: check whether an accepting state is reachable from the start state. Decidable.
+2. **(B)** DFA with $L = \Sigma^*$: complement the DFA (swap accepting states) and test emptiness. Decidable.
+3. **(C)** PDA with $L = \varnothing$: convert the PDA to a CFG and test whether the start symbol is productive. Decidable.
+4. **(D)** PDA with $L = \Sigma^*$: universality of context-free languages is **undecidable**. Intuition: CFLs are not closed under complement, so we cannot simply complement and test emptiness; the standard proof reduces from the halting problem using the language of *invalid* computation histories of a Turing machine, which is context-free, and the machine halts on an input iff that language is not all of $\Sigma^*$.
+5. Hence only (D) is not recursive.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+Emptiness of a DFA is decided by a graph search for a reachable accepting state, so the language is recursive.
+@@ option B | incorrect
+Universality of a DFA reduces to emptiness of its complement DFA (just flip the accepting states), so it is decidable.
+@@ option C | incorrect
+Emptiness of a PDA reduces to checking whether the start variable of the equivalent grammar generates any string, which is decidable by the usual marking algorithm.
+@@ option D | correct
+Universality of PDAs (equivalently of CFGs) is undecidable, so this set of encodings is not recursive.
+@@ mistakes | Common mistakes
+- Assuming that every property that is decidable for DFAs stays decidable for PDAs.
+@@ takeaways | GATE takeaway
+For CFGs/PDAs: emptiness, finiteness and membership are decidable; universality, equivalence and ambiguity are undecidable.
+
+=== 2021 | CS-1 | 5 | CS-1 | 13
+status: verified
+derived: A
+@@ concept | Concept: idempotent redo and undo in log-based recovery
+After a crash the recovery manager scans the log, builds a **redo list** (committed transactions) and an **undo list** (uncommitted ones), and then redoes and undoes operations. Both redo and undo are **idempotent**: applying them once or many times leaves the database in the same state. This is what makes recovery restartable.
+@@ understanding | Understanding the question
+The system crashes **again while recovering**. No checkpoints are taken during the transactions or during recovery. Which statements hold?
+@@ solution | Step-by-step solution
+1. The log on disk is unchanged by the crash (log records are already persistent), so after the second crash it is the same log.
+2. Recovery restarts from the beginning of the log (no checkpoint), and builds the same lists: the same transactions committed, the same transactions incomplete. **(A) true.**
+3. Re-applying operations that were already redone or undone does no harm because of idempotence, so the database can still be recovered: **(B) false**, **(D) false**.
+4. Since no progress is remembered (no checkpoint during recovery), the restart processes those transactions **again**; it does not skip them: **(C) false**.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The log is the same, there is no checkpoint, so the same undo and redo lists are produced on restart.
+@@ option B | incorrect
+Recovery is designed to survive repeated crashes: restarting recovery is always possible, so "cannot recover any further" is false.
+@@ option C | incorrect
+Without a checkpoint during recovery the system has no record of what it already did, so it processes those transactions again (harmlessly, thanks to idempotence).
+@@ option D | incorrect
+Redo and undo are idempotent, so repeating them leaves the database consistent; there is no inconsistency.
+@@ mistakes | Common mistakes
+- Thinking a crash in the middle of recovery corrupts the database. The write-ahead log guarantees that it can always be restarted.
+@@ takeaways | GATE takeaway
+Recovery must be idempotent and restartable: crash during recovery $\Rightarrow$ just run recovery again.
+
+=== 2021 | CS-1 | 5 | CS-1 | 14
+status: verified
+derived: A,C
+@@ concept | Concept: library functions versus system calls
+A **system call** is a request to the kernel (process creation, I/O, sleeping, terminating). Many C library functions are pure user-space code and never enter the kernel; others always do, because the work can only be done by the kernel.
+@@ understanding | Understanding the question
+Which of `exit`, `malloc`, `sleep`, `strlen` **always** invoke a system call in a single-threaded Linux process?
+@@ solution | Step-by-step solution
+1. **`exit`**: after running the registered `atexit` handlers and flushing stdio, it must terminate the process, which only the kernel can do (`exit_group` system call). Always.
+2. **`malloc`**: the allocator manages a pool in user space and satisfies most requests from free lists already obtained; it calls `brk`/`mmap` only when the pool must grow. So it does **not** always invoke a system call.
+3. **`sleep`**: it must block the process for a time, which needs the kernel (`nanosleep`, or `alarm` plus `pause`). Always.
+4. **`strlen`**: pure memory scan in user space; never a system call.
+@@ final | Final answer
+**Options A and C.**
+@@ option A | correct
+`exit` ends with the `exit_group` (`_exit`) system call; a process cannot terminate itself without the kernel.
+@@ option B | incorrect
+`malloc` usually reuses memory it already owns and only occasionally calls `brk` or `mmap`, so a call to `malloc` does not always trap into the kernel.
+@@ option C | correct
+`sleep` has to suspend the process for some time, which needs a kernel service such as `nanosleep`.
+@@ option D | incorrect
+`strlen` only reads bytes from user memory until it finds the terminating NUL; no kernel service is involved.
+@@ mistakes | Common mistakes
+- Assuming that anything that touches memory management (like `malloc`) is a system call.
+@@ takeaways | GATE takeaway
+Always a system call: `exit`, `sleep`, `read`, `write`, `fork`. Usually not: `malloc`, `strlen`, `printf` (until the buffer is flushed).
+
+=== 2021 | CS-1 | 5 | CS-1 | 15
+status: verified
+derived: A,C
+@@ concept | Concept: linear-list directories
+A linear (unsorted) list directory stores entries one after another. Finding an entry by name needs a scan that **stops at the first match**; showing that a name does **not** exist needs the **whole** list to be scanned.
+@@ understanding | Understanding the question
+Which operations on directory `foo` **necessarily** need a full scan?
+@@ solution | Step-by-step solution
+1. **Create a new file:** the name must be unique in the directory, so the system must check every entry to be sure the name is not already used. Full scan. ✔
+2. **Delete an existing file:** the file exists, so the search can stop as soon as the entry is found (possibly at the first position). Not necessarily full. ✘
+3. **Rename an existing file:** besides finding the old entry, the system must make sure the **new name is not already used**; that is a search for a non-existent name, requiring a full scan. ✔
+4. **Open an existing file:** the entry exists, so the search can stop at the first match. Not necessarily full. ✘
+@@ final | Final answer
+**Options A and C.**
+@@ option A | correct
+Creation must verify that no entry already has the new name, which requires examining all entries.
+@@ option B | incorrect
+The file to delete is known to exist; the scan stops when it is found, which can be at the very first entry.
+@@ option C | correct
+Renaming needs a full scan to rule out a clash with an existing entry carrying the new name.
+@@ option D | incorrect
+Opening an existing file stops at the first matching entry; no full scan is guaranteed.
+@@ mistakes | Common mistakes
+- Treating "search for an existing file" and "check that a name is absent" as the same cost.
+@@ takeaways | GATE takeaway
+Unsuccessful search = full scan. Operations that must prove a name is absent (create, rename) always scan everything.
+
+=== 2021 | CS-1 | 5 | CS-1 | 16
+status: verified
+derived: 11
+@@ concept | Concept: Euler's formula for planar graphs
+For a connected planar graph with $V$ vertices, $E$ edges and $F$ faces (including the outer face),
+$$V - E + F = 2.$$
+@@ understanding | Understanding the question
+A connected planar graph has 8 vertices and 5 faces. Find the number of edges.
+@@ solution | Step-by-step solution
+1. Substitute: $8 - E + 5 = 2$.
+2. $13 - E = 2$, so $E = 11$.
+3. Sanity check: a connected graph on 8 vertices has at least 7 edges and a simple planar graph has at most $3\cdot 8 - 6 = 18$; $11$ lies in between.
+@@ final | Final answer
+**11**
+@@ mistakes | Common mistakes
+- Forgetting to count the outer (unbounded) face when the question gives the number of faces.
+@@ takeaways | GATE takeaway
+Connected planar graph: $V - E + F = 2$. For several components $c$, it becomes $V - E + F = 1 + c$.
+
+=== 2021 | CS-1 | 5 | CS-1 | 17
+status: verified
+derived: 3
+@@ concept | Concept: counting minimum spanning trees
+When edge weights repeat, the MST need not be unique. A clean way to count them: take **all** edges of the smallest weight that do not form a cycle (Kruskal), see which components remain, and count the ways to connect those components with the next weight.
+@@ understanding | Understanding the question
+A $3\times 3$ grid graph has edges of weight $0.1$ and $0.9$ (layout from the figure description): top row $0.1, 0.1$; upper vertical edges $0.9, 0.9, 0.9$; middle row $0.1, 0.9$; lower vertical edges $0.1, 0.1, 0.1$; bottom row $0.9, 0.1$. Find the number of minimum-weight spanning trees.
+@@ solution | Step-by-step solution
+Name the vertices
+$$\begin{matrix} a & b & c\\ d & e & f\\ g & h & i\end{matrix}$$
+1. **Weight $0.1$ edges:** $ab, bc, de, dg, eh, fi, hi$. Check for cycles: $\{a,b,c\}$ is a path; $d, e, g, h, i, f$ are joined through $de, dg, eh, hi, fi$ as a path-like tree (no cycle). So all seven edges can be taken, producing **two** components: $\{a,b,c\}$ and $\{d,e,f,g,h,i\}$.
+2. A spanning tree needs $8$ edges, so one more edge (weight $0.9$) must connect the two components.
+3. The edges between the two components are the upper vertical edges $ad$, $be$, $cf$ (all $0.9$). The other $0.9$ edges ($ef$, $gh$) lie inside the lower component and would make a cycle.
+4. Any one of the three vertical edges works: **3** minimum spanning trees, each of weight $7\times 0.1 + 0.9 = 1.6$.
+5. (A brute-force check over all $\binom{12}{8}$ edge subsets gives exactly 3 trees of minimum weight $1.6$.)
+
+| Choice of connecting edge | MST weight |
+|---|---|
+| $ad$ | 1.6 |
+| $be$ | 1.6 |
+| $cf$ | 1.6 |
+
+```svg
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 250' width='560' height='250'><rect width='560' height='250' fill='#ffffff'/><line x1='50' y1='40' x2='160' y2='40' stroke='#1d4ed8' stroke-width='4' /><rect x='89.0' y='31.0' width='32' height='16' fill='#ffffff'/><text x='105.0' y='44.0' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>0.1</text><line x1='160' y1='40' x2='270' y2='40' stroke='#1d4ed8' stroke-width='4' /><rect x='199.0' y='31.0' width='32' height='16' fill='#ffffff'/><text x='215.0' y='44.0' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>0.1</text><line x1='50' y1='40' x2='50' y2='120' stroke='#ea580c' stroke-width='2.2' stroke-dasharray='6 4'/><rect x='34.0' y='71.0' width='32' height='16' fill='#ffffff'/><text x='50.0' y='84.0' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>0.9</text><line x1='160' y1='40' x2='160' y2='120' stroke='#ea580c' stroke-width='2.2' stroke-dasharray='6 4'/><rect x='144.0' y='71.0' width='32' height='16' fill='#ffffff'/><text x='160.0' y='84.0' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>0.9</text><line x1='270' y1='40' x2='270' y2='120' stroke='#ea580c' stroke-width='2.2' stroke-dasharray='6 4'/><rect x='254.0' y='71.0' width='32' height='16' fill='#ffffff'/><text x='270.0' y='84.0' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>0.9</text><line x1='50' y1='120' x2='160' y2='120' stroke='#1d4ed8' stroke-width='4' /><rect x='89.0' y='111.0' width='32' height='16' fill='#ffffff'/><text x='105.0' y='124.0' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>0.1</text><line x1='160' y1='120' x2='270' y2='120' stroke='#9ca3af' stroke-width='2.2' /><rect x='199.0' y='111.0' width='32' height='16' fill='#ffffff'/><text x='215.0' y='124.0' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>0.9</text><line x1='50' y1='120' x2='50' y2='200' stroke='#1d4ed8' stroke-width='4' /><rect x='34.0' y='151.0' width='32' height='16' fill='#ffffff'/><text x='50.0' y='164.0' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>0.1</text><line x1='160' y1='120' x2='160' y2='200' stroke='#1d4ed8' stroke-width='4' /><rect x='144.0' y='151.0' width='32' height='16' fill='#ffffff'/><text x='160.0' y='164.0' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>0.1</text><line x1='270' y1='120' x2='270' y2='200' stroke='#1d4ed8' stroke-width='4' /><rect x='254.0' y='151.0' width='32' height='16' fill='#ffffff'/><text x='270.0' y='164.0' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>0.1</text><line x1='50' y1='200' x2='160' y2='200' stroke='#9ca3af' stroke-width='2.2' /><rect x='89.0' y='191.0' width='32' height='16' fill='#ffffff'/><text x='105.0' y='204.0' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>0.9</text><line x1='160' y1='200' x2='270' y2='200' stroke='#1d4ed8' stroke-width='4' /><rect x='199.0' y='191.0' width='32' height='16' fill='#ffffff'/><text x='215.0' y='204.0' text-anchor='middle' font-size='11' fill='#111827' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>0.1</text><circle cx='50' cy='40' r='15' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='50' y='44' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>a</text><circle cx='160' cy='40' r='15' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='160' y='44' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>b</text><circle cx='270' cy='40' r='15' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='270' y='44' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>c</text><circle cx='50' cy='120' r='15' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='50' y='124' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>d</text><circle cx='160' cy='120' r='15' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='160' y='124' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>e</text><circle cx='270' cy='120' r='15' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='270' y='124' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>f</text><circle cx='50' cy='200' r='15' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='50' y='204' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>g</text><circle cx='160' cy='200' r='15' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='160' y='204' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>h</text><circle cx='270' cy='200' r='15' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.5'/><text x='270' y='204' text-anchor='middle' font-size='12' fill='#111827' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>i</text><text x='300' y='40' text-anchor='start' font-size='12' fill='#1d4ed8' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>blue: the seven 0.1 edges (no cycle)</text><text x='300' y='62' text-anchor='start' font-size='12' fill='#374151' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>two components: {a,b,c} and the rest</text><text x='300' y='98' text-anchor='start' font-size='12' fill='#ea580c' font-weight='bold' font-family='Arial,Helvetica,sans-serif'>orange dashed: ad, be, cf</text><text x='300' y='118' text-anchor='start' font-size='12' fill='#374151' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>exactly one of them joins the two</text><text x='300' y='138' text-anchor='start' font-size='12' fill='#374151' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>components: 3 minimum spanning trees</text><text x='300' y='170' text-anchor='start' font-size='12' fill='#6b7280' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>grey 0.9 edges ef, gh would close a</text><text x='300' y='188' text-anchor='start' font-size='12' fill='#6b7280' font-weight='normal' font-family='Arial,Helvetica,sans-serif'>cycle in the lower component</text></svg>
+```
+@@ final | Final answer
+**3**
+@@ mistakes | Common mistakes
+- Counting the $0.9$ edges inside the big component ($ef$, $gh$) as possible choices; they would close a cycle.
+@@ takeaways | GATE takeaway
+Count MSTs by taking all lightest edges first; ties matter only when the remaining components can be joined by several equal-weight edges.
+
+=== 2021 | CS-1 | 5 | CS-1 | 18
+status: verified
+derived: 0.37
+@@ concept | Concept: exponential distribution
+For an exponential random variable with rate $\lambda$: density $f(x) = \lambda e^{-\lambda x}$ $(x\ge0)$, mean $E[X] = 1/\lambda$, and tail $P(X > t) = e^{-\lambda t}$.
+@@ understanding | Understanding the question
+Lifetime $X \sim \text{Exp}(2)$. Find $P(X > E[X])$ to two decimals.
+@@ solution | Step-by-step solution
+1. $E[X] = 1/\lambda = 1/2 = 0.5$.
+2. $P(X > 0.5) = e^{-\lambda \cdot 0.5} = e^{-2\cdot 0.5} = e^{-1}$.
+3. $e^{-1} = 0.36788\ldots \approx 0.37$.
+4. Note that the answer is the same, $e^{-1}$, for every rate $\lambda$, because $\lambda \cdot (1/\lambda) = 1$.
+@@ final | Final answer
+**0.37**
+@@ mistakes | Common mistakes
+- Using the median $\ln 2/\lambda$ (probability $0.5$) instead of the mean.
+@@ takeaways | GATE takeaway
+For any exponential distribution, $P(X > \text{mean}) = 1/e \approx 0.368$.
+
+=== 2021 | CS-1 | 5 | CS-1 | 19
+status: verified
+derived: 65
+@@ concept | Concept: counting functions with constraints (inclusion-exclusion)
+Number the jobs from easiest (1) to toughest (6) and the computers from slowest (S) to fastest (F), with a middle one (M). Count assignments of jobs to computers subject to fixed endpoints and a "surjective" condition (every computer gets a job).
+@@ understanding | Understanding the question
+Six jobs of distinct difficulty, three computers of distinct speed. The toughest job must go to the fastest computer, the easiest job to the slowest computer, and every computer must receive at least one job. Count the assignments.
+@@ solution | Step-by-step solution
+1. The toughest job (6) $\to$ F and the easiest job (1) $\to$ S are forced. Then F and S already have a job.
+2. The remaining four jobs (2, 3, 4, 5) can go to any of the three computers: $3^4 = 81$ ways.
+3. The only remaining requirement is that **M gets at least one job**. Subtract the assignments in which M gets none (each of the 4 jobs goes to S or F): $2^4 = 16$.
+4. $81 - 16 = 65$.
+5. (A brute-force enumeration of all $3^6$ assignments with these conditions also gives 65.)
+@@ final | Final answer
+**65**
+@@ mistakes | Common mistakes
+- Requiring that *each* of the middle jobs go to the middle computer, or forgetting that F and S already have a job and only M needs one.
+@@ takeaways | GATE takeaway
+Fix the forced choices first, then use "all possibilities minus the ones that violate the covering condition".
+
+=== 2021 | CS-1 | 5 | CS-1 | 20
+status: verified
+derived: 0.25
+@@ concept | Concept: limits of the form 0/0 by rationalising
+When a square root causes a $0/0$ form, multiply numerator and denominator by the **conjugate** so that the factor $(x+3)$ cancels. (L'Hôpital's rule gives the same result.)
+@@ understanding | Understanding the question
+Evaluate $\displaystyle\lim_{x\to -3}\frac{\sqrt{2x+22}-4}{x+3}$ to two decimals.
+@@ solution | Step-by-step solution
+1. At $x = -3$: $\sqrt{16} - 4 = 0$ and $x + 3 = 0$: form $0/0$.
+2. Multiply by the conjugate $\sqrt{2x+22}+4$:
+   $$\frac{(2x+22) - 16}{(x+3)\big(\sqrt{2x+22}+4\big)} = \frac{2(x+3)}{(x+3)\big(\sqrt{2x+22}+4\big)} = \frac{2}{\sqrt{2x+22}+4}.$$
+3. Let $x \to -3$: $\dfrac{2}{4 + 4} = \dfrac14 = 0.25$.
+4. Check with L'Hôpital: derivative of the numerator is $\dfrac{2}{2\sqrt{2x+22}} = \dfrac1{\sqrt{2x+22}} \to \dfrac14$, derivative of the denominator is 1: same value.
+@@ final | Final answer
+**0.25**
+@@ mistakes | Common mistakes
+- Differentiating $\sqrt{2x + 22}$ as $\frac{1}{2\sqrt{2x+22}}$ and forgetting the factor $2$ from the chain rule.
+@@ takeaways | GATE takeaway
+Square-root $0/0$ limits: rationalise with the conjugate; the cancelled factor reveals the limit.
