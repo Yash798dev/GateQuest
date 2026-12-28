@@ -206,13 +206,12 @@ export default function Landing() {
     load();
   }, []);
 
-  const totalQuestions = useMemo(() => {
-    if (!catalog) return 0;
-    return catalog.exams.reduce(
-      (sum, exam) => sum + exam.papers.reduce((pSum, paper) => pSum + paper.sessions.reduce((sSum, s) => sSum + s.questionCount, 0), 0),
-      0
-    );
-  }, [catalog]);
+  // Both departments together. Everything else in this section describes the one the catalog was loaded for.
+  const departments = (catalog?.departmentTotals ?? []).filter((d) => d.questionCount > 0);
+  const totalQuestions = departments.reduce((sum, d) => sum + d.questionCount, 0);
+  const shortName = (code?: string) => (code === 'EC' ? 'ECE' : 'CS');
+  const catalogName = shortName(catalog?.exams[0]?.departmentCode);
+  const split = departments.map((d) => `${d.questionCount.toLocaleString()} ${shortName(d.departmentCode)}`).join(' · ');
 
   const sessions = useMemo(
     () => catalog?.exams.reduce((sum, exam) => sum + exam.papers.reduce((pSum, paper) => pSum + paper.sessions.length, 0), 0) ?? 0,
@@ -423,20 +422,21 @@ export default function Landing() {
             <>
               <dl className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
                 {[
-                  { label: 'CS questions', value: totalQuestions },
-                  { label: 'Exam sessions', value: sessions },
-                  { label: 'Subjects', value: catalog?.subjects.length ?? 0 },
-                  { label: 'Topics', value: catalog?.topics.length ?? 0 }
+                  { label: 'Questions', value: totalQuestions, note: split },
+                  { label: `${catalogName} exam sessions`, value: sessions },
+                  { label: `${catalogName} subjects`, value: catalog?.subjects.length ?? 0 },
+                  { label: `${catalogName} topics`, value: catalog?.topics.length ?? 0 }
                 ].map((stat) => (
                   <div key={stat.label} className="card p-5 text-center">
                     <dd className="font-display text-4xl font-extrabold text-foreground sm:text-5xl"><CountUp value={stat.value} /></dd>
                     <dt className="mt-1 text-sm text-muted-foreground">{stat.label}</dt>
+                    {stat.note ? <dd className="mt-0.5 text-2xs tabular-nums text-muted-foreground">{stat.note}</dd> : null}
                   </div>
                 ))}
               </dl>
 
               <div className="card mt-4 p-5 sm:p-7">
-                <p className="text-sm font-semibold text-muted-foreground">CS questions by year {yearRange ? `· ${yearRange}` : ''}</p>
+                <p className="text-sm font-semibold text-muted-foreground">{catalogName} questions by year {yearRange ? `· ${yearRange}` : ''}</p>
                 <div className="mt-4 flex h-44 items-end gap-1 sm:gap-3">
                   {yearBars.map((bar, i) => (
                     <div key={bar.year} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1.5">

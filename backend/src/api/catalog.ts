@@ -1,7 +1,7 @@
 import { Response } from 'express';
 import prisma from '../config/database';
 import { AuthRequest } from '../middleware/auth';
-import { departmentOf, inDepartment } from '../services/department';
+import { DEPARTMENTS, DepartmentCode, departmentOf, inDepartment } from '../services/department';
 
 // Returns the full content hierarchy: year -> department -> paper -> session,
 // plus subject/topic question counts for browsing and coverage displays.
@@ -54,7 +54,16 @@ export const getCatalog = async (req: AuthRequest, res: Response) => {
     const topicCountMap = new Map(topicCounts.map(t => [t.topicId, t._count._all]));
     const subjectById = new Map(subjects.map(s => [s.id, s]));
 
+    // How many questions each department holds: numbers only, for the public landing page.
+    const departmentTotals = await Promise.all(
+      (Object.keys(DEPARTMENTS) as DepartmentCode[]).map(async code => ({
+        departmentCode: code,
+        questionCount: await prisma.question.count({ where: inDepartment(code) })
+      }))
+    );
+
     res.json({
+      departmentTotals,
       exams: exams.map(e => ({
         year: e.year,
         departmentCode: e.departmentCode,

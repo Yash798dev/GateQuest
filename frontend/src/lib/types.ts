@@ -112,6 +112,7 @@ export interface CatalogTopic {
 }
 
 export interface Catalog {
+  departmentTotals: Array<{ departmentCode: string; questionCount: number }>;
   exams: CatalogExam[];
   subjects: CatalogSubject[];
   topics: CatalogTopic[];
