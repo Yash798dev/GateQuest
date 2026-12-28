@@ -45,6 +45,7 @@ export async function generateJson<T>(model: string, prompt: string, schema: obj
   for (let attempt = 1; ; attempt++) {
     let status = 0;
     let detail = '';
+    let timedOut = false;
     try {
       const response = await fetcher(`${API}/${model}:generateContent`, {
         method: 'POST',
@@ -69,6 +70,9 @@ export async function generateJson<T>(model: string, prompt: string, schema: obj
     } catch (error) {
       if (error instanceof GeminiError) throw error;
       status = 0;
+      const { name, cause, message } = error as Error & { cause?: { code?: string } };
+      timedOut = name === 'TimeoutError' || cause?.code === 'UND_ERR_HEADERS_TIMEOUT';
+      detail = timedOut ? `no answer from ${model} within ${TIMEOUT_MS / 60_000} minutes` : `network error: ${cause?.code ?? message}`;
     }
     if (status === 429 || status === 402) throw new GeminiError("Gemini's limit is reached for now.", 'QUOTA');
     // A bad key or model name affects every request, so it must not be blamed on the video being checked.
@@ -76,7 +80,10 @@ export async function generateJson<T>(model: string, prompt: string, schema: obj
       throw new GeminiError(`Gemini refused the key or model (${status}). ${detail}`, 'SETUP');
     }
     if (status && status < 500) throw new GeminiError(`Gemini refused the request (${status}). ${detail}`, 'REJECTED');
-    if (attempt >= RETRIES) throw new GeminiError('Gemini could not be reached.', 'UNREACHABLE');
+    // A request that already waited the full time is not repeated straight away.
+    if (timedOut || attempt >= RETRIES) {
+      throw new GeminiError(`Gemini could not be reached (${status ? `HTTP ${status} from ${model}: ` : ''}${detail || 'no detail'}).`, 'UNREACHABLE');
+    }
     await sleep(2000 * 2 ** (attempt - 1));
   }
 }

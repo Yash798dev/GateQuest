@@ -90,9 +90,14 @@ async function judgeNext(): Promise<AutoStep | null> {
     include: { video: { select: { title: true, durationSeconds: true } } }
   });
   const have = (conceptId: string) => published.filter(p => p.conceptId === conceptId);
+  const failures = new Map(
+    (await prisma.systemSetting.findMany({ where: { key: { startsWith: 'video.auto.failed.' } } })).map(s => [s.key, Number(s.value)])
+  );
+  const failed = (id: string) => failures.get(`video.auto.failed.${id}`) ?? 0;
   const mapping = queue
     .filter(m => have(m.conceptId!).length < TARGET_PER_CONCEPT)
-    .sort((a, b) => b.concept!._count.questions - a.concept!._count.questions)[0];
+    // one that keeps failing goes to the back, so it cannot hold up the rest
+    .sort((a, b) => failed(a.id) - failed(b.id) || b.concept!._count.questions - a.concept!._count.questions)[0];
   if (!mapping) return null;
 
   const { video } = mapping;
@@ -142,6 +147,8 @@ Be strict: rejecting a good video is much better than recommending a weak or wro
   } catch (error) {
     // Something about this video (too big, not readable): record it so the queue moves on.
     if (error instanceof GeminiError && error.kind === 'REJECTED') return reject(`Could not be examined: ${error.message}`);
+    // A server or network fault says nothing about the video: keep it, but try others first.
+    if (error instanceof GeminiError && error.kind === 'UNREACHABLE') await save(`video.auto.failed.${mapping.id}`, failed(mapping.id) + 1);
     throw error;
   }
   // counted only once Gemini has actually watched it

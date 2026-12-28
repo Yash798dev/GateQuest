@@ -71,6 +71,22 @@ describeDb('automatic video lessons', () => {
     expect(await shown()).toEqual([]);
   });
 
+  it('says why Gemini failed, keeps the video and tries another first', async () => {
+    await seedQuestion();
+    await runAutoStep();
+    await runAutoStep();
+    geminiStatus = 503;
+    const first = await runAutoStep();
+    expect(first).toMatchObject({ did: 'paused', detail: expect.stringContaining('HTTP 503 from gemini-3.8-flash: limit') });
+    geminiStatus = 200;
+    resetAutoForTests();
+    expect((await runAutoStep()).did).toBe('judged');
+    expect(await prisma.videoMapping.count({ where: { status: 'AUTO_EVALUATED' } })).toBe(1);
+    const stuck = await prisma.systemSetting.findFirstOrThrow({ where: { key: { startsWith: 'video.auto.failed.' } } });
+    const waiting = await prisma.videoMapping.findFirstOrThrow({ where: { status: 'AUTO_EVALUATED' } });
+    expect(stuck.key).toBe(`video.auto.failed.${waiting.id}`);
+  });
+
   it('pauses on a used-up limit or bad key without rejecting any video', async () => {
     await seedQuestion();
     await runAutoStep();
