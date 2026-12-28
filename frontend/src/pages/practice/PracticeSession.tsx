@@ -29,6 +29,7 @@ import { Field, Input, Textarea } from '../../components/ui/Input';
 import { ProgressBar } from '../../components/ui/Progress';
 import { SolutionPanel } from '../../components/QuestionRenderer';
 import { SimilarQuestions } from '../../components/SimilarQuestions';
+import { VideoLessons } from '../../components/VideoLessons';
 import { ExamQuestion } from '../../components/exam/ExamQuestion';
 import { BookmarkButton } from '../../components/BookmarkButton';
 import { AchievementModal, LevelUpModal } from '../../components/Celebrations';
@@ -557,6 +558,8 @@ export function PracticeSession({
           </p>
         ) : null}
       </div>
+
+      {answered && !isSkipped(currentResult) ? <VideoLessons key={`video-${question.id}`} questionId={question.id} /> : null}
 
       {answered && !isSkipped(currentResult) ? (
         <SimilarQuestions key={question.id} question={question} excludeIds={questions.map((q) => q.id)} />

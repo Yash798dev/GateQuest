@@ -29,6 +29,7 @@ import { Tabs } from '../components/ui/Tabs';
 import { ErrorState, EmptyState, PageSkeleton } from '../components/ui/Feedback';
 import { ProgressBar, Ring } from '../components/ui/Progress';
 import { QuestionRenderer, SolutionPanel } from '../components/QuestionRenderer';
+import { VideoLessons } from '../components/VideoLessons';
 import { ConfettiBurst } from '../components/Celebrations';
 import { cn } from '../utils/cn';
 
@@ -371,6 +372,7 @@ export default function MockResult() {
                           isCorrect={row.isCorrect}
                           marksObtained={row.marksObtained}
                         />
+                        <VideoLessons key={row.questionId} questionId={row.questionId} />
                         <div className="flex flex-wrap gap-2">
                           <Link to={`/app/tutor?questionId=${row.questionId}`}>
                             <Button variant="outline" size="sm" leftIcon={<Sparkles className="h-3.5 w-3.5" />}>Ask the tutor</Button>

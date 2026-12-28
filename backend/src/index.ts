@@ -5,6 +5,8 @@ import { ensureFeatureDefaults } from './services/access/featureRegistry';
 import { getActivePlan } from './services/access/settings';
 import { reconcilePendingPayments } from './services/billing/paymentService';
 import { paymentsConfigured } from './services/billing/gateway';
+import { runMaintenance } from './services/videos/library';
+import { youtubeKey } from './services/videos/youtube';
 
 const PORT = config.port;
 const server = app.listen(PORT, () => {
@@ -32,4 +34,12 @@ if (paymentsConfigured()) {
   setInterval(() => {
     reconcilePendingPayments().catch(e => console.error('Reconcile sweep failed:', e.message));
   }, 10 * 60 * 1000).unref();
+}
+
+// Re-check video lessons shortly after start and every 6 hours. The free plan sleeps when idle, so the
+// start-up run is what usually does the work there.
+if (youtubeKey()) {
+  const sweep = () => runMaintenance().catch(e => console.error('Video check failed:', e.message));
+  setTimeout(sweep, 60 * 1000).unref();
+  setInterval(sweep, 6 * 60 * 60 * 1000).unref();
 }

@@ -17,7 +17,8 @@ import {
   orderLimiter,
   paymentVerifyLimiter,
   registerLimiter,
-  replacementLimiter
+  replacementLimiter,
+  videoFeedbackLimiter
 } from './middleware/rateLimits';
 import { createOrder, getBillingStatus, listPayments, reconcileOrder, verifyPayment, webhookRouter } from './api/billing';
 import {
@@ -78,6 +79,8 @@ import {
 import { startPracticeSession, submitPracticeAnswer } from './api/practice';
 import { getCatalog } from './api/catalog';
 import { getQuestionExplanation } from './api/explanations';
+import { getQuestionVideos, submitVideoFeedback } from './api/videos';
+import adminVideos from './api/admin-videos';
 import { getBookmarks, addBookmark, updateBookmark, removeBookmark } from './api/bookmarks';
 import { getMistakes, reviseMistake, addMistake, removeMistake } from './api/mistakes';
 import { getNotes, createNote, updateNote, deleteNote } from './api/notes';
@@ -172,6 +175,9 @@ app.get('/api/questions/subject-progress', authenticate, getSubjectProgress);
 app.get('/api/questions/random', optionalAuth, getRandomQuestion);
 app.get('/api/questions', optionalAuth, getQuestions);
 app.get('/api/questions/:id/explanation', authenticate, requireFeature(FEATURE_KEYS.EXPLANATION_VIEW), getQuestionExplanation);
+// Video lessons are free for every signed-in student: YouTube does not allow charging for embedded playback.
+app.get('/api/questions/:id/videos', authenticate, getQuestionVideos);
+app.post('/api/videos/:id/feedback', authenticate, videoFeedbackLimiter, submitVideoFeedback);
 app.get('/api/questions/:id', optionalAuth, getQuestionById);
 app.post('/api/questions/:id/answer', optionalAuth, submitAnswer);
 
@@ -285,6 +291,7 @@ admin.get('/billing/settings', getSettingsAdmin);
 admin.put('/billing/settings', updateSettings);
 admin.get('/billing/features', listFeaturesAdmin);
 admin.put('/billing/features/:key', updateFeature);
+admin.use('/videos', adminVideos);
 app.use('/api/admin', admin);
 
 // ---------------- Fallbacks ----------------

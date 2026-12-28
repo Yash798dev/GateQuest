@@ -94,6 +94,7 @@ model Topic {
   topics        Topic[]    @relation("TopicHierarchy")
   parentTopic   Topic?     @relation("TopicHierarchy", fields: [parentTopicId], references: [id])
   questions     Question[]
+  videoConcepts VideoConcept[]
 
   @@unique([subjectId, topicCode])
   @@index([subjectId])
@@ -129,6 +130,9 @@ model Question {
   userQuestionAttempts UserQuestionAttempt[]
   mockTestAnswers      MockTestAnswer[]
   questionEmbedding    QuestionEmbedding?
+  videoConcepts        QuestionVideoConcept[]
+  videoMappings        VideoMapping[]
+  videoFeedback        VideoFeedback[]
 
   @@unique([sessionId, questionNumber])
   @@index([sessionId])
@@ -287,6 +291,7 @@ model User {
   replacementRequests DeviceReplacementRequest[]
   departmentRequests DepartmentChangeRequest[]
   notifications    Notification[]
+  videoFeedback    VideoFeedback[]
 
   @@index([email])
   @@index([canonicalEmail])
@@ -940,4 +945,173 @@ model QuestionExplanation {
 
   @@index([status])
   @@map("question_explanations")
+}
+
+// ---------------------------------------------------------------------------------------------
+// Video lessons. A video is only ever approved FOR something (a concept or one question).
+// Videos and review logs are never deleted: removal is a rejection or a block, so history stays.
+// ---------------------------------------------------------------------------------------------
+enum VideoAvailability {
+  AVAILABLE
+  UNAVAILABLE
+}
+
+enum VideoMappingStatus {
+  PENDING
+  AUTO_EVALUATED
+  HUMAN_REVIEWED
+  VERIFIED
+  REJECTED
+  NEEDS_REVERIFICATION
+}
+
+enum VideoCategory {
+  CONCEPT_EXPLANATION
+  PROBLEM_SOLVING
+  ADVANCED_PRACTICE
+}
+
+enum VideoFeedbackKind {
+  HELPFUL
+  NOT_RELEVANT
+  INCORRECT
+  UNAVAILABLE
+}
+
+/// The level below a syllabus topic ("Binary Search" under "Searching"): what a video is matched on.
+model VideoConcept {
+  id             String                 @id @default(uuid())
+  departmentCode String                 @map("department_code")
+  /// Cleared, not deleted, if a data sync removes the topic.
+  topicId        String?                @map("topic_id")
+  topic          Topic?                 @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  name           String
+  /// Phrases that show a video is about this concept.
+  terms          String[]
+  /// Neighbouring concepts that must not be mistaken for it ("linear search").
+  excludeTerms   String[]               @map("exclude_terms")
+  questions      QuestionVideoConcept[]
+  mappings       VideoMapping[]
+  createdAt      DateTime               @default(now()) @map("created_at")
+  updatedAt      DateTime               @updatedAt @map("updated_at")
+
+  @@unique([departmentCode, name])
+  @@index([topicId])
+  @@map("video_concepts")
+}
+
+model QuestionVideoConcept {
+  questionId String       @map("question_id")
+  conceptId  String       @map("concept_id")
+  question   Question     @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  concept    VideoConcept @relation(fields: [conceptId], references: [id], onDelete: Cascade)
+
+  @@id([questionId, conceptId])
+  @@index([conceptId])
+  @@map("question_video_concepts")
+}
+
+model Video {
+  id                 String            @id @default(uuid())
+  youtubeVideoId     String            @unique @map("youtube_video_id")
+  title              String
+  description        String            @db.Text
+  channelId          String            @map("channel_id")
+  channelName        String            @map("channel_name")
+  thumbnailUrl       String            @map("thumbnail_url")
+  durationSeconds    Int               @map("duration_seconds")
+  publishedAt        DateTime          @map("published_at")
+  categoryId         String?           @map("category_id")
+  hasCaptions        Boolean           @default(false) @map("has_captions")
+  embeddable         Boolean
+  availability       VideoAvailability @default(AVAILABLE)
+  unavailableReason  String?           @map("unavailable_reason")
+  blockedAt          DateTime?         @map("blocked_at")
+  blockReason        String?           @map("block_reason")
+  source             String
+  /// Last time YouTube confirmed this metadata. Stale rows are hidden from students.
+  lastCheckedAt      DateTime          @map("last_checked_at")
+  createdAt          DateTime          @default(now()) @map("created_at")
+  updatedAt          DateTime          @updatedAt @map("updated_at")
+  mappings           VideoMapping[]
+  reviews            VideoReviewLog[]
+  feedback           VideoFeedback[]
+
+  @@index([lastCheckedAt])
+  @@index([channelId])
+  @@map("videos")
+}
+
+/// Exactly one of conceptId / questionId is set (enforced by a CHECK in the migration).
+model VideoMapping {
+  id           String             @id @default(uuid())
+  videoId      String             @map("video_id")
+  video        Video              @relation(fields: [videoId], references: [id])
+  conceptId    String?            @map("concept_id")
+  concept      VideoConcept?      @relation(fields: [conceptId], references: [id], onDelete: Cascade)
+  questionId   String?            @map("question_id")
+  question     Question?          @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  category     VideoCategory
+  priority     Int                @default(0)
+  status       VideoMappingStatus @default(PENDING)
+  screening    Json?
+  scores       Json?
+  totalScore   Int?               @map("total_score")
+  reviewNote   String?            @map("review_note") @db.Text
+  reviewedById String?            @map("reviewed_by")
+  reviewedAt   DateTime?          @map("reviewed_at")
+  reviewDueAt  DateTime?          @map("review_due_at")
+  createdAt    DateTime           @default(now()) @map("created_at")
+  updatedAt    DateTime           @updatedAt @map("updated_at")
+
+  @@unique([videoId, conceptId])
+  @@unique([videoId, questionId])
+  @@index([conceptId, status])
+  @@index([questionId, status])
+  @@index([status, updatedAt])
+  @@map("video_mappings")
+}
+
+/// Append-only. No foreign key to the mapping or the reviewer, so history outlives both.
+model VideoReviewLog {
+  id        String              @id @default(uuid())
+  videoId   String              @map("video_id")
+  video     Video               @relation(fields: [videoId], references: [id])
+  mappingId String?             @map("mapping_id")
+  action    String
+  status    VideoMappingStatus?
+  evidence  Json?
+  note      String?             @db.Text
+  actorId   String?             @map("actor_id")
+  createdAt DateTime            @default(now()) @map("created_at")
+
+  @@index([videoId, createdAt])
+  @@index([mappingId])
+  @@map("video_review_logs")
+}
+
+model VideoFeedback {
+  id         String            @id @default(uuid())
+  videoId    String            @map("video_id")
+  questionId String            @map("question_id")
+  userId     String            @map("user_id")
+  video      Video             @relation(fields: [videoId], references: [id])
+  question   Question          @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  user       User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind       VideoFeedbackKind
+  note       String?
+  resolvedAt DateTime?         @map("resolved_at")
+  createdAt  DateTime          @default(now()) @map("created_at")
+
+  @@unique([videoId, questionId, userId])
+  @@index([videoId, resolvedAt])
+  @@map("video_feedback")
+}
+
+/// YouTube allows a limited number of searches per Pacific-time day.
+model VideoApiUsage {
+  day         String @id
+  searchCalls Int    @default(0) @map("search_calls")
+
+  @@map("video_api_usage")
 }

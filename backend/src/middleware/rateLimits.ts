@@ -45,6 +45,10 @@ export const feedbackLimiter = rateLimit({
   windowMs: 60 * 60 * 1000, max: 10, standardHeaders: true, legacyHeaders: false, skip, keyGenerator: byUser,
   message: tooMany('You have sent a lot of feedback this hour. Please try again later.')
 });
+export const videoFeedbackLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000, max: 30, standardHeaders: true, legacyHeaders: false, skip, keyGenerator: byUser,
+  message: tooMany('You have sent a lot of video feedback this hour. Please try again later.')
+});
 export const aiHourlyLimiter = rateLimit({
   windowMs: 60 * 60 * 1000, max: config.aiTutorMaxPerHour, standardHeaders: true, legacyHeaders: false, skip, keyGenerator: byUser,
   message: tooMany('You have reached the hourly AI Tutor limit. Please try again later.')

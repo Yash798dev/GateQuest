@@ -15,7 +15,7 @@ export { prisma, app, request };
 
 export async function resetData(): Promise<void> {
   await prisma.$executeRawUnsafe(`TRUNCATE users, subscription_plans, feature_configurations, system_settings,
-    webhook_events, audit_logs, security_events, notifications, trial_grants RESTART IDENTITY CASCADE`);
+    webhook_events, audit_logs, security_events, notifications, trial_grants, videos, video_concepts, video_api_usage RESTART IDENTITY CASCADE`);
   await prisma.$executeRawUnsafe(`TRUNCATE exams, subjects RESTART IDENTITY CASCADE`);
   invalidateFeatureCache();
   invalidateSettingsCache();

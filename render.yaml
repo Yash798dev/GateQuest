@@ -33,6 +33,9 @@ services:
         value: admin@gatequest.local
       - key: OPENAI_API_KEY
         sync: false
+      # YouTube Data API v3 key for video lessons (server only; restrict it to that API)
+      - key: YOUTUBE_API_KEY
+        sync: false
       # --- Monetization: enter these in the Render dashboard (never commit them) ---
       - key: RAZORPAY_KEY_ID
         sync: false
