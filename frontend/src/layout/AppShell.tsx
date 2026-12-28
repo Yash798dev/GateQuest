@@ -25,6 +25,7 @@ import { useThemeStore } from '../store/themeStore';
 import { formatNumber } from '../lib/format';
 import { cn } from '../utils/cn';
 import { HelpGuide } from '../components/HelpGuide';
+import { ProductTour } from '../components/ProductTour';
 import { PlanChip, PlanStatusCard } from '../components/premium/PremiumUI';
 import { useAccessStore } from '../store/accessStore';
 import { useMediaQuery } from '../hooks/useMediaQuery';
@@ -71,6 +72,7 @@ function Topbar({ onMenu, onHelp }: { onMenu: () => void; onHelp: () => void }) 
         {progress ? (
           <Link
             to="/app/achievements"
+            data-tour="streak"
             title={`Level ${progress.level.level} · ${progress.level.name}`}
             className="flex items-center gap-2 rounded-full border border-border bg-surface/70 px-2 py-1.5 text-xs min-[360px]:gap-2.5 min-[360px]:px-3 font-semibold text-foreground transition-colors hover:border-primary/40"
           >
@@ -86,6 +88,7 @@ function Topbar({ onMenu, onHelp }: { onMenu: () => void; onHelp: () => void }) 
           aria-label="How to use GATE QUEST"
           title="How to use GATE QUEST"
           data-testid="open-help-guide"
+          data-tour="guide"
         >
           <HelpCircle className="h-3.5 w-3.5" />
           <span className="hidden md:inline">Guide</span>
@@ -186,7 +189,7 @@ function MobileNav({ onMenu }: { onMenu: () => void }) {
     { to: '/app/analytics', label: 'Stats', icon: BarChart3 }
   ];
   return (
-    <nav className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 backdrop-blur-xl md:hidden">
+    <nav data-tour="mobile-nav" className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 backdrop-blur-xl md:hidden">
       <div className="flex items-stretch">
         {items.map((item) => (
           <NavLink
@@ -206,6 +209,7 @@ function MobileNav({ onMenu }: { onMenu: () => void }) {
         ))}
         <button
           onClick={onMenu}
+          data-tour="mobile-more"
           className="flex flex-1 flex-col items-center gap-0.5 py-2 text-2xs font-medium text-muted-foreground"
         >
           <Menu className="h-5 w-5" />
@@ -213,50 +217,6 @@ function MobileNav({ onMenu }: { onMenu: () => void }) {
         </button>
       </div>
     </nav>
-  );
-}
-
-function WelcomeTour() {
-  const [open, setOpen] = useState(() => {
-    try { return localStorage.getItem('gq-tour-done') !== '1'; } catch { return false; }
-  });
-  if (!open) return null;
-  const dismiss = () => {
-    try { localStorage.setItem('gq-tour-done', '1'); } catch { /* ignore */ }
-    setOpen(false);
-  };
-  const steps = [
-    { icon: Home, title: 'Start here', body: 'Your dashboard and subject-wise learning.' },
-    { icon: Target, title: 'Practice', body: 'Practice sets, past papers and full mock exams.' },
-    { icon: BarChart3, title: 'Track & review', body: 'Analytics, notes, mistakes and your study plan.' },
-    { icon: Trophy, title: 'Community', body: 'Badges, leaderboard and the AI tutor.' }
-  ];
-  return (
-    <div className="mb-4 rounded-2xl border border-primary/30 bg-card p-4 sm:p-5" role="region" aria-label="Welcome">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <h2 className="font-display text-base font-bold text-foreground">Welcome to GATE QUEST</h2>
-          <p className="mt-0.5 text-xs text-muted-foreground">Everything lives in the menu, in four groups:</p>
-        </div>
-        <button onClick={dismiss} className="rounded-lg p-1.5 text-muted-foreground hover:bg-secondary hover:text-foreground" aria-label="Dismiss welcome">
-          <X className="h-4 w-4" />
-        </button>
-      </div>
-      <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-        {steps.map((st) => (
-          <div key={st.title} className="flex items-start gap-2.5 rounded-xl border border-border bg-surface/40 p-3">
-            <st.icon className="mt-0.5 h-4 w-4 shrink-0 text-brand dark:text-primary" />
-            <div>
-              <p className="text-xs font-semibold text-foreground">{st.title}</p>
-              <p className="text-xs leading-5 text-muted-foreground">{st.body}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="mt-3 flex justify-end">
-        <button onClick={dismiss} className="rounded-lg bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground">Got it</button>
-      </div>
-    </div>
   );
 }
 
@@ -394,7 +354,7 @@ export function AppShell() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
           >
-            {location.pathname === '/app' ? <><WelcomeTour /><PlanStatusCard /></> : null}
+            {location.pathname === '/app' ? <PlanStatusCard /> : null}
             <Outlet />
           </motion.div>
         </main>
@@ -402,6 +362,7 @@ export function AppShell() {
 
       <MobileNav onMenu={() => setDrawerOpen(true)} />
       <HelpGuide open={helpOpen} onClose={() => setHelpOpen(false)} />
+      <ProductTour />
     </div>
   );
 }

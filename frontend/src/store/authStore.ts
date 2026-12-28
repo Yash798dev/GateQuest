@@ -4,6 +4,7 @@ import { api, fetchDeviceChallenge, setAuthToken } from '../lib/api';
 import { buildDeviceProof } from '../lib/deviceKey';
 import { useAccessStore } from './accessStore';
 import type { AuthResponse, User } from '../lib/types';
+import { tourPending } from './tourStore';
 
 interface AuthState {
   token: string | null;
@@ -49,6 +50,7 @@ export const useAuthStore = create<AuthState>()(
         const device = await buildDeviceProof(payload.email, 'register', fetchDeviceChallenge);
         const data = await api.post<AuthResponse>('/auth/register', { ...payload, device }, { auth: false });
         setAuthToken(data.token);
+        tourPending.set(data.user.id); // a brand-new account gets the guided tour
         set({ token: data.token, user: data.user, notice: null });
         return data.user;
       },

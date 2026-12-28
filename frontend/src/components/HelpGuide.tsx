@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { BookOpen, FileText, Flame, RotateCcw, ShieldCheck, StickyNote, Target, Timer, Zap } from 'lucide-react';
 import { Modal } from './ui/Modal';
 import { Button } from './ui/Button';
+import { useTourStore } from '../store/tourStore';
 
 const STEPS = [
   {
@@ -54,6 +55,7 @@ const CONCEPTS = [
 ];
 
 export function HelpGuide({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const startTour = useTourStore((s) => s.start);
   return (
     <Modal
       open={open}
@@ -66,7 +68,19 @@ export function HelpGuide({ open, onClose }: { open: boolean; onClose: () => voi
           <p className="text-2xs text-muted-foreground">
             Press <span className="kbd">Esc</span> or click outside to close this guide anytime.
           </p>
-          <Button onClick={onClose}>Got it — let&apos;s study</Button>
+          <div className="flex flex-wrap justify-center gap-2">
+            <Button
+              variant="outline"
+              onClick={() => {
+                onClose();
+                startTour();
+              }}
+              data-testid="start-tour"
+            >
+              Take the tour
+            </Button>
+            <Button onClick={onClose}>Got it — let&apos;s study</Button>
+          </div>
         </div>
       }
     >
