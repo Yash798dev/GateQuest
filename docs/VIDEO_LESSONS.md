@@ -11,6 +11,19 @@ Reviewed YouTube lectures shown under a question's explanation.
 | Student UI | `VideoLessons` under the solution in PYQ, practice and mock results. Nothing loads from YouTube's player until a student taps a video. Thumbnails load lazily from YouTube. |
 | Admin UI | Admin console → **Video lessons**. |
 
+## Automatic filling
+
+Runs when `YOUTUBE_API_KEY` and `GEMINI_API_KEY` are both set (`VIDEO_AUTO=false` stops it). One step a minute:
+check a waiting video, else search for a concept that needs one, else sort more questions into concepts.
+
+- Gemini watches each candidate through its YouTube link (a [preview feature](https://ai.google.dev/gemini-api/docs/video-understanding)).
+- Publishes at `VIDEO_AUTO_PUBLISH_SCORE` (85) or more with no error found. Aims for two videos per concept.
+- Students see these as **AI-checked**. Two students reporting one takes it down.
+- Free tier: at most `VIDEO_AUTO_DAILY_MINUTES` (420) of video a day, and Google may use the content to improve its products.
+  Paid: about 100 tokens per second of video.
+- General Aptitude is skipped. Render's free plan sleeps, so run `npm run videos:auto` from a computer to push it along.
+- An AI check can miss mistakes. Spot-check published videos in the admin console.
+
 ## Rules that decide what students see
 
 - A video is approved **for one concept or one question**, never in general.
@@ -27,7 +40,7 @@ Reviewed YouTube lectures shown under a question's explanation.
 | Transcript verification | None. The reviewer watches. | The API's `captions.download` needs edit permission on the video. Scraping is against YouTube's policies. |
 | Separate topic and question mapping tables | One `video_mappings` table with a target that is either a concept or a question | Same rules and history for both. |
 | Subject → topic → subtopic | Subject → topic → **concept**, created and tagged by an admin | The question data has no subtopic field. |
-| Automated educational-correctness check | None | Nothing available here can establish it from a title and description. |
+| Automated educational-correctness check | Gemini watches the video (automatic filling) | Helpful but not proof; such videos are labelled AI-checked. |
 
 ## Configuration (backend only)
 

@@ -23,6 +23,7 @@
         "data:subjects:normalize": "ts-node -T scripts/data/normalize-subjects.ts",
         "data:subjects:sync": "ts-node -T scripts/data/sync-subjects.ts",
         "data:topics:classify": "ts-node -T scripts/data/classify-topics.ts",
+        "videos:auto": "ts-node -T scripts/videos/auto.ts",
         "videos:evaluate": "ts-node -T scripts/videos/evaluate.ts",
         "explanations:validate": "ts-node -T scripts/explanations/cli.ts validate",
         "explanations:import": "ts-node -T scripts/explanations/cli.ts import",

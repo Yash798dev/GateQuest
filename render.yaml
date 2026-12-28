@@ -36,6 +36,9 @@ services:
       # YouTube Data API v3 key for video lessons (server only; restrict it to that API)
       - key: YOUTUBE_API_KEY
         sync: false
+      # Lets the server find, watch and publish video lessons by itself
+      - key: GEMINI_API_KEY
+        sync: false
       # --- Monetization: enter these in the Render dashboard (never commit them) ---
       - key: RAZORPAY_KEY_ID
         sync: false

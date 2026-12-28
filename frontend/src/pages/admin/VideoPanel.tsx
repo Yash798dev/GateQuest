@@ -18,6 +18,7 @@ interface Summary {
   reported: number;
   unavailable: number;
   youtube: { configured: boolean; searchesUsed: number; searchLimit: number };
+  auto: { enabled: boolean; last: { detail: string; at: string } | null };
   rules: { publish: number; review: number; scoreMax: Record<string, number>; technicalMax: number; checks: Record<string, string>; categories: Category[] };
 }
 interface Concept { id: string; name: string; terms: string[]; excludeTerms: string[]; topic: string | null; subject: string | null; questions: number; verified: number }
@@ -76,6 +77,13 @@ export function VideoPanel() {
       {summary && !summary.youtube.configured ? (
         <InlineNotice tone="warning" title="YouTube is not connected">
           Set <code>YOUTUBE_API_KEY</code> on the backend to discover, add and re-check videos.
+        </InlineNotice>
+      ) : null}
+      {summary ? (
+        <InlineNotice title={summary.auto.enabled ? 'Automatic filling is on' : 'Automatic filling is off'}>
+          {summary.auto.enabled
+            ? summary.auto.last ? `${summary.auto.last.detail} · ${formatDateTime(summary.auto.last.at)}` : 'Starting: the first step runs within a minute.'
+            : 'Set GEMINI_API_KEY and YOUTUBE_API_KEY on the backend to let the server find and check videos itself.'}
         </InlineNotice>
       ) : null}
       <div className="flex flex-wrap items-center gap-2">

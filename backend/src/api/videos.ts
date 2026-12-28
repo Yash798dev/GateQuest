@@ -2,20 +2,23 @@ import { Response } from 'express';
 import prisma from '../config/database';
 import { AuthRequest } from '../middleware/auth';
 import { departmentOf } from '../services/department';
-import { recommendationsFor } from '../services/videos/recommend';
+import { invalidateRecommendations, recommendationsFor } from '../services/videos/recommend';
 
 const KINDS = ['HELPFUL', 'NOT_RELEVANT', 'INCORRECT', 'UNAVAILABLE'] as const;
 const NOTE_LIMIT = 500;
+/** This many students reporting a video that no person checked takes it down. */
+const AI_REPORT_LIMIT = 2;
 
 /** Scores, priorities and concept ids are internal: students get only what a card shows. */
-const card = (v: { videoId: string; youtubeVideoId: string; title: string; channelName: string; thumbnailUrl: string; durationSeconds: number; category: string }) => ({
+const card = (v: { videoId: string; youtubeVideoId: string; title: string; channelName: string; thumbnailUrl: string; durationSeconds: number; category: string; checkedBy: 'AI' | 'TEAM' }) => ({
   id: v.videoId,
   youtubeVideoId: v.youtubeVideoId,
   title: v.title,
   channelName: v.channelName,
   thumbnailUrl: v.thumbnailUrl,
   durationSeconds: v.durationSeconds,
-  category: v.category
+  category: v.category,
+  checkedBy: v.checkedBy
 });
 
 export const getQuestionVideos = async (req: AuthRequest, res: Response) => {
@@ -30,7 +33,23 @@ export const getQuestionVideos = async (req: AuthRequest, res: Response) => {
   }
 };
 
-/** One opinion per student per video per question; a later one replaces it. Nothing is removed automatically. */
+async function withdrawIfReported(videoId: string) {
+  const reports = await prisma.videoFeedback.findMany({
+    where: { videoId, resolvedAt: null, kind: { not: 'HELPFUL' } },
+    select: { userId: true },
+    distinct: ['userId']
+  });
+  if (reports.length < AI_REPORT_LIMIT) return;
+  const { count } = await prisma.videoMapping.updateMany({
+    where: { videoId, status: 'VERIFIED', reviewedById: null },
+    data: { status: 'REJECTED', reviewNote: 'Taken down after student reports' }
+  });
+  if (!count) return;
+  await prisma.videoReviewLog.create({ data: { videoId, action: 'WITHDRAWN_ON_REPORTS', status: 'REJECTED' } });
+  invalidateRecommendations();
+}
+
+/** One opinion per student per video per question; a later one replaces it. A video a person approved is never removed automatically. */
 export const submitVideoFeedback = async (req: AuthRequest, res: Response) => {
   try {
     const { questionId, kind } = req.body ?? {};
@@ -47,6 +66,7 @@ export const submitVideoFeedback = async (req: AuthRequest, res: Response) => {
       create: { videoId: req.params.id, questionId, userId: req.userId!, kind, note: note || null },
       update: { kind, note: note || null, resolvedAt: null }
     });
+    if (kind !== 'HELPFUL') await withdrawIfReported(req.params.id);
     return res.status(201).json({ success: true });
   } catch (error) {
     console.error('Failed to save video feedback', (error as Error).message);

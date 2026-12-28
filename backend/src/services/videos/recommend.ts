@@ -7,6 +7,8 @@ export interface Recommendation extends Candidate {
   youtubeVideoId: string;
   channelName: string;
   thumbnailUrl: string;
+  /** 'TEAM' when a person approved it, 'AI' when only the automatic check did. */
+  checkedBy: 'AI' | 'TEAM';
 }
 
 const TTL_MS = 60_000;
@@ -54,7 +56,8 @@ export async function recommendationsFor(questionId: string, department: Departm
       category: row.category,
       priority: row.priority,
       totalScore: row.totalScore ?? 0,
-      covers: [row.conceptId ?? 'question']
+      covers: [row.conceptId ?? 'question'],
+      checkedBy: row.reviewedById ? ('TEAM' as const) : ('AI' as const)
     }))
   );
   if (cache.size >= MAX_ENTRIES) cache.clear();

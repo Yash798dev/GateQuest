@@ -16,7 +16,7 @@ const quotaDay = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los
 export const searchesUsed = async () => (await prisma.videoApiUsage.findUnique({ where: { day: quotaDay() } }))?.searchCalls ?? 0;
 
 /** Counts the call before making it, atomically, so parallel requests cannot overshoot. */
-async function reserveSearch(): Promise<void> {
+export async function reserveSearch(): Promise<void> {
   const day = quotaDay();
   await prisma.videoApiUsage.createMany({ data: [{ day }], skipDuplicates: true });
   const { count } = await prisma.videoApiUsage.updateMany({

@@ -5,6 +5,7 @@ import prisma from '../config/database';
 import { AuthRequest } from '../middleware/auth';
 import { now } from '../services/clock';
 import { inDepartment, isDepartmentCode } from '../services/department';
+import { autoEnabled, lastAutoStep } from '../services/videos/auto';
 import { discover, runMaintenance, saveVideo, searchesUsed, searchLimit } from '../services/videos/library';
 import { invalidateRecommendations } from '../services/videos/recommend';
 import {
@@ -58,6 +59,7 @@ router.get('/summary', handle(async (_req, res) => {
     reported: flagged.length,
     unavailable,
     youtube: { configured: Boolean(youtubeKey()), searchesUsed: used, searchLimit: searchLimit() },
+    auto: { enabled: autoEnabled(), last: await lastAutoStep() },
     rules: { ...thresholds(), scoreMax: SCORE_MAX, technicalMax: TECHNICAL_MAX, checks: CHECKS, categories: CATEGORIES }
   });
 }));

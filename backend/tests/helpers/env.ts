@@ -6,6 +6,7 @@ process.env.JWT_SECRET = 'test-jwt-secret-that-is-long-enough-0123456789';
 process.env.ADMIN_EMAIL = 'admin@test.local';
 process.env.OPENAI_API_KEY = '';
 process.env.YOUTUBE_API_KEY = '';
+process.env.GEMINI_API_KEY = '';
 process.env.RAZORPAY_KEY_ID = 'rzp_test_unitkey';
 process.env.RAZORPAY_KEY_SECRET = 'unit_test_key_secret';
 process.env.RAZORPAY_WEBHOOK_SECRET = 'unit_test_webhook_secret';

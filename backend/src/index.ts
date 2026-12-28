@@ -7,6 +7,7 @@ import { reconcilePendingPayments } from './services/billing/paymentService';
 import { paymentsConfigured } from './services/billing/gateway';
 import { runMaintenance } from './services/videos/library';
 import { youtubeKey } from './services/videos/youtube';
+import { autoEnabled, runAutoStep } from './services/videos/auto';
 
 const PORT = config.port;
 const server = app.listen(PORT, () => {
@@ -42,4 +43,11 @@ if (youtubeKey()) {
   const sweep = () => runMaintenance().catch(e => console.error('Video check failed:', e.message));
   setTimeout(sweep, 60 * 1000).unref();
   setInterval(sweep, 6 * 60 * 60 * 1000).unref();
+}
+
+// Automatic video lessons: one small piece of work a minute while the server is awake.
+if (autoEnabled()) {
+  setInterval(() => {
+    runAutoStep().catch(e => console.error('Video auto-fill failed:', e.message));
+  }, 60 * 1000).unref();
 }
