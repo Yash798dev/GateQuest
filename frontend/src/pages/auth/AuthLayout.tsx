@@ -32,20 +32,20 @@ export function AuthLayout({
           </span>
           <span className="leading-none">
             <span className="block font-display text-base font-extrabold tracking-tight text-white">GATE QUEST</span>
-            <span className="mt-1 block text-[10px] font-medium uppercase tracking-[0.18em] text-neutral-400">
+            <span className="mt-1 block text-2xs font-medium uppercase tracking-caps text-neutral-400">
               Learn · Practice · Level up
             </span>
           </span>
         </Link>
 
         <div className="relative z-10 max-w-md">
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[11px] font-semibold text-primary">
+          <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-2xs font-semibold text-primary">
             <Sparkles className="h-3.5 w-3.5" /> Verified GATE CS and ECE questions
           </div>
-          <h2 className="mt-5 text-balance font-display text-3xl font-extrabold leading-[1.15] tracking-tight text-white">
+          <h2 className="mt-5 text-balance font-display font-bold text-white text-page">
             Practice like it’s the real paper. Track like it’s a sport.
           </h2>
-          <p className="mt-3 text-[14px] leading-7 text-neutral-400">
+          <p className="mt-3 text-sm leading-7 text-neutral-400">
             Official keys, server-side scoring, honest analytics and a level system that rewards the work you actually put in.
           </p>
 
@@ -58,14 +58,14 @@ export function AuthLayout({
             ].map((item) => (
               <div key={item.title} className="rounded-xl border border-white/10 bg-white/[0.04] p-3 backdrop-blur">
                 <item.icon className="h-4 w-4 text-primary" />
-                <p className="mt-2 text-[12px] font-semibold text-white">{item.title}</p>
-                <p className="text-[11px] text-neutral-400">{item.body}</p>
+                <p className="mt-2 text-xs font-semibold text-white">{item.title}</p>
+                <p className="text-2xs text-neutral-400">{item.body}</p>
               </div>
             ))}
           </div>
         </div>
 
-        <p className="relative z-10 text-[11px] leading-5 text-neutral-500">
+        <p className="relative z-10 text-2xs leading-5 text-neutral-500">
           Independent preparation tool. Question content belongs to the respective examination body.
         </p>
       </div>
@@ -95,10 +95,10 @@ export function AuthLayout({
                 <span className="font-display text-sm font-extrabold tracking-tight">GATE QUEST</span>
               </Link>
             </div>
-            <h1 className="font-display text-2xl font-bold tracking-tight text-foreground">{title}</h1>
-            <p className="mt-1.5 text-[13px] leading-6 text-muted-foreground">{subtitle}</p>
+            <h1 className="font-display font-bold text-foreground text-page">{title}</h1>
+            <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{subtitle}</p>
             <div className="mt-6">{children}</div>
-            {footer ? <div className="mt-5 text-center text-[13px] text-muted-foreground">{footer}</div> : null}
+            {footer ? <div className="mt-5 text-center text-sm text-muted-foreground">{footer}</div> : null}
           </div>
         </div>
       </div>
@@ -125,7 +125,7 @@ export function PasswordStrength({ password }: { password: string }) {
           />
         ))}
       </div>
-      <div className="flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-muted-foreground">
+      <div className="flex flex-wrap gap-x-3 gap-y-1 text-2xs text-muted-foreground">
         {checks.map((check) => (
           <span key={check.label} className={check.ok ? 'text-success' : undefined}>
             {check.ok ? '✓' : '·'} {check.label}

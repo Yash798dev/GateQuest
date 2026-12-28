@@ -80,7 +80,7 @@ function RotatingWords() {
     return () => window.clearInterval(timer);
   }, []);
   return (
-    <span className="relative block h-[1.25em] overflow-hidden" aria-live="off">
+    <span className="relative block h-[1.25em] overflow-hidden whitespace-nowrap text-[length:min(1em,9vw)] lg:text-[length:min(1em,4.7vw)]" aria-live="off">
       <AnimatePresence initial={false}>
         <motion.span
           key={ROTATING[index]}
@@ -88,7 +88,7 @@ function RotatingWords() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: '-100%', opacity: 0 }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="text-shimmer absolute inset-0 italic"
+          className="text-shimmer absolute inset-0"
         >
           {ROTATING[index]}
         </motion.span>
@@ -147,9 +147,9 @@ function QuestPath() {
             </span>
             <Reveal>
               <div className="card card-hover p-5">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand dark:text-primary">{step.level}</p>
-                <h3 className="mt-1 font-display text-xl font-bold">{step.title}</h3>
-                <p className="mt-2 text-[14px] leading-6 text-muted-foreground">{step.body}</p>
+                <p className="text-2xs font-bold uppercase tracking-caps text-brand dark:text-primary">{step.level}</p>
+                <h3 className="mt-1 font-display font-bold text-card">{step.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">{step.body}</p>
               </div>
             </Reveal>
           </li>
@@ -256,14 +256,14 @@ export default function Landing() {
               <Zap className="h-5 w-5" strokeWidth={2.4} />
             </span>
             <span className="leading-none">
-              <span className="block font-display text-[15px] font-extrabold tracking-tight">GATE QUEST</span>
-              <span className="mt-0.5 hidden text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground sm:block">
+              <span className="block whitespace-nowrap font-display leading-tight text-base font-extrabold tracking-tight">GATE QUEST</span>
+              <span className="mt-0.5 hidden text-2xs font-medium uppercase tracking-caps text-muted-foreground sm:block">
                 Learn · Practice · Level up
               </span>
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-6 text-[13px] font-medium text-muted-foreground md:flex">
+          <nav className="hidden items-center gap-6 text-sm font-medium text-muted-foreground md:flex">
             <a href="#how" className="transition-colors hover:text-foreground">Your quest</a>
             <a href="#features" className="transition-colors hover:text-foreground">Features</a>
             <a href="#bank" className="transition-colors hover:text-foreground">Question bank</a>
@@ -321,17 +321,17 @@ export default function Landing() {
           <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-4 pb-16 pt-10 sm:px-6 sm:pt-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
             <div className="min-w-0">
               <Reveal>
-                <p className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1.5 text-[12px] font-semibold text-brand dark:text-primary">
+                <p className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1.5 text-xs font-semibold text-brand dark:text-primary">
                   <Sparkles className="h-3.5 w-3.5" /> GATE CS &amp; ECE previous-year questions
                 </p>
               </Reveal>
               <Reveal delay={0.08}>
-                <h1 className="mt-5 font-display text-[2.6rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-[4.1rem]">
+                <h1 className="mt-5 font-display font-extrabold text-hero">
                   Turn past papers into your <RotatingWords />
                 </h1>
               </Reveal>
               <Reveal delay={0.16}>
-                <p className="mt-5 max-w-xl text-pretty text-[16px] leading-8 text-muted-foreground sm:text-lg">
+                <p className="mt-5 max-w-xl text-pretty text-base leading-8 text-muted-foreground sm:text-lg">
                   Preparing for GATE, but make it a game. Solve real questions, earn XP, keep your streak and watch your weak topics shrink.
                 </p>
               </Reveal>
@@ -345,7 +345,7 @@ export default function Landing() {
                   <Button size="lg" variant="outline" className="w-full !rounded-full sm:w-auto">See how it works</Button>
                 </a>
               </Reveal>
-              <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-muted-foreground">
+              <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-success" /> No credit card</span>
                 <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-success" /> Official answer keys</span>
                 <span className="inline-flex items-center gap-1.5"><Lock className="h-4 w-4 text-success" /> Your data stays yours</span>
@@ -365,7 +365,7 @@ export default function Landing() {
           <div className="marquee border-y border-border bg-surface/50 py-4" aria-label="Subjects covered">
             <ul className="marquee-track">
               {[...subjectNames, ...subjectNames].map((name, i) => (
-                <li key={i} aria-hidden={i >= subjectNames.length} className="flex shrink-0 items-center gap-6 pr-6 font-display text-xl font-semibold italic text-muted-foreground">
+                <li key={i} aria-hidden={i >= subjectNames.length} className="flex shrink-0 items-center gap-6 pr-6 font-display text-xl font-semibold text-muted-foreground">
                   {name} <Sparkles className="h-4 w-4 text-brand dark:text-primary" />
                 </li>
               ))}
@@ -376,8 +376,8 @@ export default function Landing() {
         {/* Quest path */}
         <section id="how" className="mx-auto w-full max-w-5xl px-4 py-16 sm:px-6 sm:py-24">
           <Reveal className="text-center">
-            <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-brand dark:text-primary">Your quest</p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-5xl">
+            <p className="text-xs font-bold uppercase tracking-caps text-brand dark:text-primary">Your quest</p>
+            <h2 className="mt-2 font-display font-bold text-page">
               Four levels from <em className="text-brand dark:text-primary">nervous</em> to ready.
             </h2>
           </Reveal>
@@ -388,8 +388,8 @@ export default function Landing() {
         <section id="features" className="border-y border-border bg-surface/40">
           <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
             <Reveal className="max-w-2xl">
-              <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-brand dark:text-primary">Built for focus</p>
-              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-5xl">Everything in one place.</h2>
+              <p className="text-xs font-bold uppercase tracking-caps text-brand dark:text-primary">Built for focus</p>
+              <h2 className="mt-2 font-display font-bold text-page">Everything in one place.</h2>
             </Reveal>
             <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {FEATURES.map((feature, i) => (
@@ -398,8 +398,8 @@ export default function Landing() {
                     <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/30 to-fuchsia-500/20 text-brand dark:text-primary">
                       <feature.icon className="h-6 w-6" />
                     </span>
-                    <h3 className="mt-4 font-display text-xl font-bold">{feature.title}</h3>
-                    <p className="mt-2 text-[14px] leading-6 text-muted-foreground">{feature.body}</p>
+                    <h3 className="mt-4 font-display font-bold text-card">{feature.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-muted-foreground">{feature.body}</p>
                     <div className="mt-auto pt-5 empty:hidden"><TileArt kind={i} /></div>
                   </motion.div>
                 </Reveal>
@@ -411,8 +411,8 @@ export default function Landing() {
         {/* Bank */}
         <section id="bank" className="mx-auto w-full max-w-6xl px-4 pt-16 sm:px-6 sm:pt-24">
           <Reveal className="text-center">
-            <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-brand dark:text-primary">The question bank</p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-5xl">Every paper, mapped properly.</h2>
+            <p className="text-xs font-bold uppercase tracking-caps text-brand dark:text-primary">The question bank</p>
+            <h2 className="mt-2 font-display font-bold text-page">Every paper, mapped properly.</h2>
           </Reveal>
 
           {error ? (
@@ -430,17 +430,17 @@ export default function Landing() {
                 ].map((stat) => (
                   <div key={stat.label} className="card p-5 text-center">
                     <dd className="font-display text-4xl font-extrabold text-foreground sm:text-5xl"><CountUp value={stat.value} /></dd>
-                    <dt className="mt-1 text-[13px] text-muted-foreground">{stat.label}</dt>
+                    <dt className="mt-1 text-sm text-muted-foreground">{stat.label}</dt>
                   </div>
                 ))}
               </dl>
 
               <div className="card mt-4 p-5 sm:p-7">
-                <p className="text-[13px] font-semibold text-muted-foreground">CS questions by year {yearRange ? `· ${yearRange}` : ''}</p>
+                <p className="text-sm font-semibold text-muted-foreground">CS questions by year {yearRange ? `· ${yearRange}` : ''}</p>
                 <div className="mt-4 flex h-44 items-end gap-1 sm:gap-3">
                   {yearBars.map((bar, i) => (
                     <div key={bar.year} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1.5">
-                      <span className="text-[9px] font-semibold tabular-nums text-muted-foreground sm:text-[11px]">{bar.count}</span>
+                      <span className="text-2xs font-semibold tabular-nums text-muted-foreground sm:text-2xs">{bar.count}</span>
                       <motion.div
                         initial={{ height: 0 }}
                         whileInView={{ height: `${Math.max(8, (bar.count / maxYear) * 75)}%` }}
@@ -449,7 +449,7 @@ export default function Landing() {
                         className="w-full rounded-t-lg bg-gradient-to-t from-primary/30 to-primary"
                         title={`${bar.year}: ${bar.count} questions`}
                       />
-                      <span className="text-[10px] text-muted-foreground sm:text-[11px]">’{String(bar.year).slice(2)}</span>
+                      <span className="text-2xs text-muted-foreground sm:text-2xs">’{String(bar.year).slice(2)}</span>
                     </div>
                   ))}
                 </div>
@@ -468,16 +468,16 @@ export default function Landing() {
           <div className="card overflow-hidden">
             <div className="grid grid-cols-1 gap-6 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-success/30 bg-success/10 px-3 py-1 text-[11px] font-semibold text-success">
+                <div className="inline-flex items-center gap-2 rounded-full border border-success/30 bg-success/10 px-3 py-1 text-2xs font-semibold text-success">
                   <ShieldCheck className="h-3.5 w-3.5" /> Answer integrity first
                 </div>
-                <h2 className="mt-3 font-display text-2xl font-bold tracking-tight">No invented answers. No fake ranks.</h2>
-                <p className="mt-2 text-[14px] leading-6 text-muted-foreground">
+                <h2 className="mt-3 font-display font-bold text-section">No invented answers. No fake ranks.</h2>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
                   Every answer is matched to the official GATE key. Alternate keys, marks-to-all questions and the rare
                   published-key conflict are labelled instead of hidden. Mock results show your score and breakdown — never a
                   simulated All India Rank or percentile.
                 </p>
-                <ul className="mt-4 space-y-2 text-[13px]">
+                <ul className="mt-4 space-y-2 text-sm">
                   {[
                     'Server-side evaluation with the official marking scheme',
                     'MTA, alternate and conflict flags surfaced on the question',
@@ -492,7 +492,7 @@ export default function Landing() {
                 </ul>
               </div>
               <div className="rounded-2xl border border-border bg-surface/60 p-4">
-                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">Verification statuses you may see</p>
+                <p className="text-2xs font-bold uppercase tracking-caps text-muted-foreground">Verification statuses you may see</p>
                 <div className="mt-3 space-y-2">
                   {[
                     { tone: 'success', label: 'Official key matched', detail: 'The answer matches the published key.' },
@@ -511,8 +511,8 @@ export default function Landing() {
                         )}
                       />
                       <div>
-                        <p className="text-[12px] font-semibold">{row.label}</p>
-                        <p className="text-[11px] leading-5 text-muted-foreground">{row.detail}</p>
+                        <p className="text-xs font-semibold">{row.label}</p>
+                        <p className="text-2xs leading-5 text-muted-foreground">{row.detail}</p>
                       </div>
                     </div>
                   ))}
@@ -526,10 +526,10 @@ export default function Landing() {
         <section className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
           <div className="relative overflow-hidden rounded-2xl border border-primary/25 bg-gradient-to-br from-primary/15 via-card to-card p-7 text-center sm:p-10">
             <div className="glow-orb left-1/3 top-0 h-40 w-40 bg-primary/30" aria-hidden />
-            <h2 className="relative font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
+            <h2 className="relative font-display font-bold text-page">
               Your next rank starts with the next question.
             </h2>
-            <p className="relative mx-auto mt-2 max-w-xl text-[14px] leading-6 text-muted-foreground">
+            <p className="relative mx-auto mt-2 max-w-xl text-sm leading-6 text-muted-foreground">
               Join GATE QUEST, solve your first verified PYQ, and watch your dashboard come alive.
             </p>
             <div className="relative mt-5 flex flex-col justify-center gap-2.5 sm:flex-row">
@@ -551,11 +551,11 @@ export default function Landing() {
               <Zap className="h-4 w-4" strokeWidth={2.4} />
             </span>
             <div>
-              <p className="text-[13px] font-bold">GATE QUEST</p>
-              <p className="text-[11px] text-muted-foreground">Learn. Practice. Level up.</p>
+              <p className="text-sm font-bold">GATE QUEST</p>
+              <p className="text-2xs text-muted-foreground">Learn. Practice. Level up.</p>
             </div>
           </div>
-          <p className="max-w-xl text-[11px] leading-5 text-muted-foreground">
+          <p className="max-w-xl text-2xs leading-5 text-muted-foreground">
             GATE QUEST is an independent preparation tool. Question content belongs to the respective examination body.
             Always cross-check against the official GATE paper and answer key.
           </p>

@@ -2,8 +2,41 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Metric-adjusted local fallbacks keep the layout steady while the web fonts load. */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial');
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Jakarta Fallback';
+  src: local('Arial');
+  size-adjust: 105%;
+  ascent-override: 99%;
+  descent-override: 21%;
+  line-gap-override: 0%;
+}
+
 @layer base {
   :root {
+    --font-heading: 'Plus Jakarta Sans', 'Jakarta Fallback', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Inter', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, 'Cascadia Code', SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Fluid type scale. Each runs from its 360px size to its 768px (UI text) or 1280px (display) size. */
+    --text-2xs: clamp(0.6875rem, 0.6324rem + 0.2451vw, 0.75rem); /* 11 → 12: badges, micro labels */
+    --text-xs: clamp(0.75rem, 0.6949rem + 0.2451vw, 0.8125rem); /* 12 → 13: metadata, hints */
+    --text-sm: clamp(0.8125rem, 0.7574rem + 0.2451vw, 0.875rem); /* 13 → 14: navigation, supporting */
+    --text-base: clamp(0.9375rem, 0.8824rem + 0.2451vw, 1rem); /* 15 → 16: options, explanations */
+    --text-question: clamp(1rem, 0.9511rem + 0.2174vw, 1.125rem); /* 16 → 18 */
+    --text-card: clamp(1.0625rem, 0.9647rem + 0.4348vw, 1.3125rem); /* 17 → 21 */
+    --text-section: clamp(1.3125rem, 1.1413rem + 0.7609vw, 1.75rem); /* 21 → 28 */
+    --text-page: clamp(1.625rem, 1.3804rem + 1.087vw, 2.25rem); /* 26 → 36 */
+    --text-hero: clamp(2.25rem, 1.5652rem + 3.0435vw, 4rem); /* 36 → 64 */
+
     /* Light theme — white / grey / black with a signal-yellow accent */
     --background: 0 0% 98%;
     --foreground: 0 0% 7%;
@@ -85,21 +118,20 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: Outfit, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    letter-spacing: 0.005em;
+    font-family: var(--font-body);
+    line-height: 1.55;
     min-height: 100vh;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: Fraunces, Georgia, Cambria, serif;
+    font-family: var(--font-heading);
     letter-spacing: -0.012em;
     text-wrap: balance;
   }
 
-  /* Fraunces and Outfit: keep digits full height and aligned. */
-  h1, h2, h3, h4, h5, h6, .font-display {
-    font-variant-numeric: lining-nums;
-    font-optical-sizing: auto;
+  /* Columns of scores and percentages line up. */
+  table {
+    font-variant-numeric: tabular-nums;
   }
 
   ::selection {
@@ -159,19 +191,19 @@
   }
 
   .label {
-    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted-foreground;
+    @apply mb-1.5 block font-display text-xs font-semibold uppercase tracking-wider text-muted-foreground;
   }
 
   .input-base {
-    @apply w-full rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply w-full rounded-xl border border-input bg-background px-3.5 py-2.5 text-[1rem] text-foreground md:text-sm placeholder:text-muted-foreground/70 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary/60 px-2.5 py-1 text-xs font-medium text-secondary-foreground;
+    @apply inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary/60 px-2.5 py-1 font-display text-xs font-semibold text-secondary-foreground;
   }
 
   .kbd {
-    @apply inline-flex min-w-[1.5rem] items-center justify-center rounded-md border border-border bg-surface px-1.5 py-0.5 font-mono text-[11px] font-medium text-muted-foreground;
+    @apply inline-flex min-w-[1.5rem] items-center justify-center rounded-md border border-border bg-surface px-1.5 py-0.5 font-mono text-2xs font-medium text-muted-foreground;
   }
 
   .gradient-text {
@@ -208,14 +240,14 @@
   }
 
   .prose-question {
-    @apply whitespace-pre-wrap break-words text-[15px] leading-7 text-foreground;
+    @apply whitespace-pre-wrap break-words text-question text-foreground;
   }
   .prose-question code {
     @apply rounded bg-secondary px-1 py-0.5 font-mono text-[0.9em];
   }
 
   .code-block {
-    @apply overflow-x-auto whitespace-pre rounded-xl border border-border bg-[hsl(0_0%_6%)] px-4 py-3 font-mono text-[12.5px] leading-6 text-neutral-200;
+    @apply overflow-x-auto whitespace-pre rounded-xl border border-border bg-[hsl(0_0%_6%)] px-4 py-3 font-mono text-sm font-normal leading-6 text-neutral-200;
   }
 
   .table-base {
@@ -232,7 +264,7 @@
   }
 
   .nav-link {
-    @apply relative flex min-h-[40px] items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary/70 hover:text-foreground;
+    @apply relative flex min-h-[40px] items-center gap-3 rounded-xl px-3 py-2.5 font-display text-sm font-semibold text-muted-foreground transition-colors hover:bg-secondary/70 hover:text-foreground;
   }
   /* The highlight that slides to the active menu item. */
   .nav-indicator {
@@ -347,7 +379,8 @@
   border: 1px solid hsl(var(--border));
   background: hsl(var(--card));
   padding: 0.45rem 0.85rem;
-  font-size: 12.5px;
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
   font-weight: 700;
   box-shadow: 0 12px 30px -12px rgb(0 0 0 / 0.45);
   animation: bob 5s ease-in-out infinite;
@@ -376,7 +409,7 @@
 
 /* KaTeX tweaks for dark/light themes */
 .katex {
-  font-size: 1.04em;
+  font-size: 1.1em;
   color: hsl(var(--foreground));
 }
 .katex-display {
@@ -384,6 +417,14 @@
   overflow-x: auto;
   overflow-y: hidden;
   padding: 0.25rem 0;
+}
+
+/* Long-form reading: a comfortable measure, and wide maths scrolls inside its block instead of the page. */
+.reading {
+  max-width: 75ch;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px;
 }
 
 /* Rich text paragraphs inside question/explanation renderer */

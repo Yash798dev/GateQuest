@@ -312,22 +312,22 @@ export default function PracticePage() {
         <div className="glow-orb -bottom-24 left-1/4 h-52 w-52 bg-primary/10" aria-hidden />
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-brand dark:text-primary">
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-2xs font-bold uppercase tracking-caps text-brand dark:text-primary">
               <Sparkles className="h-3.5 w-3.5" /> Practice arena
             </span>
-            <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-              Build a <span className="gradient-text italic">practice set</span>
+            <h1 className="mt-3 font-display font-bold text-foreground text-page">
+              Build a <span className="gradient-text">practice set</span>
             </h1>
-            <p className="mt-1.5 max-w-md text-[13px] leading-6 text-muted-foreground sm:text-sm">
+            <p className="mt-1.5 max-w-md text-sm leading-6 text-muted-foreground sm:text-sm">
               Pick how you want to train, choose a size and start. Every answer is graded instantly.
             </p>
           </div>
-          <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
             {heroStats.map((stat) => (
-              <div key={stat.label} className="rounded-2xl border border-border bg-surface/60 px-4 py-3 backdrop-blur">
+              <div key={stat.label} className="rounded-2xl border border-border bg-surface/60 px-3 py-3 backdrop-blur">
                 <stat.icon className="h-4 w-4 text-brand dark:text-primary" />
                 <dd className="mt-2 font-display text-2xl font-bold leading-none text-foreground">{stat.value}</dd>
-                <dt className="mt-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{stat.label}</dt>
+                <dt className="mt-1 text-2xs font-bold uppercase tracking-wide text-muted-foreground">{stat.label}</dt>
               </div>
             ))}
           </dl>
@@ -372,9 +372,9 @@ export default function PracticePage() {
                   </span>
                   {active ? <CheckCircle2 className="h-4 w-4 text-brand dark:text-primary" /> : null}
                 </span>
-                <span className="mt-3 text-[9.5px] font-bold uppercase tracking-[0.14em] text-brand dark:text-primary">{item.tag}</span>
-                <span className="text-[13.5px] font-semibold text-foreground">{item.label}</span>
-                <span className="mt-0.5 text-[11px] leading-4 text-muted-foreground">{item.description}</span>
+                <span className="mt-3 text-2xs font-bold uppercase tracking-caps text-brand dark:text-primary">{item.tag}</span>
+                <span className="text-sm font-semibold text-foreground">{item.label}</span>
+                <span className="mt-0.5 text-2xs leading-4 text-muted-foreground">{item.description}</span>
               </motion.button>
             );
           })}
@@ -416,8 +416,8 @@ export default function PracticePage() {
                               <Icon className="h-4 w-4" />
                             </span>
                             <span className="min-w-0 flex-1">
-                              <span className="block text-[12.5px] font-semibold leading-4 text-foreground">{subject.subjectName}</span>
-                              <span className="block text-[10.5px] text-muted-foreground">{subject.questionCount} questions</span>
+                              <span className="block text-xs font-semibold leading-4 text-foreground">{subject.subjectName}</span>
+                              <span className="block text-2xs text-muted-foreground">{subject.questionCount} questions</span>
                             </span>
                             {active ? <Check className="h-4 w-4 shrink-0 text-brand dark:text-primary" /> : null}
                           </button>
@@ -426,7 +426,7 @@ export default function PracticePage() {
                     </div>
                   </div>
                   <details className="rounded-xl border border-border bg-surface/40 px-3.5 py-3">
-                    <summary className="cursor-pointer text-[12.5px] font-medium text-foreground">
+                    <summary className="cursor-pointer text-xs font-medium text-foreground">
                       Optional filters — question type &amp; difficulty
                     </summary>
                     <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -474,7 +474,7 @@ export default function PracticePage() {
                     </Field>
                   </div>
                   <details className="rounded-xl border border-border bg-surface/40 px-3.5 py-3">
-                    <summary className="cursor-pointer text-[12.5px] font-medium text-foreground">
+                    <summary className="cursor-pointer text-xs font-medium text-foreground">
                       Optional filters — question type &amp; difficulty
                     </summary>
                     <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -502,7 +502,7 @@ export default function PracticePage() {
               {mode === 'custom' || mode === 'random' ? (
                 <div className="space-y-3">
                   {mode === 'random' ? (
-                    <p className="text-[12.5px] leading-6 text-muted-foreground">
+                    <p className="text-xs leading-6 text-muted-foreground">
                       A mixed set of {count} questions from the whole bank. Want a narrower set? Open the optional filters below.
                     </p>
                   ) : null}
@@ -511,7 +511,7 @@ export default function PracticePage() {
                     open={mode === 'custom'}
                     className="rounded-xl border border-border bg-surface/40 px-3.5 py-3"
                   >
-                    <summary className="cursor-pointer text-[12.5px] font-medium text-foreground">
+                    <summary className="cursor-pointer text-xs font-medium text-foreground">
                       {mode === 'custom' ? 'Filters' : 'Optional filters — year, paper, subject, type, marks & more'}
                     </summary>
                     <div className="mt-3 space-y-3">
@@ -649,12 +649,12 @@ export default function PracticePage() {
                       </Select>
                     </Field>
                   </div>
-                  <p className="text-[12px] text-muted-foreground">Questions keep the original paper order.</p>
+                  <p className="text-xs text-muted-foreground">Questions keep the original paper order.</p>
                 </div>
               ) : null}
 
               {mode === 'weak' ? (
-                <p className="text-[13px] leading-6 text-muted-foreground">
+                <p className="text-sm leading-6 text-muted-foreground">
                   Targets topics where your accuracy is below 70% (after 2+ attempts). Solve a few questions in other modes to unlock it.
                 </p>
               ) : null}
@@ -669,7 +669,7 @@ export default function PracticePage() {
                       <option value="all">Everything queued</option>
                     </Select>
                   </Field>
-                  <p className="text-[12px] text-muted-foreground">Mistakes leave the queue once you answer them correctly.</p>
+                  <p className="text-xs text-muted-foreground">Mistakes leave the queue once you answer them correctly.</p>
                 </div>
               ) : null}
 
@@ -683,7 +683,7 @@ export default function PracticePage() {
                         key={value}
                         onClick={() => setCount(value)}
                         className={cn(
-                          'rounded-lg border px-3 py-1.5 text-[12px] font-semibold transition-colors',
+                          'rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors',
                           count === value
                             ? 'border-primary bg-primary text-primary-foreground'
                             : 'border-border bg-surface/60 text-muted-foreground hover:border-primary/40 hover:text-foreground'
@@ -702,7 +702,7 @@ export default function PracticePage() {
                         className="h-9 w-20 text-center"
                         aria-label="Custom question count"
                       />
-                      <span className="text-[11px] text-muted-foreground">max 65</span>
+                      <span className="text-2xs text-muted-foreground">max 65</span>
                     </div>
                   </div>
                 </div>
@@ -714,7 +714,7 @@ export default function PracticePage() {
           {/* Your set */}
           <aside className="card relative overflow-hidden p-5 lg:sticky lg:top-20">
             <div className="glow-orb -right-12 -top-12 h-36 w-36 bg-primary/20" aria-hidden />
-            <p className="relative text-[10.5px] font-bold uppercase tracking-[0.16em] text-brand dark:text-primary">Your set</p>
+            <p className="relative text-2xs font-bold uppercase tracking-caps text-brand dark:text-primary">Your set</p>
             <div className="relative mt-2 flex items-end gap-2">
               <motion.span
                 key={setSize}
@@ -724,11 +724,11 @@ export default function PracticePage() {
               >
                 {mode === 'weak' || mode === 'revision' ? count : setSize}
               </motion.span>
-              <span className="pb-1 text-[12px] text-muted-foreground">
+              <span className="pb-1 text-xs text-muted-foreground">
                 {mode === 'weak' || mode === 'revision' ? 'questions at most' : 'questions'}
               </span>
             </div>
-            <ul className="relative mt-4 space-y-2.5 border-t border-border pt-4 text-[12.5px] text-muted-foreground">
+            <ul className="relative mt-4 space-y-2.5 border-t border-border pt-4 text-xs text-muted-foreground">
               <SummaryRow icon={activeMode.icon} label="Mode" value={activeMode.label} />
               {(mode === 'subject' || mode === 'topic') && (topicName && mode === 'topic' ? topicName : subjectName) ? (
                 <SummaryRow
@@ -756,7 +756,7 @@ export default function PracticePage() {
               >
                 Start practice
               </Button>
-              <p className="flex items-start gap-1.5 text-[11px] leading-4 text-muted-foreground">
+              <p className="flex items-start gap-1.5 text-2xs leading-4 text-muted-foreground">
                 <Sparkles className="mt-0.5 h-3 w-3 shrink-0 text-brand dark:text-primary" />
                 Answer a question and similar flash cards appear under it.
               </p>
@@ -770,8 +770,8 @@ export default function PracticePage() {
 
 function StepTitle({ step, title }: { step: number; title: string }) {
   return (
-    <h2 className="flex items-center gap-2.5 font-display text-lg font-bold text-foreground">
-      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-[13px] font-bold text-primary-foreground">{step}</span>
+    <h2 className="flex items-center gap-2.5 font-display font-bold text-foreground text-card">
+      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">{step}</span>
       {title}
     </h2>
   );

@@ -15,12 +15,12 @@ export function AuthErrorNotice({ error, fallback, title }: { error: unknown; fa
       <InlineNotice tone="warning" title="Another device is signed in" icon={<Laptop className="h-4 w-4" />}>
         <p>{message}</p>
         {data?.activeDevice ? (
-          <p className="mt-1 text-[12px]">
+          <p className="mt-1 text-xs">
             Active: <span className="font-medium text-foreground">{data.activeDevice.name}</span>
             {data.lastActivityAt ? ` · last activity ${relativeTime(data.lastActivityAt)}` : ''}. Your session on that device was <strong>not</strong> ended.
           </p>
         ) : null}
-        <p className="mt-1 text-[12px]">If you no longer have access to it, you can sign in here automatically once it has been idle for a while.</p>
+        <p className="mt-1 text-xs">If you no longer have access to it, you can sign in here automatically once it has been idle for a while.</p>
       </InlineNotice>
     );
   }

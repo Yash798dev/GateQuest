@@ -43,8 +43,8 @@ export function Tabs<T extends string>({
             aria-selected={active}
             onClick={() => onChange(tab.value)}
             className={cn(
-              'relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg font-medium transition-colors',
-              size === 'sm' ? 'px-2.5 py-1.5 text-xs' : 'px-3.5 py-2 text-[13px]',
+              'relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg font-display font-semibold transition-colors',
+              size === 'sm' ? 'px-2.5 py-1.5 text-xs' : 'px-3.5 py-2 text-sm',
               fullWidth && 'flex-1',
               active ? 'text-foreground' : 'text-muted-foreground hover:bg-secondary/60 hover:text-foreground'
             )}
@@ -61,7 +61,7 @@ export function Tabs<T extends string>({
             {typeof tab.count === 'number' ? (
               <span
                 className={cn(
-                  'relative rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums',
+                  'relative rounded-full px-1.5 py-0.5 text-2xs font-semibold tabular-nums',
                   active ? 'bg-primary/15 text-brand dark:text-primary' : 'bg-secondary text-muted-foreground'
                 )}
               >

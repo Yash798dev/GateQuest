@@ -226,7 +226,7 @@ export function PyqQuestion({ questionId, set }: { questionId: string; set?: Que
 
   return (
     <div className="space-y-4">
-      <nav className="text-[13px] text-muted-foreground" aria-label="Breadcrumb">
+      <nav className="text-sm text-muted-foreground" aria-label="Breadcrumb">
         {(set ? set.crumbs : [{ label: 'Papers', to: '/app/pyq' }, { label: `GATE ${year ?? '…'}`, to: backHref }]).map((crumb) => (
           <span key={crumb.to}>
             <Link to={crumb.to} className="underline-offset-2 hover:text-foreground hover:underline">{crumb.label}</Link>
@@ -241,14 +241,14 @@ export function PyqQuestion({ questionId, set }: { questionId: string; set?: Que
           {/* Title row */}
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+              <h1 className="font-display font-bold text-page">
                 Q.{(set ? (index >= 0 ? index + 1 : undefined) : q?.questionNumber) ?? '…'}
                 <span className="ml-2 text-xl font-semibold text-muted-foreground sm:text-2xl">
                   of {total ?? '…'} · {set ? set.title : `GATE ${year ?? ''}`}
                 </span>
               </h1>
               {set ? (
-                <p className="mt-2 text-[13px] text-muted-foreground">
+                <p className="mt-2 text-sm text-muted-foreground">
                   GATE {year ?? '…'} · question {q?.questionNumber ?? '…'} in the paper
                 </p>
               ) : null}
@@ -287,7 +287,7 @@ export function PyqQuestion({ questionId, set }: { questionId: string; set?: Que
             )}
           </div>
 
-          <p className="text-[12.5px] text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             Source: GATE {year}{q?.session?.paper?.exam?.departmentName ? `, ${q.session.paper.exam.departmentName}` : ''}. Solution and explanation from the official key dataset.
           </p>
 
@@ -353,7 +353,7 @@ export function PyqQuestion({ questionId, set }: { questionId: string; set?: Que
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.25, duration: 0.5 }}
-                        className={cn('text-[15px] font-semibold italic', win ? 'text-success' : 'text-destructive')}
+                        className={cn('text-base font-semibold italic', win ? 'text-success' : 'text-destructive')}
                       >
                         {win ? '✓ ' : '✗ '}“{quote.text}”
                       </motion.p>
@@ -362,7 +362,7 @@ export function PyqQuestion({ questionId, set }: { questionId: string; set?: Que
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
                           transition={{ delay: 0.5 }}
-                          className="mt-0.5 text-[11.5px] text-muted-foreground"
+                          className="mt-0.5 text-xs text-muted-foreground"
                         >
                           Added to your mistake book
                         </motion.p>
@@ -371,7 +371,7 @@ export function PyqQuestion({ questionId, set }: { questionId: string; set?: Que
                   );
                 })()
               ) : (
-                <p className="text-[12px] text-muted-foreground">Answer revealed · not counted in your progress.</p>
+                <p className="text-xs text-muted-foreground">Answer revealed · not counted in your progress.</p>
               )}
               <SolutionPanel
                 questionId={questionId}
@@ -398,7 +398,7 @@ export function PyqQuestion({ questionId, set }: { questionId: string; set?: Que
             <Button variant="outline" disabled={!prev} onClick={() => go(prev)} leftIcon={<ArrowLeft className="h-4 w-4" />}>
               {prev ? shortName(prev) : 'Previous'}
             </Button>
-            <Link to={backHref} className="text-[13px] font-medium text-muted-foreground hover:text-foreground">
+            <Link to={backHref} className="text-sm font-medium text-muted-foreground hover:text-foreground">
               <ListChecks className="mr-1.5 inline h-4 w-4" /> All questions
             </Link>
             <Button variant="outline" disabled={!next} onClick={() => go(next)} rightIcon={<ArrowRight className="h-4 w-4" />}>
@@ -410,8 +410,8 @@ export function PyqQuestion({ questionId, set }: { questionId: string; set?: Que
         {/* Palette */}
         <aside className="lg:sticky lg:top-20 lg:self-start">
           <div className="rounded-2xl border border-border bg-card p-5">
-            <h2 className="font-display text-lg font-bold">{set ? set.title : `GATE ${year ?? ''}`}</h2>
-            <p className="mb-4 text-[13px] text-muted-foreground">
+            <h2 className="font-display font-bold text-card">{set ? set.title : `GATE ${year ?? ''}`}</h2>
+            <p className="mb-4 text-sm text-muted-foreground">
               {counts.right + counts.wrong} of {list.length || '…'} tried · {counts.right} right
             </p>
             <div className="grid max-h-[50vh] grid-cols-6 gap-2 overflow-y-auto p-1">
@@ -423,7 +423,7 @@ export function PyqQuestion({ questionId, set }: { questionId: string; set?: Que
                   title={set ? shortName(item) : undefined}
                   aria-current={item.id === questionId ? 'true' : undefined}
                   className={cn(
-                    'flex h-10 items-center justify-center rounded-lg border text-[13px] font-bold tabular-nums transition-all',
+                    'flex h-10 items-center justify-center rounded-lg border text-sm font-bold tabular-nums transition-all',
                     STATUS_STYLE[questionStatus(item)],
                     item.id === questionId && 'ring-2 ring-primary ring-offset-2 ring-offset-card'
                   )}
@@ -433,7 +433,7 @@ export function PyqQuestion({ questionId, set }: { questionId: string; set?: Que
               ))}
               {list.length === 0 ? Array.from({ length: 12 }).map((_, i) => <Skeleton key={i} className="h-10 w-full" />) : null}
             </div>
-            <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-muted-foreground">
+            <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
               <li className="flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-sm bg-success" /> Right</li>
               <li className="flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-sm bg-destructive" /> Wrong</li>
               <li className="flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-sm bg-secondary ring-1 ring-border" /> Not tried</li>
@@ -472,7 +472,7 @@ function Confetti() {
 
 function Chip({ children }: { children: ReactNode }) {
   return (
-    <span className="rounded-full border border-border bg-secondary/70 px-3 py-1 text-[12px] font-semibold text-foreground">{children}</span>
+    <span className="rounded-full border border-border bg-secondary/70 px-3 py-1 text-xs font-semibold text-foreground">{children}</span>
   );
 }
 

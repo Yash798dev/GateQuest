@@ -59,11 +59,11 @@ export function PyqPapers() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">Papers</p>
-        <h1 className="mt-1 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+        <p className="text-2xs font-bold uppercase tracking-caps text-muted-foreground">Papers</p>
+        <h1 className="mt-1 font-display font-bold text-page">
           {loading ? 'GATE papers' : `${papers.length} GATE papers, ${papers[papers.length - 1]?.year}–${papers[0]?.year}`}
         </h1>
-        <p className="mt-2 max-w-2xl text-[14px] leading-6 text-muted-foreground">
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
           Open a paper to answer its questions one by one with official solutions, or take it as a timed mock.
         </p>
       </div>
@@ -76,7 +76,7 @@ export function PyqPapers() {
               <button
                 key={p.year}
                 onClick={() => navigate(`/app/pyq?year=${p.year}`)}
-                className="rounded-xl border-2 border-success/50 bg-card px-3.5 py-2 text-[13px] font-bold text-foreground transition-colors hover:border-success hover:bg-success/10"
+                className="rounded-xl border-2 border-success/50 bg-card px-3.5 py-2 text-sm font-bold text-foreground transition-colors hover:border-success hover:bg-success/10"
               >
                 {p.year}
               </button>
@@ -84,8 +84,8 @@ export function PyqPapers() {
       </div>
 
       <div>
-        <h2 className="text-lg font-bold">All papers</h2>
-        <p className="text-[12px] text-muted-foreground">Newest first · your progress is tracked per paper.</p>
+        <h2 className="font-bold text-section">All papers</h2>
+        <p className="text-xs text-muted-foreground">Newest first · your progress is tracked per paper.</p>
         <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {loading
             ? Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="h-32 w-full" />)
@@ -101,8 +101,8 @@ export function PyqPapers() {
                     <div className="pointer-events-none relative z-10 flex items-center gap-3">
                       <span className="font-display text-3xl font-bold tracking-tight">{p.year}</span>
                       <div className="min-w-0">
-                        <p className="truncate text-[14px] font-semibold">GATE {p.year}</p>
-                        <p className="text-[12px] text-muted-foreground">
+                        <p className="truncate text-sm font-semibold">GATE {p.year}</p>
+                        <p className="text-xs text-muted-foreground">
                           {p.tried} of {p.total} tried · {p.right} right
                         </p>
                       </div>
@@ -111,7 +111,7 @@ export function PyqPapers() {
                       <span className="bg-success" style={{ width: `${right}%` }} />
                       <span className="bg-destructive" style={{ width: `${wrong}%` }} />
                     </div>
-                    <div className="relative z-10 mt-3 flex items-center gap-2 text-[11.5px] font-semibold">
+                    <div className="relative z-10 mt-3 flex items-center gap-2 text-xs font-semibold">
                       <span className="inline-flex items-center gap-1 rounded-full bg-success/15 px-2.5 py-1 text-success">
                         <BookOpen className="h-3 w-3" /> Open paper
                       </span>

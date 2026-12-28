@@ -31,8 +31,8 @@ export function StatCard({
     <div className={cn('card card-hover group relative overflow-hidden p-4 sm:p-5', className)}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{label}</p>
-          <p className="mt-1.5 font-display text-2xl font-bold leading-tight tracking-tight text-foreground">{value}</p>
+          <p className="text-2xs font-semibold uppercase tracking-wider text-muted-foreground">{label}</p>
+          <p className="mt-1.5 font-display text-2xl font-bold tabular-nums leading-tight tracking-tight text-foreground">{value}</p>
           {hint ? <p className="mt-1 text-xs leading-5 text-muted-foreground">{hint}</p> : null}
         </div>
         {icon ? (

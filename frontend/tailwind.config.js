@@ -68,9 +68,24 @@ export default {
         '3xl': '1.5rem'
       },
       fontFamily: {
-        sans: ['Outfit', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
-        display: ['Fraunces', 'Georgia', 'Cambria', 'serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace']
+        sans: ['var(--font-body)'],
+        display: ['var(--font-heading)'],
+        mono: ['var(--font-mono)']
+      },
+      // Fluid type scale; the sizes live in globals.css. Keep the names in sync with utils/cn.ts.
+      fontSize: {
+        '2xs': ['var(--text-2xs)', { lineHeight: '1.45' }],
+        xs: ['var(--text-xs)', { lineHeight: '1.5' }],
+        sm: ['var(--text-sm)', { lineHeight: '1.55' }],
+        base: ['var(--text-base)', { lineHeight: '1.65' }],
+        question: ['var(--text-question)', { lineHeight: '1.75' }],
+        card: ['var(--text-card)', { lineHeight: '1.35', letterSpacing: '-0.01em' }],
+        section: ['var(--text-section)', { lineHeight: '1.28', letterSpacing: '-0.015em' }],
+        page: ['var(--text-page)', { lineHeight: '1.2', letterSpacing: '-0.022em' }],
+        hero: ['var(--text-hero)', { lineHeight: '1.08', letterSpacing: '-0.03em' }]
+      },
+      letterSpacing: {
+        caps: '0.08em'
       },
       boxShadow: {
         glow: '0 0 0 1px hsl(var(--primary) / 0.3), 0 10px 34px -14px hsl(var(--primary) / 0.28)',

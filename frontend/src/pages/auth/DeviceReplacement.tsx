@@ -108,8 +108,8 @@ export default function DeviceReplacement() {
       {step === 3 ? (
         <div className="space-y-4 text-center">
           <CheckCircle2 className="mx-auto h-10 w-10 text-success" />
-          <p className="text-[14px] leading-6 text-foreground">{doneMessage}</p>
-          <p className="text-[12.5px] text-muted-foreground">Your trial and Premium dates will not change.</p>
+          <p className="text-sm leading-6 text-foreground">{doneMessage}</p>
+          <p className="text-xs text-muted-foreground">Your trial and Premium dates will not change.</p>
           <Link to="/login"><Button variant="outline">Back to sign in</Button></Link>
         </div>
       ) : null}

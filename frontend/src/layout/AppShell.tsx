@@ -52,7 +52,7 @@ function Topbar({ onMenu, onHelp }: { onMenu: () => void; onHelp: () => void }) 
   }, [location.pathname]);
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-border bg-background/85 px-3 backdrop-blur-xl sm:gap-3 sm:px-5">
+    <header className="sticky top-0 z-30 flex h-16 items-center gap-1 border-b border-border bg-background/85 px-2 min-[360px]:gap-2 min-[360px]:px-3 backdrop-blur-xl sm:gap-3 sm:px-5">
       <button
         onClick={onMenu}
         className="rounded-lg p-2 text-muted-foreground hover:bg-secondary hover:text-foreground md:hidden"
@@ -72,7 +72,7 @@ function Topbar({ onMenu, onHelp }: { onMenu: () => void; onHelp: () => void }) 
           <Link
             to="/app/achievements"
             title={`Level ${progress.level.level} · ${progress.level.name}`}
-            className="flex items-center gap-2.5 rounded-full border border-border bg-surface/70 px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-primary/40"
+            className="flex items-center gap-2 rounded-full border border-border bg-surface/70 px-2 py-1.5 text-xs min-[360px]:gap-2.5 min-[360px]:px-3 font-semibold text-foreground transition-colors hover:border-primary/40"
           >
             <span className="inline-flex items-center gap-1"><Flame className="h-3.5 w-3.5 text-warning" />{progress.currentStreak}</span>
             <span className="h-3 w-px bg-border" />
@@ -82,7 +82,7 @@ function Topbar({ onMenu, onHelp }: { onMenu: () => void; onHelp: () => void }) 
 
         <button
           onClick={onHelp}
-          className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface/70 px-2.5 py-1.5 text-[11.5px] font-medium text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"
+          className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface/70 px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"
           aria-label="How to use GATE QUEST"
           title="How to use GATE QUEST"
           data-testid="open-help-guide"
@@ -129,14 +129,14 @@ function Topbar({ onMenu, onHelp }: { onMenu: () => void; onHelp: () => void }) 
                   <div className="p-1">
                     <Link
                       to="/app/profile"
-                      className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-[13px] text-foreground hover:bg-secondary"
+                      className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm text-foreground hover:bg-secondary"
                       role="menuitem"
                     >
                       <UserIcon className="h-4 w-4 text-muted-foreground" /> Profile & settings
                     </Link>
                     <Link
                       to="/app/achievements"
-                      className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-[13px] text-foreground hover:bg-secondary"
+                      className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm text-foreground hover:bg-secondary"
                       role="menuitem"
                     >
                       <Trophy className="h-4 w-4 text-muted-foreground" /> Achievements
@@ -144,7 +144,7 @@ function Topbar({ onMenu, onHelp }: { onMenu: () => void; onHelp: () => void }) 
                     {user?.isAdmin ? (
                       <Link
                         to="/app/admin"
-                        className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-[13px] text-foreground hover:bg-secondary"
+                        className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm text-foreground hover:bg-secondary"
                         role="menuitem"
                       >
                         <ShieldCheck className="h-4 w-4 text-muted-foreground" /> Admin console
@@ -152,7 +152,7 @@ function Topbar({ onMenu, onHelp }: { onMenu: () => void; onHelp: () => void }) 
                     ) : null}
                     <Link
                       to="/app/feedback"
-                      className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-[13px] text-foreground hover:bg-secondary"
+                      className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm text-foreground hover:bg-secondary"
                       role="menuitem"
                     >
                       <MessageSquareHeart className="h-4 w-4 text-muted-foreground" /> Send feedback
@@ -162,7 +162,7 @@ function Topbar({ onMenu, onHelp }: { onMenu: () => void; onHelp: () => void }) 
                         logout();
                         navigate('/login', { replace: true });
                       }}
-                      className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[13px] text-destructive hover:bg-destructive/10"
+                      className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm text-destructive hover:bg-destructive/10"
                       role="menuitem"
                     >
                       <LogOut className="h-4 w-4" /> Log out
@@ -195,7 +195,7 @@ function MobileNav({ onMenu }: { onMenu: () => void }) {
             end={item.end}
             className={({ isActive }) =>
               cn(
-                'flex flex-1 flex-col items-center gap-0.5 py-2 text-[10px] font-medium transition-colors',
+                'flex flex-1 flex-col items-center gap-0.5 py-2 text-2xs font-medium transition-colors',
                 isActive ? 'text-brand dark:text-primary' : 'text-muted-foreground'
               )
             }
@@ -206,7 +206,7 @@ function MobileNav({ onMenu }: { onMenu: () => void }) {
         ))}
         <button
           onClick={onMenu}
-          className="flex flex-1 flex-col items-center gap-0.5 py-2 text-[10px] font-medium text-muted-foreground"
+          className="flex flex-1 flex-col items-center gap-0.5 py-2 text-2xs font-medium text-muted-foreground"
         >
           <Menu className="h-5 w-5" />
           More
@@ -236,7 +236,7 @@ function WelcomeTour() {
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="font-display text-base font-bold text-foreground">Welcome to GATE QUEST</h2>
-          <p className="mt-0.5 text-[12.5px] text-muted-foreground">Everything lives in the menu, in four groups:</p>
+          <p className="mt-0.5 text-xs text-muted-foreground">Everything lives in the menu, in four groups:</p>
         </div>
         <button onClick={dismiss} className="rounded-lg p-1.5 text-muted-foreground hover:bg-secondary hover:text-foreground" aria-label="Dismiss welcome">
           <X className="h-4 w-4" />
@@ -247,14 +247,14 @@ function WelcomeTour() {
           <div key={st.title} className="flex items-start gap-2.5 rounded-xl border border-border bg-surface/40 p-3">
             <st.icon className="mt-0.5 h-4 w-4 shrink-0 text-brand dark:text-primary" />
             <div>
-              <p className="text-[12.5px] font-semibold text-foreground">{st.title}</p>
-              <p className="text-[11.5px] leading-5 text-muted-foreground">{st.body}</p>
+              <p className="text-xs font-semibold text-foreground">{st.title}</p>
+              <p className="text-xs leading-5 text-muted-foreground">{st.body}</p>
             </div>
           </div>
         ))}
       </div>
       <div className="mt-3 flex justify-end">
-        <button onClick={dismiss} className="rounded-lg bg-primary px-3.5 py-1.5 text-[12.5px] font-semibold text-primary-foreground">Got it</button>
+        <button onClick={dismiss} className="rounded-lg bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground">Got it</button>
       </div>
     </div>
   );
@@ -342,7 +342,7 @@ export function AppShell() {
       <aside
         className={cn(
           'fixed inset-y-0 left-0 z-40 hidden border-r border-border bg-card/70 backdrop-blur-xl transition-[width] duration-300 ease-out md:block',
-          collapsed ? 'w-[72px]' : 'w-[248px]'
+          collapsed ? 'w-[72px]' : 'w-[15.5rem]'
         )}
         data-testid="sidebar"
       >
@@ -382,7 +382,7 @@ export function AppShell() {
       <div
         className={cn(
           'relative transition-[padding] duration-300 ease-out md:pl-[72px]',
-          collapsed ? 'lg:pl-[72px]' : 'lg:pl-[248px]'
+          collapsed ? 'lg:pl-[72px]' : 'lg:pl-[15.5rem]'
         )}
       >
         <Topbar onMenu={() => setDrawerOpen(true)} onHelp={() => setHelpOpen(true)} />

@@ -80,7 +80,7 @@ export function AnswerInput({
 
   if (list.length === 0) {
     return (
-      <p className="rounded-xl border border-warning/30 bg-warning/10 px-3.5 py-3 text-[13px] text-muted-foreground">
+      <p className="rounded-xl border border-warning/30 bg-warning/10 px-3.5 py-3 text-sm text-muted-foreground">
         This question has no options in the imported source. It can still be reviewed, but it cannot be answered here.
       </p>
     );
@@ -127,7 +127,7 @@ export function AnswerInput({
           >
             <span
               className={cn(
-                'mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center border text-[11px] font-bold',
+                'mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center border text-2xs font-bold',
                 type === 'MCQ' ? 'rounded-full' : 'rounded-md',
                 active
                   ? 'border-primary bg-primary text-primary-foreground'
@@ -139,7 +139,7 @@ export function AnswerInput({
             >
               {label}
             </span>
-            <span className="min-w-0 flex-1 whitespace-pre-wrap break-words pt-0.5 text-sm leading-6 text-foreground">
+            <span className="min-w-0 flex-1 whitespace-pre-wrap break-words pt-0.5 font-sans text-base leading-[1.7] text-foreground">
               <MathText text={option.optionText} />
             </span>
             {showCorrect ? (

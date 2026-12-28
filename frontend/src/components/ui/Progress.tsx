@@ -31,7 +31,7 @@ export function ProgressBar({
   return (
     <div className={cn('w-full', className)}>
       {showLabel || label ? (
-        <div className="mb-1.5 flex items-center justify-between text-[11px] font-medium text-muted-foreground">
+        <div className="mb-1.5 flex items-center justify-between text-2xs font-medium text-muted-foreground">
           <span>{label}</span>
           {showLabel ? <span className="tabular-nums">{Math.round(percent)}%</span> : null}
         </div>

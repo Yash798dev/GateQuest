@@ -63,7 +63,7 @@ export function DepartmentPanel({ onChanged }: { onChanged: () => void }) {
         icon={<GraduationCap className="h-4 w-4" />}
         action={
           <div className="flex items-center gap-2">
-            <Select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Status" className="h-9 w-auto py-1.5 text-[13px]">
+            <Select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Status" className="h-9 w-auto py-1.5 text-sm">
               <option value="PENDING">Pending</option>
               <option value="APPROVED">Approved</option>
               <option value="REJECTED">Declined</option>
@@ -82,7 +82,7 @@ export function DepartmentPanel({ onChanged }: { onChanged: () => void }) {
           <EmptyState title="No requests" description="Nothing is waiting for review." />
         ) : (
           rows.map((row) => (
-            <div key={row.id} className="rounded-xl border border-border bg-surface/40 p-4 text-[13px]" data-testid="department-request">
+            <div key={row.id} className="rounded-xl border border-border bg-surface/40 p-4 text-sm" data-testid="department-request">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0">
                   <p className="font-semibold text-foreground">

@@ -112,7 +112,7 @@ export function RichText({ text, className }: { text: string | null | undefined;
   if (!text) return null;
 
   return (
-    <div className={cn('rich-text space-y-2.5 text-[15px] leading-7 text-foreground', className)}>
+    <div className={cn('rich-text reading space-y-3 text-question font-medium text-foreground', className)}>
       {blocks.map((block, index) => {
         if (looksLikeCode(block)) {
           return <CodeBlock key={index} code={block} />;
@@ -123,7 +123,7 @@ export function RichText({ text, className }: { text: string | null | undefined;
           return (
             <ul key={index} className="my-1 space-y-1 pl-5">
               {lines.map((line, lineIndex) => (
-                <li key={lineIndex} className="list-disc leading-7">
+                <li key={lineIndex} className="list-disc">
                   <MathText text={line.replace(/^\s*[-•*]\s+/, '')} />
                 </li>
               ))}

@@ -379,7 +379,7 @@ export default function MockRunner() {
             <Monitor className="h-6 w-6" />
           </span>
           <h1 className="mt-4 font-display text-lg font-bold text-foreground">Use a laptop or desktop</h1>
-          <p className="mt-1.5 text-[13px] leading-6 text-muted-foreground">
+          <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
             Mock exams can only be written on a laptop or desktop computer with a window at least 1024&nbsp;px wide.
             Phones and tablets are not supported. Your timer keeps running, so switch devices or widen this window to continue.
           </p>
@@ -418,11 +418,11 @@ export default function MockRunner() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background p-4">
         <div className="card w-full max-w-xl p-5 sm:p-6">
-          <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-brand dark:text-primary">
+          <div className="flex items-center gap-2 text-2xs font-bold uppercase tracking-caps text-brand dark:text-primary">
             <ShieldCheck className="h-3.5 w-3.5" /> Proctored exam · In progress
           </div>
-          <h1 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-foreground">{detail.testName}</h1>
-          <p className="mt-1 text-[13px] leading-6 text-muted-foreground">
+          <h1 className="mt-2 font-display font-bold text-foreground text-page">{detail.testName}</h1>
+          <p className="mt-1 text-sm leading-6 text-muted-foreground">
             {sessionLabel ? `${sessionLabel} · ` : ''}
             Your timer is already running on the server and does not pause at this screen.
           </p>
@@ -435,13 +435,13 @@ export default function MockRunner() {
               { label: 'Time left', value: examClock(timeLeft) }
             ].map((item) => (
               <div key={item.label} className="rounded-xl border border-border bg-surface/60 px-3 py-2">
-                <p className="text-[9.5px] font-semibold uppercase tracking-wider text-muted-foreground">{item.label}</p>
-                <p className="mt-0.5 font-mono text-[15px] font-bold text-foreground">{item.value}</p>
+                <p className="text-2xs font-semibold uppercase tracking-wider text-muted-foreground">{item.label}</p>
+                <p className="mt-0.5 font-display text-base font-bold tabular-nums text-foreground">{item.value}</p>
               </div>
             ))}
           </div>
 
-          <ul className="mt-4 space-y-2 rounded-xl border border-border bg-surface/40 p-3.5 text-[12.5px] leading-5 text-muted-foreground">
+          <ul className="mt-4 space-y-2 rounded-xl border border-border bg-surface/40 p-3.5 text-xs leading-5 text-muted-foreground">
             <li className="flex gap-2"><Maximize className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> The exam reopens in full-screen. Stay on this tab until you submit.</li>
             <li className="flex gap-2"><ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-warning" /> Switching tabs or windows, exiting full-screen, copying text or taking screenshots counts as a violation. {EXAM_MAX_VIOLATIONS} violations submit the paper automatically.</li>
             <li className="flex gap-2"><Calculator className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> The on-screen Casio-style scientific calculator is available from the top bar.</li>
@@ -459,7 +459,7 @@ export default function MockRunner() {
                   navigate('/app/mock-tests');
                 }
               }}
-              className="text-center text-[11.5px] text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
+              className="text-center text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
             >
               Back to Mock Tests (timer keeps running)
             </button>
@@ -479,19 +479,19 @@ export default function MockRunner() {
         <div className="fixed inset-0 z-[90] flex flex-col items-center justify-center gap-2 bg-background text-center" role="alert">
           <ShieldAlert className="h-8 w-8 text-warning" />
           <p className="font-display text-base font-bold text-foreground">Exam content hidden</p>
-          <p className="text-[13px] text-muted-foreground">Click back into this window to continue. Screenshots are not allowed.</p>
+          <p className="text-sm text-muted-foreground">Click back into this window to continue. Screenshots are not allowed.</p>
         </div>
       ) : null}
       {/* Exam top bar */}
       <header className="sticky top-0 z-30 border-b border-border bg-card/95 backdrop-blur">
         <div className="mx-auto flex w-full max-w-[1600px] flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2 sm:px-4">
           <div className="flex min-w-[8.5rem] flex-1 items-center gap-2.5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary font-display text-[11px] font-extrabold tracking-tight text-primary-foreground">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary font-display text-2xs font-extrabold tracking-tight text-primary-foreground">
               <Zap className="h-4 w-4" strokeWidth={2.5} />
             </span>
             <div className="min-w-0">
-              <p className="truncate text-[13px] font-bold text-foreground">{detail.testName}</p>
-              <p className="truncate text-[10.5px] text-muted-foreground">
+              <p className="truncate text-sm font-bold text-foreground">{detail.testName}</p>
+              <p className="truncate text-2xs text-muted-foreground">
                 Candidate: <span className="font-medium text-foreground">{candidateName}</span>
                 <span className="hidden sm:inline"> · {detail.totalQuestions} questions · {formatNumber(detail.totalMarks)} marks</span>
               </p>
@@ -502,15 +502,15 @@ export default function MockRunner() {
             {/* Autosave indicator */}
             <div className="hidden items-center md:flex" aria-live="polite">
               {networkDown || saveState === 'error' ? (
-                <span className="inline-flex items-center gap-1 rounded-lg border border-destructive/30 bg-destructive/10 px-2 py-1 text-[10.5px] font-medium text-destructive">
+                <span className="inline-flex items-center gap-1 rounded-lg border border-destructive/30 bg-destructive/10 px-2 py-1 text-2xs font-medium text-destructive">
                   <CloudOff className="h-3 w-3" /> Not saved
                 </span>
               ) : saveState === 'saving' ? (
-                <span className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface/70 px-2 py-1 text-[10.5px] text-muted-foreground">
+                <span className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface/70 px-2 py-1 text-2xs text-muted-foreground">
                   <Loader2 className="h-3 w-3 animate-spin" /> Saving…
                 </span>
               ) : saveState === 'saved' ? (
-                <span className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface/70 px-2 py-1 text-[10.5px] text-muted-foreground">
+                <span className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface/70 px-2 py-1 text-2xs text-muted-foreground">
                   <Check className="h-3 w-3 text-primary" /> Saved
                   {lastSavedAt ? (
                     <span className="hidden lg:inline">
@@ -528,7 +528,7 @@ export default function MockRunner() {
                 setCalculatorOpen(false);
                 setInstructionsOpen(true);
               }}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-surface/60 px-2.5 text-[12px] font-medium text-foreground transition-colors hover:border-primary/50"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-surface/60 px-2.5 text-xs font-medium text-foreground transition-colors hover:border-primary/50"
               title="View exam instructions"
               data-testid="open-instructions"
             >
@@ -540,7 +540,7 @@ export default function MockRunner() {
               type="button"
               onClick={() => setCalculatorOpen((v) => !v)}
               className={cn(
-                'inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-[12px] font-medium transition-colors',
+                'inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors',
                 calculatorOpen
                   ? 'border-primary bg-primary/15 text-foreground'
                   : 'border-border bg-surface/60 text-foreground hover:border-primary/50'
@@ -567,8 +567,8 @@ export default function MockRunner() {
             >
               <Timer className="h-3.5 w-3.5" />
               <div className="leading-none">
-                <span className="block text-[8.5px] font-semibold uppercase tracking-wider text-muted-foreground">Time Left</span>
-                <span className="block font-mono text-[14px] font-bold tabular-nums" data-testid="exam-timer">
+                <span className="block text-2xs font-semibold uppercase tracking-wider text-muted-foreground">Time Left</span>
+                <span className="block font-display text-sm font-bold tabular-nums" data-testid="exam-timer">
                   {examClock(timeLeft)}
                 </span>
               </div>
@@ -670,7 +670,7 @@ export default function MockRunner() {
             ) : null}
           </div>
 
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1 text-[10.5px] text-muted-foreground">
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1 text-2xs text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
               <ShieldCheck className="h-3.5 w-3.5 text-primary" /> Proctored exam · full-screen · answers autosave
             </span>
@@ -691,7 +691,7 @@ export default function MockRunner() {
               currentId={currentId}
               onSelect={goTo}
             />
-            <p className="rounded-xl border border-border bg-surface/50 px-3 py-2 text-[10.5px] leading-5 text-muted-foreground">
+            <p className="rounded-xl border border-border bg-surface/50 px-3 py-2 text-2xs leading-5 text-muted-foreground">
               <span className="font-semibold text-foreground">Tip:</span> use{' '}
               <span className="font-semibold text-foreground">Mark for Review &amp; Next</span> for questions to revisit. Marked
               questions that have an answer are evaluated normally.
@@ -765,19 +765,19 @@ export default function MockRunner() {
           <div className="grid grid-cols-3 gap-2 text-center">
             <div className="rounded-xl border border-primary/30 bg-primary/10 p-2.5">
               <p className="font-display text-xl font-bold text-foreground">{answeredTotal}</p>
-              <p className="text-[10px] font-medium text-muted-foreground">Answered</p>
+              <p className="text-2xs font-medium text-muted-foreground">Answered</p>
             </div>
             <div className="rounded-xl border border-border bg-surface/60 p-2.5">
               <p className="font-display text-xl font-bold text-foreground">{markedTotal}</p>
-              <p className="text-[10px] font-medium text-muted-foreground">Marked for review</p>
+              <p className="text-2xs font-medium text-muted-foreground">Marked for review</p>
             </div>
             <div className="rounded-xl border border-border bg-surface/60 p-2.5">
               <p className="font-display text-xl font-bold text-muted-foreground">{unattemptedTotal}</p>
-              <p className="text-[10px] font-medium text-muted-foreground">Unattempted</p>
+              <p className="text-2xs font-medium text-muted-foreground">Unattempted</p>
             </div>
           </div>
           {unattemptedTotal > 0 ? (
-            <div className="flex gap-2.5 rounded-xl border border-primary/30 bg-primary/10 px-3 py-2.5 text-[12px] leading-5 text-foreground">
+            <div className="flex gap-2.5 rounded-xl border border-primary/30 bg-primary/10 px-3 py-2.5 text-xs leading-5 text-foreground">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
               <span>
                 {unattemptedTotal} question{unattemptedTotal === 1 ? '' : 's'} will be treated as unattempted (0 marks). Negative
@@ -785,11 +785,11 @@ export default function MockRunner() {
               </span>
             </div>
           ) : (
-            <p className="flex items-center gap-1.5 text-[12px] text-foreground">
+            <p className="flex items-center gap-1.5 text-xs text-foreground">
               <CheckCircle2 className="h-4 w-4 text-primary" /> All questions answered. Ready to submit.
             </p>
           )}
-          <p className="text-[11px] leading-5 text-muted-foreground">
+          <p className="text-2xs leading-5 text-muted-foreground">
             Your score is computed on the server with the official GATE marking scheme. Accuracy is reported on attempted
             questions only; no official rank or percentile is claimed. Submitting also exits full-screen mode.
           </p>
@@ -811,17 +811,17 @@ export default function MockRunner() {
                 <ShieldAlert className="h-6 w-6" />
               </span>
               <div className="min-w-0">
-                <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-destructive">
+                <p className="text-2xs font-bold uppercase tracking-caps text-destructive">
                   Proctoring warning · Violation {violation.count} of {EXAM_MAX_VIOLATIONS}
                 </p>
                 <h2 id="proctor-warning-title" className="mt-1 font-display text-xl font-bold text-foreground">
                   {violation.title}
                 </h2>
-                <p className="mt-1.5 text-[13px] leading-6 text-muted-foreground">{violation.detail}</p>
+                <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{violation.detail}</p>
               </div>
             </div>
 
-            <div className="mt-4 rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2.5 text-[12px] leading-5 text-foreground">
+            <div className="mt-4 rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2.5 text-xs leading-5 text-foreground">
               <strong>
                 {violation.count} of {EXAM_MAX_VIOLATIONS} violations recorded.
               </strong>{' '}
@@ -836,7 +836,7 @@ export default function MockRunner() {
                   acknowledgeViolation();
                   setSubmitOpen(true);
                 }}
-                className="text-[11.5px] text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
+                className="text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
               >
                 End exam &amp; submit instead
               </button>
@@ -866,7 +866,7 @@ export default function MockRunner() {
       {/* Critical time banner */}
       {criticalTime && !submitting ? (
         <div className="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center px-4">
-          <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-destructive/50 bg-destructive px-3.5 py-1.5 text-[11.5px] font-semibold text-destructive-foreground shadow-lg">
+          <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-destructive/50 bg-destructive px-3.5 py-1.5 text-xs font-semibold text-destructive-foreground shadow-lg">
             <Clock className="h-3.5 w-3.5" /> Less than a minute left
             <button
               type="button"
@@ -874,7 +874,7 @@ export default function MockRunner() {
                 setCalculatorOpen(false);
                 setSubmitOpen(true);
               }}
-              className="rounded-full bg-black/25 px-2 py-0.5 text-[10.5px] font-semibold hover:bg-black/35"
+              className="rounded-full bg-black/25 px-2 py-0.5 text-2xs font-semibold hover:bg-black/35"
             >
               Submit now
             </button>
@@ -887,13 +887,13 @@ export default function MockRunner() {
         <div className="fixed bottom-4 left-4 z-40 max-w-xs">
           <div className="flex items-start gap-2 rounded-xl border border-destructive/30 bg-card px-3 py-2.5 shadow-lg">
             <CloudOff className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
-            <div className="text-[11px] leading-5 text-muted-foreground">
+            <div className="text-2xs leading-5 text-muted-foreground">
               <p className="font-semibold text-foreground">Answers are not saving</p>
               <p>Check your connection and retry. The next change also retries automatically.</p>
               <button
                 type="button"
                 onClick={retrySaves}
-                className="mt-1 inline-flex items-center gap-1 rounded-md border border-border bg-surface px-2 py-0.5 text-[10.5px] font-semibold text-foreground hover:border-primary/60"
+                className="mt-1 inline-flex items-center gap-1 rounded-md border border-border bg-surface px-2 py-0.5 text-2xs font-semibold text-foreground hover:border-primary/60"
               >
                 <RefreshCw className="h-3 w-3" /> Retry save
               </button>

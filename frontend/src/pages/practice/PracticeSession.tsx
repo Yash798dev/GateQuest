@@ -77,8 +77,8 @@ function PracticePalette({
   ];
   return (
     <div className="card p-4">
-      <p className="text-[13px] font-bold text-foreground">Question palette</p>
-      <p className="mb-3 text-[11.5px] text-muted-foreground">
+      <p className="text-sm font-bold text-foreground">Question palette</p>
+      <p className="mb-3 text-xs text-muted-foreground">
         {questions.length - counts.new} of {questions.length} tried · {counts.right} right
       </p>
       <div className="grid max-h-[50vh] grid-cols-6 gap-1.5 overflow-y-auto pr-1">
@@ -90,7 +90,7 @@ function PracticePalette({
             aria-label={`Go to question ${i + 1}`}
             aria-current={q.id === currentId ? 'true' : undefined}
             className={cn(
-              'flex h-9 items-center justify-center rounded-lg border text-[12px] font-bold tabular-nums transition-all hover:brightness-110',
+              'flex h-9 items-center justify-center rounded-lg border text-xs font-bold tabular-nums transition-all hover:brightness-110',
               STYLE[status(q)],
               q.id === currentId && 'ring-2 ring-primary ring-offset-2 ring-offset-card'
             )}
@@ -99,7 +99,7 @@ function PracticePalette({
           </button>
         ))}
       </div>
-      <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
+      <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-2xs text-muted-foreground">
         {LEGEND.map(([key, label]) => (
           <li key={key} className="flex items-center gap-1.5">
             <span className={cn('h-2.5 w-2.5 rounded-sm border', STYLE[key])} /> {label} {counts[key]}
@@ -301,11 +301,11 @@ export function PracticeSession({
             <div className="absolute right-4 top-4 opacity-10">
               <Trophy className="h-24 w-24" />
             </div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand dark:text-primary">Session complete</p>
-            <h1 className="mt-1 font-display text-2xl font-bold tracking-tight">
+            <p className="text-2xs font-bold uppercase tracking-caps text-brand dark:text-primary">Session complete</p>
+            <h1 className="mt-1 font-display font-bold text-page">
               {accuracy >= 80 ? 'Sharp session.' : accuracy >= 50 ? 'Solid work — keep refining.' : 'Good reps. Review and retry.'}
             </h1>
-            <p className="mt-1 text-[13px] text-muted-foreground">
+            <p className="mt-1 text-sm text-muted-foreground">
               {modeLabel(mode)} · {questions.length} questions · {formatClock(sessionSeconds)} total time
             </p>
             <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
@@ -316,7 +316,7 @@ export function PracticeSession({
                 { label: 'XP earned', value: xpTotal, tone: 'text-brand dark:text-primary' }
               ].map((stat) => (
                 <div key={stat.label} className="rounded-xl border border-border bg-card/70 p-3">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{stat.label}</p>
+                  <p className="text-2xs font-semibold uppercase tracking-wider text-muted-foreground">{stat.label}</p>
                   <p className={cn('mt-1 font-display text-xl font-bold', stat.tone)}>{stat.value}</p>
                 </div>
               ))}
@@ -339,8 +339,8 @@ export function PracticeSession({
 
         <div className="card">
           <div className="border-b border-border px-5 py-4">
-            <h2 className="text-[15px] font-semibold">Question breakdown</h2>
-            <p className="text-[12px] text-muted-foreground">Open any question to review the official solution.</p>
+            <h2 className="font-semibold text-card">Question breakdown</h2>
+            <p className="text-xs text-muted-foreground">Open any question to review the official solution.</p>
           </div>
           <ul className="divide-y divide-border">
             {entries.map((entry, entryIndex) => {
@@ -355,7 +355,7 @@ export function PracticeSession({
                   >
                     <span
                       className={cn(
-                        'mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[11px] font-bold',
+                        'mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-2xs font-bold',
                         skipped
                           ? 'bg-secondary text-muted-foreground'
                           : correct
@@ -366,10 +366,10 @@ export function PracticeSession({
                       {skipped ? <SkipForward className="h-3.5 w-3.5" /> : correct ? <CheckCircle2 className="h-3.5 w-3.5" /> : <XCircle className="h-3.5 w-3.5" />}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-[13px] font-medium text-foreground">
+                      <p className="truncate text-sm font-medium text-foreground">
                         Q{entryIndex + 1} · {entry.question.questionText.replace(/\s+/g, ' ').slice(0, 120)}
                       </p>
-                      <p className="mt-0.5 text-[11px] text-muted-foreground">
+                      <p className="mt-0.5 text-2xs text-muted-foreground">
                         {entry.question.session?.paper?.exam?.year} · {entry.question.subject?.subjectName} · {entry.question.type} · {entry.question.marks} mark{entry.question.marks === 1 ? '' : 's'}
                       </p>
                     </div>
@@ -425,7 +425,7 @@ export function PracticeSession({
               marksObtained={result.marksObtained}
             />
           ) : (
-            <div className="mt-4 rounded-xl border border-border bg-surface/50 px-3.5 py-3 text-[13px] text-muted-foreground">
+            <div className="mt-4 rounded-xl border border-border bg-surface/50 px-3.5 py-3 text-sm text-muted-foreground">
               This question was skipped, so no solution was graded. Open it in the PYQ Explorer to study it.
             </div>
           )}
@@ -467,18 +467,18 @@ export function PracticeSession({
               <ArrowLeft className="h-4 w-4" />
             </button>
             <div className="min-w-0">
-              <p className="truncate text-[12px] font-semibold text-foreground">{modeLabel(mode)}</p>
-              <p className="text-[10.5px] text-muted-foreground">
+              <p className="truncate text-xs font-semibold text-foreground">{modeLabel(mode)}</p>
+              <p className="text-2xs text-muted-foreground">
                 Question {index + 1} of {questions.length} · {completedCount} answered
               </p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface/70 px-2 py-1 text-[11px] font-medium tabular-nums text-muted-foreground">
+            <span className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface/70 px-2 py-1 text-2xs font-medium tabular-nums text-muted-foreground">
               <Clock className="h-3 w-3" /> {formatClock(sessionSeconds)}
             </span>
-            <span className="inline-flex items-center gap-1 rounded-lg border border-primary/30 bg-primary/10 px-2 py-1 text-[11px] font-bold tabular-nums text-brand dark:text-primary">
-              <Zap className="h-3 w-3" /> {formatNumber(xpTotal)} XP
+            <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-primary/30 bg-primary/10 px-2 py-1 text-2xs font-bold tabular-nums text-brand dark:text-primary">
+              <Zap className="h-3 w-3 shrink-0" /> {formatNumber(xpTotal)} XP
             </span>
           </div>
         </div>
@@ -515,7 +515,7 @@ export function PracticeSession({
                   marksObtained={(currentResult as PracticeAnswerResponse)?.marksObtained}
                 />
                 {(currentResult as PracticeAnswerResponse)?.mistakeRevised ? (
-                  <p className="flex items-center gap-1.5 text-[12px] font-medium text-success">
+                  <p className="flex items-center gap-1.5 text-xs font-medium text-success">
                     <CheckCircle2 className="h-3.5 w-3.5" /> Mistake marked as revised.
                   </p>
                 ) : null}
@@ -552,7 +552,7 @@ export function PracticeSession({
         </div>
 
         {!answered ? (
-          <p className="mt-2 text-right text-[10.5px] text-muted-foreground">
+          <p className="mt-2 text-right text-2xs text-muted-foreground">
             Tip: press <span className="kbd">1</span>–<span className="kbd">4</span> to pick an option, <span className="kbd">Enter</span> to submit.
           </p>
         ) : null}
@@ -562,7 +562,7 @@ export function PracticeSession({
         <SimilarQuestions key={question.id} question={question} excludeIds={questions.map((q) => q.id)} />
       ) : null}
 
-      <div className="flex items-center justify-between px-1 text-[11px] text-muted-foreground">
+      <div className="flex items-center justify-between px-1 text-2xs text-muted-foreground">
         <span className="inline-flex items-center gap-1.5"><Lightbulb className="h-3.5 w-3.5" /> Answers are graded on the server with the official key.</span>
         <span className="inline-flex items-center gap-1.5"><Target className="h-3.5 w-3.5" /> {formatPercent((completedCount / questions.length) * 100)} complete</span>
       </div>
@@ -589,7 +589,7 @@ export function PracticeSession({
           </div>
         }
       >
-        <p className="text-[13px] leading-6 text-muted-foreground">
+        <p className="text-sm leading-6 text-muted-foreground">
           You have answered {completedCount} of {questions.length} questions. You can always start a new session from the
           practice setup.
         </p>

@@ -63,7 +63,7 @@ export function HelpGuide({ open, onClose }: { open: boolean; onClose: () => voi
       description="New here? Follow these four steps — each one takes a few minutes."
       footer={
         <div className="flex flex-col-reverse items-center gap-2 sm:flex-row sm:justify-between">
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-2xs text-muted-foreground">
             Press <span className="kbd">Esc</span> or click outside to close this guide anytime.
           </p>
           <Button onClick={onClose}>Got it — let&apos;s study</Button>
@@ -83,24 +83,24 @@ export function HelpGuide({ open, onClose }: { open: boolean; onClose: () => voi
                 <step.icon className="h-4 w-4" />
               </span>
               <span className="min-w-0">
-                <span className="block text-[13px] font-semibold text-foreground group-hover:text-brand dark:group-hover:text-primary">
+                <span className="block text-sm font-semibold text-foreground group-hover:text-brand dark:group-hover:text-primary">
                   {step.title}
                 </span>
-                <span className="mt-0.5 block text-[12px] leading-5 text-muted-foreground">{step.body}</span>
+                <span className="mt-0.5 block text-xs leading-5 text-muted-foreground">{step.body}</span>
               </span>
             </Link>
           ))}
         </div>
 
         <div>
-          <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">How progress works</p>
+          <p className="mb-2 text-2xs font-bold uppercase tracking-caps text-muted-foreground">How progress works</p>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {CONCEPTS.map((item) => (
               <div key={item.title} className="flex items-start gap-2.5 rounded-xl border border-border bg-card px-3.5 py-3">
                 <item.icon className="mt-0.5 h-4 w-4 shrink-0 text-brand dark:text-primary" />
                 <div>
-                  <p className="text-[12.5px] font-semibold text-foreground">{item.title}</p>
-                  <p className="mt-0.5 text-[11.5px] leading-5 text-muted-foreground">{item.body}</p>
+                  <p className="text-xs font-semibold text-foreground">{item.title}</p>
+                  <p className="mt-0.5 text-xs leading-5 text-muted-foreground">{item.body}</p>
                 </div>
               </div>
             ))}
@@ -109,7 +109,7 @@ export function HelpGuide({ open, onClose }: { open: boolean; onClose: () => voi
 
         <div className="flex items-start gap-2.5 rounded-xl border border-primary/30 bg-primary/10 px-3.5 py-3">
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand dark:text-primary" />
-          <p className="text-[12px] leading-5 text-foreground">
+          <p className="text-xs leading-5 text-foreground">
             <span className="font-semibold">Honest by design:</span> all grading uses the official GATE answer keys on the
             server. Scores, accuracy, XP and streaks come only from your real attempts — we never invent ranks, percentiles or
             activity. Use the sun/moon button in the top bar to switch between dark and light themes.

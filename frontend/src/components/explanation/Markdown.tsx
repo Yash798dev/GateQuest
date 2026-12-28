@@ -124,21 +124,21 @@ function SvgDiagram({ svg }: { svg: string }) {
 export function Markdown({ text, className }: { text: string; className?: string }): ReactNode {
   const blocks = useMemo(() => parseBlocks(text), [text]);
   return (
-    <div className={cn('space-y-2.5 text-[14px] leading-7 text-foreground/90', className)}>
+    <div className={cn('reading space-y-3 text-base leading-[1.8] text-foreground/90', className)}>
       {blocks.map((b, idx) => {
         switch (b.t) {
           case 'p':
             return <p key={idx} className="whitespace-pre-line break-words"><Inline text={b.text} /></p>;
           case 'h':
-            return <h4 key={idx} className="pt-1 text-[13px] font-bold uppercase tracking-wide text-muted-foreground"><Inline text={b.text} /></h4>;
+            return <h4 key={idx} className="pt-1.5 text-base font-bold text-foreground"><Inline text={b.text} /></h4>;
           case 'ul':
-            return <ul key={idx} className="list-disc space-y-1 pl-5">{b.items.map((it, j) => <li key={j}><Inline text={it} /></li>)}</ul>;
+            return <ul key={idx} className="list-disc space-y-1.5 pl-5">{b.items.map((it, j) => <li key={j}><Inline text={it} /></li>)}</ul>;
           case 'ol':
-            return <ol key={idx} className="list-decimal space-y-1 pl-5">{b.items.map((it, j) => <li key={j}><Inline text={it} /></li>)}</ol>;
+            return <ol key={idx} className="list-decimal space-y-1.5 pl-5">{b.items.map((it, j) => <li key={j}><Inline text={it} /></li>)}</ol>;
           case 'quote':
-            return <blockquote key={idx} className="rounded-lg border-l-4 border-primary/60 bg-primary/8 px-3 py-2 text-[13.5px]"><Inline text={b.text} /></blockquote>;
+            return <blockquote key={idx} className="rounded-lg border-l-4 border-primary/60 bg-primary/8 px-3.5 py-2.5"><Inline text={b.text} /></blockquote>;
           case 'code':
-            return <pre key={idx} className="code-block my-1 overflow-x-auto whitespace-pre text-[12.5px] leading-6"><code>{b.code}</code></pre>;
+            return <pre key={idx} className="code-block my-1 overflow-x-auto whitespace-pre"><code>{b.code}</code></pre>;
           case 'svg':
             return <SvgDiagram key={idx} svg={b.svg} />;
           case 'math':
@@ -146,14 +146,14 @@ export function Markdown({ text, className }: { text: string; className?: string
           case 'table':
             return (
               <div key={idx} className="overflow-x-auto rounded-lg border border-border">
-                <table className="w-full min-w-max border-collapse text-left text-[13px]">
+                <table className="w-full min-w-max border-collapse text-left text-sm leading-6">
                   <thead className="bg-secondary/60">
                     <tr>{b.head.map((h, j) => <th key={j} className="border-b border-border px-3 py-2 font-semibold"><Inline text={h} /></th>)}</tr>
                   </thead>
                   <tbody>
                     {b.rows.map((r, j) => (
                       <tr key={j} className="border-b border-border/60 last:border-0">
-                        {r.map((c, k) => <td key={k} className="px-3 py-1.5 align-top"><Inline text={c} /></td>)}
+                        {r.map((c, k) => <td key={k} className="px-3 py-2 align-top"><Inline text={c} /></td>)}
                       </tr>
                     ))}
                   </tbody>

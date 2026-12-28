@@ -43,7 +43,7 @@ export function Toaster() {
             >
               <Icon className="mt-0.5 h-4 w-4 shrink-0" />
               <div className="min-w-0 flex-1">
-                <p className="text-[13px] font-semibold text-foreground">{toast.title}</p>
+                <p className="text-sm font-semibold text-foreground">{toast.title}</p>
                 {toast.description ? (
                   <p className="mt-0.5 text-xs leading-5 text-muted-foreground">{toast.description}</p>
                 ) : null}

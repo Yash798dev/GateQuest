@@ -66,13 +66,13 @@ function accuracyTone(value: number): 'success' | 'warning' | 'danger' {
 function BreakdownCard({ title, stats }: { title: string; stats: BreakdownStat[] }) {
   return (
     <div className="space-y-2">
-      <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{title}</p>
+      <p className="text-2xs font-bold uppercase tracking-wider text-muted-foreground">{title}</p>
       {stats.length === 0 ? (
-        <p className="text-[11px] text-muted-foreground">No data yet.</p>
+        <p className="text-2xs text-muted-foreground">No data yet.</p>
       ) : (
         stats.map((stat) => (
           <div key={stat.name}>
-            <div className="flex items-center justify-between text-[11.5px]">
+            <div className="flex items-center justify-between text-xs">
               <span className="text-foreground">{stat.name}</span>
               <span className="tabular-nums text-muted-foreground">
                 {stat.attempts} · {formatPercent(stat.accuracy, 0)}
@@ -88,7 +88,7 @@ function BreakdownCard({ title, stats }: { title: string; stats: BreakdownStat[]
 
 function TopicList({ topics, empty }: { topics: TopicStat[]; empty: string }) {
   if (topics.length === 0) {
-    return <p className="py-3 text-center text-[11.5px] text-muted-foreground">{empty}</p>;
+    return <p className="py-3 text-center text-xs text-muted-foreground">{empty}</p>;
   }
   return (
     <div className="space-y-1.5">
@@ -99,8 +99,8 @@ function TopicList({ topics, empty }: { topics: TopicStat[]; empty: string }) {
           className="group flex items-center justify-between gap-2 rounded-lg border border-border bg-surface/40 px-2.5 py-2 transition-colors hover:border-primary/40"
         >
           <div className="min-w-0">
-            <p className="truncate text-[11.5px] font-medium text-foreground">{topic.topicName}</p>
-            <p className="truncate text-[10px] text-muted-foreground">{topic.subjectName} · {topic.attempts} attempts</p>
+            <p className="truncate text-xs font-medium text-foreground">{topic.topicName}</p>
+            <p className="truncate text-2xs text-muted-foreground">{topic.subjectName} · {topic.attempts} attempts</p>
           </div>
           <div className="flex shrink-0 items-center gap-1.5">
             <Badge tone={topic.status === 'strong' ? 'success' : topic.status === 'weak' ? 'warning' : 'info'}>
@@ -282,7 +282,7 @@ export default function Analytics() {
                     key={value}
                     onClick={() => setRange(value)}
                     className={cn(
-                      'rounded-lg border px-2 py-1 text-[10.5px] font-medium transition-colors',
+                      'rounded-lg border px-2 py-1 text-2xs font-medium transition-colors',
                       range === value
                         ? 'border-primary/50 bg-primary/10 text-brand dark:text-primary'
                         : 'border-border text-muted-foreground hover:text-foreground'
@@ -317,8 +317,8 @@ export default function Analytics() {
                       </linearGradient>
                     </defs>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
-                    <XAxis dataKey="label" tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }} tickLine={false} axisLine={false} interval={Math.max(0, Math.floor(chartData.length / 7))} />
-                    <YAxis tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }} tickLine={false} axisLine={false} allowDecimals={false} width={30} />
+                    <XAxis dataKey="label" tick={{ fontSize: 12, fill: 'hsl(var(--muted-foreground))' }} tickLine={false} axisLine={false} interval={Math.max(0, Math.floor(chartData.length / 7))} />
+                    <YAxis tick={{ fontSize: 12, fill: 'hsl(var(--muted-foreground))' }} tickLine={false} axisLine={false} allowDecimals={false} width={30} />
                     <Tooltip
                       contentStyle={{
                         background: 'hsl(var(--card))',
@@ -345,7 +345,7 @@ export default function Analytics() {
           <CardBody className="pt-3">
             <div className="overflow-x-auto pb-1">
               <div className="flex gap-1">
-                <div className="mr-1 flex flex-col justify-between py-0.5 text-[9px] text-muted-foreground">
+                <div className="mr-1 flex flex-col justify-between py-0.5 text-2xs text-muted-foreground">
                   <span>Mon</span>
                   <span>Wed</span>
                   <span>Fri</span>
@@ -370,23 +370,23 @@ export default function Analytics() {
               </div>
             </div>
             <div className="mt-3 flex items-center justify-between">
-              <div className="flex items-center gap-1 text-[9px] text-muted-foreground">
+              <div className="flex items-center gap-1 text-2xs text-muted-foreground">
                 <span>Less</span>
                 {[0, 1, 3, 6, 12].map((value) => (
                   <span key={value} className={cn('h-2.5 w-2.5 rounded-[2px]', heatClass(value))} />
                 ))}
                 <span>More</span>
               </div>
-              <span className="text-[9.5px] text-muted-foreground">Max {maxHeat} in a day</span>
+              <span className="text-2xs text-muted-foreground">Max {maxHeat} in a day</span>
             </div>
             <div className="mt-3 grid grid-cols-2 gap-2 border-t border-border pt-3">
               <div>
                 <p className="font-display text-lg font-bold text-foreground">{totals.activeDays}</p>
-                <p className="text-[10px] text-muted-foreground">Active days</p>
+                <p className="text-2xs text-muted-foreground">Active days</p>
               </div>
               <div>
                 <p className="font-display text-lg font-bold text-foreground">{totals.currentActivityStreak}</p>
-                <p className="text-[10px] text-muted-foreground">Current activity run</p>
+                <p className="text-2xs text-muted-foreground">Current activity run</p>
               </div>
             </div>
           </CardBody>
@@ -409,8 +409,8 @@ export default function Analytics() {
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={subjectChart} layout="vertical" margin={{ top: 0, right: 16, left: 0, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" horizontal={false} />
-                    <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }} tickLine={false} axisLine={false} unit="%" />
-                    <YAxis type="category" dataKey="name" width={130} tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }} tickLine={false} axisLine={false} />
+                    <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 12, fill: 'hsl(var(--muted-foreground))' }} tickLine={false} axisLine={false} unit="%" />
+                    <YAxis type="category" dataKey="name" width={130} tick={{ fontSize: 12, fill: 'hsl(var(--muted-foreground))' }} tickLine={false} axisLine={false} />
                     <Tooltip
                       cursor={{ fill: 'hsl(var(--secondary) / 0.4)' }}
                       contentStyle={{
@@ -456,18 +456,18 @@ export default function Analytics() {
                   <p className={cn('font-display text-lg font-bold', totals.totalNetMarks >= 0 ? 'text-success' : 'text-destructive')}>
                     {totals.totalNetMarks > 0 ? '+' : ''}{totals.totalNetMarks}
                   </p>
-                  <p className="text-[10px] text-muted-foreground">Net marks</p>
+                  <p className="text-2xs text-muted-foreground">Net marks</p>
                 </div>
                 <div className="rounded-xl border border-border bg-surface/40 px-2 py-2.5">
                   <p className="font-display text-lg font-bold text-foreground">{totals.mockTestsTaken}</p>
-                  <p className="text-[10px] text-muted-foreground">Mocks</p>
+                  <p className="text-2xs text-muted-foreground">Mocks</p>
                 </div>
                 <div className="rounded-xl border border-border bg-surface/40 px-2 py-2.5">
                   <p className="font-display text-lg font-bold text-foreground">{totals.revisedQuestions}</p>
-                  <p className="text-[10px] text-muted-foreground">Revised</p>
+                  <p className="text-2xs text-muted-foreground">Revised</p>
                 </div>
               </div>
-              <div className="mt-3 space-y-1.5 text-[11px] text-muted-foreground">
+              <div className="mt-3 space-y-1.5 text-2xs text-muted-foreground">
                 <p className="flex items-center justify-between"><span>Latest incorrect questions</span><span className="font-medium text-foreground">{totals.latestIncorrectQuestions}</span></p>
                 <p className="flex items-center justify-between"><span>Skipped questions</span><span className="font-medium text-foreground">{totals.skippedCount}</span></p>
                 <p className="flex items-center justify-between"><span>Current level</span><span className="font-medium text-foreground">{totals.level.level} · {totals.level.name}</span></p>
@@ -495,15 +495,15 @@ export default function Analytics() {
           <CardHeader title="Recommendations" description="Deterministic, based on your data" icon={<Lightbulb className="h-4 w-4" />} />
           <CardBody className="pt-3">
             {data.recommendations.length === 0 ? (
-              <p className="py-3 text-center text-[11.5px] text-muted-foreground">No recommendations right now.</p>
+              <p className="py-3 text-center text-xs text-muted-foreground">No recommendations right now.</p>
             ) : (
               <div className="space-y-2">
                 {data.recommendations.slice(0, 5).map((rec) => (
                   <div key={`${rec.type}-${rec.title}`} className="rounded-lg border border-border bg-surface/40 px-2.5 py-2">
-                    <p className="flex items-center gap-1.5 text-[11.5px] font-semibold text-foreground">
+                    <p className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
                       <Sparkles className="h-3 w-3 text-brand dark:text-primary" /> {rec.title}
                     </p>
-                    <p className="mt-0.5 text-[10.5px] leading-4 text-muted-foreground">{rec.detail}</p>
+                    <p className="mt-0.5 text-2xs leading-4 text-muted-foreground">{rec.detail}</p>
                   </div>
                 ))}
               </div>
@@ -523,17 +523,17 @@ export default function Analytics() {
           <CardHeader title="Untouched topics" description="Largest pools you have not attempted yet" icon={<BookOpen className="h-4 w-4" />} />
           <CardBody className="pt-3">
             {data.untouchedTopics.length === 0 ? (
-              <p className="py-3 text-center text-[11.5px] text-muted-foreground">You have touched every topic with questions. Impressive.</p>
+              <p className="py-3 text-center text-xs text-muted-foreground">You have touched every topic with questions. Impressive.</p>
             ) : (
               <div className="flex flex-wrap gap-1.5">
                 {data.untouchedTopics.map((topic, index) => (
                   <Link
                     key={`${topic.topicCode}-${index}`}
                     to={`/app/practice?mode=topic&topic=${encodeURIComponent(topic.topicCode)}`}
-                    className="max-w-full break-words rounded-lg border border-border bg-surface/50 px-2 py-1 text-[10.5px] text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+                    className="max-w-full break-words rounded-lg border border-border bg-surface/50 px-2 py-1 text-2xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
                     title={`${topic.subjectName} · ${topic.totalAvailable} questions`}
                   >
-                    {topic.topicName} <span className="text-[9px] opacity-70">({topic.totalAvailable})</span>
+                    {topic.topicName} <span className="text-2xs opacity-70">({topic.totalAvailable})</span>
                   </Link>
                 ))}
               </div>
@@ -555,12 +555,12 @@ export default function Analytics() {
                         {attempt.isCorrect ? <CheckCircle2 className="h-3 w-3" /> : <XCircle className="h-3 w-3" />}
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[11.5px] text-foreground">{attempt.questionExcerpt}</p>
-                        <p className="text-[10px] text-muted-foreground">
+                        <p className="truncate text-xs text-foreground">{attempt.questionExcerpt}</p>
+                        <p className="text-2xs text-muted-foreground">
                           {attempt.year ?? '—'} · {attempt.subjectName} · {attempt.type ?? '—'} · {relativeTime(attempt.attemptedAt)}
                         </p>
                       </div>
-                      <span className={cn('shrink-0 text-[10.5px] font-semibold tabular-nums', attempt.marksObtained > 0 ? 'text-success' : attempt.marksObtained < 0 ? 'text-destructive' : 'text-muted-foreground')}>
+                      <span className={cn('shrink-0 text-2xs font-semibold tabular-nums', attempt.marksObtained > 0 ? 'text-success' : attempt.marksObtained < 0 ? 'text-destructive' : 'text-muted-foreground')}>
                         {attempt.marksObtained > 0 ? '+' : ''}{attempt.marksObtained}
                       </span>
                     </Link>
@@ -575,7 +575,7 @@ export default function Analytics() {
         </>
       ) : null}
 
-      <p className="pb-2 text-center text-[10.5px] text-muted-foreground">
+      <p className="pb-2 text-center text-2xs text-muted-foreground">
         Generated {relativeTime(data.generatedAt)} · day {data.day} (IST) · {formatNumber(data.topicStats.length)} topics measured · weekday labels shown Monday-first
       </p>
     </div>

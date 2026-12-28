@@ -68,8 +68,8 @@ export function EmptyState({
       <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-border bg-secondary/60 text-muted-foreground">
         {icon ?? <Inbox className="h-6 w-6" />}
       </div>
-      <h3 className="text-[15px] font-semibold text-foreground">{title}</h3>
-      {description ? <p className="mt-1.5 max-w-sm text-[13px] leading-6 text-muted-foreground">{description}</p> : null}
+      <h3 className="font-semibold text-foreground text-card">{title}</h3>
+      {description ? <p className="mt-1.5 max-w-sm text-sm leading-6 text-muted-foreground">{description}</p> : null}
       {action ? <div className="mt-5">{action}</div> : null}
     </div>
   );
@@ -91,8 +91,8 @@ export function ErrorState({
       <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-destructive/25 bg-destructive/10 text-destructive">
         <AlertTriangle className="h-6 w-6" />
       </div>
-      <h3 className="text-[15px] font-semibold text-foreground">{title}</h3>
-      <p className="mt-1.5 max-w-sm text-[13px] leading-6 text-muted-foreground">
+      <h3 className="font-semibold text-foreground text-card">{title}</h3>
+      <p className="mt-1.5 max-w-sm text-sm leading-6 text-muted-foreground">
         {message || 'Something went wrong while talking to the server. Please try again.'}
       </p>
       {onRetry ? (
@@ -110,8 +110,8 @@ export function LockedState({ title, description }: { title: string; description
       <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-border bg-secondary/60 text-muted-foreground">
         <Lock className="h-6 w-6" />
       </div>
-      <h3 className="text-[15px] font-semibold text-foreground">{title}</h3>
-      <p className="mt-1.5 max-w-sm text-[13px] leading-6 text-muted-foreground">{description}</p>
+      <h3 className="font-semibold text-foreground text-card">{title}</h3>
+      <p className="mt-1.5 max-w-sm text-sm leading-6 text-muted-foreground">{description}</p>
     </div>
   );
 }
@@ -135,7 +135,7 @@ export function InlineNotice({
     brand: 'border-primary/25 bg-primary/10 text-brand dark:text-primary'
   } as const;
   return (
-    <div className={cn('flex gap-3 rounded-xl border px-3.5 py-3 text-[13px] leading-6', tones[tone])}>
+    <div className={cn('flex gap-3 rounded-xl border px-3.5 py-3 text-sm leading-6', tones[tone])}>
       <span className="mt-0.5 shrink-0">{icon ?? <Sparkles className="h-4 w-4" />}</span>
       <div className="min-w-0">
         {title ? <p className="font-semibold text-foreground">{title}</p> : null}

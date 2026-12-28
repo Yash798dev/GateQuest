@@ -80,7 +80,7 @@ export default function Devices() {
           <CardHeader title="Replacement requests" icon={<RefreshCw className="h-4 w-4" />} />
           <CardBody className="space-y-2">
             {data.replacementRequests.map((r) => (
-              <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface/50 px-3.5 py-2.5 text-[13px]">
+              <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface/50 px-3.5 py-2.5 text-sm">
                 <span>
                   New device <span className="font-medium text-foreground">{r.newDeviceName}</span> · requested {relativeTime(r.requestedAt)}
                 </span>
@@ -88,7 +88,7 @@ export default function Devices() {
               </div>
             ))}
             {notes.map((n) => (
-              <p key={n.id} className="text-[12.5px] text-muted-foreground"><span className="font-medium text-foreground">{n.title}.</span> {n.body}</p>
+              <p key={n.id} className="text-xs text-muted-foreground"><span className="font-medium text-foreground">{n.title}.</span> {n.body}</p>
             ))}
           </CardBody>
         </Card>
@@ -97,7 +97,7 @@ export default function Devices() {
       <Card>
         <CardHeader title="Lost, replaced or reinstalled a device?" icon={<LifeBuoy className="h-4 w-4" />} />
         <CardBody>
-          <p className="text-[13.5px] leading-6 text-muted-foreground">
+          <p className="text-sm leading-6 text-muted-foreground">
             Device changes need identity verification by GateQuest support — they are never done from this page, so nobody else can remove your devices.
             Your free trial and Premium dates are <span className="font-medium text-foreground">not</span> affected by a replacement.
           </p>
@@ -113,7 +113,7 @@ export default function Devices() {
 function DeviceCard({ device, current, slot }: { device: DeviceInfo | null; current: boolean; slot: number }) {
   if (!device) {
     return (
-      <div className="flex min-h-[116px] items-center justify-center rounded-2xl border border-dashed border-border bg-surface/30 p-4 text-center text-[13px] text-muted-foreground">
+      <div className="flex min-h-[116px] items-center justify-center rounded-2xl border border-dashed border-border bg-surface/30 p-4 text-center text-sm text-muted-foreground">
         Slot {slot} is free. Sign in on another device to register it.
       </div>
     );
@@ -129,10 +129,10 @@ function DeviceCard({ device, current, slot }: { device: DeviceInfo | null; curr
             {current ? <Badge tone="brand">This device</Badge> : null}
             {device.hasActiveSession ? <Badge tone="success">Signed in now</Badge> : <Badge tone="neutral">Signed out</Badge>}
           </div>
-          <p className="mt-0.5 text-[12.5px] capitalize text-muted-foreground">{device.type} · {device.platform} · {device.browser}</p>
+          <p className="mt-0.5 text-xs capitalize text-muted-foreground">{device.type} · {device.platform} · {device.browser}</p>
         </div>
       </div>
-      <dl className="mt-3 grid grid-cols-2 gap-2 text-[12px]">
+      <dl className="mt-3 grid grid-cols-2 gap-2 text-xs">
         <div><dt className="text-muted-foreground">Registered</dt><dd className="font-medium text-foreground">{formatDateTime(device.registeredAt)}</dd></div>
         <div><dt className="text-muted-foreground">Last activity</dt><dd className="font-medium text-foreground">{device.lastSeenAt ? relativeTime(device.lastSeenAt) : '—'}</dd></div>
         <div className="col-span-2"><dt className="text-muted-foreground">Device ID</dt><dd className="font-mono text-foreground">{device.identifier ?? '—'}</dd></div>

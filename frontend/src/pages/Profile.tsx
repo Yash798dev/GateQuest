@@ -192,7 +192,7 @@ export default function Profile() {
                 </span>
                 <div className="min-w-0 pb-1">
                   <h2 className="truncate font-display text-lg font-bold text-foreground">{user.displayName}</h2>
-                  <p className="truncate text-[11px] text-muted-foreground">{user.email}</p>
+                  <p className="truncate text-2xs text-muted-foreground">{user.email}</p>
                 </div>
               </div>
 
@@ -246,27 +246,27 @@ export default function Profile() {
               {request && pending ? (
                 <div role="status" className="mt-4 flex items-start gap-2.5 rounded-xl border border-warning/40 bg-warning/10 px-3.5 py-3">
                   <Clock className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
-                  <p className="text-[12.5px] leading-5 text-foreground">
+                  <p className="text-xs leading-5 text-foreground">
                     <span className="font-semibold">Waiting for admin acceptance.</span> You asked to move to{' '}
                     {departmentName(request.toDepartment)}. You keep your current department until an admin approves it.
                   </p>
                 </div>
               ) : request?.status === 'REJECTED' ? (
-                <p className="mt-4 flex items-start gap-2 text-[12px] leading-5 text-muted-foreground">
+                <p className="mt-4 flex items-start gap-2 text-xs leading-5 text-muted-foreground">
                   <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                   Your request to move to {departmentName(request.toDepartment)} was declined.
                   {request.decisionNote ? ` ${request.decisionNote}` : ''}
                 </p>
               ) : null}
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
-                <p className="text-[10.5px] text-muted-foreground">Email changes are not supported from this screen.</p>
+                <p className="text-2xs text-muted-foreground">Email changes are not supported from this screen.</p>
                 <Button loading={savingProfile} onClick={() => void saveProfile()} leftIcon={<Save className="h-4 w-4" />}>Save changes</Button>
               </div>
             </CardBody>
           </Card>
 
           <details className="group">
-            <summary className="card cursor-pointer list-none px-4 py-3 text-[13px] font-semibold text-foreground">Change password</summary>
+            <summary className="card cursor-pointer list-none px-4 py-3 text-sm font-semibold text-foreground">Change password</summary>
             <div className="mt-3">
             <Card>
               <CardHeader title="Change password" description="At least 8 characters" icon={<KeyRound className="h-4 w-4" />} />
@@ -295,7 +295,7 @@ export default function Profile() {
                     autoComplete="new-password"
                   />
                 </Field>
-                {passwordError ? <p className="rounded-lg border border-destructive/30 bg-destructive/8 px-2.5 py-1.5 text-[11px] text-destructive">{passwordError}</p> : null}
+                {passwordError ? <p className="rounded-lg border border-destructive/30 bg-destructive/8 px-2.5 py-1.5 text-2xs text-destructive">{passwordError}</p> : null}
                 <Button className="w-full" loading={changingPassword} onClick={() => void changePassword()} leftIcon={<KeyRound className="h-4 w-4" />}>
                   Update password
                 </Button>

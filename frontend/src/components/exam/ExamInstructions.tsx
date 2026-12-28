@@ -43,11 +43,11 @@ function SectionCard({
 }) {
   return (
     <section className="rounded-xl border border-border bg-surface/40 p-3.5">
-      <h3 className="flex items-center gap-2 text-[13px] font-semibold text-foreground">
+      <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
         <span className="flex h-6 w-6 items-center justify-center rounded-md bg-primary/15 text-brand dark:text-primary">{icon}</span>
         {title}
       </h3>
-      <div className="mt-2 space-y-1.5 pl-8 text-[12.5px] leading-6 text-muted-foreground">{children}</div>
+      <div className="mt-2 space-y-1.5 pl-8 text-xs leading-6 text-muted-foreground">{children}</div>
     </section>
   );
 }
@@ -61,9 +61,9 @@ function MarkingTable() {
   ];
   return (
     <div className="overflow-x-auto rounded-lg border border-border">
-      <table className="w-full min-w-[300px] border-collapse text-left text-[12px]">
+      <table className="w-full min-w-[300px] border-collapse text-left text-xs">
         <thead>
-          <tr className="border-b border-border bg-card text-[10.5px] uppercase tracking-wider text-muted-foreground">
+          <tr className="border-b border-border bg-card text-2xs uppercase tracking-wider text-muted-foreground">
             <th className="px-2.5 py-1.5 font-semibold">Question type</th>
             <th className="px-2.5 py-1.5 font-semibold">Correct</th>
             <th className="px-2.5 py-1.5 font-semibold">Incorrect</th>
@@ -74,9 +74,9 @@ function MarkingTable() {
           {rows.map((row) => (
             <tr key={row.type} className="border-b border-border/70 last:border-b-0">
               <td className="px-2.5 py-1.5 font-medium">{row.type}</td>
-              <td className="px-2.5 py-1.5 font-mono">{row.correct}</td>
-              <td className="px-2.5 py-1.5 font-mono">{row.wrong}</td>
-              <td className="px-2.5 py-1.5 font-mono">{row.skipped}</td>
+              <td className="px-2.5 py-1.5 tabular-nums">{row.correct}</td>
+              <td className="px-2.5 py-1.5 tabular-nums">{row.wrong}</td>
+              <td className="px-2.5 py-1.5 tabular-nums">{row.skipped}</td>
             </tr>
           ))}
         </tbody>
@@ -116,7 +116,7 @@ export function ExamInstructions({
 
   const footer = pre ? (
     <div className="space-y-3">
-      <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-border bg-card px-3 py-2.5 text-[12.5px] leading-5 text-foreground">
+      <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-border bg-card px-3 py-2.5 text-xs leading-5 text-foreground">
         <input
           type="checkbox"
           checked={agreed}
@@ -145,7 +145,7 @@ export function ExamInstructions({
     </div>
   ) : (
     <div className="flex items-center justify-between gap-3">
-      <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+      <p className="flex items-center gap-1.5 text-2xs text-muted-foreground">
         <Clock className="h-3.5 w-3.5" /> The timer keeps running while these instructions are open.
       </p>
       <Button onClick={onClose} leftIcon={<CheckCircle2 className="h-4 w-4" />}>
@@ -181,15 +181,15 @@ export function ExamInstructions({
             }
           ].map((item) => (
             <div key={item.label} className="rounded-lg border border-border bg-card px-3 py-2">
-              <p className="text-[9.5px] font-semibold uppercase tracking-wider text-muted-foreground">{item.label}</p>
-              <p className="mt-0.5 truncate text-[13px] font-bold text-foreground" title={item.value}>
+              <p className="text-2xs font-semibold uppercase tracking-wider text-muted-foreground">{item.label}</p>
+              <p className="mt-0.5 truncate text-sm font-bold text-foreground" title={item.value}>
                 {item.value}
               </p>
             </div>
           ))}
         </div>
 
-        <p className="rounded-lg border border-primary/30 bg-primary/10 px-3 py-2 text-[12.5px] leading-5 text-foreground">
+        <p className="rounded-lg border border-primary/30 bg-primary/10 px-3 py-2 text-xs leading-5 text-foreground">
           <span className="font-semibold">Exam mode.</span> This mock runs like the real GATE computer-based test: full-screen,
           server-timed, with an on-screen Casio-style scientific calculator and proctoring. {meta.sessionLabel ? `Paper: ${meta.sessionLabel}. ` : ''}
           Your answers are saved automatically as you go.

@@ -11,7 +11,7 @@ import { cn } from '../../utils/cn';
 import { countStatuses, questionStatus, sortQuestions, type QStatus } from './shared';
 
 const SELECT =
-  'h-11 w-full rounded-xl border-2 border-border bg-card px-3 text-[14px] font-medium text-foreground outline-none transition-colors focus:border-primary';
+  'h-11 w-full rounded-xl border-2 border-border bg-card px-3 text-sm font-medium text-foreground outline-none transition-colors focus:border-primary';
 
 const STATUS_BADGE: Record<QStatus, { label: string; cls: string } | null> = {
   right: { label: 'Right', cls: 'bg-success/15 text-success' },
@@ -133,17 +133,17 @@ export function PyqPaper({ year, params, setParams }: { year: string; params: UR
 
   return (
     <div className="space-y-5">
-      <nav className="text-[13px] text-muted-foreground" aria-label="Breadcrumb">
+      <nav className="text-sm text-muted-foreground" aria-label="Breadcrumb">
         <Link to="/app/pyq" className="underline-offset-2 hover:text-foreground hover:underline">Papers</Link>
         <span className="mx-1.5">›</span>
         <span className="text-foreground">GATE {year}</span>
       </nav>
 
       <div>
-        <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+        <h1 className="font-display font-bold text-page">
           GATE {year}{dept ? ` · ${dept}` : ''}
         </h1>
-        <p className="mt-2 text-[14px] text-muted-foreground">
+        <p className="mt-2 text-sm text-muted-foreground">
           {total} questions · {totalMarks} marks · 3 hours. Open any question to answer it, then see the full solution.
         </p>
         {variants.length > 1 ? (
@@ -160,7 +160,7 @@ export function PyqPaper({ year, params, setParams }: { year: string; params: UR
                     setParams(next);
                   }}
                   className={cn(
-                    'rounded-full border px-3 py-1 text-[12px] font-semibold transition-colors',
+                    'rounded-full border px-3 py-1 text-xs font-semibold transition-colors',
                     on ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-muted-foreground hover:text-foreground'
                   )}
                 >
@@ -184,7 +184,7 @@ export function PyqPaper({ year, params, setParams }: { year: string; params: UR
             }}
           />
         </div>
-        <div className="mt-2 flex flex-wrap gap-x-4 text-[12.5px] text-muted-foreground">
+        <div className="mt-2 flex flex-wrap gap-x-4 text-xs text-muted-foreground">
           <span className="inline-flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-sm bg-success" /> {counts.right} right</span>
           <span className="inline-flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-sm bg-destructive/80" /> {counts.wrong} wrong</span>
           <span className="inline-flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-sm bg-secondary ring-1 ring-border" /> {total - counts.right - counts.wrong} not tried</span>
@@ -223,7 +223,7 @@ export function PyqPaper({ year, params, setParams }: { year: string; params: UR
           }
         ].map((f) => (
           <label key={f.label} className="block">
-            <span className="mb-1.5 block text-[13px] font-bold text-foreground">{f.label}</span>
+            <span className="mb-1.5 block text-sm font-bold text-foreground">{f.label}</span>
             <select className={SELECT} value={f.value} onChange={(e) => f.set(e.target.value)}>
               {f.opts.map(([v, l]) => (
                 <option key={v} value={v}>{l}</option>
@@ -234,7 +234,7 @@ export function PyqPaper({ year, params, setParams }: { year: string; params: UR
       </div>
 
       <div className="flex items-center justify-between">
-        <p className="text-[13px] text-muted-foreground">Showing {filtered.length} of {total} questions</p>
+        <p className="text-sm text-muted-foreground">Showing {filtered.length} of {total} questions</p>
         {filtersActive ? <Button variant="ghost" size="sm" onClick={reset}>Clear filters</Button> : null}
       </div>
 
@@ -249,7 +249,7 @@ export function PyqPaper({ year, params, setParams }: { year: string; params: UR
       ) : (
         groups.map(([label, list]) => (
           <section key={label} className="space-y-2.5">
-            <h2 className="pt-2 text-[14px] font-bold text-foreground">{label}</h2>
+            <h2 className="pt-2 font-bold text-foreground text-card">{label}</h2>
             {list.map((q) => {
               const badge = STATUS_BADGE[questionStatus(q)];
               return (
@@ -258,18 +258,18 @@ export function PyqPaper({ year, params, setParams }: { year: string; params: UR
                   onClick={() => navigate(`/app/pyq?questionId=${q.id}`)}
                   className="flex w-full items-center gap-4 rounded-2xl border border-border bg-card px-4 py-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-glow"
                 >
-                  <span className="w-12 shrink-0 font-display text-[16px] font-bold text-foreground">Q.{q.questionNumber}</span>
+                  <span className="w-12 shrink-0 font-display text-base font-bold text-foreground">Q.{q.questionNumber}</span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[15px] font-semibold text-foreground">
+                    <span className="block truncate text-base font-semibold text-foreground">
                       {q.topic?.topicName ?? q.questionText.slice(0, 80)}
                     </span>
-                    <span className="mt-0.5 block truncate text-[12.5px] text-muted-foreground">
+                    <span className="mt-0.5 block truncate text-xs text-muted-foreground">
                       {q.subject?.subjectName} · {q.type} · {q.difficulty}
                     </span>
                   </span>
                   {q.userState?.bookmarked ? <Badge tone="brand">Saved</Badge> : null}
                   {q.userState?.inMistakeBook && !q.userState.mistakeRevisedAt ? <Badge tone="warning">Mistake</Badge> : null}
-                  {badge ? <span className={cn('rounded-full px-3 py-1 text-[11.5px] font-bold', badge.cls)}>{badge.label}</span> : null}
+                  {badge ? <span className={cn('rounded-full px-3 py-1 text-xs font-bold', badge.cls)}>{badge.label}</span> : null}
                   <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
                 </button>
               );

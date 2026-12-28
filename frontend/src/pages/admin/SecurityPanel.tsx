@@ -155,11 +155,11 @@ function AlertsView({ summary, onChanged }: { summary: Summary; onChanged: () =>
           description="Blocked logins and other security events. Repeated identical attempts are grouped into one row."
           action={
             <div className="flex flex-wrap items-center gap-2">
-              <Select value={type} onChange={(e) => { setPage(1); setType(e.target.value); }} aria-label="Event type" className="h-9 w-auto text-[13px]">
+              <Select value={type} onChange={(e) => { setPage(1); setType(e.target.value); }} aria-label="Event type" className="h-9 w-auto text-sm">
                 <option value="">All types</option>
                 {Object.entries(TYPE_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
               </Select>
-              <Select value={status} onChange={(e) => { setPage(1); setStatus(e.target.value); }} aria-label="Review status" className="h-9 w-auto text-[13px]">
+              <Select value={status} onChange={(e) => { setPage(1); setStatus(e.target.value); }} aria-label="Review status" className="h-9 w-auto text-sm">
                 <option value="">Any status</option>
                 <option value="OPEN">Open</option>
                 <option value="REVIEWED">Reviewed</option>
@@ -174,9 +174,9 @@ function AlertsView({ summary, onChanged }: { summary: Summary; onChanged: () =>
           {error ? <ErrorState message={error} onRetry={() => void load()} /> : events.length === 0 && !loading ? (
             <EmptyState title="No events match" description="Nothing needs your attention with these filters." />
           ) : (
-            <table className="w-full min-w-[720px] text-left text-[13px]">
+            <table className="w-full min-w-[720px] text-left text-sm">
               <thead>
-                <tr className="border-b border-border text-[11px] uppercase tracking-wider text-muted-foreground">
+                <tr className="border-b border-border text-2xs uppercase tracking-wider text-muted-foreground">
                   <th className="py-2 pr-3 font-semibold">Event</th>
                   <th className="px-3 py-2 font-semibold">Account</th>
                   <th className="px-3 py-2 font-semibold">Attempted device</th>
@@ -215,7 +215,7 @@ function AlertsView({ summary, onChanged }: { summary: Summary; onChanged: () =>
           <CardHeader title="Recent blocked logins" icon={<ShieldAlert className="h-4 w-4" />} />
           <CardBody className="space-y-1.5">
             {summary.recentBlockedLogins.map((e) => (
-              <div key={e.id} className="flex flex-wrap items-center justify-between gap-2 text-[13px]">
+              <div key={e.id} className="flex flex-wrap items-center justify-between gap-2 text-sm">
                 <span><span className="font-medium text-foreground">{TYPE_LABEL[e.type] ?? e.type}</span> · <span className="text-muted-foreground">{e.accountEmail ?? 'unknown account'}</span></span>
                 <span className="text-muted-foreground">{formatDateTime(e.lastOccurredAt)}</span>
               </div>
@@ -268,7 +268,7 @@ function EventModal({ id, onClose, onChanged }: { id: string | null; onClose: ()
   return (
     <Modal open={Boolean(id)} onClose={onClose} title="Security event" size="lg" footer={<><Button variant="ghost" onClick={onClose}>Close</Button><Button onClick={() => void save()} loading={saving} disabled={!detail}>Save decision</Button></>}>
       {error ? <ErrorState message={error} /> : !detail ? <PageSkeleton /> : (
-        <div className="space-y-4 text-[13px]">
+        <div className="space-y-4 text-sm">
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone={SEVERITY_TONE[detail.event.severity] ?? 'neutral'}>{detail.event.severity}</Badge>
             <span className="font-semibold text-foreground">{TYPE_LABEL[detail.event.type] ?? detail.event.type}</span>
@@ -283,12 +283,12 @@ function EventModal({ id, onClose, onChanged }: { id: string | null; onClose: ()
             <Info label="User agent" value={detail.event.userAgent} />
           </dl>
           <div>
-            <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Account's registered devices</p>
+            <p className="mb-1.5 text-2xs font-semibold uppercase tracking-wider text-muted-foreground">Account's registered devices</p>
             {detail.registeredDevices.length === 0 ? <p className="text-muted-foreground">None.</p> : (
               <ul className="space-y-1.5">
                 {detail.registeredDevices.map((d) => (
                   <li key={d.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-surface/50 px-3 py-2">
-                    <span><span className="font-medium text-foreground">{d.name}</span> · {d.platform} · {d.browser} <span className="font-mono text-[11px] text-muted-foreground">{d.identifier}</span></span>
+                    <span><span className="font-medium text-foreground">{d.name}</span> · {d.platform} · {d.browser} <span className="font-mono text-2xs text-muted-foreground">{d.identifier}</span></span>
                     <span className="flex items-center gap-2"><Badge tone={d.status === 'ACTIVE' ? 'success' : 'neutral'}>{d.status.toLowerCase()}</Badge><span className="text-muted-foreground">last seen {d.lastSeenAt ? relativeTime(d.lastSeenAt) : '—'}</span></span>
                   </li>
                 ))}
@@ -308,7 +308,7 @@ function EventModal({ id, onClose, onChanged }: { id: string | null; onClose: ()
 function Info({ label, value, mono }: { label: string; value: string | null | undefined; mono?: boolean }) {
   return (
     <div className="rounded-lg border border-border bg-surface/40 px-3 py-2">
-      <dt className="text-[11px] uppercase tracking-wider text-muted-foreground">{label}</dt>
+      <dt className="text-2xs uppercase tracking-wider text-muted-foreground">{label}</dt>
       <dd className={mono ? 'break-all font-mono text-foreground' : 'break-words text-foreground'}>{value || '—'}</dd>
     </div>
   );
@@ -391,7 +391,7 @@ function ReplacementsView({ onChanged }: { onChanged: () => void }) {
         description="Verify the account owner's identity outside the app first. Approving revokes the old device, registers the new one and keeps trial and Premium dates unchanged."
         action={
           <div className="flex items-center gap-2">
-            <Select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Status" className="h-9 w-auto text-[13px]">
+            <Select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Status" className="h-9 w-auto text-sm">
               <option value="PENDING">Pending</option><option value="APPROVED">Approved</option><option value="REJECTED">Rejected</option><option value="">All</option>
             </Select>
             <Button variant="ghost" size="sm" onClick={() => void load()} loading={loading} leftIcon={<RefreshCw className="h-4 w-4" />}>Refresh</Button>
@@ -400,7 +400,7 @@ function ReplacementsView({ onChanged }: { onChanged: () => void }) {
       />
       <CardBody className="space-y-3">
         {error ? <ErrorState message={error} onRetry={() => void load()} /> : rows.length === 0 && !loading ? <EmptyState title="No requests" description="Nothing is waiting for review." /> : rows.map((r) => (
-          <div key={r.id} className="rounded-xl border border-border bg-surface/40 p-4 text-[13px]">
+          <div key={r.id} className="rounded-xl border border-border bg-surface/40 p-4 text-sm">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <p className="font-semibold text-foreground">{r.accountName} <span className="font-normal text-muted-foreground">· {r.accountEmail}</span></p>
@@ -433,7 +433,7 @@ function ReplacementsView({ onChanged }: { onChanged: () => void }) {
         footer={<><Button variant="ghost" onClick={() => setActive(null)}>Cancel</Button><Button variant={active?.mode === 'approve' ? 'danger' : 'primary'} loading={saving} disabled={!canSubmit} onClick={() => void submit()}>{active?.mode === 'approve' ? 'Replace device' : 'Reject request'}</Button></>}
       >
         {active ? (
-          <div className="space-y-3 text-[13px]">
+          <div className="space-y-3 text-sm">
             {active.mode === 'approve' ? (
               <>
                 <InlineNotice tone="warning" title="This revokes a device">
@@ -465,7 +465,7 @@ function Pager({ page, total, limit, onPage }: { page: number; total: number; li
   const pages = Math.max(1, Math.ceil(total / limit));
   if (pages <= 1) return null;
   return (
-    <div className="mt-3 flex items-center justify-between text-[12.5px] text-muted-foreground">
+    <div className="mt-3 flex items-center justify-between text-xs text-muted-foreground">
       <span>Page {page} of {pages} · {total} total</span>
       <div className="flex gap-1">
         <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => onPage(page - 1)} aria-label="Previous page"><ChevronLeft className="h-4 w-4" /></Button>

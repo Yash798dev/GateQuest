@@ -307,7 +307,7 @@ export default function MockTests() {
       {!isDesktop ? (
         <div className="card flex items-start gap-3 border-warning/40 p-4" role="alert">
           <Monitor className="mt-0.5 h-5 w-5 shrink-0 text-warning" />
-          <p className="text-[13px] leading-6 text-muted-foreground">
+          <p className="text-sm leading-6 text-muted-foreground">
             <span className="font-semibold text-foreground">Mock exams need a laptop or desktop.</span> Open this page on a computer
             (window at least 1024&nbsp;px wide) to start or resume an exam.
           </p>
@@ -317,31 +317,31 @@ export default function MockTests() {
       {stats.submitted > 0 ? (
       <div className="card grid grid-cols-3 divide-x divide-border overflow-hidden">
         <div className="px-2.5 py-3.5 sm:px-5">
-          <p className="flex items-center gap-1.5 text-[9.5px] font-bold uppercase tracking-wider text-muted-foreground sm:text-[10px]">
+          <p className="flex items-center gap-1.5 text-2xs font-bold uppercase tracking-wider text-muted-foreground sm:text-2xs">
             <CheckCircle2 className="hidden h-3.5 w-3.5 shrink-0 text-brand dark:text-primary sm:block" /> <span className="truncate">Completed</span>
           </p>
           <p className="mt-1 font-display text-xl font-bold text-foreground sm:text-2xl">{stats.submitted}</p>
-          <p className="mt-0.5 truncate text-[10.5px] text-muted-foreground sm:text-[11px]">
+          <p className="mt-0.5 truncate text-2xs text-muted-foreground sm:text-2xs">
             {stats.inProgress > 0 ? `${stats.inProgress} in progress` : 'None in progress'}
           </p>
         </div>
         <div className="px-2.5 py-3.5 sm:px-5">
-          <p className="flex items-center gap-1.5 text-[9.5px] font-bold uppercase tracking-wider text-muted-foreground sm:text-[10px]">
+          <p className="flex items-center gap-1.5 text-2xs font-bold uppercase tracking-wider text-muted-foreground sm:text-2xs">
             <BarChart3 className="hidden h-3.5 w-3.5 shrink-0 text-brand dark:text-primary sm:block" /> <span className="truncate">Average</span>
           </p>
           <p className="mt-1 font-display text-xl font-bold text-foreground sm:text-2xl">
             {stats.submitted > 0 ? formatPercent(stats.avg, 1) : '—'}
           </p>
-          <p className="mt-0.5 truncate text-[10.5px] text-muted-foreground sm:text-[11px]">Across all mocks</p>
+          <p className="mt-0.5 truncate text-2xs text-muted-foreground sm:text-2xs">Across all mocks</p>
         </div>
         <div className="px-2.5 py-3.5 sm:px-5">
-          <p className="flex items-center gap-1.5 text-[9.5px] font-bold uppercase tracking-wider text-muted-foreground sm:text-[10px]">
+          <p className="flex items-center gap-1.5 text-2xs font-bold uppercase tracking-wider text-muted-foreground sm:text-2xs">
             <Trophy className="hidden h-3.5 w-3.5 shrink-0 text-brand dark:text-primary sm:block" /> <span className="truncate">Best result</span>
           </p>
           <p className="mt-1 font-display text-xl font-bold text-foreground sm:text-2xl">
             {stats.best ? `${stats.best.marksObtained ?? 0}/${stats.best.totalMarks}` : '—'}
           </p>
-          <p className="mt-0.5 truncate text-[10.5px] text-muted-foreground sm:text-[11px]">{stats.best ? stats.best.testName : 'No mock yet'}</p>
+          <p className="mt-0.5 truncate text-2xs text-muted-foreground sm:text-2xs">{stats.best ? stats.best.testName : 'No mock yet'}</p>
         </div>
       </div>
       ) : null}
@@ -382,11 +382,11 @@ export default function MockTests() {
                     <span className="min-w-0">
                       <span className="flex flex-wrap items-center gap-2">
                         <span className="text-sm font-semibold text-foreground">{item.title}</span>
-                        <span className="rounded-full border border-border bg-card px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                        <span className="rounded-full border border-border bg-card px-2 py-0.5 text-2xs font-semibold uppercase tracking-wide text-muted-foreground">
                           {item.tag}
                         </span>
                       </span>
-                      <span className="mt-1 block text-[12px] leading-5 text-muted-foreground">{item.body}</span>
+                      <span className="mt-1 block text-xs leading-5 text-muted-foreground">{item.body}</span>
                     </span>
                   </button>
                 );
@@ -396,7 +396,7 @@ export default function MockTests() {
             {mode === 'official' ? (
               <div className="space-y-3">
                 {metaLoading ? (
-                  <div className="flex items-center gap-2 text-[12px] text-muted-foreground">
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
                     <Loader2 className="h-4 w-4 animate-spin" /> Loading paper catalog…
                   </div>
                 ) : (
@@ -428,7 +428,7 @@ export default function MockTests() {
                   </div>
                 )}
                 {selectedPaper && selectedSession ? (
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-border bg-surface/50 px-3.5 py-3 text-[12px] text-muted-foreground">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-border bg-surface/50 px-3.5 py-3 text-xs text-muted-foreground">
                     <span className="font-semibold text-foreground">{selectedPaper.paperName || selectedPaper.paperCode}</span>
                     <span>· {formatNumber(selectedSession.questionCount)} questions</span>
                     <span>· {formatNumber(selectedPaper.totalMarks)} marks</span>
@@ -479,7 +479,7 @@ export default function MockTests() {
                   </Field>
                 </div>
                 <details className="rounded-xl border border-border bg-surface/40 px-3.5 py-3">
-                  <summary className="cursor-pointer text-[12.5px] font-medium text-foreground">
+                  <summary className="cursor-pointer text-xs font-medium text-foreground">
                     Optional settings — question type &amp; test name
                   </summary>
                   <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -500,7 +500,7 @@ export default function MockTests() {
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-              <p className="max-w-md text-[11px] leading-5 text-muted-foreground">
+              <p className="max-w-md text-2xs leading-5 text-muted-foreground">
                 {mode === 'official'
                   ? 'Next: exam rules and a quick declaration. The timer starts only after you accept.'
                   : 'Next: exam rules and a quick declaration. Wrong MCQs carry negative marks; MSQ and NAT do not.'}
@@ -556,11 +556,11 @@ export default function MockTests() {
                   <li key={test.id} className="flex flex-col gap-3 py-3.5 sm:flex-row sm:items-center">
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <p className="truncate text-[13.5px] font-semibold text-foreground">{test.testName}</p>
+                        <p className="truncate text-sm font-semibold text-foreground">{test.testName}</p>
                         {statusBadge(test.status)}
                         {test.isOfficial ? <Badge tone="brand">Official session</Badge> : <Badge tone="neutral">Custom</Badge>}
                       </div>
-                      <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-muted-foreground">
+                      <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-2xs text-muted-foreground">
                         {test.session ? (
                           <span>{test.session.year} · {test.session.paperCode} · Session {test.session.sessionNumber}</span>
                         ) : null}
@@ -571,12 +571,12 @@ export default function MockTests() {
                       {test.status === 'submitted' ? (
                         <div className="mt-2 flex max-w-md items-center gap-3">
                           <ProgressBar value={pct} tone={pct >= 60 ? 'success' : pct >= 35 ? 'warning' : 'danger'} className="flex-1" barClassName="h-1.5" />
-                          <span className="shrink-0 text-[11px] font-semibold tabular-nums text-foreground">
+                          <span className="shrink-0 text-2xs font-semibold tabular-nums text-foreground">
                             {test.marksObtained ?? 0}/{test.totalMarks} · {formatPercent(pct, 1)}
                           </span>
                         </div>
                       ) : (
-                        <p className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
+                        <p className="mt-2 flex flex-wrap items-center gap-2 text-2xs text-muted-foreground">
                           <span className="inline-flex items-center gap-1 text-foreground"><CheckCircle2 className="h-3 w-3" /> {test.answeredCount} answered</span>
                           <span className="inline-flex items-center gap-1"><Flag className="h-3 w-3" /> {test.markedForReviewCount} marked</span>
                           <span className="inline-flex items-center gap-1"><XCircle className="h-3 w-3" /> {test.unattemptedCount} unattempted</span>

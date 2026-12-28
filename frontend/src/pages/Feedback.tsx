@@ -89,7 +89,7 @@ export default function Feedback() {
                   whileTap={{ scale: 0.96 }}
                   onClick={() => setKind(item.id)}
                   className={cn(
-                    'flex flex-col items-center gap-2 rounded-2xl border px-3 py-4 text-[13px] font-semibold transition-colors',
+                    'flex flex-col items-center gap-2 rounded-2xl border px-3 py-4 text-sm font-semibold transition-colors',
                     active ? 'border-primary bg-primary/15 text-foreground' : 'border-border bg-surface/50 text-muted-foreground hover:text-foreground'
                   )}
                 >
@@ -130,7 +130,7 @@ export default function Feedback() {
               data-testid="feedback-message"
             />
           </Field>
-          <p className="!mt-1 text-right text-[11px] tabular-nums text-muted-foreground">{message.length} / {MESSAGE_LIMIT}</p>
+          <p className="!mt-1 text-right text-2xs tabular-nums text-muted-foreground">{message.length} / {MESSAGE_LIMIT}</p>
 
           <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
             <Button size="lg" onClick={openGmail} leftIcon={<Send className="h-4 w-4" />} data-testid="feedback-gmail">
@@ -146,7 +146,7 @@ export default function Feedback() {
         </CardBody>
       </Card>
 
-      <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[13px] text-muted-foreground">
+      <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
         Or write to us directly at
         <button type="button" onClick={() => void copy(FEEDBACK_EMAIL, 'Email address')} className="inline-flex items-center gap-1.5 font-semibold text-foreground underline-offset-4 hover:underline">
           {FEEDBACK_EMAIL} <Copy className="h-3.5 w-3.5" />

@@ -116,7 +116,7 @@ function Pager({ page, total, limit, onPage }: { page: number; total: number; li
   const pages = Math.max(1, Math.ceil(total / limit));
   if (pages <= 1) return null;
   return (
-    <div className="mt-3 flex items-center justify-between text-[12.5px] text-muted-foreground">
+    <div className="mt-3 flex items-center justify-between text-xs text-muted-foreground">
       <span>Page {page} of {pages} · {total} total</span>
       <div className="flex gap-1">
         <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => onPage(page - 1)} aria-label="Previous page"><ChevronLeft className="h-4 w-4" /></Button>
@@ -135,7 +135,7 @@ function SearchBox({ value, onChange, placeholder }: { value: string; onChange: 
   return (
     <div className="relative">
       <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-      <Input value={text} onChange={(e) => setText(e.target.value)} placeholder={placeholder} className="h-9 w-56 pl-8 text-[13px]" aria-label={placeholder} />
+      <Input value={text} onChange={(e) => setText(e.target.value)} placeholder={placeholder} className="h-9 w-56 pl-8 text-sm" aria-label={placeholder} />
     </div>
   );
 }
@@ -154,7 +154,7 @@ function Subscriptions() {
         action={
           <div className="flex flex-wrap items-center gap-2">
             <SearchBox value={search} onChange={setSearch} placeholder="Search email" />
-            <Select value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="Filter" className="h-9 w-auto text-[13px]">
+            <Select value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="Filter" className="h-9 w-auto text-sm">
               <option value="all">All</option><option value="trial">In trial</option><option value="premium">Premium</option><option value="expired">Expired / free</option>
             </Select>
             <Button variant="ghost" size="sm" onClick={() => void load()} loading={loading} leftIcon={<RefreshCw className="h-4 w-4" />}>Refresh</Button>
@@ -163,8 +163,8 @@ function Subscriptions() {
       />
       <CardBody className="overflow-x-auto">
         {error ? <ErrorState message={error} onRetry={() => void load()} /> : rows.length === 0 && !loading ? <EmptyState title="No subscriptions" description="Nothing matches this filter." /> : (
-          <table className="w-full min-w-[720px] text-left text-[13px]">
-            <thead><tr className="border-b border-border text-[11px] uppercase tracking-wider text-muted-foreground"><th className="py-2 pr-3 font-semibold">Account</th><th className="px-3 py-2 font-semibold">Plan</th><th className="px-3 py-2 font-semibold">Trial</th><th className="px-3 py-2 font-semibold">Premium until</th></tr></thead>
+          <table className="w-full min-w-[720px] text-left text-sm">
+            <thead><tr className="border-b border-border text-2xs uppercase tracking-wider text-muted-foreground"><th className="py-2 pr-3 font-semibold">Account</th><th className="px-3 py-2 font-semibold">Plan</th><th className="px-3 py-2 font-semibold">Trial</th><th className="px-3 py-2 font-semibold">Premium until</th></tr></thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.userId} className="border-b border-border/60 last:border-0">
@@ -219,7 +219,7 @@ function Payments() {
         action={
           <div className="flex flex-wrap items-center gap-2">
             <SearchBox value={search} onChange={setSearch} placeholder="Email, order or payment id" />
-            <Select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Status" className="h-9 w-auto text-[13px]">
+            <Select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Status" className="h-9 w-auto text-sm">
               <option value="">Any status</option><option value="PAID">Paid</option><option value="CREATED">Not completed</option><option value="PENDING_VERIFICATION">Verifying</option><option value="FAILED">Failed</option><option value="REFUNDED">Refunded</option><option value="EXPIRED">Expired</option>
             </Select>
             <Button variant="outline" size="sm" onClick={() => void sweep()}>Reconcile open orders</Button>
@@ -228,8 +228,8 @@ function Payments() {
       />
       <CardBody className="overflow-x-auto">
         {error ? <ErrorState message={error} onRetry={() => void load()} /> : rows.length === 0 && !loading ? <EmptyState title="No payments" description="No payments match." /> : (
-          <table className="w-full min-w-[820px] text-left text-[13px]">
-            <thead><tr className="border-b border-border text-[11px] uppercase tracking-wider text-muted-foreground"><th className="py-2 pr-3 font-semibold">When</th><th className="px-3 py-2 font-semibold">Account</th><th className="px-3 py-2 font-semibold">Amount</th><th className="px-3 py-2 font-semibold">Status</th><th className="px-3 py-2 font-semibold">Order / payment</th><th className="px-3 py-2" /></tr></thead>
+          <table className="w-full min-w-[820px] text-left text-sm">
+            <thead><tr className="border-b border-border text-2xs uppercase tracking-wider text-muted-foreground"><th className="py-2 pr-3 font-semibold">When</th><th className="px-3 py-2 font-semibold">Account</th><th className="px-3 py-2 font-semibold">Amount</th><th className="px-3 py-2 font-semibold">Status</th><th className="px-3 py-2 font-semibold">Order / payment</th><th className="px-3 py-2" /></tr></thead>
             <tbody>
               {rows.map((p) => (
                 <tr key={p.id} className="border-b border-border/60 last:border-0">
@@ -237,7 +237,7 @@ function Payments() {
                   <td className="px-3 text-foreground">{p.email}</td>
                   <td className="px-3 font-medium">{formatPrice(p.amountPaise, p.currency)}</td>
                   <td className="px-3"><Badge tone={p.status === 'PAID' ? 'success' : p.status === 'FAILED' ? 'danger' : p.status === 'REFUNDED' ? 'info' : 'warning'}>{p.status.replace('_', ' ').toLowerCase()}</Badge></td>
-                  <td className="px-3 font-mono text-[11.5px] text-muted-foreground">{p.orderId}<br />{p.paymentId ?? '—'}</td>
+                  <td className="px-3 font-mono text-xs text-muted-foreground">{p.orderId}<br />{p.paymentId ?? '—'}</td>
                   <td className="px-3 text-right">{p.status !== 'PAID' && p.status !== 'REFUNDED' ? <Button size="sm" variant="ghost" loading={busy === p.id} onClick={() => void reconcile(p.id)}>Reconcile</Button> : null}</td>
                 </tr>
               ))}
@@ -285,7 +285,7 @@ function PlanSettings({ overview, onSaved }: { overview: Overview; onSaved: () =
         <CardBody className="space-y-3">
           <Field label="Price (₹)" hint={`= ${Number.isFinite(paise) ? paise : '—'} paise`}><Input inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} /></Field>
           <Field label="Validity (days)"><Input inputMode="numeric" value={days} onChange={(e) => setDays(e.target.value)} /></Field>
-          <div className="flex items-center justify-between rounded-xl border border-border px-3 py-2.5"><span className="text-[13px] text-foreground">Plan available for purchase</span><Toggle checked={active} onChange={setActive} label="Plan available" /></div>
+          <div className="flex items-center justify-between rounded-xl border border-border px-3 py-2.5"><span className="text-sm text-foreground">Plan available for purchase</span><Toggle checked={active} onChange={setActive} label="Plan available" /></div>
           <Button disabled={!planValid} onClick={() => setConfirm('plan')}>Review &amp; save</Button>
         </CardBody>
       </Card>
@@ -299,9 +299,9 @@ function PlanSettings({ overview, onSaved }: { overview: Overview; onSaved: () =
 
       <Modal open={confirm !== null} onClose={() => setConfirm(null)} title="Confirm change" footer={<><Button variant="ghost" onClick={() => setConfirm(null)}>Cancel</Button><Button loading={saving} onClick={() => void save()}>Confirm</Button></>}>
         {confirm === 'plan' ? (
-          <p className="text-[13.5px] leading-6 text-foreground">Set Premium to <strong>{formatPrice(paise)}</strong> for <strong>{days} days</strong>{active ? '' : ' and make it unavailable'}? Students will see the new price immediately.</p>
+          <p className="text-sm leading-6 text-foreground">Set Premium to <strong>{formatPrice(paise)}</strong> for <strong>{days} days</strong>{active ? '' : ' and make it unavailable'}? Students will see the new price immediately.</p>
         ) : (
-          <p className="text-[13.5px] leading-6 text-foreground">Set the free trial to <strong>{trial} days</strong> for new trials?</p>
+          <p className="text-sm leading-6 text-foreground">Set the free trial to <strong>{trial} days</strong> for new trials?</p>
         )}
       </Modal>
     </div>
@@ -350,14 +350,14 @@ function Features() {
     <Card>
       <CardHeader title="Feature access" icon={<Settings2 className="h-4 w-4" />} description="Decides which features are free, premium, open during the trial, or switched off. Enforced by the backend." />
       <CardBody className="overflow-x-auto">
-        <table className="w-full min-w-[760px] text-left text-[13px]">
-          <thead><tr className="border-b border-border text-[11px] uppercase tracking-wider text-muted-foreground"><th className="py-2 pr-3 font-semibold">Feature</th><th className="px-3 py-2 font-semibold">Access</th><th className="px-3 py-2 text-center font-semibold">In trial</th><th className="px-3 py-2 text-center font-semibold">Premium</th><th className="px-3 py-2 text-center font-semibold">Enabled</th></tr></thead>
+        <table className="w-full min-w-[760px] text-left text-sm">
+          <thead><tr className="border-b border-border text-2xs uppercase tracking-wider text-muted-foreground"><th className="py-2 pr-3 font-semibold">Feature</th><th className="px-3 py-2 font-semibold">Access</th><th className="px-3 py-2 text-center font-semibold">In trial</th><th className="px-3 py-2 text-center font-semibold">Premium</th><th className="px-3 py-2 text-center font-semibold">Enabled</th></tr></thead>
           <tbody>
             {rows.map((f) => (
               <tr key={f.key} className="border-b border-border/60 last:border-0">
-                <td className="py-2.5 pr-3"><p className="font-medium text-foreground">{f.displayName}</p><p className="font-mono text-[11px] text-muted-foreground">{f.key}</p></td>
+                <td className="py-2.5 pr-3"><p className="font-medium text-foreground">{f.displayName}</p><p className="font-mono text-2xs text-muted-foreground">{f.key}</p></td>
                 <td className="px-3">
-                  <Select value={f.accessType} aria-label={`${f.displayName} access`} className="h-8 w-auto text-[12.5px]" onChange={(e) => setPending({ row: f, patch: { accessType: e.target.value as 'FREE' | 'PREMIUM' }, text: `Make "${f.displayName}" ${e.target.value === 'FREE' ? 'FREE for everyone' : 'a PREMIUM feature'}?` })}>
+                  <Select value={f.accessType} aria-label={`${f.displayName} access`} className="h-8 w-auto text-xs" onChange={(e) => setPending({ row: f, patch: { accessType: e.target.value as 'FREE' | 'PREMIUM' }, text: `Make "${f.displayName}" ${e.target.value === 'FREE' ? 'FREE for everyone' : 'a PREMIUM feature'}?` })}>
                     <option value="FREE">Free</option><option value="PREMIUM">Premium</option>
                   </Select>
                 </td>
@@ -370,7 +370,7 @@ function Features() {
         </table>
       </CardBody>
       <Modal open={Boolean(pending)} onClose={() => setPending(null)} title="Confirm feature change" footer={<><Button variant="ghost" onClick={() => setPending(null)}>Cancel</Button><Button loading={saving} onClick={() => void save()}>Confirm</Button></>}>
-        <p className="text-[13.5px] leading-6 text-foreground">{pending?.text}</p>
+        <p className="text-sm leading-6 text-foreground">{pending?.text}</p>
       </Modal>
     </Card>
   );
@@ -386,22 +386,22 @@ function Audit() {
       <CardHeader
         title="Audit history" icon={<Search className="h-4 w-4" />}
         description="Every sensitive administrative and payment action."
-        action={<div className="flex items-center gap-2"><Select value={action} onChange={(e) => setAction(e.target.value)} aria-label="Action" className="h-9 w-auto text-[13px]">
+        action={<div className="flex items-center gap-2"><Select value={action} onChange={(e) => setAction(e.target.value)} aria-label="Action" className="h-9 w-auto text-sm">
           <option value="">All actions</option><option value="PAYMENT_ACTIVATED_PREMIUM">Premium activated</option><option value="DEVICE_REPLACEMENT_APPROVED">Replacement approved</option><option value="DEVICE_REPLACEMENT_REJECTED">Replacement rejected</option><option value="PLAN_UPDATED">Plan updated</option><option value="TRIAL_DAYS_UPDATED">Trial length updated</option><option value="FEATURE_CONFIG_UPDATED">Feature config</option><option value="SECURITY_EVENT_REVIEWED">Event reviewed</option><option value="ADMIN_USER_UPDATED">User changed</option>
         </Select><Button variant="ghost" size="sm" onClick={() => void load()} loading={loading} leftIcon={<RefreshCw className="h-4 w-4" />}>Refresh</Button></div>}
       />
       <CardBody className="overflow-x-auto">
         {error ? <ErrorState message={error} onRetry={() => void load()} /> : rows.length === 0 && !loading ? <EmptyState title="Nothing recorded yet" description="Audit entries appear here." /> : (
-          <table className="w-full min-w-[720px] text-left text-[13px]">
-            <thead><tr className="border-b border-border text-[11px] uppercase tracking-wider text-muted-foreground"><th className="py-2 pr-3 font-semibold">When</th><th className="px-3 py-2 font-semibold">Action</th><th className="px-3 py-2 font-semibold">Actor</th><th className="px-3 py-2 font-semibold">Target</th><th className="px-3 py-2 font-semibold">Details</th></tr></thead>
+          <table className="w-full min-w-[720px] text-left text-sm">
+            <thead><tr className="border-b border-border text-2xs uppercase tracking-wider text-muted-foreground"><th className="py-2 pr-3 font-semibold">When</th><th className="px-3 py-2 font-semibold">Action</th><th className="px-3 py-2 font-semibold">Actor</th><th className="px-3 py-2 font-semibold">Target</th><th className="px-3 py-2 font-semibold">Details</th></tr></thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.id} className="border-b border-border/60 align-top last:border-0">
-                  <td className="py-2.5 pr-3 text-muted-foreground">{relativeTime(r.createdAt)}<br /><span className="text-[11px]">{formatDateTime(r.createdAt)}</span></td>
+                  <td className="py-2.5 pr-3 text-muted-foreground">{relativeTime(r.createdAt)}<br /><span className="text-2xs">{formatDateTime(r.createdAt)}</span></td>
                   <td className="px-3 font-medium text-foreground">{r.action.replace(/_/g, ' ').toLowerCase()}</td>
                   <td className="px-3 text-muted-foreground">{r.actorEmail ?? (r.actorUserId ? 'user' : 'system')}</td>
                   <td className="px-3 text-muted-foreground">{r.targetEmail ?? '—'}</td>
-                  <td className="max-w-[260px] px-3 font-mono text-[11px] text-muted-foreground"><span className="line-clamp-3 break-all">{r.metadata ? JSON.stringify(r.metadata) : '—'}</span></td>
+                  <td className="max-w-[260px] px-3 font-mono text-2xs text-muted-foreground"><span className="line-clamp-3 break-all">{r.metadata ? JSON.stringify(r.metadata) : '—'}</span></td>
                 </tr>
               ))}
             </tbody>

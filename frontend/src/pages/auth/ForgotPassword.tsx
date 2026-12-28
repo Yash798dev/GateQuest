@@ -54,8 +54,8 @@ export default function ForgotPassword() {
           </InlineNotice>
           {result.devResetToken ? (
             <div className="rounded-xl border border-warning/30 bg-warning/8 p-3">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-warning">Development mode</p>
-              <p className="mt-1 text-[12px] leading-5 text-muted-foreground">
+              <p className="text-2xs font-bold uppercase tracking-wider text-warning">Development mode</p>
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">
                 Email delivery is not configured, so the reset token is shown here. It expires in one hour.
               </p>
               <Link to={`/reset-password?token=${encodeURIComponent(result.devResetToken)}`} className="mt-2 block">
@@ -86,7 +86,7 @@ export default function ForgotPassword() {
           <Button type="submit" className="w-full" loading={loading} leftIcon={<Mail className="h-4 w-4" />}>
             Send reset link
           </Button>
-          <p className="flex items-start gap-2 text-[11px] leading-5 text-muted-foreground">
+          <p className="flex items-start gap-2 text-2xs leading-5 text-muted-foreground">
             <KeyRound className="mt-0.5 h-3.5 w-3.5 shrink-0" />
             For your security, we do not reveal whether an email is registered. If it exists, a reset token is created.
           </p>

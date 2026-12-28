@@ -15,7 +15,7 @@ export default function NotFound() {
           <span className="font-display text-base font-extrabold tracking-tight">GATE QUEST</span>
         </Link>
         <p className="font-display text-6xl font-extrabold tracking-tight text-brand dark:text-primary">404</p>
-        <h1 className="mt-2 text-xl font-bold">This question isn’t in the paper.</h1>
+        <h1 className="mt-2 font-bold text-page">This question isn’t in the paper.</h1>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
           The page you’re looking for may have moved, or the link is incomplete.
         </p>

@@ -21,10 +21,10 @@ export function ActivityChart({ days }: { days: ActivityDay[] }) {
   return (
     <figure>
       <figcaption className="flex flex-wrap items-baseline justify-between gap-2" aria-live="polite">
-        <span className="text-[12.5px] text-muted-foreground">
+        <span className="text-xs text-muted-foreground">
           <span className="font-display text-2xl font-bold text-foreground">{total}</span> answers in {days.length} days
         </span>
-        <span className="text-[11.5px] tabular-nums text-muted-foreground">
+        <span className="text-xs tabular-nums text-muted-foreground">
           {dayOf(shown.date, { day: 'numeric', month: 'short' })}: <span className="font-semibold text-foreground">{shown.attempts}</span> answered,{' '}
           {shown.correct} correct
         </span>
@@ -54,7 +54,7 @@ export function ActivityChart({ days }: { days: ActivityDay[] }) {
           </button>
         ))}
       </div>
-      <div className="mt-1 flex gap-0.5 text-center text-[9.5px] text-muted-foreground" aria-hidden>
+      <div className="mt-1 flex gap-0.5 text-center text-2xs text-muted-foreground" aria-hidden>
         {days.map((day, i) => (
           <span key={day.date} className={cn('flex-1', i === days.length - 1 && 'font-bold text-foreground')}>
             {dayOf(day.date, { weekday: 'narrow' })}

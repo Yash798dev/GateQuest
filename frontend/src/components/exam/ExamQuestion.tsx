@@ -92,23 +92,23 @@ export function ExamQuestion({
       {!hideHeader ? (
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 border-b border-border pb-3">
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="font-display text-[16px] font-bold text-foreground">Question No. {index}</h2>
+          <h2 className="font-display font-bold text-foreground text-card">Question No. {index}</h2>
           {question.section ? (
-            <span className="rounded-md border border-border bg-secondary/70 px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-wide text-muted-foreground">
+            <span className="rounded-md border border-border bg-secondary/70 px-2 py-0.5 text-2xs font-semibold uppercase tracking-wide text-muted-foreground">
               {question.section}
             </span>
           ) : null}
         </div>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11.5px] text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
           <span>
             Question Type: <strong className="font-semibold text-foreground">{question.type}</strong>
           </span>
           <span>
-            Marks: <strong className="font-mono font-semibold text-foreground">+{question.marks}</strong>
+            Marks: <strong className="font-display font-semibold tabular-nums text-foreground">+{question.marks}</strong>
           </span>
           <span>
             Negative Marks:{' '}
-            <strong className={cn('font-mono font-semibold', negative === 'NIL' ? 'text-muted-foreground' : 'text-destructive')}>
+            <strong className={cn('font-display font-semibold tabular-nums', negative === 'NIL' ? 'text-muted-foreground' : 'text-destructive')}>
               {negative === 'NIL' ? 'NIL' : `−${negative}`}
             </strong>
           </span>
@@ -132,11 +132,11 @@ export function ExamQuestion({
         </div>
       ) : null}
 
-      {!hideHeader ? <p className="text-[11.5px] font-medium text-muted-foreground">{TYPE_HINT[question.type]}</p> : null}
+      {!hideHeader ? <p className="text-xs font-medium text-muted-foreground">{TYPE_HINT[question.type]}</p> : null}
 
       {/* Original question wording and diagram */}
       <div className="space-y-3">
-        <RichText text={question.questionText} className="text-[15.5px] leading-7" />
+        <RichText text={question.questionText} />
         <DiagramCard question={question} />
       </div>
 
@@ -176,7 +176,7 @@ export function ExamQuestion({
                   key === 'back' ? 'Backspace' : key === 'sign' ? 'Toggle sign' : key === 'clear' ? 'Clear answer' : key
                 }
                 className={cn(
-                  'flex h-10 items-center justify-center rounded-lg border text-[14px] font-semibold transition-colors active:scale-[0.98]',
+                  'flex h-10 items-center justify-center rounded-lg border text-sm font-semibold transition-colors active:scale-[0.98]',
                   key === 'clear'
                     ? 'col-span-2 border-destructive/30 bg-destructive/10 text-destructive hover:bg-destructive/15'
                     : key === 'sign' || key === 'back'
@@ -188,12 +188,12 @@ export function ExamQuestion({
               </button>
             ))}
           </div>
-          <p className="text-[11.5px] leading-5 text-muted-foreground">
+          <p className="text-xs leading-5 text-muted-foreground">
             No negative marking. Ranges and equivalent forms are accepted where the official key allows them.
           </p>
         </div>
       ) : options.length === 0 ? (
-        <p className="rounded-xl border border-warning/30 bg-warning/10 px-3.5 py-3 text-[13px] text-muted-foreground">
+        <p className="rounded-xl border border-warning/30 bg-warning/10 px-3.5 py-3 text-sm text-muted-foreground">
           This question has no options in the imported source. It can still be reviewed, but it cannot be answered here.
         </p>
       ) : (
@@ -232,7 +232,7 @@ export function ExamQuestion({
               >
                 <span
                   className={cn(
-                    'mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center border-2 text-[12px] font-bold transition-colors',
+                    'mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center border-2 text-xs font-bold transition-colors',
                     question.type === 'MCQ' ? 'rounded-full' : 'rounded-md',
                     active
                       ? 'border-primary bg-primary text-primary-foreground'
@@ -243,7 +243,7 @@ export function ExamQuestion({
                 >
                   {label}
                 </span>
-                <span className="min-w-0 flex-1 whitespace-pre-wrap break-words pt-0.5 text-[15px] leading-7 text-foreground">
+                <span className="min-w-0 flex-1 whitespace-pre-wrap break-words pt-0.5 font-sans text-base leading-[1.7] text-foreground">
                   <MathText text={option.optionText} />
                 </span>
                 {showCorrect ? (

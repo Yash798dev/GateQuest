@@ -124,8 +124,8 @@ export default function MockResult() {
               <Sparkles className="h-5 w-5" />
             </span>
             <div>
-              <p className="text-[13px] font-semibold text-foreground">Paper submitted successfully</p>
-              <p className="mt-0.5 text-[12px] leading-5 text-muted-foreground">
+              <p className="text-sm font-semibold text-foreground">Paper submitted successfully</p>
+              <p className="mt-0.5 text-xs leading-5 text-muted-foreground">
                 Your answers were graded on the server with the official marking scheme. XP and any level-up were already
                 credited to your profile.
               </p>
@@ -142,35 +142,35 @@ export default function MockResult() {
             <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
               <Ring value={result.scorePercent} max={100} size={124} stroke={10} tone={result.scorePercent >= 60 ? 'success' : result.scorePercent >= 35 ? 'warning' : 'danger'}>
                 <span className="font-display text-2xl font-extrabold text-foreground">{formatMarks(result.marksObtained)}</span>
-                <span className="text-[10px] font-semibold text-muted-foreground">of {formatNumber(result.totalMarks)}</span>
+                <span className="text-2xs font-semibold text-muted-foreground">of {formatNumber(result.totalMarks)}</span>
               </Ring>
               <div className="min-w-0 flex-1">
-                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-brand dark:text-primary">Final score</p>
+                <p className="text-2xs font-bold uppercase tracking-caps text-brand dark:text-primary">Final score</p>
                 <h2 className="mt-0.5 font-display text-3xl font-extrabold tracking-tight text-foreground">
                   {formatPercent(result.scorePercent, 1)}
                 </h2>
-                <p className="mt-1 text-[12px] text-muted-foreground">
+                <p className="mt-1 text-xs text-muted-foreground">
                   {result.isOfficial ? 'Official previous-year paper' : 'Custom mock paper'} · {formatDuration(result.timeTakenSeconds)} taken
                 </p>
                 <div className="mt-3 grid grid-cols-3 gap-2">
                   <div className="rounded-lg border border-success/25 bg-success/8 px-2.5 py-1.5">
                     <p className="font-display text-base font-bold text-success">{result.correctCount}</p>
-                    <p className="text-[10px] text-muted-foreground">Correct</p>
+                    <p className="text-2xs text-muted-foreground">Correct</p>
                   </div>
                   <div className="rounded-lg border border-destructive/25 bg-destructive/8 px-2.5 py-1.5">
                     <p className="font-display text-base font-bold text-destructive">{result.incorrectCount}</p>
-                    <p className="text-[10px] text-muted-foreground">Incorrect</p>
+                    <p className="text-2xs text-muted-foreground">Incorrect</p>
                   </div>
                   <div className="rounded-lg border border-border bg-surface/60 px-2.5 py-1.5">
                     <p className="font-display text-base font-bold text-muted-foreground">{result.unattemptedCount}</p>
-                    <p className="text-[10px] text-muted-foreground">Unattempted</p>
+                    <p className="text-2xs text-muted-foreground">Unattempted</p>
                   </div>
                 </div>
               </div>
             </div>
           </div>
           <div className="border-t border-border bg-surface/40 px-5 py-3">
-            <p className="text-[11px] leading-5 text-muted-foreground">{result.note}</p>
+            <p className="text-2xs leading-5 text-muted-foreground">{result.note}</p>
           </div>
         </Card>
 
@@ -181,18 +181,18 @@ export default function MockResult() {
           </div>
           <Card>
             <CardBody className="space-y-2 pt-5">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Marks at a glance</p>
-              <div className="flex items-center justify-between text-[12px]">
+              <p className="text-2xs font-bold uppercase tracking-wider text-muted-foreground">Marks at a glance</p>
+              <div className="flex items-center justify-between text-xs">
                 <span className="text-muted-foreground">Attempted</span>
                 <span className="font-semibold text-foreground">{result.attemptedCount} / {result.totalQuestions}</span>
               </div>
               <ProgressBar value={result.totalQuestions > 0 ? (result.attemptedCount / result.totalQuestions) * 100 : 0} barClassName="h-1.5" />
-              <div className="flex items-center justify-between text-[12px]">
+              <div className="flex items-center justify-between text-xs">
                 <span className="text-muted-foreground">Score</span>
                 <span className="font-semibold text-foreground">{formatMarks(result.marksObtained)} / {formatNumber(result.totalMarks)}</span>
               </div>
               <ProgressBar value={result.scorePercent} tone={accuracyTone} barClassName="h-1.5" />
-              <div className="flex items-center justify-between pt-1 text-[11px] text-muted-foreground">
+              <div className="flex items-center justify-between pt-1 text-2xs text-muted-foreground">
                 <span>Submitted {formatDateTime(result.submittedAt)}</span>
                 <span>{result.durationMinutes} min paper</span>
               </div>
@@ -216,17 +216,17 @@ export default function MockResult() {
                   return (
                     <div key={row.subject} className="rounded-xl border border-border bg-surface/40 p-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <p className="min-w-0 truncate text-[12.5px] font-semibold text-foreground">{row.subject}</p>
+                        <p className="min-w-0 truncate text-xs font-semibold text-foreground">{row.subject}</p>
                         <div className="flex items-center gap-1.5">
                           <Badge tone="success">{row.correct} correct</Badge>
                           {row.incorrect > 0 ? <Badge tone="danger">{row.incorrect} wrong</Badge> : null}
                           {row.unattempted > 0 ? <Badge tone="neutral">{row.unattempted} blank</Badge> : null}
-                          <span className="text-[11px] font-semibold tabular-nums text-foreground">{formatMarks(row.marks)} marks</span>
+                          <span className="text-2xs font-semibold tabular-nums text-foreground">{formatMarks(row.marks)} marks</span>
                         </div>
                       </div>
                       <div className="mt-2 flex items-center gap-2">
                         <ProgressBar value={rowAccuracy} tone={rowAccuracy >= 70 ? 'success' : rowAccuracy >= 45 ? 'warning' : 'danger'} className="flex-1" barClassName="h-1.5" />
-                        <span className="w-10 shrink-0 text-right text-[10.5px] tabular-nums text-muted-foreground">{formatPercent(rowAccuracy, 0)}</span>
+                        <span className="w-10 shrink-0 text-right text-2xs tabular-nums text-muted-foreground">{formatPercent(rowAccuracy, 0)}</span>
                       </div>
                     </div>
                   );
@@ -234,7 +234,7 @@ export default function MockResult() {
               </div>
             )}
             {result.subjectBreakdown.length > 1 ? (
-              <div className="mt-3 flex flex-wrap gap-3 border-t border-border pt-3 text-[11px] text-muted-foreground">
+              <div className="mt-3 flex flex-wrap gap-3 border-t border-border pt-3 text-2xs text-muted-foreground">
                 {bestSubject ? (
                   <span className="inline-flex items-center gap-1 text-success">
                     <CheckCircle2 className="h-3 w-3" /> Strongest: {bestSubject.subject} ({formatMarks(bestSubject.marks)} marks)
@@ -254,17 +254,17 @@ export default function MockResult() {
           <CardHeader title="Previous mocks" description="Your other submitted papers" icon={<Timer className="h-4 w-4" />} />
           <CardBody className="pt-2">
             {result.history.length === 0 ? (
-              <p className="py-4 text-center text-[12px] text-muted-foreground">This is your first submitted mock.</p>
+              <p className="py-4 text-center text-xs text-muted-foreground">This is your first submitted mock.</p>
             ) : (
               <ul className="divide-y divide-border">
                 {result.history.map((item) => (
                   <li key={item.id}>
                     <Link to={`/app/mock-tests/${item.id}/result`} className="flex items-center gap-2 py-2.5 transition-colors hover:bg-surface/50">
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[12px] font-medium text-foreground">{item.testName}</p>
-                        <p className="text-[10.5px] text-muted-foreground">{relativeTime(item.submittedAt)}</p>
+                        <p className="truncate text-xs font-medium text-foreground">{item.testName}</p>
+                        <p className="text-2xs text-muted-foreground">{relativeTime(item.submittedAt)}</p>
                       </div>
-                      <span className="shrink-0 text-[11px] font-semibold tabular-nums text-foreground">
+                      <span className="shrink-0 text-2xs font-semibold tabular-nums text-foreground">
                         {formatMarks(item.marksObtained)}/{formatNumber(item.totalMarks)}
                       </span>
                       <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
@@ -273,7 +273,7 @@ export default function MockResult() {
                 ))}
               </ul>
             )}
-            <Link to="/app/analytics" className="mt-3 inline-flex items-center gap-1 text-[11px] font-medium text-brand hover:underline dark:text-primary">
+            <Link to="/app/analytics" className="mt-3 inline-flex items-center gap-1 text-2xs font-medium text-brand hover:underline dark:text-primary">
               See full analytics <BarChart3 className="h-3 w-3" />
             </Link>
           </CardBody>
@@ -326,11 +326,11 @@ export default function MockResult() {
                         {row.status === 'correct' ? <CheckCircle2 className="h-3.5 w-3.5" /> : row.status === 'incorrect' ? <XCircle className="h-3.5 w-3.5" /> : <Flag className="h-3.5 w-3.5" />}
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p className="line-clamp-2 text-[12.5px] leading-5 text-foreground">
+                        <p className="line-clamp-2 text-xs leading-5 text-foreground">
                           <span className="font-semibold">Q{row.question.questionNumber}.</span>{' '}
                           {row.question.questionText.replace(/\s+/g, ' ').slice(0, 180)}
                         </p>
-                        <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[10.5px] text-muted-foreground">
+                        <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-2xs text-muted-foreground">
                           <span>{row.question.subject?.subjectName ?? 'Unclassified'}</span>
                           <span>· {row.question.type}</span>
                           <span>· {row.question.marks} mark{row.question.marks === 1 ? '' : 's'}</span>
@@ -341,7 +341,7 @@ export default function MockResult() {
                       <div className="flex shrink-0 items-center gap-2">
                         <span
                           className={cn(
-                            'text-[11px] font-semibold tabular-nums',
+                            'text-2xs font-semibold tabular-nums',
                             row.marksObtained > 0 ? 'text-success' : row.marksObtained < 0 ? 'text-destructive' : 'text-muted-foreground'
                           )}
                         >

@@ -127,20 +127,20 @@ export function QuestionPalette({
       {/* Legend with live counts, GATE-style */}
       <div className="rounded-xl border border-border bg-surface/50 p-3">
         <div className="mb-2 flex items-center justify-between">
-          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground">Legend</p>
-          <p className="text-[10.5px] text-muted-foreground">
+          <p className="text-2xs font-bold uppercase tracking-caps text-muted-foreground">Legend</p>
+          <p className="text-2xs text-muted-foreground">
             {questions.length} question{questions.length === 1 ? '' : 's'}
           </p>
         </div>
         <ul className="grid grid-cols-1 gap-x-4 gap-y-1.5 min-[420px]:grid-cols-2 lg:grid-cols-1">
           {LEGEND_ORDER.map((status) => (
-            <li key={status} className="flex items-center gap-2 text-[11.5px] leading-4 text-foreground">
+            <li key={status} className="flex items-center gap-2 text-xs leading-4 text-foreground">
               <StatusSwatch status={status} />
-              <span className="min-w-0 flex-1 truncate">
+              <span className="min-w-0 flex-1 leading-snug">
                 {STATUS_LABEL[status]}
                 {status === 'answered_marked' ? <span className="text-muted-foreground"> (evaluated)</span> : null}
               </span>
-              <span className="font-mono text-[11px] font-semibold tabular-nums text-muted-foreground">{counts[status]}</span>
+              <span className="font-display text-2xs font-semibold tabular-nums text-muted-foreground">{counts[status]}</span>
             </li>
           ))}
         </ul>
@@ -149,15 +149,15 @@ export function QuestionPalette({
       {/* Palette grid grouped by section */}
       <div className="rounded-xl border border-border bg-card p-3">
         <div className="mb-2 flex items-center justify-between">
-          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground">Question Palette</p>
-          <p className="text-[10.5px] tabular-nums text-muted-foreground">
+          <p className="text-2xs font-bold uppercase tracking-caps text-muted-foreground">Question Palette</p>
+          <p className="text-2xs tabular-nums text-muted-foreground">
             {counts.answered + counts.answered_marked}/{questions.length} answered
           </p>
         </div>
         <div className="max-h-[46vh] space-y-3 overflow-y-auto pr-1 lg:max-h-[calc(100vh-330px)]">
           {groups.map(([section, items]) => (
             <div key={section}>
-              <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/80">{section}</p>
+              <p className="mb-1.5 text-2xs font-semibold uppercase tracking-wider text-muted-foreground">{section}</p>
               <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-8 lg:grid-cols-5">
                 {items.map(({ question, index }) => {
                   const status = getQuestionStatus({
@@ -177,7 +177,7 @@ export function QuestionPalette({
                       data-palette-index={index + 1}
                       data-status={status}
                       className={cn(
-                        'relative flex h-9 items-center justify-center border text-[12px] font-bold tabular-nums transition-all hover:brightness-110',
+                        'relative flex h-9 items-center justify-center border text-xs font-bold tabular-nums transition-all hover:brightness-110',
                         TILE_STYLE[status],
                         isCurrent && 'z-10 ring-2 ring-foreground ring-offset-2 ring-offset-card'
                       )}

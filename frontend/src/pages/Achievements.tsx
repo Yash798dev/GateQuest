@@ -199,17 +199,17 @@ export default function Achievements() {
             <Ring value={level.progressPercent} max={100} size={156} stroke={12} tone={level.isMaxLevel ? 'success' : 'brand'}>
               <Crown className="h-5 w-5 text-brand dark:text-primary" />
               <span className="font-display text-4xl font-extrabold leading-none text-foreground">{level.level}</span>
-              <span className="mt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">Level</span>
+              <span className="mt-1 text-2xs font-bold uppercase tracking-caps text-muted-foreground">Level</span>
             </Ring>
           </motion.div>
           <div className="min-w-0 flex-1">
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-brand dark:text-primary">
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-2xs font-bold uppercase tracking-caps text-brand dark:text-primary">
               <Trophy className="h-3.5 w-3.5" /> Achievements
             </span>
-            <h1 className="gradient-text mt-2.5 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{level.name}</h1>
+            <h1 className="gradient-text mt-2.5 font-display font-bold text-page">{level.name}</h1>
             <div className="mt-3 max-w-xl">
               <ProgressBar value={level.progressPercent} barClassName="h-2.5" tone={level.isMaxLevel ? 'success' : 'brand'} className="[&>div]:h-2.5" />
-              <p className="mt-1.5 flex justify-between gap-2 text-[11.5px] text-muted-foreground">
+              <p className="mt-1.5 flex justify-between gap-2 text-xs text-muted-foreground">
                 <span>{formatNumber(level.xpIntoLevel)} / {formatNumber(level.xpForLevel)} XP in this level</span>
                 <span className="font-semibold tabular-nums text-foreground">{formatPercent(level.progressPercent, 0)}</span>
               </p>
@@ -228,12 +228,12 @@ export default function Achievements() {
           </div>
           <dl className="grid grid-cols-3 gap-2.5 lg:grid-cols-1 lg:w-52">
             {heroStats.map((stat) => (
-              <div key={stat.label} className="rounded-2xl border border-border bg-surface/60 px-3.5 py-3 backdrop-blur">
-                <dt className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+              <div key={stat.label} className="rounded-2xl border border-border bg-surface/60 px-2.5 py-3 backdrop-blur sm:px-3.5">
+                <dt className="flex items-center gap-1 text-2xs font-bold uppercase text-muted-foreground sm:gap-1.5 sm:tracking-wider">
                   <stat.icon className="h-3.5 w-3.5 text-brand dark:text-primary" /> {stat.label}
                 </dt>
                 <dd className="mt-1 font-display text-2xl font-bold leading-tight text-foreground">{stat.value}</dd>
-                <dd className="text-[10.5px] leading-4 text-muted-foreground">{stat.hint}</dd>
+                <dd className="text-2xs leading-4 text-muted-foreground">{stat.hint}</dd>
               </div>
             ))}
           </dl>
@@ -257,7 +257,7 @@ export default function Achievements() {
                   title={achievement.description}
                 >
                   <Medallion icon={achievement.icon} unlocked size="lg" />
-                  <span className="mt-2 text-[11.5px] font-semibold leading-4 text-foreground">{achievement.name}</span>
+                  <span className="mt-2 text-xs font-semibold leading-4 text-foreground">{achievement.name}</span>
                 </motion.li>
               ))}
             </ul>
@@ -282,7 +282,7 @@ export default function Achievements() {
           />
           <CardBody className="pt-2">
             {!quests || quests.quests.length === 0 ? (
-              <p className="py-4 text-center text-[12px] text-muted-foreground">Quests are unavailable right now.</p>
+              <p className="py-4 text-center text-xs text-muted-foreground">Quests are unavailable right now.</p>
             ) : (
               <ul className="divide-y divide-border">
                 {quests.quests.map((quest) => (
@@ -297,19 +297,19 @@ export default function Achievements() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <p className="truncate text-[12px] font-medium text-foreground">{quest.title}</p>
-                        <span className="shrink-0 text-[10.5px] font-semibold tabular-nums text-muted-foreground">
+                        <p className="truncate text-xs font-medium text-foreground">{quest.title}</p>
+                        <span className="shrink-0 text-2xs font-semibold tabular-nums text-muted-foreground">
                           {quest.current}/{quest.target} {quest.unit}
                         </span>
                       </div>
                       <div className="mt-1 flex items-center gap-2">
                         <ProgressBar value={quest.progressPercent} className="flex-1" barClassName="h-1" tone={quest.completed ? 'success' : 'brand'} />
                         {quest.claimed ? (
-                          <span className="shrink-0 text-[9.5px] font-medium text-success">claimed</span>
+                          <span className="shrink-0 text-2xs font-medium text-success">claimed</span>
                         ) : quest.completed ? (
-                          <span className="shrink-0 text-[9.5px] font-medium text-warning">ready</span>
+                          <span className="shrink-0 text-2xs font-medium text-warning">ready</span>
                         ) : (
-                          <span className="shrink-0 text-[9.5px] text-muted-foreground">+{quest.xp} XP</span>
+                          <span className="shrink-0 text-2xs text-muted-foreground">+{quest.xp} XP</span>
                         )}
                       </div>
                     </div>
@@ -317,7 +317,7 @@ export default function Achievements() {
                 ))}
               </ul>
             )}
-            <p className="mt-2 border-t border-border pt-2 text-[10px] leading-4 text-muted-foreground">
+            <p className="mt-2 border-t border-border pt-2 text-2xs leading-4 text-muted-foreground">
               {quests ? `${quests.attemptsToday} attempts · ${quests.correctToday} correct · ${quests.studyMinutesToday} min studied today` : 'Quest progress is computed from your attempts.'}
             </p>
           </CardBody>
@@ -328,7 +328,7 @@ export default function Achievements() {
           <CardHeader title="Almost there" description="The locked badges you are closest to" icon={<Crosshair className="h-4 w-4" />} />
           <CardBody className="space-y-2.5 pt-3">
             {nextUp.length === 0 ? (
-              <p className="py-6 text-center text-[12px] text-muted-foreground">Every badge is unlocked. Outstanding.</p>
+              <p className="py-6 text-center text-xs text-muted-foreground">Every badge is unlocked. Outstanding.</p>
             ) : (
               nextUp.map((achievement) => {
                 const pct = Math.min(100, (achievement.progress.current / achievement.progress.target) * 100);
@@ -338,10 +338,10 @@ export default function Achievements() {
                       <AchievementIcon icon={achievement.icon} className="h-4 w-4 text-brand dark:text-primary" />
                     </Ring>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[13px] font-semibold text-foreground">{achievement.name}</p>
-                      <p className="line-clamp-2 text-[11px] leading-4 text-muted-foreground">{achievement.description}</p>
+                      <p className="text-sm font-semibold text-foreground">{achievement.name}</p>
+                      <p className="line-clamp-2 text-2xs leading-4 text-muted-foreground">{achievement.description}</p>
                     </div>
-                    <span className="shrink-0 text-[11.5px] font-bold tabular-nums text-foreground">
+                    <span className="shrink-0 text-xs font-bold tabular-nums text-foreground">
                       {achievement.progress.current}/{achievement.progress.target}
                     </span>
                   </div>
@@ -370,15 +370,15 @@ export default function Achievements() {
                     animate={{ scale: 1 }}
                     transition={{ delay: i * 0.06, type: 'spring', stiffness: 260, damping: 18 }}
                     className={cn(
-                      'relative z-10 flex h-11 w-11 items-center justify-center rounded-full border-2 font-display text-[15px] font-bold',
+                      'relative z-10 flex h-11 w-11 items-center justify-center rounded-full border-2 font-display text-base font-bold',
                       reached ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-muted-foreground',
                       isCurrent && 'ring-4 ring-primary/30'
                     )}
                   >
                     {isCurrent ? <Crown className="h-5 w-5" /> : reached ? def.level : <Lock className="h-4 w-4" />}
                   </motion.span>
-                  <span className={cn('mt-2 px-1 text-[11.5px] font-semibold leading-4', reached ? 'text-foreground' : 'text-muted-foreground')}>{def.name}</span>
-                  <span className="text-[10px] tabular-nums text-muted-foreground">{formatNumber(def.requiredXP)} XP</span>
+                  <span className={cn('mt-2 px-1 text-xs font-semibold leading-4', reached ? 'text-foreground' : 'text-muted-foreground')}>{def.name}</span>
+                  <span className="text-2xs tabular-nums text-muted-foreground">{formatNumber(def.requiredXP)} XP</span>
                 </li>
               );
             })}
@@ -425,19 +425,19 @@ export default function Achievements() {
                     <Medallion icon={achievement.icon} unlocked={achievement.unlocked} />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-1.5">
-                        <p className={cn('text-[12.5px] font-semibold', achievement.unlocked ? 'text-foreground' : 'text-muted-foreground')}>
+                        <p className={cn('text-xs font-semibold', achievement.unlocked ? 'text-foreground' : 'text-muted-foreground')}>
                           {achievement.name}
                         </p>
                         {achievement.unlocked ? <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success" /> : null}
                       </div>
-                      <p className="mt-0.5 line-clamp-2 text-[10.5px] leading-4 text-muted-foreground">{achievement.description}</p>
+                      <p className="mt-0.5 line-clamp-2 text-2xs leading-4 text-muted-foreground">{achievement.description}</p>
                       {achievement.unlocked ? (
-                        <p className="mt-1 text-[9.5px] text-success">
+                        <p className="mt-1 text-2xs text-success">
                           Earned {achievement.earnedAt ? formatDateTime(achievement.earnedAt) : 'recently'}
                         </p>
                       ) : (
                         <div className="mt-1.5">
-                          <div className="mb-0.5 flex items-center justify-between text-[9.5px] text-muted-foreground">
+                          <div className="mb-0.5 flex items-center justify-between text-2xs text-muted-foreground">
                             <span>
                               {achievement.progress.current}/{achievement.progress.target}
                             </span>
@@ -455,7 +455,7 @@ export default function Achievements() {
         </CardBody>
       </Card>
 
-      <p className="pb-2 text-center text-[10.5px] text-muted-foreground">
+      <p className="pb-2 text-center text-2xs text-muted-foreground">
         Achievements are re-evaluated from your stored attempts on every graded answer
         {quests ? ` · quest day ${quests.day}` : ''} · nothing here is a projected or simulated stat.
       </p>

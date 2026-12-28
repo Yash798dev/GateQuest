@@ -166,15 +166,15 @@ export function SimilarQuestions({ question, excludeIds }: { question: Question;
             <Layers className="h-5 w-5" />
           </span>
           <div className="min-w-0">
-            <h2 className="font-display text-lg font-bold text-foreground sm:text-xl">Try similar questions</h2>
-            <p className="truncate text-[12px] text-muted-foreground">
+            <h2 className="font-display font-bold text-foreground text-section">Try similar questions</h2>
+            <p className="truncate text-xs text-muted-foreground">
               {label ? `More from ${label}` : 'More like this one'} · tap a card to flip it
             </p>
           </div>
         </div>
         <div className="flex items-center gap-2">
           {solved > 0 ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-success/40 bg-success/10 px-3 py-1.5 text-[11.5px] font-bold text-success">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-success/40 bg-success/10 px-3 py-1.5 text-xs font-bold text-success">
               <Zap className="h-3.5 w-3.5" /> {right}/{solved} right
             </span>
           ) : null}
@@ -219,7 +219,7 @@ export function SimilarQuestions({ question, excludeIds }: { question: Question;
                 )}
               >
                 <span className="flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-primary px-2.5 py-1 text-[10.5px] font-bold text-primary-foreground">
+                  <span className="rounded-full bg-primary px-2.5 py-1 text-2xs font-bold text-primary-foreground">
                     {year ? `GATE ${year}` : 'GATE'} · Q.{q.questionNumber}
                   </span>
                   {result ? (
@@ -235,16 +235,16 @@ export function SimilarQuestions({ question, excludeIds }: { question: Question;
                     <Sparkles className="h-4 w-4 text-brand transition-transform duration-300 group-hover:rotate-45 group-hover:scale-125 dark:text-primary" />
                   )}
                 </span>
-                <span className="mt-3 line-clamp-4 block text-[13px] leading-6 text-foreground">
+                <span className="mt-3 line-clamp-4 block text-sm leading-6 text-foreground">
                   <MathText text={safeTeaser(q.questionText)} />
                 </span>
                 <span className="mt-auto flex items-center justify-between gap-2 pt-3">
-                  <span className="flex flex-wrap gap-1 text-[10px] font-semibold text-muted-foreground">
+                  <span className="flex flex-wrap gap-1 text-2xs font-semibold text-muted-foreground">
                     {[q.type, `${q.marks} mark${q.marks === 1 ? '' : 's'}`, q.difficulty].map((tag) => (
                       <span key={tag} className="rounded-md border border-border bg-card/70 px-1.5 py-0.5">{tag}</span>
                     ))}
                   </span>
-                  <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-bold text-brand dark:text-primary">
+                  <span className="inline-flex shrink-0 items-center gap-1 text-2xs font-bold text-brand dark:text-primary">
                     <RotateCw className="h-3.5 w-3.5 transition-transform duration-500 group-hover:rotate-180" />
                     {active ? 'Close' : result ? 'Review' : 'Flip'}
                   </span>
@@ -269,7 +269,7 @@ export function SimilarQuestions({ question, excludeIds }: { question: Question;
             data-testid="flash-panel"
           >
             <div className="flex items-start justify-between gap-3">
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand dark:text-primary">
+              <p className="text-2xs font-bold uppercase tracking-caps text-brand dark:text-primary">
                 GATE {open.session?.paper?.exam?.year} · Q.{open.questionNumber}
                 {open.topic?.topicName ? ` · ${open.topic.topicName}` : ''}
               </p>
@@ -282,7 +282,7 @@ export function SimilarQuestions({ question, excludeIds }: { question: Question;
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="mt-3 whitespace-pre-wrap break-words text-[14px] leading-7 text-foreground">
+            <div className="mt-3 whitespace-pre-wrap break-words text-sm leading-7 text-foreground">
               <MathText text={open.questionText} />
             </div>
             <div className="mt-3 empty:hidden">
@@ -306,7 +306,7 @@ export function SimilarQuestions({ question, excludeIds }: { question: Question;
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ type: 'spring', stiffness: 320, damping: 16 }}
                 className={cn(
-                  'mt-4 rounded-xl border px-4 py-2.5 text-[13.5px] font-semibold',
+                  'mt-4 rounded-xl border px-4 py-2.5 text-sm font-semibold',
                   card.result.isCorrect
                     ? 'border-success/40 bg-success/10 text-success'
                     : 'border-destructive/40 bg-destructive/10 text-destructive'
@@ -319,7 +319,7 @@ export function SimilarQuestions({ question, excludeIds }: { question: Question;
             ) : null}
             {card.result ? (
               <details className="mt-3">
-                <summary className="cursor-pointer text-[12.5px] font-semibold text-brand dark:text-primary">
+                <summary className="cursor-pointer text-xs font-semibold text-brand dark:text-primary">
                   Show the solution
                 </summary>
                 <SolutionPanel
@@ -362,7 +362,7 @@ export function SimilarQuestions({ question, excludeIds }: { question: Question;
               ) : null}
               <Link
                 to={`/app/pyq?questionId=${open.id}`}
-                className="ml-auto inline-flex items-center gap-1 text-[12px] font-medium text-muted-foreground hover:text-foreground"
+                className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground"
               >
                 Open full page <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>

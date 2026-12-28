@@ -88,8 +88,8 @@ function TilePanel({
   const sorted = [...items].sort((a, b) => byOldest(a.question, b.question));
   return (
     <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
-      <h2 className="font-display text-xl font-bold">{title}</h2>
-      <p className="mt-1 text-[13px] text-muted-foreground">{subtitle}</p>
+      <h2 className="font-display font-bold text-section">{title}</h2>
+      <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>
       {filters ? <div className="mt-3">{filters}</div> : null}
 
       {sorted.length === 0 ? (
@@ -115,15 +115,15 @@ function TilePanel({
                     item.revised ? 'border-success/40' : 'border-border'
                   )}
                 >
-                  <span className="block font-display text-[15px] font-bold leading-tight text-foreground">{year ?? '—'}</span>
-                  <span className="mt-0.5 flex items-center gap-1.5 text-[14px] font-bold leading-tight text-foreground">
+                  <span className="block font-display text-base font-bold leading-tight text-foreground">{year ?? '—'}</span>
+                  <span className="mt-0.5 flex items-center gap-1.5 text-sm font-bold leading-tight text-foreground">
                     Q.{q.questionNumber}
                     {q.type !== 'MCQ' ? (
-                      <span className="rounded bg-secondary px-1 py-px text-[8.5px] font-bold uppercase text-muted-foreground">{q.type}</span>
+                      <span className="rounded bg-secondary px-1 py-px text-2xs font-bold uppercase text-muted-foreground">{q.type}</span>
                     ) : null}
                   </span>
                   {item.wrongCount && item.wrongCount > 1 ? (
-                    <span className="absolute right-1.5 top-1.5 rounded-full bg-destructive/15 px-1.5 text-[9px] font-bold text-destructive">
+                    <span className="absolute right-1.5 top-1.5 rounded-full bg-destructive/15 px-1.5 text-2xs font-bold text-destructive">
                       ×{item.wrongCount}
                     </span>
                   ) : null}
@@ -497,7 +497,7 @@ export default function Library() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={searchPlaceholder}
-              className="h-9 pl-8 pr-8 text-[12px]"
+              className="h-9 pl-8 pr-8 text-xs"
               aria-label={searchPlaceholder}
             />
             {query ? (
@@ -509,7 +509,7 @@ export default function Library() {
           <Select
             value={subjectFilter}
             onChange={(e) => setSubjectFilter(e.target.value)}
-            className="h-9 w-full text-[12px] sm:w-44"
+            className="h-9 w-full text-xs sm:w-44"
             aria-label="Filter by subject"
           >
             <option value="">All subjects</option>
@@ -521,7 +521,7 @@ export default function Library() {
             <Select
               value={collectionFilter}
               onChange={(e) => setCollectionFilter(e.target.value)}
-              className="h-9 w-full text-[12px] sm:w-40"
+              className="h-9 w-full text-xs sm:w-40"
               aria-label="Filter by collection"
             >
               <option value="all">All collections</option>
@@ -576,8 +576,8 @@ export default function Library() {
                   <div key={note.id} className="flex flex-col rounded-xl border border-border bg-surface/40 p-3.5">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="truncate text-[13px] font-semibold text-foreground">{note.title}</p>
-                        <p className="mt-0.5 text-[10px] text-muted-foreground">
+                        <p className="truncate text-sm font-semibold text-foreground">{note.title}</p>
+                        <p className="mt-0.5 text-2xs text-muted-foreground">
                           {note.subjectCode ? subjectByCode.get(note.subjectCode) ?? note.subjectCode : 'No subject'}
                           {' · updated '}
                           {relativeTime(note.updatedAt)}
@@ -592,17 +592,17 @@ export default function Library() {
                         </button>
                       </div>
                     </div>
-                    <MathText text={note.content} className="mt-2 line-clamp-5 text-[12px] leading-5 text-muted-foreground" />
+                    <MathText text={note.content} className="mt-2 line-clamp-5 text-xs leading-5 text-muted-foreground" />
                     {note.question ? (
                       <div className="mt-2 rounded-lg border border-border bg-card px-2 py-1.5">
-                        <p className="text-[9.5px] font-semibold uppercase tracking-wider text-muted-foreground">Linked question</p>
-                        <p className="mt-0.5 line-clamp-2 text-[10.5px] leading-4 text-foreground">{excerpt(note.question.questionText, 130)}</p>
-                        <Link to={`/app/pyq?questionId=${note.questionId}`} className="mt-1 inline-flex items-center gap-1 text-[10px] font-medium text-brand hover:underline dark:text-primary">
+                        <p className="text-2xs font-semibold uppercase tracking-wider text-muted-foreground">Linked question</p>
+                        <p className="mt-0.5 line-clamp-2 text-2xs leading-4 text-foreground">{excerpt(note.question.questionText, 130)}</p>
+                        <Link to={`/app/pyq?questionId=${note.questionId}`} className="mt-1 inline-flex items-center gap-1 text-2xs font-medium text-brand hover:underline dark:text-primary">
                           Open question <ArrowRight className="h-2.5 w-2.5" />
                         </Link>
                       </div>
                     ) : null}
-                    <p className="mt-auto pt-2 text-[9.5px] text-muted-foreground/70">Created {formatDateTime(note.createdAt)}</p>
+                    <p className="mt-auto pt-2 text-2xs text-muted-foreground">Created {formatDateTime(note.createdAt)}</p>
                   </div>
                 ))}
               </div>
@@ -643,7 +643,7 @@ export default function Library() {
                   key={option.value}
                   onClick={() => setMistakeFilter(option.value)}
                   className={cn(
-                    'rounded-full border px-3 py-1 text-[12px] font-medium transition-colors',
+                    'rounded-full border px-3 py-1 text-xs font-medium transition-colors',
                     mistakeFilter === option.value
                       ? 'border-primary bg-primary text-primary-foreground'
                       : 'border-border text-muted-foreground hover:text-foreground'
@@ -659,7 +659,7 @@ export default function Library() {
 
       <div className="card flex items-start gap-2.5 p-4">
         <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" />
-        <p className="text-[11.5px] leading-5 text-muted-foreground">
+        <p className="text-xs leading-5 text-muted-foreground">
           Bookmarks, notes and revision status are stored against your account. A mistake is recorded automatically when
           a graded attempt is incorrect — nothing here is seeded or simulated.
         </p>
@@ -711,7 +711,7 @@ export default function Library() {
                 maxLength={20000}
               />
             </Field>
-            <p className="text-[10.5px] text-muted-foreground">
+            <p className="text-2xs text-muted-foreground">
               {noteDraft.content.trim().length} / 20000 characters
             </p>
           </div>
@@ -734,14 +734,14 @@ export default function Library() {
           </div>
         }
       >
-        <p className="text-[12.5px] leading-5 text-muted-foreground">
+        <p className="text-xs leading-5 text-muted-foreground">
           {noteToDelete?.title ? <span className="font-semibold text-foreground">“{noteToDelete.title}”</span> : 'This note'} will be
           removed. Linked questions and attempts are not affected.
         </p>
       </Modal>
 
       {busyNoteId && !noteToDelete ? (
-        <div className="fixed bottom-4 left-4 z-30 flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-[11px] text-muted-foreground shadow-lg">
+        <div className="fixed bottom-4 left-4 z-30 flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-2xs text-muted-foreground shadow-lg">
           <Loader2 className="h-3.5 w-3.5 animate-spin" /> Updating notes…
         </div>
       ) : null}

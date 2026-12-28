@@ -401,13 +401,13 @@ export function ScientificCalculator({ open, onClose }: { open: boolean; onClose
       >
         <div className="flex items-center gap-2">
           <GripHorizontal className="h-4 w-4 text-neutral-500" aria-hidden="true" />
-          <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#FFE45C]">Scientific Calculator</span>
+          <span className="text-[11px] font-bold uppercase tracking-caps text-[#FFE45C]">Scientific Calculator</span>
         </div>
         <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={() => setMode((m) => (m === 'DEG' ? 'RAD' : 'DEG'))}
-            className="rounded-md bg-neutral-800 px-2 py-1 font-mono text-[10px] font-bold text-[#FFE45C] ring-1 ring-inset ring-neutral-700 hover:bg-neutral-700"
+            className="rounded-md bg-neutral-800 px-2 py-1 font-mono text-[11px] font-bold text-[#FFE45C] ring-1 ring-inset ring-neutral-700 hover:bg-neutral-700"
             title="Toggle degrees / radians"
             data-calc-key="mode"
           >
@@ -437,7 +437,7 @@ export function ScientificCalculator({ open, onClose }: { open: boolean; onClose
 
       {/* LCD */}
       <div className="mx-3 mt-3 touch-none rounded-lg border-2 border-neutral-600 bg-[#e8e6da] px-3 py-2 font-mono text-neutral-900 shadow-inner">
-        <div className="flex items-center justify-between text-[9px] font-bold tracking-wider text-neutral-600">
+        <div className="flex items-center justify-between text-[11px] font-bold tracking-wider text-neutral-600">
           <span>{mode}</span>
           <span>{memory !== 0 ? 'M' : ''}</span>
         </div>
@@ -475,7 +475,7 @@ export function ScientificCalculator({ open, onClose }: { open: boolean; onClose
           </button>
         ))}
       </div>
-      <p className="border-t border-neutral-800 px-3 py-1.5 text-center text-[9.5px] text-neutral-500">
+      <p className="border-t border-neutral-800 px-3 py-1.5 text-center text-[11px] text-neutral-500">
         {following ? 'Move the mouse, then click to drop' : 'Drag or double-click to move · type with your keyboard · Esc closes'}
       </p>
     </div>

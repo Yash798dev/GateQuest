@@ -120,8 +120,8 @@ export function BrandMark({ compact }: { compact?: boolean }) {
       <BrandLogo />
       {!compact ? (
         <span className="min-w-0 leading-none">
-          <span className="block truncate font-display text-[16px] font-extrabold tracking-tight text-foreground">GATE QUEST</span>
-          <span className="mt-0.5 block truncate text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+          <span className="block truncate font-display text-base font-extrabold leading-tight tracking-tight text-foreground">GATE QUEST</span>
+          <span className="block truncate text-2xs font-semibold uppercase leading-tight tracking-caps text-muted-foreground">
             {departmentLabel(department)} · Level up
           </span>
         </span>
@@ -137,7 +137,7 @@ export function Avatar({
   user: { displayName?: string; fullName?: string; avatarUrl?: string | null } | null;
   size?: 'sm' | 'md';
 }) {
-  const dimension = size === 'sm' ? 'h-8 w-8 text-[11px]' : 'h-9 w-9 text-xs';
+  const dimension = size === 'sm' ? 'h-8 w-8 text-2xs' : 'h-9 w-9 text-xs';
   if (user?.avatarUrl) {
     return <img src={user.avatarUrl} alt="" className={cn('shrink-0 rounded-full object-cover', dimension)} />;
   }
@@ -254,7 +254,7 @@ export function SidebarContent({
             {collapsed ? (
               i > 0 ? <div className="mx-2 my-2 border-t border-border" /> : null
             ) : (
-              <p className="mb-1 px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground/70">{section.title}</p>
+              <p className="mb-1 px-3 text-2xs font-bold uppercase tracking-caps text-muted-foreground">{section.title}</p>
             )}
             <div className="space-y-0.5">
               {section.items.map((item) => (
@@ -278,7 +278,7 @@ export function SidebarContent({
               {!collapsed ? (
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-xs font-semibold text-foreground">{user?.displayName ?? 'Student'}</span>
-                  <span className="block truncate text-[11px] text-muted-foreground">{user?.email}</span>
+                  <span className="block truncate text-2xs text-muted-foreground">{user?.email}</span>
                 </span>
               ) : null}
             </Link>

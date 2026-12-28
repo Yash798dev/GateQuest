@@ -65,16 +65,16 @@ export default function Subjects() {
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">Learn by subject</p>
-        <h1 className="mt-1 font-display text-3xl font-bold tracking-tight sm:text-4xl">By topic</h1>
-        <p className="mt-2 text-[14px] text-muted-foreground">
+        <p className="text-2xs font-bold uppercase tracking-caps text-muted-foreground">Learn by subject</p>
+        <h1 className="mt-1 font-display font-bold text-page">By topic</h1>
+        <p className="mt-2 text-sm text-muted-foreground">
           {catalog.subjects.length} subjects · {totalQ.toLocaleString()} questions. Open a subject to see its topics and every previous-year question in it.
         </p>
       </div>
 
       <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
         <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-4 text-[13px] text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-1.5"><i className="h-3 w-3 rounded-sm bg-success" /> Right</span>
             <span className="inline-flex items-center gap-1.5"><i className="h-3 w-3 rounded-sm" style={WRONG_STYLE} /> Wrong</span>
             <span className="inline-flex items-center gap-1.5"><i className="h-3 w-3 rounded-sm bg-secondary ring-1 ring-border" /> Not tried</span>
@@ -93,7 +93,7 @@ export default function Subjects() {
                 <span className="bg-success" style={{ width: `${s.questionCount ? (s.right / s.questionCount) * 100 : 0}%` }} />
                 <span style={{ ...WRONG_STYLE, width: `${s.questionCount ? (s.wrong / s.questionCount) * 100 : 0}%` }} />
               </div>
-              <span className="text-[13px] tabular-nums text-muted-foreground md:text-right">
+              <span className="text-sm tabular-nums text-muted-foreground md:text-right">
                 {s.tried} of {s.questionCount}
               </span>
             </li>
@@ -103,7 +103,7 @@ export default function Subjects() {
         {typeChips.length > 0 ? (
           <div className="mt-5 flex flex-wrap gap-2">
             {typeChips.map((x) => (
-              <span key={x.t} className="rounded-xl border border-border bg-secondary/50 px-3 py-1.5 text-[12.5px] font-semibold text-foreground">
+              <span key={x.t} className="rounded-xl border border-border bg-secondary/50 px-3 py-1.5 text-xs font-semibold text-foreground">
                 {x.t}: {Math.round((x.right / x.tried) * 100)}% right of {x.tried}
               </span>
             ))}
@@ -119,7 +119,7 @@ function SubjectLink({ code, name }: { code: string; name: string }) {
   return (
     <Link
       to={`/app/subjects/${encodeURIComponent(code)}`}
-      className="group flex items-center gap-3 text-[15px] font-semibold leading-snug text-foreground hover:text-brand dark:hover:text-primary"
+      className="group flex items-center gap-3 text-base font-semibold leading-snug text-foreground hover:text-brand dark:hover:text-primary"
     >
       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/12 text-brand transition-all group-hover:-rotate-6 group-hover:bg-primary group-hover:text-primary-foreground dark:text-primary">
         <Icon className="h-5 w-5" />

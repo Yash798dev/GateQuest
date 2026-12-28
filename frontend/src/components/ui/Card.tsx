@@ -27,8 +27,8 @@ export function CardHeader({
           </span>
         ) : null}
         <div className="min-w-0">
-          <h3 className="truncate text-[15px] font-semibold text-foreground">{title}</h3>
-          {description ? <p className="mt-0.5 text-[13px] leading-5 text-muted-foreground">{description}</p> : null}
+          <h3 className="break-words text-card font-bold text-foreground">{title}</h3>
+          {description ? <p className="mt-0.5 text-sm leading-5 text-muted-foreground">{description}</p> : null}
         </div>
       </div>
       {action ? <div className="min-w-0 shrink-0 sm:max-w-[60%]">{action}</div> : null}

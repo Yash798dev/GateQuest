@@ -205,7 +205,7 @@ export default function Premium() {
 
       <PaymentStateBanner phase={phase} message={message} onRetry={() => void startCheckout()} onRetryVerify={() => claim.current && void verify(claim.current)} onCheck={() => orderRef.current && void reconcile(orderRef.current)} expiresAt={entitlement.premium.expiresAt} />
 
-      <div className="grid gap-5 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-5 [&>*]:min-w-0">
         {/* ---------- Plan + CTA ---------- */}
         <Card className="lg:col-span-2">
           <CardHeader title={plan.name} description={`${plan.durationDays} days of full access`} icon={<Crown className="h-4 w-4" />} action={<PremiumBadge />} />
@@ -214,11 +214,11 @@ export default function Premium() {
               <span className="font-display text-4xl font-extrabold tracking-tight text-foreground">{formatPrice(plan.pricePaise, plan.currency)}</span>
               <span className="text-sm text-muted-foreground">one-time · {plan.durationDays}-day validity</span>
             </div>
-            <p className="mt-1 text-[12.5px] text-muted-foreground">No auto-renewal. You are never charged again unless you choose to renew.</p>
+            <p className="mt-1 text-xs text-muted-foreground">No auto-renewal. You are never charged again unless you choose to renew.</p>
 
             <ul className="mt-4 space-y-2">
               {premium.map((f) => (
-                <li key={f.key} className="flex items-start gap-2 text-[13.5px] text-foreground">
+                <li key={f.key} className="flex items-start gap-2 text-sm text-foreground">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" />
                   <span>{f.displayName}</span>
                 </li>
@@ -237,7 +237,7 @@ export default function Premium() {
                   {premiumActive ? 'Renew' : 'Upgrade'} · {formatPrice(plan.pricePaise, plan.currency)}
                 </Button>
               )}
-              <p className="flex items-center gap-1.5 text-[11.5px] text-muted-foreground">
+              <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
                 <ShieldCheck className="h-3.5 w-3.5" /> Secure payment by Razorpay. UPI, cards, netbanking and wallets as available. We never see your card details.
               </p>
             </div>
@@ -271,9 +271,9 @@ export default function Premium() {
           <Card>
             <CardHeader title="Free vs Premium" icon={<Crown className="h-4 w-4" />} />
             <CardBody className="overflow-x-auto">
-              <table className="w-full min-w-[420px] text-left text-[13px]">
+              <table className="w-full min-w-[420px] text-left text-sm">
                 <thead>
-                  <tr className="border-b border-border text-[11px] uppercase tracking-wider text-muted-foreground">
+                  <tr className="border-b border-border text-2xs uppercase tracking-wider text-muted-foreground">
                     <th className="py-2 pr-3 font-semibold">Feature</th>
                     <th className="px-3 py-2 text-center font-semibold">Free</th>
                     <th className="px-3 py-2 text-center font-semibold">Premium</th>
@@ -284,7 +284,7 @@ export default function Premium() {
                     <tr key={f.key} className="border-b border-border/60 last:border-0">
                       <td className="py-2.5 pr-3">
                         <p className="font-medium text-foreground">{f.displayName}</p>
-                        <p className="text-[12px] text-muted-foreground">{f.description}</p>
+                        <p className="text-xs text-muted-foreground">{f.description}</p>
                       </td>
                       <td className="px-3 text-center">{f.accessType === 'FREE' ? <CheckCircle2 className="mx-auto h-4 w-4 text-success" aria-label="Included" /> : <X className="mx-auto h-4 w-4 text-muted-foreground/60" aria-label="Not included" />}</td>
                       <td className="px-3 text-center"><CheckCircle2 className="mx-auto h-4 w-4 text-success" aria-label="Included" /></td>
@@ -302,11 +302,11 @@ export default function Premium() {
         <CardHeader title="Payment history" icon={<CreditCard className="h-4 w-4" />} action={<Button variant="ghost" size="sm" onClick={() => void loadPayments()} leftIcon={<RefreshCw className="h-4 w-4" />}>Refresh</Button>} />
         <CardBody className="overflow-x-auto">
           {payments.length === 0 ? (
-            <p className="py-6 text-center text-[13px] text-muted-foreground">No payments yet.</p>
+            <p className="py-6 text-center text-sm text-muted-foreground">No payments yet.</p>
           ) : (
-            <table className="w-full min-w-[560px] text-left text-[13px]">
+            <table className="w-full min-w-[560px] text-left text-sm">
               <thead>
-                <tr className="border-b border-border text-[11px] uppercase tracking-wider text-muted-foreground">
+                <tr className="border-b border-border text-2xs uppercase tracking-wider text-muted-foreground">
                   <th className="py-2 pr-3 font-semibold">Date</th>
                   <th className="px-3 py-2 font-semibold">Amount</th>
                   <th className="px-3 py-2 font-semibold">Status</th>
@@ -321,7 +321,7 @@ export default function Premium() {
                     <td className="px-3 font-medium text-foreground">{formatPrice(p.amountPaise, p.currency)}</td>
                     <td className="px-3"><Badge tone={STATUS_TONE[p.status]}>{STATUS_LABEL[p.status]}</Badge></td>
                     <td className="px-3 text-muted-foreground">{p.premiumFrom ? `${formatDate(p.premiumFrom)} → ${formatDate(p.premiumUntil)}` : '—'}</td>
-                    <td className="px-3 font-mono text-[11.5px] text-muted-foreground">{p.orderId}</td>
+                    <td className="px-3 font-mono text-xs text-muted-foreground">{p.orderId}</td>
                   </tr>
                 ))}
               </tbody>
@@ -330,7 +330,7 @@ export default function Premium() {
         </CardBody>
       </Card>
 
-      <p className="text-center text-[12px] text-muted-foreground">
+      <p className="text-center text-xs text-muted-foreground">
         Need help with a payment? Keep your order id handy and contact GateQuest support. <Link to="/app/devices" className="text-brand hover:underline dark:text-primary">Manage devices</Link>
       </p>
     </div>
@@ -340,8 +340,8 @@ export default function Premium() {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl border border-border bg-surface/50 px-3.5 py-3">
-      <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{label}</p>
-      <p className="mt-1 text-[15px] font-semibold text-foreground">{value}</p>
+      <p className="text-2xs font-semibold uppercase tracking-wider text-muted-foreground">{label}</p>
+      <p className="mt-1 break-words text-sm font-semibold text-foreground">{value}</p>
     </div>
   );
 }
@@ -371,7 +371,7 @@ function PaymentStateBanner({
           <Loader2 className="h-5 w-5 animate-spin text-brand dark:text-primary" />
           <div>
             <p className="font-semibold text-foreground">{phase === 'creating' ? 'Preparing secure checkout…' : phase === 'checkout' ? 'Complete your payment in the Razorpay window' : 'Verifying your payment…'}</p>
-            <p className="text-[12.5px] text-muted-foreground">Please do not close this page. Premium unlocks only after our server confirms the payment.</p>
+            <p className="text-xs text-muted-foreground">Please do not close this page. Premium unlocks only after our server confirms the payment.</p>
           </div>
         </div>
       </div>
@@ -384,7 +384,7 @@ function PaymentStateBanner({
           <CheckCircle2 className="h-6 w-6 text-success" />
           <div>
             <p className="font-semibold text-foreground">Payment verified — Premium is active</p>
-            <p className="text-[12.5px] text-muted-foreground">Enjoy full access until {formatDate(expiresAt)}. A receipt is in your payment history.</p>
+            <p className="text-xs text-muted-foreground">Enjoy full access until {formatDate(expiresAt)}. A receipt is in your payment history.</p>
           </div>
         </div>
         <Link to="/app/mock-tests"><Button variant="success" size="sm">Start a mock test</Button></Link>
@@ -398,7 +398,7 @@ function PaymentStateBanner({
           <Clock className="h-6 w-6 text-warning" />
           <div>
             <p className="font-semibold text-foreground">Payment received — waiting for confirmation</p>
-            <p className="text-[12.5px] text-muted-foreground">Your bank is still confirming. We keep checking automatically; nothing is lost if you leave this page.</p>
+            <p className="text-xs text-muted-foreground">Your bank is still confirming. We keep checking automatically; nothing is lost if you leave this page.</p>
           </div>
         </div>
         <Button variant="outline" size="sm" onClick={onCheck} leftIcon={<RefreshCw className="h-4 w-4" />}>Check now</Button>
@@ -412,7 +412,7 @@ function PaymentStateBanner({
           <WifiOff className="h-6 w-6 text-warning" />
           <div>
             <p className="font-semibold text-foreground">Connection interrupted</p>
-            <p className="text-[12.5px] text-muted-foreground">If you were charged, don't pay again — reconnect and check the status. Your payment is safe.</p>
+            <p className="text-xs text-muted-foreground">If you were charged, don't pay again — reconnect and check the status. Your payment is safe.</p>
           </div>
         </div>
         <Button variant="outline" size="sm" onClick={onRetryVerify} leftIcon={<RefreshCw className="h-4 w-4" />}>Check status</Button>
@@ -426,7 +426,7 @@ function PaymentStateBanner({
           <XCircle className="h-6 w-6 text-muted-foreground" />
           <div>
             <p className="font-semibold text-foreground">Checkout cancelled</p>
-            <p className="text-[12.5px] text-muted-foreground">{message ?? 'No money was taken.'}</p>
+            <p className="text-xs text-muted-foreground">{message ?? 'No money was taken.'}</p>
           </div>
         </div>
         <Button size="sm" onClick={onRetry}>Try again</Button>
@@ -439,7 +439,7 @@ function PaymentStateBanner({
         <AlertTriangle className="h-6 w-6 text-destructive" />
         <div>
           <p className="font-semibold text-foreground">{phase === 'unavailable' ? 'Payments unavailable' : 'Payment was not completed'}</p>
-          <p className="text-[12.5px] text-muted-foreground">{message ?? 'Something went wrong. You have not been charged.'}</p>
+          <p className="text-xs text-muted-foreground">{message ?? 'Something went wrong. You have not been charged.'}</p>
         </div>
       </div>
       {phase !== 'unavailable' ? <Button size="sm" onClick={onRetry}>Try again</Button> : null}

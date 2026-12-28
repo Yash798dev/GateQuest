@@ -296,10 +296,10 @@ export default function Planner() {
                 {step.done ? <Check className="h-4 w-4" /> : i + 1}
               </span>
               <div className="min-w-0">
-                <p className="text-[14px] font-semibold text-foreground">{step.title}</p>
-                <p className="mt-0.5 text-[12.5px] leading-5 text-muted-foreground">{step.body}</p>
+                <p className="text-sm font-semibold text-foreground">{step.title}</p>
+                <p className="mt-0.5 text-xs leading-5 text-muted-foreground">{step.body}</p>
                 {i === nextStep && step.action ? (
-                  <button onClick={step.run} className="mt-2 inline-flex items-center gap-1 text-[13px] font-semibold text-brand hover:underline dark:text-primary">
+                  <button onClick={step.run} className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline dark:text-primary">
                     {step.action} <ArrowRight className="h-3.5 w-3.5" />
                   </button>
                 ) : null}
@@ -312,10 +312,10 @@ export default function Planner() {
       <Card className="flex flex-col items-center gap-6 p-5 sm:flex-row sm:gap-8 sm:p-7">
         <Ring value={goalPercent} max={100} size={132} stroke={12}>
           <span className="font-display text-3xl font-bold leading-none text-foreground">{goalPercent}%</span>
-          <span className="mt-1 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">of goal</span>
+          <span className="mt-1 text-2xs font-semibold uppercase tracking-widest text-muted-foreground">of goal</span>
         </Ring>
         <div className="w-full min-w-0 flex-1 text-center sm:text-left">
-          <h2 className="font-display text-xl font-bold text-foreground">
+          <h2 className="font-display font-bold text-foreground text-card">
             {weekStats.total === 0
               ? isThisWeek ? 'Your week is a blank page' : 'Nothing planned in this week'
               : weekStats.completed === weekStats.total
@@ -329,7 +329,7 @@ export default function Planner() {
               { label: 'Weekly goal', value: formatMinutes(weeklyTargetMinutes) }
             ].map((item) => (
               <div key={item.label} className="rounded-2xl bg-surface px-3 py-3">
-                <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{item.label}</dt>
+                <dt className="text-2xs font-semibold uppercase text-muted-foreground min-[360px]:tracking-wider">{item.label}</dt>
                 <dd className="mt-1 font-display text-lg font-bold text-foreground sm:text-2xl">{item.value}</dd>
               </div>
             ))}
@@ -340,7 +340,7 @@ export default function Planner() {
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <Card className="p-4 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-display text-xl font-bold text-foreground">
+            <h2 className="font-display font-bold text-foreground text-card">
               {dayLabel(weekStart)} – {dayLabel(addDaysISO(weekStart, 6))}
             </h2>
             <div className="flex items-center gap-1">
@@ -368,7 +368,7 @@ export default function Planner() {
                   )}
                 >
                   {active ? <motion.span layoutId="planner-day" className="absolute inset-0 rounded-2xl bg-primary" transition={{ type: 'spring', stiffness: 420, damping: 34 }} /> : null}
-                  <span className="relative text-[10px] font-bold uppercase tracking-wider opacity-70">{weekdayShort(day)}</span>
+                  <span className="relative text-2xs font-bold uppercase tracking-wider opacity-70">{weekdayShort(day)}</span>
                   <span className="relative font-display text-xl font-bold leading-none">{Number(day.slice(8))}</span>
                   <span className="relative flex h-1.5 items-center gap-0.5">
                     {dayTasks.slice(0, 3).map((t) => (
@@ -381,14 +381,14 @@ export default function Planner() {
           </div>
 
           <div className="mt-6">
-            <h3 className="text-[14px] font-semibold text-muted-foreground">
+            <h3 className="font-semibold text-muted-foreground text-card">
               {selectedDay === today ? 'Today' : `${weekdayShort(selectedDay)}, ${dayLabel(selectedDay)}`}
             </h3>
             <motion.div key={selectedDay} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-3 space-y-2.5">
               {selectedTasks.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-border px-4 py-10 text-center">
                   <p className="font-display text-lg font-semibold text-foreground">A free day, for now</p>
-                  <p className="mt-1 text-[13px] text-muted-foreground">Even 30 focused minutes counts.</p>
+                  <p className="mt-1 text-sm text-muted-foreground">Even 30 focused minutes counts.</p>
                   <Button className="mt-4" onClick={() => openAddTask()} leftIcon={<Plus className="h-4 w-4" />}>Add session</Button>
                 </div>
               ) : (
@@ -411,8 +411,8 @@ export default function Planner() {
                         <type.icon className="h-5 w-5" />
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p className={cn('text-[15px] font-semibold leading-snug', task.completed ? 'text-muted-foreground line-through' : 'text-foreground')}>{task.title}</p>
-                        <p className="mt-0.5 text-[12.5px] text-muted-foreground">
+                        <p className={cn('text-base font-semibold leading-snug', task.completed ? 'text-muted-foreground line-through' : 'text-foreground')}>{task.title}</p>
+                        <p className="mt-0.5 text-xs text-muted-foreground">
                           {type.label} · {formatMinutes(task.durationMinutes)}
                           {task.subjectName ? ` · ${task.subjectName}` : ''}
                         </p>
@@ -429,22 +429,22 @@ export default function Planner() {
         </Card>
 
         <Card className="p-4 sm:p-5">
-          <h2 className="flex items-center gap-2 font-display text-lg font-bold text-foreground">
+          <h2 className="flex items-center gap-2 font-display font-bold text-foreground text-card">
             <Sparkles className="h-4 w-4 text-brand dark:text-primary" /> What to study next
           </h2>
-          <p className="mt-1 text-[12.5px] text-muted-foreground">Picked from your own attempts.</p>
+          <p className="mt-1 text-xs text-muted-foreground">Picked from your own attempts.</p>
           {suggestions.length === 0 ? (
-            <div className="mt-4 rounded-2xl border border-dashed border-border px-3 py-6 text-center text-[12.5px] leading-5 text-muted-foreground">
+            <div className="mt-4 rounded-2xl border border-dashed border-border px-3 py-6 text-center text-xs leading-5 text-muted-foreground">
               Solve a few questions and suggestions will appear here.
             </div>
           ) : (
             <ul className="stagger mt-4 space-y-3">
               {suggestions.slice(0, 4).map((suggestion) => (
                 <li key={suggestion.id} className="rounded-2xl border border-border bg-surface/50 p-3.5">
-                  <p className="text-[13.5px] font-semibold text-foreground">{suggestion.title}</p>
-                  <p className="mt-1 text-[12px] leading-5 text-muted-foreground">{suggestion.reason}</p>
+                  <p className="text-sm font-semibold text-foreground">{suggestion.title}</p>
+                  <p className="mt-1 text-xs leading-5 text-muted-foreground">{suggestion.reason}</p>
                   <div className="mt-3 flex items-center justify-between gap-2">
-                    <span className="text-[11.5px] text-muted-foreground">{taskTypeLabel(suggestion.taskType)} · {formatMinutes(suggestion.durationMinutes)}</span>
+                    <span className="text-xs text-muted-foreground">{taskTypeLabel(suggestion.taskType)} · {formatMinutes(suggestion.durationMinutes)}</span>
                     <div className="flex items-center gap-1.5">
                       <button
                         onClick={() =>
@@ -455,11 +455,11 @@ export default function Planner() {
                             durationMinutes: suggestion.durationMinutes
                           })
                         }
-                        className="rounded-lg border border-border px-2.5 py-1 text-[12px] font-semibold text-foreground hover:border-primary/60"
+                        className="rounded-lg border border-border px-2.5 py-1 text-xs font-semibold text-foreground hover:border-primary/60"
                       >
                         Plan it
                       </button>
-                      <Link to={suggestionLink(suggestion)} className="rounded-lg bg-primary px-2.5 py-1 text-[12px] font-semibold text-primary-foreground hover:brightness-105">
+                      <Link to={suggestionLink(suggestion)} className="rounded-lg bg-primary px-2.5 py-1 text-xs font-semibold text-primary-foreground hover:brightness-105">
                         Start now
                       </Link>
                     </div>
@@ -509,7 +509,7 @@ export default function Planner() {
                   type="button"
                   aria-pressed={dailyMinutes === minutes}
                   onClick={() => setDailyMinutes(minutes)}
-                  className={cn('rounded-full border px-3.5 py-1.5 text-[13px] font-medium', dailyMinutes === minutes ? 'border-primary bg-primary text-primary-foreground' : 'border-border text-muted-foreground hover:text-foreground')}
+                  className={cn('rounded-full border px-3.5 py-1.5 text-sm font-medium', dailyMinutes === minutes ? 'border-primary bg-primary text-primary-foreground' : 'border-border text-muted-foreground hover:text-foreground')}
                 >
                   {formatMinutes(minutes)}
                 </button>
@@ -520,7 +520,7 @@ export default function Planner() {
           <div>
             <p className="label">Subjects to focus on ({preferredSubjects.length} selected)</p>
             <div className="flex flex-wrap gap-2">
-              {(catalog?.subjects ?? []).length === 0 ? <p className="text-[13px] text-muted-foreground">Catalog unavailable.</p> : null}
+              {(catalog?.subjects ?? []).length === 0 ? <p className="text-sm text-muted-foreground">Catalog unavailable.</p> : null}
               {(catalog?.subjects ?? []).map((subject) => {
                 const active = preferredSubjects.includes(subject.subjectName);
                 return (
@@ -529,7 +529,7 @@ export default function Planner() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => toggleSubject(subject.subjectName)}
-                    className={cn('inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] transition-colors', active ? 'border-primary bg-primary/15 text-foreground' : 'border-border text-muted-foreground hover:text-foreground')}
+                    className={cn('inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-colors', active ? 'border-primary bg-primary/15 text-foreground' : 'border-border text-muted-foreground hover:text-foreground')}
                   >
                     {active ? <Check className="h-3.5 w-3.5" /> : null}
                     {subject.subjectName}
@@ -589,7 +589,7 @@ export default function Planner() {
             </Field>
           </div>
           {draft.scheduledDate < today ? (
-            <p className="flex items-center gap-1.5 text-[11px] text-warning">
+            <p className="flex items-center gap-1.5 text-2xs text-warning">
               <X className="h-3.5 w-3.5" /> This date is in the past. You can still log it as a completed plan.
             </p>
           ) : null}

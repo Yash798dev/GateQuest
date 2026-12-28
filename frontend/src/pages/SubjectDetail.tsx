@@ -138,17 +138,17 @@ export default function SubjectDetail() {
 
   return (
     <div className="space-y-5">
-      <nav className="text-[13px] text-muted-foreground" aria-label="Breadcrumb">
+      <nav className="text-sm text-muted-foreground" aria-label="Breadcrumb">
         <Link to="/app/subjects" className="underline-offset-2 hover:text-foreground hover:underline">Subjects</Link>
         <span className="mx-1.5">›</span>
         <span className="text-foreground">{subject.subjectName}</span>
       </nav>
 
       <div>
-        <h1 className="flex items-center gap-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+        <h1 className="flex items-center gap-3 font-display font-bold text-page">
           <Layers className="h-8 w-8 text-primary" /> {subject.subjectName}
         </h1>
-        <p className="mt-2 text-[14px] text-muted-foreground">
+        <p className="mt-2 text-sm text-muted-foreground">
           {questions.length} questions · {groups.length} topics · {counts.right} right · {counts.wrong} wrong · {questions.length - counts.right - counts.wrong} not tried
         </p>
       </div>
@@ -166,12 +166,12 @@ export default function SubjectDetail() {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-muted-foreground">
           <span className="inline-flex items-center gap-1.5"><i className="h-3.5 w-3.5 rounded-[4px] border-2 border-success/70" /> Got right</span>
           <span className="inline-flex items-center gap-1.5"><i className="h-3.5 w-3.5 rounded-[4px] border-2 border-destructive/70" /> Got wrong</span>
           <span className="inline-flex items-center gap-1.5"><i className="h-2 w-2 rounded-full bg-primary" /> Bookmarked</span>
-          <span className="inline-flex items-center gap-1.5"><b className="rounded bg-secondary px-1 text-[9px]">NAT</b> Numerical</span>
-          <span className="inline-flex items-center gap-1.5"><b className="rounded bg-secondary px-1 text-[9px]">MSQ</b> Multiple select</span>
+          <span className="inline-flex items-center gap-1.5"><b className="rounded bg-secondary px-1 text-2xs">NAT</b> Numerical</span>
+          <span className="inline-flex items-center gap-1.5"><b className="rounded bg-secondary px-1 text-2xs">MSQ</b> Multiple select</span>
           <span>Others are MCQ</span>
         </div>
         <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Find a topic…" className="h-9 sm:w-56" aria-label="Find a topic" />
@@ -182,7 +182,7 @@ export default function SubjectDetail() {
       ) : (
         groups.map((g) => (
           <section key={g.code} className="space-y-3">
-            <h2 className="text-[15px] font-bold text-foreground">
+            <h2 className="font-bold text-foreground text-card">
               {g.name} <span className="font-medium text-muted-foreground">· {g.items.length}</span>
             </h2>
             <div className="stagger grid grid-cols-3 gap-2.5 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-9 xl:grid-cols-12">
@@ -193,11 +193,11 @@ export default function SubjectDetail() {
                   title={`GATE ${q.session?.paper?.exam?.year} · Q.${q.questionNumber} · ${q.type} · ${q.marks} mark${q.marks === 1 ? '' : 's'}`}
                   className={cn('relative rounded-xl border-2 px-2.5 py-2 text-left transition-all hover:-translate-y-0.5', TILE[questionStatus(q)])}
                 >
-                  <span className="block text-[14px] font-bold leading-tight">{q.session?.paper?.exam?.year ?? '—'}</span>
-                  <span className="mt-0.5 flex items-center gap-1 text-[13px] font-bold leading-tight">
+                  <span className="block text-sm font-bold leading-tight">{q.session?.paper?.exam?.year ?? '—'}</span>
+                  <span className="mt-0.5 flex items-center gap-1 text-sm font-bold leading-tight">
                     Q.{q.questionNumber}
                     {q.type !== 'MCQ' ? (
-                      <span className="rounded bg-secondary px-1 py-px text-[8px] font-bold uppercase text-muted-foreground">{q.type}</span>
+                      <span className="rounded bg-secondary px-1 py-px text-2xs font-bold uppercase text-muted-foreground">{q.type}</span>
                     ) : null}
                   </span>
                   {q.userState?.bookmarked ? <i className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-primary" /> : null}

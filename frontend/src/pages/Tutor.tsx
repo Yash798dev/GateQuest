@@ -59,7 +59,7 @@ function SourceCard({ source }: { source: TutorSource }) {
       <div className="flex flex-wrap items-center justify-between gap-1.5">
         <div className="flex flex-wrap items-center gap-1.5">
           <Badge tone="brand" icon={<ShieldCheck className="h-2.5 w-2.5" />}>Verified source</Badge>
-          <span className="text-[10.5px] font-medium text-muted-foreground">{sourceLabel(source)}</span>
+          <span className="text-2xs font-medium text-muted-foreground">{sourceLabel(source)}</span>
         </div>
         <div className="flex items-center gap-1">
           <Badge tone="info">{source.type}</Badge>
@@ -67,15 +67,15 @@ function SourceCard({ source }: { source: TutorSource }) {
         </div>
       </div>
 
-      <div className="mt-2 max-h-40 overflow-y-auto text-[12px] leading-5 text-foreground">
+      <div className="mt-2 max-h-40 overflow-y-auto text-xs leading-5 text-foreground">
         <MathText text={source.questionText} />
       </div>
 
       {source.options.length > 0 ? (
         <ul className="mt-2 space-y-1">
           {source.options.map((option) => (
-            <li key={option.label} className="flex gap-2 text-[11px] leading-5 text-muted-foreground">
-              <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded bg-secondary font-mono text-[9px] font-bold">
+            <li key={option.label} className="flex gap-2 text-2xs leading-5 text-muted-foreground">
+              <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded bg-secondary font-mono text-2xs font-bold">
                 {option.label}
               </span>
               <span className="min-w-0"><MathText text={option.text} /></span>
@@ -84,7 +84,7 @@ function SourceCard({ source }: { source: TutorSource }) {
         </ul>
       ) : null}
 
-      <div className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-border pt-2 text-[11px]">
+      <div className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-border pt-2 text-2xs">
         <span className="text-muted-foreground">Official key:</span>
         {source.officialAnswers.length > 0 ? (
           <span className="font-mono font-semibold text-success">{source.officialAnswers.join(', ')}</span>
@@ -99,7 +99,7 @@ function SourceCard({ source }: { source: TutorSource }) {
       </div>
 
       {source.verificationFlagged ? (
-        <div className="mt-2 flex items-start gap-1.5 rounded-lg border border-warning/30 bg-warning/8 px-2 py-1.5 text-[10.5px] leading-4 text-warning">
+        <div className="mt-2 flex items-start gap-1.5 rounded-lg border border-warning/30 bg-warning/8 px-2 py-1.5 text-2xs leading-4 text-warning">
           <ShieldAlert className="mt-0.5 h-3 w-3 shrink-0" />
           <span>
             This source carries a verification flag: {source.verificationStatuses.join('; ') || 'requires review'}. The tutor
@@ -110,25 +110,25 @@ function SourceCard({ source }: { source: TutorSource }) {
 
       {source.explanation ? (
         <details className="group mt-2 rounded-lg border border-border bg-card px-2 py-1.5">
-          <summary className="cursor-pointer text-[10.5px] font-semibold text-muted-foreground group-open:mb-1.5">
+          <summary className="cursor-pointer text-2xs font-semibold text-muted-foreground group-open:mb-1.5">
             Source explanation
           </summary>
-          <div className="max-h-48 overflow-y-auto text-[11px] leading-5 text-muted-foreground">
+          <div className="max-h-48 overflow-y-auto text-2xs leading-5 text-muted-foreground">
             <MathText text={source.explanation} />
           </div>
         </details>
       ) : (
-        <p className="mt-2 text-[10px] text-muted-foreground">No source explanation is stored for this question.</p>
+        <p className="mt-2 text-2xs text-muted-foreground">No source explanation is stored for this question.</p>
       )}
 
       {source.whyOthersAreWrong.length > 0 ? (
         <details className="group mt-1.5 rounded-lg border border-border bg-card px-2 py-1.5">
-          <summary className="cursor-pointer text-[10.5px] font-semibold text-muted-foreground group-open:mb-1.5">
+          <summary className="cursor-pointer text-2xs font-semibold text-muted-foreground group-open:mb-1.5">
             Option notes from source
           </summary>
           <ul className="space-y-1">
             {source.whyOthersAreWrong.map((note) => (
-              <li key={note.optionLabel} className="text-[10.5px] leading-4 text-muted-foreground">
+              <li key={note.optionLabel} className="text-2xs leading-4 text-muted-foreground">
                 <span className="font-mono font-semibold text-foreground">{note.optionLabel}:</span>{' '}
                 <MathText text={note.explanationText} />
               </li>
@@ -302,20 +302,20 @@ export default function Tutor() {
 
           <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto px-5 py-4">
             {contextLoading ? (
-              <div className="flex items-center gap-2 text-[12px] text-muted-foreground">
+              <div className="flex items-center gap-2 text-xs text-muted-foreground">
                 <Loader2 className="h-4 w-4 animate-spin" /> Loading the linked question…
               </div>
             ) : contextError ? (
-              <div className="rounded-xl border border-destructive/30 bg-destructive/8 px-3 py-2 text-[12px] text-destructive">
+              <div className="rounded-xl border border-destructive/30 bg-destructive/8 px-3 py-2 text-xs text-destructive">
                 {contextError}
               </div>
             ) : context ? (
               <div className="rounded-xl border border-primary/25 bg-primary/5 p-3">
-                <p className="mb-1.5 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-brand dark:text-primary">
+                <p className="mb-1.5 flex items-center gap-1.5 text-2xs font-bold uppercase tracking-wider text-brand dark:text-primary">
                   <FileText className="h-3 w-3" /> Linked question
                 </p>
                 <QuestionRenderer question={context} readOnly showBookmark={false} compact />
-                <p className="mt-2 text-[10.5px] text-muted-foreground">
+                <p className="mt-2 text-2xs text-muted-foreground">
                   Ask about this question and the tutor will treat it as the primary source. Official keys are never rewritten.
                 </p>
               </div>
@@ -326,8 +326,8 @@ export default function Tutor() {
                 <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/12 text-brand dark:text-primary">
                   <Bot className="h-7 w-7" />
                 </div>
-                <h3 className="text-[15px] font-semibold text-foreground">Ask a GATE question</h3>
-                <p className="mt-1 max-w-md text-[12.5px] leading-5 text-muted-foreground">
+                <h3 className="font-semibold text-foreground text-card">Ask a GATE question</h3>
+                <p className="mt-1 max-w-md text-xs leading-5 text-muted-foreground">
                   The tutor searches the real question bank first. It never invents an official answer, and it flags
                   questions whose stored key needs review.
                 </p>
@@ -336,7 +336,7 @@ export default function Tutor() {
                     <button
                       key={suggestion}
                       onClick={() => void ask(suggestion)}
-                      className="rounded-full border border-border bg-surface/60 px-2.5 py-1 text-[11px] text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+                      className="rounded-full border border-border bg-surface/60 px-2.5 py-1 text-2xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
                     >
                       {suggestion}
                     </button>
@@ -357,7 +357,7 @@ export default function Tutor() {
                   <div className={cn('min-w-0 max-w-[88%] space-y-2', message.role === 'user' && 'text-right')}>
                     <div
                       className={cn(
-                        'inline-block rounded-xl px-3 py-2 text-left text-[12.5px] leading-6',
+                        'inline-block rounded-xl px-3 py-2 text-left text-xs leading-6',
                         message.error
                           ? 'border border-destructive/30 bg-destructive/8 text-destructive'
                           : message.role === 'user'
@@ -372,7 +372,7 @@ export default function Tutor() {
                       <div className="space-y-2 text-left">
                         <div
                           className={cn(
-                            'flex items-start gap-1.5 rounded-lg border px-2.5 py-1.5 text-[10.5px] leading-4',
+                            'flex items-start gap-1.5 rounded-lg border px-2.5 py-1.5 text-2xs leading-4',
                             message.response.answerSource === 'generated_ai'
                               ? 'border-warning/30 bg-warning/8 text-warning'
                               : 'border-success/25 bg-success/8 text-success'
@@ -394,7 +394,7 @@ export default function Tutor() {
 
                         {message.response.sources.length > 0 ? (
                           <div className="space-y-2">
-                            <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                            <p className="text-2xs font-bold uppercase tracking-wider text-muted-foreground">
                               Retrieved sources ({message.response.sources.length})
                             </p>
                             {message.response.sources.map((source) => (
@@ -402,12 +402,12 @@ export default function Tutor() {
                             ))}
                           </div>
                         ) : (
-                          <p className="rounded-lg border border-border bg-surface/40 px-2.5 py-1.5 text-[10.5px] text-muted-foreground">
+                          <p className="rounded-lg border border-border bg-surface/40 px-2.5 py-1.5 text-2xs text-muted-foreground">
                             No matching source question was found in the bank for this query.
                           </p>
                         )}
 
-                        <p className="text-[9.5px] leading-4 text-muted-foreground/80">{message.response.disclaimer}</p>
+                        <p className="text-2xs leading-4 text-muted-foreground">{message.response.disclaimer}</p>
                       </div>
                     ) : null}
                   </div>
@@ -420,7 +420,7 @@ export default function Tutor() {
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary/12 text-brand dark:text-primary">
                   <Bot className="h-3.5 w-3.5" />
                 </span>
-                <div className="flex items-center gap-2 rounded-xl border border-border bg-surface/60 px-3 py-2 text-[11.5px] text-muted-foreground">
+                <div className="flex items-center gap-2 rounded-xl border border-border bg-surface/60 px-3 py-2 text-xs text-muted-foreground">
                   <Loader2 className="h-3.5 w-3.5 animate-spin" /> Searching the question bank…
                 </div>
               </div>
@@ -436,7 +436,7 @@ export default function Tutor() {
                 onKeyDown={onKeyDown}
                 rows={2}
                 placeholder={questionId ? 'Ask about the linked question…' : 'Ask about a concept, a question type or a specific problem…'}
-                className="input-base min-h-[44px] flex-1 resize-none py-2.5 text-[12.5px] leading-5"
+                className="input-base min-h-[44px] flex-1 resize-none py-2.5 text-xs leading-5"
                 aria-label="Ask the AI tutor"
                 disabled={sending}
               />
@@ -450,7 +450,7 @@ export default function Tutor() {
                 Send
               </Button>
             </div>
-            <div className="mt-1.5 flex flex-wrap items-center justify-between gap-1 text-[9.5px] text-muted-foreground">
+            <div className="mt-1.5 flex flex-wrap items-center justify-between gap-1 text-2xs text-muted-foreground">
               <span>Enter to send · Shift+Enter for a new line · {input.length}/1500</span>
               <span>No official rank, percentile or cutoff is ever claimed.</span>
             </div>
@@ -474,7 +474,7 @@ export default function Tutor() {
                     key={prompt}
                     onClick={() => void ask(prompt)}
                     disabled={sending}
-                    className="flex items-center justify-between gap-2 rounded-lg border border-border bg-surface/40 px-2.5 py-2 text-left text-[11.5px] text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground disabled:opacity-50"
+                    className="flex items-center justify-between gap-2 rounded-lg border border-border bg-surface/40 px-2.5 py-2 text-left text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground disabled:opacity-50"
                   >
                     <span>{prompt}</span>
                     <ArrowRight className="h-3 w-3 shrink-0" />
@@ -504,7 +504,7 @@ export default function Tutor() {
 
       <div className="card flex items-start gap-2.5 p-4">
         <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-brand dark:text-primary" />
-        <p className="text-[11.5px] leading-5 text-muted-foreground">
+        <p className="text-xs leading-5 text-muted-foreground">
           The tutor is a study aid, not an official GATE authority. It cannot verify an answer key beyond the stored
           dataset, and it will say so when the sources are insufficient instead of guessing. Answers are matched against real question text and shown with their verification flags.
         </p>

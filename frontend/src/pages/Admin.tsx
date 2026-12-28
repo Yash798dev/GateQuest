@@ -355,13 +355,13 @@ export default function Admin() {
               <CardHeader title="Questions by year" description="Imported sessions and question volume" icon={<BarChart3 className="h-4 w-4" />} />
               <CardBody className="space-y-2 pt-3">
                 {yearRows.length === 0 ? (
-                  <p className="py-3 text-center text-[12px] text-muted-foreground">No sessions imported.</p>
+                  <p className="py-3 text-center text-xs text-muted-foreground">No sessions imported.</p>
                 ) : (
                   yearRows.map((row) => (
                     <div key={row.year} className="flex items-center gap-2.5">
-                      <span className="w-10 shrink-0 text-[11px] font-semibold tabular-nums text-foreground">{row.year}</span>
+                      <span className="w-10 shrink-0 text-2xs font-semibold tabular-nums text-foreground">{row.year}</span>
                       <ProgressBar value={row.questions} max={maxYearQuestions} className="flex-1" barClassName="h-2" tone="brand" />
-                      <span className="w-20 shrink-0 text-right text-[10.5px] tabular-nums text-muted-foreground">
+                      <span className="w-20 shrink-0 text-right text-2xs tabular-nums text-muted-foreground">
                         {formatNumber(row.questions)} Q · {row.sessions} S
                       </span>
                     </div>
@@ -373,16 +373,16 @@ export default function Admin() {
               <CardHeader title="Recent users" description="Newest accounts" icon={<Users className="h-4 w-4" />} />
               <CardBody className="pt-2">
                 {dashboard.recentUsers.length === 0 ? (
-                  <p className="py-4 text-center text-[12px] text-muted-foreground">No users yet.</p>
+                  <p className="py-4 text-center text-xs text-muted-foreground">No users yet.</p>
                 ) : (
                   <ul className="divide-y divide-border">
                     {dashboard.recentUsers.map((user) => (
                       <li key={user.id} className="py-2">
                         <div className="flex items-center justify-between gap-2">
-                          <p className="truncate text-[11.5px] font-medium text-foreground">{user.displayName}</p>
+                          <p className="truncate text-xs font-medium text-foreground">{user.displayName}</p>
                           {user.isAdmin ? <Badge tone="violet">admin</Badge> : user.isActive ? <Badge tone="success">active</Badge> : <Badge tone="danger">inactive</Badge>}
                         </div>
-                        <p className="truncate text-[9.5px] text-muted-foreground">{user.email} · joined {relativeTime(user.createdAt)}</p>
+                        <p className="truncate text-2xs text-muted-foreground">{user.email} · joined {relativeTime(user.createdAt)}</p>
                       </li>
                     ))}
                   </ul>
@@ -406,7 +406,7 @@ export default function Admin() {
                   value={userQuery}
                   onChange={(e) => setUserQuery(e.target.value)}
                   placeholder="Search name or email…"
-                  className="h-9 pl-8 text-[12px]"
+                  className="h-9 pl-8 text-xs"
                   aria-label="Search users"
                 />
               </div>
@@ -414,7 +414,7 @@ export default function Admin() {
           />
           <CardBody className="pt-2">
             {usersLoading ? (
-              <div className="flex items-center justify-center gap-2 py-10 text-[12px] text-muted-foreground">
+              <div className="flex items-center justify-center gap-2 py-10 text-xs text-muted-foreground">
                 <Loader2 className="h-4 w-4 animate-spin" /> Loading users…
               </div>
             ) : usersError ? (
@@ -423,9 +423,9 @@ export default function Admin() {
               <EmptyState icon={<Users className="h-6 w-6" />} title="No users match" description="Try a different search term." />
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[820px] text-left text-[11.5px]">
+                <table className="w-full min-w-[820px] text-left text-xs">
                   <thead>
-                    <tr className="border-b border-border text-[9.5px] uppercase tracking-wider text-muted-foreground">
+                    <tr className="border-b border-border text-2xs uppercase tracking-wider text-muted-foreground">
                       <th className="py-2 pr-2 font-semibold">User</th>
                       <th className="py-2 pr-2 font-semibold">Role</th>
                       <th className="py-2 pr-2 font-semibold">Level / XP</th>
@@ -441,11 +441,11 @@ export default function Admin() {
                         <tr key={user.id} className="border-b border-border/60 last:border-0">
                           <td className="py-2.5 pr-2">
                             <p className="font-medium text-foreground">
-                              {user.displayName} {isSelf ? <span className="text-[9.5px] text-muted-foreground">(you)</span> : null}
+                              {user.displayName} {isSelf ? <span className="text-2xs text-muted-foreground">(you)</span> : null}
                             </p>
-                            <p className="text-[9.5px] text-muted-foreground">{user.email}</p>
+                            <p className="text-2xs text-muted-foreground">{user.email}</p>
                             {user.targetExamYear || user.targetDepartment ? (
-                              <p className="text-[9px] text-muted-foreground">{user.targetDepartment ?? ''} {user.targetExamYear ?? ''}</p>
+                              <p className="text-2xs text-muted-foreground">{user.targetDepartment ?? ''} {user.targetExamYear ?? ''}</p>
                             ) : null}
                           </td>
                           <td className="py-2.5 pr-2">
@@ -458,17 +458,17 @@ export default function Admin() {
                             <p className="font-semibold tabular-nums text-foreground">
                               Lv {user.progress?.level.level ?? 1} · {formatNumber(user.progress?.totalXP ?? 0)} XP
                             </p>
-                            <p className="text-[9.5px] text-muted-foreground">{user.progress?.levelName ?? 'Beginner'}</p>
+                            <p className="text-2xs text-muted-foreground">{user.progress?.levelName ?? 'Beginner'}</p>
                           </td>
                           <td className="py-2.5 pr-2">
                             <p className="tabular-nums text-foreground">
                               {user.counts?.attempts ?? 0} attempts · {user.counts?.mockTests ?? 0} mocks
                             </p>
-                            <p className="text-[9.5px] text-muted-foreground">
+                            <p className="text-2xs text-muted-foreground">
                               {user.counts?.bookmarks ?? 0} bookmarks · {user.counts?.notes ?? 0} notes
                             </p>
                           </td>
-                          <td className="py-2.5 pr-2 text-[10.5px] text-muted-foreground">{relativeTime(user.createdAt)}</td>
+                          <td className="py-2.5 pr-2 text-2xs text-muted-foreground">{relativeTime(user.createdAt)}</td>
                           <td className="py-2.5">
                             <div className="flex items-center justify-end gap-1">
                               <Button
@@ -502,7 +502,7 @@ export default function Admin() {
             )}
 
             <div className="mt-3 flex items-center justify-between border-t border-border pt-3">
-              <p className="text-[10.5px] text-muted-foreground">
+              <p className="text-2xs text-muted-foreground">
                 Page {userPage + 1} of {usersPageCount} · {formatNumber(usersTotal)} users
               </p>
               <div className="flex items-center gap-1.5">
@@ -535,7 +535,7 @@ export default function Admin() {
             icon={<ShieldAlert className="h-4 w-4" />}
             action={
               <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center">
-                <Select value={qualityFlag} onChange={(e) => { setQualityFlag(e.target.value); setQualityPage(0); }} className="h-9 text-[11.5px]">
+                <Select value={qualityFlag} onChange={(e) => { setQualityFlag(e.target.value); setQualityPage(0); }} className="h-9 text-xs">
                   {QUALITY_FLAGS.map((flag) => (
                     <option key={flag.value} value={flag.value}>{flag.label}</option>
                   ))}
@@ -546,7 +546,7 @@ export default function Admin() {
                     value={qualityQuery}
                     onChange={(e) => setQualityQuery(e.target.value)}
                     placeholder="Search text or subject…"
-                    className="h-9 pl-8 text-[11.5px]"
+                    className="h-9 pl-8 text-xs"
                     aria-label="Search quality queue"
                   />
                 </div>
@@ -555,7 +555,7 @@ export default function Admin() {
           />
           <CardBody className="pt-2">
             {qualityLoading ? (
-              <div className="flex items-center justify-center gap-2 py-10 text-[12px] text-muted-foreground">
+              <div className="flex items-center justify-center gap-2 py-10 text-xs text-muted-foreground">
                 <Loader2 className="h-4 w-4 animate-spin" /> Loading the queue…
               </div>
             ) : qualityError ? (
@@ -567,16 +567,16 @@ export default function Admin() {
                 {quality.map((question) => (
                   <li key={question.id} className="py-3">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="text-[10.5px] font-semibold text-foreground">
+                      <span className="text-2xs font-semibold text-foreground">
                         {question.year} · {question.paperCode} · Session {question.sessionNumber} · Q{question.questionNumber}
                       </span>
                       <Badge tone="info">{question.type}</Badge>
                       <Badge tone="neutral">{question.marks} mark{question.marks === 1 ? '' : 's'}</Badge>
                       <Badge tone="neutral">{question.section}</Badge>
-                      {question.subjectName ? <span className="text-[10px] text-muted-foreground">{question.subjectName}</span> : null}
-                      {question.topicName ? <span className="text-[10px] text-muted-foreground">· {question.topicName}</span> : null}
+                      {question.subjectName ? <span className="text-2xs text-muted-foreground">{question.subjectName}</span> : null}
+                      {question.topicName ? <span className="text-2xs text-muted-foreground">· {question.topicName}</span> : null}
                     </div>
-                    <p className="mt-1 line-clamp-3 text-[12px] leading-5 text-foreground">
+                    <p className="mt-1 line-clamp-3 text-xs leading-5 text-foreground">
                       {question.questionText.replace(/\s+/g, ' ')}
                     </p>
                     <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
@@ -585,26 +585,26 @@ export default function Admin() {
                       ) : (
                         question.answerKeys.map((key, index) => (
                           <span key={`${key.answer}-${index}`} className="inline-flex items-center gap-1 rounded-md border border-border bg-surface/50 px-1.5 py-0.5">
-                            <span className="font-mono text-[10.5px] font-semibold text-foreground">{key.answer}</span>
-                            {key.isAlternate ? <span className="text-[8.5px] text-info">alt</span> : null}
-                            <Badge tone={verificationTone(key.verificationStatus)} className="!px-1 !py-0 !text-[8px]">
+                            <span className="font-mono text-2xs font-semibold text-foreground">{key.answer}</span>
+                            {key.isAlternate ? <span className="text-2xs text-info">alt</span> : null}
+                            <Badge tone={verificationTone(key.verificationStatus)} className="!px-1 !py-0 !text-2xs">
                               {key.verificationStatus}
                             </Badge>
                           </span>
                         ))
                       )}
-                      <span className={cn('text-[9.5px]', question.hasExplanation ? 'text-success' : 'text-warning')}>
+                      <span className={cn('text-2xs', question.hasExplanation ? 'text-success' : 'text-warning')}>
                         {question.hasExplanation ? 'Explanation present' : 'No explanation'}
                       </span>
                       {question.optionCount > 0 ? (
-                        <span className={cn('text-[9.5px]', question.optionExplanationCount >= question.optionCount ? 'text-success' : 'text-muted-foreground')}>
+                        <span className={cn('text-2xs', question.optionExplanationCount >= question.optionCount ? 'text-success' : 'text-muted-foreground')}>
                           {question.optionExplanationCount}/{question.optionCount} option notes
                         </span>
                       ) : null}
-                      {question.diagramDescription ? <span className="text-[9.5px] text-info">diagram description</span> : null}
+                      {question.diagramDescription ? <span className="text-2xs text-info">diagram description</span> : null}
                     </div>
                     {question.explanationExcerpt ? (
-                      <p className="mt-1 line-clamp-2 text-[10px] leading-4 text-muted-foreground">{question.explanationExcerpt}</p>
+                      <p className="mt-1 line-clamp-2 text-2xs leading-4 text-muted-foreground">{question.explanationExcerpt}</p>
                     ) : null}
                   </li>
                 ))}
@@ -612,7 +612,7 @@ export default function Admin() {
             )}
 
             <div className="mt-3 flex items-center justify-between border-t border-border pt-3">
-              <p className="text-[10.5px] text-muted-foreground">
+              <p className="text-2xs text-muted-foreground">
                 Page {qualityPage + 1} of {qualityPageCount} · {formatNumber(qualityTotal)} flagged questions
               </p>
               <div className="flex items-center gap-1.5">
@@ -638,7 +638,7 @@ export default function Admin() {
             />
             <CardBody className="space-y-3 pt-3">
               <div className="flex flex-wrap items-center gap-2">
-                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-surface/60 px-3 py-1.5 text-[12px] font-medium text-foreground transition-colors hover:border-primary/40">
+                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-surface/60 px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-primary/40">
                   <Upload className="h-3.5 w-3.5" />
                   Choose JSON file
                   <input
@@ -648,8 +648,8 @@ export default function Admin() {
                     onChange={(e) => void onFile(e.target.files?.[0] ?? null)}
                   />
                 </label>
-                {datasetFileName ? <span className="text-[11px] text-muted-foreground">{datasetFileName}</span> : null}
-                <span className="text-[10.5px] text-muted-foreground">Max 2000 questions · 5 MB request limit</span>
+                {datasetFileName ? <span className="text-2xs text-muted-foreground">{datasetFileName}</span> : null}
+                <span className="text-2xs text-muted-foreground">Max 2000 questions · 5 MB request limit</span>
               </div>
 
               <Field label="Dataset JSON" hint="An array of question objects, or an object with a questions array.">
@@ -661,17 +661,17 @@ export default function Admin() {
                     setDatasetError(null);
                   }}
                   placeholder={'[\n  {\n    "question_number": 1,\n    "type": "MCQ",\n    ...\n  }\n]'}
-                  className="min-h-[260px] font-mono text-[11px] leading-5"
+                  className="min-h-[260px] font-mono text-2xs leading-5"
                   spellCheck={false}
                 />
               </Field>
 
               {datasetError ? (
-                <p className="rounded-lg border border-destructive/30 bg-destructive/8 px-2.5 py-2 text-[11.5px] text-destructive">{datasetError}</p>
+                <p className="rounded-lg border border-destructive/30 bg-destructive/8 px-2.5 py-2 text-xs text-destructive">{datasetError}</p>
               ) : null}
 
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
-                <p className="text-[10.5px] text-muted-foreground">{datasetText.length.toLocaleString()} characters pasted</p>
+                <p className="text-2xs text-muted-foreground">{datasetText.length.toLocaleString()} characters pasted</p>
                 <div className="flex items-center gap-2">
                   <Button
                     variant="outline"
@@ -709,7 +709,7 @@ export default function Admin() {
                     { label: 'Errors / warnings', value: `${datasetResult.summary.errorCount} / ${datasetResult.summary.warningCount}` }
                   ].map((row) => (
                     <div key={row.label} className="rounded-xl border border-border bg-surface/40 px-2.5 py-2">
-                      <p className="text-[9.5px] font-semibold uppercase tracking-wider text-muted-foreground">{row.label}</p>
+                      <p className="text-2xs font-semibold uppercase tracking-wider text-muted-foreground">{row.label}</p>
                       <p className="mt-0.5 font-display text-lg font-bold text-foreground">{row.value}</p>
                     </div>
                   ))}
@@ -726,10 +726,10 @@ export default function Admin() {
 
                 {datasetResult.errors.length > 0 ? (
                   <div>
-                    <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-destructive">Errors</p>
+                    <p className="mb-1 text-2xs font-bold uppercase tracking-wider text-destructive">Errors</p>
                     <ul className="max-h-64 space-y-1 overflow-y-auto">
                       {datasetResult.errors.map((issue, index) => (
-                        <li key={`e-${index}`} className="rounded-lg border border-destructive/25 bg-destructive/6 px-2 py-1.5 text-[10.5px] leading-4">
+                        <li key={`e-${index}`} className="rounded-lg border border-destructive/25 bg-destructive/6 px-2 py-1.5 text-2xs leading-4">
                           <span className="font-semibold text-destructive">#{issue.questionNumber ?? issue.index} · {issue.field}:</span>{' '}
                           <span className="text-muted-foreground">{issue.message}</span>
                         </li>
@@ -740,10 +740,10 @@ export default function Admin() {
 
                 {datasetResult.warnings.length > 0 ? (
                   <div>
-                    <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-warning">Warnings</p>
+                    <p className="mb-1 text-2xs font-bold uppercase tracking-wider text-warning">Warnings</p>
                     <ul className="max-h-64 space-y-1 overflow-y-auto">
                       {datasetResult.warnings.map((issue, index) => (
-                        <li key={`w-${index}`} className="rounded-lg border border-warning/25 bg-warning/6 px-2 py-1.5 text-[10.5px] leading-4">
+                        <li key={`w-${index}`} className="rounded-lg border border-warning/25 bg-warning/6 px-2 py-1.5 text-2xs leading-4">
                           <span className="font-semibold text-warning">#{issue.questionNumber ?? issue.index} · {issue.field}:</span>{' '}
                           <span className="text-muted-foreground">{issue.message}</span>
                         </li>
@@ -753,7 +753,7 @@ export default function Admin() {
                 ) : null}
 
                 {datasetResult.truncated ? (
-                  <p className="text-[10.5px] text-warning">The issue list was truncated. Fix the reported errors and validate again.</p>
+                  <p className="text-2xs text-warning">The issue list was truncated. Fix the reported errors and validate again.</p>
                 ) : null}
               </CardBody>
             </Card>
@@ -779,7 +779,7 @@ export default function Admin() {
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <Card>
               <CardHeader title="Runtime" description="Node process and service configuration" icon={<Server className="h-4 w-4" />} />
-              <CardBody className="space-y-1.5 pt-3 text-[11.5px]">
+              <CardBody className="space-y-1.5 pt-3 text-xs">
                 {health ? (
                   <>
                     {[
@@ -806,7 +806,7 @@ export default function Admin() {
 
             <Card>
               <CardHeader title="Import status" description="What the current dataset actually contains" icon={<HardDrive className="h-4 w-4" />} />
-              <CardBody className="space-y-1.5 pt-3 text-[11.5px]">
+              <CardBody className="space-y-1.5 pt-3 text-xs">
                 {importStatus ? (
                   <>
                     {[
@@ -826,7 +826,7 @@ export default function Admin() {
                         <span className="font-medium text-foreground">{row.value}</span>
                       </div>
                     ))}
-                    <p className="pt-1 text-[10px] leading-4 text-muted-foreground">{importStatus.datasetNote}</p>
+                    <p className="pt-1 text-2xs leading-4 text-muted-foreground">{importStatus.datasetNote}</p>
                   </>
                 ) : (
                   <p className="py-3 text-center text-muted-foreground">Import status unavailable.</p>
@@ -839,15 +839,15 @@ export default function Admin() {
             <CardHeader title="Verification breakdown" description="Every stored answer-key verification status" icon={<ShieldCheck className="h-4 w-4" />} />
             <CardBody className="pt-3">
               {(importStatus?.answerKeys.verificationBreakdown ?? dashboard.contentQuality.verificationBreakdown).length === 0 ? (
-                <p className="py-3 text-center text-[12px] text-muted-foreground">No verification metadata.</p>
+                <p className="py-3 text-center text-xs text-muted-foreground">No verification metadata.</p>
               ) : (
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {(importStatus?.answerKeys.verificationBreakdown ?? dashboard.contentQuality.verificationBreakdown).map((row) => (
                     <div key={row.status} className="flex items-center justify-between gap-2 rounded-lg border border-border bg-surface/40 px-2.5 py-1.5">
-                      <span className="min-w-0 break-words font-mono text-[10px] text-muted-foreground">{row.status}</span>
+                      <span className="min-w-0 break-words font-mono text-2xs text-muted-foreground">{row.status}</span>
                       <div className="flex shrink-0 items-center gap-1">
                         <Badge tone={verificationTone(row.status)}>{row.questionCount} Q</Badge>
-                        <span className="text-[9.5px] text-muted-foreground">{row.keyRows} rows</span>
+                        <span className="text-2xs text-muted-foreground">{row.keyRows} rows</span>
                       </div>
                     </div>
                   ))}
@@ -858,7 +858,7 @@ export default function Admin() {
 
           <div className="card flex items-start gap-2.5 p-4">
             <Flag className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
-            <p className="text-[11.5px] leading-5 text-muted-foreground">
+            <p className="text-xs leading-5 text-muted-foreground">
               This console exposes real counts and health only. There is no seed button, no fake analytics and no destructive
               dataset write path. Dataset validation is strictly a dry run.
             </p>

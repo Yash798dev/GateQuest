@@ -29,7 +29,7 @@ const PERIOD_TABS: Array<{ value: Period; label: string }> = [
 ];
 
 function Avatar({ entry, size = 'md' }: { entry: LeaderboardEntry; size?: 'sm' | 'md' | 'lg' }) {
-  const dims = size === 'lg' ? 'h-16 w-16 text-xl' : size === 'sm' ? 'h-8 w-8 text-[11px]' : 'h-10 w-10 text-sm';
+  const dims = size === 'lg' ? 'h-16 w-16 text-xl' : size === 'sm' ? 'h-8 w-8 text-2xs' : 'h-10 w-10 text-sm';
   return (
     <span
       className={cn(
@@ -59,7 +59,7 @@ function PodiumCard({ entry, place }: { entry: LeaderboardEntry; place: 1 | 2 | 
         <Avatar entry={entry} size={place === 1 ? 'lg' : 'md'} />
         <span
           className={cn(
-            'absolute -bottom-1.5 -right-1.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-card text-[10px] font-bold',
+            'absolute -bottom-1.5 -right-1.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-card text-2xs font-bold',
             place === 1 ? 'bg-warning text-warning-foreground' : place === 2 ? 'bg-secondary text-foreground' : 'bg-info text-info-foreground'
           )}
         >
@@ -67,12 +67,12 @@ function PodiumCard({ entry, place }: { entry: LeaderboardEntry; place: 1 | 2 | 
         </span>
       </div>
       <Icon className={cn('mt-2 h-4 w-4', config.tone)} />
-      <p className="mt-1 max-w-full truncate text-[13px] font-semibold text-foreground">{entry.displayName}</p>
-      <p className="text-[10px] text-muted-foreground">
+      <p className="mt-1 max-w-full truncate text-sm font-semibold text-foreground">{entry.displayName}</p>
+      <p className="text-2xs text-muted-foreground">
         Lv {entry.level} · {entry.levelName}
       </p>
       <p className="mt-1.5 font-display text-lg font-extrabold tabular-nums text-foreground">{formatNumber(entry.periodXP)}</p>
-      <p className="text-[9.5px] font-semibold uppercase tracking-wider text-muted-foreground">XP this period</p>
+      <p className="text-2xs font-semibold uppercase tracking-wider text-muted-foreground">XP this period</p>
       <div className="mt-2 flex items-center gap-1.5">
         <Badge tone={config.badge}>{formatPercent(entry.accuracy, 0)} accuracy</Badge>
         {entry.currentStreak > 0 ? (
@@ -91,16 +91,16 @@ function RankRow({ entry, isCurrentUser }: { entry: LeaderboardEntry; isCurrentU
         isCurrentUser ? 'border border-primary/30 bg-primary/8' : 'hover:bg-surface/60'
       )}
     >
-      <span className="w-7 shrink-0 text-center font-display text-[13px] font-bold tabular-nums text-muted-foreground">
+      <span className="w-7 shrink-0 text-center font-display text-sm font-bold tabular-nums text-muted-foreground">
         {entry.rank}
       </span>
       <Avatar entry={entry} size="sm" />
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1.5">
-          <p className="truncate text-[12.5px] font-semibold text-foreground">{entry.displayName}</p>
+          <p className="truncate text-xs font-semibold text-foreground">{entry.displayName}</p>
           {isCurrentUser ? <Badge tone="brand">You</Badge> : null}
         </div>
-        <p className="truncate text-[10px] text-muted-foreground">
+        <p className="truncate text-2xs text-muted-foreground">
           Lv {entry.level} · {entry.levelName}
           {entry.targetDepartment ? ` · ${entry.targetDepartment}` : ''}
           {entry.achievementsEarned > 0 ? ` · ${entry.achievementsEarned} badges` : ''}
@@ -108,24 +108,24 @@ function RankRow({ entry, isCurrentUser }: { entry: LeaderboardEntry; isCurrentU
       </div>
       <div className="hidden shrink-0 items-center gap-4 sm:flex">
         <div className="text-right">
-          <p className="text-[11px] font-semibold tabular-nums text-foreground">{formatPercent(entry.accuracy, 0)}</p>
-          <p className="text-[9px] text-muted-foreground">accuracy</p>
+          <p className="text-2xs font-semibold tabular-nums text-foreground">{formatPercent(entry.accuracy, 0)}</p>
+          <p className="text-2xs text-muted-foreground">accuracy</p>
         </div>
         <div className="text-right">
-          <p className="flex items-center justify-end gap-0.5 text-[11px] font-semibold tabular-nums text-warning">
+          <p className="flex items-center justify-end gap-0.5 text-2xs font-semibold tabular-nums text-warning">
             {entry.currentStreak > 0 ? <Flame className="h-2.5 w-2.5" /> : null}
             {entry.currentStreak}
           </p>
-          <p className="text-[9px] text-muted-foreground">streak</p>
+          <p className="text-2xs text-muted-foreground">streak</p>
         </div>
         <div className="w-16 text-right">
-          <p className="text-[11.5px] font-bold tabular-nums text-foreground">{formatNumber(entry.periodXP)}</p>
-          <p className="text-[9px] text-muted-foreground">XP</p>
+          <p className="text-xs font-bold tabular-nums text-foreground">{formatNumber(entry.periodXP)}</p>
+          <p className="text-2xs text-muted-foreground">XP</p>
         </div>
       </div>
       <div className="shrink-0 text-right sm:hidden">
-        <p className="text-[11.5px] font-bold tabular-nums text-foreground">{formatNumber(entry.periodXP)}</p>
-        <p className="text-[9px] text-muted-foreground">XP</p>
+        <p className="text-xs font-bold tabular-nums text-foreground">{formatNumber(entry.periodXP)}</p>
+        <p className="text-2xs text-muted-foreground">XP</p>
       </div>
     </li>
   );
@@ -196,10 +196,10 @@ export default function Leaderboard() {
                   <Zap className="h-4 w-4" />
                 </span>
                 <div>
-                  <p className="text-[12.5px] font-semibold text-foreground">
+                  <p className="text-xs font-semibold text-foreground">
                     You are ranked #{currentRank} of {data.totalRanked} {data.periodLabel.toLowerCase()}
                   </p>
-                  <p className="text-[10.5px] text-muted-foreground">
+                  <p className="text-2xs text-muted-foreground">
                     {formatNumber(data.currentUser.periodXP)} XP this period · {formatNumber(data.currentUser.totalXP)} XP lifetime
                   </p>
                 </div>
@@ -245,7 +245,7 @@ export default function Leaderboard() {
             </>
           )}
 
-          <p className="text-center text-[11px] text-muted-foreground">A study-motivation ranking based on XP, not an official GATE rank.</p>
+          <p className="text-center text-2xs text-muted-foreground">A study-motivation ranking based on XP, not an official GATE rank.</p>
         </>
       )}
     </div>

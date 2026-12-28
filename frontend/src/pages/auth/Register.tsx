@@ -148,7 +148,7 @@ export default function Register() {
           <Field label="Department" htmlFor="department" required>
             <Select id="department" required value={department} onChange={(e) => setDepartment(e.target.value)}>
               <option value="" disabled>
-                Select your department
+                Select…
               </option>
               {DEPARTMENTS.map((d) => (
                 <option key={d.code} value={d.code}>
@@ -163,7 +163,7 @@ export default function Register() {
           Create account
         </Button>
 
-        <p className="text-center text-[11px] leading-5 text-muted-foreground">
+        <p className="text-center text-2xs leading-5 text-muted-foreground">
           By creating an account you agree to use the question bank for personal preparation. GATE QUEST is an
           independent tool and is not affiliated with any examination authority.
         </p>

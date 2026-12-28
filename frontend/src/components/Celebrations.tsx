@@ -29,10 +29,10 @@ export function LevelUpModal({
         <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-2xl bg-primary/15 text-brand shadow-glow dark:text-primary">
           <Trophy className="h-10 w-10" />
         </div>
-        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand dark:text-primary">Level up</p>
+        <p className="text-2xs font-bold uppercase tracking-caps text-brand dark:text-primary">Level up</p>
         <h2 className="mt-1 font-display text-3xl font-extrabold text-foreground">Level {levelNumber}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{levelName}</p>
-        <p className="mt-4 text-[13px] leading-6 text-muted-foreground">
+        <p className="mt-4 text-sm leading-6 text-muted-foreground">
           Your consistency is paying off. Keep solving to unlock the next tier and its rewards.
         </p>
         <Button className="mt-6 w-full" onClick={onClose} rightIcon={<ArrowRight className="h-4 w-4" />}>
@@ -63,9 +63,9 @@ export function AchievementModal({
         <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-violet/15 text-violet">
           <Award className="h-8 w-8" />
         </div>
-        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-violet">Achievement unlocked</p>
-        <h2 className="mt-1 text-xl font-bold text-foreground">{achievement.name}</h2>
-        <p className="mt-2 text-[13px] leading-6 text-muted-foreground">{achievement.description}</p>
+        <p className="text-2xs font-bold uppercase tracking-caps text-violet">Achievement unlocked</p>
+        <h2 className="mt-1 font-bold text-foreground text-card">{achievement.name}</h2>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">{achievement.description}</p>
         <Button variant="outline" className="mt-5 w-full" onClick={onClose}>
           Nice
         </Button>
@@ -80,7 +80,7 @@ export function XpBurst({ amount }: { amount: number }) {
     <motion.span
       initial={{ opacity: 0, y: 4, scale: 0.8 }}
       animate={{ opacity: 1, y: -2, scale: 1 }}
-      className="inline-flex items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 text-[11px] font-bold text-brand dark:text-primary"
+      className="inline-flex items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 text-2xs font-bold text-brand dark:text-primary"
     >
       <Zap className="h-3 w-3" />+{amount} XP
     </motion.span>

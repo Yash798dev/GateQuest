@@ -79,8 +79,8 @@ function QuestRow({
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between gap-2">
-          <p className="truncate text-[13px] font-medium text-foreground">{quest.title}</p>
-          <span className="shrink-0 text-[11px] font-semibold tabular-nums text-muted-foreground">
+          <p className="truncate text-sm font-medium text-foreground">{quest.title}</p>
+          <span className="shrink-0 text-2xs font-semibold tabular-nums text-muted-foreground">
             {Math.min(quest.current, quest.target)}/{quest.target}
           </span>
         </div>
@@ -91,7 +91,7 @@ function QuestRow({
             barClassName="h-1.5"
             tone={quest.claimed ? 'success' : quest.completed ? 'brand' : 'info'}
           />
-          <span className="shrink-0 text-[10px] font-bold text-brand dark:text-primary">+{quest.xp} XP</span>
+          <span className="shrink-0 text-2xs font-bold text-brand dark:text-primary">+{quest.xp} XP</span>
         </div>
       </div>
       {claimable ? (
@@ -175,14 +175,14 @@ export default function HomePage() {
     <div className="stagger space-y-4 sm:space-y-5">
       <section className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <h1 className="font-display text-2xl font-bold tracking-tight text-foreground">
+          <h1 className="font-display font-bold text-foreground text-page">
             {greeting()}, {firstName}
           </h1>
-          <p className="mt-1 text-[13px] text-muted-foreground">
+          <p className="mt-1 text-sm text-muted-foreground">
             Level {level.level} · {level.name} · {formatNumber(data.progress.totalXP)} XP · {data.progress.currentStreak} day streak
           </p>
           <ProgressBar value={level.progressPercent} className="mt-3 max-w-sm [&>div]:h-1.5" />
-          <p className="mt-1 text-[11px] text-muted-foreground">
+          <p className="mt-1 text-2xs text-muted-foreground">
             {level.isMaxLevel ? 'Every level unlocked' : `${formatNumber(level.xpToNextLevel)} XP to ${level.nextLevelName}`}
           </p>
         </div>
@@ -203,8 +203,8 @@ export default function HomePage() {
           <CardBody className="p-4 sm:p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-brand dark:text-primary">New here? Start with these</p>
-                <h2 className="mt-1 font-display text-lg font-bold text-foreground">Three easy steps to get going</h2>
+                <p className="text-2xs font-bold uppercase tracking-caps text-brand dark:text-primary">New here? Start with these</p>
+                <h2 className="mt-1 font-display font-bold text-foreground text-card">Three easy steps to get going</h2>
               </div>
               <Button size="sm" variant="outline" onClick={() => setHelpOpen(true)}>
                 Open quick guide
@@ -225,10 +225,10 @@ export default function HomePage() {
                     <step.icon className="h-4 w-4" />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-[13px] font-semibold text-foreground group-hover:text-brand dark:group-hover:text-primary">
+                    <span className="block text-sm font-semibold text-foreground group-hover:text-brand dark:group-hover:text-primary">
                       {step.title}
                     </span>
-                    <span className="mt-0.5 block text-[11.5px] leading-5 text-muted-foreground">{step.body}</span>
+                    <span className="mt-0.5 block text-xs leading-5 text-muted-foreground">{step.body}</span>
                   </span>
                 </Link>
               ))}
@@ -245,7 +245,7 @@ export default function HomePage() {
             </span>
             <div>
               <p className="text-sm font-semibold text-foreground">Mock in progress · {inProgress[0].testName}</p>
-              <p className="mt-0.5 text-[12px] text-muted-foreground">
+              <p className="mt-0.5 text-xs text-muted-foreground">
                 Started {relativeTime(inProgress[0].startedAt)} · the timer is still running
               </p>
             </div>
@@ -289,11 +289,11 @@ export default function HomePage() {
           }
         ].map((item) => (
           <Link key={item.label} to={item.to} className="card card-hover p-4">
-            <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+            <p className="flex items-center gap-2 text-2xs font-semibold uppercase tracking-wider text-muted-foreground">
               <item.icon className="h-4 w-4 text-brand dark:text-primary" /> {item.label}
             </p>
             <p className="mt-2 font-display text-2xl font-bold tracking-tight text-foreground">{item.value}</p>
-            <p className="truncate text-[11.5px] text-muted-foreground">{item.hint}</p>
+            <p className="truncate text-xs text-muted-foreground">{item.hint}</p>
           </Link>
         ))}
       </div>
@@ -349,10 +349,10 @@ export default function HomePage() {
                 className="group flex items-center justify-between gap-3 border-b border-border py-2.5"
               >
                 <span className="min-w-0">
-                  <span className="block truncate text-[13px] font-medium text-foreground">{topic.topicName}</span>
-                  <span className="block truncate text-[11px] text-muted-foreground">{topic.subjectName}</span>
+                  <span className="block truncate text-sm font-medium text-foreground">{topic.topicName}</span>
+                  <span className="block truncate text-2xs text-muted-foreground">{topic.subjectName}</span>
                 </span>
-                <span className="flex shrink-0 items-center gap-2 text-[12px] font-semibold tabular-nums text-muted-foreground">
+                <span className="flex shrink-0 items-center gap-2 text-xs font-semibold tabular-nums text-muted-foreground">
                   {formatPercent(topic.accuracy, 0)}
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                 </span>

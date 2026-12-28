@@ -71,7 +71,7 @@ export function RichExplanation({ questionId, onState, className }: { questionId
 
   if (state === 'loading') {
     return (
-      <div className={cn('flex items-center gap-2 py-3 text-[13px] text-muted-foreground', className)} role="status">
+      <div className={cn('flex items-center gap-2 py-3 text-sm text-muted-foreground', className)} role="status">
         <Loader2 className="h-4 w-4 animate-spin" /> Loading the detailed solution…
       </div>
     );
@@ -85,7 +85,7 @@ export function RichExplanation({ questionId, onState, className }: { questionId
   return (
     <div className={cn('space-y-3', className)} data-testid="rich-explanation">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-1.5 text-[13px] font-bold text-foreground">
+        <span className="inline-flex items-center gap-1.5 font-display text-card font-bold text-foreground">
           <ClipboardList className="h-4 w-4 text-brand dark:text-primary" /> Detailed solution
         </span>
         {data.verified ? (
@@ -98,7 +98,7 @@ export function RichExplanation({ questionId, onState, className }: { questionId
       </div>
 
       {data.underReview ? (
-        <p className="rounded-lg border border-warning/30 bg-warning/10 px-3 py-2 text-[12.5px] text-muted-foreground">
+        <p className="rounded-lg border border-warning/30 bg-warning/10 px-3 py-2 text-xs text-muted-foreground">
           This solution is being re-checked against the official key or the original paper. Treat it as a study aid until it is marked verified.
         </p>
       ) : null}
@@ -108,8 +108,8 @@ export function RichExplanation({ questionId, onState, className }: { questionId
         const isFinal = s.key === 'final';
         return (
           <section key={s.key} className={cn('rounded-xl border px-4 py-3', isFinal ? 'border-success/30 bg-success/8' : 'border-border bg-card/60')}>
-            <h3 className="mb-1.5 flex items-center gap-2 text-[13.5px] font-bold text-foreground">
-              <Icon className={cn('h-4 w-4', isFinal ? 'text-success' : 'text-brand dark:text-primary')} /> {s.title}
+            <h3 className="mb-1.5 flex items-center gap-2 text-base font-bold text-foreground">
+              <Icon className={cn('h-4 w-4 shrink-0', isFinal ? 'text-success' : 'text-brand dark:text-primary')} /> {s.title}
             </h3>
             <Markdown text={s.body} />
           </section>
@@ -118,18 +118,18 @@ export function RichExplanation({ questionId, onState, className }: { questionId
 
       {optionEntries.length > 0 ? (
         <section className="rounded-xl border border-border bg-card/60 px-4 py-3">
-          <h3 className="mb-2 flex items-center gap-2 text-[13.5px] font-bold text-foreground">
-            <ListChecks className="h-4 w-4 text-brand dark:text-primary" /> Every option explained
+          <h3 className="mb-2 flex items-center gap-2 text-base font-bold text-foreground">
+            <ListChecks className="h-4 w-4 shrink-0 text-brand dark:text-primary" /> Every option explained
           </h3>
           <ul className="space-y-2.5">
             {optionEntries.map(([label, o]) => (
               <li key={label} className={cn('rounded-lg border px-3 py-2.5', o.verdict === 'correct' ? 'border-success/35 bg-success/8' : 'border-border bg-surface/50')}>
                 <div className="mb-1 flex items-center gap-2">
-                  <span className="inline-flex h-6 w-6 items-center justify-center rounded bg-secondary font-mono text-[12px] font-bold">{label}</span>
+                  <span className="inline-flex h-6 w-6 items-center justify-center rounded bg-secondary font-mono text-xs font-bold">{label}</span>
                   {o.verdict === 'correct' ? (
-                    <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-success"><CheckCircle2 className="h-4 w-4" /> Correct</span>
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-success"><CheckCircle2 className="h-4 w-4" /> Correct</span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-destructive"><XCircle className="h-4 w-4" /> Incorrect</span>
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-destructive"><XCircle className="h-4 w-4" /> Incorrect</span>
                   )}
                 </div>
                 <Markdown text={o.body} />
