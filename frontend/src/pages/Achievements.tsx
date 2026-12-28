@@ -233,7 +233,7 @@ export default function Achievements() {
                   <stat.icon className="h-3.5 w-3.5 text-brand dark:text-primary" /> {stat.label}
                 </dt>
                 <dd className="mt-1 font-display text-2xl font-bold leading-tight text-foreground">{stat.value}</dd>
-                <dd className="text-2xs leading-4 text-muted-foreground">{stat.hint}</dd>
+                <dd className="text-2xs leading-snug text-muted-foreground">{stat.hint}</dd>
               </div>
             ))}
           </dl>
@@ -257,7 +257,7 @@ export default function Achievements() {
                   title={achievement.description}
                 >
                   <Medallion icon={achievement.icon} unlocked size="lg" />
-                  <span className="mt-2 text-xs font-semibold leading-4 text-foreground">{achievement.name}</span>
+                  <span className="mt-2 text-xs font-semibold leading-snug text-foreground">{achievement.name}</span>
                 </motion.li>
               ))}
             </ul>
@@ -317,7 +317,7 @@ export default function Achievements() {
                 ))}
               </ul>
             )}
-            <p className="mt-2 border-t border-border pt-2 text-2xs leading-4 text-muted-foreground">
+            <p className="mt-2 border-t border-border pt-2 text-2xs leading-snug text-muted-foreground">
               {quests ? `${quests.attemptsToday} attempts · ${quests.correctToday} correct · ${quests.studyMinutesToday} min studied today` : 'Quest progress is computed from your attempts.'}
             </p>
           </CardBody>
@@ -339,7 +339,7 @@ export default function Achievements() {
                     </Ring>
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-semibold text-foreground">{achievement.name}</p>
-                      <p className="line-clamp-2 text-2xs leading-4 text-muted-foreground">{achievement.description}</p>
+                      <p className="line-clamp-2 text-2xs leading-snug text-muted-foreground">{achievement.description}</p>
                     </div>
                     <span className="shrink-0 text-xs font-bold tabular-nums text-foreground">
                       {achievement.progress.current}/{achievement.progress.target}
@@ -377,7 +377,7 @@ export default function Achievements() {
                   >
                     {isCurrent ? <Crown className="h-5 w-5" /> : reached ? def.level : <Lock className="h-4 w-4" />}
                   </motion.span>
-                  <span className={cn('mt-2 px-1 text-xs font-semibold leading-4', reached ? 'text-foreground' : 'text-muted-foreground')}>{def.name}</span>
+                  <span className={cn('mt-2 px-1 text-xs font-semibold leading-snug', reached ? 'text-foreground' : 'text-muted-foreground')}>{def.name}</span>
                   <span className="text-2xs tabular-nums text-muted-foreground">{formatNumber(def.requiredXP)} XP</span>
                 </li>
               );
@@ -430,7 +430,7 @@ export default function Achievements() {
                         </p>
                         {achievement.unlocked ? <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success" /> : null}
                       </div>
-                      <p className="mt-0.5 line-clamp-2 text-2xs leading-4 text-muted-foreground">{achievement.description}</p>
+                      <p className="mt-0.5 line-clamp-2 text-2xs leading-snug text-muted-foreground">{achievement.description}</p>
                       {achievement.unlocked ? (
                         <p className="mt-1 text-2xs text-success">
                           Earned {achievement.earnedAt ? formatDateTime(achievement.earnedAt) : 'recently'}

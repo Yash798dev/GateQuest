@@ -604,7 +604,7 @@ export default function Admin() {
                       {question.diagramDescription ? <span className="text-2xs text-info">diagram description</span> : null}
                     </div>
                     {question.explanationExcerpt ? (
-                      <p className="mt-1 line-clamp-2 text-2xs leading-4 text-muted-foreground">{question.explanationExcerpt}</p>
+                      <p className="mt-1 line-clamp-2 text-2xs leading-snug text-muted-foreground">{question.explanationExcerpt}</p>
                     ) : null}
                   </li>
                 ))}
@@ -729,7 +729,7 @@ export default function Admin() {
                     <p className="mb-1 text-2xs font-bold uppercase tracking-wider text-destructive">Errors</p>
                     <ul className="max-h-64 space-y-1 overflow-y-auto">
                       {datasetResult.errors.map((issue, index) => (
-                        <li key={`e-${index}`} className="rounded-lg border border-destructive/25 bg-destructive/6 px-2 py-1.5 text-2xs leading-4">
+                        <li key={`e-${index}`} className="rounded-lg border border-destructive/25 bg-destructive/6 px-2 py-1.5 text-2xs leading-snug">
                           <span className="font-semibold text-destructive">#{issue.questionNumber ?? issue.index} · {issue.field}:</span>{' '}
                           <span className="text-muted-foreground">{issue.message}</span>
                         </li>
@@ -743,7 +743,7 @@ export default function Admin() {
                     <p className="mb-1 text-2xs font-bold uppercase tracking-wider text-warning">Warnings</p>
                     <ul className="max-h-64 space-y-1 overflow-y-auto">
                       {datasetResult.warnings.map((issue, index) => (
-                        <li key={`w-${index}`} className="rounded-lg border border-warning/25 bg-warning/6 px-2 py-1.5 text-2xs leading-4">
+                        <li key={`w-${index}`} className="rounded-lg border border-warning/25 bg-warning/6 px-2 py-1.5 text-2xs leading-snug">
                           <span className="font-semibold text-warning">#{issue.questionNumber ?? issue.index} · {issue.field}:</span>{' '}
                           <span className="text-muted-foreground">{issue.message}</span>
                         </li>
@@ -826,7 +826,7 @@ export default function Admin() {
                         <span className="font-medium text-foreground">{row.value}</span>
                       </div>
                     ))}
-                    <p className="pt-1 text-2xs leading-4 text-muted-foreground">{importStatus.datasetNote}</p>
+                    <p className="pt-1 text-2xs leading-snug text-muted-foreground">{importStatus.datasetNote}</p>
                   </>
                 ) : (
                   <p className="py-3 text-center text-muted-foreground">Import status unavailable.</p>

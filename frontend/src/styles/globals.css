@@ -27,14 +27,14 @@
     --font-mono: ui-monospace, 'Cascadia Code', SFMono-Regular, Menlo, Consolas, monospace;
 
     /* Fluid type scale. Each runs from its 360px size to its 768px (UI text) or 1280px (display) size. */
-    --text-2xs: clamp(0.6875rem, 0.6324rem + 0.2451vw, 0.75rem); /* 11 → 12: badges, micro labels */
-    --text-xs: clamp(0.75rem, 0.6949rem + 0.2451vw, 0.8125rem); /* 12 → 13: metadata, hints */
-    --text-sm: clamp(0.8125rem, 0.7574rem + 0.2451vw, 0.875rem); /* 13 → 14: navigation, supporting */
-    --text-base: clamp(0.9375rem, 0.8824rem + 0.2451vw, 1rem); /* 15 → 16: options, explanations */
-    --text-question: clamp(1rem, 0.9511rem + 0.2174vw, 1.125rem); /* 16 → 18 */
-    --text-card: clamp(1.0625rem, 0.9647rem + 0.4348vw, 1.3125rem); /* 17 → 21 */
-    --text-section: clamp(1.3125rem, 1.1413rem + 0.7609vw, 1.75rem); /* 21 → 28 */
-    --text-page: clamp(1.625rem, 1.3804rem + 1.087vw, 2.25rem); /* 26 → 36 */
+    --text-2xs: clamp(0.75rem, 0.6949rem + 0.2451vw, 0.8125rem); /* 12 → 13: badges, micro labels */
+    --text-xs: clamp(0.8125rem, 0.7574rem + 0.2451vw, 0.875rem); /* 13 → 14: metadata, hints */
+    --text-sm: clamp(0.875rem, 0.8199rem + 0.2451vw, 0.9375rem); /* 14 → 15: navigation, supporting */
+    --text-base: clamp(1rem, 0.9449rem + 0.2451vw, 1.0625rem); /* 16 → 17: options, explanations */
+    --text-question: clamp(1.0625rem, 0.9891rem + 0.3261vw, 1.25rem); /* 17 → 20 */
+    --text-card: clamp(1.125rem, 1.0272rem + 0.4348vw, 1.375rem); /* 18 → 22 */
+    --text-section: clamp(1.375rem, 1.2038rem + 0.7609vw, 1.8125rem); /* 22 → 29 */
+    --text-page: clamp(1.6875rem, 1.4429rem + 1.087vw, 2.3125rem); /* 27 → 37 */
     --text-hero: clamp(2.25rem, 1.5652rem + 3.0435vw, 4rem); /* 36 → 64 */
 
     /* Light theme — white / grey / black with a signal-yellow accent */
@@ -195,7 +195,7 @@
   }
 
   .input-base {
-    @apply w-full rounded-xl border border-input bg-background px-3.5 py-2.5 text-[1rem] text-foreground md:text-sm placeholder:text-muted-foreground/70 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply w-full rounded-xl border border-input bg-background px-3.5 py-2.5 text-base text-foreground placeholder:text-muted-foreground/70 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .chip {

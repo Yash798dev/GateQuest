@@ -374,7 +374,7 @@ export default function PracticePage() {
                 </span>
                 <span className="mt-3 text-2xs font-bold uppercase tracking-caps text-brand dark:text-primary">{item.tag}</span>
                 <span className="text-sm font-semibold text-foreground">{item.label}</span>
-                <span className="mt-0.5 text-2xs leading-4 text-muted-foreground">{item.description}</span>
+                <span className="mt-0.5 text-2xs leading-snug text-muted-foreground">{item.description}</span>
               </motion.button>
             );
           })}
@@ -416,7 +416,7 @@ export default function PracticePage() {
                               <Icon className="h-4 w-4" />
                             </span>
                             <span className="min-w-0 flex-1">
-                              <span className="block text-xs font-semibold leading-4 text-foreground">{subject.subjectName}</span>
+                              <span className="block text-xs font-semibold leading-snug text-foreground">{subject.subjectName}</span>
                               <span className="block text-2xs text-muted-foreground">{subject.questionCount} questions</span>
                             </span>
                             {active ? <Check className="h-4 w-4 shrink-0 text-brand dark:text-primary" /> : null}
@@ -756,7 +756,7 @@ export default function PracticePage() {
               >
                 Start practice
               </Button>
-              <p className="flex items-start gap-1.5 text-2xs leading-4 text-muted-foreground">
+              <p className="flex items-start gap-1.5 text-2xs leading-snug text-muted-foreground">
                 <Sparkles className="mt-0.5 h-3 w-3 shrink-0 text-brand dark:text-primary" />
                 Answer a question and similar flash cards appear under it.
               </p>

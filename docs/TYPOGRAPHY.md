@@ -15,14 +15,14 @@ Sizes are fluid `clamp()` values defined in `frontend/src/styles/globals.css` an
 | Class | 360px | Top size | Use |
 |---|---|---|---|
 | `text-hero` | 36 | 64 at 1280 | Landing hero |
-| `text-page` | 26 | 36 at 1280 | Page headings |
-| `text-section` | 21 | 28 at 1280 | Section headings |
-| `text-card` | 17 | 21 at 1280 | Card and dialog headings |
-| `text-question` | 16 | 18 at 1280 | Question statements |
-| `text-base` | 15 | 16 at 768 | Options, explanations |
-| `text-sm` | 13 | 14 at 768 | Navigation, descriptions, tables |
-| `text-xs` | 12 | 13 at 768 | Metadata, hints |
-| `text-2xs` | 11 | 12 at 768 | Badges and micro labels. The smallest size allowed |
+| `text-page` | 27 | 37 at 1280 | Page headings |
+| `text-section` | 22 | 29 at 1280 | Section headings |
+| `text-card` | 18 | 22 at 1280 | Card and dialog headings |
+| `text-question` | 17 | 20 at 1280 | Question statements |
+| `text-base` | 16 | 17 at 768 | Options, explanations |
+| `text-sm` | 14 | 15 at 768 | Navigation, descriptions, tables |
+| `text-xs` | 13 | 14 at 768 | Metadata, hints |
+| `text-2xs` | 12 | 13 at 768 | Badges and micro labels. The smallest size allowed |
 
 `text-lg`, `text-xl` and larger Tailwind defaults remain for numbers.
 
@@ -33,7 +33,7 @@ Sizes are fluid `clamp()` values defined in `frontend/src/styles/globals.css` an
 - Line height: questions 1.75, options 1.7, explanations 1.8.
 - Weights: 400 reading, 500 questions, 600 buttons and labels, 700 headings and statistics, 800 hero and major emphasis.
 - Long-form text goes in `.reading` (75ch measure; wide maths scrolls inside the block). `RichText` and `Markdown` already apply it.
-- Inputs are 16px on phones so iOS does not zoom on focus.
+- Inputs are at least 16px so iOS does not zoom on focus.
 
 ## What the audit found (before this system)
 

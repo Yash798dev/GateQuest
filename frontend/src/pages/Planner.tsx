@@ -328,7 +328,7 @@ export default function Planner() {
               { label: 'Planned', value: formatMinutes(weekStats.plannedMinutes) },
               { label: 'Weekly goal', value: formatMinutes(weeklyTargetMinutes) }
             ].map((item) => (
-              <div key={item.label} className="rounded-2xl bg-surface px-3 py-3">
+              <div key={item.label} className="rounded-2xl bg-surface px-2 py-3 min-[360px]:px-3">
                 <dt className="text-2xs font-semibold uppercase text-muted-foreground min-[360px]:tracking-wider">{item.label}</dt>
                 <dd className="mt-1 font-display text-lg font-bold text-foreground sm:text-2xl">{item.value}</dd>
               </div>

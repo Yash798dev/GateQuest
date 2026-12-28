@@ -20,7 +20,7 @@ export function applyTheme(theme: Theme) {
 export const useThemeStore = create<ThemeState>()(
   persist(
     (set, get) => ({
-      theme: 'dark',
+      theme: 'light',
       setTheme: (theme) => {
         applyTheme(theme);
         set({ theme });
@@ -34,7 +34,7 @@ export const useThemeStore = create<ThemeState>()(
     {
       name: 'gq-theme',
       onRehydrateStorage: () => (state) => {
-        applyTheme(state?.theme ?? 'dark');
+        applyTheme(state?.theme ?? 'light');
       }
     }
   )

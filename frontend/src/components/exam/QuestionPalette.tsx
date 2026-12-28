@@ -134,7 +134,7 @@ export function QuestionPalette({
         </div>
         <ul className="grid grid-cols-1 gap-x-4 gap-y-1.5 min-[420px]:grid-cols-2 lg:grid-cols-1">
           {LEGEND_ORDER.map((status) => (
-            <li key={status} className="flex items-center gap-2 text-xs leading-4 text-foreground">
+            <li key={status} className="flex items-center gap-2 text-xs leading-snug text-foreground">
               <StatusSwatch status={status} />
               <span className="min-w-0 flex-1 leading-snug">
                 {STATUS_LABEL[status]}

@@ -596,7 +596,7 @@ export default function Library() {
                     {note.question ? (
                       <div className="mt-2 rounded-lg border border-border bg-card px-2 py-1.5">
                         <p className="text-2xs font-semibold uppercase tracking-wider text-muted-foreground">Linked question</p>
-                        <p className="mt-0.5 line-clamp-2 text-2xs leading-4 text-foreground">{excerpt(note.question.questionText, 130)}</p>
+                        <p className="mt-0.5 line-clamp-2 text-2xs leading-snug text-foreground">{excerpt(note.question.questionText, 130)}</p>
                         <Link to={`/app/pyq?questionId=${note.questionId}`} className="mt-1 inline-flex items-center gap-1 text-2xs font-medium text-brand hover:underline dark:text-primary">
                           Open question <ArrowRight className="h-2.5 w-2.5" />
                         </Link>

@@ -99,7 +99,7 @@ function SourceCard({ source }: { source: TutorSource }) {
       </div>
 
       {source.verificationFlagged ? (
-        <div className="mt-2 flex items-start gap-1.5 rounded-lg border border-warning/30 bg-warning/8 px-2 py-1.5 text-2xs leading-4 text-warning">
+        <div className="mt-2 flex items-start gap-1.5 rounded-lg border border-warning/30 bg-warning/8 px-2 py-1.5 text-2xs leading-snug text-warning">
           <ShieldAlert className="mt-0.5 h-3 w-3 shrink-0" />
           <span>
             This source carries a verification flag: {source.verificationStatuses.join('; ') || 'requires review'}. The tutor
@@ -128,7 +128,7 @@ function SourceCard({ source }: { source: TutorSource }) {
           </summary>
           <ul className="space-y-1">
             {source.whyOthersAreWrong.map((note) => (
-              <li key={note.optionLabel} className="text-2xs leading-4 text-muted-foreground">
+              <li key={note.optionLabel} className="text-2xs leading-snug text-muted-foreground">
                 <span className="font-mono font-semibold text-foreground">{note.optionLabel}:</span>{' '}
                 <MathText text={note.explanationText} />
               </li>
@@ -372,7 +372,7 @@ export default function Tutor() {
                       <div className="space-y-2 text-left">
                         <div
                           className={cn(
-                            'flex items-start gap-1.5 rounded-lg border px-2.5 py-1.5 text-2xs leading-4',
+                            'flex items-start gap-1.5 rounded-lg border px-2.5 py-1.5 text-2xs leading-snug',
                             message.response.answerSource === 'generated_ai'
                               ? 'border-warning/30 bg-warning/8 text-warning'
                               : 'border-success/25 bg-success/8 text-success'
@@ -407,7 +407,7 @@ export default function Tutor() {
                           </p>
                         )}
 
-                        <p className="text-2xs leading-4 text-muted-foreground">{message.response.disclaimer}</p>
+                        <p className="text-2xs leading-snug text-muted-foreground">{message.response.disclaimer}</p>
                       </div>
                     ) : null}
                   </div>

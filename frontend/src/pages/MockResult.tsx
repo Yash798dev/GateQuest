@@ -153,15 +153,15 @@ export default function MockResult() {
                   {result.isOfficial ? 'Official previous-year paper' : 'Custom mock paper'} · {formatDuration(result.timeTakenSeconds)} taken
                 </p>
                 <div className="mt-3 grid grid-cols-3 gap-2">
-                  <div className="rounded-lg border border-success/25 bg-success/8 px-2.5 py-1.5">
+                  <div className="rounded-lg border border-success/25 bg-success/8 px-1.5 py-1.5 sm:px-2.5">
                     <p className="font-display text-base font-bold text-success">{result.correctCount}</p>
                     <p className="text-2xs text-muted-foreground">Correct</p>
                   </div>
-                  <div className="rounded-lg border border-destructive/25 bg-destructive/8 px-2.5 py-1.5">
+                  <div className="rounded-lg border border-destructive/25 bg-destructive/8 px-1.5 py-1.5 sm:px-2.5">
                     <p className="font-display text-base font-bold text-destructive">{result.incorrectCount}</p>
                     <p className="text-2xs text-muted-foreground">Incorrect</p>
                   </div>
-                  <div className="rounded-lg border border-border bg-surface/60 px-2.5 py-1.5">
+                  <div className="rounded-lg border border-border bg-surface/60 px-1.5 py-1.5 sm:px-2.5">
                     <p className="font-display text-base font-bold text-muted-foreground">{result.unattemptedCount}</p>
                     <p className="text-2xs text-muted-foreground">Unattempted</p>
                   </div>

@@ -317,14 +317,14 @@ export default function Analytics() {
                       </linearGradient>
                     </defs>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
-                    <XAxis dataKey="label" tick={{ fontSize: 12, fill: 'hsl(var(--muted-foreground))' }} tickLine={false} axisLine={false} interval={Math.max(0, Math.floor(chartData.length / 7))} />
-                    <YAxis tick={{ fontSize: 12, fill: 'hsl(var(--muted-foreground))' }} tickLine={false} axisLine={false} allowDecimals={false} width={30} />
+                    <XAxis dataKey="label" tick={{ fontSize: 13, fill: 'hsl(var(--muted-foreground))' }} tickLine={false} axisLine={false} interval={Math.max(0, Math.floor(chartData.length / 7))} />
+                    <YAxis tick={{ fontSize: 13, fill: 'hsl(var(--muted-foreground))' }} tickLine={false} axisLine={false} allowDecimals={false} width={30} />
                     <Tooltip
                       contentStyle={{
                         background: 'hsl(var(--card))',
                         border: '1px solid hsl(var(--border))',
                         borderRadius: 12,
-                        fontSize: 12,
+                        fontSize: 13,
                         color: 'hsl(var(--foreground))'
                       }}
                       labelStyle={{ color: 'hsl(var(--foreground))', fontWeight: 600 }}
@@ -409,15 +409,15 @@ export default function Analytics() {
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={subjectChart} layout="vertical" margin={{ top: 0, right: 16, left: 0, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" horizontal={false} />
-                    <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 12, fill: 'hsl(var(--muted-foreground))' }} tickLine={false} axisLine={false} unit="%" />
-                    <YAxis type="category" dataKey="name" width={130} tick={{ fontSize: 12, fill: 'hsl(var(--muted-foreground))' }} tickLine={false} axisLine={false} />
+                    <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 13, fill: 'hsl(var(--muted-foreground))' }} tickLine={false} axisLine={false} unit="%" />
+                    <YAxis type="category" dataKey="name" width={130} tick={{ fontSize: 13, fill: 'hsl(var(--muted-foreground))' }} tickLine={false} axisLine={false} />
                     <Tooltip
                       cursor={{ fill: 'hsl(var(--secondary) / 0.4)' }}
                       contentStyle={{
                         background: 'hsl(var(--card))',
                         border: '1px solid hsl(var(--border))',
                         borderRadius: 12,
-                        fontSize: 12
+                        fontSize: 13
                       }}
                       formatter={(value: number, _name: string, item: { payload?: { fullName?: string; attempts?: number } }) => [
                         `${value}% · ${item.payload?.attempts ?? 0} attempts`,
@@ -503,7 +503,7 @@ export default function Analytics() {
                     <p className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
                       <Sparkles className="h-3 w-3 text-brand dark:text-primary" /> {rec.title}
                     </p>
-                    <p className="mt-0.5 text-2xs leading-4 text-muted-foreground">{rec.detail}</p>
+                    <p className="mt-0.5 text-2xs leading-snug text-muted-foreground">{rec.detail}</p>
                   </div>
                 ))}
               </div>
