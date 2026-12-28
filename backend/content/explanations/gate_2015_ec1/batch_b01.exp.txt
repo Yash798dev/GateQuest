@@ -1,0 +1,689 @@
+# GATE 2015 EC-1 - b01
+
+=== 2015 | EC-1 | 1 | GA | 1
+status: verified
+derived: B
+@@ concept | Concept: correct spelling and usage
+A "memento" is an object given or kept as a reminder.
+@@ understanding | Understanding the question
+The blank needs a word meaning a souvenir or keepsake given in appreciation.
+@@ solution | Step-by-step solution
+An object presented to a guest so that the occasion is remembered is a **memento**. The word comes from the Latin for "remember". "Momento" is a common misspelling of it.
+@@ final | Final answer
+**Option B - memento.**
+@@ option A | incorrect
+"Momento" is a frequent misspelling and is not the correct standard English word.
+@@ option B | correct
+A memento is a keepsake presented as a reminder, which fits the sentence exactly.
+@@ option C | incorrect
+Momentum is a physics term meaning impetus and cannot be presented to a guest.
+@@ option D | incorrect
+A moment is a short span of time and cannot be handed over as a token.
+@@ takeaways | GATE takeaway
+Remember "memento" by linking it with "memory".
+
+=== 2015 | EC-1 | 1 | GA | 2
+status: verified
+derived: A
+@@ concept | Concept: animal sounds
+Each animal has a conventional verb for the sound it makes.
+@@ understanding | Understanding the question
+Pick the verb that names the characteristic sound made by frogs.
+@@ solution | Step-by-step solution
+The standard verb for the call of a frog is **croak**. Lions roar, snakes hiss, and "patter" describes light tapping sounds such as rain or small feet.
+@@ final | Final answer
+**Option A - croak.**
+@@ option A | correct
+"Croak" is the accepted verb for the deep, hoarse sound that frogs produce.
+@@ option B | incorrect
+Roaring is the loud call of large animals such as lions, not of frogs.
+@@ option C | incorrect
+Hissing is the sound typically associated with snakes and cats, not frogs.
+@@ option D | incorrect
+Patter means a quick light tapping and is not an animal call of a frog.
+@@ takeaways | GATE takeaway
+Collocations such as "frogs croak" are tested as fixed usage.
+
+=== 2015 | EC-1 | 1 | GA | 3
+status: verified
+derived: C
+@@ concept | Concept: synonym
+"Educe" means to draw out or bring out something latent.
+@@ understanding | Understanding the question
+Find the word closest in meaning to "educe".
+@@ solution | Step-by-step solution
+To **educe** is to draw out or elicit, for example to educe a principle from facts. The nearest synonym is **extract**.
+
+The word is different from "educate", despite the similar spelling.
+@@ final | Final answer
+**Option C - Extract.**
+@@ option A | incorrect
+To exert is to apply force or effort, which is different from drawing something out.
+@@ option B | incorrect
+"Educate" looks similar in spelling but means to teach, not to draw out.
+@@ option C | correct
+To extract is to draw out, which is the meaning carried by "educe".
+@@ option D | incorrect
+To extend is to make longer or wider, which has no link with drawing out.
+@@ takeaways | GATE takeaway
+Beware of look-alike words; rely on meaning rather than spelling.
+
+=== 2015 | EC-1 | 1 | GA | 4
+status: verified
+derived: C
+@@ concept | Concept: user-defined operators
+Apply each definition and then combine the results.
+@@ understanding | Understanding the question
+Evaluate the two bracketed operations and multiply them.
+@@ solution | Step-by-step solution
+$$66\,□\,6=\frac{60}{72},\qquad 66\,◊\,6=\frac{72}{60}.$$
+The arrow means multiplication, and the two fractions are reciprocals, so the product is $1$.
+@@ final | Final answer
+**Option C - 1.**
+@@ option A | incorrect
+A value of minus two cannot occur because both fractions are positive numbers.
+@@ option B | incorrect
+The product of two positive fractions is positive, so minus one is impossible.
+@@ option C | correct
+The two results are reciprocals of each other, so their product equals one.
+@@ option D | incorrect
+Two would result from adding the values wrongly instead of multiplying them.
+@@ takeaways | GATE takeaway
+Look for reciprocal pairs before doing any arithmetic.
+
+=== 2015 | EC-1 | 1 | GA | 5
+status: verified
+derived: A
+@@ concept | Concept: logarithm definition
+$\log_x a=b$ means $x^b=a$.
+@@ understanding | Understanding the question
+Convert the logarithmic equation into exponential form and solve for x.
+@@ solution | Step-by-step solution
+$$x^{-1/3}=\frac57\Rightarrow x^{1/3}=\frac75\Rightarrow x=\left(\frac75\right)^3=\frac{343}{125}.$$
+
+A positive base other than 1 is required, and $343/125$ satisfies this.
+@@ final | Final answer
+**Option A - 343/125.**
+@@ option A | correct
+Cubing the reciprocal 7/5 gives 343/125, which satisfies the given equation.
+@@ option B | incorrect
+This is the cube of 5/7 and forgets the negative sign of the exponent.
+@@ option C | incorrect
+A logarithm base can never be negative, so this value is not admissible.
+@@ option D | incorrect
+A negative base is not allowed for logarithms, whatever its magnitude is.
+@@ takeaways | GATE takeaway
+A negative exponent flips the fraction before raising to the power.
+
+=== 2015 | EC-1 | 1 | GA | 6
+status: verified
+derived: A
+@@ concept | Concept: subject-verb agreement and idiom
+"Together with" does not change the number of the subject; the idiom is "ranks as".
+@@ understanding | Understanding the question
+Choose the grammatical and idiomatic form of the underlined part.
+@@ solution | Step-by-step solution
+The subject is the singular noun **Tuberculosis**. The phrase "together with its effects" is parenthetical, so the verb stays singular. The correct idiom is "**ranks as**".
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It keeps the singular verb and supplies the word "as" required by the idiom.
+@@ option B | incorrect
+The plural verb "rank" does not agree with the singular subject tuberculosis.
+@@ option C | incorrect
+"Has the rank of" is wordy and unidiomatic compared with "ranks as".
+@@ option D | incorrect
+"Are" is plural and wrongly treats the parenthetical phrase as part of the subject.
+@@ takeaways | GATE takeaway
+Phrases such as "along with" and "together with" never make a subject plural.
+
+=== 2015 | EC-1 | 1 | GA | 7
+status: verified
+derived: B
+@@ concept | Concept: reading comprehension
+Choose only what the passage actually states.
+@@ understanding | Understanding the question
+Identify the statement that the paragraph directly supports.
+@@ solution | Step-by-step solution
+The passage says that human **security** depends on environmental security, while human **progress** "seems contradictory to environmental security". Option B restates the second idea.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The passage says progress conflicts with environmental security, so it is not positive.
+@@ option B | correct
+This restates the sentence that human progress seems contradictory to it.
+@@ option C | incorrect
+The passage says human security depends on environmental security, not opposes it.
+@@ option D | incorrect
+The dependence mentioned in the passage is of human security, not of progress.
+@@ takeaways | GATE takeaway
+Keep track of which noun each claim in a passage is about.
+
+=== 2015 | EC-1 | 1 | GA | 8
+status: verified
+derived: 3
+@@ concept | Concept: row pattern
+The middle number of each row equals half the sum of the other numbers in that row.
+@@ understanding | Understanding the question
+Find the rule linking the middle circle of each row to the rest of the row.
+@@ solution | Step-by-step solution
+| Row | Others | Sum/2 | Middle |
+|---|---|---|---|
+| 1 | 6, 4 | 5 | 5 |
+| 2 | 7, 4, 2, 1 | 7 | 7 |
+| 3 | 1, 9, 2, 1, 2, 1 | 8 | 8 |
+| 4 | 4, 1, 2, 3 | 5 | 5 |
+| 5 | 3, 3 | 3 | ? |
+
+The missing value is **3**.
+@@ final | Final answer
+**3**
+@@ takeaways | GATE takeaway
+In symmetric figures, compare the central element with the sum of the rest.
+
+=== 2015 | EC-1 | 1 | GA | 9
+status: verified
+derived: C
+@@ concept | Concept: counting faces
+Visible faces are the unit squares on the surface of the large cube.
+@@ understanding | Understanding the question
+Count all faces of the small cubes and those on the outer surface.
+@@ solution | Step-by-step solution
+There are $27$ small cubes with $27\times6=162$ faces. The surface shows $6\times9=54$ faces. Hidden faces number $162-54=108$, so the ratio is $54:108=1:2$.
+@@ final | Final answer
+**Option C - 1 : 2.**
+@@ option A | incorrect
+A ratio of one to four would need only 32 of the 162 faces to be visible.
+@@ option B | incorrect
+This is the ratio of visible faces to all faces, not to hidden faces.
+@@ option C | correct
+There are 54 visible and 108 hidden faces, which reduces to one to two.
+@@ option D | incorrect
+Two to three does not match the counts of 54 visible and 108 hidden faces.
+@@ takeaways | GATE takeaway
+Read whether the ratio is against the total or against the remainder.
+
+=== 2015 | EC-1 | 1 | GA | 10
+status: verified
+derived: B
+@@ concept | Concept: logical inference
+"Sometimes breaks" implies that at other times the wall does not break.
+@@ understanding | Understanding the question
+Decide which conclusion necessarily follows from the three statements.
+@@ solution | Step-by-step solution
+The wall breaks only **sometimes**, so on other occasions it holds. The valid reading intended is that there are lunches at which Humpty Dumpty does not fall. Nothing is said about dinner or about when the wall breaks.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+He falls only when the wall breaks, and the wall breaks only sometimes.
+@@ option B | correct
+Since the wall holds at other times, there are lunches when he does not fall.
+@@ option C | incorrect
+The sentences give no information at all about what happens during dinner.
+@@ option D | incorrect
+Whether the wall breaks is not stated to depend on Humpty Dumpty sitting on it.
+@@ takeaways | GATE takeaway
+Never infer facts about situations that the premises do not mention.
+
+=== 2015 | EC-1 | 1 | EC | 11
+status: verified
+derived: 2
+@@ concept | Concept: consistency of linear equations
+Dependent rows must have dependent right-hand sides.
+@@ understanding | Understanding the question
+Find k so that the third equation is consistent with the first one.
+@@ solution | Step-by-step solution
+The left side of the third equation is $-2$ times that of the first. For consistency the right side must be too:
+$$k=-2\times(-1)=2.$$
+The system then has rank 2 with 3 unknowns, so there are infinitely many solutions.
+@@ final | Final answer
+**2**
+@@ takeaways | GATE takeaway
+Look for proportional rows before doing row reduction.
+
+=== 2015 | EC-1 | 1 | EC | 12
+status: verified
+derived: B
+@@ concept | Concept: Lagrange mean value theorem
+$f'(c)=\dfrac{f(b)-f(a)}{b-a}$.
+@@ understanding | Understanding the question
+Equate the derivative to the slope of the chord over the interval.
+@@ solution | Step-by-step solution
+$f(1)=1$ and $f(-1)=-1$, so the chord slope is $1$. Then
+$$-2c+3c^2=1\Rightarrow(3c+1)(c-1)=0.$$
+The root inside the open interval is $c=-1/3$.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The derivative at minus one half is 1.75, which is not equal to the slope 1.
+@@ option B | correct
+The derivative at minus one third equals 2/3 + 1/3 = 1, as required.
+@@ option C | incorrect
+The derivative at plus one third is negative one third, not the chord slope.
+@@ option D | incorrect
+The derivative at one half is minus one quarter, which does not equal one.
+@@ takeaways | GATE takeaway
+Discard roots lying on the end points since the interval is open.
+
+=== 2015 | EC-1 | 1 | EC | 13
+status: verified
+derived: C
+@@ concept | Concept: independence
+Independent events with non-zero probabilities cannot be mutually exclusive.
+@@ understanding | Understanding the question
+Identify the statement that does not hold for independent events.
+@@ solution | Step-by-step solution
+$P(A\cup B)=P(A)+P(B)-P(A)P(B)$. Since both probabilities are non-zero, the subtracted term is non-zero, so statement C is false. The others are standard consequences of independence.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+This is the definition of independence, so the statement is true.
+@@ option B | incorrect
+Conditioning on an independent event leaves the probability unchanged, so it is true.
+@@ option C | correct
+It omits the term P(A)P(B) and would require mutually exclusive events.
+@@ option D | incorrect
+Complements of independent events are also independent, so this is true.
+@@ takeaways | GATE takeaway
+Independent and mutually exclusive are very different properties.
+
+=== 2015 | EC-1 | 1 | EC | 14
+status: verified
+derived: D
+@@ concept | Concept: analyticity and residues
+An analytic function satisfies the Cauchy-Riemann equations.
+@@ understanding | Understanding the question
+Test each statement and pick the false one.
+@@ solution | Step-by-step solution
+For $\bar z=x-iy$, $u=x$ and $v=-y$, so $u_x=1$ but $v_y=-1$. Cauchy-Riemann fails everywhere. The other three follow from the residue theorem and Cauchy's theorem.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+The residue is z/(z+1) at z=1, which is one half, so the statement is true.
+@@ option B | incorrect
+z squared is entire, so its closed contour integral vanishes; this is true.
+@@ option C | incorrect
+The only pole has residue one and lies inside the circle, so this is true.
+@@ option D | correct
+The conjugate violates the Cauchy-Riemann equations, so it is not analytic.
+@@ takeaways | GATE takeaway
+A function that depends on the conjugate of z is not analytic.
+
+=== 2015 | EC-1 | 1 | EC | 15
+status: verified
+derived: 16.5
+@@ concept | Concept: eigenvector condition
+$Av=\lambda v$.
+@@ understanding | Understanding the question
+Multiply the matrix by the vector and compare with a multiple of it.
+@@ solution | Step-by-step solution
+The first row gives $4+2+6=12=\lambda\cdot1$, so $\lambda=12$. The second row gives $p+4+3=2\lambda=24$, so $p=17$. The third row gives $14-8+30=36=3\lambda$, which confirms it.
+@@ final | Final answer
+**17**
+@@ takeaways | GATE takeaway
+Use the row without the unknown to find the eigenvalue first.
+
+=== 2015 | EC-1 | 1 | EC | 16
+status: verified
+derived: 24
+@@ concept | Concept: series resonance
+$|V_C|=Q\,V_s$ with $Q=\dfrac1R\sqrt{\dfrac LC}$.
+@@ understanding | Understanding the question
+Find the quality factor and the capacitor voltage at resonance.
+@@ solution | Step-by-step solution
+$$Q=\frac14\sqrt{\frac{10^{-4}}{10^{-6}}}=\frac{10}{4}=2.5,\qquad |V_C|=2.5\times10=25\ \text V.$$
+
+The voltage across the capacitor is 2.5 times the source amplitude.
+@@ final | Final answer
+**25 V**
+@@ takeaways | GATE takeaway
+At series resonance the reactive voltages are Q times the source voltage.
+
+=== 2015 | EC-1 | 1 | EC | 17
+status: verified
+derived: 99.5
+@@ concept | Concept: symmetry
+Points at the same potential carry no current between them.
+@@ understanding | Understanding the question
+Use the top-bottom symmetry to simplify the network.
+@@ solution | Step-by-step solution
+By symmetry every middle node sits at half the applied voltage, so the horizontal resistors carry no current. The middle nodes give four parallel paths from a to b:
+- two end nodes: $2R$ each
+- two crossing nodes: $(R\|R)+(R\|R)=R$ each
+
+$$\frac1{R_{ab}}=\frac{2}{2R}+\frac2R=\frac3R\Rightarrow R_{ab}=100\ \Omega$$
+@@ final | Final answer
+**100 Ω**
+@@ takeaways | GATE takeaway
+Remove resistors joining equipotential nodes before reducing.
+
+=== 2015 | EC-1 | 1 | EC | 18
+status: verified
+derived: A
+@@ concept | Concept: KCL with a dependent source
+The currents leaving a node add up to the source current.
+@@ understanding | Understanding the question
+Write one node equation for V1 and then add the series drop.
+@@ solution | Step-by-step solution
+With $I=V_1/4$:
+$$5=\frac{V_1}{4}+\frac{V_1}{4}+2I=V_1\Rightarrow V_1=5\ \text V.$$
+$$V_2=V_1+5\times4=25\ \text V.$$
+
+$V_2$ exceeds $V_1$ by the 20 V drop across the series resistor.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The node equation gives V1 = 5 V and the series drop raises V2 to 25 V.
+@@ option B | incorrect
+With V1 of 10 V the node would draw 10 A, more than the source supplies.
+@@ option C | incorrect
+With V1 of 15 V the branch currents would total 15 A, violating KCL.
+@@ option D | incorrect
+With V1 zero no current would flow in any branch to absorb the 5 A source.
+@@ takeaways | GATE takeaway
+The dependent source current is fixed by the same node voltage.
+
+=== 2015 | EC-1 | 1 | EC | 19
+status: verified
+derived: A
+@@ concept | Concept: tunnel diode
+Degenerate doping on both sides allows band-to-band tunnelling.
+@@ understanding | Understanding the question
+Identify the doping condition that produces negative resistance.
+@@ solution | Step-by-step solution
+Negative differential resistance appears in a **tunnel diode**. Both sides must be degenerately doped so that the depletion layer is very thin and filled states face empty states across it under small forward bias.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Heavy doping on both sides makes a tunnel diode with a negative resistance region.
+@@ option B | incorrect
+Heavy doping on only the N side gives an ordinary one-sided junction.
+@@ option C | incorrect
+A p+ n junction behaves as a normal diode without any tunnelling region.
+@@ option D | incorrect
+An intrinsic layer makes a PIN diode, which widens the barrier and blocks tunnelling.
+@@ takeaways | GATE takeaway
+Tunnel diode = heavily doped on both sides.
+
+=== 2015 | EC-1 | 1 | EC | 20
+status: verified
+derived: 0.50
+@@ concept | Concept: resistivity of an extrinsic semiconductor
+$\rho=\dfrac{1}{qN_D\mu_n}$.
+@@ understanding | Understanding the question
+Use the majority carrier concentration and mobility to find resistivity.
+@@ solution | Step-by-step solution
+The sample is n-type, so hole conduction is negligible.
+$$\rho=\frac{1}{1.6\times10^{-19}\times10^{16}\times1200}=\frac1{1.92}=0.52\ \Omega\text{-cm}$$
+@@ final | Final answer
+**0.52 Ω-cm**
+@@ takeaways | GATE takeaway
+Only the majority carriers matter in a doped sample.
+
+=== 2015 | EC-1 | 1 | EC | 21
+status: verified
+derived: C
+@@ concept | Concept: ideal diode conduction
+Find which half cycle forward-biases the series diodes.
+@@ understanding | Understanding the question
+Trace the current through the crossed wires for each half cycle.
+@@ solution | Step-by-step solution
+**Positive half cycle:** both diodes are forward biased. The top input terminal is carried across to the **bottom** output terminal and the bottom input to the top, so $v_{out}=-v_{in}$.
+
+**Negative half cycle:** both diodes are reverse biased and $v_{out}=0$.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+An unchanged sine would need conduction in both halves without any inversion.
+@@ option B | incorrect
+A full inverted sine would need the diodes to conduct in the negative half too.
+@@ option C | correct
+The diodes conduct only in the first half and the crossing inverts the voltage.
+@@ option D | incorrect
+The diodes are reverse biased in the second half, so no output appears then.
+@@ takeaways | GATE takeaway
+Follow crossed connections carefully; they reverse the output polarity.
+
+=== 2015 | EC-1 | 1 | EC | 22
+status: verified
+derived: 5
+@@ concept | Concept: zener regulator
+The zener conducts only if the open-circuit voltage exceeds its breakdown value.
+@@ understanding | Understanding the question
+Check whether the zener breaks down and then find the output.
+@@ solution | Step-by-step solution
+Without the zener, $V_o=10\times\dfrac{1}{1+1}=5$ V. This is below $6$ V, so the zener stays **off** and $V_o=5$ V.
+
+The output is just the voltage divider value.
+@@ final | Final answer
+**5 V**
+@@ takeaways | GATE takeaway
+Always test the zener state before assuming it regulates.
+
+=== 2015 | EC-1 | 1 | EC | 23
+status: verified
+derived: C
+@@ concept | Concept: energy in capacitor charging
+The source delivers $CV^2$; half is stored and half is lost in the resistor.
+@@ understanding | Understanding the question
+Find the total energy supplied by the source during charging.
+@@ solution | Step-by-step solution
+The source delivers a total charge $Q=CV$ at constant voltage $V$:
+$$W=QV=CV^2=0.1\times10^{-6}\times9=0.9\ \mu\text J.$$
+@@ final | Final answer
+**Option C - 0.9 µJ.**
+@@ option A | incorrect
+This equals C times V, which is the charge in microcoulombs, not the energy.
+@@ option B | incorrect
+This is the energy stored in the capacitor, only half of what the source gives.
+@@ option C | correct
+The source supplies C V squared, which includes the resistive loss as well.
+@@ option D | incorrect
+Three microjoules does not follow from a 0.1 µF capacitor charged to 3 V.
+@@ takeaways | GATE takeaway
+The resistance value does not affect the energy lost while charging.
+
+=== 2015 | EC-1 | 1 | EC | 24
+status: verified
+derived: B
+@@ concept | Concept: 8085 register set
+The accumulator holds ALU results and the flag register holds status bits.
+@@ understanding | Understanding the question
+Recall where the sum and the carry are kept after an ADD instruction.
+@@ solution | Step-by-step solution
+An ADD leaves the 8-bit result in the **accumulator A**, and the carry out of bit 7 is recorded in the carry flag of the **flag register F**.
+@@ final | Final answer
+**Option B - A and F.**
+@@ option A | incorrect
+B is a general purpose register and does not receive the result of an addition.
+@@ option B | correct
+The sum goes to the accumulator and the carry bit to the flag register.
+@@ option C | incorrect
+H holds the high address byte of the HL pair, not the ALU result.
+@@ option D | incorrect
+C is a general purpose register; the carry is held in a flag, not in C.
+@@ takeaways | GATE takeaway
+The carry flag CY is a bit of F, not the register C.
+
+=== 2015 | EC-1 | 1 | EC | 25
+status: verified
+derived: 7
+@@ concept | Concept: square memory array
+Rows $=\sqrt{\text{bits}}$ and address lines $=\log_2(\text{rows})$.
+@@ understanding | Understanding the question
+Find the number of rows and the address bits needed to select one.
+@@ solution | Step-by-step solution
+$$\text{Rows}=\sqrt{16384}=128=2^7,$$
+so the row decoder needs **7** address lines.
+
+The column decoder likewise needs 7 lines, 14 in total for the array.
+@@ final | Final answer
+**7**
+@@ takeaways | GATE takeaway
+A square array splits the address equally between row and column.
+
+=== 2015 | EC-1 | 1 | EC | 26
+status: verified
+derived: 0.93
+@@ concept | Concept: DAC resolution
+Output equals the digital code times the step size.
+@@ understanding | Understanding the question
+Multiply the decimal value of the code by the step size.
+@@ solution | Step-by-step solution
+The step (1 LSB) is $0.0625$ V, and $1111_2=15$:
+$$V=15\times0.0625=0.9375\ \text V.$$
+
+Equivalently it is the full scale of 1 V minus one step.
+@@ final | Final answer
+**0.9375 V**
+@@ takeaways | GATE takeaway
+Full scale output is (2^n - 1) times the step size.
+
+=== 2015 | EC-1 | 1 | EC | 27
+status: verified
+derived: D
+@@ concept | Concept: sifting property
+$f(t)*\delta(t+t_0)=f(t+t_0)$ and the impulse is even.
+@@ understanding | Understanding the question
+Simplify the impulse and then shift the reversed signal.
+@@ solution | Step-by-step solution
+Since $\delta$ is even, $\delta(-t-t_0)=\delta(t+t_0)$. With $f(t)=x(-t)$:
+$$f(t+t_0)=x(-(t+t_0))=x(-t-t_0).$$
+
+The result is the reversed signal shifted to the left by $t_0$.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+It loses the time reversal that is already present in the first signal.
+@@ option B | incorrect
+It drops the reversal and also uses the wrong direction of the shift.
+@@ option C | incorrect
+Replacing t by t + t0 inside x(-t) gives a minus sign before t0, not plus.
+@@ option D | correct
+Shifting the reversed signal left by t0 gives x of minus t minus t0.
+@@ takeaways | GATE takeaway
+Shift the whole argument t, not the expression inside x.
+
+=== 2015 | EC-1 | 1 | EC | 28
+status: verified
+derived: 2
+@@ concept | Concept: power under time scaling
+Shifting and scaling time does not change average power.
+@@ understanding | Understanding the question
+Find the power of x(t) over one period.
+
+Scaling does not alter power.
+@@ solution | Step-by-step solution
+The period is 3. Over $(-1,1)$ the signal is $-3t$ and over $(1,2)$ it is zero.
+$$P=\frac13\int_{-1}^1 9t^2\,dt=\frac{6}{3}=2.$$
+$g(t)$ has the same average power.
+@@ final | Final answer
+**2**
+@@ takeaways | GATE takeaway
+Average power is unaffected by time shift and time scaling.
+
+=== 2015 | EC-1 | 1 | EC | 29
+status: verified
+derived: B
+@@ concept | Concept: effects of negative feedback
+Gain is traded for bandwidth, robustness and disturbance rejection.
+@@ understanding | Understanding the question
+Identify the effect that negative feedback does not produce.
+@@ solution | Step-by-step solution
+Negative feedback lowers gain and sensitivity and rejects disturbances, while it generally **increases** bandwidth (gain-bandwidth trade-off). So it does not reduce bandwidth.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+Feedback does reduce the gain, by the factor one plus the loop gain.
+@@ option B | correct
+Feedback widens the bandwidth, so reducing it is not one of its effects.
+@@ option C | incorrect
+Disturbances are attenuated by the loop gain, so rejection does improve.
+@@ option D | incorrect
+Sensitivity is divided by one plus the loop gain, so it is reduced.
+@@ takeaways | GATE takeaway
+Negative feedback: less gain, more bandwidth, less sensitivity.
+
+=== 2015 | EC-1 | 1 | EC | 30
+status: verified
+derived: 12
+@@ concept | Concept: marginal stability
+A zero in the $s^1$ row of the Routh array gives the crossing gain.
+@@ understanding | Understanding the question
+Apply the Routh criterion to the characteristic equation.
+@@ solution | Step-by-step solution
+The characteristic equation is $s^3+4s^2+3s+K=0$. The $s^1$ entry is $\dfrac{12-K}{4}$, which vanishes at
+$$K=12,$$
+where the poles are $\pm j\sqrt3$.
+@@ final | Final answer
+**12**
+@@ takeaways | GATE takeaway
+For a cubic, marginal stability occurs when the inner product equals the outer product.
+
+=== 2015 | EC-1 | 1 | EC | 31
+status: verified
+derived: A
+@@ concept | Concept: polar plot of a lead network
+The sign of the phase decides the quadrant.
+@@ understanding | Understanding the question
+Find the range of magnitude and phase as frequency varies.
+@@ solution | Step-by-step solution
+The phase is $\tan^{-1}\omega-\tan^{-1}(\omega/10)$, which is **positive** and below $90^\circ$. The magnitude goes from 1 to 10. The plot is a semicircle in the first quadrant.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The phase stays between 0 and 90 degrees, so the whole plot lies there.
+@@ option B | incorrect
+A second quadrant plot needs a phase above 90 degrees, which never occurs.
+@@ option C | incorrect
+A third quadrant plot needs a phase below minus 90 degrees, not possible here.
+@@ option D | incorrect
+A fourth quadrant plot would mean a lagging phase, but the zero leads the pole.
+@@ takeaways | GATE takeaway
+A zero closer to the origin than the pole gives phase lead.
+
+=== 2015 | EC-1 | 1 | EC | 32
+status: verified
+derived: A
+@@ concept | Concept: slope overload condition
+$A\,2\pi f_m\le\Delta f_s$.
+@@ understanding | Understanding the question
+Equate the maximum signal slope with the maximum staircase slope.
+@@ solution | Step-by-step solution
+$$A_{max}=\frac{\Delta f_s}{2\pi f_m}=\frac{0.1\times20000}{2\pi\times2000}=\frac{1}{2\pi}\ \text V.$$
+
+A larger amplitude would make the signal rise faster than the staircase can follow.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The staircase can rise 2000 V per second, which limits A to one over two pi.
+@@ option B | incorrect
+This amplitude needs twice the slope that the modulator is able to provide.
+@@ option C | incorrect
+This needs four times the available slope and would cause slope overload.
+@@ option D | incorrect
+An amplitude of pi volts is far beyond what a 0.1 V step can follow.
+@@ takeaways | GATE takeaway
+Slope overload depends on both the amplitude and the frequency.
+
+=== 2015 | EC-1 | 1 | EC | 33
+status: verified
+derived: C
+@@ concept | Concept: single sideband modulation
+The quadrature combination with the Hilbert transform keeps one sideband.
+@@ understanding | Understanding the question
+Determine the nature of the spectrum of s(t).
+@@ solution | Step-by-step solution
+This is the expression of an **SSB** signal (the lower sideband). Its spectrum occupies a narrow band just below $f_c$, away from DC, so it is a **band-pass** signal.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+A high-pass signal extends to arbitrarily high frequencies, but this one does not.
+@@ option B | incorrect
+The spectrum is centred near the carrier and is zero around DC.
+@@ option C | correct
+Its energy lies in a narrow band next to the carrier frequency.
+@@ option D | incorrect
+It is single sideband, so it does not carry both sidebands of DSB-SC.
+@@ takeaways | GATE takeaway
+Plus sign gives the lower sideband and minus sign the upper sideband.

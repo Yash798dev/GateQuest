@@ -1,0 +1,555 @@
+# GATE 2018 EC - b02
+
+=== 2018 | EC | 1 | EC | 36
+status: verified
+derived: B
+@@ concept | Concept: worst-case Zener design
+R is fixed by the minimum input; the power rating is fixed by the maximum input.
+@@ understanding | Understanding the question
+Size the series resistor and the diode rating for the whole input range.
+@@ solution | Step-by-step solution
+The input lies between $5.7$ V and $6.3$ V. The load current is $5/1\text{k}=5$ mA.
+
+**Series resistor:** at minimum input the Zener must still receive 2 mA, so
+$$R=\frac{5.7-5}{5+2\text{ mA}}=\frac{0.7}{7\text{ mA}}=100\ \Omega.$$
+
+**Diode rating:** at maximum input, $I_R=(6.3-5)/100=13$ mA, so $I_Z=13-5=8$ mA and $P_Z=5\times8=40$ mW.
+@@ final | Final answer
+**Option B - 100 ohms and 40 mW.**
+@@ option A | incorrect
+With 186 ohms the minimum input cannot supply even the load current, so regulation fails.
+@@ option B | correct
+It satisfies the minimum Zener current at 5.7 V and covers the 8 mA worst case at 6.3 V.
+@@ option C | incorrect
+A 10 mW rating corresponds to 2 mA, the minimum current rather than the maximum.
+@@ option D | incorrect
+The resistance is too large to keep the diode in breakdown at the lowest input.
+@@ takeaways | GATE takeaway
+Design R at minimum input and rate the Zener at maximum input.
+
+=== 2018 | EC | 1 | EC | 37
+status: verified
+derived: D
+@@ concept | Concept: square-law modulator
+The cross term of the square gives the sidebands around the carrier.
+@@ understanding | Understanding the question
+Identify the components near the carrier frequency and set the modulation index.
+@@ solution | Step-by-step solution
+The terms of $v_o$ near $f_c$ are $a\,A_c\cos\omega_ct$ and the cross term $2bA_c\cos\omega_ct\cos\omega_mt$. So the filter output is
+$$aA_c\left(1+\frac{2b}{a}\cos\omega_mt\right)\cos\omega_ct,$$
+an AM wave with modulation index $\mu=2b/a$. Sideband power to carrier power is $\mu^2/2$. Setting $\mu^2/2=1/2$ gives $\mu=1$, so $a/b=2$.
+@@ final | Final answer
+**Option D - 2.**
+@@ option A | incorrect
+$a/b=0.25$ gives $\mu=8$, a heavily overmodulated wave with far too much sideband power.
+@@ option B | incorrect
+$a/b=0.5$ gives $\mu=4$ and sideband power eight times the carrier power.
+@@ option C | incorrect
+$a/b=1$ gives $\mu=2$ and sideband power twice the carrier power.
+@@ option D | correct
+It gives $\mu=1$, so the sidebands carry exactly half the carrier power.
+@@ takeaways | GATE takeaway
+In AM, $P_{sb}/P_c=\mu^2/2$. Square-law devices give DSB plus carrier.
+
+=== 2018 | EC | 1 | EC | 38
+status: verified
+derived: B
+@@ concept | Concept: white noise through a filter
+The output power is the PSD level times the energy of the impulse response.
+@@ understanding | Understanding the question
+Compute the noise power at the output using Parseval's theorem.
+@@ solution | Step-by-step solution
+For white noise of two-sided PSD $S_0$,
+$$P_Y=S_0\int|H(f)|^2df=S_0\int_{-\infty}^{\infty}h^2(t)\,dt.$$
+Here $h^2(t)=0.25e^{-t^2}$ and $\int e^{-t^2}dt=\sqrt\pi$. So $P_Y=0.5\times0.25\times\sqrt\pi=0.2216$ W.
+@@ final | Final answer
+**Option B - 0.22 W.**
+@@ option A | incorrect
+0.11 is half the correct value, as if the impulse response existed only for positive time.
+@@ option B | correct
+It equals $0.125\sqrt\pi$, the PSD times the energy of the response.
+@@ option C | incorrect
+0.33 does not correspond to the Gaussian integral of the squared response.
+@@ option D | incorrect
+0.44 doubles the result, as if the PSD were one-sided 1 W/Hz over both halves.
+@@ takeaways | GATE takeaway
+$\int_{-\infty}^{\infty}e^{-t^2}dt=\sqrt\pi$.
+
+=== 2018 | EC | 1 | EC | 39
+status: verified
+derived: A
+@@ concept | Concept: transfer function from state space
+G(s) = C (sI - A)^-1 B.
+@@ understanding | Understanding the question
+Invert sI - A and multiply by the input and output matrices.
+@@ solution | Step-by-step solution
+$$sI-A=\begin{bmatrix}s+4&1.5\\-4&s\end{bmatrix},\qquad\det=s^2+4s+6.$$
+The adjugate is $\begin{bmatrix}s&-1.5\\4&s+4\end{bmatrix}$, so $\text{adj}\cdot B=\begin{bmatrix}2s\\8\end{bmatrix}$. Multiplying by $C$: $1.5(2s)+0.625(8)=3s+5$. Hence $G(s)=\dfrac{3s+5}{s^2+4s+6}$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Numerator and denominator follow directly from the adjugate and determinant.
+@@ option B | incorrect
+A negative constant arises only from using the wrong off-diagonal entry of the adjugate.
+@@ option C | incorrect
+The leading coefficient is $1.5\times2=3$ and the constant is 5, not 4 and 1.5.
+@@ option D | incorrect
+The coefficient of $s$ is 3; 6 would double the input gain.
+@@ takeaways | GATE takeaway
+Only the first column of the adjugate matters when $B$ has one nonzero entry at the top.
+
+=== 2018 | EC | 1 | EC | 40
+status: verified
+derived: B
+@@ concept | Concept: built-in potential and band gap
+A wider band gap means a smaller intrinsic concentration and a larger built-in voltage.
+@@ understanding | Understanding the question
+Order the built-in voltages of three materials by their band gaps.
+@@ solution | Step-by-step solution
+Photon energy increases from red to green to blue, so $E_{g,R}<E_{g,G}<E_{g,B}$. The built-in voltage is $V_{bi}=V_T\ln\dfrac{N_AN_D}{n_i^2}$, and $n_i^2\propto e^{-E_g/kT}$ becomes smaller as $E_g$ grows. With equal doping, $V_R<V_G<V_B$.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+This order would need the red material to have the widest band gap.
+@@ option B | correct
+Built-in voltage rises with band gap, which rises from red to blue.
+@@ option C | incorrect
+Equal values would need equal intrinsic concentrations, which different band gaps rule out.
+@@ option D | incorrect
+There is no reason for green to be lower than both; its gap lies between the others.
+@@ takeaways | GATE takeaway
+$E_g(\text{eV})\approx1.24/\lambda(\mu\text{m})$.
+
+=== 2018 | EC | 1 | EC | 41
+status: verified
+derived: C
+@@ concept | Concept: multiplexer expansion
+The output is the sum of each data input times its select-line minterm.
+@@ understanding | Understanding the question
+Find the first multiplexer output and feed it through the second.
+@@ solution | Step-by-step solution
+The first multiplexer has $I_0=0$, $I_1=I_2=V_{CC}$, $I_3=0$ with select lines $U,V$:
+$$M=\overline UV+U\overline V.$$
+The second has $I_0=I_1=M$ and $I_2=I_3=0$ with select lines $W,X$:
+$$F=M(\overline W\,\overline X+\overline WX)=M\overline W.$$
+So $F=(U\overline V+\overline UV)\overline W$.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+It uses XNOR of U and V, but the first multiplexer is high for unequal U and V.
+@@ option B | incorrect
+It has the wrong U-V term and is not minimised, since X cancels.
+@@ option C | correct
+It is the XOR of U and V gated by the complement of W.
+@@ option D | incorrect
+Although logically correct, it is not minimised: the X terms combine to give only $\overline W$.
+@@ takeaways | GATE takeaway
+When two adjacent data inputs are equal, that select variable drops out.
+
+=== 2018 | EC | 1 | EC | 42
+status: verified
+derived: A
+@@ concept | Concept: diode ROM
+A diode at a crosspoint pulls the bit line high when its word line is selected.
+@@ understanding | Understanding the question
+Read the positions of the diodes to obtain the stored bits.
+@@ solution | Step-by-step solution
+Each bit line is weakly pulled to ground by an nMOS. When a word line is driven high, a diode connected from that word line to a bit line pulls the bit line high (logic 1); a bit line without a diode stays low (logic 0).
+
+The diodes are at (W0, B0) and (W1, B1) only. So $D_{00}=1$, $D_{01}=0$, $D_{10}=0$, $D_{11}=1$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Ones appear exactly where the two diodes are placed, on the main diagonal.
+@@ option B | incorrect
+It places the diodes on the other diagonal, which is not what the circuit shows.
+@@ option C | incorrect
+Both ones in column B0 would need a diode from W1 to B0, which is absent.
+@@ option D | incorrect
+Both ones in row W0 would need a diode from W0 to B1, which is absent.
+@@ takeaways | GATE takeaway
+In a diode ROM a diode stores a 1.
+
+=== 2018 | EC | 1 | EC | 43
+status: verified
+derived: B
+@@ concept | Concept: skin depth
+The amplitude falls as exp(-d/delta).
+@@ understanding | Understanding the question
+Find the distance at which the field drops by a factor of ten.
+@@ solution | Step-by-step solution
+A 20 dB reduction in amplitude is a factor of 10. With skin depth $\delta=0.1$ m, the amplitude is $e^{-d/\delta}$:
+$$e^{-d/0.1}=\frac1{10}\quad\Rightarrow\quad d=0.1\ln10=0.23\text{ m}.$$
+@@ final | Final answer
+**Option B - 0.23 m.**
+@@ option A | incorrect
+At 0.12 m the amplitude has fallen by only about 10 dB.
+@@ option B | correct
+It equals $0.1\ln10$, a tenfold reduction of amplitude.
+@@ option C | incorrect
+0.46 m corresponds to 40 dB, a hundredfold reduction of amplitude.
+@@ option D | incorrect
+2.3 m forgets to multiply $\ln10$ by the skin depth of 0.1 m.
+@@ takeaways | GATE takeaway
+One skin depth is 8.686 dB of attenuation.
+
+=== 2018 | EC | 1 | EC | 44
+status: verified
+derived: A
+@@ concept | Concept: substitution v = y/x
+The substitution turns the equation into a separable one.
+@@ understanding | Understanding the question
+Solve the differential equation and apply the point condition.
+@@ solution | Step-by-step solution
+Put $y=vx$, so $y'=v+xv'$. The right side is $\dfrac{x^2(1+v^2)}{2vx}+v=\dfrac{x(1+v^2)}{2v}+v$. Cancelling $v$ on both sides,
+$$x\frac{dv}{dx}=\frac{x(1+v^2)}{2v}\quad\Rightarrow\quad\frac{2v\,dv}{1+v^2}=dx.$$
+Integrating, $\ln(1+v^2)=x+c$. At $x=1$, $v=0$, so $c=-1$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It satisfies both the differential equation and the point (1, 0).
+@@ option B | incorrect
+The factor one half is wrong because $2v\,dv/(1+v^2)$ integrates to the full logarithm.
+@@ option C | incorrect
+The integral involves $v^2$, not $v$. Here y appears only through y squared over x squared.
+@@ option D | incorrect
+Both the argument and the factor differ from the integrated expression.
+@@ takeaways | GATE takeaway
+$\int\frac{2v}{1+v^2}dv=\ln(1+v^2)$.
+
+=== 2018 | EC | 1 | EC | 45
+status: verified
+derived: C
+@@ concept | Concept: sinusoidal steady state
+Use the phasor voltage divider.
+@@ understanding | Understanding the question
+Find the capacitor phasor voltage at 5 rad/s.
+@@ solution | Step-by-step solution
+The capacitive reactance is $\dfrac1{\omega C}=\dfrac1{5\times10^{-6}}=200$ k$\Omega$. The two resistors total 200 k$\Omega$. So
+$$V_C=5\cdot\frac{-j200}{200-j200}=\frac{5}{\sqrt2}\angle-45^\circ.$$
+Since $5/\sqrt2=2.5\sqrt2$, $v_C(t)=2.5\sqrt2\sin(5t-0.25\pi)$.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+The amplitude is half the correct value, as if the divider ratio were one quarter.
+@@ option B | incorrect
+Both the amplitude and the phase are halved relative to the divider result.
+@@ option C | correct
+Equal resistance and reactance give amplitude $5/\sqrt2$ and a 45 degree lag.
+@@ option D | incorrect
+The amplitude is right but the lag is 45 degrees, not 22.5 degrees.
+@@ takeaways | GATE takeaway
+When $R=X_C$ the output is $1/\sqrt2$ of the input, lagging by $45^\circ$.
+
+=== 2018 | EC | 1 | EC | 46
+status: verified
+derived: 0.284
+@@ concept | Concept: first order RL transient
+The current rises exponentially with time constant L/R.
+@@ understanding | Understanding the question
+Find the current of a series RL circuit half a second after switching.
+@@ solution | Step-by-step solution
+The total resistance is $1+1=2\ \Omega$, so the final current is $1/2=0.5$ A and $\tau=L/R=0.5$ s. Hence
+$$i(t)=0.5\left(1-e^{-2t}\right),\qquad i(0.5)=0.5(1-e^{-1})=0.316\text{ A}.$$
+@@ final | Final answer
+**Answer: 0.316 A.**
+@@ takeaways | GATE takeaway
+At $t=\tau$ the response has reached 63.2 percent of its final value.
+
+=== 2018 | EC | 1 | EC | 47
+status: verified
+derived: 6.2
+@@ concept | Concept: small-signal diode model
+A forward-biased diode is its dynamic resistance in parallel with its capacitance.
+@@ understanding | Understanding the question
+Replace the diode by its small-signal model and find the current amplitude.
+@@ solution | Step-by-step solution
+The dynamic resistance is $r_d=\eta V_T/I_{DQ}=26\text{ mV}/26\ \mu\text{A}=1000\ \Omega$. The capacitive reactance is $1/(\omega C)=1/(2\times10^6\times0.5\times10^{-9})=1000\ \Omega$. So the diode impedance is
+$$Z_d=1000\parallel(-j1000)=500-j500\ \Omega.$$
+Adding the 100 $\Omega$ resistor, $Z=600-j500$, with $|Z|=781\ \Omega$. The current amplitude is $5\text{ mV}/781=6.40\ \mu$A. This is the total current through the diode, including its capacitive part.
+@@ final | Final answer
+**Answer: 6.4 uA.**
+@@ takeaways | GATE takeaway
+In small-signal analysis dc sources are shorted and the diode becomes $r_d\parallel C$.
+
+=== 2018 | EC | 1 | EC | 48
+status: verified
+derived: 0.4
+@@ concept | Concept: op-amp saturation
+A virtual short holds only while the output stays within the supply rails.
+@@ understanding | Understanding the question
+Check whether the amplifier saturates and then find the inverting node voltage.
+@@ solution | Step-by-step solution
+The linear gain would be $-31/1=-31$, giving $-31$ V, which is beyond the $-15$ V supply. So the output saturates at $-15$ V and the virtual ground is lost. Node A is then set by the resistive divider between the 1 V source and the $-15$ V output:
+$$V_A=\frac{1\times31+(-15)\times1}{1+31}=\frac{16}{32}=0.5\text{ V}.$$
+@@ final | Final answer
+**Answer: 0.5 V.**
+@@ takeaways | GATE takeaway
+Always check the output against the rails before using the virtual short.
+
+=== 2018 | EC | 1 | EC | 49
+status: verified
+derived: 8
+@@ concept | Concept: Hilbert transform and energy
+A Hilbert transformer changes only phase, so it preserves energy.
+@@ understanding | Understanding the question
+Find the energy of the input, which equals the energy of the output.
+@@ solution | Step-by-step solution
+The Hilbert transformer has $|H(f)|=1$ for $f\ne0$, so the output energy equals the input energy. The Fourier transform of $4\,\text{sinc}(2t)$ is a rectangle of height 2 for $|f|<1$. By Parseval,
+$$E=\int_{-1}^{1}4\,df=8.$$
+@@ final | Final answer
+**Answer: 8.00.**
+@@ takeaways | GATE takeaway
+$4\,\text{sinc}(2t)\leftrightarrow2\,\text{rect}(f/2)$.
+
+=== 2018 | EC | 1 | EC | 50
+status: verified
+derived: -0.5
+@@ concept | Concept: MAP detection with uniform noise
+Choose the hypothesis with the larger prior-weighted likelihood at each observation.
+@@ understanding | Understanding the question
+Compare weighted densities where the two conditional densities overlap.
+@@ solution | Step-by-step solution
+Given $X=-0.5$, $Y$ is uniform on $(-1.5,0.5)$; given $X=0.5$, on $(-0.5,1.5)$, each with density $1/2$. In the overlap $(-0.5,0.5)$ the weighted densities are $\tfrac14\cdot\tfrac12$ and $\tfrac34\cdot\tfrac12$, so $+0.5$ always wins there. The decision changes to $+0.5$ already at the start of the overlap, so $\alpha=-0.5$.
+@@ final | Final answer
+**Answer: -0.50.**
+@@ takeaways | GATE takeaway
+With uniform noise the MAP boundary lies at an edge of the overlap, favouring the likelier symbol.
+
+=== 2018 | EC | 1 | EC | 51
+status: verified
+derived: 14
+@@ concept | Concept: resonant peak of a second order system
+Mr = 1 / (2 zeta sqrt(1 - zeta^2)).
+@@ understanding | Understanding the question
+Find the damping ratio from the resonant peak and convert it to the gain.
+@@ solution | Step-by-step solution
+The closed loop is $\dfrac{K}{s^2+2s+K}$, so $\omega_n=\sqrt K$ and $\zeta=1/\sqrt K$. From
+$$\frac{1}{2\zeta\sqrt{1-\zeta^2}}=2$$
+we get $\zeta^2(1-\zeta^2)=1/16$, so $\zeta^2=\dfrac{1-\sqrt{3}/2}{2}=0.06699$ (the root below 0.5, needed for a resonant peak). Hence $K=1/\zeta^2=14.93$.
+@@ final | Final answer
+**Answer: 14.93.**
+@@ takeaways | GATE takeaway
+A resonant peak exists only for $\zeta<0.707$, which selects the root.
+
+=== 2018 | EC | 1 | EC | 52
+status: verified
+derived: 0.1
+@@ concept | Concept: gain margin
+The loop reaches instability when the gain at the phase crossover becomes unity.
+@@ understanding | Understanding the question
+Read the gain at the -180 degree frequency and find the gain that brings it to 0 dB.
+@@ solution | Step-by-step solution
+From the plots, at the frequency where the phase is $-180^\circ$ the magnitude $|G|$ is 20 dB, that is a factor of 10. The closed loop becomes unstable when $k|G|=1$ at that frequency:
+$$k_0=\frac1{10}=0.1.$$
+@@ final | Final answer
+**Answer: 0.1.**
+@@ takeaways | GATE takeaway
+Gain margin in dB is the negative of the loop gain in dB at phase crossover.
+
+=== 2018 | EC | 1 | EC | 53
+status: verified
+derived: 0.41
+@@ concept | Concept: series connected MOSFETs
+Identify the region of each device and equate the currents.
+@@ understanding | Understanding the question
+Find the middle node voltage of two stacked transistors with a common gate voltage.
+@@ solution | Step-by-step solution
+Both gates are at 2 V. $M_2$ has $V_{GS}=2-V_x$ and $V_{DS}=3.3-V_x$, larger than $V_{GS}-V_T=1-V_x$, so it is **saturated**. $M_1$ has $V_{GS}-V_T=1$ V and $V_{DS}=V_x<1$, so it is in **triode**. Equating currents with $(W/L)_2=2(W/L)_1$:
+$$2\cdot\frac{(1-V_x)^2}{2}=V_x-\frac{V_x^2}{2}.$$
+This gives $1.5V_x^2-3V_x+1=0$, and the root below 1 is $V_x=1-\dfrac{1}{\sqrt3}=0.42$ V.
+@@ final | Final answer
+**Answer: 0.42 V.**
+@@ takeaways | GATE takeaway
+In a stack with a shared gate voltage, the lower device is in triode and the upper one saturated.
+
+=== 2018 | EC | 1 | EC | 54
+status: verified
+derived: 0.59
+@@ concept | Concept: open circuit voltage of a solar cell
+Voc increases logarithmically with the photocurrent.
+@@ understanding | Understanding the question
+Scale the photocurrent with intensity and find the change in open circuit voltage.
+@@ solution | Step-by-step solution
+$V_{oc}\approx V_T\ln(I_{sc}/I_0)$, and $I_{sc}$ is proportional to intensity. Going from 1.0 sun to 0.2 sun,
+$$V_{oc2}=V_{oc1}+V_T\ln0.2=0.65-0.026\times1.609=0.608\text{ V}.$$
+@@ final | Final answer
+**Answer: 0.61 V.**
+@@ takeaways | GATE takeaway
+A fivefold drop of light costs only about $V_T\ln5=42$ mV.
+
+=== 2018 | EC | 1 | EC | 55
+status: verified
+derived: 0.11
+@@ concept | Concept: built-in potential of a high-low junction
+For regions of the same type the potential depends on the ratio of the doping densities.
+@@ understanding | Understanding the question
+Find the potential step between two differently doped p regions.
+@@ solution | Step-by-step solution
+In equilibrium, $p_1/p_2=e^{qV/kT}$ in magnitude, so
+$$V=\frac{kT}{q}\ln\frac{N_{A2}}{N_{A1}}.$$
+With $kT/q=0.02588$ V and $\ln100=4.605$, $V=0.119$ V.
+@@ final | Final answer
+**Answer: 0.12 V.**
+@@ takeaways | GATE takeaway
+For an isotype junction use the doping ratio; $n_i$ is not needed.
+
+=== 2018 | EC | 1 | EC | 56
+status: verified
+derived: 0.82
+@@ concept | Concept: XOR phase detector timing
+X is high while the current input differs from the sampled value.
+@@ understanding | Understanding the question
+Find the fraction of each period for which input and stored bit differ.
+@@ solution | Step-by-step solution
+The data changes $\Delta T$ after each rising clock edge. From the edge until $\Delta T$, the input still equals the bit just sampled, so $X=0$. From $\Delta T$ to the next edge the input holds the new bit while $Q$ holds the old one, so $X=1$ only if the data made a transition. The high time is $T_{CK}-\Delta T=0.85\,T_{CK}$, occurring with probability 0.3:
+$$\overline{V_X}=3.3\times0.3\times0.85=0.84\text{ V}.$$
+@@ final | Final answer
+**Answer: 0.84 V.**
+@@ takeaways | GATE takeaway
+Average voltage = high level times probability times duty fraction.
+
+=== 2018 | EC | 1 | EC | 57
+status: verified
+derived: 8
+@@ concept | Concept: wired-AND logic
+Shorted open-drain outputs behave as the AND of the individual outputs.
+@@ understanding | Understanding the question
+Replace each shorted node by an AND and simplify the output.
+@@ solution | Step-by-step solution
+Let $M$ be the shorted node of the XOR output and the inverter of $X_3$: $M=(X_1\oplus X_2)\overline{X_3}$. The AND gate then gives $X_0M$. Its output is shorted with the inverter output $\overline{X_0}$, so the node is
+$$N=\overline{X_0}\cdot(X_0M)=0.$$
+The OR gate gives $Y=N+X_3=X_3$. So $Y=1$ for the 8 combinations with $X_3=1$.
+@@ final | Final answer
+**Answer: 8.**
+@@ takeaways | GATE takeaway
+Look for a variable ANDed with its own complement at a wired node.
+
+=== 2018 | EC | 1 | EC | 58
+status: verified
+derived: 0.7
+@@ concept | Concept: guide wavelength
+The guide wavelength is the free space wavelength divided by sqrt(1 - (fc/f)^2).
+@@ understanding | Understanding the question
+Use the guide wavelength to find the operating wavelength and then the dimensions.
+@@ solution | Step-by-step solution
+$f_{c01}=c/2b=2\,(c/2a)$ gives $a=2b$. Operating at $f=1.25f_c$,
+$$\lambda_g=\frac{\lambda}{\sqrt{1-(1/1.25)^2}}=\frac{\lambda}{0.6}=4\text{ cm},$$
+so $\lambda=2.4$ cm. The cutoff wavelength of TE$_{10}$ is $\lambda_c=1.25\lambda=3$ cm $=2a$. Hence $a=1.5$ cm and $b=0.75$ cm.
+@@ final | Final answer
+**Answer: 0.75 cm.**
+@@ takeaways | GATE takeaway
+$f=1.25f_c$ makes the square-root factor exactly 0.6.
+
+=== 2018 | EC | 1 | EC | 59
+status: verified
+derived: 1.9
+@@ concept | Concept: Brewster angle
+A parallel polarised wave is not reflected when tan(theta) equals sqrt(relative permittivity).
+@@ understanding | Understanding the question
+Find the angle of incidence from the wave vector and apply the Brewster condition.
+@@ solution | Step-by-step solution
+The wave vector is along $\hat a_x+\sqrt2\,\hat a_z$ and the interface normal is $\hat a_x$, so $\tan\theta_i=\sqrt2$. The electric field $\sqrt2\hat a_x-\hat a_z$ lies in the plane of incidence (parallel polarisation) and is perpendicular to $k$. No reflection means $\theta_i$ is the Brewster angle:
+$$\tan\theta_B=\sqrt{\varepsilon_r}=\sqrt2\quad\Rightarrow\quad\varepsilon_r=2.$$
+@@ final | Final answer
+**Answer: 2.00.**
+@@ takeaways | GATE takeaway
+Zero reflection at oblique incidence on a non-magnetic dielectric happens only for parallel polarisation.
+
+=== 2018 | EC | 1 | EC | 60
+status: verified
+derived: -0.23
+@@ concept | Concept: damped second order equation
+Complex roots give a decaying sinusoid.
+@@ understanding | Understanding the question
+Solve the initial value problem and evaluate at pi.
+@@ solution | Step-by-step solution
+The characteristic equation $m^2+m+\tfrac54=0$ has roots $m=-\tfrac12\pm j$. So
+$$y=e^{-t/2}(A\cos t+B\sin t).$$
+$y(0)=1$ gives $A=1$; $y'(0)=-\tfrac12A+B=0$ gives $B=\tfrac12$. At $t=\pi$, $y=-e^{-\pi/2}=-0.208$.
+@@ final | Final answer
+**Answer: -0.21.**
+@@ takeaways | GATE takeaway
+At $t=\pi$ the sine term vanishes, so only the cosine coefficient matters.
+
+=== 2018 | EC | 1 | EC | 61
+status: verified
+derived: 2
+@@ concept | Concept: residues with orientation
+Each pole contributes 2 pi j times its residue, with sign set by the direction of the loop.
+@@ understanding | Understanding the question
+Apply the residue theorem to each loop of the figure-eight separately.
+@@ solution | Step-by-step solution
+$\dfrac{1}{z^2-1}$ has residue $+\tfrac12$ at $z=1$ and $-\tfrac12$ at $z=-1$. The right loop around $z=1$ is counterclockwise and contributes $2\pi j\times\tfrac12=\pi j$. The left loop around $z=-1$ is clockwise and contributes $-2\pi j\times(-\tfrac12)=\pi j$. The total is $2\pi j$, so
+$$\frac{1}{\pi j}\oint_C\frac{dz}{z^2-1}=2.$$
+@@ final | Final answer
+**Answer: 2.**
+@@ takeaways | GATE takeaway
+A clockwise loop reverses the sign of the residue contribution.
+
+=== 2018 | EC | 1 | EC | 62
+status: verified
+derived: 4.4
+@@ concept | Concept: implicit partial differentiation
+When z depends on x and y, its derivative enters the chain rule.
+@@ understanding | Understanding the question
+Differentiate r with respect to x while z varies according to the constraint.
+@@ solution | Step-by-step solution
+$\dfrac{\partial r}{\partial x}=2x-\dfrac{\partial z}{\partial x}$. Differentiating the constraint with respect to $x$ with $y$ fixed:
+$$3z^2z_x-y+yz_x=0\quad\Rightarrow\quad z_x=\frac{y}{3z^2+y}=\frac{-1}{2}.$$
+So $\dfrac{\partial r}{\partial x}=4+0.5=4.5$.
+@@ final | Final answer
+**Answer: 4.50.**
+@@ takeaways | GATE takeaway
+State which variables are independent before differentiating.
+
+=== 2018 | EC | 1 | EC | 63
+status: verified
+derived: 7.9
+@@ concept | Concept: symmetry in resistive networks
+Nodes at equal potential can be merged and resistors between them removed.
+@@ understanding | Understanding the question
+Use left-right symmetry to reduce the network.
+@@ solution | Step-by-step solution
+The network is symmetric about the vertical axis through the source terminals. So the two upper side nodes are at one potential, say U, and the two lower side nodes at another, L. The two $R_2$ resistors carry no current.
+
+- Source to U: two $R_1$ in parallel, $0.5\ \Omega$.
+- U to L: two $R_1$ and two $R_3$ in parallel, conductance $1+1+\tfrac13+\tfrac13=\tfrac83$ S, that is $0.375\ \Omega$.
+- L to source: two $R_1$ in parallel, $0.5\ \Omega$.
+
+The total is $1.375\ \Omega$ and $I=11/1.375=8$ A.
+@@ final | Final answer
+**Answer: 8.00 A.**
+@@ takeaways | GATE takeaway
+Look for mirror symmetry before writing node equations.
+
+=== 2018 | EC | 1 | EC | 64
+status: verified
+derived: 13
+@@ concept | Concept: sampling and reconstruction
+The first spectral image must lie entirely in the stop band of the filter.
+@@ understanding | Understanding the question
+Find the sampling rate that pushes the first image beyond the filter cutoff.
+@@ solution | Step-by-step solution
+The baseband spectrum extends to 5 kHz and lies within the flat region up to 6 kHz. The first image extends from $f_s-5$ to $f_s+5$ kHz. It must not enter the range where $H(f)\ne0$, that is below 8 kHz:
+$$f_s-5\ge8\quad\Rightarrow\quad f_s\ge13\text{ kHz}.$$
+@@ final | Final answer
+**Answer: 13.**
+@@ takeaways | GATE takeaway
+With a non-ideal filter the rate needed exceeds the Nyquist rate of 10 kHz.
+
+=== 2018 | EC | 1 | EC | 65
+status: verified
+derived: 2.90
+@@ concept | Concept: DFT decimation property
+The even-indexed samples are selected by the DFT terms at k = 0 and N/2.
+@@ understanding | Understanding the question
+Express the sum of even samples using the DFT values.
+@@ solution | Step-by-step solution
+Note that $\tfrac12\left(1+(-1)^n\right)$ is 1 for even $n$ and 0 for odd $n$. So
+$$\sum_{n\text{ even}}x[n]=\frac12\sum_nx[n]+\frac12\sum_n(-1)^nx[n]=\frac12\left(X[0]+X[4]\right).$$
+Here $X[0]=\sum x[n]$ and $X[4]=\sum(-1)^nx[n]$. With $X[0]=1$ and $X[4]=5$, the sum is $3$.
+@@ final | Final answer
+**Answer: 3.00.**
+@@ takeaways | GATE takeaway
+No inverse DFT is needed: use $X[0]$ and $X[N/2]$.

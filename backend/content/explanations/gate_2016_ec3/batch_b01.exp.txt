@@ -1,0 +1,809 @@
+# GATE 2016 EC-3 - b01
+
+=== 2016 | EC-3 | 3 | GA | 1
+status: verified
+derived: C
+@@ concept | Concept: like-with-like comparison
+A comparison must set the same kind of thing on both sides, using "that of" where needed.
+@@ understanding | Understanding the question
+Choose the sentence that compares a price with a price.
+@@ solution | Step-by-step solution
+The sentence compares the **price** of an apple with the **price** of an onion. "That of" stands for "the price of". Without it, a price is wrongly compared with a vegetable.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+It compares the price of an apple with an onion itself, which is not a like comparison.
+@@ option B | incorrect
+It also compares a price with an object and drops the article before "onion".
+@@ option C | correct
+The phrase "that of" refers back to price, so two prices are being compared.
+@@ option D | incorrect
+"More costlier" is a double comparative, which is grammatically wrong.
+@@ takeaways | GATE takeaway
+Use "that of" or "those of" to keep a comparison parallel.
+
+=== 2016 | EC-3 | 3 | GA | 2
+status: verified
+derived: C
+@@ concept | Concept: synonym in context
+"Grasp" means to seize and hold firmly.
+@@ understanding | Understanding the question
+Find the synonym of "grasping" in the quotation.
+@@ solution | Step-by-step solution
+The quotation speaks of **holding** a hot coal. "Grasping" means gripping it firmly in the hand, which is the meaning of **clutching**.
+@@ final | Final answer
+**Option C - clutching.**
+@@ option A | incorrect
+"Burning" describes what the coal does to the hand, not the act of holding it.
+@@ option B | incorrect
+"Igniting" means setting something on fire, which is unrelated to holding.
+@@ option C | correct
+"Clutching" means holding tightly, exactly the sense of grasping the coal.
+@@ option D | incorrect
+"Flinging" means throwing, which is the intended later action and not the grip.
+@@ takeaways | GATE takeaway
+Choose the word that can replace the original without changing the sentence's sense.
+
+=== 2016 | EC-3 | 3 | GA | 3
+status: verified
+derived: B
+@@ concept | Concept: family relations
+A daughter-in-law is the wife of one's son.
+@@ understanding | Understanding the question
+Work out the relationship of P to M.
+
+Trace the chain from P up to M through E.
+@@ solution | Step-by-step solution
+E is M's daughter-in-law, so E is the wife of M's only son **Q**. P is E's child, so P is M's **grandchild**. The gender of P is not stated, so "grandchild" is the correct term.
+@@ final | Final answer
+**Option B - grandchild.**
+@@ option A | incorrect
+A son-in-law is the husband of a daughter, but P is a child of M's daughter-in-law.
+@@ option B | correct
+P is the child of M's son's wife, which makes P a grandchild of M.
+@@ option C | incorrect
+The daughter-in-law is E herself, not E's child P.
+@@ option D | incorrect
+P belongs to a younger generation than M, so cannot be M's grandfather.
+@@ takeaways | GATE takeaway
+Draw the family tree one generation at a time.
+
+=== 2016 | EC-3 | 3 | GA | 4
+status: verified
+derived: C
+@@ concept | Concept: odd one out
+Find a property shared by all numbers except one.
+@@ understanding | Understanding the question
+Identify the number that does not belong to the set.
+@@ solution | Step-by-step solution
+$324=18^2$, $441=21^2$ and $64=8^2$ are perfect squares, while $97$ is prime and not a square. So **97** is the natural odd one out.
+
+The official key also accepts 64 (the only number below 90 and the only perfect cube).
+@@ final | Final answer
+**Option C - 97** (the key also accepts D).
+@@ option A | incorrect
+324 is the square of 18 and shares the square property with the others.
+@@ option B | incorrect
+441 is the square of 21 and therefore fits the pattern of perfect squares.
+@@ option C | correct
+97 is the only number in the set that is not a perfect square.
+@@ option D | incorrect
+64 is a perfect square, though the official key also accepts it since it is a cube too.
+@@ takeaways | GATE takeaway
+Test the common properties: squares, cubes, primes and digit patterns.
+
+=== 2016 | EC-3 | 3 | GA | 5
+status: verified
+derived: A
+@@ concept | Concept: train passing a post
+Speed equals train length divided by the time to pass a fixed point.
+@@ understanding | Understanding the question
+Find each speed and subtract.
+
+Each train covers its own length.
+@@ solution | Step-by-step solution
+To pass a post a train travels its own length.
+- First: $120/10=12$ m/s
+- Second: $150/15=10$ m/s
+
+Difference $=2$ m/s.
+
+The direction of travel is not needed here.
+@@ final | Final answer
+**Option A - 2.0 m/s.**
+@@ option A | correct
+The two speeds are 12 and 10 m/s, so they differ by exactly 2 m/s.
+@@ option B | incorrect
+This is the speed of the second train alone and not the difference.
+@@ option C | incorrect
+This is the speed of the first train alone and not the difference.
+@@ option D | incorrect
+This is the sum of the speeds, which would matter for opposite motion.
+@@ takeaways | GATE takeaway
+For a post, distance = train length; for a platform, add the platform length.
+
+=== 2016 | EC-3 | 3 | GA | 6
+status: verified
+derived: D
+@@ concept | Concept: distance from a velocity graph
+An odometer records total distance, the area under $|v|$.
+@@ understanding | Understanding the question
+Add the magnitudes of all the areas under the graph.
+@@ solution | Step-by-step solution
+| Interval (s) | Area (m) |
+|---|---|
+| 0-1 | 0.5 |
+| 1-2 | 1 |
+| 2-3 | 1.5 |
+| 3-4 | 1 |
+| 4-5 | 0 |
+| 5-7 | 1 (reverse motion) |
+
+Total distance $=0.5+1+1.5+1+1=5$ m.
+@@ final | Final answer
+**Option D - 5 m.**
+@@ option A | incorrect
+Zero is not possible because the odometer never decreases when a vehicle moves.
+@@ option B | incorrect
+This is the net displacement, 4 m forward minus 1 m backward.
+@@ option C | incorrect
+This counts only the forward motion and ignores the reverse travel.
+@@ option D | correct
+The odometer adds forward and backward travel, giving 4 plus 1 metres.
+@@ takeaways | GATE takeaway
+Odometer = distance, not displacement.
+
+=== 2016 | EC-3 | 3 | GA | 7
+status: verified
+derived: A
+@@ concept | Concept: inference
+A valid inference restates or directly follows from the given facts.
+@@ understanding | Understanding the question
+Pick the statement the passage supports.
+@@ solution | Step-by-step solution
+"Overwhelming number of people infected with rabies in India" directly means the number is **high**. The passage says nothing about other countries, promises only a "significant reduction" and not eradication, and makes no worldwide claim.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The word "overwhelming" states that the number of infected people is very large.
+@@ option B | incorrect
+The passage gives no information about rabies cases outside India.
+@@ option C | incorrect
+A significant reduction is weaker than eradication, and pets are included too.
+@@ option D | incorrect
+Nothing is said about the main source of rabies across the world.
+@@ takeaways | GATE takeaway
+"Reduce" never implies "eradicate".
+
+=== 2016 | EC-3 | 3 | GA | 8
+status: verified
+derived: C
+@@ concept | Concept: comparing ages
+Express every age relative to one person.
+@@ understanding | Understanding the question
+Find the oldest of the four students.
+
+Ages are given relative to each other.
+@@ solution | Step-by-step solution
+Let Sravan's age be $S$. Then Manu $=S+2$, Trideep $=S+3$ and Pavan $=S+1$ (in months). The largest is **Trideep**.
+
+No actual ages are needed, only the differences.
+@@ final | Final answer
+**Option C - Trideep.**
+@@ option A | incorrect
+Manu is two months older than Sravan but one month younger than Trideep.
+@@ option B | incorrect
+Sravan is the youngest of the four, since all others are older.
+@@ option C | correct
+Trideep is three months older than Sravan, more than anyone else.
+@@ option D | incorrect
+Pavan is only one month older than Sravan, so is not the oldest.
+@@ takeaways | GATE takeaway
+Choose the person everyone is compared with as the reference.
+
+=== 2016 | EC-3 | 3 | GA | 9
+status: verified
+derived: B
+@@ concept | Concept: area of a polygon
+Find the vertices and apply the shoelace formula.
+@@ understanding | Understanding the question
+Find the region bounded by both lines and the axes.
+@@ solution | Step-by-step solution
+The lines meet at $(4,1)$. With the axes, the region has vertices $(0,0),(2.5,0),(4,1),(0,7)$. By the shoelace formula,
+$$A=\tfrac12\,|2.5\times1+4\times7|=15.25.$$
+@@ final | Final answer
+**Option B - 15.25.**
+@@ option A | incorrect
+The vertices give exactly 15.25, so a value of 14.95 is an arithmetic error.
+@@ option B | correct
+The shoelace sum is 30.5, and half of it is the enclosed area.
+@@ option C | incorrect
+This value does not arise from the four corner points of the region.
+@@ option D | incorrect
+This is far larger than the quadrilateral defined by the two lines and axes.
+@@ takeaways | GATE takeaway
+Sketch the lines and list the corners in order.
+
+=== 2016 | EC-3 | 3 | GA | 10
+status: verified
+derived: A
+@@ concept | Concept: straight line through an x-intercept
+$y=m(X-X_0)$ where $X=\ln x$.
+@@ understanding | Understanding the question
+Write the line and evaluate it at x = 5.
+@@ solution | Step-by-step solution
+The line is $y=-0.02(\ln x-0.1)$. At $x=5$, $\ln5=1.609$:
+$$y=-0.02\times1.509=-0.030.$$
+
+Here the intercept 0.1 is already a value of $\ln x$, so no logarithm of it is taken.
+@@ final | Final answer
+**Option A - -0.030.**
+@@ option A | correct
+The slope times the horizontal distance of 1.509 from the intercept gives this.
+@@ option B | incorrect
+This would result from using log to base ten in place of the natural log.
+@@ option C | incorrect
+It has the wrong sign as well as the wrong base of the logarithm.
+@@ option D | incorrect
+The magnitude is right but the sign is wrong, as the slope is negative.
+@@ takeaways | GATE takeaway
+The abscissa intercept is where y equals zero on the horizontal axis.
+
+=== 2016 | EC-3 | 3 | EC | 11
+status: verified
+derived: D
+@@ concept | Concept: determinant and eigenvalues
+The product of the eigenvalues equals the determinant.
+@@ understanding | Understanding the question
+Find the unknown entry from the given eigenvalues.
+@@ solution | Step-by-step solution
+$$\det A=\sigma^2-x\omega,\qquad \lambda_1\lambda_2=\sigma^2+\omega^2.$$
+Equating them gives $-x\omega=\omega^2$, so $x=-\omega$.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+An imaginary entry would make the determinant complex, not sigma squared plus omega squared.
+@@ option B | incorrect
+The same problem arises: the product of conjugate eigenvalues is real.
+@@ option C | incorrect
+This gives a determinant of sigma squared minus omega squared and real eigenvalues.
+@@ option D | correct
+The determinant becomes sigma squared plus omega squared, matching the eigenvalues.
+@@ takeaways | GATE takeaway
+Use trace and determinant instead of solving the characteristic equation.
+
+=== 2016 | EC-3 | 3 | EC | 12
+status: verified
+derived: 1.0
+@@ concept | Concept: residue from the Laurent series
+The residue is the coefficient of $1/z$.
+@@ understanding | Understanding the question
+Expand the function around zero.
+
+Use the series of $\sin z$ about the origin.
+@@ solution | Step-by-step solution
+$$\frac{\sin z}{z^2}=\frac{z-z^3/6+\cdots}{z^2}=\frac1z-\frac z6+\cdots$$
+The coefficient of $1/z$ is 1.
+
+Because the numerator has a simple zero, the pole of $f(z)$ at the origin is only of order one.
+@@ final | Final answer
+**1**
+@@ takeaways | GATE takeaway
+sin z has a simple zero, so sin z / z^2 has only a simple pole.
+
+=== 2016 | EC-3 | 3 | EC | 13
+status: verified
+derived: 0.07
+@@ concept | Concept: geometric distribution
+$P(X=k)=(1-p)^{k-1}p$.
+@@ understanding | Understanding the question
+Find the probability of four tails followed by a head.
+@@ solution | Step-by-step solution
+$$P=(0.7)^4(0.3)=0.2401\times0.3=0.072.$$
+
+The first four tosses must all be tails, each with probability $1-0.3=0.7$, and the fifth must be a head.
+@@ final | Final answer
+**0.072** (accept 0.07 to 0.08)
+@@ takeaways | GATE takeaway
+The first success on trial k needs k - 1 failures first.
+
+=== 2016 | EC-3 | 3 | EC | 14
+status: verified
+derived: 2.0
+@@ concept | Concept: improper integral
+An integrable singularity gives a finite value.
+@@ understanding | Understanding the question
+Evaluate the integral with a singularity at x = 1.
+@@ solution | Step-by-step solution
+$$\int_0^1(1-x)^{-1/2}dx=\left[-2\sqrt{1-x}\right]_0^1=0-(-2)=2.$$
+
+Although the integrand grows without bound as $x$ approaches 1, the area under it remains finite.
+@@ final | Final answer
+**2**
+@@ takeaways | GATE takeaway
+Singularities of order below one are integrable.
+
+=== 2016 | EC-3 | 3 | EC | 15
+status: verified
+derived: 0.060
+@@ concept | Concept: second order Runge-Kutta (Heun)
+$y_1=y_0+\tfrac12(k_1+k_2)$.
+@@ understanding | Understanding the question
+Take one RK2 step and compare with the exact value.
+@@ solution | Step-by-step solution
+- $k_1=0.1f(0,1)=0.1$
+- $k_2=0.1f(0.1,1.1)=0.1(1.1+0.2-0.01)=0.129$
+- $y_1=1+\tfrac12(0.229)=1.1145$
+
+Exact: $0.01+e^{0.1}=1.11517$.
+$$\text{Difference}=\frac{1.11517-1.1145}{1.11517}\times100=0.060\%$$
+@@ final | Final answer
+**0.06** (accept 0.060 to 0.063)
+@@ takeaways | GATE takeaway
+Keep five or more decimals when the difference is tiny.
+
+=== 2016 | EC-3 | 3 | EC | 16
+status: verified
+derived: C
+@@ concept | Concept: time scaling and Nyquist rate
+Compressing time by 2 doubles every frequency; shifting changes none.
+@@ understanding | Understanding the question
+Find the highest frequency of the scaled signal.
+@@ solution | Step-by-step solution
+$x(t)$ has 3 Hz and 4 Hz. In $x(2t+5)$ they become 6 Hz and 8 Hz. The Nyquist rate is $2\times8=16$ samples/s.
+
+The constant shift of 5 only changes the phase of each sinusoid, not its frequency.
+@@ final | Final answer
+**Option C - 16.**
+@@ option A | incorrect
+This is the Nyquist rate of the original signal, ignoring the time compression.
+@@ option B | incorrect
+This is twice the lower scaled frequency, which undersamples the 8 Hz part.
+@@ option C | correct
+Twice the highest frequency of 8 Hz gives sixteen samples per second.
+@@ option D | incorrect
+This would correspond to compressing time by a factor of four, not two.
+@@ takeaways | GATE takeaway
+Time shift does not affect the Nyquist rate.
+
+=== 2016 | EC-3 | 3 | EC | 17
+status: verified
+derived: A
+@@ concept | Concept: convolution theorem
+Convolution in time is multiplication of spectra.
+@@ understanding | Understanding the question
+Convolve the ideal lowpass impulse response with itself.
+@@ solution | Step-by-step solution
+The transform of $\dfrac{\sin t}{\pi t}$ is a rectangle of height 1 on $|\omega|<1$. Squaring the rectangle leaves it unchanged. So the convolution returns the same signal.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+A unit rectangle squared is itself, so the signal reproduces itself.
+@@ option B | incorrect
+This has a wider spectrum, which multiplication of spectra cannot create.
+@@ option C | incorrect
+Doubling would need a rectangle of height two after multiplying.
+@@ option D | incorrect
+Squaring in time corresponds to convolving spectra, not multiplying them.
+@@ takeaways | GATE takeaway
+An ideal filter applied twice equals the filter applied once.
+
+=== 2016 | EC-3 | 3 | EC | 18
+status: verified
+derived: C
+@@ concept | Concept: modulation property
+$X(-z)$ corresponds to $(-1)^nx[n]$.
+@@ understanding | Understanding the question
+Find the signal whose transform is X(-z).
+@@ solution | Step-by-step solution
+$y[n]=(-1)^nx[n]$. The only non-zero samples are at $n=3$ and $n=5$, both odd, where $(-1)^n=-1$. So $y[n]=-x[n]$.
+
+Equivalently, $X(-z)=-z^{-3}-2z^{-5}$, which is $-X(z)$.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+This would be true only if the non-zero samples were at even positions.
+@@ option B | incorrect
+Replacing z by its negative does not reverse the time axis.
+@@ option C | correct
+Both samples sit at odd instants, so each one changes sign.
+@@ option D | incorrect
+There is no time reversal, which would need z to be replaced by its reciprocal.
+@@ takeaways | GATE takeaway
+z to -z means alternate the signs of the samples.
+
+=== 2016 | EC-3 | 3 | EC | 19
+status: verified
+derived: B
+@@ concept | Concept: resonance
+A series LC at resonance is a short; a parallel LC at resonance is an open.
+@@ understanding | Understanding the question
+Find the circuit behaviour at each input frequency.
+@@ solution | Step-by-step solution
+- Series $L$-$C$: $\omega_0=1/\sqrt{0.25\times10^{-4}}=200$. At 200 rad/s it shorts the series arm, so $v_o=v_i$.
+- Shunt parallel $L$-$C$: $\omega_0=1/\sqrt{0.4\times10^{-5}}=500$. At 500 rad/s it is open, so no current flows and again $v_o=v_i$.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+Halving would require equal series and shunt resistances to divide the voltage.
+@@ option B | correct
+At each frequency one resonance makes the output equal to the input.
+@@ option C | incorrect
+Neither component passes through unchanged with a ninety degree shift.
+@@ option D | incorrect
+No phase shift occurs, because at each frequency the path is purely transparent.
+@@ takeaways | GATE takeaway
+Check LC pairs for resonance before writing impedances.
+
+=== 2016 | EC-3 | 3 | EC | 20
+status: verified
+derived: C
+@@ concept | Concept: cut-in voltage and band gap
+A larger band gap gives smaller $n_i$, smaller $I_s$ and a higher turn-on voltage.
+@@ understanding | Understanding the question
+Relate the order of turn-on voltages to the band gaps.
+@@ solution | Step-by-step solution
+$I_s\propto n_i^2\propto e^{-E_g/kT}$. To carry the same current a larger-gap diode needs more voltage. X turns on first and Z last, so $E_{gX}<E_{gY}<E_{gZ}$.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+This would make X need the largest voltage, but it turns on first.
+@@ option B | incorrect
+Identical band gaps would give identical curves for otherwise equal diodes.
+@@ option C | correct
+The turn-on voltage rises from X to Z, and so does the band gap.
+@@ option D | incorrect
+The diodes differ only in material, so the band gap decides the order.
+@@ takeaways | GATE takeaway
+Compare Ge, Si and GaAs: larger gap, larger cut-in voltage.
+
+=== 2016 | EC-3 | 3 | EC | 21
+status: verified
+derived: A
+@@ concept | Concept: MOS surface conditions
+Strong inversion occurs when $E_i$ crosses $E_F$ by the bulk potential $\Phi_B$ at the surface.
+@@ understanding | Understanding the question
+Read the surface condition from the band bending.
+@@ solution | Step-by-step solution
+In the bulk $E_F$ is **above** $E_i$ by $\Phi_B$: n-type. At the surface the bands bend up so much that $E_i$ is **above** $E_F$ by $\Phi_B$. The surface has become as strongly p-type as the bulk is n-type: **inversion**.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The surface intrinsic level has crossed the Fermi level, so minority holes dominate.
+@@ option B | incorrect
+Accumulation would bend the bands downward and add electrons to the surface.
+@@ option C | incorrect
+Depletion bends the bands up but leaves Ei still below the Fermi level.
+@@ option D | incorrect
+Flat band would show horizontal bands right up to the oxide interface.
+@@ takeaways | GATE takeaway
+Check which side of EF the intrinsic level lies on at the surface.
+
+=== 2016 | EC-3 | 3 | EC | 22
+status: verified
+derived: 20.5
+@@ concept | Concept: solar cell efficiency
+$\eta=\dfrac{FF\,V_{oc}I_{sc}}{P_{in}}$.
+@@ understanding | Understanding the question
+Compute maximum output power and divide by the incident power.
+@@ solution | Step-by-step solution
+$$P_{max}=0.7\times0.5\times180=63\ \text{mW},\qquad P_{in}=100\times3=300\ \text{mW}.$$
+$$\eta=\frac{63}{300}=21\%$$
+
+Here $I_{sc}=180$ mA and $V_{oc}=0.5$ V are read from the graph.
+@@ final | Final answer
+**21%**
+@@ takeaways | GATE takeaway
+Multiply the irradiance by the cell area to get input power.
+
+=== 2016 | EC-3 | 3 | EC | 23
+status: verified
+derived: 0.0
+@@ concept | Concept: peak rectification
+Each diode charges its capacitor to the same peak value.
+@@ understanding | Understanding the question
+Find the output as the difference of two capacitor voltages.
+@@ solution | Step-by-step solution
+Both diodes have their anodes on the same source terminal and point the same way. Each charges its capacitor to $+10$ V with respect to the common middle node. So the top and bottom output nodes are at the same potential:
+$$V_O=10-10=0\ \text V.$$
+@@ final | Final answer
+**0**
+@@ takeaways | GATE takeaway
+Check diode directions: a doubler needs the two diodes to conduct on opposite half cycles.
+
+=== 2016 | EC-3 | 3 | EC | 24
+status: verified
+derived: 0.45
+@@ concept | Concept: dc biasing
+Fix the node voltages from the junction drops, then find the base current.
+@@ understanding | Understanding the question
+Find the collector voltage of the pnp transistor.
+@@ solution | Step-by-step solution
+- $V_{E2}=2.5-0.7=1.8$ V
+- $V_{B2}=1.8-0.7=1.1$ V
+- $I_{B2}=\dfrac{1.1-1}{10\,\text k}=10\ \mu$A
+- $I_{C2}=50\times10\,\mu=0.5$ mA
+
+$V_{C2}=0.5\ \text{mA}\times1\ \text k=0.5$ V.
+@@ final | Final answer
+**0.5 V**
+@@ takeaways | GATE takeaway
+The base resistor sets the current once both junction drops are known.
+
+=== 2016 | EC-3 | 3 | EC | 25
+status: verified
+derived: 5.55
+@@ concept | Concept: 555 astable
+$f=\dfrac{1.44}{(R_A+2R_B)C}$.
+@@ understanding | Understanding the question
+Apply the astable frequency formula.
+
+The values of the two resistors and the capacitor are read from the figure.
+@@ solution | Step-by-step solution
+$R_A+2R_B=2.2+9.4=11.6$ kΩ.
+$$f=\frac{1.44}{11.6\times10^3\times0.022\times10^{-6}}=5.64\ \text{kHz}$$
+
+The duty cycle does not affect this calculation of frequency.
+@@ final | Final answer
+**5.64 kHz** (accept 5.55 to 5.75)
+@@ takeaways | GATE takeaway
+RB is counted twice because it is in both the charge and discharge paths.
+
+=== 2016 | EC-3 | 3 | EC | 26
+status: verified
+derived: D
+@@ concept | Concept: RLC instruction
+Rotate the accumulator left; bit 7 goes to both bit 0 and the carry.
+@@ understanding | Understanding the question
+Rotate A7H left by one bit.
+
+The carry flag is initially cleared.
+@@ solution | Step-by-step solution
+$A7H=1010\,0111$. Rotating left moves the MSB (1) into bit 0 and into CY:
+$$0100\,1111=4FH,\qquad CY=1.$$
+
+The initial carry value of 0 is overwritten and has no effect on the result.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+The top bit must appear in bit 0 and in carry, so neither value is right.
+@@ option B | incorrect
+Bit 0 receives the old MSB, so the result ends in F and not in E.
+@@ option C | incorrect
+The accumulator is right but the carry takes the old MSB, which is one.
+@@ option D | correct
+The old bit 7 wraps to bit 0 and is copied into the carry flag.
+@@ takeaways | GATE takeaway
+RLC ignores the old carry; RAL rotates through the carry.
+
+=== 2016 | EC-3 | 3 | EC | 27
+status: verified
+derived: D
+@@ concept | Concept: pass transistor logic
+Each transistor connects its input to the output when its gate is high.
+@@ understanding | Understanding the question
+Write the output for both values of B.
+
+Treat each transistor as a switch.
+@@ solution | Step-by-step solution
+- $B=1$: the top transistor conducts, so $Y=A$.
+- $B=0$: $\bar B=1$, the lower transistor conducts, so $Y=0$.
+
+Hence $Y=A\cdot B$.
+@@ final | Final answer
+**Option D - AND.**
+@@ option A | incorrect
+An OR gate would give one when B is one even if A were zero.
+@@ option B | incorrect
+An XOR would give A inverted when B is one, which pass transistors do not do.
+@@ option C | incorrect
+A NAND output would be high when B is low, but Y is grounded then.
+@@ option D | correct
+Y follows A only while B is high and is pulled low otherwise.
+@@ takeaways | GATE takeaway
+Pass transistor logic is a two-way selector controlled by the gate signal.
+
+=== 2016 | EC-3 | 3 | EC | 28
+status: verified
+derived: A
+@@ concept | Concept: NAND realisation of XOR
+Sharing the gate $\overline{AB}$ reduces the count to four.
+@@ understanding | Understanding the question
+Find the smallest NAND network for XOR.
+
+Count only two-input NAND gates.
+@@ solution | Step-by-step solution
+Let $N=\overline{AB}$. Then
+$$A\oplus B=\overline{\overline{AN}\cdot\overline{BN}}.$$
+This uses one gate for $N$, two for $\overline{AN}$ and $\overline{BN}$, and one for the output: **4** gates.
+@@ final | Final answer
+**Option A - 4.**
+@@ option A | correct
+The shared term NAND of A and B lets four gates produce the XOR.
+@@ option B | incorrect
+Five gates are needed for XNOR, not for XOR. Five is one more than needed, because a single gate producing NAND(A,B) can serve both input branches.
+@@ option C | incorrect
+Six gates arise from a direct form without sharing the common term.
+@@ option D | incorrect
+Seven is far above the minimum achievable with NAND gates.
+@@ takeaways | GATE takeaway
+XOR takes 4 NANDs; XNOR takes 5 NANDs.
+
+=== 2016 | EC-3 | 3 | EC | 29
+status: verified
+derived: B
+@@ concept | Concept: block diagram reduction
+Reduce the inner loop first, then close the outer loop.
+@@ understanding | Understanding the question
+Simplify the two nested loops.
+
+Then express the overall ratio C/R.
+@@ solution | Step-by-step solution
+Inner loop: $\dfrac{G_1}{1+G_1H_1}$. In cascade with $G_2$ and with unity feedback:
+$$G=\frac{G_1G_2/(1+G_1H_1)}{1+G_1G_2/(1+G_1H_1)}=\frac{G_1G_2}{1+G_1H_1+G_1G_2}.$$
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+It leaves out the outer unity feedback loop altogether.
+@@ option B | correct
+Both loops appear in the denominator, one with H1 and one with G2.
+@@ option C | incorrect
+The two loops are merged wrongly into a single loop gain.
+@@ option D | incorrect
+The inner loop does not include G2, so H1 must multiply only G1.
+@@ takeaways | GATE takeaway
+By Mason's rule, the denominator is 1 minus the sum of loop gains.
+
+=== 2016 | EC-3 | 3 | EC | 30
+status: verified
+derived: A
+@@ concept | Concept: system type
+A type-1 system has zero steady-state error to a step.
+@@ understanding | Understanding the question
+Find the step error of the loop.
+
+The input is $R(s)=1/s$.
+@@ solution | Step-by-step solution
+$G(s)$ has one pole at the origin, so $K_p=\lim_{s\to0}G(s)=\infty$ and
+$$e_{ss}=\frac{1}{1+K_p}=0.$$
+The closed loop $s^2+s+2=0$ is stable.
+@@ final | Final answer
+**Option A - 0.**
+@@ option A | correct
+The integrator makes the position error constant infinite, removing the error.
+@@ option B | incorrect
+An error of one half is the ramp error, one over Kv, not the step error.
+@@ option C | incorrect
+An error of one would mean the output never responds to the step.
+@@ option D | incorrect
+Infinite step error occurs only for unstable loops, and this one is stable.
+@@ takeaways | GATE takeaway
+Type 1: zero step error, finite ramp error.
+
+=== 2016 | EC-3 | 3 | EC | 31
+status: verified
+derived: 3485
+@@ concept | Concept: image frequency
+The image lies on the other side of the local oscillator at the same IF distance.
+@@ understanding | Understanding the question
+Find the image when the signal is above the LO.
+@@ solution | Step-by-step solution
+$f_s=f_{LO}+f_{IF}=3515$ MHz. The image is
+$$f_{LO}-f_{IF}=3500-15=3485\ \text{MHz}.$$
+
+The signal and its image are therefore separated by twice the IF, which is 30 MHz.
+@@ final | Final answer
+**3485 MHz**
+@@ takeaways | GATE takeaway
+Signal and image are mirror images about the LO frequency.
+
+=== 2016 | EC-3 | 3 | EC | 32
+status: verified
+derived: 360
+@@ concept | Concept: information rate
+$R=r\,H$, with $r$ symbols per second and $H$ bits per symbol.
+@@ understanding | Understanding the question
+Find the entropy and multiply by the sampling rate.
+@@ solution | Step-by-step solution
+$p_2=p_3=0.375$ and $r=200$ symbols/s.
+$$H=2(0.125)(3)+2(0.375)\log_2\tfrac83=1.811\ \text{bits}$$
+$$R=200\times1.811=362.2\ \text{bits/s}$$
+@@ final | Final answer
+**362.2 bits/s** (accept 360 to 363)
+@@ takeaways | GATE takeaway
+Use the probabilities summing to one to find the unknown ones.
+
+=== 2016 | EC-3 | 3 | EC | 33
+status: verified
+derived: C
+@@ concept | Concept: matched filter output
+It is the autocorrelation of the pulse, peaking at $t=T_s$ with value equal to the pulse energy.
+@@ understanding | Understanding the question
+Convolve the rectangular pulse with its time reverse.
+@@ solution | Step-by-step solution
+The filter is $h(t)=p(T_s-t)$, the same rectangle. Convolving two equal rectangles of width $T_s$ gives a triangle of base $2T_s$. The peak is the energy:
+$$\int_0^{T_s}\frac1{T_s}dt=1\quad\text{at }t=T_s.$$
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+Convolution of two rectangles cannot give a flat rectangle of double width.
+@@ option B | incorrect
+A trapezoid needs rectangles of unequal widths, which is not the case here.
+@@ option C | correct
+The output is triangular, lasting two symbol times with unit peak at Ts.
+@@ option D | incorrect
+Its support is only Ts, but the convolution output must last 2Ts.
+@@ takeaways | GATE takeaway
+Rectangle convolved with an equal rectangle gives a triangle.
+
+=== 2016 | EC-3 | 3 | EC | 34
+status: verified
+derived: B
+@@ concept | Concept: reflection from a conductor
+Both field components invert, but the propagation direction reverses.
+@@ understanding | Understanding the question
+Find the handedness after reflection.
+
+The wave strikes the conductor head on.
+@@ solution | Step-by-step solution
+The reflection coefficient is $-1$ for both transverse components, so the field rotates the same way in space. The propagation direction is reversed, so the sense relative to propagation flips: right-handed becomes **left-handed**.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The rotation in space is unchanged but travel is reversed, so the hand changes.
+@@ option B | correct
+Reversing the propagation direction turns right circular into left circular.
+@@ option C | incorrect
+Both components reflect equally, so the wave stays circular and not elliptical.
+@@ option D | incorrect
+Neither component is removed, so the wave cannot become linearly polarized.
+@@ takeaways | GATE takeaway
+Mirrors reverse the handedness of circular polarization.
+
+=== 2016 | EC-3 | 3 | EC | 35
+status: verified
+derived: C
+@@ concept | Concept: Maxwell's equations
+Faraday's law links a changing magnetic flux to a circulating electric field.
+@@ understanding | Understanding the question
+Identify the equation expressing electromagnetic induction.
+@@ solution | Step-by-step solution
+Induced emf equals minus the rate of change of flux: $\oint\vec E\cdot d\vec l=-\dfrac{d\Phi}{dt}$. In point form this is $\nabla\times\vec E=-\partial\vec B/\partial t$.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+This states that there are no magnetic monopoles, known as Gauss's law for magnetism.
+@@ option B | incorrect
+This is Gauss's law relating electric flux density to the charge density.
+@@ option C | correct
+The curl of E equals the negative time rate of change of B, Faraday's law.
+@@ option D | incorrect
+This is the Ampere-Maxwell law relating magnetic field to current.
+@@ takeaways | GATE takeaway
+The minus sign in Faraday's law expresses Lenz's law.
+
+=== 2016 | EC-3 | 3 | EC | 36
+status: verified
+derived: A
+@@ concept | Concept: repeated characteristic root
+The solution is $y=(C_1+C_2x)e^{mx}$.
+@@ understanding | Understanding the question
+Solve the second order equation with the initial values.
+@@ solution | Step-by-step solution
+$m^2+12m+36=(m+6)^2=0$, so $y=(C_1+C_2x)e^{-6x}$.
+- $y(0)=C_1=3$
+- $y'(0)=C_2-6C_1=-36\Rightarrow C_2=-18$
+
+The repeated root means the second solution carries an extra factor of $x$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Its derivative at zero is -18 - 18 = -36, matching the condition.
+@@ option B | incorrect
+Its slope at zero is 25 - 18 = 7, not the required -36.
+@@ option C | incorrect
+The linear coefficient of 20 gives an initial slope of +2, a rising curve instead of the steeply falling one required.
+@@ option D | incorrect
+Its slope at zero is -12 - 18 = -30, which is not -36.
+@@ takeaways | GATE takeaway
+Check the derivative condition in each option.

@@ -1,0 +1,637 @@
+# GATE 2015 EC-1 - b02
+
+=== 2015 | EC-1 | 1 | EC | 34
+status: verified
+derived: C
+@@ concept | Concept: Ampere's law
+$H_\phi=\dfrac{I}{2\pi r}$ outside a long wire.
+@@ understanding | Understanding the question
+Find how the field of a long wire varies with distance.
+@@ solution | Step-by-step solution
+Ampere's law on a circle of radius $r$ gives $H_\phi\cdot2\pi r=I$, so $H_\phi=I/(2\pi r)$. This falls off as $1/r$, a hyperbolic curve that is convex.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+A constant field would need the enclosed current to grow with the radius.
+@@ option B | incorrect
+The field does not fall linearly, since it is inversely proportional to r.
+@@ option C | correct
+The curve follows one over r, falling steeply first and then slowly.
+@@ option D | incorrect
+This curve bends downward, but a 1/r curve is concave upward.
+@@ takeaways | GATE takeaway
+Line source fields fall as 1/r and point source fields as 1/r squared.
+
+=== 2015 | EC-1 | 1 | EC | 35
+status: verified
+derived: 8.85
+@@ concept | Concept: phase constant
+$\lambda=2\pi/\beta$.
+@@ understanding | Understanding the question
+Read the phase constant from the argument and convert it to wavelength.
+@@ solution | Step-by-step solution
+Here $\beta=1/\sqrt2$ rad/m, so
+$$\lambda=\frac{2\pi}{\beta}=2\sqrt2\,\pi=8.886\ \text m.$$
+
+The angular frequency $10^8$ rad/s is not needed for this.
+@@ final | Final answer
+**8.886 m**
+@@ takeaways | GATE takeaway
+The coefficient of z is the phase constant beta.
+
+=== 2015 | EC-1 | 1 | EC | 36
+status: verified
+derived: B
+@@ concept | Concept: repeated roots
+$y=(C_1+C_2t)e^{mt}$.
+@@ understanding | Understanding the question
+Solve the characteristic equation and apply both initial conditions.
+@@ solution | Step-by-step solution
+$(m+1)^2=0$, so $y=(C_1+C_2t)e^{-t}$. Then $y(0)=C_1=1$ and $y'(0)=C_2-C_1=1$, giving $C_2=2$.
+
+The solution is therefore $(1+2t)e^{-t}$.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+It uses a positive exponent, but the characteristic root is minus one.
+@@ option B | correct
+It satisfies y(0) = 1 and y'(0) = 2 - 1 = 1 with the correct exponent.
+@@ option C | incorrect
+Its value at t = 0 is 2, which violates the first initial condition.
+@@ option D | incorrect
+The exponent has the wrong sign and the slope at zero would be minus one.
+@@ takeaways | GATE takeaway
+Eliminate options using y(0) before differentiating.
+
+=== 2015 | EC-1 | 1 | EC | 37
+status: verified
+derived: A
+@@ concept | Concept: solenoidal and irrotational fields
+Solenoidal means zero divergence; irrotational means zero curl.
+@@ understanding | Understanding the question
+Compute the divergence and the curl of the vector field.
+@@ solution | Step-by-step solution
+$$\nabla\cdot\vec P=3x^2y-2x^2y-x^2y=0.$$
+The $z$ component of the curl is $-2xy^2-x^3$, which is not identically zero.
+
+Hence the field is solenoidal but not irrotational.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The divergence vanishes everywhere while the curl does not vanish.
+@@ option B | incorrect
+The curl is non-zero, so the field cannot be called irrotational.
+@@ option C | incorrect
+The divergence is exactly zero, so the field is solenoidal.
+@@ option D | incorrect
+A non-zero curl component rules out the field being irrotational.
+@@ takeaways | GATE takeaway
+One non-zero curl component is enough to reject irrotationality.
+
+=== 2015 | EC-1 | 1 | EC | 38
+status: verified
+derived: B
+@@ concept | Concept: sketching using the derivative
+Sign changes of $f'$ locate the extrema.
+@@ understanding | Understanding the question
+Differentiate and find where the function rises or falls.
+@@ solution | Step-by-step solution
+$f'(x)=e^{-x}(x-x^2)=-x(x-1)e^{-x}$. For $x>0$: $f$ rises on $(0,1)$ from $f(0)=1$ to $f(1)=3/e\approx1.1$, then decays towards zero.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The function increases between 0 and 1, so it is not monotonically decreasing.
+@@ option B | correct
+It starts at one, rises slightly to a peak at x = 1 and then decays.
+@@ option C | incorrect
+There is no initial dip, since the derivative is positive just after zero.
+@@ option D | incorrect
+The function is always positive, so it can never cross below zero.
+@@ takeaways | GATE takeaway
+Check f(0), the sign of f' and the limit at infinity.
+
+=== 2015 | EC-1 | 1 | EC | 39
+status: verified
+derived: 0.95
+@@ concept | Concept: constrained maximisation
+Parametrise the ellipse as $x=\cos\theta$, $y=\tfrac12\sin\theta$.
+@@ understanding | Understanding the question
+Express the area with one parameter and maximise it.
+@@ solution | Step-by-step solution
+The rectangle has sides $2x$ and $2y$:
+$$A=4xy=4\cos\theta\cdot\tfrac12\sin\theta=\sin2\theta.$$
+The maximum is $1$ at $\theta=45^\circ$.
+@@ final | Final answer
+**1**
+@@ takeaways | GATE takeaway
+For ellipse with semi-axes a and b the maximum rectangle area is 2ab.
+
+=== 2015 | EC-1 | 1 | EC | 40
+status: verified
+derived: C
+@@ concept | Concept: second order standard form
+$s^2+2\zeta\omega_ns+\omega_n^2$.
+@@ understanding | Understanding the question
+Compare the characteristic equation with the standard second order form.
+@@ solution | Step-by-step solution
+The characteristic equation is $s^2+\dfrac RLs+\dfrac1{LC}=0$. So $\omega_n=1/\sqrt{LC}$ and
+$$\zeta=\frac{R}{2L\,\omega_n}=\frac R2\sqrt{\frac CL}.$$
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+This expression is twice the square of the damping ratio, not the ratio itself.
+@@ option B | incorrect
+This is the reciprocal of option A and grows as damping becomes weaker.
+@@ option C | correct
+Matching the coefficient of s gives exactly this expression for zeta.
+@@ option D | incorrect
+This is the reciprocal of the damping ratio and equals twice the Q factor.
+@@ takeaways | GATE takeaway
+For series RLC, zeta = 1/(2Q).
+
+=== 2015 | EC-1 | 1 | EC | 41
+status: verified
+derived: 2.48
+@@ concept | Concept: first order step response
+$v_c(t)=V_{th}(1-e^{-t/R_{th}C})$.
+@@ understanding | Understanding the question
+Find the Thevenin equivalent seen by the capacitor.
+@@ solution | Step-by-step solution
+$V_{th}=10\times\dfrac25=4$ V and $R_{th}=3\|2=1.2\ \Omega$, so $\tau=1.2\times\dfrac56=1$ s.
+$$v_c(1)=4(1-e^{-1})=2.53\ \text V$$
+@@ final | Final answer
+**2.53 V**
+@@ takeaways | GATE takeaway
+Thevenize around the capacitor to get the time constant.
+
+=== 2015 | EC-1 | 1 | EC | 42
+status: verified
+derived: 1.6
+@@ concept | Concept: maximum power to a resistive load
+With complex $Z_{th}$, choose $R_L=|Z_{th}|$.
+@@ understanding | Understanding the question
+Find the Thevenin equivalent and then the power in the best resistive load.
+@@ solution | Step-by-step solution
+$V_{th}=4\cdot\dfrac{j2}{2+j2}$, $|V_{th}|=2.828$ V, and $Z_{th}=2\|j2=1+j1\ \Omega$. So $R_L=\sqrt2\ \Omega$.
+$$P=\frac{|V_{th}|^2R_L}{(1+R_L)^2+1}=\frac{8\times1.414}{6.828}=1.66\ \text W$$
+@@ final | Final answer
+**1.66 W**
+@@ takeaways | GATE takeaway
+A purely resistive load cannot cancel reactance, so RL equals the magnitude of Zth.
+
+=== 2015 | EC-1 | 1 | EC | 43
+status: verified
+derived: 2.4
+@@ concept | Concept: junction capacitance
+$C_J\propto\dfrac{1}{\sqrt{V_{bi}+V_R}}$ for an abrupt junction.
+@@ understanding | Understanding the question
+Scale the capacitance by the square root of the total junction voltage.
+@@ solution | Step-by-step solution
+$$\frac{C_2}{5}=\sqrt{\frac{0.75+1.25}{0.75+7.25}}=\sqrt{\frac28}=\frac12\Rightarrow C_2=2.5\ \text{pF}.$$
+
+The total junction voltage becomes four times larger, so the capacitance halves.
+@@ final | Final answer
+**2.5 pF**
+@@ takeaways | GATE takeaway
+Always add the built-in potential to the reverse bias.
+
+=== 2015 | EC-1 | 1 | EC | 44
+status: verified
+derived: 19
+@@ concept | Concept: output resistance
+$r_o\approx\dfrac{1}{\lambda I_D}$.
+@@ understanding | Understanding the question
+Apply the channel length modulation formula for output resistance.
+@@ solution | Step-by-step solution
+$$r_o=\frac{1}{\lambda I_D}=\frac{1}{0.05\times10^{-3}}=20\ \text k\Omega.$$
+Using the current without modulation changes this only by about 2.5%.
+@@ final | Final answer
+**20 kΩ**
+@@ takeaways | GATE takeaway
+Output resistance is inversely proportional to drain current.
+
+=== 2015 | EC-1 | 1 | EC | 45
+status: verified
+derived: 28
+@@ concept | Concept: hole diffusion current
+$J_p=\dfrac{qD_pp_{n0}}{L_p}\left(e^{V/V_T}-1\right)$.
+@@ understanding | Understanding the question
+Find the minority hole concentration and diffusion length in the n side.
+@@ solution | Step-by-step solution
+- $L_p=\sqrt{36\times10^{-4}}=0.06$ cm
+- $p_{n0}=10^{20}/10^{15}=10^5$ cm$^{-3}$
+- $e^{208/26}=e^8=2981$
+
+$$J_p=\frac{1.6\times10^{-19}\times36\times10^5}{0.06}\times2980=28.6\ \text{nA/cm}^2$$
+@@ final | Final answer
+**28.6 nA/cm²**
+@@ takeaways | GATE takeaway
+Holes injected into the n side depend on donor doping and hole parameters.
+
+=== 2015 | EC-1 | 1 | EC | 46
+status: verified
+derived: A
+@@ concept | Concept: minterms and maxterms
+The maxterms are the indices missing from the minterm list.
+@@ understanding | Understanding the question
+List the minterms and write maxterms for the remaining rows.
+@@ solution | Step-by-step solution
+The minterms are $2,4,6,7$, so the maxterms are $0,1,3,5$:
+$$(X+Y+Z)(X+Y+\bar Z)(X+\bar Y+\bar Z)(\bar X+Y+\bar Z).$$
+
+A maxterm is formed for each row where $F=0$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Its four factors correspond exactly to the missing rows 0, 1, 3 and 5.
+@@ option B | incorrect
+These factors correspond to rows 2, 5, 6 and 7, which include minterms.
+@@ option C | incorrect
+It includes factors for rows 2 and 7, where the function equals one.
+@@ option D | incorrect
+It includes factors for rows 4 and 6, where the function equals one.
+@@ takeaways | GATE takeaway
+In a maxterm, a variable is complemented when its bit is 1.
+
+=== 2015 | EC-1 | 1 | EC | 47
+status: verified
+derived: 40
+@@ concept | Concept: propagation delay timing
+Follow each signal change through the gates one delay at a time.
+@@ understanding | Understanding the question
+Draw the timing of the XOR inputs after the inputs flip.
+@@ solution | Step-by-step solution
+- Inverter output rises at 20 ns, so the AND output rises at 40 ns.
+- $C$ is 1 from $t=0$.
+- The XOR sees unequal inputs from 0 to 40 ns, so $Z=1$ from 20 ns to 60 ns.
+
+Duration $=40$ ns.
+@@ final | Final answer
+**40 ns**
+@@ takeaways | GATE takeaway
+Unequal path delays into a gate produce pulses at the output.
+
+=== 2015 | EC-1 | 1 | EC | 48
+status: verified
+derived: B
+@@ concept | Concept: majority logic
+Evaluate the composite function for each value of $c$.
+@@ understanding | Understanding the question
+Simplify the expression for c equal to 0 and c equal to 1.
+@@ solution | Step-by-step solution
+- $c=0$: $M(a,b,0)=ab$ and $M(a,b,1)=a+b$. So $F=M(\overline{ab},a+b,0)=\overline{ab}(a+b)=a\oplus b$.
+- $c=1$: $M(a,b,1)=a+b$ and $M(a,b,0)=ab$. So $F=M(\overline{a+b},ab,1)=\overline{a+b}+ab=\overline{a\oplus b}$.
+
+Hence $F=a\oplus b\oplus c$.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+A NAND gate would be zero only for all ones, which this function is not.
+@@ option B | correct
+The result equals a XOR b XOR c, which is the three input XOR gate.
+@@ option C | incorrect
+A NOR gate would be one only for all zeros, but F is zero there.
+@@ option D | incorrect
+XNOR is the complement of the function obtained from this expression.
+@@ takeaways | GATE takeaway
+Test with c = 0 and c = 1 to reduce three variables to two.
+
+=== 2015 | EC-1 | 1 | EC | 49
+status: verified
+derived: A
+@@ concept | Concept: diode connected MOSFET
+With gate tied to drain the device is always in saturation.
+@@ understanding | Understanding the question
+Express the drain current in terms of the source voltage.
+@@ solution | Step-by-step solution
+$V_{GS}=V_{DS}=V_{DD}-V_{SS}$, so the device is saturated whenever it is on:
+$$I_D=K(V_{DD}-V_{SS}-V_{th})^2,$$
+a falling parabola that becomes zero at $V_{SS}=V_{DD}-V_{th}$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The square law gives a convex fall to zero at VDD minus the threshold.
+@@ option B | incorrect
+The current is largest at zero source voltage, so it cannot start at zero.
+@@ option C | incorrect
+Raising the source reduces the gate drive, so current cannot increase.
+@@ option D | incorrect
+The dependence is quadratic, so the graph is not a straight line.
+@@ takeaways | GATE takeaway
+A diode-connected MOSFET follows the square law.
+
+=== 2015 | EC-1 | 1 | EC | 50
+status: verified
+derived: 249
+@@ concept | Concept: constant current bridge excitation
+Negative feedback fixes the voltage across the 50 Ω resistor.
+@@ understanding | Understanding the question
+Find the bridge current and then the difference of the two midpoint voltages.
+@@ solution | Step-by-step solution
+The inverting input is at 1 V, so the loop current is $1/50=20$ mA. Both bridge arms total 500 Ω, so each takes 10 mA.
+$$V_0=10\,\text{mA}\times250\left[(1+\delta)-(1-\delta)\right]=10\times500\times0.05=250\ \text{mV}$$
+@@ final | Final answer
+**250 mV**
+@@ takeaways | GATE takeaway
+The series 100 ohm resistors do not affect the bridge current.
+
+=== 2015 | EC-1 | 1 | EC | 51
+status: verified
+derived: D
+@@ concept | Concept: Wien bridge oscillator
+Loop gain must be 1 with zero phase.
+@@ understanding | Understanding the question
+Find the frequency of zero phase and the gain required there.
+@@ solution | Step-by-step solution
+With series arm $2R$, $C$ and parallel arm $R$, $2C$:
+$$\omega_0=\frac{1}{\sqrt{(2R)(C)(R)(2C)}}=\frac1{2RC}.$$
+The feedback factor is $\dfrac{1}{1+\frac{2R}{R}+\frac{2C}{C}}=\dfrac15$, so $1+R_1/R_2=5$, giving $R_1=4R_2$.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+Both the frequency and the gain condition assume equal components in the two arms.
+@@ option B | incorrect
+The gain condition is right but the frequency ignores the factors of two.
+@@ option C | incorrect
+The frequency is right but a gain of two cannot overcome an attenuation of five.
+@@ option D | correct
+The frequency is 1/(2RC) and a gain of five needs R1 equal to four R2.
+@@ takeaways | GATE takeaway
+Do not assume the gain of 3 unless both arms have equal R and C.
+
+=== 2015 | EC-1 | 1 | EC | 52
+status: verified
+derived: 83.5
+@@ concept | Concept: logarithmic junction voltage
+$\Delta V_{BE}=V_T\ln(I_1/I_2)$.
+@@ understanding | Understanding the question
+Scale the thermal voltage to 50 °C and use the current ratio.
+@@ solution | Step-by-step solution
+$V_T(323\,\text K)=26\times\dfrac{323}{300}=27.99$ mV.
+$$V_{12}=V_T\ln\frac{80}{4}=27.99\times2.996=83.9\ \text{mV}$$
+
+The voltage $V_1$ is higher because $T_1$ carries the larger current.
+@@ final | Final answer
+**83.9 mV**
+@@ takeaways | GATE takeaway
+The saturation current cancels for identical transistors.
+
+=== 2015 | EC-1 | 1 | EC | 53
+status: verified
+derived: C
+@@ concept | Concept: DFT circular shift property
+Multiplying the DFT by a linear phase circularly shifts the sequence.
+@@ understanding | Understanding the question
+Recognise the matrices as a DFT, a phase factor and an inverse DFT.
+@@ solution | Step-by-step solution
+$[A,B,C]$ is the 3-point DFT of $x=[a,b,c]$. The diagonal matrix multiplies $X[k]$ by $W_3^{2k}$, and the last matrix is the inverse DFT:
+$$y[n]=x[(n+2)\bmod3].$$
+So $[p,q,r]=[c,a,b]$.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+A circular shift preserves the cyclic order, which this arrangement does not.
+@@ option B | incorrect
+This corresponds to a shift of one in the other direction, from factor W to the k.
+@@ option C | correct
+A shift index of two starts the sequence at c, then a and b follow.
+@@ option D | incorrect
+Reversal of the sequence is not produced by multiplying with a linear phase.
+@@ takeaways | GATE takeaway
+A phase factor in frequency means a circular shift in time.
+
+=== 2015 | EC-1 | 1 | EC | 54
+status: verified
+derived: C
+@@ concept | Concept: poles of a recursive filter
+Roots of the denominator of $H(z)$.
+@@ understanding | Understanding the question
+Write the difference equation from the diagram and factor its denominator.
+@@ solution | Step-by-step solution
+$$y[n]=x[n]+\tfrac56y[n-1]-\tfrac16y[n-2].$$
+$$z^2-\tfrac56z+\tfrac16=0\Rightarrow z=\tfrac12,\ \tfrac13.$$
+
+Both poles lie inside the unit circle, so the system is stable.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+These are the reciprocals of the poles, obtained by solving in z inverse.
+@@ option B | incorrect
+One root is correct but the other has been inverted by mistake.
+@@ option C | correct
+The quadratic factors as (z - 1/2)(z - 1/3), giving these poles.
+@@ option D | incorrect
+One root is inverted; both poles must lie inside the unit circle here.
+@@ takeaways | GATE takeaway
+Feedback gains appear with reversed sign in the denominator.
+
+=== 2015 | EC-1 | 1 | EC | 55
+status: verified
+derived: A
+@@ concept | Concept: conjugate symmetry
+Poles and zeros in conjugate pairs with a real gain give a real impulse response.
+@@ understanding | Understanding the question
+Deduce the nature of h[n] from the symmetry of the pole-zero plot.
+@@ solution | Step-by-step solution
+The poles occur in conjugate pairs, so
+$$H(z)=K\frac{z^4}{z^4+0.25}.$$
+$h[0]=1$ gives $K=1$. All coefficients are real, so $h[n]$ is real for every $n$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+A rational function with real coefficients has a real impulse response.
+@@ option B | incorrect
+h[0] equals one, which is real, so the response is not purely imaginary.
+@@ option C | incorrect
+Odd samples are zero, which is real, so realness is not limited to even n.
+@@ option D | incorrect
+Odd samples vanish and are not non-zero imaginary numbers.
+@@ takeaways | GATE takeaway
+Conjugate symmetric poles and zeros mean real coefficients.
+
+=== 2015 | EC-1 | 1 | EC | 56
+status: verified
+derived: 25
+@@ concept | Concept: magnitude condition
+$|G(s)H(s)|=1$ at any point on the root locus.
+@@ understanding | Understanding the question
+Evaluate the magnitude of each factor at the given point.
+@@ solution | Step-by-step solution
+At $s=-1+j2$: $|s+8|=\sqrt{53}$, $|s^2-9|=|-12-j4|=\sqrt{160}$ and $|s+4|=\sqrt{13}$.
+$$K=\frac{\sqrt{53}\sqrt{160}}{\sqrt{13}}=25.5$$
+@@ final | Final answer
+**25.5**
+@@ takeaways | GATE takeaway
+Use the magnitude condition to get the gain at a known locus point.
+
+=== 2015 | EC-1 | 1 | EC | 57
+status: verified
+derived: 0.5
+@@ concept | Concept: lead network
+The zero is at $s=-1/(RC)$.
+@@ understanding | Understanding the question
+Match the zero of the network with the zero of the given function.
+@@ solution | Step-by-step solution
+For the RC lead network, $G_c(s)=\dfrac{s+1/RC}{s+1/(\alpha RC)}$. Comparing zeros, $1/RC=2$, so $RC=0.5$ s.
+
+The pole at $-4$ corresponds to $\alpha=0.5$.
+@@ final | Final answer
+**0.5**
+@@ takeaways | GATE takeaway
+In a lead network the series RC branch sets the zero.
+
+=== 2015 | EC-1 | 1 | EC | 58
+status: verified
+derived: A
+@@ concept | Concept: Routh criterion for a cubic
+All coefficients positive and the inner product exceeds the outer product.
+@@ understanding | Understanding the question
+Form the characteristic equation and apply the stability conditions.
+@@ solution | Step-by-step solution
+The characteristic equation is $s^3+2s^2+K_Ps+K_I=0$. Stability needs $K_I>0$ and $2K_P>K_I$, that is
+$$K_P>\frac{K_I}{2}>0.$$
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It states both conditions from the Routh array for this cubic.
+@@ option B | incorrect
+This reverses the roles of the two gains in the inner product condition.
+@@ option C | incorrect
+This does not require KI to be positive and uses the wrong inequality.
+@@ option D | incorrect
+This puts the factor of two on the integral gain, which is incorrect.
+@@ takeaways | GATE takeaway
+For s^3 + as^2 + bs + c, require a, c > 0 and ab > c.
+
+=== 2015 | EC-1 | 1 | EC | 59
+status: verified
+derived: 0.39
+@@ concept | Concept: Bayes' theorem
+$P(X|Y)=\dfrac{P(Y|X)P(X)}{P(Y)}$.
+@@ understanding | Understanding the question
+Find the probability of receiving 0 and then apply Bayes' rule.
+@@ solution | Step-by-step solution
+$$P(Y=0)=0.2\times\tfrac67+0.8\times\tfrac17=\tfrac27.$$
+$$P(X=1|Y=0)=\frac{0.8/7}{2/7}=0.4$$
+
+The prior probability of a 1 drops from 0.8 to 0.4 after a 0 is received.
+@@ final | Final answer
+**0.4**
+@@ takeaways | GATE takeaway
+The denominator is the total probability over both transmitted bits.
+
+=== 2015 | EC-1 | 1 | EC | 60
+status: verified
+derived: 400
+@@ concept | Concept: GSM multiple access
+Each 200 kHz carrier serves 8 users by time division.
+@@ understanding | Understanding the question
+Find how many carriers are needed for twelve users.
+@@ solution | Step-by-step solution
+Twelve users need $\lceil 12/8\rceil=2$ carriers, each of 200 kHz:
+$$2\times200=400\ \text{kHz}.$$
+
+The number of users per carrier is fixed at 8 by the TDMA frame.
+@@ final | Final answer
+**400 kHz**
+@@ takeaways | GATE takeaway
+Round the number of carriers up to the next integer.
+
+=== 2015 | EC-1 | 1 | EC | 61
+status: verified
+derived: 349
+@@ concept | Concept: spectra of square law terms
+$x^2(t)$ has components near DC and near twice the carrier.
+@@ understanding | Understanding the question
+Keep the wanted term inside the passband and the unwanted terms outside it.
+@@ solution | Step-by-step solution
+The carrier is 1200 Hz. $x^2=\tfrac12m^2(1+\cos4800\pi t)$.
+- $10x$ occupies $1200\pm W$: $W<500$.
+- Baseband $m^2$ reaches $2W$: $2W<700$.
+- Term at $2400\pm2W$: $2400-2W>1700$.
+
+Hence $W<350$ Hz.
+@@ final | Final answer
+**350 Hz**
+@@ takeaways | GATE takeaway
+Squaring a signal doubles its bandwidth.
+
+=== 2015 | EC-1 | 1 | EC | 62
+status: verified
+derived: D
+@@ concept | Concept: MAP decision rule
+Choose the larger weighted density; the error is the area of the smaller one.
+@@ understanding | Understanding the question
+Compare the weighted densities where the two ranges overlap.
+@@ solution | Step-by-step solution
+The weighted densities are $\tfrac13\cdot\tfrac14=\tfrac1{12}$ and $\tfrac23\cdot\tfrac16=\tfrac19$. They overlap on $[-1,1]$. There decide 1, and the error is
+$$P_e=\tfrac1{12}\times2=\tfrac16.$$
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+The densities overlap, so some received values are ambiguous and error is possible.
+@@ option B | incorrect
+This is the height of the smaller weighted density without the overlap width.
+@@ option C | incorrect
+This is the height of the larger weighted density, not the error probability.
+@@ option D | correct
+The smaller weighted density integrated over the overlap of width two gives 1/6.
+@@ takeaways | GATE takeaway
+Include the prior probabilities before comparing densities.
+
+=== 2015 | EC-1 | 1 | EC | 63
+status: verified
+derived: C
+@@ concept | Concept: mode indices
+$H_z\propto\cos\dfrac{m\pi x}{a}\cos\dfrac{n\pi y}{b}$ for TE modes.
+@@ understanding | Understanding the question
+Identify the mode type and the two indices from the field expression.
+@@ solution | Step-by-step solution
+A non-zero $H_z$ means a **TE** mode. $m=25a=2$ and $n=30.3b\approx1$, so the mode is $TE_{21}$.
+
+The values $25\pi=2\pi/a$ and $30.3\pi\approx\pi/b$ confirm this.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+A TM mode has no longitudinal magnetic field, so this cannot be TM.
+@@ option B | incorrect
+A TM mode has Hz equal to zero, which contradicts the given field.
+@@ option C | correct
+Hz is non-zero with two half-waves along x and one along y.
+@@ option D | incorrect
+The indices are interchanged; m along x is 2 and n along y is 1.
+@@ takeaways | GATE takeaway
+A longitudinal H field means TE; a longitudinal E field means TM.
+
+=== 2015 | EC-1 | 1 | EC | 64
+status: verified
+derived: 53
+@@ concept | Concept: Poynting flux through a tilted surface
+$P=\vec S_{avg}\cdot\hat n\,A$.
+@@ understanding | Understanding the question
+Find the average power density and project it on the surface normal.
+@@ solution | Step-by-step solution
+$$S_{avg}=\frac{E_0^2}{2\eta_0}=\frac{(24\pi)^2}{240\pi}=2.4\pi\ \text{W/m}^2\ (\text{along }x).$$
+The normal is $(1,1,0)/\sqrt2$, so
+$$P=\frac{2.4\pi\times0.01}{\sqrt2}=53.3\ \text{mW}.$$
+@@ final | Final answer
+**53.3 mW**
+@@ takeaways | GATE takeaway
+Only the area projected across the propagation direction collects power.
+
+=== 2015 | EC-1 | 1 | EC | 65
+status: verified
+derived: 0.08
+@@ concept | Concept: matched lossy medium
+$\eta=\eta_0\sqrt{\mu_r/\varepsilon_r}$ and $\gamma=jk_0\sqrt{\mu_r\varepsilon_r}$.
+@@ understanding | Understanding the question
+Check the reflection at the boundary and then apply the attenuation.
+@@ solution | Step-by-step solution
+Since $\mu_r=\varepsilon_r$, $\eta=\eta_0$: no reflection, so 10 V/m enters.
+
+$\gamma=jk_0(1-j2)=2k_0+jk_0$ with $k_0=23.04$ rad/m, so $\alpha=46.08$ Np/m.
+$$|E|=10\,e^{-46.08\times0.1}=0.1\ \text{V/m}$$
+@@ final | Final answer
+**0.1 V/m**
+@@ takeaways | GATE takeaway
+Equal relative permittivity and permeability give an impedance matched boundary.

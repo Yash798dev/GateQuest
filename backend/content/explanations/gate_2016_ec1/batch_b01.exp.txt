@@ -1,0 +1,845 @@
+# GATE 2016 EC-1 - b01
+
+=== 2016 | EC-1 | 1 | GA | 1
+status: verified
+derived: A
+@@ concept | Concept: superlatives
+A superlative takes the article "the", and "one of the" is followed by a plural noun.
+@@ understanding | Understanding the question
+Pick the phrase that uses the superlative correctly.
+@@ solution | Step-by-step solution
+"Highest" is a superlative and needs the article **the**. The construction "one of the highest" must be followed by the plural "peaks". Only "the highest peak in the world" is correct.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It has the required article before the superlative and a singular noun for a single mountain.
+@@ option B | incorrect
+The article "the" is missing before the superlative, which is not acceptable.
+@@ option C | incorrect
+It lacks the article and uses a singular noun after "one of", both of which are errors.
+@@ option D | incorrect
+After "one of the highest" the noun must be plural, that is "peaks" and not "peak".
+@@ takeaways | GATE takeaway
+"One of the + superlative + plural noun"; a single superlative takes "the".
+
+=== 2016 | EC-1 | 1 | GA | 2
+status: verified
+derived: B
+@@ concept | Concept: commonly confused words
+"Lose" is the verb meaning to be deprived of something.
+@@ understanding | Understanding the question
+Choose the correct verb to ask what was taken.
+@@ solution | Step-by-step solution
+After "did you" the base form of a verb is needed. The verb meaning to be deprived of something is **lose**.
+
+"Did you" already marks the past tense, so the main verb stays in its base form.
+@@ final | Final answer
+**Option B - lose.**
+@@ option A | incorrect
+"Loose" is an adjective meaning not tight, so it cannot follow "did you" here.
+@@ option B | correct
+It is the base form of the verb for being deprived of property, which fits a theft.
+@@ option C | incorrect
+"Loss" is a noun, but the sentence needs a verb after the auxiliary "did".
+@@ option D | incorrect
+"Louse" is an insect and has no meaningful use in this question.
+@@ takeaways | GATE takeaway
+Lose (verb), loss (noun), loose (adjective).
+
+=== 2016 | EC-1 | 1 | GA | 3
+status: verified
+derived: A
+@@ concept | Concept: contrast with "despite"
+"Despite" requires the two clauses to contrast with each other.
+@@ understanding | Understanding the question
+Pick the pair that produces a sensible contrast.
+@@ solution | Step-by-step solution
+"Despite" signals that a positive quality of the medicine does not lead to the expected result. A medicine that is **effective** would normally be **prescribed** widely, so this pair gives the contrast.
+@@ final | Final answer
+**Option A - effectiveness, prescribed.**
+@@ option A | correct
+It works well yet doctors do not often prescribe it, which is exactly the contrast needed.
+@@ option B | incorrect
+"Availability in treating diabetes" is not idiomatic and gives a weak contrast.
+@@ option C | incorrect
+"Prescription in treating diabetes" does not describe a quality of the medicine.
+@@ option D | incorrect
+"Proscribed" means forbidden, so saying it is not widely banned gives no contrast.
+@@ takeaways | GATE takeaway
+Find the logical signal word first, then test each pair against it.
+
+=== 2016 | EC-1 | 1 | GA | 4
+status: verified
+derived: A
+@@ concept | Concept: percentage of percentage
+Split the total into groups and find the share of apples in each.
+@@ understanding | Understanding the question
+Count apples among both ripe and unripe fruit.
+@@ solution | Step-by-step solution
+- Unripe: $15\%$ of $5692000 = 853800$; apples $=45\% = 384210$.
+- Ripe: $4838200$; apples $=100-66=34\%$, that is $1644988$.
+
+Total apples $=384210+1644988=2029198$.
+@@ final | Final answer
+**Option A - 2029198.**
+@@ option A | correct
+It adds the unripe apples to the 34 percent of ripe fruit that are not oranges.
+@@ option B | incorrect
+This number does not follow from the given percentages of apples in each group.
+@@ option C | incorrect
+It overstates the apple share, which is only about 35.65 percent of the whole pile.
+@@ option D | incorrect
+This is close to the number of oranges, since it is far more than half the pile.
+@@ takeaways | GATE takeaway
+For ripe fruit, convert the orange percentage into the apple percentage first.
+
+=== 2016 | EC-1 | 1 | GA | 5
+status: verified
+derived: C
+@@ concept | Concept: inequalities
+Arun's distance lies strictly between Ahmed's and Susan's.
+@@ understanding | Understanding the question
+Find a distance consistent with the ordering.
+@@ solution | Step-by-step solution
+Arun is farther than Ahmed (5 km) and closer than Susan (7 km):
+$$5<d<7.$$
+Only $6.02$ lies in this range.
+
+Distances such as 3 km or 4.99 km fail the lower bound, and 7.01 km fails the upper bound.
+@@ final | Final answer
+**Option C - 6.02 km.**
+@@ option A | incorrect
+Three kilometres is closer than Ahmed, which contradicts Arun being farther than Ahmed.
+@@ option B | incorrect
+4.99 km is just short of Ahmed's 5 km, so Arun would be closer than Ahmed.
+@@ option C | correct
+It is above 5 and below 7, satisfying both conditions on Arun's distance.
+@@ option D | incorrect
+7.01 km is farther than Susan, contradicting that Arun lives closer than Susan.
+@@ takeaways | GATE takeaway
+Michael's distance is irrelevant information.
+
+=== 2016 | EC-1 | 1 | GA | 6
+status: verified
+derived: C
+@@ concept | Concept: conditional probability
+Multiply the probability of infection by the conditional probability of no disease.
+@@ understanding | Understanding the question
+Find the share who are infected yet do not develop the disease.
+@@ solution | Step-by-step solution
+$P(\text{infected})=0.5$ and $P(\text{no symptoms}\mid\text{infected})=1-0.3=0.7$.
+$$0.5\times0.7=0.35=35\%.$$
+
+The remaining half of the travellers are never infected and are not counted.
+@@ final | Final answer
+**Option C - 35.**
+@@ option A | incorrect
+Fifteen percent is the share that is infected and does develop the disease.
+@@ option B | incorrect
+Thirty-three does not arise from any product of the given probabilities.
+@@ option C | correct
+It is half of the population times the seventy percent who show no symptoms.
+@@ option D | incorrect
+Thirty-seven is not obtained from the 50 percent and 30 percent figures.
+@@ takeaways | GATE takeaway
+Read carefully whether the question asks for those with or without symptoms.
+
+=== 2016 | EC-1 | 1 | GA | 7
+status: verified
+derived: B
+@@ concept | Concept: inference from a passage
+A valid inference must follow from the statements given.
+@@ understanding | Understanding the question
+Decide which of the four statements the passage supports.
+@@ solution | Step-by-step solution
+- (i): the passage says he assisted them, not that they kept asking. Not implied.
+- (ii): he was confident of reciprocation, the opposite. False.
+- (iii): "confident that they would reciprocate". Valid.
+- (iv): events "proved him wrong" about their reciprocating, so they did not help. Valid.
+@@ final | Final answer
+**Option B - (iii) and (iv).**
+@@ option A | incorrect
+Neither statement is supported; the second directly contradicts his confidence.
+@@ option B | correct
+The confidence is stated outright and the last sentence shows that it was misplaced.
+@@ option C | incorrect
+It omits that the friends failed him, which the final sentence clearly implies.
+@@ option D | incorrect
+It omits his confidence in their help, which the passage states explicitly.
+@@ takeaways | GATE takeaway
+"Proved him wrong" refers back to the last belief mentioned.
+
+=== 2016 | EC-1 | 1 | GA | 8
+status: verified
+derived: D
+@@ concept | Concept: ordering
+Combine the two age comparisons into one chain.
+@@ understanding | Understanding the question
+Find the statement that is forced by the information.
+@@ solution | Step-by-step solution
+Leela > Pavithra and Shiva > Leela in age, so **Shiva > Leela > Pavithra**. Pavithra is the youngest. Nothing is said about Shiva's chess results.
+@@ final | Final answer
+**Option D - Pavithra is the youngest.**
+@@ option A | incorrect
+No information at all is given about how often Shiva wins or loses a game.
+@@ option B | incorrect
+Shiva is older than Leela, so Leela cannot be the oldest of the three.
+@@ option C | incorrect
+The passage compares only Pavithra and Leela at chess, not Shiva and Pavithra.
+@@ option D | correct
+The age chain Shiva, Leela, Pavithra places her below both of the others.
+@@ takeaways | GATE takeaway
+Keep facts about age separate from facts about chess.
+
+=== 2016 | EC-1 | 1 | GA | 9
+status: verified
+derived: C
+@@ concept | Concept: laws of exponents
+Chain the three relations to express q as a power of itself.
+@@ understanding | Understanding the question
+Find the product of the three exponents.
+@@ solution | Step-by-step solution
+The relations say $q^a=r$, $r^b=s$ and $s^c=q$. Hence
+$$q=s^c=(r^b)^c=\left((q^a)^b\right)^c=q^{abc}.$$
+So $abc=1$ (for $q\ne1$).
+@@ final | Final answer
+**Option C - 1.**
+@@ option A | incorrect
+The product of the exponents does not depend on the values of r, q and s in this way.
+@@ option B | incorrect
+If abc were zero then q would equal one, which is not true in general.
+@@ option C | correct
+Substituting the relations one into another gives q equal to q raised to abc.
+@@ option D | incorrect
+A sum of the bases has nothing to do with the product of the exponents.
+@@ takeaways | GATE takeaway
+Cyclic exponent relations usually give a product of 1.
+
+=== 2016 | EC-1 | 1 | GA | 10
+status: verified
+derived: C
+@@ concept | Concept: work rate per hour
+Work done = hourly rate x hours worked.
+@@ understanding | Understanding the question
+Compare the hours-weighted output of Q and R over seven days.
+@@ solution | Step-by-step solution
+Q needs $25\times12=300$ h; R needs $50\times12=600$ h.
+- Q works 5 days $\times12=60$ h: work $=60/300=0.20$.
+- R works 7 days $\times18=126$ h: work $=126/600=0.21$.
+
+Ratio $=20:21$.
+@@ final | Final answer
+**Option C - 20:21.**
+@@ option A | incorrect
+The ratio 10:11 does not match the computed fractions of 0.20 and 0.21.
+@@ option B | incorrect
+This would mean Q did more work than R, but R actually completed slightly more.
+@@ option C | correct
+Q finishes one fifth and R twenty-one hundredths, giving the ratio 20 to 21.
+@@ option D | incorrect
+It is the inverse ratio, that of R's work to Q's work.
+@@ takeaways | GATE takeaway
+Convert everything to hours when daily hours differ.
+
+=== 2016 | EC-1 | 1 | EC | 11
+status: verified
+derived: C
+@@ concept | Concept: matrix of finite order
+If $M^4=I$ then powers of M repeat with period 4.
+@@ understanding | Understanding the question
+Express the inverse as a positive power of M.
+@@ solution | Step-by-step solution
+$M^4=I$ gives $M\cdot M^3=I$, so $M^{-1}=M^3$. Since $M^{4k}=I$,
+$$M^{-1}=M^{4k}M^3=M^{4k+3}.$$
+
+This works for every natural number k, since multiplying by the identity changes nothing.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+This power reduces to M itself, which is the inverse only if M squared were identity.
+@@ option B | incorrect
+This power reduces to M squared, and M times that is M cubed, not the identity.
+@@ option C | correct
+It reduces to M cubed, and M times M cubed equals M to the fourth, the identity.
+@@ option D | incorrect
+This power is the identity, which would be the inverse only if M were the identity.
+@@ takeaways | GATE takeaway
+Reduce exponents modulo the order of the matrix.
+
+=== 2016 | EC-1 | 1 | EC | 12
+status: verified
+derived: 0.9
+@@ concept | Concept: Poisson moments
+Mean and variance both equal $\lambda$, so $E[X^2]=\lambda+\lambda^2$.
+@@ understanding | Understanding the question
+Find the Poisson parameter from its second moment.
+@@ solution | Step-by-step solution
+$E[X^2]=\mathrm{Var}(X)+(E[X])^2=\lambda+\lambda^2=2$.
+So $\lambda^2+\lambda-2=0$, giving $\lambda=1$ or $-2$. The mean cannot be negative, so it is 1.
+@@ final | Final answer
+**1**
+@@ takeaways | GATE takeaway
+Second moment is not the variance; add the square of the mean.
+
+=== 2016 | EC-1 | 1 | EC | 13
+status: verified
+derived: B
+@@ concept | Concept: continuity and differentiability
+Differentiability implies continuity, but not conversely.
+@@ understanding | Understanding the question
+Judge each of the three statements.
+
+Also separate the two directions of the implication.
+@@ solution | Step-by-step solution
+$f(x)=|x|$ is continuous at 0 but not differentiable there. So **P is false** and **Q is true**. If $f'(x_0)$ exists, then $f(x)-f(x_0)\to0$, so **R is true**.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The function |x| disproves P, and both Q and R are in fact true statements.
+@@ option B | correct
+The counterexample |x| kills P, supports Q, and the standard theorem gives R.
+@@ option C | incorrect
+R is a theorem: a differentiable function is always continuous at that point.
+@@ option D | incorrect
+P is false because continuity alone does not guarantee a derivative.
+@@ takeaways | GATE takeaway
+|x| is the standard counterexample: continuous but not differentiable.
+
+=== 2016 | EC-1 | 1 | EC | 14
+status: verified
+derived: A
+@@ concept | Concept: maximum principle
+A harmonic function attains its extreme values only on the boundary.
+@@ understanding | Understanding the question
+Pick the true property of harmonic functions.
+@@ solution | Step-by-step solution
+A solution of Laplace's equation equals the average of its values on any surrounding sphere. So it cannot be larger or smaller than all its neighbours at an interior point. Extrema therefore occur only on the boundary.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+This is the maximum-minimum principle satisfied by every non-constant harmonic function.
+@@ option B | incorrect
+Separation of variables is the standard method for solving the Laplace equation.
+@@ option C | incorrect
+Harmonic functions are not only continuous but infinitely differentiable inside.
+@@ option D | incorrect
+The particular solution is fixed by the boundary conditions, by the uniqueness theorem.
+@@ takeaways | GATE takeaway
+Harmonic functions have no interior peaks or pits.
+
+=== 2016 | EC-1 | 1 | EC | 15
+status: verified
+derived: C
+@@ concept | Concept: integral of an odd function
+The running integral of an odd function from $-a$ is even and returns to zero at $+a$.
+@@ understanding | Understanding the question
+Deduce the shape of the running integral of f.
+@@ solution | Step-by-step solution
+- $F(-5)=0$.
+- For $x<0$, $f<0$, so $F$ keeps decreasing and reaches its minimum at $x=0$.
+- For $x>0$, $f>0$, so $F$ increases.
+- Since $f$ is odd, the areas cancel and $F(5)=0$.
+
+$F$ is a smooth bowl-shaped curve, as in graph C.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+F cannot rise above zero, because its value returns only to zero at x equal to 5.
+@@ option B | incorrect
+This reproduces the shape of f itself, not of its integral from minus five.
+@@ option C | correct
+It falls while f is negative, turns at zero and climbs back to zero at five.
+@@ option D | incorrect
+Integrating a continuous function gives a continuous smooth curve, not steps.
+@@ takeaways | GATE takeaway
+The slope of F is f, so read sign changes of f as turning points of F.
+
+=== 2016 | EC-1 | 1 | EC | 16
+status: verified
+derived: C
+@@ concept | Concept: eigenfunctions of LTI systems
+An everlasting complex exponential is only scaled by any LTI system.
+@@ understanding | Understanding the question
+Find the input whose shape every LTI system preserves.
+@@ solution | Step-by-step solution
+$$y(t)=\int h(\tau)e^{j\omega_0(t-\tau)}d\tau=H(j\omega_0)\,e^{j\omega_0t}.$$
+The output is the input times a constant, for every $h$.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+The step makes it start at time zero, so the output has a transient of different shape.
+@@ option B | incorrect
+A cosine gives a phase-shifted cosine, which is not a constant multiple in general.
+@@ option C | correct
+The convolution factors into a complex constant times the same exponential.
+@@ option D | incorrect
+A sine also acquires a phase shift and therefore is not merely scaled.
+@@ takeaways | GATE takeaway
+Sinusoids keep their frequency, but only the complex exponential is an eigenfunction.
+
+=== 2016 | EC-1 | 1 | EC | 17
+status: verified
+derived: B
+@@ concept | Concept: periodicity of sampled signals
+$x[n]=x(nT_s)$ is periodic only if $T_s/T$ is rational.
+@@ understanding | Understanding the question
+Find the condition for the sequence to repeat.
+@@ solution | Step-by-step solution
+We need $NT_s=kT$ for integers $N,k$, that is $T/T_s=N/k$ rational. For $T=1.2T_s=\tfrac65T_s$, the sequence repeats after $N=6$ samples (5 periods).
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The square root of two is irrational, so no whole number of samples spans whole periods.
+@@ option B | correct
+The ratio six fifths is rational, giving repetition every six samples.
+@@ option C | incorrect
+An irrational period ratio gives an aperiodic sequence, so it is not automatic.
+@@ option D | incorrect
+Periodic sequences do result whenever the two periods are commensurate.
+@@ takeaways | GATE takeaway
+Discrete periodicity needs a rational ratio of periods.
+
+=== 2016 | EC-1 | 1 | EC | 18
+status: verified
+derived: B
+@@ concept | Concept: ROC of right-sided sequences
+The ROC of a sum is the intersection of the individual ROCs.
+@@ understanding | Understanding the question
+Combine the ROCs of two causal exponentials.
+@@ solution | Step-by-step solution
+$a^nu[n]$ converges for $|z|>|a|$ and $b^nu[n]$ for $|z|>|b|$. Both must converge, so the intersection is $|z|>|b|$.
+
+Equivalently, the outermost pole of the combined transform is at radius |b|.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+Between the radii of a and b the second series diverges, so this region is too large.
+@@ option B | correct
+Outside the larger pole radius both geometric series converge.
+@@ option C | incorrect
+Right-sided sequences converge outside a circle, never inside it.
+@@ option D | incorrect
+An annulus arises for two-sided sequences, but both terms here are right-sided.
+@@ takeaways | GATE takeaway
+For a causal sequence the ROC lies outside the outermost pole.
+
+=== 2016 | EC-1 | 1 | EC | 19
+status: verified
+derived: D
+@@ concept | Concept: reciprocity in ABCD parameters
+A reciprocal two-port satisfies $AD-BC=1$.
+@@ understanding | Understanding the question
+Recall the reciprocity condition for transmission parameters.
+@@ solution | Step-by-step solution
+Reciprocity means $z_{12}=z_{21}$. In terms of ABCD parameters, $z_{12}=(AD-BC)/C$ and $z_{21}=1/C$. Equating them gives $AD-BC=1$, that is $\det T=1$.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+An involutory matrix is not the condition; a series impedance alone does not satisfy it.
+@@ option B | incorrect
+Idempotence would force the matrix to be trivial and is unrelated to reciprocity.
+@@ option C | incorrect
+A zero determinant would mean no transfer in one direction, which is not reciprocal.
+@@ option D | correct
+Equality of the two transfer impedances reduces exactly to a unit determinant.
+@@ takeaways | GATE takeaway
+Reciprocal: AD - BC = 1. Symmetric: A = D.
+
+=== 2016 | EC-1 | 1 | EC | 20
+status: verified
+derived: 12
+@@ concept | Concept: aliasing
+Sampling places copies of the spectrum at $kf_s\pm f_0$.
+@@ understanding | Understanding the question
+Find which image of the sinusoid falls inside the filter passband.
+@@ solution | Step-by-step solution
+The sampled spectrum has lines at $\pm33+46k$ Hz: $33$, $13\,(=46-33)$, $79$, and so on. Only $13$ Hz is below the 23 Hz cutoff.
+@@ final | Final answer
+**13 Hz**
+@@ takeaways | GATE takeaway
+The alias frequency is |f0 - fs| when f0 lies between fs/2 and fs.
+
+=== 2016 | EC-1 | 1 | EC | 21
+status: verified
+derived: A
+@@ concept | Concept: donor and acceptor levels
+Donor levels lie just below $E_c$; acceptor levels lie just above $E_v$.
+@@ understanding | Understanding the question
+Identify the dopant from the position of the new level.
+@@ solution | Step-by-step solution
+The level is only 0.01 eV below $E_c$, so it is a **donor level**. Donors are pentavalent atoms, which give electrons to the conduction band and make the material n-type.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+A shallow level under the conduction band comes from donors, which are pentavalent.
+@@ option B | incorrect
+Trivalent atoms are acceptors and cannot produce an n-type material.
+@@ option C | incorrect
+Pentavalent atoms supply electrons, so the result cannot be p-type.
+@@ option D | incorrect
+Acceptor levels would appear near the valence band, not near the conduction band.
+@@ takeaways | GATE takeaway
+Near Ec means donor; near Ev means acceptor.
+
+=== 2016 | EC-1 | 1 | EC | 22
+status: verified
+derived: C
+@@ concept | Concept: short channel effects
+Shortening the channel raises leakage and drive current, lowers output resistance and shifts $V_T$.
+@@ understanding | Understanding the question
+Find the two false statements about channel length scaling.
+@@ solution | Step-by-step solution
+- P: leakage increases (lower barrier, DIBL). True.
+- Q: channel length modulation gets stronger, so $r_o$ **decreases**. False.
+- R: threshold voltage **rolls off**. False.
+- S: $I_D\propto W/L$, so ON current rises. True.
+@@ final | Final answer
+**Option C - Q and R.**
+@@ option A | incorrect
+Statement P is correct, so it cannot be listed among the incorrect ones.
+@@ option B | incorrect
+Both P and S are correct statements about short channel devices.
+@@ option C | correct
+Output resistance falls and threshold voltage changes, so both claims are wrong.
+@@ option D | incorrect
+Statement S is correct, since drive current grows as the channel shortens.
+@@ takeaways | GATE takeaway
+Note the word INCORRECT before choosing.
+
+=== 2016 | EC-1 | 1 | EC | 23
+status: verified
+derived: B
+@@ concept | Concept: op-amp current source
+Negative feedback forces the emitter voltage to equal the reference node voltage.
+@@ understanding | Understanding the question
+Relate the load current to the reference voltage and R.
+@@ solution | Step-by-step solution
+The non-inverting input is at $V_{CC}-V_{ref}$. By virtual short, the emitter is at the same voltage, so the drop across $R$ is $V_{ref}$:
+$$I_E=\frac{V_{ref}}{R}.$$
+The load carries the collector current, $I_0=I_C=\dfrac{\beta}{\beta+1}I_E$.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The collector current is smaller than the emitter current, so this factor is inverted.
+@@ option B | correct
+It is the emitter current Vref over R reduced by the factor alpha of the transistor.
+@@ option C | incorrect
+There is no factor of two, and the current gain factor is also inverted.
+@@ option D | incorrect
+The full reference voltage appears across R, so no factor of one half arises.
+@@ takeaways | GATE takeaway
+Load current = alpha times the programmed emitter current.
+
+=== 2016 | EC-1 | 1 | EC | 24
+status: verified
+derived: 2.9
+@@ concept | Concept: comparator
+The output is high only while $V_i$ exceeds the reference at the inverting input.
+@@ understanding | Understanding the question
+Count the separate intervals in which the input is above the reference.
+@@ solution | Step-by-step solution
+Reference: $V_-=10\times\dfrac{2}{10}=2$ V.
+
+The output is +10 V (transistor on, LED glows) only while $V_i>2$ V. In the waveform, the input rises above 2 V in three separate intervals. The dip inside the middle hump only falls to about 3 V, which is still above 2 V, so it does not split that interval.
+@@ final | Final answer
+**3**
+@@ takeaways | GATE takeaway
+Compare the dips with the threshold before counting peaks.
+
+=== 2016 | EC-1 | 1 | EC | 25
+status: verified
+derived: A
+@@ concept | Concept: Wien bridge amplitude control
+Gain must exceed 3 to start and fall to 3 as the amplitude grows.
+@@ understanding | Understanding the question
+Explain what the diode branch does in the feedback path.
+@@ solution | Step-by-step solution
+For small signals the diodes are off, and the gain is $1+22.1/10=3.21>3$, so oscillations build up. As the amplitude grows, a diode conducts and the 100 kΩ resistor comes in parallel with 22.1 kΩ, reducing the gain to about $2.8<3$. The amplitude settles before the op-amp saturates, so the output stays sinusoidal.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The diodes reduce the gain at large swings, limiting amplitude without clipping at rails.
+@@ option B | incorrect
+The network lowers gain to avoid saturation, so it does not create a square wave.
+@@ option C | incorrect
+The frequency is set by the RC bridge elements and not by the diode branch.
+@@ option D | incorrect
+The loop gain is regulated towards unity, which gives a sine and not a square wave.
+@@ takeaways | GATE takeaway
+Amplitude limiter diodes = automatic gain control for sine oscillators.
+
+=== 2016 | EC-1 | 1 | EC | 26
+status: verified
+derived: A
+@@ concept | Concept: PLL frequency synthesis
+In lock, $f_{out}/N=f_{in}$, so $f_{out}=Nf_{in}$.
+@@ understanding | Understanding the question
+Find the VCO frequency for each counter tap.
+@@ solution | Step-by-step solution
+With the divider in the feedback path, lock requires $f_{out}=N\times5$ kHz. For $N=2,4,8,16$ in order: $10,20,40,80$ kHz.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Multiplying the 5 kHz input by 2, 4, 8 and 16 gives this sequence in order.
+@@ option B | incorrect
+This multiplies the free-running 20 kHz instead of the 5 kHz reference input.
+@@ option C | incorrect
+The values are in reverse order to the commutator sequence 1-2-3-4.
+@@ option D | incorrect
+These use the wrong base frequency and also appear in the reverse order.
+@@ takeaways | GATE takeaway
+A divider in a PLL feedback path multiplies the reference frequency.
+
+=== 2016 | EC-1 | 1 | EC | 27
+status: verified
+derived: C
+@@ concept | Concept: Boolean simplification
+$X\oplus Z\oplus XZ=X+Z$.
+@@ understanding | Understanding the question
+Trace each gate and simplify the output.
+@@ solution | Step-by-step solution
+The gate outputs are $AB$, $(AB)C$ and $BC$. Then
+$$Y=ABC\oplus(AB\oplus BC)=B\,(A\oplus C\oplus AC).$$
+Since $A\oplus C\oplus AC=A+C$, $Y=B(A+C)$.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+With B equal to 0 every AND gate gives 0, so Y cannot be simply the OR of all inputs.
+@@ option B | incorrect
+With B = 0, A = 1 and C = 1 the circuit gives 0, but this expression gives 1.
+@@ option C | correct
+Every product term contains B, and the XOR combination reduces to A OR C.
+@@ option D | incorrect
+With A = 1, B = 1 and C = 0 the circuit gives 1, but this expression gives 0.
+@@ takeaways | GATE takeaway
+Check an expression with one or two input rows if the algebra is long.
+
+=== 2016 | EC-1 | 1 | EC | 28
+status: verified
+derived: C
+@@ concept | Concept: self-biased inverter
+With no gate current, the feedback resistor forces $V_{in}=V_{out}$.
+@@ understanding | Understanding the question
+Find the operating point of an inverter with resistive feedback.
+@@ solution | Step-by-step solution
+The MOS gates draw no current, so there is no drop across the 10 kΩ resistor and $V_{in}=V_{out}$. The point on the voltage transfer curve with $V_{out}=V_{in}$ is by definition the **switching threshold** $V_M$.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+An output of zero would need a high input, but input and output are forced equal.
+@@ option B | incorrect
+The average of the threshold voltages is not the general inverter switching point.
+@@ option C | correct
+The resistor ties input to output, so both sit at the inverter's switching threshold.
+@@ option D | incorrect
+An output at the supply would need a low input, contradicting Vin equal to Vout.
+@@ takeaways | GATE takeaway
+Resistive feedback biases an inverter at VM, used in crystal oscillators.
+
+=== 2016 | EC-1 | 1 | EC | 29
+status: verified
+derived: D
+@@ concept | Concept: Routh criterion
+The number of sign changes in the first column equals the number of right half plane roots.
+@@ understanding | Understanding the question
+Match each conclusion to a first-column property.
+@@ solution | Step-by-step solution
+- All first-column entries positive: stable (X→P).
+- A sign change: right half plane roots, unstable (Y→R).
+- A zero in the first column: the next row would need division by zero, so the simple test breaks down (Z→Q).
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+A zero element is not the sign of instability; a sign change is.
+@@ option B | incorrect
+Stability cannot correspond to a zero element in the first column.
+@@ option C | incorrect
+A sign change indicates instability, not stability, so this pairing is reversed.
+@@ option D | correct
+Each inference is matched with the property that the Routh test actually uses.
+@@ takeaways | GATE takeaway
+Sign changes count right half plane poles.
+
+=== 2016 | EC-1 | 1 | EC | 30
+status: verified
+derived: A
+@@ concept | Concept: Nyquist criterion
+$Z=P-N_{ccw}$; stability needs $Z=0$.
+@@ understanding | Understanding the question
+State the encirclement condition for closed-loop stability.
+@@ solution | Step-by-step solution
+The closed-loop right half plane poles number $Z=P-N$, where $N$ counts counterclockwise encirclements of $-1+j0$ and $P$ counts open-loop RHP poles. $Z=0$ needs $N=P$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Counterclockwise encirclements equal to the open-loop RHP poles give no unstable roots.
+@@ option B | incorrect
+The critical point is minus one on the real axis, not minus j on the imaginary axis.
+@@ option C | incorrect
+Left half plane poles are already stable and do not enter the encirclement count.
+@@ option D | incorrect
+It is the open-loop right half plane poles that matter, not the zeros.
+@@ takeaways | GATE takeaway
+N(ccw) = P(open-loop RHP poles) for stability.
+
+=== 2016 | EC-1 | 1 | EC | 31
+status: verified
+derived: 34.5
+@@ concept | Concept: raised cosine bandwidth
+$B=\dfrac{R_s}{2}(1+\alpha)$.
+@@ understanding | Understanding the question
+Compute the baseband bandwidth of raised cosine signalling.
+@@ solution | Step-by-step solution
+For binary PAM, $R_s=R_b=56$ ksymbol/s.
+$$B=\frac{56}{2}(1+0.25)=35\ \text{kHz}.$$
+
+The root raised cosine shape widens the minimum Nyquist bandwidth of 28 kHz by 25 percent.
+@@ final | Final answer
+**35 kHz**
+@@ takeaways | GATE takeaway
+Baseband uses Rs/2 (1 + alpha); passband uses Rs (1 + alpha).
+
+=== 2016 | EC-1 | 1 | EC | 32
+status: verified
+derived: 4.9
+@@ concept | Concept: image frequency
+The image lies $2f_{IF}$ away from the wanted signal.
+@@ understanding | Understanding the question
+Choose the smallest IF that keeps every image out of the band.
+@@ solution | Step-by-step solution
+With high-side injection ($f_{LO}=f_s+f_{IF}$) the image is $f_s+2f_{IF}$. The lowest image, for $f_s=58$, must be above 68 MHz:
+$$58+2f_{IF}\ge68\Rightarrow f_{IF}\ge5\ \text{MHz}.$$
+Low-side injection gives the same bound.
+@@ final | Final answer
+**5 MHz**
+@@ takeaways | GATE takeaway
+2 x IF must be at least the width of the tuning band.
+
+=== 2016 | EC-1 | 1 | EC | 33
+status: verified
+derived: 0.49
+@@ concept | Concept: AM spectrum
+Carrier amplitude $A_c$ and each sideband $\mu A_c/2$.
+@@ understanding | Understanding the question
+Read the modulation index from the three spectral components.
+@@ solution | Step-by-step solution
+The middle term is the carrier, $A_c=20$. Each sideband is $\mu A_c/2=5$, so $\mu=10/20=0.5$.
+
+Check: $\mu=0.5$ gives each sideband an amplitude of $0.5\times20/2=5$, as given.
+@@ final | Final answer
+**0.5**
+@@ takeaways | GATE takeaway
+Modulation index = 2 x sideband amplitude / carrier amplitude.
+
+=== 2016 | EC-1 | 1 | EC | 34
+status: verified
+derived: -0.28
+@@ concept | Concept: Gauss's law
+$D$ outside a spherically symmetric distribution depends on the total enclosed charge.
+@@ understanding | Understanding the question
+Make the total enclosed charge zero.
+
+Apply Gauss's law to a sphere of radius 10 m.
+@@ solution | Step-by-step solution
+Total charge inside $r=10$ m:
+$$4\pi\left[20(2^2)-4(4^2)+\rho_s(8^2)\right]=0.$$
+$$80-64+64\rho_s=0\Rightarrow\rho_s=-0.25\ \text{nC/m}^2.$$
+@@ final | Final answer
+**-0.25 nC/m²**
+@@ takeaways | GATE takeaway
+Charge on a shell is density times 4 pi r squared.
+
+=== 2016 | EC-1 | 1 | EC | 35
+status: verified
+derived: B
+@@ concept | Concept: line constants
+$R+j\omega L=\gamma Z_0$ and $G+j\omega C=\gamma/Z_0$.
+@@ understanding | Understanding the question
+Recover the four distributed parameters from gamma and Z0.
+@@ solution | Step-by-step solution
+- $R+j\omega L=\gamma Z_0=(2+j5)50=100+j250$, so $R=100\ \Omega$/m and $L=250/10^6=250\ \mu$H/m.
+- $G+j\omega C=\gamma/Z_0=0.04+j0.1$, so $G=0.04$ S/m and $C=0.1\ \mu$F/m.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+These values would give an R plus j omega L of 50 plus j200, not 100 plus j250.
+@@ option B | correct
+Multiplying and dividing gamma by 50 ohms reproduces all four constants exactly.
+@@ option C | incorrect
+The inductance and capacitance do not match the imaginary parts 250 and 0.1.
+@@ option D | incorrect
+Here R and C are wrong, since the product gamma Z0 has a real part of 100.
+@@ takeaways | GATE takeaway
+Multiply for series elements, divide for shunt elements.
+
+=== 2016 | EC-1 | 1 | EC | 36
+status: verified
+derived: 18
+@@ concept | Concept: symmetry in integration
+Odd terms integrate to zero over a symmetric region.
+@@ understanding | Understanding the question
+Evaluate the double integral over a disc.
+@@ solution | Step-by-step solution
+The terms $x$ and $y$ are odd over the disc and integrate to zero. So
+$$\frac1{2\pi}\times10\times\pi(2^2)=20.$$
+
+The number 10 is the constant part of the integrand and the disc has area 4 pi.
+@@ final | Final answer
+**20**
+@@ takeaways | GATE takeaway
+Remove odd terms before integrating over symmetric regions.
+
+=== 2016 | EC-1 | 1 | EC | 37
+status: verified
+derived: 230
+@@ concept | Concept: Fibonacci recursion
+This matrix generates $x[n]=x[n-1]+x[n-2]$.
+@@ understanding | Understanding the question
+Find the twelfth term of the sequence.
+
+Recognise the recursion behind the matrix.
+@@ solution | Step-by-step solution
+The matrix form means $x[n]=x[n-1]+x[n-2]$. Starting from $1,1$:
+
+$1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233$
+
+These are $x[0]$ to $x[12]$, so $x[12]=233$.
+@@ final | Final answer
+**233**
+@@ takeaways | GATE takeaway
+Count the index from zero carefully.
+
+=== 2016 | EC-1 | 1 | EC | 38
+status: verified
+derived: -136
+@@ concept | Concept: Cauchy integral formula for derivatives
+$\oint\dfrac{f(z)}{(z-a)^3}dz=\dfrac{2\pi j}{2!}f''(a)$.
+@@ understanding | Understanding the question
+Evaluate the contour integral with a third-order pole.
+@@ solution | Step-by-step solution
+With $f(z)=\sin z$, $f''=-\sin z$, so
+$$\oint=\pi j\,(-\sin 2\pi j)=-\pi j\cdot j\sinh2\pi=\pi\sinh2\pi.$$
+Multiplying by $-\dfrac1{2\pi}$:
+$$-\frac{\sinh 2\pi}{2}=-133.87.$$
+@@ final | Final answer
+**-133.87** (accept -136 to -132)
+@@ takeaways | GATE takeaway
+sin(jx) = j sinh(x). Exponential doping gives a constant built-in field of (kT/q) divided by the decay length.
+
+=== 2016 | EC-1 | 1 | EC | 39
+status: verified
+derived: 4.66
+@@ concept | Concept: volume element
+$dV=\rho\,d\rho\,d\varphi\,dz$.
+@@ understanding | Understanding the question
+Integrate over the cylindrical sector.
+
+Use the correct volume element in cylinders.
+@@ solution | Step-by-step solution
+$$V=\int_3^5\rho\,d\rho\int_{\pi/8}^{\pi/4}d\varphi\int_3^{4.5}dz=8\times\frac\pi8\times1.5=1.5\pi=4.71.$$
+
+Here the integral of rho from 3 to 5 is (25 - 9)/2 = 8.
+@@ final | Final answer
+**4.71** (accept 4.66 to 4.76)
+@@ takeaways | GATE takeaway
+Do not forget the factor rho in the volume element.

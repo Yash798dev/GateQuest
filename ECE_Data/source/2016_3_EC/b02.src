@@ -1,0 +1,427 @@
+@Q 37 | Engineering Mathematics | Vector Analysis | Easy | 51
+If the vectors $e_1=(1,0,2)$, $e_2=(0,1,0)$ and $e_3=(-2,0,1)$ form an orthogonal basis of the three-dimensional real space $\mathbb R^3$, then the vector $u=(4,3,-3)\in\mathbb R^3$ can be expressed as
+(A) $u=-\frac25e_1-3e_2-\frac{11}5e_3$
+(B) $u=-\frac25e_1-3e_2+\frac{11}5e_3$
+(C) $u=-\frac25e_1+3e_2+\frac{11}5e_3$
+(D) $u=-\frac25e_1+3e_2-\frac{11}5e_3$
+%C orthogonal expansion :: The coefficient of $e_i$ is $\dfrac{u\cdot e_i}{e_i\cdot e_i}$.
+%U Project u onto each basis vector.
+
+The basis is orthogonal but not normalised.
+%S - $c_1=\dfrac{4-6}{5}=-\dfrac25$
+- $c_2=\dfrac{3}{1}=3$
+- $c_3=\dfrac{-8-3}{5}=-\dfrac{11}{5}$
+
+The squared norms of the three basis vectors are 5, 1 and 5.
+%F **Option D.**
+%oA The coefficient of e2 must be plus three, since the y component is three.
+%oB Both the second and third coefficients have the wrong signs here.
+%oC The third coefficient is negative, because u dot e3 equals minus eleven.
+%oD All three projections match the coefficients written in this option.
+%T Orthogonality lets each coefficient be found independently.
+@Q 38 | Engineering Mathematics | Calculus | Medium | 51
+A triangle in the xy-plane is bounded by the straight lines $2x=3y$, $y=0$ and $x=3$. The volume above the triangle and under the plane $x+y+z=6$ is __________
+%C volume by double integration :: $V=\iint_R z\,dA$.
+%U Integrate the height of the plane over the triangle.
+%S $$V=\int_0^3\int_0^{2x/3}(6-x-y)\,dy\,dx=\int_0^3\left(4x-\tfrac89x^2\right)dx=18-8=10.$$
+
+The inner integral of $6-x-y$ over $y$ is taken first, then the result is integrated over $x$ from 0 to 3.
+%F **10**
+%T Set y limits from the sloping line when integrating in y first.
+@Q 39 | Engineering Mathematics | Complex Analysis | Easy | 51
+The values of the integral $\dfrac{1}{2\pi j}\displaystyle\oint_c\frac{e^z}{z-2}\,dz$ along a closed contour $c$ in anti-clockwise direction for (i) the point $z_0=2$ inside the contour $c$, and (ii) the point $z_0=2$ outside the contour $c$, respectively, are
+(A) (i) 2.72, (ii) 0
+(B) (i) 7.39, (ii) 0
+(C) (i) 0, (ii) 2.72
+(D) (i) 0, (ii) 7.39
+%C Cauchy integral formula :: $\dfrac1{2\pi j}\oint\dfrac{f(z)}{z-a}dz=f(a)$ if $a$ is inside, else 0.
+%U Evaluate the integral with the pole inside and outside.
+%S Pole inside: the value is $f(2)=e^2=7.39$. Pole outside: the integrand is analytic inside $c$, so by Cauchy's theorem the value is 0.
+%F **Option B.**
+%oA The function must be evaluated at z = 2, giving e squared and not e.
+%oB The residue is e squared when enclosed, and the integral vanishes otherwise.
+%oC The two cases are reversed and the value used is e instead of e squared.
+%oD The value e squared belongs to the case where the pole is inside.
+%T No enclosed singularity means the integral is zero.
+@Q 40 | Networks, Signals and Systems | Continuous-time Signals | Medium | 52
+A signal $2\cos\left(\frac{2\pi}{3}t\right)-\cos(\pi t)$ is the input to an LTI system with the transfer function $H(s)=e^s+e^{-s}$. If $C_k$ denotes the $k$th coefficient in the exponential Fourier series of the output signal, then $C_3$ is equal to
+(A) 0
+(B) 1
+(C) 2
+(D) 3
+%C Fourier series of a filtered periodic signal :: Each tone is multiplied by $H(j\omega)=2\cos\omega$.
+%U Find the third harmonic coefficient of the output.
+%S $\omega_0=\pi/3$, so the tones are the 2nd and 3rd harmonics. At $\omega=\pi$, $H=2\cos\pi=-2$. The output third harmonic is
+$$-\cos(\pi t)\times(-2)=2\cos(3\omega_0t)=e^{j3\omega_0t}+e^{-j3\omega_0t}.$$
+So $C_3=1$.
+%F **Option B - 1.**
+%oA The third harmonic survives because H at pi is minus two and not zero.
+%oB A cosine of amplitude two splits into exponential coefficients of one each.
+%oC Two is the cosine amplitude, which must be halved for the exponential series.
+%oD No combination of the given amplitudes produces a coefficient of three.
+%T A cos(x) has exponential coefficients A/2 at plus and minus x.
+@Q 41 | Networks, Signals and Systems | Discrete-time Signals | Easy | 52
+The ROC (region of convergence) of the z-transform of a discrete-time signal is represented by the shaded region in the z-plane. If the signal $x[n]=(2.0)^{|n|}$, $-\infty<n<+\infty$, then the ROC of its z-transform is represented by
+(A) Plot A: the disc inside $|z|<0.5$
+(B) Plot B: the region outside $|z|>2$
+(C) Plot C: the annulus $0.5<|z|<2$
+(D) Plot D: no shaded region (ROC does not exist)
+#FIG 52 0.14 0.285 0.87 0.745 | Four z-plane ROC sketches labelled (A) to (D).
+%C ROC of two-sided sequences :: The ROC is the intersection of the right-sided and left-sided regions.
+%U Check whether the two halves of the sequence share any region.
+%S - For $n\ge0$: $\sum(2/z)^n$ converges for $|z|>2$.
+- For $n<0$: $2^{-n}z^{-n}=(2z)^{m}$ with $m=-n$ converges for $|z|<0.5$.
+
+No $z$ satisfies both, so the z-transform does not exist.
+%F **Option D.**
+%oA Only the left-sided part converges inside 0.5, while the right-sided part diverges there.
+%oB Only the right-sided part converges outside radius two.
+%oC An annulus would be the ROC of 0.5 raised to the modulus of n.
+%oD The two required regions do not overlap, so no ROC exists.
+%T A growing two-sided exponential has no z-transform.
+@Q 42 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 53
+Assume that the circuit in the figure has reached the steady state before time $t=0$ when the 3 $\Omega$ resistor suddenly burns out, resulting in an open circuit. The current $i(t)$ (in ampere) at $t=0^+$ is __________
+#FIG 53 0.33 0.152 0.66 0.282 | Bridge of 3 F, 2 F, 2 Ω, 3 Ω and a middle 2 Ω resistor fed by 12 V through 1 Ω.
+%C capacitor continuity :: Capacitor voltages cannot change instantaneously.
+%U Find the capacitor voltages before t = 0 and use them after.
+%S **Before:** capacitors are open, so $12/(1+2+3)=2$ A flows. Taking the bottom as 0: right node $=6$ V, top $=10$ V, and the left node equals the right node (6 V). So $v_{3F}=4$ V and $v_{2F}=6$ V.
+
+**At $0^+$:** the path top → 2 Ω → right → 2 Ω → left has the 3 F voltage of 4 V across it:
+$$i=\frac{4}{2+2}=1\ \text A.$$
+The official key also accepts $-1$ (opposite reference direction) and $\pm2$.
+%F **1 A**
+%V 1
+%T Replace each capacitor by a voltage source equal to its value at 0 minus.
+@Q 43 | Networks, Signals and Systems | Circuit Analysis | Medium | 53
+In the figure shown, the current $i$ (in ampere) is __________
+#FIG 53 0.37 0.40 0.69 0.595 | Network with a 1 A source, 5 Ω, four 1 Ω resistors and two 8 V sources.
+%C nodal analysis :: Wires join points into a single node; then apply KCL.
+%U Find the current in the right-hand wire.
+%S The left wire, bottom wire and right middle node are all ground. The top node is held at $8$ V. At the centre node $V$:
+$$V+V+(V-8)+(V-8)=0\Rightarrow V=4\ \text V.$$
+The top 8 V source supplies $(8-4)+1=5$ A. At the right middle node, $4$ A arrives from the centre and $5$ A leaves into the source, so
+$$i=4-5=-1\ \text A.$$
+%F **-1 A**
+%T A current source in series with a resistor fixes the current, whatever the resistor.
+@Q 44 | Networks, Signals and Systems | Circuit Analysis | Easy | 54
+The z-parameter matrix $\begin{bmatrix}z_{11}&z_{12}\\z_{21}&z_{22}\end{bmatrix}$ for the two-port network shown is
+(A) $\begin{bmatrix}2&-2\\-2&2\end{bmatrix}$
+(B) $\begin{bmatrix}2&2\\2&2\end{bmatrix}$
+(C) $\begin{bmatrix}9&-3\\6&9\end{bmatrix}$
+(D) $\begin{bmatrix}9&3\\6&9\end{bmatrix}$
+#FIG 54 0.34 0.16 0.70 0.297 | Two-port with 3 Ω on top, 6 Ω below and crossed wires connecting the ports.
+%C z-parameters :: With the other port open, $z_{ij}=V_i/I_j$.
+%U Simplify the crossed network and read the parameters.
+%S The crossed wires tie output-bottom to input-top and output-top to input-bottom. So both resistors lie across the input terminals: $3\parallel6=2\ \Omega$. The output is the same pair of nodes with **reversed polarity**: $V_2=-V_1$. Therefore
+$$z=\begin{bmatrix}2&-2\\-2&2\end{bmatrix}.$$
+%F **Option A.**
+%oA The two-port is a 2 ohm shunt with inverted output polarity, giving negative transfer terms.
+%oB Positive transfer terms would apply if the wires did not cross.
+%oC These values do not reflect the parallel combination of 3 and 6 ohms.
+%oD A reciprocal network needs equal transfer impedances, which this lacks.
+%T Redraw crossed networks by naming the nodes.
+@Q 45 | Networks, Signals and Systems | Discrete-time Signals | Medium | 54
+A continuous-time speech signal $x_a(t)$ is sampled at a rate of 8 kHz and the samples are subsequently grouped in blocks, each of size $N$. The DFT of each block is to be computed in real time using the radix-2 decimation-in-frequency FFT algorithm. If the processor performs all operations sequentially, and takes 20 µs for computing each complex multiplication (including multiplications by 1 and −1) and the time required for addition/subtraction is negligible, then the maximum value of $N$ is __________
+%C real-time FFT :: Computation time must not exceed the time to collect one block.
+%U Find the largest block size that can be processed in real time.
+%S A radix-2 FFT needs $\dfrac N2\log_2N$ multiplications. Real time requires
+$$\frac N2\log_2N\times20\ \mu s\le\frac{N}{8000}\ s\Rightarrow\log_2N\le12.5.$$
+The largest power of two is $N=2^{12}=4096$.
+%F **4096**
+%T Radix-2 requires N to be a power of two, so round the exponent down.
+@Q 46 | Networks, Signals and Systems | Discrete-time Signals | Easy | 54
+The direct form structure of an FIR (finite impulse response) filter is shown in the figure. The filter can be used to approximate a
+(A) low-pass filter
+(B) high-pass filter
+(C) band-pass filter
+(D) band-stop filter
+#FIG 54 0.27 0.598 0.79 0.737 | FIR structure computing 5x[n] minus 5x[n-2].
+%C frequency response from zeros :: Evaluate $H(e^{j\omega})$ at $0$, $\pi/2$ and $\pi$.
+%U Classify the filter from its response.
+
+Find $H(z)$ first.
+%S $H(z)=5(1-z^{-2})$. Then $|H|=5|1-e^{-j2\omega}|=10|\sin\omega|$. It is zero at $\omega=0$ and $\pi$ and maximum at $\pi/2$: **band-pass**.
+%F **Option C.**
+%oA A low-pass filter must pass DC, but the response at zero frequency is zero.
+%oB A high-pass filter must pass the frequency pi, where this response is zero.
+%oC The gain peaks in the middle of the band and vanishes at both ends.
+%oD A band-stop filter would pass DC and pi and reject the middle.
+%T Zeros at z = 1 and z = -1 give a band-pass shape.
+@Q 47 | Electronic Devices | BJT | Medium | 55
+The injected excess electron concentration profile in the base region of an npn BJT, biased in the active region, is linear, as shown in the figure. If the area of the emitter-base junction is 0.001 cm$^2$, $\mu_n=800$ cm$^2$/(V-s) in the base region and depletion layer widths are negligible, then the collector current $I_C$ (in mA) at room temperature is __________ (Given: thermal voltage $V_T=26$ mV at room temperature, electronic charge $q=1.6\times10^{-19}$ C)
+#FIG 55 0.28 0.185 0.775 0.376 | Linear excess electron profile from 10^14 per cubic centimetre to zero across a 0.5 µm base.
+%C base diffusion current :: $I_C=qAD_n\dfrac{n(0)}{W}$.
+%U Use the Einstein relation and the slope of the profile.
+%S $D_n=\mu_nV_T=800\times0.026=20.8$ cm²/s.
+$$I_C=1.6\times10^{-19}\times10^{-3}\times20.8\times\frac{10^{14}}{0.5\times10^{-4}}=6.66\ \text{mA}$$
+%F **6.66 mA** (accept 6.55 to 6.75)
+%T Get the diffusion coefficient from mobility using D = mu kT/q.
+@Q 48 | Electronic Devices | MOS Capacitor and MOSFET | Easy | 55
+Figures I and II show two MOS capacitors of unit area. The capacitor in Figure I has insulator materials X (of thickness $t_1=1$ nm and dielectric constant $\varepsilon_1=4$) and Y (of thickness $t_2=3$ nm and dielectric constant $\varepsilon_2=20$). The capacitor in Figure II has only insulator material X of thickness $t_{Eq}$. If the capacitors are of equal capacitance, then the value of $t_{Eq}$ (in nm) is __________
+#FIG 55 0.21 0.543 0.83 0.708 | MOS stack with two dielectrics and its single-dielectric equivalent.
+%C equivalent oxide thickness :: Series capacitors add as $t/\varepsilon$.
+%U Find the single-layer thickness with the same capacitance.
+%S $$\frac{t_{Eq}}{\varepsilon_1}=\frac{t_1}{\varepsilon_1}+\frac{t_2}{\varepsilon_2}\Rightarrow t_{Eq}=1+3\times\frac{4}{20}=1.6\ \text{nm}.$$
+%F **1.6 nm**
+%T High-k layers count for only a fraction of their physical thickness.
+@Q 49 | Analog Circuits | Diode Circuits | Medium | 56
+The I-V characteristics of the zener diodes D1 and D2 are shown in Figure I. These diodes are used in the circuit given in Figure II. If the supply voltage is varied from 0 to 100 V, then breakdown occurs in
+(A) D1 only
+(B) D2 only
+(C) both D1 and D2
+(D) none of D1 and D2
+#FIG 56 0.28 0.119 0.78 0.299 | Reverse characteristics (D1: breakdown -80 V, D2: -70 V) and the series circuit.
+%C series reverse-biased diodes :: The same current flows, so the diode with the smaller leakage takes most of the voltage.
+%U Decide which diode reaches breakdown.
+
+The two diodes are in series.
+%S In series both carry the same reverse current. D1 has the **smaller** saturation current, so it limits the current and drops most of the supply. D2, operating below its own saturation current, keeps only a small voltage. D1 reaches 80 V first; with at most 100 V, D2 cannot reach 70 V.
+%F **Option A - D1 only.**
+%oA The low-leakage diode D1 absorbs the voltage and reaches its 80 V breakdown.
+%oB D2 cannot reach 70 V because D1 limits the current below D2's saturation level.
+%oC Both would need 150 V in total, which exceeds the 100 V supply.
+%oD With 100 V applied, D1 does reach its breakdown voltage of 80 V.
+%T Do not split the voltage equally; leakage currents decide the sharing.
+@Q 50 | Analog Circuits | Op-amp Circuits | Medium | 56
+For the circuit shown in the figure, $R_1=R_2=R_3=1\ \Omega$, $L=1\ \mu$H and $C=1\ \mu$F. If the input $V_{in}=\cos(10^6t)$, then the overall voltage gain $(V_{out}/V_{in})$ of the circuit is __________
+#FIG 56 0.25 0.47 0.79 0.646 | Non-inverting stage with L and R1 followed by an inverting stage with R2, C and R3.
+%C cascaded op-amp stages :: Multiply the individual phasor gains.
+%U Evaluate both stages at 10^6 rad/s.
+
+Treat both op-amps as ideal.
+%S At $\omega=10^6$: $j\omega L=j1$ and $\dfrac1{j\omega C}=-j1$.
+- Stage 1: $1+\dfrac{R_1}{j\omega L}=1-j$
+- Stage 2: $-\dfrac{R_3}{R_2-j}=-\dfrac{1}{1-j}$
+
+Product $=-1$.
+%F **-1**
+%T Identical complex factors cancel between the two stages.
+@Q 51 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 57
+In the circuit shown in the figure, the channel length modulation of all transistors is non-zero $(\lambda\ne0)$. Also, all transistors operate in saturation and have negligible body effect. The ac small signal voltage gain $(V_o/V_{in})$ of the circuit is
+(A) $-g_{m1}(r_{o1}\|r_{o2}\|r_{o3})$
+(B) $-g_{m1}\left(r_{o1}\|\frac1{g_{m3}}\|r_{o3}\right)$
+(C) $-g_{m1}\left(r_{o1}\|\left(\frac1{g_{m2}}\|r_{o2}\right)\|r_{o3}\right)$
+(D) $-g_{m1}\left(r_{o1}\|\left(\frac1{g_{m3}}\|r_{o3}\right)\|r_{o2}\right)$
+#FIG 57 0.37 0.135 0.70 0.356 | Common source M1 with loads M2 (gate tied to VDD) and M3 (gate at a dc bias VG).
+%C small-signal load resistance :: A device whose source is the output and whose gate is ac ground presents $1/g_m\parallel r_o$.
+%U Find the resistance at the output node.
+
+Treat every gate bias as an ac ground.
+%S - M2: gate and drain are at ac ground, and its source is the output, so it looks like $\dfrac1{g_{m2}}\parallel r_{o2}$.
+- M3: gate and source are at ac ground, so it is just $r_{o3}$.
+- M1: $r_{o1}$.
+
+$$A_v=-g_{m1}\left(r_{o1}\,\|\,\tfrac1{g_{m2}}\|r_{o2}\,\|\,r_{o3}\right)$$
+%F **Option C.**
+%oA It ignores that M2 acts as a low resistance source terminal.
+%oB M3 has a fixed gate and source voltage, so it does not present 1/gm3.
+%oC M2 contributes 1/gm2 with ro2, while M3 contributes only ro3.
+%oD This assigns the diode-like behaviour to the wrong transistor.
+%T Look at which terminal of each load device is connected to the output.
+@Q 52 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 57
+In the circuit shown in the figure, transistor M1 is in saturation and has transconductance $g_m=0.01$ siemens. Ignoring internal parasitic capacitances and assuming the channel length modulation $\lambda$ to be zero, the small signal input pole frequency (in kHz) is __________
+#FIG 57 0.34 0.579 0.71 0.819 | Common source amplifier with 5 kΩ source resistance, 1 kΩ drain resistor and 50 pF from drain to gate.
+%C Miller theorem :: The bridging capacitance appears at the input as $C(1+|A_v|)$.
+%U Find the Miller capacitance and the input pole.
+%S $|A_v|=g_mR_D=0.01\times1000=10$, so $C_{in}=50\times11=550$ pF.
+$$f_p=\frac{1}{2\pi\times5000\times550\times10^{-12}}=57.9\ \text{kHz}$$
+%F **57.9 kHz** (accept 56 to 63)
+%T Input pole = 1 / (2 pi Rs Cin), with the Miller capacitance.
+@Q 53 | Digital Circuits | Combinational Circuits | Medium | 58
+Following is the K-map of a Boolean function of five variables P, Q, R, S and X. The minimum sum-of-product (SOP) expression for the function is
+(A) $\bar P\bar QS\bar X+P\bar QS\bar X+Q\bar R\bar SX+QR\bar SX$
+(B) $\bar QS\bar X+Q\bar SX$
+(C) $\bar QSX+Q\bar S\bar X$
+(D) $\bar QS+Q\bar S$
+#FIG 58 0.24 0.152 0.825 0.333 | Two four-variable K-maps for X = 0 and X = 1.
+%C five variable K-map :: Group within each four-variable map, then combine across maps if the cells coincide.
+%U Simplify the function shown in the two maps.
+%S - $X=0$: ones at $PQ\in\{00,10\}$, $RS\in\{01,11\}$. This is $\bar QS$.
+- $X=1$: ones at $PQ\in\{01,11\}$, $RS\in\{00,10\}$. This is $Q\bar S$.
+
+The groups occupy different cells in the two maps, so
+$$F=\bar QS\bar X+Q\bar SX.$$
+%F **Option B.**
+%oA It is logically correct in value but not minimal, since pairs of terms combine.
+%oB One group of four in each map gives two three-literal product terms.
+%oC The values of X are interchanged between the two groups.
+%oD Dropping X would add ones that do not appear in either map.
+%T A group merges across the maps only if both maps have the same cells set.
+@Q 54 | Digital Circuits | Combinational Circuits | Medium | 58
+For the circuit shown in the figure, the delays of NOR gates, multiplexers and inverters are 2 ns, 1.5 ns and 1 ns, respectively. If all the inputs P, Q, R, S and T are applied at the same time instant, the maximum propagation delay (in ns) of the circuit is __________
+#FIG 58 0.27 0.579 0.78 0.79 | Two multiplexers with NOR gates and inverters; select lines driven by T and its complement.
+%C critical path :: Only paths consistent with one value of the select signal can be active together.
+%U Find the longest sensitisable delay.
+
+Trace each value of T separately.
+%S - **T = 0:** MUX1 passes NOR(Q,R): $2+1.5=3.5$ ns. MUX2 has select $\bar T=1$ and passes MUX1: $3.5+1.5=5$ ns.
+- **T = 1:** MUX1 passes $\bar S$: $1+1.5=2.5$ ns. MUX2 has select 0 and passes the NOR: $2.5+2+1.5=6$ ns.
+
+Maximum $=6$ ns.
+%F **6 ns**
+%T The longest topological path (7 ns) is false here because T cannot be 0 and 1 together.
+@Q 55 | Digital Circuits | Sequential Circuits | Hard | 59
+For the circuit shown in the figure, the delay of the bubbled NAND gate is 2 ns and that of the counter is assumed to be zero. If the clock (Clk) frequency is 1 GHz, then the counter behaves as a
+(A) mod-5 counter
+(B) mod-6 counter
+(C) mod-7 counter
+(D) mod-8 counter
+#FIG 59 0.37 0.128 0.70 0.342 | 3-bit synchronous counter with active-low reset from a NAND of Q2, Q1 and inverted Q0.
+%C effect of gate delay on reset :: A reset signal acts only when it arrives, after the gate delay.
+%U Track when the delayed reset reaches the counter.
+%S The decode is true in state 110 (6). The clock period is 1 ns, but the gate delay is 2 ns. The reset pulse therefore arrives two clocks later: after state 6 the counter has gone to 7 and then to 0. The reset then finds the counter already at 0, so the normal sequence $0\ldots7$ is not disturbed: **mod 8**.
+%F **Option D - mod-8.**
+%oA State 4 is never decoded, so the counter cannot restart after five states.
+%oB This would be the result if the reset acted instantly in state six.
+%oC A one-clock delay would give seven states, but the delay is two clocks.
+%oD The late reset coincides with the natural rollover, leaving all eight states.
+%T Compare gate delay with the clock period before assuming instant reset.
+@Q 56 | Control Systems | Routh-Hurwitz Stability and Root Locus | Easy | 59
+The first two rows in the Routh table for the characteristic equation of a certain closed-loop control system are given as
+
+| $s^3$ | 1 | $(2K+3)$ |
+|---|---|---|
+| $s^2$ | $2K$ | 4 |
+
+The range of K for which the system is stable is
+(A) $-2.0<K<0.5$
+(B) $0<K<0.5$
+(C) $0<K<\infty$
+(D) $0.5<K<\infty$
+%C Routh criterion :: All first-column entries must be positive.
+%U Complete the Routh table and apply the sign conditions.
+%S The $s^1$ entry is $\dfrac{2K(2K+3)-4}{2K}$. Stability needs $2K>0$ and
+$$4K^2+6K-4>0\Rightarrow(2K-1)(K+2)>0.$$
+With $K>0$ this gives $K>0.5$.
+%F **Option D.**
+%oA Negative K makes the first-column entry 2K negative, giving instability.
+%oB Between 0 and 0.5 the s^1 entry is negative, so there are unstable roots.
+%oC Small positive K fails the condition on the s^1 row.
+%oD Every first-column element is positive only for K above one half.
+%T Apply all first-column conditions together.
+@Q 57 | Control Systems | State Variable Analysis | Easy | 59
+A second-order linear time-invariant system is described by the following state equations
+$$\frac{d}{dt}x_1(t)+2x_1(t)=3u(t),\qquad\frac{d}{dt}x_2(t)+x_2(t)=u(t),$$
+where $x_1(t)$ and $x_2(t)$ are the two state variables and $u(t)$ denotes the input. If the output $c(t)=x_1(t)$, then the system is
+(A) controllable but not observable
+(B) observable but not controllable
+(C) both controllable and observable
+(D) neither controllable nor observable
+%C diagonal form tests :: With distinct poles, each mode needs a non-zero B entry to be controllable and a non-zero C entry to be observable.
+%U Check controllability and observability of the decoupled system.
+%S $A=\mathrm{diag}(-2,-1)$, $B=[3,\ 1]^T$, $C=[1,\ 0]$.
+- Both entries of $B$ are non-zero: **controllable**.
+- The second entry of $C$ is zero, so $x_2$ never affects the output: **not observable**.
+%F **Option A.**
+%oA The input drives both states, but the output sees only the first state.
+%oB The mode x2 is hidden from the output, so it is not observable.
+%oC Observability fails because the second state does not appear in the output.
+%oD Controllability holds since the input excites both distinct modes.
+%T In diagonal form, inspect B for controllability and C for observability.
+@Q 58 | Control Systems | Routh-Hurwitz Stability and Root Locus | Medium | 60
+The forward-path transfer function and the feedback-path transfer function of a single loop negative feedback control system are given as $G(s)=\dfrac{K(s+2)}{s^2+2s+2}$ and $H(s)=1$, respectively. If the variable parameter $K$ is real positive, then the location of the breakaway point on the root locus diagram of the system is __________
+%C breakaway point :: Solve $dK/ds=0$ and keep the root lying on the locus.
+%U Find where the complex branches meet the real axis.
+%S $$K=-\frac{s^2+2s+2}{s+2},\qquad\frac{dK}{ds}=0\Rightarrow s^2+4s+2=0.$$
+So $s=-0.586$ or $-3.414$. The real-axis locus is to the left of the zero at $-2$, so the break-in point is $s=-3.414$.
+%F **-3.414** (accept -3.45 to -3.35)
+%T Reject roots of dK/ds that are not on the real-axis locus.
+@Q 59 | Communications | Random Processes | Easy | 60
+A wide sense stationary random process $X(t)$ passes through the LTI system shown in the figure. If the autocorrelation function of $X(t)$ is $R_X(\tau)$, then the autocorrelation function $R_Y(\tau)$ of the output $Y(t)$ is equal to
+(A) $2R_X(\tau)+R_X(\tau-T_0)+R_X(\tau+T_0)$
+(B) $2R_X(\tau)-R_X(\tau-T_0)-R_X(\tau+T_0)$
+(C) $2R_X(\tau)+2R_X(\tau-2T_0)$
+(D) $2R_X(\tau)-2R_X(\tau-2T_0)$
+#FIG 60 0.31 0.327 0.74 0.452 | Output equals the input minus the input delayed by T0.
+%C autocorrelation of a difference :: Expand $E[Y(t)Y(t+\tau)]$ term by term.
+%U Compute the output autocorrelation of a delay-and-subtract system.
+%S $Y(t)=X(t)-X(t-T_0)$. Expanding,
+$$R_Y(\tau)=R_X(\tau)+R_X(\tau)-R_X(\tau-T_0)-R_X(\tau+T_0).$$
+
+The cross terms are $-E[X(t)X(t+\tau-T_0)]$ and $-E[X(t-T_0)X(t+\tau)]$.
+%F **Option B.**
+%oA Plus signs would result if the delayed path were added instead of subtracted.
+%oB The two cross terms are negative and shifted to plus and minus T0.
+%oC The shifts are wrong, and autocorrelation must stay even in tau.
+%oD This expression is not even in tau, so it cannot be an autocorrelation.
+%T An autocorrelation must be symmetric in tau: use this to reject options.
+@Q 60 | Communications | Information Theory | Medium | 60
+A voice-grade AWGN (additive white Gaussian noise) telephone channel has a bandwidth of 4.0 kHz and two-sided noise power spectral density $\dfrac{\eta}{2}=2.5\times10^{-5}$ Watt per Hz. If information at the rate of 52 kbps is to be transmitted over this channel with arbitrarily small bit error rate, then the minimum bit-energy $E_b$ (in mJ/bit) necessary is __________
+%C Shannon capacity :: $C=B\log_2\left(1+\dfrac{S}{\eta B}\right)$ with $S=E_bR_b$.
+%U Find the signal power needed for a capacity of 52 kbps.
+%S $52000=4000\log_2(1+\text{SNR})$ gives $\text{SNR}=2^{13}-1=8191$.
+
+Noise power $=\eta B=5\times10^{-5}\times4000=0.2$ W.
+$$E_b=\frac{8191\times0.2}{52000}=31.5\ \text{mJ}$$
+%F **31.5 mJ** (accept 30 to 33)
+%T Two-sided density eta/2 means the noise power is eta times B.
+@Q 61 | Communications | Digital Communications | Easy | 60
+The bit error probability of a memoryless binary symmetric channel is $10^{-5}$. If $10^5$ bits are sent over this channel, then the probability that not more than one bit will be in error is __________
+%C Poisson approximation :: For large $n$ and small $p$, the count is Poisson with $\lambda=np$.
+%U Find the probability of zero or one error.
+%S $\lambda=10^5\times10^{-5}=1$.
+$$P(0)+P(1)=e^{-1}(1+1)=0.736.$$
+
+The exact binomial expression $(1-p)^n+np(1-p)^{n-1}$ gives the same value to three decimals.
+%F **0.736** (accept 0.70 to 0.75)
+%T "Not more than one" includes zero errors.
+@Q 62 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 60
+Consider an air-filled rectangular waveguide with dimensions $a=2.286$ cm and $b=1.016$ cm. At 10 GHz operating frequency, the value of the propagation constant (per meter) of the corresponding propagating mode is __________
+%C phase constant of a waveguide :: $\beta=\dfrac{2\pi f}{c}\sqrt{1-\left(\dfrac{f_c}{f}\right)^2}$.
+%U Find the dominant mode and its phase constant.
+%S Only TE$_{10}$ propagates: $f_c=\dfrac{c}{2a}=6.56$ GHz.
+$$\beta=209.4\sqrt{1-0.656^2}=158\ \text{rad/m}$$
+
+The next mode, TE$_{20}$, has a cut-off of 13.1 GHz and so is evanescent at 10 GHz.
+%F **158 per m** (accept 155 to 162)
+%T Check the cut-off frequencies to see which modes propagate.
+@Q 63 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 61
+Consider an air-filled rectangular waveguide with dimensions $a=2.286$ cm and $b=1.016$ cm. The increasing order of the cut-off frequencies for different modes is
+(A) TE$_{01}$ < TE$_{10}$ < TE$_{11}$ < TE$_{20}$
+(B) TE$_{20}$ < TE$_{11}$ < TE$_{10}$ < TE$_{01}$
+(C) TE$_{10}$ < TE$_{20}$ < TE$_{01}$ < TE$_{11}$
+(D) TE$_{10}$ < TE$_{11}$ < TE$_{20}$ < TE$_{01}$
+%C cut-off frequency :: $f_c=\dfrac c2\sqrt{(m/a)^2+(n/b)^2}$.
+%U Compute and order the four cut-off frequencies.
+%S | Mode | $f_c$ (GHz) |
+|---|---|
+| TE10 | 6.56 |
+| TE20 | 13.12 |
+| TE01 | 14.76 |
+| TE11 | 16.16 |
+
+The ordering follows because $a/b=2.25$ is greater than 2.
+%F **Option C.**
+%oA TE01 cannot be lowest because the short side b gives a high cut-off.
+%oB TE10 is the dominant mode and must have the lowest cut-off frequency.
+%oC The computed values rise in the order 10, 20, 01 and then 11.
+%oD TE11 includes both index terms, so it lies above TE20 and TE01.
+%T Since a is more than twice b, TE20 comes before TE01.
+@Q 64 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 61
+A radar operating at 5 GHz uses a common antenna for transmission and reception. The antenna has a gain of 150 and is aligned for maximum directional radiation and reception to a target 1 km away having radar cross-section of 3 m$^2$. If it transmits 100 kW, then the received power (in µW) is __________
+%C radar range equation :: $P_r=\dfrac{P_tG^2\lambda^2\sigma}{(4\pi)^3R^4}$.
+%U Substitute the values into the radar equation.
+%S $\lambda=0.06$ m.
+$$P_r=\frac{10^5\times150^2\times0.06^2\times3}{(4\pi)^3\times(1000)^4}=1.22\times10^{-8}\ \text W=0.012\ \mu\text W$$
+%F **0.012 µW** (accept 0.01 to 0.02)
+%T The gain appears squared because one antenna both transmits and receives.
+@Q 65 | Electromagnetics | Maxwell's Equations | Medium | 62
+Consider the charge profile shown in the figure. The resultant potential distribution is best described by
+(A) Plot A: V(x) rising smoothly through zero and dropping abruptly to zero at x = a and x = b
+(B) Plot B: V(x) with a jump at x = 0 and abrupt drops at x = a and x = b
+(C) Plot C: V(x) with a jump at x = 0 and constant values outside the charged region
+(D) Plot D: V(x) rising smoothly and continuously, constant outside the charged region
+#FIG 62 0.35 0.123 0.70 0.295 | Charge density: negative ρ2 from b to 0 and positive ρ1 from 0 to a.
+#FIG 62 0.15 0.328 0.85 0.68 | Four candidate potential distributions V(x), labelled (A) to (D).
+%C Poisson equation :: $\dfrac{d^2V}{dx^2}=-\dfrac{\rho}{\varepsilon}$; V and its slope are continuous without sheet or dipole layers.
+%U Deduce the shape of the potential from the charge profile.
+%S - Negative charge region: $V''>0$, curving upward.
+- Positive charge region: $V''<0$, curving downward.
+- Outside, the net charge is zero, so the field vanishes and $V$ is constant.
+- With only finite volume charge, $V$ and $dV/dx$ are continuous, with no jumps.
+%F **Option D.**
+%oA Potential cannot drop abruptly to zero at the edges of a finite charge distribution.
+%oB A jump in potential would need a dipole layer, which is not present.
+%oC The jump at the origin violates the continuity of potential.
+%oD It is smooth everywhere, curves correctly in each region and is flat outside.
+%T Charge density gives curvature; finite charge means no jumps in V or its slope.

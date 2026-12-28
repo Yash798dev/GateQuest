@@ -1,0 +1,582 @@
+# GATE 2017 EC-2 - b02
+
+=== 2017 | EC-2 | 2 | EC | 36
+status: verified
+derived: C
+@@ concept | Concept: iterated integrals of a singular function
+Order of integration matters when the integrand is not absolutely integrable.
+@@ understanding | Understanding the question
+Evaluate both iterated integrals.
+
+Watch the singularity at the origin.
+@@ solution | Step-by-step solution
+Write $\dfrac{x-y}{(x+y)^3}=\dfrac{2x}{(x+y)^3}-\dfrac{1}{(x+y)^2}$. The inner integral over $y$ is
+$$\left[-\frac{x}{(x+y)^2}+\frac{1}{x+y}\right]_0^1=\left[\frac{y}{(x+y)^2}\right]_0^1=\frac{1}{(1+x)^2}.$$
+Integrating over $x$ from 0 to 1 gives $\tfrac12$. The integrand is antisymmetric in $x$ and $y$, so the other order gives $-\tfrac12$.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+The two orders cannot agree at 0.5, because swapping the variables reverses the sign.
+@@ option B | incorrect
+Only the second order gives $-0.5$; the first gives $+0.5$.
+@@ option C | correct
+The first order evaluates to one half and antisymmetry gives minus one half for the second.
+@@ option D | incorrect
+The signs are reversed: integrating over y first gives the positive value.
+@@ takeaways | GATE takeaway
+Fubini's theorem fails for this integrand because of the singularity at the origin.
+
+=== 2017 | EC-2 | 2 | EC | 37
+status: verified
+derived: D
+@@ concept | Concept: residue theorem
+The integral is 2 pi i times the sum of the enclosed residues.
+@@ understanding | Understanding the question
+Find the residues at the two poles inside the circle.
+@@ solution | Step-by-step solution
+The poles $z=\pm i$ lie inside $|z|=3$. With $f=\dfrac{(z^2-1)e^z}{z^2+1}$,
+$$\text{Res}_{i}=\frac{-2e^{i}}{2i}=ie^{i},\qquad\text{Res}_{-i}=\frac{-2e^{-i}}{-2i}=-ie^{-i}.$$
+Their sum is $i(e^i-e^{-i})=-2\sin1$. So $I=2\pi i(-2\sin1)=-4\pi i\sin1$.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+This is a quarter of the value, as if only one residue were used with half weight.
+@@ option B | incorrect
+It is the sum of residues multiplied by $\pi i$ instead of $2\pi i$.
+@@ option C | incorrect
+A factor of 3 cannot arise from the residue theorem here; the radius does not enter.
+@@ option D | correct
+It equals $2\pi i$ times the residue sum $-2\sin1$.
+@@ takeaways | GATE takeaway
+The radius matters only in deciding which poles are enclosed.
+
+=== 2017 | EC-2 | 2 | EC | 38
+status: verified
+derived: B
+@@ concept | Concept: irrotational field
+Every component of the curl must be zero.
+@@ understanding | Understanding the question
+Set the curl to zero component by component.
+@@ solution | Step-by-step solution
+$\nabla\times F=0$ requires:
+
+- x: $\dfrac{\partial F_z}{\partial y}-\dfrac{\partial F_y}{\partial z}=-k_3+2=0$, so $k_3=2$.
+- y: $\dfrac{\partial F_x}{\partial z}-\dfrac{\partial F_z}{\partial x}=-k_1=0$.
+- z: $\dfrac{\partial F_y}{\partial x}-\dfrac{\partial F_x}{\partial y}=k_2-3=0$, so $k_2=3$.
+@@ final | Final answer
+**Option B - 0, 3, 2.**
+@@ option A | incorrect
+None of the three values satisfies the curl conditions.
+@@ option B | correct
+All three components of the curl vanish with these constants.
+@@ option C | incorrect
+These values leave every component of the curl nonzero.
+@@ option D | incorrect
+The values of k2 and k3 are right but k1 = 4 leaves a nonzero y component.
+@@ takeaways | GATE takeaway
+Irrotational means curl zero; solenoidal means divergence zero.
+
+=== 2017 | EC-2 | 2 | EC | 39
+status: verified
+derived: 2.4
+@@ concept | Concept: geometric distribution
+The mean number of trials to the first success is 1/p.
+@@ understanding | Understanding the question
+Find the expected number of attempts until success.
+@@ solution | Step-by-step solution
+The number of attempts $N$ is geometric with $p=0.4$: $P(N=k)=(0.6)^{k-1}(0.4)$. Its mean is $E[N]=1/p=1/0.4=2.5$.
+
+So on average 2.5 attempts are needed.
+@@ final | Final answer
+**Answer: 2.5.**
+@@ takeaways | GATE takeaway
+Mean of a geometric variable counting trials is the reciprocal of the success probability.
+
+=== 2017 | EC-2 | 2 | EC | 40
+status: verified
+derived: -100.01
+@@ concept | Concept: global extrema on an interval
+Compare stationary points with the end points.
+@@ understanding | Understanding the question
+Find where the smallest value over the closed interval occurs.
+@@ solution | Step-by-step solution
+$f'(x)=x^2-1=0$ gives $x=\pm1$. The local minimum is at $x=1$, $f(1)=-2/3$. At the left end, $f(-100)\approx-333233$, which is far smaller. So the minimum over the interval occurs at $x=-100$.
+@@ final | Final answer
+**Answer: -100.**
+@@ takeaways | GATE takeaway
+For odd-degree polynomials the end points usually give the global extrema.
+
+=== 2017 | EC-2 | 2 | EC | 41
+status: verified
+derived: 8.0
+@@ concept | Concept: first order transient
+The inductor current is continuous and decays through its own loop.
+@@ understanding | Understanding the question
+Find the inductor current after switching and apply KCL at the switch.
+@@ solution | Step-by-step solution
+Before closing, the inductor is a short and the 10 A splits equally between the two 5 $\Omega$ branches, so $i_L(0)=5$ A. After closing, the switch shorts the top node to the bottom: the parallel 5 $\Omega$ carries nothing, and the inductor discharges through its 5 $\Omega$:
+$$i_L=5e^{-5t/2.5}=5e^{-2t}.$$
+The switch current is $i=10-i_L$. At $t=0.5$: $10-5e^{-1}=8.16$ A.
+@@ final | Final answer
+**Answer: 8.16 A.**
+@@ takeaways | GATE takeaway
+A closed switch isolates the two sides into independent loops.
+
+=== 2017 | EC-2 | 2 | EC | 42
+status: verified
+derived: -1.01
+@@ concept | Concept: Thevenin resistance with dependent sources
+Deactivate independent sources and apply a test source.
+@@ understanding | Understanding the question
+Zero the 10 V source and find the ratio of test voltage to test current.
+@@ solution | Step-by-step solution
+Shorting the 10 V source joins the two left nodes; take this as ground. The dependent source then fixes $V_P=3i_0$. With $V=V_P-V_Q$, the 1 $\Omega$ resistor gives $i_0=V$. So $V_P=3V$ and $V_Q=2V$.
+
+A test current $I_t$ enters P and leaves at Q. KCL at Q: $i_0=\dfrac{V_Q}{1}+I_t$, so $I_t=V-2V=-V$. Therefore
+$$R_{th}=\frac{V}{I_t}=-1\ \Omega.$$
+@@ final | Final answer
+**Answer: -1 ohm.**
+@@ takeaways | GATE takeaway
+Dependent sources can produce a negative Thevenin resistance.
+
+=== 2017 | EC-2 | 2 | EC | 43
+status: verified
+derived: 7.95
+@@ concept | Concept: frequency response to sinusoids
+Each sinusoid is scaled by the gain at its frequency; phase does not affect power.
+@@ understanding | Understanding the question
+Find the gain at each input frequency and add the output powers.
+@@ solution | Step-by-step solution
+The frequencies are 10 Hz, 20 Hz and 40 Hz. The gains are $|H(10)|=0.5$, $|H(20)|=0$ and $|H(40)|=0$. Only the first term survives, with amplitude $8\times0.5=4$. The average power is $4^2/2=8$.
+@@ final | Final answer
+**Answer: 8.**
+@@ takeaways | GATE takeaway
+Average power of $A\cos(\omega t+\theta)$ is $A^2/2$.
+
+=== 2017 | EC-2 | 2 | EC | 44
+status: verified
+derived: 0.45
+@@ concept | Concept: integrator and the Dirichlet integral
+The output of an integrator is the running integral of the input.
+@@ understanding | Understanding the question
+Evaluate the limit of the running integral.
+@@ solution | Step-by-step solution
+$H(s)=1/s$ is an integrator, so
+$$y(\infty)=\int_0^{\infty}\frac{\sin t}{\pi t}dt=\frac1\pi\cdot\frac\pi2=\frac12.$$
+
+This is the known Dirichlet integral.
+@@ final | Final answer
+**Answer: 0.5.**
+@@ takeaways | GATE takeaway
+$\int_0^\infty\frac{\sin t}{t}dt=\frac{\pi}{2}$.
+
+=== 2017 | EC-2 | 2 | EC | 45
+status: verified
+derived: 7.0
+@@ concept | Concept: step response of shifted impulses
+Parallel systems add their impulse responses.
+@@ understanding | Understanding the question
+Form the output as a sum of shifted steps and integrate its square.
+@@ solution | Step-by-step solution
+$y(t)=2u(t+2)-3u(t+1)+u(t-2)$. Piecewise:
+
+- $-2<t<-1$: $y=2$;
+- $-1<t<2$: $y=-1$;
+- $t>2$: $y=0$.
+
+The energy is $2^2\times1+(-1)^2\times3=4+3=7$.
+@@ final | Final answer
+**Answer: 7.**
+@@ takeaways | GATE takeaway
+The coefficients sum to zero, so the output has finite energy.
+
+=== 2017 | EC-2 | 2 | EC | 46
+status: verified
+derived: 6.85
+@@ concept | Concept: flat band voltage
+VFB equals the work function difference minus the fixed charge over Cox.
+@@ understanding | Understanding the question
+Find the work function difference and use it to isolate the fixed charge.
+@@ solution | Step-by-step solution
+$\phi_s=\chi+(E_C-E_F)=4.9$ eV, so $\phi_{ms}=4.1-4.9=-0.8$ V. Then
+$$V_{FB}=\phi_{ms}-\frac{Q_f}{C_{ox}}\Rightarrow\frac{Q_f}{C_{ox}}=0.2\text{ V}.$$
+$C_{ox}=\dfrac{3.9\times8.85\times10^{-14}}{10^{-5}}=3.45\times10^{-8}$ F/cm$^2$. So $Q_f=6.9$ nC/cm$^2$.
+@@ final | Final answer
+**Answer: 6.9 nC/cm2.**
+@@ takeaways | GATE takeaway
+Positive oxide charge shifts the flat band voltage negative.
+
+=== 2017 | EC-2 | 2 | EC | 47
+status: verified
+derived: 0.51
+@@ concept | Concept: logarithmic Voc
+Voc = VT ln(JL/Js) for JL much larger than Js.
+@@ understanding | Understanding the question
+Find the change in open circuit voltage for twenty times the photocurrent.
+@@ solution | Step-by-step solution
+The photocurrent is proportional to intensity, so
+$$V_{oc2}=V_{oc1}+V_T\ln20=0.451+0.025\times2.996=0.526\text{ V}.$$
+
+A twenty-fold rise adds about 75 mV.
+@@ final | Final answer
+**Answer: 0.526 V.**
+@@ takeaways | GATE takeaway
+Each tenfold increase of light adds about $2.3V_T$ to $V_{oc}$.
+
+=== 2017 | EC-2 | 2 | EC | 48
+status: verified
+derived: B
+@@ concept | Concept: square-law scaling
+ID scales as W times the overdrive squared; gm as W times the overdrive.
+@@ understanding | Understanding the question
+Scale current and transconductance with width and overdrive.
+@@ solution | Step-by-step solution
+$I_D\propto W(V_{GS}-V_{TH})^2$, so $I_{D2}=2\times2^2I_{D1}=8I_{D1}$. $g_m\propto W(V_{GS}-V_{TH})$, so $g_{m2}=2\times2\,g_{m1}=4g_{m1}$.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The current is right but the transconductance also gains from the doubled width.
+@@ option B | correct
+Both scalings follow directly from the square-law expressions.
+@@ option C | incorrect
+The current needs an extra factor of two from the width.
+@@ option D | incorrect
+These values ignore the doubling of the width altogether.
+@@ takeaways | GATE takeaway
+$g_m=2I_D/V_{ov}$ gives a quick check.
+
+=== 2017 | EC-2 | 2 | EC | 49
+status: verified
+derived: A
+@@ concept | Concept: field in an abrupt junction
+Uniform doping gives a linear field with its peak at the junction.
+@@ understanding | Understanding the question
+Choose the shape and the sign of the field.
+@@ solution | Step-by-step solution
+Uniform charge density gives, by Gauss's law, a field that varies **linearly** with $x$ and peaks at the junction: a triangle. In the figures the n side is on the left. The ionised donors there are positive and the acceptors on the right negative, so the field points from n to p, the $+x$ direction. $E$ is positive: a triangle above the axis.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+A positive triangle peaking at x = 0 matches the charge distribution.
+@@ option B | incorrect
+A rectangular field would mean there is no space charge inside the depletion region.
+@@ option C | incorrect
+The shape is right but a negative field would need the p side on the left.
+@@ option D | incorrect
+It has both the wrong shape and the wrong sign of the field.
+@@ takeaways | GATE takeaway
+The field points from the n side to the p side.
+
+=== 2017 | EC-2 | 2 | EC | 50
+status: verified
+derived: C
+@@ concept | Concept: series MOSFET regions
+Assume a region and verify it with the middle node voltage.
+@@ understanding | Understanding the question
+Find the node voltage between the transistors and test each device.
+@@ solution | Step-by-step solution
+Let $V_x$ be the middle node. If both were saturated, equal currents would need $1=1.5-V_x$, so $V_x=0.5$ V, but then $M_1$ has $V_{DS}<V_{ov}=1$ V, a contradiction. With $M_1$ linear and $M_2$ saturated:
+$$V_x-\frac{V_x^2}{2}=\frac{(1.5-V_x)^2}{2}\Rightarrow V_x=0.59\text{ V}.$$
+Check: $M_1$ has $V_{DS}=0.59<1$ (linear) and $M_2$ has $V_{DS}=2.41>0.91$ (saturation).
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+Both saturated leads to a node voltage that puts M1 in the linear region.
+@@ option B | incorrect
+M2 has a drain to source voltage far above its overdrive, so it is saturated.
+@@ option C | correct
+The solved node voltage satisfies both region conditions.
+@@ option D | incorrect
+It reverses the states of the two transistors. M1 cannot be saturated here.
+@@ takeaways | GATE takeaway
+In a series stack the lower device is normally the one in the linear region.
+
+=== 2017 | EC-2 | 2 | EC | 51
+status: verified
+derived: 49.0
+@@ concept | Concept: degenerated common-emitter stage
+The resistance seen at the emitter adds to the intrinsic emitter resistance.
+@@ understanding | Understanding the question
+Find the resistance at Q1's emitter and compute the gain.
+@@ solution | Step-by-step solution
+Each transistor has $r_e=V_T/I_C=26/2.6=10\ \Omega$. The base of $Q_2$ is ac grounded by the capacitor, so looking into its emitter gives $r_{e2}=10\ \Omega$. Then
+$$\left|\frac{V_o}{V_s}\right|=\frac{R_C}{r_{e1}+r_{e2}}=\frac{1000}{20}=50.$$
+@@ final | Final answer
+**Answer: 50.00.**
+@@ takeaways | GATE takeaway
+A common-base emitter input presents a resistance of only $r_e$.
+
+=== 2017 | EC-2 | 2 | EC | 52
+status: verified
+derived: 1.1
+@@ concept | Concept: band-gap reference
+Equal currents in unequal junction areas give a delta VBE proportional to temperature.
+@@ understanding | Understanding the question
+Use the virtual short to find the branch current and then the output voltage.
+@@ solution | Step-by-step solution
+The op-amp inputs are at equal voltage, so the two 20 k$\Omega$ resistors drop equal voltages and carry equal currents $I$. $Q_1$ carries $I$; the other 31 transistors share $I$. The difference of base-emitter voltages appears across 5 k$\Omega$:
+$$5000\,I=V_T\ln31=0.026\times3.434=0.0893\text{ V}\Rightarrow I=17.86\ \mu\text{A}.$$
+Then $V_{out}=V_p+(5+20)\text{k}\cdot I=0.7+0.446=1.146$ V.
+@@ final | Final answer
+**Answer: 1.146 V.**
+@@ takeaways | GATE takeaway
+Count the parallel devices: Q2 to Q32 are 31 transistors.
+
+=== 2017 | EC-2 | 2 | EC | 53
+status: verified
+derived: 4
+@@ concept | Concept: overlapping sequence detector
+Out is 1 each time the pattern 101 is completed, allowing reuse of bits.
+@@ understanding | Understanding the question
+Count the overlapping occurrences of the detected pattern.
+@@ solution | Step-by-step solution
+The output is 1 on the transition from $S_2$ with input 1, that is after "10" followed by "1". So the machine detects 101 with overlap. In $1\,0\,1\,0\,1\,1\,0\,1\,0\,0\,1\,1\,0\,1$ the pattern 101 starts at positions 1, 3, 6 and 12. So the output is 1 four times.
+@@ final | Final answer
+**Answer: 4.**
+@@ takeaways | GATE takeaway
+For overlapping detection the last bit of one match can start the next.
+
+=== 2017 | EC-2 | 2 | EC | 54
+status: verified
+derived: 50.0
+@@ concept | Concept: data dependent propagation delay
+Only signals that actually change contribute to the settling time.
+@@ understanding | Understanding the question
+Trace which gate outputs change and when.
+@@ solution | Step-by-step solution
+**Stage 0** ($X=0,Y=0,Z_0=1$): $S_0$ becomes 1 at 20 ns; the carry $Z_1$ stays 0.
+
+**Stage 1** ($0,0$): nothing changes.
+
+**Stage 2** ($1,1$): the XOR stays 0; the AND becomes 1 at 15 ns and $Z_3$ becomes 1 at $15+10=25$ ns.
+
+**Stage 3** ($1,0$): the first XOR becomes 1 at 20 ns. $S_3$ rises at 40 ns and falls again at $25+20=45$ ns. The second AND becomes 1 at $25+15=40$ ns, so $Z_4$ becomes 1 at $40+10=50$ ns.
+
+The last change is at 50 ns.
+@@ final | Final answer
+**Answer: 50 ns.**
+@@ takeaways | GATE takeaway
+Do not add worst-case delays; follow the actual input transition.
+
+=== 2017 | EC-2 | 2 | EC | 55
+status: verified
+derived: C
+@@ concept | Concept: reading a PLA
+Each horizontal line is the AND of the crossed columns, and the OR gate sums the lines.
+@@ understanding | Understanding the question
+Read the crosses on each product line.
+
+Identify which columns are crossed.
+@@ solution | Step-by-step solution
+The columns are $P,\overline P,Q,\overline Q,R,\overline R$.
+
+- Line 1 has crosses at $\overline P,\overline Q,R$.
+- Line 2 has crosses at $\overline P,Q,R$.
+- Line 3 has crosses at $P,\overline Q,R$.
+
+So $F=\overline P\,\overline QR+\overline PQR+P\overline QR$.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+The third line is connected to R, not to its complement.
+@@ option B | incorrect
+A PLA with AND lines feeding an OR gives a sum of products, not a product of sums.
+@@ option C | correct
+It lists the three product terms exactly as programmed.
+@@ option D | incorrect
+This is a product of sums form, which does not match the AND-OR structure.
+@@ takeaways | GATE takeaway
+AND plane first, OR plane second: always a sum of products.
+
+=== 2017 | EC-2 | 2 | EC | 56
+status: verified
+derived: 0.74
+@@ concept | Concept: sustained oscillation
+The characteristic equation has roots on the imaginary axis at the oscillation frequency.
+@@ understanding | Understanding the question
+Substitute s = j2 in the characteristic equation and solve for k.
+@@ solution | Step-by-step solution
+The characteristic equation is $s^3+ks^2+4s+3=0$. Putting $s=j\omega$: the imaginary part gives $\omega(4-\omega^2)=0$, so $\omega=2$. The real part gives $3-k\omega^2=0$, so $k=3/4=0.75$.
+@@ final | Final answer
+**Answer: 0.75.**
+@@ takeaways | GATE takeaway
+At marginal stability both real and imaginary parts vanish separately.
+
+=== 2017 | EC-2 | 2 | EC | 57
+status: verified
+derived: D
+@@ concept | Concept: damping from the characteristic polynomial
+Compare the damping ratio with one.
+@@ understanding | Understanding the question
+Form the second order differential equation in x1.
+@@ solution | Step-by-step solution
+Since $x_2=\dot x_1$, we get $\ddot x_1+3\dot x_1+2x_1=r$. The characteristic equation $s^2+3s+2=0$ has $\omega_n=\sqrt2$ and $\zeta=3/(2\sqrt2)=1.06>1$. The poles are real and distinct ($-1,-2$), so the system is overdamped.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+An undamped system needs poles on the imaginary axis and no damping term.
+@@ option B | incorrect
+Underdamped systems have complex poles, but these are real.
+@@ option C | incorrect
+Critical damping needs a repeated real pole. The roots -1 and -2 are not equal.
+@@ option D | correct
+Two distinct real negative poles mean the system is overdamped.
+@@ takeaways | GATE takeaway
+$\zeta>1$ corresponds to distinct real poles.
+
+=== 2017 | EC-2 | 2 | EC | 58
+status: verified
+derived: C
+@@ concept | Concept: Nyquist criterion
+Z = N + P, where N counts clockwise encirclements of -1.
+@@ understanding | Understanding the question
+Count open-loop right half plane poles and encirclements of -1.
+@@ solution | Step-by-step solution
+Routh on $s^3+3s^2+10$: the first column is $1,3,-10/3,10$, with two sign changes, so $P=2$.
+
+The leftmost real-axis point of the plot is $-K$. For $0<K<1$ the point $-1$ lies to the left of the whole plot, so it is not encircled: $N=0$.
+
+Then $Z=N+P=2$.
+@@ final | Final answer
+**Option C - 2.**
+@@ option A | incorrect
+Zero would need two counterclockwise encirclements to cancel the open-loop poles.
+@@ option B | incorrect
+One closed-loop pole would need one counterclockwise encirclement, which does not occur.
+@@ option C | correct
+With no encirclement, both unstable open-loop poles remain unstable in closed loop.
+@@ option D | incorrect
+Three would need a clockwise encirclement in addition to the two open-loop poles.
+@@ takeaways | GATE takeaway
+Small gain cannot move unstable open-loop poles into the left half plane.
+
+=== 2017 | EC-2 | 2 | EC | 59
+status: verified
+derived: B
+@@ concept | Concept: spectrum of a sampled sinusoid
+Sampling repeats the lines at plus and minus f0 around every multiple of fs.
+@@ understanding | Understanding the question
+List the spectral lines that lie within the filter passband.
+@@ solution | Step-by-step solution
+The signal frequency is 7 kHz and $f_s=9$ kHz. The sampled spectrum has lines at $|kf_s\pm7|$: for $k=0$: 7; for $k=1$: 2 and 16; for $k=2$: 11 and 25. Those within 12 kHz are 2, 7 and 11 kHz.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The baseband tone is present, but the images at 2 and 11 kHz also pass the wide filter.
+@@ option B | correct
+All three lines lie below the 12 kHz cutoff. All lie inside the passband.
+@@ option C | incorrect
+It omits the image at $2\times9-7=11$ kHz. The 11 kHz image also passes.
+@@ option D | incorrect
+It omits the alias at $9-7=2$ kHz. The 2 kHz alias also passes.
+@@ takeaways | GATE takeaway
+List all images up to the filter cutoff, not only up to fs/2.
+
+=== 2017 | EC-2 | 2 | EC | 60
+status: verified
+derived: 5.19
+@@ concept | Concept: AM total power
+Total power = carrier power times (1 + m^2/2).
+@@ understanding | Understanding the question
+Keep the total transmitted power fixed and find the new carrier power.
+@@ solution | Step-by-step solution
+The transmitter's maximum total power is $5\left(1+\dfrac{0.5^2}{2}\right)=5.625$ kW. With $m=0.4$,
+$$P_c=\frac{5.625}{1+0.08}=5.208\text{ kW}.$$
+@@ final | Final answer
+**Answer: 5.21 kW.**
+@@ takeaways | GATE takeaway
+Lower modulation depth leaves room for more carrier power.
+
+=== 2017 | EC-2 | 2 | EC | 61
+status: verified
+derived: 69.9
+@@ concept | Concept: instantaneous frequency of PM
+fi = fc + (kp / 2 pi) dx/dt.
+@@ understanding | Understanding the question
+Differentiate the message and evaluate at the given time.
+@@ solution | Step-by-step solution
+Let $\theta=4000\pi t-10\pi\cos2000\pi t$. Then
+$$\dot x=5\cos\theta\,(4000\pi+10\pi\cdot2000\pi\sin2000\pi t).$$
+At $t=0.5$ ms, $2000\pi t=\pi$, so $\sin=0$ and $\theta=2\pi+10\pi=12\pi$, giving $\cos\theta=1$. Thus $\dot x=20000\pi$ V/s and
+$$f_i=20000+\frac{5}{2\pi}\times20000\pi=70000\text{ Hz}.$$
+@@ final | Final answer
+**Answer: 70 kHz.**
+@@ takeaways | GATE takeaway
+Apply the chain rule carefully for nested sinusoids.
+
+=== 2017 | EC-2 | 2 | EC | 62
+status: verified
+derived: C
+@@ concept | Concept: channel classification
+A channel is useless when the output is independent of the input.
+@@ understanding | Understanding the question
+Compare the output distributions for the two inputs.
+@@ solution | Step-by-step solution
+For input 0, the outputs 0 and 1 occur with probabilities 0.25 and 0.75. For input 1 the probabilities are also 0.25 and 0.75. The output is therefore statistically independent of the input, so $I(X;Y)=0$ and the capacity is zero. Such a channel is called useless.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+A lossless channel has $H(X|Y)=0$, meaning the input is recovered exactly from the output.
+@@ option B | incorrect
+A noiseless channel is both lossless and deterministic, which this is not.
+@@ option C | correct
+Identical rows of the transition matrix mean the output carries no information.
+@@ option D | incorrect
+A deterministic channel would have transition probabilities of only 0 and 1.
+@@ takeaways | GATE takeaway
+Identical rows in the channel matrix imply zero capacity.
+
+=== 2017 | EC-2 | 2 | EC | 63
+status: verified
+derived: 4.55
+@@ concept | Concept: energy conservation in an electrostatic field
+Kinetic energy converts to potential energy at closest approach.
+@@ understanding | Understanding the question
+Equate the initial kinetic energy with the Coulomb potential energy.
+@@ solution | Step-by-step solution
+With the second electron held stationary,
+$$\frac12mv^2=\frac{e^2}{4\pi\varepsilon_0r}.$$
+Since $1/(4\pi\varepsilon_0)=9\times10^9$,
+$$r=\frac{2\times9\times10^9\times(1.6\times10^{-19})^2}{9.11\times10^{-31}\times10^{10}}=5.06\times10^{-8}\text{ m}.$$
+@@ final | Final answer
+**Answer: 5.06 (times 10^-8 m).**
+@@ takeaways | GATE takeaway
+The question treats the second electron as fixed.
+
+=== 2017 | EC-2 | 2 | EC | 64
+status: verified
+derived: B
+@@ concept | Concept: waveguide single-mode band
+The next mode after TE10 has the second lowest cutoff frequency.
+@@ understanding | Understanding the question
+Compute the cutoffs and apply the 125% and 95% margins.
+@@ solution | Step-by-step solution
+$f_{10}=\dfrac{c}{2a}=6.55$ GHz. The candidates for the next mode are $f_{20}=c/a=13.1$ GHz and $f_{01}=c/2b=14.7$ GHz, so the next is 13.1 GHz. The range is
+$$1.25\times6.55=8.19\text{ GHz}\le f\le0.95\times13.1=12.45\text{ GHz}.$$
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The upper limit omits the 95 percent margin below the next cutoff.
+@@ option B | correct
+Both margins are applied to the correct cutoff frequencies.
+@@ option C | incorrect
+It is the whole single-mode band with neither margin applied.
+@@ option D | incorrect
+These values do not correspond to the cutoff frequencies of this guide.
+@@ takeaways | GATE takeaway
+For $a>2b$, the second mode is TE$_{20}$.
+
+=== 2017 | EC-2 | 2 | EC | 65
+status: verified
+derived: 4.2
+@@ concept | Concept: total internal reflection
+Light leaves the water only within the critical angle cone.
+@@ understanding | Understanding the question
+Find the critical angle and use the geometry of the cone.
+@@ solution | Step-by-step solution
+$\sin\theta_c=\sqrt{\varepsilon_0/\varepsilon}=1/\sqrt{1.75}=0.756$, so $\tan\theta_c=\dfrac{1}{\sqrt{1.75-1}}=1.1547$. The illuminated radius is $r=d\tan\theta_c$, hence
+$$d=\frac{5}{1.1547}=4.33\text{ m}.$$
+@@ final | Final answer
+**Answer: 4.33 m.**
+@@ takeaways | GATE takeaway
+$\tan\theta_c=1/\sqrt{n^2-1}$ for a water-to-air interface.

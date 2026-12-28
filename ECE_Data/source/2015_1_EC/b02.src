@@ -1,0 +1,436 @@
+@Q 34 | Electromagnetics | Maxwell's Equations | Easy | 13
+Consider a straight, infinitely long, current carrying conductor lying on the z-axis. Which one of the following plots (in linear scale) qualitatively represents the dependence of $H_\phi$ on $r$, where $H_\phi$ is the magnitude of the azimuthal component of magnetic field outside the conductor and $r$ is the radial distance from the conductor?
+(A) Plot A: constant
+(B) Plot B: linearly decreasing
+(C) Plot C: decreasing hyperbolically
+(D) Plot D: concave decreasing curve
+#FIG 13 0.025 0.395 0.77 0.79 | Four candidate plots of the azimuthal field against radial distance.
+%C Ampere's law :: $H_\phi=\dfrac{I}{2\pi r}$ outside a long wire.
+%U Find how the field of a long wire varies with distance.
+%S Ampere's law on a circle of radius $r$ gives $H_\phi\cdot2\pi r=I$, so $H_\phi=I/(2\pi r)$. This falls off as $1/r$, a hyperbolic curve that is convex.
+%F **Option C.**
+%oA A constant field would need the enclosed current to grow with the radius.
+%oB The field does not fall linearly, since it is inversely proportional to r.
+%oC The curve follows one over r, falling steeply first and then slowly.
+%oD This curve bends downward, but a 1/r curve is concave upward.
+%T Line source fields fall as 1/r and point source fields as 1/r squared.
+@Q 35 | Electromagnetics | Plane Waves and Properties | Easy | 14
+The electric field component of a plane wave traveling in a lossless dielectric medium is given by $\vec E(z,t)=\hat a_y\,2\cos\left(10^8t-\dfrac{z}{\sqrt2}\right)$ V/m. The wavelength (in m) for the wave is ____________.
+%C phase constant :: $\lambda=2\pi/\beta$.
+%U Read the phase constant from the argument and convert it to wavelength.
+%S Here $\beta=1/\sqrt2$ rad/m, so
+$$\lambda=\frac{2\pi}{\beta}=2\sqrt2\,\pi=8.886\ \text m.$$
+
+The angular frequency $10^8$ rad/s is not needed for this.
+%F **8.886 m**
+%T The coefficient of z is the phase constant beta.
+@Q 36 | Engineering Mathematics | Differential Equations | Easy | 14
+The solution of the differential equation $\dfrac{d^2y}{dt^2}+2\dfrac{dy}{dt}+y=0$ with $y(0)=y'(0)=1$ is
+(A) $(2-t)e^t$
+(B) $(1+2t)e^{-t}$
+(C) $(2+t)e^{-t}$
+(D) $(1-2t)e^t$
+%C repeated roots :: $y=(C_1+C_2t)e^{mt}$.
+%U Solve the characteristic equation and apply both initial conditions.
+%S $(m+1)^2=0$, so $y=(C_1+C_2t)e^{-t}$. Then $y(0)=C_1=1$ and $y'(0)=C_2-C_1=1$, giving $C_2=2$.
+
+The solution is therefore $(1+2t)e^{-t}$.
+%F **Option B.**
+%oA It uses a positive exponent, but the characteristic root is minus one.
+%oB It satisfies y(0) = 1 and y'(0) = 2 - 1 = 1 with the correct exponent.
+%oC Its value at t = 0 is 2, which violates the first initial condition.
+%oD The exponent has the wrong sign and the slope at zero would be minus one.
+%T Eliminate options using y(0) before differentiating.
+@Q 37 | Engineering Mathematics | Vector Analysis | Easy | 14
+A vector $\vec P$ is given by $\vec P=x^3y\,\vec a_x-x^2y^2\,\vec a_y-x^2yz\,\vec a_z$. Which one of the following statements is TRUE?
+(A) $\vec P$ is solenoidal, but not irrotational
+(B) $\vec P$ is irrotational, but not solenoidal
+(C) $\vec P$ is neither solenoidal nor irrotational
+(D) $\vec P$ is both solenoidal and irrotational
+%C solenoidal and irrotational fields :: Solenoidal means zero divergence; irrotational means zero curl.
+%U Compute the divergence and the curl of the vector field.
+%S $$\nabla\cdot\vec P=3x^2y-2x^2y-x^2y=0.$$
+The $z$ component of the curl is $-2xy^2-x^3$, which is not identically zero.
+
+Hence the field is solenoidal but not irrotational.
+%F **Option A.**
+%oA The divergence vanishes everywhere while the curl does not vanish.
+%oB The curl is non-zero, so the field cannot be called irrotational.
+%oC The divergence is exactly zero, so the field is solenoidal.
+%oD A non-zero curl component rules out the field being irrotational.
+%T One non-zero curl component is enough to reject irrotationality.
+@Q 38 | Engineering Mathematics | Calculus | Medium | 15
+Which one of the following graphs describes the function $f(x)=e^{-x}(x^2+x+1)$?
+(A) Graph A: monotonically decreasing
+(B) Graph B: rises to a maximum and then decays
+(C) Graph C: dips to a minimum, rises to a maximum and decays
+(D) Graph D: dips below zero, rises and decays
+#FIG 15 0.025 0.065 0.72 0.32 | Four candidate graphs of f(x) for non-negative x.
+%C sketching using the derivative :: Sign changes of $f'$ locate the extrema.
+%U Differentiate and find where the function rises or falls.
+%S $f'(x)=e^{-x}(x-x^2)=-x(x-1)e^{-x}$. For $x>0$: $f$ rises on $(0,1)$ from $f(0)=1$ to $f(1)=3/e\approx1.1$, then decays towards zero.
+%F **Option B.**
+%oA The function increases between 0 and 1, so it is not monotonically decreasing.
+%oB It starts at one, rises slightly to a peak at x = 1 and then decays.
+%oC There is no initial dip, since the derivative is positive just after zero.
+%oD The function is always positive, so it can never cross below zero.
+%T Check f(0), the sign of f' and the limit at infinity.
+@Q 39 | Engineering Mathematics | Calculus | Easy | 15
+The maximum area (in square units) of a rectangle whose vertices lie on the ellipse $x^2+4y^2=1$ is ________.
+%C constrained maximisation :: Parametrise the ellipse as $x=\cos\theta$, $y=\tfrac12\sin\theta$.
+%U Express the area with one parameter and maximise it.
+%S The rectangle has sides $2x$ and $2y$:
+$$A=4xy=4\cos\theta\cdot\tfrac12\sin\theta=\sin2\theta.$$
+The maximum is $1$ at $\theta=45^\circ$.
+%F **1**
+%T For ellipse with semi-axes a and b the maximum rectangle area is 2ab.
+@Q 40 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Easy | 15
+The damping ratio of a series $RLC$ circuit can be expressed as
+(A) $\dfrac{R^2C}{2L}$
+(B) $\dfrac{2L}{R^2C}$
+(C) $\dfrac R2\sqrt{\dfrac CL}$
+(D) $\dfrac2R\sqrt{\dfrac LC}$
+%C second order standard form :: $s^2+2\zeta\omega_ns+\omega_n^2$.
+%U Compare the characteristic equation with the standard second order form.
+%S The characteristic equation is $s^2+\dfrac RLs+\dfrac1{LC}=0$. So $\omega_n=1/\sqrt{LC}$ and
+$$\zeta=\frac{R}{2L\,\omega_n}=\frac R2\sqrt{\frac CL}.$$
+%F **Option C.**
+%oA This expression is twice the square of the damping ratio, not the ratio itself.
+%oB This is the reciprocal of option A and grows as damping becomes weaker.
+%oC Matching the coefficient of s gives exactly this expression for zeta.
+%oD This is the reciprocal of the damping ratio and equals twice the Q factor.
+%T For series RLC, zeta = 1/(2Q).
+@Q 41 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Easy | 16
+In the circuit shown, switch SW is closed at $t=0$. Assuming zero initial conditions, the value of $v_c(t)$ (in Volts) at $t=1$ sec is ________.
+#FIG 16 0.15 0.08 0.79 0.232 | 10 V source, switch, 3 Ω series resistor, 2 Ω shunt resistor and a 5/6 F capacitor.
+%C first order step response :: $v_c(t)=V_{th}(1-e^{-t/R_{th}C})$.
+%U Find the Thevenin equivalent seen by the capacitor.
+%S $V_{th}=10\times\dfrac25=4$ V and $R_{th}=3\|2=1.2\ \Omega$, so $\tau=1.2\times\dfrac56=1$ s.
+$$v_c(1)=4(1-e^{-1})=2.53\ \text V$$
+%F **2.53 V**
+%T Thevenize around the capacitor to get the time constant.
+@Q 42 | Networks, Signals and Systems | Circuit Analysis | Medium | 16
+In the given circuit, the maximum power (in Watts) that can be transferred to the load $R_L$ is ________.
+#FIG 16 0.255 0.43 0.655 0.587 | 4 V rms source with 2 Ω series resistance, j2 Ω shunt inductor and load RL.
+%C maximum power to a resistive load :: With complex $Z_{th}$, choose $R_L=|Z_{th}|$.
+%U Find the Thevenin equivalent and then the power in the best resistive load.
+%S $V_{th}=4\cdot\dfrac{j2}{2+j2}$, $|V_{th}|=2.828$ V, and $Z_{th}=2\|j2=1+j1\ \Omega$. So $R_L=\sqrt2\ \Omega$.
+$$P=\frac{|V_{th}|^2R_L}{(1+R_L)^2+1}=\frac{8\times1.414}{6.828}=1.66\ \text W$$
+%F **1.66 W**
+%T A purely resistive load cannot cancel reactance, so RL equals the magnitude of Zth.
+@Q 43 | Electronic Devices | P-N Junction and Zener Diode | Easy | 16
+The built-in potential of an abrupt p-n junction is 0.75 V. If its junction capacitance $(C_J)$ at a reverse bias $(V_R)$ of 1.25 V is 5 pF, the value of $C_J$ (in pF) when $V_R=7.25$ V is ________.
+%C junction capacitance :: $C_J\propto\dfrac{1}{\sqrt{V_{bi}+V_R}}$ for an abrupt junction.
+%U Scale the capacitance by the square root of the total junction voltage.
+%S $$\frac{C_2}{5}=\sqrt{\frac{0.75+1.25}{0.75+7.25}}=\sqrt{\frac28}=\frac12\Rightarrow C_2=2.5\ \text{pF}.$$
+
+The total junction voltage becomes four times larger, so the capacitance halves.
+%F **2.5 pF**
+%T Always add the built-in potential to the reverse bias.
+@Q 44 | Electronic Devices | MOS Capacitor and MOSFET | Easy | 17
+A MOSFET in saturation has a drain current of 1 mA for $V_{DS}=0.5$ V. If the channel length modulation coefficient is 0.05 V$^{-1}$, the output resistance (in kΩ) of the MOSFET is __________.
+%C output resistance :: $r_o\approx\dfrac{1}{\lambda I_D}$.
+%U Apply the channel length modulation formula for output resistance.
+%S $$r_o=\frac{1}{\lambda I_D}=\frac{1}{0.05\times10^{-3}}=20\ \text k\Omega.$$
+Using the current without modulation changes this only by about 2.5%.
+%F **20 kΩ**
+%T Output resistance is inversely proportional to drain current.
+@Q 45 | Electronic Devices | P-N Junction and Zener Diode | Medium | 17
+For a silicon diode with long P and N regions, the acceptor and donor impurity concentrations are $1\times10^{17}$ cm$^{-3}$ and $1\times10^{15}$ cm$^{-3}$, respectively. The lifetimes of electrons in P region and holes in N region are both 100 µs. The electron and hole diffusion coefficients are 49 cm$^2$/s and 36 cm$^2$/s, respectively. Assume $kT/q=26$ mV, the intrinsic carrier concentration is $1\times10^{10}$ cm$^{-3}$, and $q=1.6\times10^{-19}$ C. When a forward voltage of 208 mV is applied across the diode, the hole current density (in nA/cm$^2$) injected from P region to N region is ____________.
+%C hole diffusion current :: $J_p=\dfrac{qD_pp_{n0}}{L_p}\left(e^{V/V_T}-1\right)$.
+%U Find the minority hole concentration and diffusion length in the n side.
+%S - $L_p=\sqrt{36\times10^{-4}}=0.06$ cm
+- $p_{n0}=10^{20}/10^{15}=10^5$ cm$^{-3}$
+- $e^{208/26}=e^8=2981$
+
+$$J_p=\frac{1.6\times10^{-19}\times36\times10^5}{0.06}\times2980=28.6\ \text{nA/cm}^2$$
+%F **28.6 nA/cm²**
+%T Holes injected into the n side depend on donor doping and hole parameters.
+@Q 46 | Digital Circuits | Combinational Circuits | Easy | 17
+The Boolean expression $F(X,Y,Z)=\bar XY\bar Z+X\bar Y\bar Z+XY\bar Z+XYZ$ converted into the canonical product of sum (POS) form is
+(A) $(X+Y+Z)(X+Y+\bar Z)(X+\bar Y+\bar Z)(\bar X+Y+\bar Z)$
+(B) $(X+\bar Y+Z)(\bar X+Y+\bar Z)(\bar X+\bar Y+Z)(\bar X+\bar Y+\bar Z)$
+(C) $(X+Y+Z)(\bar X+Y+\bar Z)(X+\bar Y+Z)(\bar X+\bar Y+\bar Z)$
+(D) $(X+\bar Y+\bar Z)(\bar X+Y+Z)(\bar X+\bar Y+Z)(X+Y+Z)$
+%C minterms and maxterms :: The maxterms are the indices missing from the minterm list.
+%U List the minterms and write maxterms for the remaining rows.
+%S The minterms are $2,4,6,7$, so the maxterms are $0,1,3,5$:
+$$(X+Y+Z)(X+Y+\bar Z)(X+\bar Y+\bar Z)(\bar X+Y+\bar Z).$$
+
+A maxterm is formed for each row where $F=0$.
+%F **Option A.**
+%oA Its four factors correspond exactly to the missing rows 0, 1, 3 and 5.
+%oB These factors correspond to rows 2, 5, 6 and 7, which include minterms.
+%oC It includes factors for rows 2 and 7, where the function equals one.
+%oD It includes factors for rows 4 and 6, where the function equals one.
+%T In a maxterm, a variable is complemented when its bit is 1.
+@Q 47 | Digital Circuits | Combinational Circuits | Medium | 17
+All the logic gates shown in the figure have a propagation delay of 20 ns. Let $A=C=0$ and $B=1$ until time $t=0$. At $t=0$, all the inputs flip (i.e., $A=C=1$ and $B=0$) and remain in that state. For $t>0$, output $Z=1$ for a duration (in ns) of ________.
+#FIG 17 0.255 0.80 0.67 0.878 | Inverter on B feeding an AND gate with A, followed by an XOR gate with C.
+%C propagation delay timing :: Follow each signal change through the gates one delay at a time.
+%U Draw the timing of the XOR inputs after the inputs flip.
+%S - Inverter output rises at 20 ns, so the AND output rises at 40 ns.
+- $C$ is 1 from $t=0$.
+- The XOR sees unequal inputs from 0 to 40 ns, so $Z=1$ from 20 ns to 60 ns.
+
+Duration $=40$ ns.
+%F **40 ns**
+%T Unequal path delays into a gate produce pulses at the output.
+@Q 48 | Digital Circuits | Combinational Circuits | Medium | 18
+A 3-input majority gate is defined by the logic function $M(a,b,c)=ab+bc+ca$. Which one of the following gates is represented by the function $M(\overline{M(a,b,c)},M(a,b,\bar c),c)$?
+(A) 3-input NAND gate
+(B) 3-input XOR gate
+(C) 3-input NOR gate
+(D) 3-input XNOR gate
+%C majority logic :: Evaluate the composite function for each value of $c$.
+%U Simplify the expression for c equal to 0 and c equal to 1.
+%S - $c=0$: $M(a,b,0)=ab$ and $M(a,b,1)=a+b$. So $F=M(\overline{ab},a+b,0)=\overline{ab}(a+b)=a\oplus b$.
+- $c=1$: $M(a,b,1)=a+b$ and $M(a,b,0)=ab$. So $F=M(\overline{a+b},ab,1)=\overline{a+b}+ab=\overline{a\oplus b}$.
+
+Hence $F=a\oplus b\oplus c$.
+%F **Option B.**
+%oA A NAND gate would be zero only for all ones, which this function is not.
+%oB The result equals a XOR b XOR c, which is the three input XOR gate.
+%oC A NOR gate would be one only for all zeros, but F is zero there.
+%oD XNOR is the complement of the function obtained from this expression.
+%T Test with c = 0 and c = 1 to reduce three variables to two.
+@Q 49 | Electronic Devices | MOS Capacitor and MOSFET | Medium | 18
+For the NMOSFET in the circuit shown, the threshold voltage is $V_{th}$, where $V_{th}>0$. The source voltage $V_{SS}$ is varied from 0 to $V_{DD}$. Neglecting the channel length modulation, the drain current $I_D$ as a function of $V_{SS}$ is represented by
+(A) Plot A: a falling parabola reaching zero at $V_{DD}-V_{th}$
+(B) Plot B: zero up to $V_{th}$ and then rising
+(C) Plot C: rising and saturating
+(D) Plot D: a straight line falling to zero at $V_{DD}-V_{th}$
+#FIG 18 0.03 0.368 0.70 0.868 | Diode-connected NMOS with variable source voltage and four candidate plots.
+%C diode connected MOSFET :: With gate tied to drain the device is always in saturation.
+%U Express the drain current in terms of the source voltage.
+%S $V_{GS}=V_{DS}=V_{DD}-V_{SS}$, so the device is saturated whenever it is on:
+$$I_D=K(V_{DD}-V_{SS}-V_{th})^2,$$
+a falling parabola that becomes zero at $V_{SS}=V_{DD}-V_{th}$.
+%F **Option A.**
+%oA The square law gives a convex fall to zero at VDD minus the threshold.
+%oB The current is largest at zero source voltage, so it cannot start at zero.
+%oC Raising the source reduces the gate drive, so current cannot increase.
+%oD The dependence is quadratic, so the graph is not a straight line.
+%T A diode-connected MOSFET follows the square law.
+@Q 50 | Analog Circuits | Op-amp Circuits | Medium | 19
+In the circuit shown, assume that the opamp is ideal. The bridge output voltage $V_0$ (in mV) for $\delta=0.05$ is ________.
+#FIG 19 0.035 0.128 0.82 0.378 | Resistive bridge inside the feedback loop of an op-amp driven by 1 V with a 50 Ω resistor to ground.
+%C constant current bridge excitation :: Negative feedback fixes the voltage across the 50 Ω resistor.
+%U Find the bridge current and then the difference of the two midpoint voltages.
+%S The inverting input is at 1 V, so the loop current is $1/50=20$ mA. Both bridge arms total 500 Ω, so each takes 10 mA.
+$$V_0=10\,\text{mA}\times250\left[(1+\delta)-(1-\delta)\right]=10\times500\times0.05=250\ \text{mV}$$
+%F **250 mV**
+%T The series 100 ohm resistors do not affect the bridge current.
+@Q 51 | Analog Circuits | Op-amp Circuits | Medium | 19
+The circuit shown in the figure has an ideal opamp. The oscillation frequency and the condition to sustain the oscillations, respectively, are
+(A) $\dfrac{1}{CR}$ and $R_1=R_2$
+(B) $\dfrac{1}{CR}$ and $R_1=4R_2$
+(C) $\dfrac{1}{2CR}$ and $R_1=R_2$
+(D) $\dfrac{1}{2CR}$ and $R_1=4R_2$
+#FIG 19 0.055 0.592 0.44 0.76 | Wien bridge oscillator with series 2R-C and parallel R-2C arms.
+%C Wien bridge oscillator :: Loop gain must be 1 with zero phase.
+%U Find the frequency of zero phase and the gain required there.
+%S With series arm $2R$, $C$ and parallel arm $R$, $2C$:
+$$\omega_0=\frac{1}{\sqrt{(2R)(C)(R)(2C)}}=\frac1{2RC}.$$
+The feedback factor is $\dfrac{1}{1+\frac{2R}{R}+\frac{2C}{C}}=\dfrac15$, so $1+R_1/R_2=5$, giving $R_1=4R_2$.
+%F **Option D.**
+%oA Both the frequency and the gain condition assume equal components in the two arms.
+%oB The gain condition is right but the frequency ignores the factors of two.
+%oC The frequency is right but a gain of two cannot overcome an attenuation of five.
+%oD The frequency is 1/(2RC) and a gain of five needs R1 equal to four R2.
+%T Do not assume the gain of 3 unless both arms have equal R and C.
+@Q 52 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 20
+In the circuit shown, $I_1=80$ mA and $I_2=4$ mA. Transistors $T_1$ and $T_2$ are identical. Assume that the thermal voltage $V_T$ is 26 mV at 27 °C. At 50 °C, the value of the voltage $V_{12}=V_1-V_2$ (in mV) is ________.
+#FIG 20 0.36 0.11 0.575 0.315 | Two diode-connected transistors biased by current sources I1 and I2.
+%C logarithmic junction voltage :: $\Delta V_{BE}=V_T\ln(I_1/I_2)$.
+%U Scale the thermal voltage to 50 °C and use the current ratio.
+%S $V_T(323\,\text K)=26\times\dfrac{323}{300}=27.99$ mV.
+$$V_{12}=V_T\ln\frac{80}{4}=27.99\times2.996=83.9\ \text{mV}$$
+
+The voltage $V_1$ is higher because $T_1$ carries the larger current.
+%F **83.9 mV**
+%T The saturation current cancels for identical transistors.
+@Q 53 | Networks, Signals and Systems | Discrete-time Signals | Medium | 20
+Two sequences $[a,b,c]$ and $[A,B,C]$ are related as
+$$\begin{bmatrix}A\\B\\C\end{bmatrix}=\begin{bmatrix}1&1&1\\1&W_3^{-1}&W_3^{-2}\\1&W_3^{-2}&W_3^{-4}\end{bmatrix}\begin{bmatrix}a\\b\\c\end{bmatrix}\quad\text{where }W_3=e^{j2\pi/3}.$$
+If another sequence $[p,q,r]$ is derived as
+$$\begin{bmatrix}p\\q\\r\end{bmatrix}=\begin{bmatrix}1&1&1\\1&W_3^1&W_3^2\\1&W_3^2&W_3^4\end{bmatrix}\begin{bmatrix}1&0&0\\0&W_3^2&0\\0&0&W_3^4\end{bmatrix}\begin{bmatrix}A/3\\B/3\\C/3\end{bmatrix},$$
+then the relationship between the sequences $[p,q,r]$ and $[a,b,c]$ is
+(A) $[p,q,r]=[b,a,c]$
+(B) $[p,q,r]=[b,c,a]$
+(C) $[p,q,r]=[c,a,b]$
+(D) $[p,q,r]=[c,b,a]$
+%C DFT circular shift property :: Multiplying the DFT by a linear phase circularly shifts the sequence.
+%U Recognise the matrices as a DFT, a phase factor and an inverse DFT.
+%S $[A,B,C]$ is the 3-point DFT of $x=[a,b,c]$. The diagonal matrix multiplies $X[k]$ by $W_3^{2k}$, and the last matrix is the inverse DFT:
+$$y[n]=x[(n+2)\bmod3].$$
+So $[p,q,r]=[c,a,b]$.
+%F **Option C.**
+%oA A circular shift preserves the cyclic order, which this arrangement does not.
+%oB This corresponds to a shift of one in the other direction, from factor W to the k.
+%oC A shift index of two starts the sequence at c, then a and b follow.
+%oD Reversal of the sequence is not produced by multiplying with a linear phase.
+%T A phase factor in frequency means a circular shift in time.
+@Q 54 | Networks, Signals and Systems | Discrete-time Signals | Easy | 21
+For the discrete-time system shown in the figure, the poles of the system transfer function are located at
+(A) 2, 3
+(B) $\dfrac12$, 3
+(C) $\dfrac12$, $\dfrac13$
+(D) 2, $\dfrac13$
+#FIG 21 0.11 0.064 0.64 0.194 | Recursive structure with feedback gains 5/6 after one delay and -1/6 after two delays.
+%C poles of a recursive filter :: Roots of the denominator of $H(z)$.
+%U Write the difference equation from the diagram and factor its denominator.
+%S $$y[n]=x[n]+\tfrac56y[n-1]-\tfrac16y[n-2].$$
+$$z^2-\tfrac56z+\tfrac16=0\Rightarrow z=\tfrac12,\ \tfrac13.$$
+
+Both poles lie inside the unit circle, so the system is stable.
+%F **Option C.**
+%oA These are the reciprocals of the poles, obtained by solving in z inverse.
+%oB One root is correct but the other has been inverted by mistake.
+%oC The quadratic factors as (z - 1/2)(z - 1/3), giving these poles.
+%oD One root is inverted; both poles must lie inside the unit circle here.
+%T Feedback gains appear with reversed sign in the denominator.
+@Q 55 | Networks, Signals and Systems | Discrete-time Signals | Medium | 21
+The pole-zero diagram of a causal and stable discrete-time system is shown in the figure. The zero at the origin has multiplicity 4. The impulse response of the system is $h[n]$. If $h[0]=1$, we can conclude
+(A) $h[n]$ is real for all $n$
+(B) $h[n]$ is purely imaginary for all $n$
+(C) $h[n]$ is real for only even $n$
+(D) $h[n]$ is purely imaginary for only odd $n$
+#FIG 21 0.27 0.496 0.64 0.722 | Four poles at plus or minus 0.5 plus or minus j0.5 and a fourth order zero at the origin.
+%C conjugate symmetry :: Poles and zeros in conjugate pairs with a real gain give a real impulse response.
+%U Deduce the nature of h[n] from the symmetry of the pole-zero plot.
+%S The poles occur in conjugate pairs, so
+$$H(z)=K\frac{z^4}{z^4+0.25}.$$
+$h[0]=1$ gives $K=1$. All coefficients are real, so $h[n]$ is real for every $n$.
+%F **Option A.**
+%oA A rational function with real coefficients has a real impulse response.
+%oB h[0] equals one, which is real, so the response is not purely imaginary.
+%oC Odd samples are zero, which is real, so realness is not limited to even n.
+%oD Odd samples vanish and are not non-zero imaginary numbers.
+%T Conjugate symmetric poles and zeros mean real coefficients.
+@Q 56 | Control Systems | Routh-Hurwitz Stability and Root Locus | Medium | 22
+The open-loop transfer function of a plant in a unity feedback configuration is given as $G(s)=\dfrac{K(s+4)}{(s+8)(s^2-9)}$. The value of the gain $K(>0)$ for which $-1+j2$ lies on the root locus is ________.
+%C magnitude condition :: $|G(s)H(s)|=1$ at any point on the root locus.
+%U Evaluate the magnitude of each factor at the given point.
+%S At $s=-1+j2$: $|s+8|=\sqrt{53}$, $|s^2-9|=|-12-j4|=\sqrt{160}$ and $|s+4|=\sqrt{13}$.
+$$K=\frac{\sqrt{53}\sqrt{160}}{\sqrt{13}}=25.5$$
+%F **25.5**
+%T Use the magnitude condition to get the gain at a known locus point.
+@Q 57 | Control Systems | Compensators and PID Controllers | Easy | 22
+A lead compensator network includes a parallel combination of $R$ and $C$ in the feed-forward path. If the transfer function of the compensator is $G_c(s)=\dfrac{s+2}{s+4}$, the value of $RC$ is ________.
+%C lead network :: The zero is at $s=-1/(RC)$.
+%U Match the zero of the network with the zero of the given function.
+%S For the RC lead network, $G_c(s)=\dfrac{s+1/RC}{s+1/(\alpha RC)}$. Comparing zeros, $1/RC=2$, so $RC=0.5$ s.
+
+The pole at $-4$ corresponds to $\alpha=0.5$.
+%F **0.5**
+%T In a lead network the series RC branch sets the zero.
+@Q 58 | Control Systems | Routh-Hurwitz Stability and Root Locus | Easy | 22
+A plant transfer function is given as $G(s)=\left(K_P+\dfrac{K_I}{s}\right)\dfrac{1}{s(s+2)}$. When the plant operates in a unity feedback configuration, the condition for the stability of the closed loop system is
+(A) $K_P>\dfrac{K_I}{2}>0$
+(B) $2K_I>K_P>0$
+(C) $2K_I<K_P$
+(D) $2K_I>K_P$
+%C Routh criterion for a cubic :: All coefficients positive and the inner product exceeds the outer product.
+%U Form the characteristic equation and apply the stability conditions.
+%S The characteristic equation is $s^3+2s^2+K_Ps+K_I=0$. Stability needs $K_I>0$ and $2K_P>K_I$, that is
+$$K_P>\frac{K_I}{2}>0.$$
+%F **Option A.**
+%oA It states both conditions from the Routh array for this cubic.
+%oB This reverses the roles of the two gains in the inner product condition.
+%oC This does not require KI to be positive and uses the wrong inequality.
+%oD This puts the factor of two on the integral gain, which is incorrect.
+%T For s^3 + as^2 + bs + c, require a, c > 0 and ab > c.
+@Q 59 | Communications | Digital Communications | Easy | 23
+The input $X$ to the Binary Symmetric Channel (BSC) shown in the figure is '1' with probability 0.8. The cross-over probability is 1/7. If the received bit $Y=0$, the conditional probability that '1' was transmitted is ________.
+#FIG 23 0.26 0.094 0.66 0.222 | Binary symmetric channel with crossover probability 1/7.
+%C Bayes' theorem :: $P(X|Y)=\dfrac{P(Y|X)P(X)}{P(Y)}$.
+%U Find the probability of receiving 0 and then apply Bayes' rule.
+%S $$P(Y=0)=0.2\times\tfrac67+0.8\times\tfrac17=\tfrac27.$$
+$$P(X=1|Y=0)=\frac{0.8/7}{2/7}=0.4$$
+
+The prior probability of a 1 drops from 0.8 to 0.4 after a 0 is received.
+%F **0.4**
+%T The denominator is the total probability over both transmitted bits.
+@Q 60 | Communications | Digital Communications | Easy | 23
+The transmitted signal in a GSM system is of 200 kHz bandwidth and 8 users share a common bandwidth using TDMA. If at a given time 12 users are talking in a cell, the total bandwidth of the signal received by the base station of the cell will be at least (in kHz) ________.
+%C GSM multiple access :: Each 200 kHz carrier serves 8 users by time division.
+%U Find how many carriers are needed for twelve users.
+%S Twelve users need $\lceil 12/8\rceil=2$ carriers, each of 200 kHz:
+$$2\times200=400\ \text{kHz}.$$
+
+The number of users per carrier is fixed at 8 by the TDMA frame.
+%F **400 kHz**
+%T Round the number of carriers up to the next integer.
+@Q 61 | Communications | Analog Communications | Medium | 23
+In the system shown in Figure (a), $m(t)$ is a low-pass signal with bandwidth $W$ Hz. The frequency response of the band-pass filter $H(f)$ is shown in Figure (b). If it is desired that the output signal $z(t)=10x(t)$, the maximum value of $W$ (in Hz) should be strictly less than ________.
+#FIG 23 0.11 0.684 0.82 0.95 | Amplifier with square-law term followed by a 700 to 1700 Hz band-pass filter.
+%C spectra of square law terms :: $x^2(t)$ has components near DC and near twice the carrier.
+%U Keep the wanted term inside the passband and the unwanted terms outside it.
+%S The carrier is 1200 Hz. $x^2=\tfrac12m^2(1+\cos4800\pi t)$.
+- $10x$ occupies $1200\pm W$: $W<500$.
+- Baseband $m^2$ reaches $2W$: $2W<700$.
+- Term at $2400\pm2W$: $2400-2W>1700$.
+
+Hence $W<350$ Hz.
+%F **350 Hz**
+%T Squaring a signal doubles its bandwidth.
+@Q 62 | Communications | Digital Communications | Medium | 24
+A source emits bit 0 with probability $\tfrac13$ and bit 1 with probability $\tfrac23$. The emitted bits are communicated to the receiver. The receiver decides for either 0 or 1 based on the received value $R$. It is given that the conditional density functions of $R$ are
+$$f_{R|0}(r)=\begin{cases}\tfrac14,&-3\le r\le1\\0,&\text{otherwise}\end{cases}\qquad f_{R|1}(r)=\begin{cases}\tfrac16,&-1\le r\le5\\0,&\text{otherwise}\end{cases}$$
+The minimum decision error probability is
+(A) 0
+(B) 1/12
+(C) 1/9
+(D) 1/6
+%C MAP decision rule :: Choose the larger weighted density; the error is the area of the smaller one.
+%U Compare the weighted densities where the two ranges overlap.
+%S The weighted densities are $\tfrac13\cdot\tfrac14=\tfrac1{12}$ and $\tfrac23\cdot\tfrac16=\tfrac19$. They overlap on $[-1,1]$. There decide 1, and the error is
+$$P_e=\tfrac1{12}\times2=\tfrac16.$$
+%F **Option D.**
+%oA The densities overlap, so some received values are ambiguous and error is possible.
+%oB This is the height of the smaller weighted density without the overlap width.
+%oC This is the height of the larger weighted density, not the error probability.
+%oD The smaller weighted density integrated over the overlap of width two gives 1/6.
+%T Include the prior probabilities before comparing densities.
+@Q 63 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 24
+The longitudinal component of the magnetic field inside an air-filled rectangular waveguide made of a perfect electric conductor is given by
+$$H_z(x,y,z,t)=0.1\cos(25\pi x)\cos(30.3\pi y)\cos(12\pi\times10^9t-\beta z)\ \text{(A/m)}$$
+The cross-sectional dimensions of the waveguide are given as $a=0.08$ m and $b=0.033$ m. The mode of propagation inside the waveguide is
+(A) $TM_{12}$
+(B) $TM_{21}$
+(C) $TE_{21}$
+(D) $TE_{12}$
+%C mode indices :: $H_z\propto\cos\dfrac{m\pi x}{a}\cos\dfrac{n\pi y}{b}$ for TE modes.
+%U Identify the mode type and the two indices from the field expression.
+%S A non-zero $H_z$ means a **TE** mode. $m=25a=2$ and $n=30.3b\approx1$, so the mode is $TE_{21}$.
+
+The values $25\pi=2\pi/a$ and $30.3\pi\approx\pi/b$ confirm this.
+%F **Option C.**
+%oA A TM mode has no longitudinal magnetic field, so this cannot be TM.
+%oB A TM mode has Hz equal to zero, which contradicts the given field.
+%oC Hz is non-zero with two half-waves along x and one along y.
+%oD The indices are interchanged; m along x is 2 and n along y is 1.
+%T A longitudinal H field means TE; a longitudinal E field means TM.
+@Q 64 | Electromagnetics | Plane Waves and Properties | Medium | 25
+The electric field intensity of a plane wave traveling in free space is given by the following expression
+$$\mathbf E(x,t)=\mathbf a_y\,24\pi\cos(\omega t-k_0x)\ \text{(V/m)}$$
+In this field, consider a square area 10 cm x 10 cm on a plane $x+y=1$. The total time-averaged power (in mW) passing through the square area is ________.
+%C Poynting flux through a tilted surface :: $P=\vec S_{avg}\cdot\hat n\,A$.
+%U Find the average power density and project it on the surface normal.
+%S $$S_{avg}=\frac{E_0^2}{2\eta_0}=\frac{(24\pi)^2}{240\pi}=2.4\pi\ \text{W/m}^2\ (\text{along }x).$$
+The normal is $(1,1,0)/\sqrt2$, so
+$$P=\frac{2.4\pi\times0.01}{\sqrt2}=53.3\ \text{mW}.$$
+%F **53.3 mW**
+%T Only the area projected across the propagation direction collects power.
+@Q 65 | Electromagnetics | Plane Waves and Properties | Medium | 25
+Consider a uniform plane wave with amplitude $(E_0)$ of 10 V/m and 1.1 GHz frequency travelling in air, and incident normally on a dielectric medium with complex relative permittivity $(\varepsilon_r)$ and permeability $(\mu_r)$ as shown in the figure. The magnitude of the transmitted electric field component (in V/m) after it has travelled a distance of 10 cm inside the dielectric region is __________.
+#FIG 25 0.23 0.349 0.705 0.547 | Plane wave from air entering a medium with relative permeability and permittivity 1 - j2.
+%C matched lossy medium :: $\eta=\eta_0\sqrt{\mu_r/\varepsilon_r}$ and $\gamma=jk_0\sqrt{\mu_r\varepsilon_r}$.
+%U Check the reflection at the boundary and then apply the attenuation.
+%S Since $\mu_r=\varepsilon_r$, $\eta=\eta_0$: no reflection, so 10 V/m enters.
+
+$\gamma=jk_0(1-j2)=2k_0+jk_0$ with $k_0=23.04$ rad/m, so $\alpha=46.08$ Np/m.
+$$|E|=10\,e^{-46.08\times0.1}=0.1\ \text{V/m}$$
+%F **0.1 V/m**
+%T Equal relative permittivity and permeability give an impedance matched boundary.

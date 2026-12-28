@@ -1,0 +1,575 @@
+@Q 1 | General Aptitude | Verbal Aptitude - Grammar | Easy | 41
+An apple costs Rs. 10. An onion costs Rs. 8.
+
+Select the most suitable sentence with respect to grammar and usage.
+(A) The price of an apple is greater than an onion.
+(B) The price of an apple is more than onion.
+(C) The price of an apple is greater than that of an onion.
+(D) Apples are more costlier than onions.
+%C like-with-like comparison :: A comparison must set the same kind of thing on both sides, using "that of" where needed.
+%U Choose the sentence that compares a price with a price.
+%S The sentence compares the **price** of an apple with the **price** of an onion. "That of" stands for "the price of". Without it, a price is wrongly compared with a vegetable.
+%F **Option C.**
+%oA It compares the price of an apple with an onion itself, which is not a like comparison.
+%oB It also compares a price with an object and drops the article before "onion".
+%oC The phrase "that of" refers back to price, so two prices are being compared.
+%oD "More costlier" is a double comparative, which is grammatically wrong.
+%T Use "that of" or "those of" to keep a comparison parallel.
+@Q 2 | General Aptitude | Verbal Aptitude - Vocabulary | Easy | 41
+The Buddha said, "Holding on to anger is like <u>grasping</u> a hot coal with the intent of throwing it at someone else; you are the one who gets burnt."
+
+Select the word below which is closest in meaning to the underlined word.
+(A) burning
+(B) igniting
+(C) clutching
+(D) flinging
+%C synonym in context :: "Grasp" means to seize and hold firmly.
+%U Find the synonym of "grasping" in the quotation.
+%S The quotation speaks of **holding** a hot coal. "Grasping" means gripping it firmly in the hand, which is the meaning of **clutching**.
+%F **Option C - clutching.**
+%oA "Burning" describes what the coal does to the hand, not the act of holding it.
+%oB "Igniting" means setting something on fire, which is unrelated to holding.
+%oC "Clutching" means holding tightly, exactly the sense of grasping the coal.
+%oD "Flinging" means throwing, which is the intended later action and not the grip.
+%T Choose the word that can replace the original without changing the sentence's sense.
+@Q 3 | General Aptitude | Analytical Aptitude - Logical Reasoning | Easy | 41
+**M** has a son **Q** and a daughter **R**. He has no other children. **E** is the mother of **P** and daughter-in-law of **M**. How is **P** related to **M**?
+(A) **P** is the son-in-law of M.
+(B) **P** is the grandchild of M.
+(C) **P** is the daughter-in-law of M.
+(D) **P** is the grandfather of M.
+%C family relations :: A daughter-in-law is the wife of one's son.
+%U Work out the relationship of P to M.
+
+Trace the chain from P up to M through E.
+%S E is M's daughter-in-law, so E is the wife of M's only son **Q**. P is E's child, so P is M's **grandchild**. The gender of P is not stated, so "grandchild" is the correct term.
+%F **Option B - grandchild.**
+%oA A son-in-law is the husband of a daughter, but P is a child of M's daughter-in-law.
+%oB P is the child of M's son's wife, which makes P a grandchild of M.
+%oC The daughter-in-law is E herself, not E's child P.
+%oD P belongs to a younger generation than M, so cannot be M's grandfather.
+%T Draw the family tree one generation at a time.
+@Q 4 | General Aptitude | Analytical Aptitude - Classification | Easy | 41
+The number that least fits this set: (324, 441, 97 and 64) is ________.
+(A) 324
+(B) 441
+(C) 97
+(D) 64
+%C odd one out :: Find a property shared by all numbers except one.
+%U Identify the number that does not belong to the set.
+%S $324=18^2$, $441=21^2$ and $64=8^2$ are perfect squares, while $97$ is prime and not a square. So **97** is the natural odd one out.
+
+The official key also accepts 64 (the only number below 90 and the only perfect cube).
+%F **Option C - 97** (the key also accepts D).
+%oA 324 is the square of 18 and shares the square property with the others.
+%oB 441 is the square of 21 and therefore fits the pattern of perfect squares.
+%oC 97 is the only number in the set that is not a perfect square.
+%oD 64 is a perfect square, though the official key also accepts it since it is a cube too.
+%T Test the common properties: squares, cubes, primes and digit patterns.
+@Q 5 | General Aptitude | Quantitative Aptitude - Speed and Distance | Easy | 41
+It takes 10 s and 15 s, respectively, for two trains travelling at different constant speeds to completely pass a telegraph post. The length of the first train is 120 m and that of the second train is 150 m. The magnitude of the difference in the speeds of the two trains (in m/s) is ____________.
+(A) 2.0
+(B) 10.0
+(C) 12.0
+(D) 22.0
+%C train passing a post :: Speed equals train length divided by the time to pass a fixed point.
+%U Find each speed and subtract.
+
+Each train covers its own length.
+%S To pass a post a train travels its own length.
+- First: $120/10=12$ m/s
+- Second: $150/15=10$ m/s
+
+Difference $=2$ m/s.
+
+The direction of travel is not needed here.
+%F **Option A - 2.0 m/s.**
+%oA The two speeds are 12 and 10 m/s, so they differ by exactly 2 m/s.
+%oB This is the speed of the second train alone and not the difference.
+%oC This is the speed of the first train alone and not the difference.
+%oD This is the sum of the speeds, which would matter for opposite motion.
+%T For a post, distance = train length; for a platform, add the platform length.
+@Q 6 | General Aptitude | Quantitative Aptitude - Data Interpretation | Medium | 42
+The velocity V of a vehicle along a straight line is measured in m/s and plotted as shown with respect to time in seconds. At the end of the 7 seconds, how much will the odometer reading increase by (in m)?
+(A) 0
+(B) 3
+(C) 4
+(D) 5
+#FIG 42 0.155 0.157 0.912 0.475 | Velocity-time graph from 0 to 7 s with positive and negative portions.
+%C distance from a velocity graph :: An odometer records total distance, the area under $|v|$.
+%U Add the magnitudes of all the areas under the graph.
+%S | Interval (s) | Area (m) |
+|---|---|
+| 0-1 | 0.5 |
+| 1-2 | 1 |
+| 2-3 | 1.5 |
+| 3-4 | 1 |
+| 4-5 | 0 |
+| 5-7 | 1 (reverse motion) |
+
+Total distance $=0.5+1+1.5+1+1=5$ m.
+%F **Option D - 5 m.**
+%oA Zero is not possible because the odometer never decreases when a vehicle moves.
+%oB This is the net displacement, 4 m forward minus 1 m backward.
+%oC This counts only the forward motion and ignores the reverse travel.
+%oD The odometer adds forward and backward travel, giving 4 plus 1 metres.
+%T Odometer = distance, not displacement.
+@Q 7 | General Aptitude | Analytical Aptitude - Logical Reasoning | Easy | 42
+The overwhelming number of people infected with rabies in India has been flagged by the World Health Organization as a source of concern. It is estimated that inoculating 70% of pets and stray dogs against rabies can lead to a significant reduction in the number of people infected with rabies.
+
+Which of the following can be logically inferred from the above sentences?
+(A) The number of people in India infected with rabies is high.
+(B) The number of people in other parts of the world who are infected with rabies is low.
+(C) Rabies can be eradicated in India by vaccinating 70% of stray dogs.
+(D) Stray dogs are the main source of rabies worldwide.
+%C inference :: A valid inference restates or directly follows from the given facts.
+%U Pick the statement the passage supports.
+%S "Overwhelming number of people infected with rabies in India" directly means the number is **high**. The passage says nothing about other countries, promises only a "significant reduction" and not eradication, and makes no worldwide claim.
+%F **Option A.**
+%oA The word "overwhelming" states that the number of infected people is very large.
+%oB The passage gives no information about rabies cases outside India.
+%oC A significant reduction is weaker than eradication, and pets are included too.
+%oD Nothing is said about the main source of rabies across the world.
+%T "Reduce" never implies "eradicate".
+@Q 8 | General Aptitude | Analytical Aptitude - Logical Reasoning | Easy | 42
+A flat is shared by four first year undergraduate students. They agreed to allow the oldest of them to enjoy some extra space in the flat. Manu is two months older than Sravan, who is three months younger than Trideep. Pavan is one month older than Sravan. Who should occupy the extra space in the flat?
+(A) Manu
+(B) Sravan
+(C) Trideep
+(D) Pavan
+%C comparing ages :: Express every age relative to one person.
+%U Find the oldest of the four students.
+
+Ages are given relative to each other.
+%S Let Sravan's age be $S$. Then Manu $=S+2$, Trideep $=S+3$ and Pavan $=S+1$ (in months). The largest is **Trideep**.
+
+No actual ages are needed, only the differences.
+%F **Option C - Trideep.**
+%oA Manu is two months older than Sravan but one month younger than Trideep.
+%oB Sravan is the youngest of the four, since all others are older.
+%oC Trideep is three months older than Sravan, more than anyone else.
+%oD Pavan is only one month older than Sravan, so is not the oldest.
+%T Choose the person everyone is compared with as the reference.
+@Q 9 | General Aptitude | Quantitative Aptitude - Geometry | Medium | 42
+Find the area bounded by the lines $3x+2y=14$, $2x-3y=5$ in the first quadrant.
+(A) 14.95
+(B) 15.25
+(C) 15.70
+(D) 20.35
+%C area of a polygon :: Find the vertices and apply the shoelace formula.
+%U Find the region bounded by both lines and the axes.
+%S The lines meet at $(4,1)$. With the axes, the region has vertices $(0,0),(2.5,0),(4,1),(0,7)$. By the shoelace formula,
+$$A=\tfrac12\,|2.5\times1+4\times7|=15.25.$$
+%F **Option B - 15.25.**
+%oA The vertices give exactly 15.25, so a value of 14.95 is an arithmetic error.
+%oB The shoelace sum is 30.5, and half of it is the enclosed area.
+%oC This value does not arise from the four corner points of the region.
+%oD This is far larger than the quadrilateral defined by the two lines and axes.
+%T Sketch the lines and list the corners in order.
+@Q 10 | General Aptitude | Quantitative Aptitude - Algebra | Easy | 43
+A straight line is fit to a data set $(\ln x, y)$. This line intercepts the abscissa at $\ln x=0.1$ and has a slope of $-0.02$. What is the value of $y$ at $x=5$ from the fit?
+(A) −0.030
+(B) −0.014
+(C) 0.014
+(D) 0.030
+%C straight line through an x-intercept :: $y=m(X-X_0)$ where $X=\ln x$.
+%U Write the line and evaluate it at x = 5.
+%S The line is $y=-0.02(\ln x-0.1)$. At $x=5$, $\ln5=1.609$:
+$$y=-0.02\times1.509=-0.030.$$
+
+Here the intercept 0.1 is already a value of $\ln x$, so no logarithm of it is taken.
+%F **Option A - -0.030.**
+%oA The slope times the horizontal distance of 1.509 from the intercept gives this.
+%oB This would result from using log to base ten in place of the natural log.
+%oC It has the wrong sign as well as the wrong base of the logarithm.
+%oD The magnitude is right but the sign is wrong, as the slope is negative.
+%T The abscissa intercept is where y equals zero on the horizontal axis.
+@Q 11 | Engineering Mathematics | Linear Algebra | Easy | 44
+Consider a $2\times2$ square matrix $A=\begin{bmatrix}\sigma&x\\\omega&\sigma\end{bmatrix}$, where $x$ is unknown. If the eigenvalues of the matrix $A$ are $(\sigma+j\omega)$ and $(\sigma-j\omega)$, then $x$ is equal to
+(A) $+j\omega$
+(B) $-j\omega$
+(C) $+\omega$
+(D) $-\omega$
+%C determinant and eigenvalues :: The product of the eigenvalues equals the determinant.
+%U Find the unknown entry from the given eigenvalues.
+%S $$\det A=\sigma^2-x\omega,\qquad \lambda_1\lambda_2=\sigma^2+\omega^2.$$
+Equating them gives $-x\omega=\omega^2$, so $x=-\omega$.
+%F **Option D.**
+%oA An imaginary entry would make the determinant complex, not sigma squared plus omega squared.
+%oB The same problem arises: the product of conjugate eigenvalues is real.
+%oC This gives a determinant of sigma squared minus omega squared and real eigenvalues.
+%oD The determinant becomes sigma squared plus omega squared, matching the eigenvalues.
+%T Use trace and determinant instead of solving the characteristic equation.
+@Q 12 | Engineering Mathematics | Complex Analysis | Easy | 44
+For $f(z)=\dfrac{\sin z}{z^2}$, the residue of the pole at $z=0$ is __________
+%C residue from the Laurent series :: The residue is the coefficient of $1/z$.
+%U Expand the function around zero.
+
+Use the series of $\sin z$ about the origin.
+%S $$\frac{\sin z}{z^2}=\frac{z-z^3/6+\cdots}{z^2}=\frac1z-\frac z6+\cdots$$
+The coefficient of $1/z$ is 1.
+
+Because the numerator has a simple zero, the pole of $f(z)$ at the origin is only of order one.
+%F **1**
+%T sin z has a simple zero, so sin z / z^2 has only a simple pole.
+@Q 13 | Engineering Mathematics | Probability and Statistics | Easy | 44
+The probability of getting a "head" in a single toss of a biased coin is 0.3. The coin is tossed repeatedly till a "head" is obtained. If the tosses are independent, then the probability of getting "head" for the first time in the fifth toss is __________
+%C geometric distribution :: $P(X=k)=(1-p)^{k-1}p$.
+%U Find the probability of four tails followed by a head.
+%S $$P=(0.7)^4(0.3)=0.2401\times0.3=0.072.$$
+
+The first four tosses must all be tails, each with probability $1-0.3=0.7$, and the fifth must be a head.
+%F **0.072** (accept 0.07 to 0.08)
+%T The first success on trial k needs k - 1 failures first.
+@Q 14 | Engineering Mathematics | Calculus | Easy | 44
+The integral $\displaystyle\int_0^1\frac{dx}{\sqrt{1-x}}$ is equal to __________
+%C improper integral :: An integrable singularity gives a finite value.
+%U Evaluate the integral with a singularity at x = 1.
+%S $$\int_0^1(1-x)^{-1/2}dx=\left[-2\sqrt{1-x}\right]_0^1=0-(-2)=2.$$
+
+Although the integrand grows without bound as $x$ approaches 1, the area under it remains finite.
+%F **2**
+%T Singularities of order below one are integrable.
+@Q 15 | Engineering Mathematics | Differential Equations | Medium | 44
+Consider the first order initial value problem $y'=y+2x-x^2$, $y(0)=1$, $(0\le x<\infty)$ with exact solution $y(x)=x^2+e^x$. For $x=0.1$, the percentage difference between the exact solution and the solution obtained using a single iteration of the second-order Runge-Kutta method with step-size $h=0.1$ is __________
+%C second order Runge-Kutta (Heun) :: $y_1=y_0+\tfrac12(k_1+k_2)$.
+%U Take one RK2 step and compare with the exact value.
+%S - $k_1=0.1f(0,1)=0.1$
+- $k_2=0.1f(0.1,1.1)=0.1(1.1+0.2-0.01)=0.129$
+- $y_1=1+\tfrac12(0.229)=1.1145$
+
+Exact: $0.01+e^{0.1}=1.11517$.
+$$\text{Difference}=\frac{1.11517-1.1145}{1.11517}\times100=0.060\%$$
+%F **0.06** (accept 0.060 to 0.063)
+%T Keep five or more decimals when the difference is tiny.
+@Q 16 | Networks, Signals and Systems | Continuous-time Signals | Easy | 44
+Consider the signal $x(t)=\cos(6\pi t)+\sin(8\pi t)$, where $t$ is in seconds. The Nyquist sampling rate (in samples/second) for the signal $y(t)=x(2t+5)$ is
+(A) 8
+(B) 12
+(C) 16
+(D) 32
+%C time scaling and Nyquist rate :: Compressing time by 2 doubles every frequency; shifting changes none.
+%U Find the highest frequency of the scaled signal.
+%S $x(t)$ has 3 Hz and 4 Hz. In $x(2t+5)$ they become 6 Hz and 8 Hz. The Nyquist rate is $2\times8=16$ samples/s.
+
+The constant shift of 5 only changes the phase of each sinusoid, not its frequency.
+%F **Option C - 16.**
+%oA This is the Nyquist rate of the original signal, ignoring the time compression.
+%oB This is twice the lower scaled frequency, which undersamples the 8 Hz part.
+%oC Twice the highest frequency of 8 Hz gives sixteen samples per second.
+%oD This would correspond to compressing time by a factor of four, not two.
+%T Time shift does not affect the Nyquist rate.
+@Q 17 | Networks, Signals and Systems | LTI Systems | Easy | 44
+If the signal $x(t)=\dfrac{\sin t}{\pi t}*\dfrac{\sin t}{\pi t}$ with $*$ denoting the convolution operation, then $x(t)$ is equal to
+(A) $\dfrac{\sin t}{\pi t}$
+(B) $\dfrac{\sin 2t}{2\pi t}$
+(C) $\dfrac{2\sin t}{\pi t}$
+(D) $\left(\dfrac{\sin t}{\pi t}\right)^2$
+%C convolution theorem :: Convolution in time is multiplication of spectra.
+%U Convolve the ideal lowpass impulse response with itself.
+%S The transform of $\dfrac{\sin t}{\pi t}$ is a rectangle of height 1 on $|\omega|<1$. Squaring the rectangle leaves it unchanged. So the convolution returns the same signal.
+%F **Option A.**
+%oA A unit rectangle squared is itself, so the signal reproduces itself.
+%oB This has a wider spectrum, which multiplication of spectra cannot create.
+%oC Doubling would need a rectangle of height two after multiplying.
+%oD Squaring in time corresponds to convolving spectra, not multiplying them.
+%T An ideal filter applied twice equals the filter applied once.
+@Q 18 | Networks, Signals and Systems | Discrete-time Signals | Easy | 45
+A discrete-time signal $x[n]=\delta[n-3]+2\delta[n-5]$ has z-transform $X(z)$. If $Y(z)=X(-z)$ is the z-transform of another signal $y[n]$, then
+(A) $y[n]=x[n]$
+(B) $y[n]=x[-n]$
+(C) $y[n]=-x[n]$
+(D) $y[n]=-x[-n]$
+%C modulation property :: $X(-z)$ corresponds to $(-1)^nx[n]$.
+%U Find the signal whose transform is X(-z).
+%S $y[n]=(-1)^nx[n]$. The only non-zero samples are at $n=3$ and $n=5$, both odd, where $(-1)^n=-1$. So $y[n]=-x[n]$.
+
+Equivalently, $X(-z)=-z^{-3}-2z^{-5}$, which is $-X(z)$.
+%F **Option C.**
+%oA This would be true only if the non-zero samples were at even positions.
+%oB Replacing z by its negative does not reverse the time axis.
+%oC Both samples sit at odd instants, so each one changes sign.
+%oD There is no time reversal, which would need z to be replaced by its reciprocal.
+%T z to -z means alternate the signs of the samples.
+@Q 19 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 45
+In the RLC circuit shown in the figure, the input voltage is given by $v_i(t)=2\cos(200t)+4\sin(500t)$. The output voltage $v_o(t)$ is
+(A) $\cos(200t)+2\sin(500t)$
+(B) $2\cos(200t)+4\sin(500t)$
+(C) $\sin(200t)+2\cos(500t)$
+(D) $2\sin(200t)+4\cos(500t)$
+#FIG 45 0.30 0.299 0.74 0.48 | Series arm: 0.25 H with 100 µF, shunted by 2 Ω. Shunt arm: 0.4 H parallel with 10 µF in series with 2 Ω.
+%C resonance :: A series LC at resonance is a short; a parallel LC at resonance is an open.
+%U Find the circuit behaviour at each input frequency.
+%S - Series $L$-$C$: $\omega_0=1/\sqrt{0.25\times10^{-4}}=200$. At 200 rad/s it shorts the series arm, so $v_o=v_i$.
+- Shunt parallel $L$-$C$: $\omega_0=1/\sqrt{0.4\times10^{-5}}=500$. At 500 rad/s it is open, so no current flows and again $v_o=v_i$.
+%F **Option B.**
+%oA Halving would require equal series and shunt resistances to divide the voltage.
+%oB At each frequency one resonance makes the output equal to the input.
+%oC Neither component passes through unchanged with a ninety degree shift.
+%oD No phase shift occurs, because at each frequency the path is purely transparent.
+%T Check LC pairs for resonance before writing impedances.
+@Q 20 | Electronic Devices | P-N Junction and Zener Diode | Easy | 45
+The I-V characteristics of three types of diodes at the room temperature, made of semiconductors X, Y and Z, are shown in the figure. Assume that the diodes are uniformly doped and identical in all respects except their materials. If $E_{gX}$, $E_{gY}$ and $E_{gZ}$ are the band gaps of X, Y and Z, respectively, then
+(A) $E_{gX}>E_{gY}>E_{gZ}$
+(B) $E_{gX}=E_{gY}=E_{gZ}$
+(C) $E_{gX}<E_{gY}<E_{gZ}$
+(D) no relationship among these band gaps exists.
+#FIG 45 0.36 0.658 0.68 0.819 | Forward characteristics of diodes X, Y and Z with increasing cut-in voltages.
+%C cut-in voltage and band gap :: A larger band gap gives smaller $n_i$, smaller $I_s$ and a higher turn-on voltage.
+%U Relate the order of turn-on voltages to the band gaps.
+%S $I_s\propto n_i^2\propto e^{-E_g/kT}$. To carry the same current a larger-gap diode needs more voltage. X turns on first and Z last, so $E_{gX}<E_{gY}<E_{gZ}$.
+%F **Option C.**
+%oA This would make X need the largest voltage, but it turns on first.
+%oB Identical band gaps would give identical curves for otherwise equal diodes.
+%oC The turn-on voltage rises from X to Z, and so does the band gap.
+%oD The diodes differ only in material, so the band gap decides the order.
+%T Compare Ge, Si and GaAs: larger gap, larger cut-in voltage.
+@Q 21 | Electronic Devices | MOS Capacitor and MOSFET | Medium | 46
+The figure shows the band diagram of a Metal Oxide Semiconductor (MOS). The surface region of this MOS is in
+(A) inversion
+(B) accumulation
+(C) depletion
+(D) flat band
+#FIG 46 0.31 0.108 0.75 0.31 | MOS band diagram with bands bent upward at the surface; Ei lies above the Fermi level there by ΦB.
+%C MOS surface conditions :: Strong inversion occurs when $E_i$ crosses $E_F$ by the bulk potential $\Phi_B$ at the surface.
+%U Read the surface condition from the band bending.
+%S In the bulk $E_F$ is **above** $E_i$ by $\Phi_B$: n-type. At the surface the bands bend up so much that $E_i$ is **above** $E_F$ by $\Phi_B$. The surface has become as strongly p-type as the bulk is n-type: **inversion**.
+%F **Option A.**
+%oA The surface intrinsic level has crossed the Fermi level, so minority holes dominate.
+%oB Accumulation would bend the bands downward and add electrons to the surface.
+%oC Depletion bends the bands up but leaves Ei still below the Fermi level.
+%oD Flat band would show horizontal bands right up to the oxide interface.
+%T Check which side of EF the intrinsic level lies on at the surface.
+@Q 22 | Electronic Devices | Optoelectronic Devices | Easy | 46
+The figure shows the I-V characteristics of a solar cell illuminated uniformly with solar light of power 100 mW/cm$^2$. The solar cell has an area of 3 cm$^2$ and a fill factor of 0.7. The maximum efficiency (in %) of the device is __________
+#FIG 46 0.31 0.456 0.73 0.622 | Solar cell characteristic with ISC = 180 mA and VOC = 0.5 V.
+%C solar cell efficiency :: $\eta=\dfrac{FF\,V_{oc}I_{sc}}{P_{in}}$.
+%U Compute maximum output power and divide by the incident power.
+%S $$P_{max}=0.7\times0.5\times180=63\ \text{mW},\qquad P_{in}=100\times3=300\ \text{mW}.$$
+$$\eta=\frac{63}{300}=21\%$$
+
+Here $I_{sc}=180$ mA and $V_{oc}=0.5$ V are read from the graph.
+%F **21%**
+%T Multiply the irradiance by the cell area to get input power.
+@Q 23 | Analog Circuits | Diode Circuits | Medium | 47
+The diodes $D1$ and $D2$ in the figure are ideal and the capacitors are identical. The product $RC$ is very large compared to the time period of the ac voltage. Assuming that the diodes do not breakdown in the reverse bias, the output voltage $V_O$ (in volt) at the steady state is __________
+#FIG 47 0.34 0.147 0.67 0.323 | AC source of 10 sin ωt with diodes D1 and D2, two equal capacitors and load R.
+%C peak rectification :: Each diode charges its capacitor to the same peak value.
+%U Find the output as the difference of two capacitor voltages.
+%S Both diodes have their anodes on the same source terminal and point the same way. Each charges its capacitor to $+10$ V with respect to the common middle node. So the top and bottom output nodes are at the same potential:
+$$V_O=10-10=0\ \text V.$$
+%F **0**
+%T Check diode directions: a doubler needs the two diodes to conduct on opposite half cycles.
+@Q 24 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 47
+Consider the circuit shown in the figure. Assuming $V_{BE1}=V_{EB2}=0.7$ volt, the value of the dc voltage $V_{C2}$ (in volt) is __________
+#FIG 47 0.29 0.425 0.75 0.662 | npn Q1 with base tied to VCC = 2.5 V feeding the emitter of pnp Q2, whose base goes through 10 kΩ to 1 V and collector through 1 kΩ to ground.
+%C dc biasing :: Fix the node voltages from the junction drops, then find the base current.
+%U Find the collector voltage of the pnp transistor.
+%S - $V_{E2}=2.5-0.7=1.8$ V
+- $V_{B2}=1.8-0.7=1.1$ V
+- $I_{B2}=\dfrac{1.1-1}{10\,\text k}=10\ \mu$A
+- $I_{C2}=50\times10\,\mu=0.5$ mA
+
+$V_{C2}=0.5\ \text{mA}\times1\ \text k=0.5$ V.
+%F **0.5 V**
+%T The base resistor sets the current once both junction drops are known.
+@Q 25 | Analog Circuits | Op-amp Circuits | Easy | 48
+In the astable multivibrator circuit shown in the figure, the frequency of oscillation (in kHz) at the output pin 3 is __________
+#FIG 48 0.35 0.125 0.67 0.399 | 555 timer astable with RA = 2.2 kΩ, RB = 4.7 kΩ and C = 0.022 µF.
+%C 555 astable :: $f=\dfrac{1.44}{(R_A+2R_B)C}$.
+%U Apply the astable frequency formula.
+
+The values of the two resistors and the capacitor are read from the figure.
+%S $R_A+2R_B=2.2+9.4=11.6$ kΩ.
+$$f=\frac{1.44}{11.6\times10^3\times0.022\times10^{-6}}=5.64\ \text{kHz}$$
+
+The duty cycle does not affect this calculation of frequency.
+%F **5.64 kHz** (accept 5.55 to 5.75)
+%T RB is counted twice because it is in both the charge and discharge paths.
+@Q 26 | Digital Circuits | Computer Organization | Easy | 48
+In an 8085 microprocessor, the contents of the accumulator and the carry flag are A7 (in hex) and 0, respectively. If the instruction RLC is executed, then the contents of the accumulator (in hex) and the carry flag, respectively, will be
+(A) 4E and 0
+(B) 4E and 1
+(C) 4F and 0
+(D) 4F and 1
+%C RLC instruction :: Rotate the accumulator left; bit 7 goes to both bit 0 and the carry.
+%U Rotate A7H left by one bit.
+
+The carry flag is initially cleared.
+%S $A7H=1010\,0111$. Rotating left moves the MSB (1) into bit 0 and into CY:
+$$0100\,1111=4FH,\qquad CY=1.$$
+
+The initial carry value of 0 is overwritten and has no effect on the result.
+%F **Option D.**
+%oA The top bit must appear in bit 0 and in carry, so neither value is right.
+%oB Bit 0 receives the old MSB, so the result ends in F and not in E.
+%oC The accumulator is right but the carry takes the old MSB, which is one.
+%oD The old bit 7 wraps to bit 0 and is copied into the carry flag.
+%T RLC ignores the old carry; RAL rotates through the carry.
+@Q 27 | Digital Circuits | Combinational Circuits | Easy | 48
+The logic functionality realized by the circuit shown below is
+(A) OR
+(B) XOR
+(C) NAND
+(D) AND
+#FIG 48 0.42 0.588 0.63 0.705 | Two NMOS pass transistors gated by B and its complement, from A and from ground to Y.
+%C pass transistor logic :: Each transistor connects its input to the output when its gate is high.
+%U Write the output for both values of B.
+
+Treat each transistor as a switch.
+%S - $B=1$: the top transistor conducts, so $Y=A$.
+- $B=0$: $\bar B=1$, the lower transistor conducts, so $Y=0$.
+
+Hence $Y=A\cdot B$.
+%F **Option D - AND.**
+%oA An OR gate would give one when B is one even if A were zero.
+%oB An XOR would give A inverted when B is one, which pass transistors do not do.
+%oC A NAND output would be high when B is low, but Y is grounded then.
+%oD Y follows A only while B is high and is pulled low otherwise.
+%T Pass transistor logic is a two-way selector controlled by the gate signal.
+@Q 28 | Digital Circuits | Combinational Circuits | Easy | 48
+The minimum number of 2-input NAND gates required to implement a 2-input XOR gate is
+(A) 4
+(B) 5
+(C) 6
+(D) 7
+%C NAND realisation of XOR :: Sharing the gate $\overline{AB}$ reduces the count to four.
+%U Find the smallest NAND network for XOR.
+
+Count only two-input NAND gates.
+%S Let $N=\overline{AB}$. Then
+$$A\oplus B=\overline{\overline{AN}\cdot\overline{BN}}.$$
+This uses one gate for $N$, two for $\overline{AN}$ and $\overline{BN}$, and one for the output: **4** gates.
+%F **Option A - 4.**
+%oA The shared term NAND of A and B lets four gates produce the XOR.
+%oB Five gates are needed for XNOR, not for XOR. Five is one more than needed, because a single gate producing NAND(A,B) can serve both input branches.
+%oC Six gates arise from a direct form without sharing the common term.
+%oD Seven is far above the minimum achievable with NAND gates.
+%T XOR takes 4 NANDs; XNOR takes 5 NANDs.
+@Q 29 | Control Systems | Transfer Function, Block Diagram and Signal Flow Graph | Easy | 49
+The block diagram of a feedback control system is shown in the figure. The overall closed-loop gain $G$ of the system is
+(A) $G=\dfrac{G_1G_2}{1+G_1H_1}$
+(B) $G=\dfrac{G_1G_2}{1+G_1G_2+G_1H_1}$
+(C) $G=\dfrac{G_1G_2}{1+G_1G_2H_1}$
+(D) $G=\dfrac{G_1G_2}{1+G_1G_2+G_1G_2H_1}$
+#FIG 49 0.26 0.128 0.79 0.24 | Outer unity feedback around G2 and an inner loop of G1 with H1.
+%C block diagram reduction :: Reduce the inner loop first, then close the outer loop.
+%U Simplify the two nested loops.
+
+Then express the overall ratio C/R.
+%S Inner loop: $\dfrac{G_1}{1+G_1H_1}$. In cascade with $G_2$ and with unity feedback:
+$$G=\frac{G_1G_2/(1+G_1H_1)}{1+G_1G_2/(1+G_1H_1)}=\frac{G_1G_2}{1+G_1H_1+G_1G_2}.$$
+%F **Option B.**
+%oA It leaves out the outer unity feedback loop altogether.
+%oB Both loops appear in the denominator, one with H1 and one with G2.
+%oC The two loops are merged wrongly into a single loop gain.
+%oD The inner loop does not include G2, so H1 must multiply only G1.
+%T By Mason's rule, the denominator is 1 minus the sum of loop gains.
+@Q 30 | Control Systems | Transient and Steady-state Analysis | Easy | 49
+For the unity feedback control system shown in the figure, the open-loop transfer function is $G(s)=\dfrac{2}{s(s+1)}$. The steady state error $e_{ss}$ due to a unit step input is
+(A) 0
+(B) 0.5
+(C) 1.0
+(D) $\infty$
+#FIG 49 0.32 0.537 0.76 0.611 | Unity negative feedback loop around G(s).
+%C system type :: A type-1 system has zero steady-state error to a step.
+%U Find the step error of the loop.
+
+The input is $R(s)=1/s$.
+%S $G(s)$ has one pole at the origin, so $K_p=\lim_{s\to0}G(s)=\infty$ and
+$$e_{ss}=\frac{1}{1+K_p}=0.$$
+The closed loop $s^2+s+2=0$ is stable.
+%F **Option A - 0.**
+%oA The integrator makes the position error constant infinite, removing the error.
+%oB An error of one half is the ramp error, one over Kv, not the step error.
+%oC An error of one would mean the output never responds to the step.
+%oD Infinite step error occurs only for unstable loops, and this one is stable.
+%T Type 1: zero step error, finite ramp error.
+@Q 31 | Communications | Analog Communications | Easy | 49
+For a superheterodyne receiver, the intermediate frequency is 15 MHz and the local oscillator frequency is 3.5 GHz. If the frequency of the received signal is greater than the local oscillator frequency, then the image frequency (in MHz) is __________
+%C image frequency :: The image lies on the other side of the local oscillator at the same IF distance.
+%U Find the image when the signal is above the LO.
+%S $f_s=f_{LO}+f_{IF}=3515$ MHz. The image is
+$$f_{LO}-f_{IF}=3500-15=3485\ \text{MHz}.$$
+
+The signal and its image are therefore separated by twice the IF, which is 30 MHz.
+%F **3485 MHz**
+%T Signal and image are mirror images about the LO frequency.
+@Q 32 | Communications | Information Theory | Easy | 49
+An analog baseband signal, bandlimited to 100 Hz, is sampled at the Nyquist rate. The samples are quantized into four message symbols that occur independently with probabilities $p_1=p_4=0.125$ and $p_2=p_3$. The information rate (bits/sec) of the message source is __________
+%C information rate :: $R=r\,H$, with $r$ symbols per second and $H$ bits per symbol.
+%U Find the entropy and multiply by the sampling rate.
+%S $p_2=p_3=0.375$ and $r=200$ symbols/s.
+$$H=2(0.125)(3)+2(0.375)\log_2\tfrac83=1.811\ \text{bits}$$
+$$R=200\times1.811=362.2\ \text{bits/s}$$
+%F **362.2 bits/s** (accept 360 to 363)
+%T Use the probabilities summing to one to find the unknown ones.
+@Q 33 | Communications | Digital Communications | Easy | 50
+A binary baseband digital communication system employs the signal $p(t)=\dfrac{1}{\sqrt{T_s}}$ for $0\le t\le T_s$ and 0 otherwise, for transmission of bits. The graphical representation of the matched filter output $y(t)$ for this signal will be
+(A) Plot A: a rectangle of height $1/T_s$ from 0 to $2T_s$
+(B) Plot B: a trapezoid of height 0.5 from 0 to $2T_s$
+(C) Plot C: a triangle from 0 to $2T_s$ with peak 1 at $T_s$
+(D) Plot D: a triangle from 0 to $T_s$ with peak 1 at $T_s/2$
+#FIG 50 0.14 0.228 0.86 0.518 | Four candidate matched filter output waveforms.
+%C matched filter output :: It is the autocorrelation of the pulse, peaking at $t=T_s$ with value equal to the pulse energy.
+%U Convolve the rectangular pulse with its time reverse.
+%S The filter is $h(t)=p(T_s-t)$, the same rectangle. Convolving two equal rectangles of width $T_s$ gives a triangle of base $2T_s$. The peak is the energy:
+$$\int_0^{T_s}\frac1{T_s}dt=1\quad\text{at }t=T_s.$$
+%F **Option C.**
+%oA Convolution of two rectangles cannot give a flat rectangle of double width.
+%oB A trapezoid needs rectangles of unequal widths, which is not the case here.
+%oC The output is triangular, lasting two symbol times with unit peak at Ts.
+%oD Its support is only Ts, but the convolution output must last 2Ts.
+%T Rectangle convolved with an equal rectangle gives a triangle.
+@Q 34 | Electromagnetics | Plane Waves and Properties | Easy | 50
+If a right-handed circularly polarized wave is incident normally on a plane perfect conductor, then the reflected wave will be
+(A) right-handed circularly polarized
+(B) left-handed circularly polarized
+(C) elliptically polarized with a tilt angle of 45°
+(D) horizontally polarized
+%C reflection from a conductor :: Both field components invert, but the propagation direction reverses.
+%U Find the handedness after reflection.
+
+The wave strikes the conductor head on.
+%S The reflection coefficient is $-1$ for both transverse components, so the field rotates the same way in space. The propagation direction is reversed, so the sense relative to propagation flips: right-handed becomes **left-handed**.
+%F **Option B.**
+%oA The rotation in space is unchanged but travel is reversed, so the hand changes.
+%oB Reversing the propagation direction turns right circular into left circular.
+%oC Both components reflect equally, so the wave stays circular and not elliptical.
+%oD Neither component is removed, so the wave cannot become linearly polarized.
+%T Mirrors reverse the handedness of circular polarization.
+@Q 35 | Electromagnetics | Maxwell's Equations | Easy | 50
+Faraday's law of electromagnetic induction is mathematically described by which one of the following equations?
+(A) $\nabla\cdot\vec B=0$
+(B) $\nabla\cdot\vec D=\rho_V$
+(C) $\nabla\times\vec E=-\dfrac{\partial\vec B}{\partial t}$
+(D) $\nabla\times\vec H=\sigma\vec E+\dfrac{\partial\vec D}{\partial t}$
+%C Maxwell's equations :: Faraday's law links a changing magnetic flux to a circulating electric field.
+%U Identify the equation expressing electromagnetic induction.
+%S Induced emf equals minus the rate of change of flux: $\oint\vec E\cdot d\vec l=-\dfrac{d\Phi}{dt}$. In point form this is $\nabla\times\vec E=-\partial\vec B/\partial t$.
+%F **Option C.**
+%oA This states that there are no magnetic monopoles, known as Gauss's law for magnetism.
+%oB This is Gauss's law relating electric flux density to the charge density.
+%oC The curl of E equals the negative time rate of change of B, Faraday's law.
+%oD This is the Ampere-Maxwell law relating magnetic field to current.
+%T The minus sign in Faraday's law expresses Lenz's law.
+@Q 36 | Engineering Mathematics | Differential Equations | Medium | 51
+The particular solution of the initial value problem given below is
+$$\frac{d^2y}{dx^2}+12\frac{dy}{dx}+36y=0\quad\text{with}\quad y(0)=3\ \text{and}\ \left.\frac{dy}{dx}\right|_{x=0}=-36$$
+(A) $(3-18x)e^{-6x}$
+(B) $(3+25x)e^{-6x}$
+(C) $(3+20x)e^{-6x}$
+(D) $(3-12x)e^{-6x}$
+%C repeated characteristic root :: The solution is $y=(C_1+C_2x)e^{mx}$.
+%U Solve the second order equation with the initial values.
+%S $m^2+12m+36=(m+6)^2=0$, so $y=(C_1+C_2x)e^{-6x}$.
+- $y(0)=C_1=3$
+- $y'(0)=C_2-6C_1=-36\Rightarrow C_2=-18$
+
+The repeated root means the second solution carries an extra factor of $x$.
+%F **Option A.**
+%oA Its derivative at zero is -18 - 18 = -36, matching the condition.
+%oB Its slope at zero is 25 - 18 = 7, not the required -36.
+%oC The linear coefficient of 20 gives an initial slope of +2, a rising curve instead of the steeply falling one required.
+%oD Its slope at zero is -12 - 18 = -30, which is not -36.
+%T Check the derivative condition in each option.

@@ -1,0 +1,729 @@
+# GATE 2018 EC - b01
+
+=== 2018 | EC | 1 | GA | 1
+status: verified
+derived: B
+@@ concept | Concept: homophones
+"Piece" is a portion; "peace" is calm; "peas" are a vegetable.
+@@ understanding | Understanding the question
+Choose between words that sound alike but differ in meaning.
+@@ solution | Step-by-step solution
+The first blank is something one can have of a cake: a portion, spelt "piece". The second blank is what would last in the house as a result: calm and freedom from quarrels, spelt "peace". So the sentence reads "the last piece of the cake ... lasting peace".
+@@ final | Final answer
+**Option B - piece, peace.**
+@@ option A | incorrect
+"Peas" are a vegetable and cannot be a part of a cake, and "lasting piece" has no sense.
+@@ option B | correct
+A piece of cake and lasting peace both give correct and meaningful phrases.
+@@ option C | incorrect
+The two words are swapped: "the last peace of the cake" is meaningless.
+@@ option D | incorrect
+Neither "peace of the cake" nor "lasting peas" makes sense in this sentence.
+@@ takeaways | GATE takeaway
+Test homophones by their meaning in each blank separately.
+
+=== 2018 | EC | 1 | GA | 2
+status: verified
+derived: A
+@@ concept | Concept: contrast in a sentence
+"Even though" signals that the second idea runs against the first.
+@@ understanding | Understanding the question
+Pick a pair in which the second word contrasts with the promise expressed by the first.
+@@ solution | Step-by-step solution
+"Even though" introduces a contrast. There is large scope for something positive, yet tourism remains in a poor state. "Scope for improvement" is a natural phrase, and an area that has not received attention despite that scope is a "neglected" area.
+@@ final | Final answer
+**Option A - improvement, neglected.**
+@@ option A | correct
+"Vast scope for improvement" and "a neglected area" give the required contrast naturally.
+@@ option B | incorrect
+"Scope for rejection" is not meaningful, and "approved" creates no sensible contrast.
+@@ option C | incorrect
+"Glum" describes a person's mood and cannot describe an area of activity.
+@@ option D | incorrect
+"Disinterested" means impartial, which does not describe a neglected sector.
+@@ takeaways | GATE takeaway
+Let the connector (even though, despite, although) decide the polarity of the blanks.
+
+=== 2018 | EC | 1 | GA | 3
+status: verified
+derived: B
+@@ concept | Concept: divisibility by 3
+A number is divisible by 3 when the sum of its digits is divisible by 3.
+@@ understanding | Understanding the question
+Find the smallest digit that makes the digit sum a multiple of 3.
+@@ solution | Step-by-step solution
+The known digits sum to $7+1+5+4+2+3=22$. We need $22+x$ divisible by 3. The next multiple of 3 after 22 is 24, so the smallest digit is $x=2$. (The other possible digits are 5 and 8.)
+@@ final | Final answer
+**Option B - 2.**
+@@ option A | incorrect
+With 0 the digit sum is 22, which leaves remainder 1 on division by 3.
+@@ option B | correct
+It gives digit sum 24, a multiple of 3, and is the smallest such digit.
+@@ option C | incorrect
+5 also works (sum 27) but it is not the smallest digit that works.
+@@ option D | incorrect
+With 6 the digit sum is 28, which is not divisible by 3.
+@@ takeaways | GATE takeaway
+For 3 and 9 use the digit sum.
+
+=== 2018 | EC | 1 | GA | 4
+status: verified
+derived: D
+@@ concept | Concept: infinite geometric series
+The sum is a divided by (1 - r) when the common ratio has magnitude below 1.
+@@ understanding | Understanding the question
+Sum an infinite geometric progression.
+
+Note that the terms continue without end.
+@@ solution | Step-by-step solution
+The series has first term $a=1$ and common ratio $r=1/4$. Since $|r|<1$ the sum is
+$$S=\frac{a}{1-r}=\frac{1}{1-\frac14}=\frac43.$$
+@@ final | Final answer
+**Option D - 4/3.**
+@@ option A | incorrect
+2 is the sum of the series with common ratio one half, not one quarter.
+@@ option B | incorrect
+7/4 exceeds the true limit; the partial sums never pass 1.3334.
+@@ option C | incorrect
+3/2 is the sum of the series with common ratio one third.
+@@ option D | correct
+It equals $1/(1-1/4)$, the sum of the infinite series.
+@@ takeaways | GATE takeaway
+Infinite GP: $S=a/(1-r)$. It applies only when the ratio is below one in size.
+
+=== 2018 | EC | 1 | GA | 5
+status: verified
+derived: B
+@@ concept | Concept: similar triangles
+The lamp post and the person form similar triangles with the tip of the shadow.
+@@ understanding | Understanding the question
+Use proportional sides to find the lamp height.
+@@ solution | Step-by-step solution
+The shadow length is $2\times1.5=3$ m. The tip of the shadow is therefore $3+3=6$ m from the foot of the post. By similar triangles,
+$$\frac{H}{6}=\frac{1.5}{3},$$
+so $H=3$ m.
+@@ final | Final answer
+**Option B - 3 m.**
+@@ option A | incorrect
+A lamp at the person's own height would cast a shadow that never ends.
+@@ option B | correct
+The ratio of height to base is one half for both triangles, giving 3 m.
+@@ option C | incorrect
+4.5 m would give a shadow of only 1.5 m for this person at this distance.
+@@ option D | incorrect
+6 m is the distance from the post to the shadow tip, not the height of the post.
+@@ takeaways | GATE takeaway
+Measure the base of the large triangle up to the shadow tip.
+
+=== 2018 | EC | 1 | GA | 6
+status: verified
+derived: B
+@@ concept | Concept: present value
+The amount to deposit is the target divided by the compound growth factor.
+@@ understanding | Understanding the question
+Discount the future price of the car back five years at 10 percent.
+@@ solution | Step-by-step solution
+A deposit $P$ grows to $P(1.1)^5$ in five years. Since $(1.1)^5=1.61051$,
+$$P=\frac{10{,}00{,}000}{1.61051}=6{,}20{,}921.$$
+The smallest listed amount that reaches the target is Rs. 6,21,000.
+@@ final | Final answer
+**Option B - 6,21,000.**
+@@ option A | incorrect
+Rs. 5,00,000 grows to only about Rs. 8,05,000 in five years, short of the price.
+@@ option B | correct
+It grows to just over ten lakh, the required target.
+@@ option C | incorrect
+This is the figure from simple interest, which needs more money than compounding does.
+@@ option D | incorrect
+It would reach about twelve lakh, so it is more than the minimum needed.
+@@ takeaways | GATE takeaway
+Present value $=FV/(1+r)^n$. Divide, do not subtract.
+
+=== 2018 | EC | 1 | GA | 7
+status: verified
+derived: B
+@@ concept | Concept: mixtures
+Add the masses of each metal, not the ratio terms.
+@@ understanding | Understanding the question
+Combine equal masses of two alloys and find the new ratio.
+@@ solution | Step-by-step solution
+The gold fraction of A is $2/5=0.4$ and of B is $3/10=0.3$. With equal masses the gold fraction of C is the average, $0.35=7/20$. Copper is then $13/20$, so gold : copper $=7:13$.
+@@ final | Final answer
+**Option B - 7:13.**
+@@ option A | incorrect
+It adds the ratio terms (2+3 to 3+7), which ignores that the totals 5 and 10 differ.
+@@ option B | correct
+It follows from the average gold fraction of 7 parts in 20.
+@@ option C | incorrect
+6:11 does not correspond to any consistent weighting of 40 and 30 percent gold.
+@@ option D | incorrect
+9:13 would mean about 41 percent gold, more than in either starting alloy.
+@@ takeaways | GATE takeaway
+Convert ratios to fractions before mixing.
+
+=== 2018 | EC | 1 | GA | 8
+status: verified
+derived: C
+@@ concept | Concept: inference
+Accept only statements that the passage supports.
+@@ understanding | Understanding the question
+Test each of the four statements against the passage.
+@@ solution | Step-by-step solution
+(i) is not supported: the passage only says his temper was a concern since junior days. (ii) is supported: "after many years ... finally found a complete captain" shows it is hard to find one. (iii) is not supported: fans enjoy his aggression, but nothing is said about what fans want in a captain. (iv) is supported: the earlier difficulty in making big scores has been replaced by a successful batsman over three seasons. So only (ii) and (iv) follow.
+@@ final | Final answer
+**Option C - (ii) and (iv) only.**
+@@ option A | incorrect
+It includes (i) and (iii), neither of which the passage states or implies.
+@@ option B | incorrect
+Statement (iii) is unsupported, and (ii), which does follow, is left out.
+@@ option C | correct
+Both statements follow from the closing sentences of the paragraph.
+@@ option D | incorrect
+Statements (i) and (iii) add claims that the passage never makes.
+@@ takeaways | GATE takeaway
+Fans' enthusiasm is not evidence of their view on captaincy.
+
+=== 2018 | EC | 1 | GA | 9
+status: verified
+derived: C
+@@ concept | Concept: Bayes' theorem
+Combine the prior share of blue cabs with the reliability of the witness.
+@@ understanding | Understanding the question
+Find the probability that the cab was blue given that the witness said blue.
+@@ solution | Step-by-step solution
+Prior: $P(B)=0.15$, $P(G)=0.85$. Likelihoods of the report "blue": $0.8$ if blue and $0.2$ if green. By Bayes' theorem,
+$$P(B\mid\text{says blue})=\frac{0.15\times0.8}{0.15\times0.8+0.85\times0.2}=\frac{0.12}{0.29}=0.41.$$
+@@ final | Final answer
+**Option C - 41%.**
+@@ option A | incorrect
+12% is the joint probability of a blue cab and a correct report, before normalising.
+@@ option B | incorrect
+15% is the prior share of blue cabs, which ignores the witness altogether.
+@@ option C | correct
+It is the posterior probability obtained by dividing 0.12 by the total 0.29.
+@@ option D | incorrect
+80% is the witness reliability, which ignores how rare blue cabs are.
+@@ takeaways | GATE takeaway
+Do not ignore the base rate. Weigh the prior first.
+
+=== 2018 | EC | 1 | GA | 10
+status: verified
+derived: D
+@@ concept | Concept: inference
+A valid inference follows from stated facts and does not report an opinion as fact.
+@@ understanding | Understanding the question
+Find the statement that the facts in the passage actually support.
+@@ solution | Step-by-step solution
+The passage states that the region has had no tourists **because** of poor connectivity and lack of accommodation. A resort with helicopter service removes both obstacles, so more tourists can be expected to come. Crowding and pollution are only the environmentalists' fear, and nothing is said about local culture or the health of the reefs.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+The passage does not mention local people or their traditions anywhere.
+@@ option B | incorrect
+This is the environmentalists' concern, not something established by the facts given.
+@@ option C | incorrect
+The reefs are described as present; no decline is mentioned.
+@@ option D | correct
+Removing the stated barrier of poor connectivity should increase tourist arrivals.
+@@ takeaways | GATE takeaway
+Distinguish a stated fear from a logical consequence.
+
+=== 2018 | EC | 1 | EC | 11
+status: verified
+derived: C
+@@ concept | Concept: cascode amplifier
+A cascode keeps the transconductance of the input device and multiplies the output resistance.
+@@ understanding | Understanding the question
+Estimate the overall transconductance and output resistance of two stacked transistors.
+@@ solution | Step-by-step solution
+$M_1$ converts $v_{GS}$ into the current $g_{m1}v_{GS}$. $M_2$ is a common-gate device that passes nearly all of this current to the drain, so $g_m\approx g_{m1}$.
+
+Looking into the drain of $M_2$, its source sees $r_{o1}$ to ground, which degenerates $M_2$:
+$$r_o=r_{o2}+r_{o1}+g_{m2}r_{o2}r_{o1}\approx g_{m2}r_{o2}r_{o1}.$$
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+A transconductance has units of siemens; multiplying by $g_{m2}r_{o2}$ overstates it by a large factor.
+@@ option B | incorrect
+The devices are in series, so their transconductances do not add.
+@@ option C | correct
+The input device fixes $g_m$, and source degeneration by $r_{o1}$ boosts the output resistance.
+@@ option D | incorrect
+It ignores the large boost of output resistance that is the main purpose of a cascode.
+@@ takeaways | GATE takeaway
+Cascode: same $g_m$, output resistance multiplied by $g_mr_o$.
+
+=== 2018 | EC | 1 | EC | 12
+status: verified
+derived: C
+@@ concept | Concept: integrator with Zener clamp
+A constant current charges the feedback capacitors linearly until the Zener holds one of them.
+@@ understanding | Understanding the question
+Follow the two capacitor voltages before and after the Zener breaks down.
+@@ solution | Step-by-step solution
+The virtual ground gives a constant current $1\text{ V}/1\text{ k}\Omega=1$ mA through the feedback path. Each 1 $\mu$F capacitor charges at $I/C=1$ V/ms.
+
+**Phase 1:** both capacitors charge, so $v_{OUT}=-2t$ (with $t$ in ms). The capacitor across the Zener reaches 2.5 V at $t=2.5$ ms, when $v_{OUT}=-5$ V.
+
+**Phase 2:** the Zener conducts and holds that capacitor at 2.5 V. Only the first capacitor keeps charging:
+$$v_{OUT}=-(t+2.5).$$
+Setting $v_{OUT}=-10$ gives $t=7.5$ ms.
+@@ final | Final answer
+**Option C - 7.5 ms.**
+@@ option A | incorrect
+At 2.5 ms the output is only -5 V, the instant when the Zener starts conducting.
+@@ option B | incorrect
+At 5 ms the output is -7.5 V, which would be -10 V only without the Zener.
+@@ option C | correct
+After clamping, the output falls 1 V per ms and reaches -10 V at 7.5 ms.
+@@ option D | incorrect
+10 ms ignores the 2.5 V already held across the clamped capacitor.
+@@ takeaways | GATE takeaway
+Series capacitors with one clamp: the slope halves once the clamp acts.
+
+=== 2018 | EC | 1 | EC | 13
+status: verified
+derived: D
+@@ concept | Concept: ideal amplifier impedances
+A current-input, voltage-output amplifier needs low impedance at both ports.
+@@ understanding | Understanding the question
+Decide the ideal port impedances for current-to-voltage conversion.
+@@ solution | Step-by-step solution
+A transimpedance amplifier senses a **current** and delivers a **voltage**. To take all of the source current, its input should look like a short circuit (low input impedance). To deliver the same voltage whatever the load, its output should look like an ideal voltage source (low output impedance).
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+A high output impedance suits a current output, as in a current amplifier.
+@@ option B | incorrect
+High impedance at the input would reject the source current it has to sense.
+@@ option C | incorrect
+This pair describes a voltage amplifier, which senses voltage and delivers voltage.
+@@ option D | correct
+A low input impedance accepts current and a low output impedance drives the load voltage.
+@@ takeaways | GATE takeaway
+Current port: low input, high output impedance. Voltage port: the reverse.
+
+=== 2018 | EC | 1 | EC | 14
+status: verified
+derived: C
+@@ concept | Concept: linearity
+A linear system obeys superposition, so zero input must give zero output.
+@@ understanding | Understanding the question
+Test which system violates superposition.
+@@ solution | Step-by-step solution
+A linear system satisfies $T\{c_1u_1+c_2u_2\}=c_1T\{u_1\}+c_2T\{u_2\}$, and in particular $T\{0\}=0$. The differential equation with rest conditions, the convolution integral and the pure gain all satisfy this. For $y=au+b$ with $b\ne0$, zero input gives $y=b\ne0$, so superposition fails. It is affine, not linear.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+A constant-coefficient linear differential equation at initial rest is a linear system.
+@@ option B | incorrect
+A convolution integral is linear in the input by the linearity of integration.
+@@ option C | correct
+The constant offset makes the response to zero input nonzero, breaking linearity.
+@@ option D | incorrect
+A pure scaling satisfies both additivity and homogeneity.
+@@ takeaways | GATE takeaway
+A straight-line graph is linear as a system only if it passes through the origin.
+
+=== 2018 | EC | 1 | EC | 15
+status: verified
+derived: D
+@@ concept | Concept: properties of stability criteria
+The Nyquist plot gives the open-loop response, from which the closed-loop response can be derived.
+@@ understanding | Understanding the question
+Find the incorrect statement about the Nyquist and Routh methods.
+@@ solution | Step-by-step solution
+For unity feedback, $T(j\omega)=\dfrac{G(j\omega)}{1+G(j\omega)}$. On the Nyquist plot, $G(j\omega)$ is the vector from the origin and $1+G(j\omega)$ the vector from $-1$, so magnitude and phase of $T$ can be read off (the basis of M and N circles). Therefore the statement that it cannot be obtained is false. The other statements are standard facts.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+Routh gives gain limits algebraically and Nyquist gives them through the gain margin, so this is true.
+@@ option B | incorrect
+For minimum-phase systems the magnitude fixes the phase, so this statement is true.
+@@ option C | incorrect
+A delay term is not a polynomial, so Routh fails while Nyquist still works; this is true.
+@@ option D | correct
+It is false because M and N circles give the closed-loop response from the Nyquist plot.
+@@ takeaways | GATE takeaway
+Constant-M and constant-N circles map open-loop to closed-loop response.
+
+=== 2018 | EC | 1 | EC | 16
+status: verified
+derived: B
+@@ concept | Concept: monotonic polynomials
+A function whose derivative never vanishes is strictly monotonic.
+@@ understanding | Understanding the question
+Deduce the number of real zeros from the behaviour of the derivative.
+@@ solution | Step-by-step solution
+$p'(s)=3s^2+2a_2s+a_1$ has no real root and a positive leading coefficient, so $p'(s)>0$ everywhere. Hence $p$ is strictly increasing. A cubic goes from $-\infty$ to $+\infty$, so it crosses zero, and being strictly increasing it crosses only once.
+@@ final | Final answer
+**Option B - 1.**
+@@ option A | incorrect
+A real cubic always has at least one real root, so zero is impossible.
+@@ option B | correct
+Strict monotonicity together with the sign change gives exactly one root.
+@@ option C | incorrect
+Two distinct real roots would force a turning point between them by Rolle's theorem.
+@@ option D | incorrect
+Three real roots would require two turning points, that is two real roots of $p'$.
+@@ takeaways | GATE takeaway
+By Rolle's theorem, roots of $p$ are separated by roots of $p'$.
+
+=== 2018 | EC | 1 | EC | 17
+status: verified
+derived: D
+@@ concept | Concept: drift and diffusion at equilibrium
+For each carrier, drift exactly opposes diffusion.
+@@ understanding | Understanding the question
+Compare the directions of carrier motion and current in an unbiased junction.
+@@ solution | Step-by-step solution
+Holes diffuse from p to n and electrons from n to p. As electrons carry negative charge, both diffusion **currents** point from p to n. The built-in field points from n to p, so holes drift towards p and electrons towards n, and both drift currents point from n to p. At equilibrium the net current of each carrier is zero, so each carrier's drift motion is **opposite** to its diffusion motion. Hence the statement in (D) is not true.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+Opposite motions of opposite charges give currents in the same direction, so this is true.
+@@ option B | incorrect
+The field moves the two carriers opposite ways, giving drift currents in one direction; true.
+@@ option C | incorrect
+The field pushes positive and negative charges opposite ways, so this is true.
+@@ option D | correct
+It is false, since drift cancels diffusion only if the two motions oppose each other.
+@@ takeaways | GATE takeaway
+Keep particle motion and conventional current direction separate.
+
+=== 2018 | EC | 1 | EC | 18
+status: verified
+derived: D
+@@ concept | Concept: CMOS complex gates
+The output is high when a pMOS path to VDD conducts.
+@@ understanding | Understanding the question
+Find the input combinations for which the pull-up network conducts.
+@@ solution | Step-by-step solution
+A pMOS conducts when its gate is low.
+
+- Left pull-up branch: gates $\overline X$ and $Y$. It conducts when $X=1$ and $Y=0$.
+- Right pull-up branch: gates $X$ and $\overline Y$. It conducts when $X=0$ and $Y=1$.
+
+So $f=X\overline Y+\overline XY=X\oplus Y$. The pull-down network conducts for the complementary cases $X=Y$.
+@@ final | Final answer
+**Option D - XOR.**
+@@ option A | incorrect
+NOR is high only for X = Y = 0, but both pull-up branches need exactly one input high.
+@@ option B | incorrect
+AND is high for X = Y = 1, where the pull-down network is the one conducting.
+@@ option C | incorrect
+NAND is high for X = Y = 0, a case in which neither pull-up branch conducts.
+@@ option D | correct
+The output is high exactly when the two inputs differ.
+@@ takeaways | GATE takeaway
+Read the pull-up network with active-low gates.
+
+=== 2018 | EC | 1 | EC | 19
+status: verified
+derived: C
+@@ concept | Concept: minterms and maxterms
+The maxterms of a function are the row numbers missing from its minterm list.
+@@ understanding | Understanding the question
+Convert a sum of minterms to the product of maxterms.
+@@ solution | Step-by-step solution
+The three products are minterms $m_0$, $m_2$ and $m_4$. So $F=\sum m(0,2,4)=\prod M(1,3,5,6,7)$. A maxterm uses the uncomplemented variable where the bit is 0:
+
+- $M_1=A+B+\overline C$
+- $M_3=A+\overline B+\overline C$
+- $M_5=\overline A+B+\overline C$
+- $M_6=\overline A+\overline B+C$
+- $M_7=\overline A+\overline B+\overline C$
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+These are the maxterms 0, 2 and 4, which are exactly the rows where F equals 1.
+@@ option B | incorrect
+It has only three factors, but five rows of the truth table give F = 0.
+@@ option C | correct
+Its five factors are the maxterms 1, 3, 5, 6 and 7.
+@@ option D | incorrect
+It includes maxterms 0, 2 and 4, which would force F to 0 where it should be 1.
+@@ takeaways | GATE takeaway
+POS uses exactly the rows that SOP leaves out, with complementing reversed.
+
+=== 2018 | EC | 1 | EC | 20
+status: verified
+derived: C
+@@ concept | Concept: key points of the Smith chart
+The left end is a short, the centre is matched and the right end is open.
+@@ understanding | Understanding the question
+Identify three standard points of the impedance Smith chart.
+@@ solution | Step-by-step solution
+The chart plots the reflection coefficient $\Gamma=\dfrac{z-1}{z+1}$.
+
+- Short circuit, $z=0$: $\Gamma=-1$, the leftmost point P.
+- Matched load, $z=1$: $\Gamma=0$, the centre Q.
+- Open circuit, $z\to\infty$: $\Gamma=+1$, the rightmost point R.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+An open circuit lies at the right end of the chart, and the centre is the matched point.
+@@ option B | incorrect
+It has open and short interchanged, which describes an admittance chart instead.
+@@ option C | correct
+It places short, matched and open from left to right as on the impedance chart.
+@@ option D | incorrect
+The centre corresponds to zero reflection, not to an open circuit.
+@@ takeaways | GATE takeaway
+Left short, right open, centre matched on the impedance chart.
+
+=== 2018 | EC | 1 | EC | 21
+status: verified
+derived: C
+@@ concept | Concept: diagonalisability
+Eigenvectors belonging to distinct eigenvalues are linearly independent.
+@@ understanding | Understanding the question
+Find the only valid implication among the three properties.
+@@ solution | Step-by-step solution
+Eigenvectors corresponding to distinct eigenvalues are linearly independent. So four distinct eigenvalues give four independent eigenvectors: S2 implies S1. The other implications fail. The identity matrix has four independent eigenvectors but one repeated eigenvalue, and the zero matrix has four independent eigenvectors but is singular.
+@@ final | Final answer
+**Option C - S2 implies S1.**
+@@ option A | incorrect
+The identity matrix satisfies S1 but has only one distinct eigenvalue.
+@@ option B | incorrect
+The zero matrix has four independent eigenvectors and is not invertible.
+@@ option C | correct
+Distinct eigenvalues always give linearly independent eigenvectors.
+@@ option D | incorrect
+The identity matrix is invertible but its eigenvalues are all equal.
+@@ takeaways | GATE takeaway
+Use the identity and zero matrices as quick counterexamples.
+
+=== 2018 | EC | 1 | EC | 22
+status: verified
+derived: D
+@@ concept | Concept: partial differentiation
+Simplify the function before differentiating.
+@@ understanding | Understanding the question
+Equate the two partial derivatives at the given point.
+@@ solution | Step-by-step solution
+Write $f=a\dfrac xy+b\dfrac yx$. Then
+$$f_x=\frac ay-\frac{by}{x^2},\qquad f_y=-\frac{ax}{y^2}+\frac bx.$$
+At $(1,2)$: $f_x=\dfrac a2-2b$ and $f_y=-\dfrac a4+b$. Equating, $\dfrac{3a}{4}=3b$, so $a=4b$.
+@@ final | Final answer
+**Option D - a = 4b.**
+@@ option A | incorrect
+It inverts the relation between the two constants.
+@@ option B | incorrect
+$a=b/2$ gives $f_x=-7b/4$ and $f_y=7b/8$, which are not equal.
+@@ option C | incorrect
+$a=2b$ gives $f_x=-b$ and $f_y=b/2$, which are not equal.
+@@ option D | correct
+It gives $f_x=0$ and $f_y=0$ at the point, so they are equal.
+@@ takeaways | GATE takeaway
+Splitting a fraction often makes differentiation immediate.
+
+=== 2018 | EC | 1 | EC | 23
+status: verified
+derived: B
+@@ concept | Concept: all-pass systems and ROC
+An LTI system is stable when its region of convergence contains the unit circle.
+@@ understanding | Understanding the question
+Decide which ROC gives stability for poles inside and outside the unit circle.
+@@ solution | Step-by-step solution
+One pole has magnitude 0.25 (inside the unit circle) and one has magnitude 2 (outside). For stability the ROC must contain $|z|=1$, so it must be the ring between a pole inside and a pole outside, such as $0.25<|z|<2$. A ring-shaped ROC corresponds to a two-sided impulse response.
+
+An all-pass filter has reciprocal-conjugate **zeros** for its poles and a constant magnitude response, not a constant phase.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The reciprocal-conjugate points $4\angle0^\circ$ and $0.5\angle30^\circ$ are the zeros, not additional poles.
+@@ option B | correct
+With poles on both sides of the unit circle, only an annular ROC is stable.
+@@ option C | incorrect
+An all-pass system has constant magnitude; its phase varies with frequency.
+@@ option D | incorrect
+The phase is certainly not constant over the z-plane, since it changes around poles and zeros.
+@@ takeaways | GATE takeaway
+All-pass means flat magnitude on the unit circle.
+
+=== 2018 | EC | 1 | EC | 24
+status: verified
+derived: C
+@@ concept | Concept: Fourier series with a multiple period
+Using a multiple of the period only inserts zero coefficients.
+@@ understanding | Understanding the question
+Relate the coefficients for period 40 to those for period 10.
+@@ solution | Step-by-step solution
+With period 40 the basis frequencies are $k\,2\pi/40$. The signal contains only the frequencies $m\,2\pi/10=4m\,2\pi/40$. So
+$$b_{4m}=a_m,\qquad b_k=0\ \text{when }k\text{ is not a multiple of }4.$$
+Therefore $\sum|b_k|=\sum|a_m|=16$.
+@@ final | Final answer
+**Option C - 16.**
+@@ option A | incorrect
+256 would multiply the sum by 16, but the coefficient values are unchanged.
+@@ option B | incorrect
+64 multiplies by the period ratio 4, although the extra coefficients are all zero.
+@@ option C | correct
+The same nonzero values appear, only at indices spaced four apart.
+@@ option D | incorrect
+4 divides by the period ratio, but the averaging over four periods leaves each value unchanged.
+@@ takeaways | GATE takeaway
+Changing the assumed period re-indexes the coefficients without changing them.
+
+=== 2018 | EC | 1 | EC | 25
+status: verified
+derived: 0.125
+@@ concept | Concept: AM spectrum and power
+The largest central component is the carrier; the symmetric pair are sidebands carrying the message.
+@@ understanding | Understanding the question
+Separate carrier and sidebands and compare their powers.
+@@ solution | Step-by-step solution
+The carrier is $4\cos2400\pi t$ and the sidebands are at $\pm400\pi$ rad/s from it, each of amplitude 1. Carrier power is $4^2/2=8$. The message is carried in the sidebands, with power $\tfrac12+\tfrac12=1$. The ratio is $1/8=0.125$.
+@@ final | Final answer
+**Answer: 0.125.**
+@@ takeaways | GATE takeaway
+Sinusoid power is amplitude squared over two.
+
+=== 2018 | EC | 1 | EC | 26
+status: verified
+derived: 16
+@@ concept | Concept: minimum distance 2 codes
+A single parity bit gives the largest code with minimum distance 2.
+@@ understanding | Understanding the question
+Find the largest set of 5-bit words that differ pairwise in at least two places.
+@@ solution | Step-by-step solution
+Take all 4-bit words and append an even parity bit. This gives $2^4=16$ words, and any two differ in at least 2 bits. No larger code exists: if there were more than 16 words, two of them would share the same first four bits and could differ in only one bit.
+@@ final | Final answer
+**Answer: 16.**
+@@ takeaways | GATE takeaway
+For minimum distance 2 the maximum size is $2^{n-1}$.
+
+=== 2018 | EC | 1 | EC | 27
+status: verified
+derived: 0.125
+@@ concept | Concept: error probability from a noise density
+The error probability is the area of the density beyond the decision distance.
+@@ understanding | Understanding the question
+Integrate the triangular density over the region that causes an error.
+@@ solution | Step-by-step solution
+When $X=1$, an error occurs if $1+N<0$, that is $N<-1$. The density falls linearly from 0.5 at $n=0$ to 0 at $n=-2$, so $f_N(-1)=0.25$. The area from $-2$ to $-1$ is a triangle:
+$$\tfrac12\times1\times0.25=0.125.$$
+By symmetry the error for $X=-1$ is the same, so $P_e=0.125$.
+@@ final | Final answer
+**Answer: 0.125** (about 0.12 to 0.13).
+@@ takeaways | GATE takeaway
+Sketch the shifted density and take the area on the wrong side of the threshold.
+
+=== 2018 | EC | 1 | EC | 28
+status: verified
+derived: 0.40
+@@ concept | Concept: depletion width versus bias
+The width of a step junction is proportional to the square root of (Vbi - V).
+@@ understanding | Understanding the question
+Use the square-root law to find the bias giving the new width.
+@@ solution | Step-by-step solution
+Since $W\propto\sqrt{V_{bi}-V}$,
+$$\left(\frac{0.6}{1}\right)^2=\frac{0.65-V}{0.65}.$$
+So $0.65-V=0.36\times0.65=0.234$ and $V=0.416$ V.
+@@ final | Final answer
+**Answer: 0.42 V.**
+@@ takeaways | GATE takeaway
+Take ratios so the doping and permittivity cancel.
+
+=== 2018 | EC | 1 | EC | 29
+status: verified
+derived: 5
+@@ concept | Concept: counting states of an FSM
+Every clock period within a cycle needs its own state.
+@@ understanding | Understanding the question
+Count the clock periods in one cycle and the bits needed to encode them.
+@@ solution | Step-by-step solution
+The cycle lasts $70+5+75=150$ s, which is $150/5=30$ clock periods. The FSM must distinguish 30 states, so it needs $\lceil\log_230\rceil=5$ flip-flops, since $2^4=16<30\le32$.
+@@ final | Final answer
+**Answer: 5.**
+@@ takeaways | GATE takeaway
+Count time steps, not colours.
+
+=== 2018 | EC | 1 | EC | 30
+status: verified
+derived: 0.47
+@@ concept | Concept: Rayleigh resolution limit
+The minimum feature size is proportional to the exposure wavelength.
+@@ understanding | Understanding the question
+Compare the resolution of two otherwise identical exposure tools.
+@@ solution | Step-by-step solution
+The resolution limit is $L_{min}=k_1\lambda/NA$. With the same optics and process, $k_1$ and $NA$ are equal, so
+$$\frac{L_{min1}}{L_{min2}}=\frac{\lambda_1}{\lambda_2}=\frac{156}{325}=0.48.$$
+@@ final | Final answer
+**Answer: 0.48.**
+@@ takeaways | GATE takeaway
+Shorter wavelength prints smaller features.
+
+=== 2018 | EC | 1 | EC | 31
+status: verified
+derived: 0.001
+@@ concept | Concept: distortionless line
+When R/L = G/C the attenuation is R divided by Z0.
+@@ understanding | Understanding the question
+Find the attenuation of a distortionless line from R and Z0.
+@@ solution | Step-by-step solution
+For a distortionless line $R/L=G/C$, $Z_0=\sqrt{L/C}=\sqrt{R/G}$ and $\alpha=\sqrt{RG}$. Hence $G=R/Z_0^2$ and
+$$\alpha=\sqrt{R\cdot\frac{R}{Z_0^2}}=\frac{R}{Z_0}=\frac{0.05}{50}=0.001\text{ Np/m}.$$
+@@ final | Final answer
+**Answer: 0.001 Np/m.**
+@@ takeaways | GATE takeaway
+Distortionless: $\alpha=R/Z_0$ and $\beta=\omega\sqrt{LC}$.
+
+=== 2018 | EC | 1 | EC | 32
+status: verified
+derived: 2
+@@ concept | Concept: homogeneous systems
+Ax = 0 has nontrivial solutions exactly when det A = 0.
+@@ understanding | Understanding the question
+Set the determinant to zero and count the distinct roots.
+@@ solution | Step-by-step solution
+$$\det A=k\cdot k^2-2k(k^2-k)=k^3-2k^3+2k^2=k^2(2-k).$$
+This vanishes for $k=0$ and $k=2$. For $k=0$ the matrix is zero, and for $k=2$ its rows are proportional, so both give infinitely many solutions. There are 2 distinct values.
+@@ final | Final answer
+**Answer: 2.**
+@@ takeaways | GATE takeaway
+A repeated root counts once when distinct values are asked.
+
+=== 2018 | EC | 1 | EC | 33
+status: verified
+derived: 0.25
+@@ concept | Concept: symmetry of i.i.d. variables
+Each of n identically distributed independent continuous variables is equally likely to be the smallest.
+@@ understanding | Understanding the question
+Use symmetry instead of integrating the joint density.
+@@ solution | Step-by-step solution
+The four variables are independent with the same continuous distribution, so ties have probability zero and each variable is equally likely to be the minimum. Therefore
+$$P(X_4\text{ smallest})=\frac14=0.25.$$
+@@ final | Final answer
+**Answer: 0.25.**
+@@ takeaways | GATE takeaway
+For i.i.d. continuous variables all orderings are equally likely.
+
+=== 2018 | EC | 1 | EC | 34
+status: verified
+derived: -0.01
+@@ concept | Concept: Taylor series of an integral
+Differentiate using the fundamental theorem of calculus.
+@@ understanding | Understanding the question
+Find the second-order coefficient of the series of an integral function.
+@@ solution | Step-by-step solution
+$f'(x)=e^{-x^2/2}$ and $f''(x)=-x\,e^{-x^2/2}$. So $a_2=f''(0)/2!=0$. This agrees with the fact that $f$ is an odd function: $f(x)=x-\dfrac{x^3}{6}+\cdots$ has no even powers.
+@@ final | Final answer
+**Answer: 0.**
+@@ takeaways | GATE takeaway
+Odd functions have no even-power terms.
+
+=== 2018 | EC | 1 | EC | 35
+status: verified
+derived: 4.3
+@@ concept | Concept: B parameter of a T network
+B is V1 divided by -I2 with the output shorted.
+@@ understanding | Understanding the question
+Short port 2 and find the ratio of input voltage to output current.
+@@ solution | Step-by-step solution
+$B=\left.\dfrac{V_1}{-I_2}\right|_{V_2=0}$. With port 2 shorted, the input resistance is $2+(5\parallel2)=2+\dfrac{10}{7}=\dfrac{24}{7}\ \Omega$. So $I_1=\dfrac{7V_1}{24}$, and by current division $-I_2=I_1\dfrac{5}{7}=\dfrac{5V_1}{24}$. Hence $B=24/5=4.8\ \Omega$.
+@@ final | Final answer
+**Answer: 4.80 ohms.**
+@@ takeaways | GATE takeaway
+For a T network, $B=Z_1+Z_2+Z_1Z_2/Z_3$.

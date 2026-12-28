@@ -31,6 +31,8 @@ for path in sorted(glob.glob(os.path.join(src, '*.src'))):
         f = {parts[i]: parts[i + 1].rstrip() for i in range(1, len(parts), 2)}
         no = int(head[3:].split('|')[0])
         typ, val = key[no]
+        if meta.get('no_official_key'):
+            f.setdefault('R', 'The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.')
         qout.append('#Q ' + head[3:])
         correct = val.split('|')[0].split(';')
         derived = f.get('V') or (','.join(correct) if typ != 'NAT' else val.split('|')[0].split(':')[0])

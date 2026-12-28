@@ -1,0 +1,475 @@
+@Q 36 | Engineering Mathematics | Calculus | Medium | 10
+Let $f(x)=e^{x+x^2}$ for real $x$. From among the following, choose the Taylor series approximation of $f(x)$ around $x=0$, which includes all powers of $x$ less than or equal to 3.
+(A) $1+x+x^2+x^3$
+(B) $1+x+\frac32x^2+x^3$
+(C) $1+x+\frac32x^2+\frac76x^3$
+(D) $1+x+3x^2+7x^3$
+%C series substitution :: Substitute $u=x+x^2$ in $e^u=1+u+\frac{u^2}{2}+\frac{u^3}{6}+\cdots$ and collect powers.
+%U Expand the exponential up to the cubic term.
+%S With $u=x+x^2$:
+- $u = x+x^2$
+- $u^2/2 = (x^2+2x^3+\cdots)/2 = \tfrac12x^2+x^3$
+- $u^3/6 = \tfrac16x^3+\cdots$
+
+Adding, $f(x)\approx 1+x+\tfrac32x^2+\tfrac76x^3$.
+%F **Option C.**
+%oA It treats both the squared and cubed terms with unit coefficients, ignoring the expansion.
+%oB It omits the one sixth x cubed contributed by the third power of u.
+%oC All contributions up to the cubic power are included with the correct factorials.
+%oD These are the derivatives' values at zero without dividing by the factorials.
+%T Coefficient of $x^n$ is $f^{(n)}(0)/n!$; substitution avoids differentiating.
+@Q 37 | Engineering Mathematics | Calculus | Medium | 10
+A three dimensional region $R$ of finite volume is described by
+$$x^2+y^2\le z^3;\quad 0\le z\le1,$$
+where $x,y,z$ are real. The volume of $R$ (up to two decimal places) is __________.
+%C volume by slicing :: Integrate the cross-sectional area along the axis.
+%U Find the volume of a solid of revolution whose radius is $z^{3/2}$.
+%S At height $z$ the cross-section is a disc of radius squared $z^3$, so its area is $\pi z^3$.
+$$V=\int_0^1\pi z^3\,dz=\frac{\pi}{4}=0.785.$$
+%F **0.79** (accept 0.78 to 0.79)
+%T Here $r^2=z^3$, so no square root is needed in the disc area.
+@Q 38 | Engineering Mathematics | Vector Analysis | Medium | 10
+Let $I=\int_C(2z\,dx+2y\,dy+2x\,dz)$ where $x,y,z$ are real, and let $C$ be the straight line segment from point $A:(0,2,1)$ to point $B:(4,1,-1)$. The value of $I$ is __________.
+%C conservative field :: If the integrand is an exact differential $d\phi$, the integral is $\phi(B)-\phi(A)$.
+%U Evaluate the line integral, using a potential function if one exists.
+%S Notice that $d(2xz+y^2)=2z\,dx+2y\,dy+2x\,dz$. So $\phi=2xz+y^2$.
+- $\phi(B)=2(4)(-1)+1^2=-7$
+- $\phi(A)=0+2^2=4$
+
+$$I=\phi(B)-\phi(A)=-11.$$
+%F **-11**
+%T Test for exactness before parametrising a line integral.
+@Q 39 | Engineering Mathematics | Differential Equations | Medium | 11
+Which one of the following is the general solution of the first order differential equation
+$$\frac{dy}{dx}=(x+y-1)^2,$$
+where $x,y$ are real?
+(A) $y=1+x+\tan^{-1}(x+c)$, where $c$ is a constant.
+(B) $y=1+x+\tan(x+c)$, where $c$ is a constant.
+(C) $y=1-x+\tan^{-1}(x+c)$, where $c$ is a constant.
+(D) $y=1-x+\tan(x+c)$, where $c$ is a constant.
+%C substitution for f(ax+by+c) :: Put $u=x+y-1$ to make the equation separable.
+%U Solve the equation with a linear substitution.
+%S Let $u=x+y-1$. Then $u'=1+y'=1+u^2$. Separating:
+$$\int\frac{du}{1+u^2}=\int dx\ \Rightarrow\ \tan^{-1}u=x+c\ \Rightarrow\ u=\tan(x+c).$$
+Hence $y=1-x+\tan(x+c)$.
+%F **Option D.**
+%oA The sign of x is wrong and an inverse tangent appears where a tangent is needed.
+%oB Differentiating it gives a derivative of 1 plus sec squared, which does not match.
+%oC The relation must be inverted, giving a tangent of x plus c rather than its inverse.
+%oD Its derivative is sec squared minus one, equal to tan squared, which is u squared.
+%T For $y'=f(ax+by+c)$, substitute $u=ax+by+c$.
+@Q 40 | Engineering Mathematics | Calculus | Medium | 11
+Starting with $x=1$, the solution of the equation $x^3+x=1$, after two iterations of Newton-Raphson's method (up to two decimal places) is __________
+%C Newton-Raphson method :: $x_{n+1}=x_n-\dfrac{f(x_n)}{f'(x_n)}$.
+%U Apply two Newton iterations to $f(x)=x^3+x-1$.
+%S $f(x)=x^3+x-1$ and $f'(x)=3x^2+1$.
+- $x_1=1-\dfrac{1}{4}=0.75$
+- $f(0.75)=0.171875$, $f'(0.75)=2.6875$
+- $x_2=0.75-\dfrac{0.171875}{2.6875}=0.686$
+%F **0.69** (accept 0.68 to 0.69)
+%T Rewrite the equation as f(x) = 0 before iterating.
+@Q 41 | Networks, Signals and Systems | Continuous-time Signals | Medium | 11
+Let $x(t)$ be a continuous time periodic signal with fundamental period $T=1$ seconds. Let $\{a_k\}$ be the complex Fourier series coefficients of $x(t)$, where $k$ is integer valued. Consider the following statements about $x(3t)$:
+
+I. The complex Fourier series coefficients of $x(3t)$ are $\{a_k\}$ where $k$ is integer valued
+II. The complex Fourier series coefficients of $x(3t)$ are $\{3a_k\}$ where $k$ is integer valued
+III. The fundamental angular frequency of $x(3t)$ is $6\pi$ rad/s
+
+For the three statements above, which one of the following is correct?
+(A) only II and III are true
+(B) only I and III are true
+(C) only III is true
+(D) only I is true
+%C time scaling of Fourier series :: Scaling time changes the fundamental frequency but not the coefficients.
+%U Find the coefficients and frequency of the compressed signal.
+%S $x(t)=\sum a_ke^{jk2\pi t}$, so $x(3t)=\sum a_ke^{jk6\pi t}$.
+
+The coefficients are still $a_k$ (I true, II false), and the fundamental frequency is $6\pi$ rad/s (III true).
+%F **Option B - only I and III are true.**
+%oA Statement II is false because time compression does not multiply the coefficients by 3.
+%oB The coefficients are unchanged and the period shrinks to one third of a second.
+%oC Statement I is also true, so III is not the only correct statement.
+%oD Statement III is also true, since the new period of 1/3 s gives 6 pi rad per second.
+%T Time scaling affects the Fourier transform's amplitude but not Fourier series coefficients.
+@Q 42 | Networks, Signals and Systems | Discrete-time Signals | Medium | 11
+Two discrete-time signals $x[n]$ and $h[n]$ are both non-zero only for $n=0,1,2$, and are zero otherwise. It is given that
+$$x[0]=1,\quad x[1]=2,\quad x[2]=1,\quad h[0]=1.$$
+Let $y[n]$ be the linear convolution of $x[n]$ and $h[n]$. Given that $y[1]=3$ and $y[2]=4$, the value of the expression $(10y[3]+y[4])$ is __________.
+%C linear convolution :: $y[n]=\sum_k x[k]h[n-k]$.
+%U Recover the unknown samples of h and then compute the last two outputs.
+%S - $y[1]=x[0]h[1]+x[1]h[0]=h[1]+2=3\Rightarrow h[1]=1$
+- $y[2]=x[0]h[2]+x[1]h[1]+x[2]h[0]=h[2]+3=4\Rightarrow h[2]=1$
+- $y[3]=x[1]h[2]+x[2]h[1]=2+1=3$
+- $y[4]=x[2]h[2]=1$
+
+So $10y[3]+y[4]=31$.
+%F **31**
+%T Deconvolution of short sequences is solved one sample at a time from n = 0.
+@Q 43 | Networks, Signals and Systems | Discrete-time Signals | Medium | 12
+Let $h[n]$ be the impulse response of a discrete-time linear time invariant (LTI) filter. The impulse response is given by
+$$h[0]=\tfrac13;\ h[1]=\tfrac13;\ h[2]=\tfrac13;\ \text{and } h[n]=0 \text{ for } n<0 \text{ and } n>2.$$
+Let $H(\omega)$ be the discrete-time Fourier transform (DTFT) of $h[n]$, where $\omega$ is the normalized angular frequency in radians. Given that $H(\omega_0)=0$ and $0<\omega_0<\pi$, the value of $\omega_0$ (in radians) is equal to __________.
+%C moving-average filter nulls :: A length-3 moving average has $H=\frac13 e^{-j\omega}(1+2\cos\omega)$.
+%U Find the frequency where the three-point average has zero response.
+%S $$H(\omega)=\tfrac13\left(1+e^{-j\omega}+e^{-j2\omega}\right)=\tfrac13e^{-j\omega}(1+2\cos\omega).$$
+Setting it to zero: $\cos\omega_0=-\tfrac12$, so $\omega_0=\dfrac{2\pi}{3}=2.09$ rad.
+%F **2.09 rad** (accept 2.05 to 2.15)
+%T An N-point moving average has nulls at multiples of 2 pi / N.
+@Q 44 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Easy | 12
+The figure shows an RLC circuit excited by the sinusoidal voltage $100\cos(3t)$ Volts, where $t$ is in seconds. The ratio $\dfrac{\text{amplitude of }V_2}{\text{amplitude of }V_1}$ is __________.
+#FIG 12 0.31 0.425 0.70 0.562 | Series loop of 4 Ω, 1 H, 5 Ω and 1/36 F; V1 across 4 Ω plus 1 H, V2 across 5 Ω plus the capacitor.
+%C series impedance ratio :: With a common current, voltage amplitudes are in the ratio of impedance magnitudes.
+%U Compare the impedances of the two series blocks at 3 rad/s.
+%S At $\omega=3$:
+- $Z_1=4+j3(1)=4+j3$, so $|Z_1|=5$.
+- $Z_2=5+\dfrac{1}{j3(1/36)}=5-j12$, so $|Z_2|=13$.
+
+$$\frac{|V_2|}{|V_1|}=\frac{13}{5}=2.6$$
+%F **2.6**
+%T There is no need to compute the current when only a voltage ratio is asked.
+@Q 45 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 12
+In the circuit shown, the voltage $V_{IN}(t)$ is described by:
+$$V_{IN}(t)=\begin{cases}0, & t<0\\ 15\ \text{Volts}, & t\ge0\end{cases}$$
+where $t$ is in seconds. The time (in seconds) at which the current $I$ in the circuit will reach the value 2 Amperes is __________.
+#FIG 12 0.33 0.82 0.67 0.945 | 1 Ω in series with the parallel combination of 1 H and 2 H; I is the current into the 2 H branch.
+%C parallel inductors with a resistor :: Parallel inductors starting from rest share the current inversely to their inductances.
+%U Find when the current in the 2 H inductor reaches 2 A after the step.
+%S Equivalent inductance: $L_{eq}=\dfrac{1\times2}{1+2}=\dfrac23$ H, so $\tau=L_{eq}/R=\dfrac23$ s.
+
+The total current is $i(t)=15\left(1-e^{-1.5t}\right)$ A.
+
+The 2 H branch carries the fraction $\dfrac{1}{1+2}=\dfrac13$, so $I(t)=5\left(1-e^{-1.5t}\right)$.
+
+Setting $I=2$: $e^{-1.5t}=0.6$, so $t=\dfrac{-\ln 0.6}{1.5}=0.3405$ s.
+%F **0.34 s** (accept 0.33 to 0.35)
+%T In a parallel inductor pair the larger inductor takes the smaller current.
+@Q 46 | Electronic Devices | Carrier Transport | Easy | 13
+The dependence of drift velocity of electrons on electric field in a semiconductor is shown below. The semiconductor has a uniform electron concentration of $n=1\times10^{16}$ cm$^{-3}$ and electronic charge $q=1.6\times10^{-19}$ C. If a bias of 5 V is applied across a 1 $\mu$m region of this semiconductor, the resulting current density in this region, in kA/cm$^2$, is __________.
+#FIG 13 0.27 0.222 0.74 0.43 | Drift velocity rises linearly to 10^7 cm/s at 5×10^5 V/cm and is constant beyond.
+%C drift current with velocity saturation :: $J=qnv_d$, with $v_d$ read from the velocity-field curve.
+%U Find the field, then the velocity from the graph, then the current density.
+%S Field: $E=\dfrac{5\ \text{V}}{10^{-4}\ \text{cm}}=5\times10^4$ V/cm. This is below $5\times10^5$ V/cm, so the region is linear.
+$$v_d=10^7\times\frac{5\times10^4}{5\times10^5}=10^6\ \text{cm/s}$$
+$$J=qnv_d=1.6\times10^{-19}\times10^{16}\times10^6=1600\ \text{A/cm}^2=1.6\ \text{kA/cm}^2$$
+%F **1.6 kA/cm²**
+%T Always check which side of the saturation field the operating point lies on.
+@Q 47 | Electronic Devices | Carrier Transport | Medium | 13
+As shown, a uniformly doped Silicon (Si) bar of length $L=0.1$ $\mu$m with a donor concentration $N_D=10^{16}$ cm$^{-3}$ is illuminated at $x=0$ such that electron and hole pairs are generated at the rate of $G_L=G_{L0}\left(1-\frac{x}{L}\right)$, $0\le x\le L$, where $G_{L0}=10^{17}$ cm$^{-3}$s$^{-1}$. Hole lifetime is $10^{-4}$ s, electronic charge $q=1.6\times10^{-19}$ C, hole diffusion coefficient $D_p=100$ cm$^2$/s and low level injection condition prevails. Assuming a linearly decaying steady state excess hole concentration that goes to 0 at $x=L$, the magnitude of the diffusion current density at $x=L/2$, in A/cm$^2$, is __________.
+#FIG 13 0.20 0.718 0.80 0.862 | n-type silicon bar of length 0.1 µm illuminated from the end x = 0.
+%C diffusion current :: $J_p=-qD_p\,\dfrac{d\,\delta p}{dx}$.
+%U Build the linear excess hole profile and take its slope.
+%S The question states that the excess profile is linear and vanishes at $x=L$. Its value at $x=0$ is set by the local generation:
+$$\delta p(0)=G_{L0}\tau_p=10^{17}\times10^{-4}=10^{13}\ \text{cm}^{-3}.$$
+With $L=10^{-5}$ cm,
+$$|J_p|=qD_p\frac{\delta p(0)}{L}=1.6\times10^{-19}\times100\times\frac{10^{13}}{10^{-5}}=16\ \text{A/cm}^2.$$
+The slope is constant, so it holds at $x=L/2$.
+%F **16 A/cm²**
+%T Convert micrometres to centimetres before using D in cm²/s.
+@Q 48 | Electronic Devices | P-N Junction and Zener Diode | Medium | 14
+As shown, two Silicon (Si) abrupt $p$-$n$ junction diodes are fabricated with uniform donor doping concentrations of $N_{D1}=10^{14}$ cm$^{-3}$ and $N_{D2}=10^{16}$ cm$^{-3}$ in the $n$-regions of the diodes, and uniform acceptor doping concentrations of $N_{A1}=10^{14}$ cm$^{-3}$ and $N_{A2}=10^{16}$ cm$^{-3}$ in the $p$-regions of the diodes, respectively. Assuming that the reverse bias voltage is $\gg$ built-in potentials of the diodes, the ratio $C_2/C_1$ of their reverse bias capacitances for the same applied reverse bias, is ________.
+#FIG 14 0.29 0.282 0.70 0.405 | Two symmetric p-n diodes, doped 10^14 and 10^16 per cubic centimetre.
+%C junction capacitance :: $C_j\propto\sqrt{\dfrac{N_AN_D}{(N_A+N_D)(V_{bi}+V_R)}}$.
+%U Compare the depletion capacitances of the two diodes at the same reverse voltage.
+%S With $V_R\gg V_{bi}$, the voltage term is the same for both, so $C\propto\sqrt{N_{eff}}$ where $N_{eff}=\dfrac{N_AN_D}{N_A+N_D}$.
+- Diode 1: $N_{eff}=5\times10^{13}$
+- Diode 2: $N_{eff}=5\times10^{15}$
+
+$$\frac{C_2}{C_1}=\sqrt{100}=10$$
+%F **10**
+%T Depletion capacitance grows as the square root of the effective doping.
+@Q 49 | Electronic Devices | BJT | Medium | 14
+In the figure shown, the npn transistor acts as a switch. For the input $V_{in}(t)$ as shown in the figure, the transistor switches between the cut-off and saturation regions of operation, when T is large. Assume collector-to-emitter voltage at saturation $V_{CE(sat)}=0.2$ V and base-to-emitter voltage $V_{BE}=0.7$ V. The minimum value of the common-base current gain ($\alpha$) of the transistor for the switching should be __________.
+#FIG 14 0.22 0.582 0.78 0.795 | Pulse input of 2 V applied through 12 kΩ to the base; 4.8 kΩ collector resistor to +5 V.
+%C saturation condition :: Saturation requires $\beta I_B\ge I_{C(sat)}$, and $\alpha=\beta/(1+\beta)$.
+%U Find the smallest gain that still saturates the transistor with a 2 V input.
+%S $$I_{C(sat)}=\frac{5-0.2}{4.8\,\text{k}}=1\ \text{mA},\qquad I_B=\frac{2-0.7}{12\,\text{k}}=0.10833\ \text{mA}$$
+$$\beta_{min}=\frac{1}{0.10833}=9.23,\qquad \alpha_{min}=\frac{9.23}{10.23}=0.902$$
+%F **0.90** (accept 0.89 to 0.91)
+%T The question asks for alpha, so convert from beta at the end.
+@Q 50 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 15
+For the circuit shown, assume that the NMOS transistor is in saturation. Its threshold voltage $V_{tn}=1$ V and its transconductance parameter $\mu_nC_{ox}\left(\frac{W}{L}\right)=1$ mA/V$^2$. Neglect channel length modulation and body bias effects. Under these conditions, the drain current $I_D$ in mA is __________.
+#FIG 15 0.29 0.215 0.69 0.458 | NMOS with a 3 MΩ and 5 MΩ gate divider from 8 V, 1 kΩ drain resistor and 1 kΩ source resistor.
+%C MOSFET bias with source degeneration :: In saturation $I_D=\frac12k(V_{GS}-V_t)^2$.
+%U Solve the gate-source loop together with the square law.
+%S Gate voltage: $V_G=8\times\dfrac{5}{8}=5$ V. Source voltage: $V_S=I_D\times1$ (mA and kΩ).
+$$I_D=\tfrac12(1)(5-I_D-1)^2=\tfrac12(4-I_D)^2$$
+$$I_D^2-10I_D+16=0\Rightarrow I_D=2\ \text{or}\ 8$$
+$I_D=8$ mA would give $V_{GS}<V_t$, so $I_D=2$ mA. Check: $V_D=6$ V, $V_S=2$ V, $V_{DS}=4\ge V_{GS}-V_t=2$, so saturation holds.
+%F **2 mA**
+%T Reject the quadratic root that puts the gate-source voltage below threshold.
+@Q 51 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 15
+For the DC analysis of the Common-Emitter amplifier shown, neglect the base current and assume that the emitter and collector currents are equal. Given that $V_T=25$ mV, $V_{BE}=0.7$ V, and the BJT output resistance $r_o$ is practically infinite. Under these conditions, the midband voltage gain magnitude, $A_v=|v_o/v_i|$ V/V, is __________.
+#FIG 15 0.22 0.683 0.78 0.90 | CE amplifier with R1 = 73 kΩ, R2 = 47 kΩ, RC = 2 kΩ, RE = 2 kΩ bypassed by CE, and RL = 8 kΩ.
+%C bypassed CE gain :: $|A_v|=g_m(R_C\parallel R_L)$ with $g_m=I_C/V_T$.
+%U Find the DC collector current and then the small-signal gain.
+%S $V_B=12\times\dfrac{47}{73+47}=4.7$ V, so $V_E=4.0$ V and $I_C\approx I_E=\dfrac{4}{2\,\text{k}}=2$ mA.
+
+$g_m=\dfrac{2}{25}=0.08$ A/V. At midband $C_E$ shorts $R_E$, and $R_C\parallel R_L=2\parallel8=1.6$ kΩ.
+$$|A_v|=0.08\times1600=128$$
+%F **128**
+%T Include the load resistor in the collector's AC resistance.
+@Q 52 | Analog Circuits | Op-amp Circuits | Hard | 16
+The amplifier circuit shown in the figure is implemented using a compensated operational amplifier (op-amp), and has an open-loop voltage gain, $A_0=10^5$ V/V and an open-loop cut-off frequency, $f_c=8$ Hz. The voltage gain of the amplifier at 15 kHz, in V/V, is__________.
+#FIG 16 0.34 0.188 0.66 0.372 | Non-inverting amplifier with R1 = 1 kΩ and R2 = 79 kΩ.
+%C gain-bandwidth product :: A feedback amplifier with one-pole op-amp has bandwidth $f_c(1+A_0\beta)$.
+%U Find the closed-loop bandwidth and then the gain magnitude at 15 kHz.
+%S Feedback factor $\beta=\dfrac{1}{1+79}=\dfrac1{80}$, so $1+A_0\beta=1251$.
+- DC gain: $A_f=\dfrac{10^5}{1251}=79.94$
+- Bandwidth: $f_H=8\times1251=10.008$ kHz
+
+At 15 kHz:
+$$|A|=\frac{79.94}{\sqrt{1+(15/10.008)^2}}=\frac{79.94}{1.802}=44.4$$
+%F **44.4 V/V** (accept 43.3 to 45.3)
+%T Do not use the DC gain of 80 when the frequency exceeds the closed-loop bandwidth.
+@Q 53 | Digital Circuits | Combinational Circuits | Easy | 16
+Which one of the following gives the simplified sum of products expression for the Boolean function $F=m_0+m_2+m_3+m_5$, where $m_0,m_2,m_3$ and $m_5$ are minterms corresponding to the inputs $A,B$ and $C$ with $A$ as the MSB and $C$ as the LSB?
+(A) $\bar AB+\bar A\bar B\bar C+A\bar BC$
+(B) $\bar A\bar C+\bar AB+A\bar BC$
+(C) $\bar A\bar C+A\bar B+A\bar BC$
+(D) $\bar ABC+\bar A\bar C+A\bar BC$
+%C K-map minimisation :: Group adjacent minterms to remove one variable per pair.
+%U Minimise the three-variable function with four minterms.
+%S The minterms are $000,010,011,101$.
+- $m_0$ and $m_2$ differ only in B: $\bar A\bar C$.
+- $m_2$ and $m_3$ differ only in C: $\bar AB$.
+- $m_5$ has no adjacent 1: $A\bar BC$.
+
+$$F=\bar A\bar C+\bar AB+A\bar BC$$
+%F **Option B.**
+%oA It is logically correct but not minimal, since the second term can still be reduced.
+%oB All three terms are prime implicants and together cover exactly the four minterms.
+%oC The term A B-bar would include minterm 4, which is not part of the function.
+%oD It is correct in value but the first term is larger than the reducible pair A-bar B.
+%T An option can be logically equal yet not simplified; pick the minimal one.
+@Q 54 | Digital Circuits | Sequential Circuits | Medium | 16
+A 4-bit shift register circuit configured for right-shift operation, i.e. $D_{in}\to A$, $A\to B$, $B\to C$, $C\to D$, is shown. If the present state of the shift register is $ABCD=1101$, the number of clock cycles required to reach the state $ABCD=1111$ is __________.
+#FIG 16 0.32 0.835 0.68 0.975 | Four-bit right shift register with serial input equal to A XOR D.
+%C linear feedback shift register :: Each clock shifts the register right and loads $A\oplus D$ into A.
+%U Step the register until it shows all ones.
+%S Here $D_{in}=A\oplus D$.
+
+| Clock | ABCD |
+|---|---|
+| 0 | 1101 |
+| 1 | 0110 |
+| 2 | 0011 |
+| 3 | 1001 |
+| 4 | 0100 |
+| 5 | 0010 |
+| 6 | 0001 |
+| 7 | 1000 |
+| 8 | 1100 |
+| 9 | 1110 |
+| 10 | 1111 |
+
+So 10 clock cycles are needed.
+%F **10**
+%T Compute the feedback bit from the old state before shifting.
+@Q 55 | Digital Circuits | Computer Organization | Easy | 17
+The following FIVE instructions were executed on an 8085 microprocessor.
+
+MVI A, 33H
+MVI B, 78H
+ADD B
+CMA
+ANI 32H
+
+The Accumulator value immediately after the execution of the fifth instruction is
+(A) 00H
+(B) 10H
+(C) 11H
+(D) 32H
+%C 8085 arithmetic and logic instructions :: ADD adds a register to A, CMA complements A, and ANI ANDs A with an immediate byte.
+%U Trace the accumulator through five instructions.
+%S - After MVI A: A = 33H.
+- After ADD B: 33H + 78H = ABH.
+- After CMA: complement of ABH = 54H.
+- ANI 32H: 0101 0100 AND 0011 0010 = 0001 0000 = **10H**.
+%F **Option B - 10H.**
+%oA At least bit 4 is set in both 54H and 32H, so the result cannot be zero.
+%oB Only bit 4 is common to 54H and the mask 32H, which gives 10H.
+%oC Bit 0 is zero in both operands, so the result cannot have that bit set.
+%oD The result equals the mask only if 54H had all the mask bits set, which it does not.
+%T Do logic operations in binary, not directly in hexadecimal.
+@Q 56 | Digital Circuits | Sequential Circuits | Medium | 17
+A finite state machine (FSM) is implemented using the D flip-flops A and B, and logic gates, as shown in the figure below. The four possible states of the FSM are $Q_AQ_B=00,01,10,$ and $11$.
+
+Assume that $X_{IN}$ is held at a constant logic level throughout the operation of the FSM. When the FSM is initialized to the state $Q_AQ_B=00$ and clocked, after a few clock cycles, it starts cycling through
+(A) all of the four possible states if $X_{IN}=1$
+(B) three of the four possible states if $X_{IN}=0$
+(C) only two of the four possible states if $X_{IN}=1$
+(D) only two of the four possible states if $X_{IN}=0$
+#FIG 17 0.22 0.545 0.78 0.707 | Flip-flop A is fed by QA XOR QB and flip-flop B by NAND(QA, XIN).
+%C state transition analysis :: Write the next-state equations and follow them from the initial state.
+%U Find the repeating cycle for each constant value of the input.
+%S $D_A=Q_A\oplus Q_B$ and $D_B=\overline{Q_AX_{IN}}$.
+
+**$X_{IN}=0$** ($D_B=1$): $00\to01\to11\to01\to11\ldots$, a cycle of two states.
+
+**$X_{IN}=1$** ($D_B=\bar Q_A$): $00\to01\to11\to00\ldots$, a cycle of three states.
+%F **Option D - only two states when XIN = 0.**
+%oA With the input at 1 the state 10 is never reached, so only three states are visited.
+%oB With the input at 0 the machine settles into 01 and 11, which is only two states.
+%oC With the input at 1 the cycle is 00, 01, 11, which contains three states.
+%oD After leaving 00 the machine alternates between 01 and 11 indefinitely.
+%T Exclude the transient start state if it is never revisited.
+@Q 57 | Control Systems | Routh-Hurwitz Stability and Root Locus | Medium | 18
+A linear time invariant (LTI) system with the transfer function
+$$G(s)=\frac{K(s^2+2s+2)}{(s^2-3s+2)}$$
+is connected in unity feedback configuration as shown in the figure. For the closed loop system shown, the root locus for $0<K<\infty$ intersects the imaginary axis for $K=1.5$. The closed loop system is stable for
+(A) $K>1.5$
+(B) $1<K<1.5$
+(C) $0<K<1$
+(D) no positive value of $K$
+#FIG 18 0.23 0.20 0.69 0.297 | Unity negative feedback loop around G(s).
+%C stability of a second-order polynomial :: All coefficients must have the same sign.
+%U Find the range of K for which the closed-loop poles lie in the left half plane.
+%S Characteristic equation: $1+G(s)=0$:
+$$(1+K)s^2+(2K-3)s+(2+2K)=0.$$
+For $K>0$ the first and last coefficients are positive, so stability needs $2K-3>0$, that is $K>1.5$. The locus starts at the right half plane poles $s=1,2$ and crosses into the left half plane at $K=1.5$.
+%F **Option A - K > 1.5.**
+%oA The middle coefficient becomes positive only above 1.5, giving left half plane roots.
+%oB For gains below 1.5 the middle coefficient is negative, so the loop is unstable.
+%oC Small gains leave the poles near the unstable open-loop poles at 1 and 2.
+%oD Gains above 1.5 give all positive coefficients, so stable values do exist.
+%T For a quadratic, Routh-Hurwitz reduces to all coefficients having one sign.
+@Q 58 | Control Systems | Routh-Hurwitz Stability and Root Locus | Medium | 18
+Which one of the following options correctly describes the locations of the roots of the equation $s^4+s^2+1=0$ on the complex plane?
+(A) Four left half plane (LHP) roots
+(B) One right half plane (RHP) root, one LHP root and two roots on the imaginary axis
+(C) Two RHP roots and two LHP roots
+(D) All four roots are on the imaginary axis
+%C roots of an even polynomial :: Substitute $x=s^2$; roots are symmetric about the origin.
+%U Locate the four roots of the biquadratic.
+%S With $x=s^2$: $x^2+x+1=0$, so $x=e^{\pm j120^\circ}$. Then
+$$s=\pm e^{\pm j60^\circ}=\pm\tfrac12\pm j\tfrac{\sqrt3}{2}.$$
+Two roots have real part $+\tfrac12$ and two have $-\tfrac12$.
+%F **Option C - two RHP and two LHP roots.**
+%oA An even polynomial has roots symmetric about the origin, so all cannot lie on the left.
+%oB Imaginary-axis roots need s squared real and negative, but here it is complex.
+%oC The square roots of the two complex values give a symmetric pair on each side.
+%oD Purely imaginary roots would require the values of s squared to be negative reals.
+%T Missing odd powers means symmetric roots, so check for right half plane roots.
+@Q 59 | Control Systems | Frequency Response, Bode and Nyquist Plots | Easy | 18
+The Nyquist plot of the transfer function
+$$G(s)=\frac{K}{(s^2+2s+2)(s+2)}$$
+does not encircle the point $(-1+j0)$ for $K=10$ but does encircle the point $(-1+j0)$ for $K=100$. Then the closed loop system (having unity gain feedback) is
+(A) stable for $K=10$ and stable for $K=100$
+(B) stable for $K=10$ and unstable for $K=100$
+(C) unstable for $K=10$ and stable for $K=100$
+(D) unstable for $K=10$ and unstable for $K=100$
+%C Nyquist stability criterion :: $Z=N+P$, where P is the number of open-loop RHP poles and N the clockwise encirclements.
+%U Use the encirclement information to decide closed-loop stability.
+%S The open-loop poles are $-1\pm j$ and $-2$, so $P=0$. Stability then requires no encirclement of $-1$.
+- $K=10$: $N=0$, so $Z=0$: stable.
+- $K=100$: it encircles, so $Z>0$: unstable.
+
+Routh check: $s^3+4s^2+6s+4+K$ is stable for $K<20$.
+%F **Option B - stable for K = 10 and unstable for K = 100.**
+%oA The encirclement at K = 100 gives closed loop poles in the right half plane.
+%oB With no open loop right half plane poles, only the non-encircling gain is stable.
+%oC This reverses the meaning of encirclement for an open loop stable system.
+%oD At K = 10 there is no encirclement, so that case is stable.
+%T For open-loop stable systems, encircling -1 means closed-loop instability.
+@Q 60 | Communications | Digital Communications | Medium | 19
+In binary frequency shift keying (FSK), the given signal waveforms are
+$$u_0(t)=5\cos(20000\pi t);\ 0\le t\le T,\quad u_1(t)=5\cos(22000\pi t);\ 0\le t\le T,$$
+where $T$ is the bit-duration interval and $t$ is in seconds. Both $u_0(t)$ and $u_1(t)$ are zero outside the interval $0\le t\le T$. With a matched filter (correlator) based receiver, the smallest positive value of $T$ (in milliseconds) required to have $u_0(t)$ and $u_1(t)$ uncorrelated is
+(A) 0.25 ms
+(B) 0.5 ms
+(C) 0.75 ms
+(D) 1.0 ms
+%C orthogonality of FSK tones :: Coherent orthogonality with equal phases needs a minimum spacing $\Delta f=1/(2T)$.
+%U Find the shortest bit duration for which the two tones are orthogonal.
+%S $f_0=10$ kHz and $f_1=11$ kHz.
+$$\int_0^T u_0u_1\,dt=\frac{25}{2}\left[\frac{\sin 2\pi(1000)T}{2\pi(1000)}+\frac{\sin 2\pi(21000)T}{2\pi(21000)}\right]$$
+At $T=0.5$ ms both sines are zero ($\sin\pi=0$, $\sin 21\pi=0$). This is the smallest such value: $T=1/(2\Delta f)$.
+%F **Option B - 0.5 ms.**
+%oA At 0.25 ms the difference-frequency term has a sine of one and does not vanish.
+%oB This is half the reciprocal of the 1 kHz tone spacing, the first zero of correlation.
+%oC At 0.75 ms the difference-frequency term equals minus one, so tones are correlated.
+%oD One millisecond also gives orthogonality but is not the smallest such duration.
+%T Coherent FSK needs spacing 1/(2T); non-coherent FSK needs 1/T.
+@Q 61 | Communications | Random Processes | Medium | 19
+Let $X(t)$ be a wide sense stationary random process with the power spectral density $S_X(f)$ as shown in Figure (a), where $f$ is in Hertz (Hz). The random process $X(t)$ is input to an ideal lowpass filter with the frequency response
+$$H(f)=\begin{cases}1, & |f|\le\frac12\ \text{Hz}\\ 0, & |f|>\frac12\ \text{Hz}\end{cases}$$
+as shown in Figure (b). The output of the lowpass filter is $Y(t)$.
+
+Let $E$ be the expectation operator and consider the following statements:
+
+I. $E(X(t))=E(Y(t))$
+II. $E(X^2(t))=E(Y^2(t))$
+III. $E(Y^2(t))=2$
+
+Select the correct option:
+(A) only I is true
+(B) only II and III are true
+(C) only I and II are true
+(D) only I and III are true
+#FIG 19 0.12 0.57 0.88 0.695 | (a) PSD exp(-|f|); (b) ideal lowpass filter with 1/2 Hz cutoff.
+%C filtering a WSS process :: The output mean is $H(0)\,\mu_X$ and the power is $\int|H(f)|^2S_X(f)\,df$.
+%U Compare the means and powers at the input and output.
+%S **I:** $E[Y]=H(0)E[X]=E[X]$. True.
+
+**II, III:**
+$$E[X^2]=\int_{-\infty}^{\infty}e^{-|f|}df=2,\qquad E[Y^2]=\int_{-1/2}^{1/2}e^{-|f|}df=2(1-e^{-1/2})=0.787.$$
+The powers differ (II false) and the output power is not 2 (III false).
+%F **Option A - only I is true.**
+%oA The filter has unit gain at DC, so the mean passes while some power is removed.
+%oB Both II and III fail because the filter removes all power above half a hertz.
+%oC Statement II is false, since part of the spectrum lies outside the passband.
+%oD Statement III gives the input power of 2, whereas the output power is about 0.787.
+%T Mean depends on H(0); power depends on the whole passband.
+@Q 62 | Networks, Signals and Systems | LTI Systems | Easy | 20
+A continuous time signal $x(t)=4\cos(200\pi t)+8\cos(400\pi t)$, where $t$ is in seconds, is the input to a linear time invariant (LTI) filter with the impulse response
+$$h(t)=\begin{cases}\dfrac{2\sin(300\pi t)}{\pi t}, & t\ne0\\ 600, & t=0.\end{cases}$$
+Let $y(t)$ be the output of this filter. The maximum value of $|y(t)|$ is ________.
+%C ideal lowpass filter :: $\dfrac{\sin(2\pi Wt)}{\pi t}$ has unit gain for $|f|<W$.
+%U Identify the filter and find which input tones pass.
+%S $h(t)=2\dfrac{\sin(2\pi\cdot150t)}{\pi t}$ is an ideal lowpass filter with cutoff 150 Hz and gain 2.
+
+The 100 Hz tone passes and the 200 Hz tone is blocked:
+$$y(t)=8\cos(200\pi t),$$
+so $\max|y|=8$.
+%F **8**
+%T Include the filter gain, here 2, in the output amplitude.
+@Q 63 | Electromagnetics | Plane Waves and Properties | Medium | 20
+An optical fiber is kept along the $\hat z$ direction. The refractive indices for the electric fields along $\hat x$ and $\hat y$ directions in the fiber are $n_x=1.5000$ and $n_y=1.5001$, respectively ($n_x\ne n_y$ due to the imperfection in the fiber cross-section). The free space wavelength of a light wave propagating in the fiber is 1.5 $\mu$m. If the lightwave is circularly polarized at the input of the fiber, the minimum propagation distance after which it becomes linearly polarized, in centimetres, is ______________.
+%C birefringence :: The two components accumulate a phase difference $\Delta\phi=\dfrac{2\pi}{\lambda_0}\,\Delta n\,d$.
+%U Find the length that changes the phase difference by a quarter cycle.
+%S Circular polarization has a $\pi/2$ phase difference. Linear polarization needs $0$ or $\pi$, so the extra phase needed is $\pi/2$:
+$$\frac{2\pi}{\lambda_0}\Delta n\,d=\frac{\pi}{2}\Rightarrow d=\frac{\lambda_0}{4\Delta n}=\frac{1.5\times10^{-6}}{4\times10^{-4}}=3.75\times10^{-3}\ \text{m}=0.375\ \text{cm}.$$
+%F **0.375 cm** (accept 0.36 to 0.38)
+%T A quarter-wave length converts circular to linear polarization.
+@Q 64 | Electromagnetics | Plane Waves and Properties | Medium | 20
+The expression for an electric field in free space is $\mathbf E=E_0(\hat x+\hat y+j2\hat z)\,e^{-j(\omega t-kx+ky)}$, where $x,y,z$ represent the spatial coordinates, $t$ represents time, and $\omega,k$ are constants. This electric field
+(A) does not represent a plane wave.
+(B) represents a circularly polarized plane wave propagating normal to the $z$-axis.
+(C) represents an elliptically polarized plane wave propagating along the $x$-$y$ plane.
+(D) represents a linearly polarized plane wave.
+%C polarization of a plane wave :: Compare the magnitudes and phases of two orthogonal transverse components.
+%U Find the propagation direction and the polarization of the field.
+%S The spatial phase is $k(x-y)$, so the wave travels along $(\hat x-\hat y)/\sqrt2$, which lies in the x-y plane. Also $(\hat x-\hat y)\cdot\mathbf E=0$, so the wave is transverse.
+
+The two transverse components are $E_0(\hat x+\hat y)$, of magnitude $\sqrt2E_0$, and $E_0\,j2\hat z$, of magnitude $2E_0$. They are $90^\circ$ apart in time and unequal, so the polarization is **elliptical**.
+%F **Option C.**
+%oA The phase is linear in position and the field is transverse, so it is a plane wave.
+%oB Circular polarization needs equal amplitudes, but here they are root two and two.
+%oC Unequal quadrature components give an ellipse, and the wave vector has no z part.
+%oD Linear polarization needs the components to be in phase, but they are in quadrature.
+%T Equal amplitudes in quadrature give circular; unequal amplitudes in quadrature give elliptical.
+@Q 65 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 20
+A half wavelength dipole is kept in the $x$-$y$ plane and oriented along $45^\circ$ from the $x$-axis. Determine the direction of null in the radiation pattern for $0\le\phi\le\pi$. Here the angle $\theta$ $(0\le\theta\le\pi)$ is measured from the $z$-axis, and the angle $\phi$ $(0\le\phi\le2\pi)$ is measured from the $x$-axis in the $x$-$y$ plane.
+(A) $\theta=90^\circ$, $\phi=45^\circ$
+(B) $\theta=45^\circ$, $\phi=90^\circ$
+(C) $\theta=90^\circ$, $\phi=135^\circ$
+(D) $\theta=45^\circ$, $\phi=135^\circ$
+%C dipole radiation pattern :: A linear dipole has nulls along its own axis.
+%U Find the direction of the dipole axis in spherical coordinates.
+%S The dipole lies in the x-y plane, so its axis has $\theta=90^\circ$. It makes $45^\circ$ with the x-axis, so $\phi=45^\circ$ (the other end, $\phi=225^\circ$, is outside the range). Radiation is zero along this axis.
+%F **Option A - θ = 90°, φ = 45°.**
+%oA This is the direction of the dipole axis, where a dipole radiates nothing.
+%oB This direction is tilted out of the plane and is not along the dipole axis.
+%oC This direction is broadside to the dipole, where the radiation is maximum.
+%oD This direction is off the dipole axis, so the radiated field there is non-zero.
+%T Dipole: null along the wire, maximum perpendicular to it.

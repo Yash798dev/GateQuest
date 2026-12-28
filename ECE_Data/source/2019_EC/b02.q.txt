@@ -1,0 +1,158 @@
+#Q 36 | Engineering Mathematics | Calculus | Medium | 16
+Consider a differentiable function $f(x)$ on the set of real numbers such that $f(-1)=0$ and $|f'(x)|\le2$. Given these conditions, which one of the following inequalities is necessarily true for all $x\in[-2,2]$?
+(A) $f(x)\le\frac12|x+1|$
+(B) $f(x)\le2|x+1|$
+(C) $f(x)\le\frac12|x|$
+(D) $f(x)\le2|x|$
+#Q 37 | Engineering Mathematics | Vector Analysis | Easy | 16
+Consider the line integral
+$$\int_C(x\,dy-y\,dx)$$
+the integral being taken in a counterclockwise direction over the closed curve $C$ that forms the boundary of the region $R$ shown in the figure below. The region $R$ is the area enclosed by the union of a $2\times3$ rectangle and a semi-circle of radius 1. The line integral evaluates to
+(A) $6+\pi/2$
+(B) $8+\pi$
+(C) $12+\pi$
+(D) $16+2\pi$
+#FIG 16 0.33 0.415 0.72 0.617 | Rectangle from x = 1 to 4 and y = 1 to 3 with a semicircle of radius 1 on the right
+#Q 38 | Networks, Signals and Systems | Discrete-time Signals | Medium | 17
+Consider a six-point decimation-in-time Fast Fourier Transform (FFT) algorithm, for which the signal-flow graph corresponding to $X[1]$ is shown in the figure. Let $W_6=\exp\left(-\dfrac{j2\pi}{6}\right)$. In the figure, what should be the values of the coefficients $a_1,a_2,a_3$ in terms of $W_6$ so that $X[1]$ is obtained correctly?
+(A) $a_1=-1,\ a_2=W_6,\ a_3=W_6^2$
+(B) $a_1=1,\ a_2=W_6^2,\ a_3=W_6$
+(C) $a_1=1,\ a_2=W_6,\ a_3=W_6^2$
+(D) $a_1=-1,\ a_2=W_6^2,\ a_3=W_6$
+#FIG 17 0.31 0.172 0.73 0.368 | Six-point FFT signal-flow graph with three 2-point butterflies combining into X[1]
+#Q 39 | Networks, Signals and Systems | Discrete-time Signals | Medium | 17
+It is desired to find a three-tap causal filter which gives zero signal as an output to an input of the form
+$$x[n]=c_1\exp\left(-\frac{j\pi n}{2}\right)+c_2\exp\left(\frac{j\pi n}{2}\right),$$
+where $c_1$ and $c_2$ are arbitrary real numbers. The desired three-tap filter is given by $h[0]=1$, $h[1]=a$, $h[2]=b$ and $h[n]=0$ for $n<0$ or $n>2$. What are the values of the filter taps $a$ and $b$ if the output is $y[n]=0$ for all $n$, when $x[n]$ is as given above?
+(A) $a=1,\ b=1$
+(B) $a=0,\ b=-1$
+(C) $a=-1,\ b=1$
+(D) $a=0,\ b=1$
+#Q 40 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 18
+In the circuit shown, if $v(t)=2\sin(1000t)$ volts, $R=1$ k$\Omega$ and $C=1\ \mu$F, then the steady-state current $i(t)$, in milliamperes (mA), is
+(A) $\sin(1000t)+\cos(1000t)$
+(B) $2\sin(1000t)+2\cos(1000t)$
+(C) $3\sin(1000t)+\cos(1000t)$
+(D) $\sin(1000t)+3\cos(1000t)$
+#FIG 18 0.34 0.128 0.71 0.318 | Delta of resistors R with a star of capacitors C inside, driven by v(t)
+#Q 41 | Control Systems | Transient and Steady-state Analysis | Medium | 18
+Consider a causal second-order system with the transfer function
+$$G(s)=\frac{1}{1+2s+s^2}$$
+with a unit-step $R(s)=\dfrac1s$ as an input. Let $C(s)$ be the corresponding output. The time taken by the system output $c(t)$ to reach 94% of its steady-state value $\lim\limits_{t\to\infty}c(t)$, rounded off to two decimal places, is
+(A) 5.25
+(B) 4.50
+(C) 3.89
+(D) 2.81
+#Q 42 | Control Systems | Transfer Function, Block Diagram and Signal Flow Graph | Medium | 18
+The block diagram of a system is illustrated in the figure shown, where $X(s)$ is the input and $Y(s)$ is the output. The transfer function $H(s)=\dfrac{Y(s)}{X(s)}$ is
+(A) $H(s)=\dfrac{s^2+1}{s^3+s^2+s+1}$
+(B) $H(s)=\dfrac{s^2+1}{s^3+2s^2+s+1}$
+(C) $H(s)=\dfrac{s+1}{s^2+s+1}$
+(D) $H(s)=\dfrac{s^2+1}{2s^2+1}$
+#FIG 18 0.35 0.655 0.70 0.782 | Block diagram with parallel s and 1/s paths, an integrator and two negative feedback loops
+#Q 43 | Control Systems | State Variable Analysis | Medium | 19
+Let the state-space representation of an LTI system be $\dot{\mathbf{x}}(t)=A\mathbf{x}(t)+Bu(t)$, $y(t)=C\mathbf{x}(t)+du(t)$ where $A,B,C$ are matrices, $d$ is a scalar, $u(t)$ is the input to the system, and $y(t)$ is its output. Let $B=[0\ 0\ 1]^T$ and $d=0$. Which one of the following options for $A$ and $C$ will ensure that the transfer function of this LTI system is
+$$H(s)=\frac{1}{s^3+3s^2+2s+1}\,?$$
+(A) $A=\begin{bmatrix}0&1&0\\0&0&1\\-1&-2&-3\end{bmatrix}$ and $C=[1\ 0\ 0]$
+(B) $A=\begin{bmatrix}0&1&0\\0&0&1\\-3&-2&-1\end{bmatrix}$ and $C=[1\ 0\ 0]$
+(C) $A=\begin{bmatrix}0&1&0\\0&0&1\\-1&-2&-3\end{bmatrix}$ and $C=[0\ 0\ 1]$
+(D) $A=\begin{bmatrix}0&1&0\\0&0&1\\-3&-2&-1\end{bmatrix}$ and $C=[0\ 0\ 1]$
+#Q 44 | Communications | Digital Communications | Medium | 19
+A single bit, equally likely to be 0 and 1, is to be sent across an additive white Gaussian noise (AWGN) channel with power spectral density $N_0/2$. Binary signaling, with $0\mapsto p(t)$ and $1\mapsto q(t)$, is used for the transmission, along with an optimal receiver that minimizes the bit-error probability.
+Let $\varphi_1(t),\varphi_2(t)$ form an orthonormal signal set.
+If we choose $p(t)=\varphi_1(t)$ and $q(t)=-\varphi_1(t)$, we would obtain a certain bit-error probability $P_b$.
+If we keep $p(t)=\varphi_1(t)$, but take $q(t)=\sqrt{E}\,\varphi_2(t)$, for what value of $E$ would we obtain the same bit-error probability $P_b$?
+(A) 0
+(B) 1
+(C) 2
+(D) 3
+#Q 45 | Electronic Devices | Optoelectronic Devices | Easy | 19
+The quantum efficiency $(\eta)$ and responsivity $(R)$ at a wavelength $\lambda$ (in $\mu$m) in a p-i-n photodetector are related by
+(A) $R=\dfrac{\eta\times\lambda}{1.24}$
+(B) $R=\dfrac{\lambda}{\eta\times1.24}$
+(C) $R=\dfrac{1.24\times\lambda}{\eta}$
+(D) $R=\dfrac{1.24}{\eta\times\lambda}$
+#Q 46 | Electromagnetics | Maxwell's Equations | Easy | 20
+Two identical copper wires W1 and W2, placed in parallel as shown in the figure, carry currents $I$ and $2I$, respectively, in opposite directions. If the two wires are separated by a distance of $4r$, then the magnitude of the magnetic field $\vec B$ between the wires at a distance $r$ from W1 is
+(A) $\dfrac{\mu_0I}{6\pi r}$
+(B) $\dfrac{6\mu_0I}{5\pi r}$
+(C) $\dfrac{5\mu_0I}{6\pi r}$
+(D) $\dfrac{\mu_0^2I^2}{2\pi r^2}$
+#FIG 20 0.19 0.155 0.57 0.303 | Two parallel wires W1 and W2 with the observation line a distance r from W1
+#Q 47 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 20
+The dispersion equation of a waveguide, which relates the wavenumber $k$ to the frequency $\omega$, is
+$$k(\omega)=(1/c)\sqrt{\omega^2-\omega_0^2}$$
+where the speed of light $c=3\times10^8$ m/s, and $\omega_0$ is a constant. If the group velocity is $2\times10^8$ m/s, then the phase velocity is
+(A) $1.5\times10^8$ m/s
+(B) $2\times10^8$ m/s
+(C) $3\times10^8$ m/s
+(D) $4.5\times10^8$ m/s
+#Q 48 | Analog Circuits | Diode Circuits | Medium | 20
+In the circuit shown, the breakdown voltage and the maximum current of the Zener diode are 20 V and 60 mA, respectively. The values of $R_1$ and $R_L$ are $200\ \Omega$ and 1 k$\Omega$, respectively. What is the range of $V_i$ that will maintain the Zener diode in the 'on' state?
+(A) 22 V to 34 V
+(B) 24 V to 36 V
+(C) 18 V to 24 V
+(D) 20 V to 28 V
+#FIG 20 0.36 0.710 0.69 0.808 | Zener regulator with series resistor R1 and load RL
+#Q 49 | Digital Circuits | Sequential Circuits | Medium | 21
+The state transition diagram for the circuit shown is
+(A) State diagram (A)
+(B) State diagram (B)
+(C) State diagram (C)
+(D) State diagram (D)
+#FIG 21 0.18 0.126 0.72 0.810 | D flip-flop with a NAND gate and a 2-to-1 multiplexer controlled by A, and four candidate state diagrams
+#Q 50 | Electronic Devices | MOS Capacitor and MOSFET | Medium | 22
+In the circuits shown, the threshold voltage of each nMOS transistor is 0.6 V. Ignoring the effect of channel length modulation and body bias, the values of Vout1 and Vout2, respectively, in volts, are
+(A) 1.8 and 1.2
+(B) 2.4 and 2.4
+(C) 1.8 and 2.4
+(D) 2.4 and 1.2
+#FIG 22 0.34 0.142 0.72 0.400 | Two nMOS pass-transistor circuits charging capacitors from 3 V
+#Q 51 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Hard | 22
+The RC circuit shown below has a variable resistance $R(t)$ given by the following expression:
+$$R(t)=R_0\left(1-\frac tT\right)\quad\text{for }0\le t<T$$
+where $R_0=1\ \Omega$, and $C=1$ F. We are also given that $T=3R_0C$ and the source voltage is $V_s=1$ V. If the current at time $t=0$ is 1 A, then the current $I(t)$, in amperes, at time $t=T/2$ is _____ (rounded off to 2 decimal places).
+#FIG 22 0.38 0.666 0.67 0.802 | Source Vs, time-varying resistor R(t), capacitor C and a switch closing at t = 0
+#Q 52 | Control Systems | Routh-Hurwitz Stability and Root Locus | Easy | 23
+Consider a unity feedback system, as in the figure shown, with an integral compensator $\dfrac Ks$ and open-loop transfer function
+$$G(s)=\frac{1}{s^2+3s+2}$$
+where $K>0$. The positive value of $K$ for which there are exactly two poles of the unity feedback system on the $j\omega$ axis is equal to _____ (rounded off to two decimal places).
+#FIG 23 0.36 0.228 0.69 0.320 | Unity feedback loop with compensator K/s followed by G(s)
+#Q 53 | Engineering Mathematics | Differential Equations | Medium | 23
+Consider the homogeneous ordinary differential equation
+$$x^2\frac{d^2y}{dx^2}-3x\frac{dy}{dx}+3y=0,\quad x>0$$
+with $y(x)$ as a general solution. Given that $y(1)=1$ and $y(2)=14$, the value of $y(1.5)$, rounded off to two decimal places, is _____.
+#Q 54 | Networks, Signals and Systems | Discrete-time Signals | Medium | 23
+Let $h[n]$ be a length-7 discrete-time finite impulse response filter, given by $h[0]=4$, $h[1]=3$, $h[2]=2$, $h[3]=1$, $h[-1]=-3$, $h[-2]=-2$, $h[-3]=-1$, and $h[n]$ is zero for $|n|\ge4$. A length-3 finite impulse response approximation $g[n]$ of $h[n]$ has to be obtained such that
+$$E(h,g)=\int_{-\pi}^{\pi}\left|H(e^{j\omega})-G(e^{j\omega})\right|^2d\omega$$
+is minimized, where $H(e^{j\omega})$ and $G(e^{j\omega})$ are the discrete-time Fourier transforms of $h[n]$ and $g[n]$, respectively. For the filter that minimizes $E(h,g)$, the value of $10g[-1]+g[1]$, rounded off to 2 decimal places, is _____.
+#Q 55 | Communications | Random Processes | Medium | 24
+Let a random process $Y(t)$ be described as $Y(t)=h(t)*X(t)+Z(t)$, where $X(t)$ is a white noise process with power spectral density $S_X(f)=5$ W/Hz. The filter $h(t)$ has a magnitude response given by $|H(f)|=0.5$ for $-5\le f\le5$, and zero elsewhere. $Z(t)$ is a stationary random process, uncorrelated with $X(t)$, with power spectral density as shown in the figure. The power in $Y(t)$, in watts, is equal to _____ W (rounded off to two decimal places).
+#FIG 24 0.26 0.208 0.67 0.345 | Triangular power spectral density of Z from -5 Hz to 5 Hz with peak 1 W/Hz
+#Q 56 | Communications | Digital Communications | Medium | 24
+A voice signal $m(t)$ is in the frequency range 5 kHz to 15 kHz. The signal is amplitude-modulated to generate an AM signal $f(t)=A(1+m(t))\cos2\pi f_ct$, where $f_c=600$ kHz. The AM signal $f(t)$ is to be digitized and archived. This is done by first sampling $f(t)$ at 1.2 times the Nyquist frequency, and then quantizing each sample using a 256-level quantizer. Finally, each quantized sample is binary coded using $K$ bits, where $K$ is the minimum number of bits required for the encoding. The rate, in Megabits per second (rounded off to 2 decimal places), of the resulting stream of coded bits is _____ Mbps.
+#Q 57 | Communications | Digital Communications | Medium | 24
+A random variable $X$ takes values $-1$ and $+1$ with probabilities 0.2 and 0.8, respectively. It is transmitted across a channel which adds noise $N$, so that the random variable at the channel output is $Y=X+N$. The noise $N$ is independent of $X$, and is uniformly distributed over the interval $[-2,2]$. The receiver makes a decision
+$$\hat X=\begin{cases}-1,&\text{if }Y\le\theta\\+1,&\text{if }Y>\theta\end{cases}$$
+where the threshold $\theta\in[-1,1]$ is chosen so as to minimize the probability of error $\Pr[\hat X\ne X]$. The minimum probability of error, rounded off to 1 decimal place, is _____.
+#Q 58 | Electronic Devices | Optoelectronic Devices | Medium | 25
+A Germanium sample of dimensions 1 cm $\times$ 1 cm is illuminated with a 20 mW, 600 nm laser light source as shown in the figure. The illuminated sample surface has a 100 nm of loss-less Silicon dioxide layer that reflects one-fourth of the incident light. From the remaining light, one-third of the power is reflected from the Silicon dioxide-Germanium interface, one-third is absorbed in the Germanium layer, and one-third is transmitted through the other side of the sample. If the absorption coefficient of Germanium at 600 nm is $3\times10^4$ cm$^{-1}$ and the bandgap is 0.66 eV, the thickness of the Germanium layer, rounded off to 3 decimal places, is _____ $\mu$m.
+#FIG 25 0.18 0.225 0.68 0.405 | Germanium slab with a silicon dioxide layer illuminated by 20 mW at 600 nm
+#Q 59 | Electronic Devices | P-N Junction and Zener Diode | Medium | 25
+In an ideal $pn$ junction with an ideality factor of 1 at $T=300$ K, the magnitude of the reverse-bias voltage required to reach 75% of its reverse saturation current, rounded off to 2 decimal places, is _____ mV. $[k=1.38\times10^{-23}$ JK$^{-1}$, $h=6.625\times10^{-34}$ J-s, $q=1.602\times10^{-19}$ C$]$
+#Q 60 | Electronic Devices | MOS Capacitor and MOSFET | Easy | 25
+Consider a long-channel MOSFET with a channel length $1\ \mu$m and width $10\ \mu$m. The device parameters are acceptor concentration $N_A=5\times10^{16}$ cm$^{-3}$, electron mobility $\mu_n=800$ cm$^2$/V-s, oxide capacitance/area $C_{ox}=3.45\times10^{-7}$ F/cm$^2$, threshold voltage $V_T=0.7$ V. The drain saturation current $(I_{Dsat})$ for a gate voltage of 5 V is _____ mA (rounded off to two decimal places). $[\varepsilon_0=8.854\times10^{-14}$ F/cm, $\varepsilon_{Si}=11.9]$
+#Q 61 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 25
+A rectangular waveguide of width $w$ and height $h$ has cut-off frequencies for TE$_{10}$ and TE$_{11}$ modes in the ratio 1:2. The aspect ratio $w/h$, rounded off to two decimal places, is _____.
+#Q 62 | Analog Circuits | Diode Circuits | Medium | 26
+In the circuit shown, $V_s$ is a 10 V square wave of period $T=4$ ms with $R=500\ \Omega$ and $C=10\ \mu$F. The capacitor is initially uncharged at $t=0$, and the diode is assumed to be ideal. The voltage across the capacitor $(V_C)$ at 3 ms is equal to _____ volts (rounded off to one decimal place).
+#FIG 26 0.175 0.163 0.83 0.328 | Square-wave source charging a capacitor through a resistor and an ideal diode
+#Q 63 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 26
+A CMOS inverter, designed to have a mid-point voltage $V_I$ equal to half of $V_{dd}$, as shown in the figure, has the following parameters: $V_{dd}=3$ V; $\mu_nC_{ox}=100\ \mu$A/V$^2$, $V_{tn}=0.7$ V for nMOS; $\mu_pC_{ox}=40\ \mu$A/V$^2$, $|V_{tp}|=0.9$ V for pMOS. The ratio of $\left(\dfrac WL\right)_n$ to $\left(\dfrac WL\right)_p$ is equal to _____ (rounded off to 3 decimal places).
+#FIG 26 0.29 0.578 0.64 0.790 | Voltage transfer curve of the inverter with mid-point at Vdd/2
+#Q 64 | Analog Circuits | BJT and MOSFET Amplifiers | Hard | 27
+In the circuit shown, the threshold voltages of the pMOS $(|V_{tp}|)$ and nMOS $(V_{tn})$ transistors are both equal to 1 V. All the transistors have the same output resistance $r_{ds}$ of 6 M$\Omega$. The other parameters are: $\mu_nC_{ox}=60\ \mu$A/V$^2$, $(W/L)_{nMOS}=5$; $\mu_pC_{ox}=30\ \mu$A/V$^2$, $(W/L)_{pMOS}=10$. $\mu_n$ and $\mu_p$ are the carrier mobilities, and $C_{ox}$ is the oxide capacitance per unit area. Ignoring the effect of channel length modulation and body bias, the gain of the circuit is _____ (rounded off to 1 decimal place). $V_{dd}=4$ V.
+#FIG 27 0.39 0.240 0.66 0.432 | pMOS current mirror biased by two series diode-connected pMOS, loading an nMOS common-source stage
+#Q 65 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 28
+In the circuit shown, $V_1=0$ and $V_2=V_{dd}$. The other relevant parameters are mentioned in the figure. Ignoring the effect of channel length modulation and the body effect, the value of $I_{out}$ is _____ mA (rounded off to 1 decimal place).
+#FIG 28 0.28 0.162 0.77 0.500 | Differential pair with diode-connected pMOS loads, mirrored tail source and mirrored output transistor

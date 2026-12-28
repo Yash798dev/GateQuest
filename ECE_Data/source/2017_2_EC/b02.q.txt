@@ -1,0 +1,160 @@
+#Q 36 | Engineering Mathematics | Calculus | Hard | 13
+The values of the integrals
+$$\int_0^1\left(\int_0^1\frac{x-y}{(x+y)^3}dy\right)dx\quad\text{and}\quad\int_0^1\left(\int_0^1\frac{x-y}{(x+y)^3}dx\right)dy$$
+are
+(A) same and equal to 0.5
+(B) same and equal to $-0.5$
+(C) 0.5 and $-0.5$, respectively
+(D) $-0.5$ and 0.5, respectively
+#Q 37 | Engineering Mathematics | Complex Analysis | Medium | 14
+An integral $I$ over a counterclockwise circle $C$ is given by
+$$I=\oint_C\frac{z^2-1}{z^2+1}e^z\,dz.$$
+If $C$ is defined as $|z|=3$, then the value of $I$ is
+(A) $-\pi i\sin(1)$
+(B) $-2\pi i\sin(1)$
+(C) $-3\pi i\sin(1)$
+(D) $-4\pi i\sin(1)$
+#Q 38 | Engineering Mathematics | Vector Analysis | Easy | 14
+If the vector function $\vec F=\hat a_x(3y-k_1z)+\hat a_y(k_2x-2z)-\hat a_z(k_3y+z)$ is irrotational, then the values of the constants $k_1,k_2$ and $k_3$, respectively, are
+(A) 0.3, $-2.5$, 0.5
+(B) 0.0, 3.0, 2.0
+(C) 0.3, 0.33, 0.5
+(D) 4.0, 3.0, 2.0
+#Q 39 | Engineering Mathematics | Probability and Statistics | Easy | 14
+Passengers try repeatedly to get a seat reservation in any train running between two stations until they are successful. If there is 40% chance of getting reservation in any attempt by a passenger, then the average number of attempts that passengers need to make to get a seat reserved is _____.
+#Q 40 | Engineering Mathematics | Calculus | Easy | 14
+The minimum value of the function $f(x)=\tfrac13x(x^2-3)$ in the interval $-100\le x\le100$ occurs at $x=$ _____.
+#Q 41 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 15
+The switch in the circuit, shown in the figure, was open for a long time and is closed at $t=0$.
+
+The current $i(t)$ (in ampere) at $t=0.5$ seconds is _____.
+#FIG 15 0.25 0.147 0.80 0.376 | 10 A source with 5 ohm, a switch and a 5 ohm plus 2.5 H branch in parallel
+#Q 42 | Networks, Signals and Systems | Circuit Analysis | Hard | 15
+Consider the circuit shown in the figure.
+
+The Thevenin equivalent resistance (in $\Omega$) across P-Q is _____.
+#FIG 15 0.31 0.620 0.83 0.864 | Network with a 10 V source, four 1 ohm resistors and a dependent source 3 i0
+#Q 43 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 16
+Consider an LTI system with magnitude response
+$$|H(f)|=\begin{cases}1-\dfrac{|f|}{20},&|f|\le20\\0,&|f|>20\end{cases}$$
+and phase response $\arg\{H(f)\}=-2f$. If the input to the system is
+$$x(t)=8\cos\left(20\pi t+\tfrac\pi4\right)+16\sin\left(40\pi t+\tfrac\pi8\right)+24\cos\left(80\pi t+\tfrac\pi{16}\right),$$
+then the average power of the output signal $y(t)$ is _____.
+#Q 44 | Networks, Signals and Systems | Continuous-time Signals | Medium | 16
+The transfer function of a causal LTI system is $H(s)=1/s$. If the input to the system is $x(t)=[\sin(t)/\pi t]\,u(t)$, where $u(t)$ is a unit step function, the system output $y(t)$ as $t\to\infty$ is _____.
+#Q 45 | Networks, Signals and Systems | LTI Systems | Medium | 17
+Consider the parallel combination of two LTI systems shown in the figure.
+
+The impulse responses of the systems are
+$$h_1(t)=2\delta(t+2)-3\delta(t+1),\qquad h_2(t)=\delta(t-2).$$
+If the input $x(t)$ is a unit step signal, then the energy of $y(t)$ is _____.
+#FIG 17 0.27 0.163 0.86 0.310 | Parallel connection of h1 and h2 with a summer
+#Q 46 | Electronic Devices | MOS Capacitor and MOSFET | Medium | 17
+A MOS capacitor is fabricated on p-type Si (Silicon) where the metal work function is 4.1 eV and electron affinity of Si is 4.0 eV. $E_C-E_F=0.9$ eV, where $E_C$ and $E_F$ are the conduction band minimum and the Fermi energy levels of Si, respectively. Oxide $\epsilon_r=3.9$, $\epsilon_o=8.85\times10^{-14}$ F/cm, oxide thickness $t_{ox}=0.1\ \mu$m and electronic charge $q=1.6\times10^{-19}$ C. If the measured flat band voltage of this capacitor is $-1$ V, then the magnitude of the fixed charge at the oxide-semiconductor interface, in nC/cm$^2$, is _____.
+#Q 47 | Electronic Devices | Optoelectronic Devices | Easy | 17
+For a particular intensity of incident light on a silicon pn junction solar cell, the photocurrent density $(J_L)$ is 2.5 mA/cm$^2$ and the open-circuit voltage $(V_{oc})$ is 0.451 V. Consider thermal voltage $(V_T)$ to be 25 mV. If the intensity of the incident light is increased by 20 times, assuming that the temperature remains unchanged, $V_{oc}$ (in volts) will be _____.
+#Q 48 | Electronic Devices | MOS Capacitor and MOSFET | Easy | 18
+Two n-channel MOSFETs, T1 and T2, are identical in all respects except that the width of T2 is double that of T1. Both the transistors are biased in the saturation region of operation, but the gate overdrive voltage $(V_{GS}-V_{TH})$ of T2 is double that of T1. If the drain current and transconductance of T1 are $I_{D1}$ and $g_{m1}$ respectively, the corresponding values of these two parameters for T2 are
+(A) $8I_{D1}$ and $2g_{m1}$
+(B) $8I_{D1}$ and $4g_{m1}$
+(C) $4I_{D1}$ and $4g_{m1}$
+(D) $4I_{D1}$ and $2g_{m1}$
+#Q 49 | Electronic Devices | P-N Junction and Zener Diode | Easy | 18
+An abrupt pn junction (located at $x=0$) is uniformly doped on both p and n sides. The width of the depletion region is W and the electric field variation in the x-direction is $E(x)$. Which of the following figures represents the electric field profile near the pn junction?
+(A) Field profile (A)
+(B) Field profile (B)
+(C) Field profile (C)
+(D) Field profile (D)
+#FIG 18 0.02 0.488 0.88 0.955 | Four candidate electric field profiles with the n side on the left and p side on the right
+#Q 50 | Electronic Devices | MOS Capacitor and MOSFET | Medium | 19
+Assuming that transistors $M_1$ and $M_2$ are identical and have a threshold voltage of 1 V, the state of transistors $M_1$ and $M_2$ are respectively
+(A) Saturation, Saturation
+(B) Linear, Linear
+(C) Linear, Saturation
+(D) Saturation, Linear
+#FIG 19 0.39 0.128 0.63 0.376 | Two series nMOS with gates at 2 V and 2.5 V and supply 3 V
+#Q 51 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 19
+In the circuit shown, transistors $Q_1$ and $Q_2$ are biased at a collector current of 2.6 mA. Assuming that transistor current gains are sufficiently large to assume collector current equal to emitter current and thermal voltage of 26 mV, the magnitude of voltage gain $V_o/V_s$ in the mid-band frequency range is _____ (up to second decimal place).
+#FIG 19 0.34 0.678 0.68 0.982 | npn Q1 with 1 kohm collector load and pnp Q2 with bypassed base at its emitter
+#Q 52 | Analog Circuits | Op-amp Circuits | Hard | 20
+In the voltage reference circuit shown in the figure, the op-amp is ideal and the transistors $Q_1,Q_2,\ldots,Q_{32}$ are identical in all respects and have infinitely large values of common-emitter current gain $(\beta)$. The collector current $(I_C)$ of the transistors is related to their base-emitter voltage $(V_{BE})$ by the relation $I_C=I_S\exp(V_{BE}/V_T)$, where $I_S$ is the saturation current. Assume that the voltage $V_p$ shown in the figure is 0.7 V and the thermal voltage $V_T=26$ mV.
+
+The output voltage $V_{out}$ (in volts) is _____.
+#FIG 20 0.27 0.265 0.74 0.515 | Band-gap reference with an op-amp, two 20 kohm, one 5 kohm and 32 diode-connected transistors
+#Q 53 | Digital Circuits | Sequential Circuits | Easy | 21
+The state diagram of a finite state machine (FSM) designed to detect an overlapping sequence of three bits is shown in the figure. The FSM has an input 'In' and an output 'Out'. The initial state of the FSM is $S_0$.
+
+If the input sequence is 10101101001101, starting with the left-most bit, then the number of times 'Out' will be 1 is _____.
+#FIG 21 0.28 0.228 0.72 0.520 | State diagram with states S0 to S3 and labelled transitions
+#Q 54 | Digital Circuits | Combinational Circuits | Hard | 22
+Figure I shows a 4-bit ripple carry adder realized using full adders and Figure II shows the circuit of a full-adder (FA). The propagation delay of the XOR, AND and OR gates in Figure II are 20 ns, 15 ns and 10 ns, respectively. Assume all the inputs to the 4-bit adder are initially reset to 0.
+
+At $t=0$, the inputs to the 4-bit adder are changed to $X_3X_2X_1X_0=1100$, $Y_3Y_2Y_1Y_0=0100$ and $Z_0=1$. The output of the ripple carry adder will be stable at $t$ (in ns) = _____.
+#FIG 22 0.12 0.248 0.88 0.692 | Four-bit ripple carry adder and the gate-level full adder
+#Q 55 | Digital Circuits | Combinational Circuits | Easy | 23
+A programmable logic array (PLA) is shown in the figure.
+
+The Boolean function F implemented is
+(A) $\overline P\,\overline QR+\overline PQR+P\overline Q\,\overline R$
+(B) $(\overline P+\overline Q+R)(\overline P+Q+R)(P+\overline Q+\overline R)$
+(C) $\overline P\,\overline QR+\overline PQR+P\overline QR$
+(D) $(\overline P+\overline Q+R)(\overline P+Q+R)(P+\overline Q+R)$
+#FIG 23 0.27 0.193 0.88 0.550 | PLA with three product lines feeding an OR gate
+#Q 56 | Control Systems | Routh-Hurwitz Stability and Root Locus | Easy | 24
+A unity feedback control system is characterized by the open-loop transfer function
+$$G(s)=\frac{2(s+1)}{s^3+ks^2+2s+1}.$$
+The value of $k$ for which the system oscillates at 2 rad/s is _____.
+#Q 57 | Control Systems | State Variable Analysis | Easy | 24
+A second-order LTI system is described by the following state equations,
+$$\frac d{dt}x_1(t)-x_2(t)=0,\qquad\frac d{dt}x_2(t)+2x_1(t)+3x_2(t)=r(t)$$
+where $x_1(t)$ and $x_2(t)$ are the two state variables and $r(t)$ denotes the input. The output $c(t)=x_1(t)$. The system is
+(A) undamped (oscillatory)
+(B) underdamped
+(C) critically damped
+(D) overdamped
+#Q 58 | Control Systems | Frequency Response, Bode and Nyquist Plots | Hard | 25
+A unity feedback control system is characterized by the open-loop transfer function
+$$G(s)=\frac{10K(s+2)}{s^3+3s^2+10}.$$
+The Nyquist path and the corresponding Nyquist plot of $G(s)$ are shown in the figures below.
+
+If $0<K<1$, then the number of poles of the closed-loop transfer function that lie in the right-half of the s-plane is
+(A) 0
+(B) 1
+(C) 2
+(D) 3
+#FIG 25 0.12 0.200 0.89 0.490 | Nyquist contour and Nyquist plot of G(s) with real axis crossings at -K and 2K
+#Q 59 | Networks, Signals and Systems | Continuous-time Signals | Medium | 25
+The signal $x(t)=\sin(14000\pi t)$, where t is in seconds, is sampled at a rate of 9000 samples per second. The sampled signal is the input to an ideal lowpass filter with frequency response $H(f)$ as follows:
+$$H(f)=\begin{cases}1,&|f|\le12\text{ kHz}\\0,&|f|>12\text{ kHz}\end{cases}$$
+What is the number of sinusoids in the output and their frequencies in kHz?
+(A) Number = 1, frequency = 7
+(B) Number = 3, frequencies = 2, 7, 11
+(C) Number = 2, frequencies = 2, 7
+(D) Number = 2, frequencies = 7, 11
+#Q 60 | Communications | Analog Communications | Medium | 26
+The unmodulated carrier power in an AM transmitter is 5 kW. This carrier is modulated by a sinusoidal modulating signal. The maximum percentage of modulation is 50%. If it is reduced to 40%, then the maximum unmodulated carrier power (in kW) that can be used without overloading the transmitter is _____.
+#Q 61 | Communications | Analog Communications | Medium | 26
+A modulating signal given by $x(t)=5\sin(4\pi10^3t-10\pi\cos2\pi10^3t)$ V is fed to a phase modulator with phase deviation constant $k_p=5$ rad/V. If the carrier frequency is 20 kHz, the instantaneous frequency (in kHz) at $t=0.5$ ms is _____.
+#Q 62 | Communications | Information Theory | Easy | 26
+Consider a binary memoryless channel characterized by the transition probability diagram shown in the figure.
+
+The channel is
+(A) lossless
+(B) noiseless
+(C) useless
+(D) deterministic
+#FIG 26 0.35 0.621 0.66 0.780 | Binary channel with transition probabilities 0.25 and 0.75 from both inputs
+#Q 63 | Electromagnetics | Maxwell's Equations | Medium | 27
+An electron $(q_1)$ is moving in free space with velocity $10^5$ m/s towards a stationary electron $(q_2)$ far away. The closest distance that this moving electron gets to the stationary electron before the repulsive force diverts its path is _____ $\times10^{-8}$ m.
+[Given, mass of electron $m=9.11\times10^{-31}$ kg, charge of electron $e=-1.6\times10^{-19}$ C, and permittivity $\varepsilon_0=(1/36\pi)\times10^{-9}$ F/m]
+#Q 64 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 27
+Standard air-filled rectangular waveguides of dimensions $a=2.29$ cm and $b=1.02$ cm are designed for radar applications. It is desired that these waveguides operate only in the dominant TE$_{10}$ mode with the operating frequency at least 25% above the cutoff frequency of the TE$_{10}$ mode but not higher than 95% of the next higher cutoff frequency. The range of the allowable operating frequency $f$ is
+(A) 8.19 GHz $\le f\le$ 13.1 GHz
+(B) 8.19 GHz $\le f\le$ 12.45 GHz
+(C) 6.55 GHz $\le f\le$ 13.1 GHz
+(D) 1.64 GHz $\le f\le$ 10.24 GHz
+#Q 65 | Electromagnetics | Plane Waves and Properties | Medium | 27
+The permittivity of water at optical frequencies is $1.75\varepsilon_0$. It is found that an isotropic light source at a distance d under water forms an illuminated circular area of radius 5 m, as shown in the figure. The critical angle is $\theta_c$.
+
+The value of d (in meter) is _____.
+#FIG 27 0.24 0.674 0.77 0.918 | Underwater point source with rays to the surface and a 5 m illuminated radius

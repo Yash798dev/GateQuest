@@ -1,0 +1,145 @@
+#Q 36 | Analog Circuits | Diode Circuits | Medium | 11
+The circuit shown in the figure is used to provide regulated voltage (5 V) across the 1 k$\Omega$ resistor. Assume that the Zener diode has a constant reverse breakdown voltage for a current range, starting from a minimum required Zener current, $I_{Zmin}=2$ mA to its maximum allowable current. The input voltage $V_I$ may vary by 5% from its nominal value of 6 V. The resistance of the diode in the breakdown region is negligible.
+
+The value of $R$ and the minimum required power dissipation rating of the diode, respectively, are
+(A) 186 $\Omega$ and 10 mW
+(B) 100 $\Omega$ and 40 mW
+(C) 100 $\Omega$ and 10 mW
+(D) 186 $\Omega$ and 40 mW
+#FIG 11 0.28 0.212 0.78 0.336 | Zener regulator with series resistor R, variable input VI and 1 kohm load
+#Q 37 | Communications | Analog Communications | Medium | 11
+Let $c(t)=A_c\cos(2\pi f_ct)$ and $m(t)=\cos(2\pi f_mt)$. It is given that $f_c\gg5f_m$. The signal $c(t)+m(t)$ is applied to the input of a non-linear device, whose output $v_o(t)$ is related to the input $v_i(t)$ as $v_o(t)=av_i(t)+bv_i^2(t)$, where $a$ and $b$ are positive constants. The output of the non-linear device is passed through an ideal band-pass filter with center frequency $f_c$ and bandwidth $3f_m$, to produce an amplitude modulated (AM) wave. If it is desired to have the sideband power of the AM wave to be half of the carrier power, then $a/b$ is
+(A) 0.25
+(B) 0.5
+(C) 1
+(D) 2
+#Q 38 | Communications | Random Processes | Medium | 11
+Consider a white Gaussian noise process $N(t)$ with two-sided power spectral density $S_N(f)=0.5$ W/Hz as input to a filter with impulse response $0.5e^{-t^2/2}$ (where $t$ is in seconds) resulting in output $Y(t)$. The power in $Y(t)$ in watts is
+(A) 0.11
+(B) 0.22
+(C) 0.33
+(D) 0.44
+#Q 39 | Control Systems | State Variable Analysis | Medium | 12
+The state equation and the output equation of a control system are given below:
+$$\dot x=\begin{bmatrix}-4&-1.5\\4&0\end{bmatrix}x+\begin{bmatrix}2\\0\end{bmatrix}u,\qquad y=\begin{bmatrix}1.5&0.625\end{bmatrix}x.$$
+The transfer function representation of the system is
+(A) $\dfrac{3s+5}{s^2+4s+6}$
+(B) $\dfrac{3s-1.875}{s^2+4s+6}$
+(C) $\dfrac{4s+1.5}{s^2+4s+6}$
+(D) $\dfrac{6s+5}{s^2+4s+6}$
+#Q 40 | Electronic Devices | Optoelectronic Devices | Easy | 12
+Red (R), Green (G) and Blue (B) Light Emitting Diodes (LEDs) were fabricated using p-n junctions of three different inorganic semiconductors having different band-gaps. The built-in voltages of red, green and blue diodes are $V_R$, $V_G$ and $V_B$, respectively. Assume donor and acceptor doping to be the same ($N_A$ and $N_D$, respectively) in the p and n sides of all the three diodes. Which one of the following relationships about the built-in voltages is TRUE?
+(A) $V_R>V_G>V_B$
+(B) $V_R<V_G<V_B$
+(C) $V_R=V_G=V_B$
+(D) $V_R>V_G<V_B$
+#Q 41 | Digital Circuits | Combinational Circuits | Medium | 12
+A four-variable Boolean function is realized using $4\times1$ multiplexers as shown in the figure. The minimized expression for $F(U,V,W,X)$ is
+(A) $(UV+\overline U\,\overline V)\overline W$
+(B) $(UV+\overline U\,\overline V)(\overline W\,\overline X+\overline WX)$
+(C) $(U\overline V+\overline UV)\overline W$
+(D) $(U\overline V+\overline UV)(\overline W\,\overline X+\overline WX)$
+#FIG 12 0.15 0.535 0.975 0.757 | Two cascaded 4x1 multiplexers with select lines U V and W X
+#Q 42 | Digital Circuits | Semiconductor Memories | Easy | 13
+A $2\times2$ ROM array is built with the help of diodes as shown in the circuit below. Here W0 and W1 are signals that select the word lines and B0 and B1 are signals that are output of the sense amps based on the stored data corresponding to the bit lines during the read operation.
+
+The bits stored in the array are $\begin{bmatrix}D_{00}&D_{01}\\D_{10}&D_{11}\end{bmatrix}$, with rows W0, W1 and columns B0, B1.
+
+During the read operation, the selected word line goes high and the other word line is in a high impedance state. As per the implementation shown in the circuit diagram above, what are the bits corresponding to $D_{ij}$ (where $i=0$ or 1 and $j=0$ or 1) stored in the ROM?
+(A) $\begin{bmatrix}1&0\\0&1\end{bmatrix}$
+(B) $\begin{bmatrix}0&1\\1&0\end{bmatrix}$
+(C) $\begin{bmatrix}1&0\\1&0\end{bmatrix}$
+(D) $\begin{bmatrix}1&1\\0&0\end{bmatrix}$
+#FIG 13 0.22 0.134 0.91 0.346 | Diode ROM with word lines W0, W1, bit lines B0, B1, pull-down transistors and the data matrix
+#Q 43 | Electromagnetics | Plane Waves and Properties | Easy | 13
+The distance (in meters) a wave has to propagate in a medium having a skin depth of 0.1 m so that the amplitude of the wave attenuates by 20 dB, is
+(A) 0.12
+(B) 0.23
+(C) 0.46
+(D) 2.3
+#Q 44 | Engineering Mathematics | Differential Equations | Medium | 13
+A curve passes through the point $(x=1,y=0)$ and satisfies the differential equation $\dfrac{dy}{dx}=\dfrac{x^2+y^2}{2y}+\dfrac yx$. The equation that describes the curve is
+(A) $\ln\left(1+\dfrac{y^2}{x^2}\right)=x-1$
+(B) $\dfrac12\ln\left(1+\dfrac{y^2}{x^2}\right)=x-1$
+(C) $\ln\left(1+\dfrac yx\right)=x-1$
+(D) $\dfrac12\ln\left(1+\dfrac yx\right)=x-1$
+#Q 45 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Easy | 14
+For the circuit given in the figure, the voltage $V_C$ (in volts) across the capacitor is
+(A) $1.25\sqrt2\sin(5t-0.25\pi)$
+(B) $1.25\sqrt2\sin(5t-0.125\pi)$
+(C) $2.5\sqrt2\sin(5t-0.25\pi)$
+(D) $2.5\sqrt2\sin(5t-0.125\pi)$
+#FIG 14 0.36 0.108 0.71 0.243 | Series loop of 5 sin 5t source, two 100 kohm resistors and a 1 uF capacitor
+#Q 46 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Easy | 14
+For the circuit given in the figure, the magnitude of the loop current (in amperes, correct to three decimal places) 0.5 second after closing the switch is _____.
+#FIG 14 0.29 0.424 0.73 0.576 | Series loop of a 1 V source, switch, two 1 ohm resistors and a 1 H inductor
+#Q 47 | Electronic Devices | P-N Junction and Zener Diode | Hard | 14
+A dc current of 26 $\mu$A flows through the circuit shown. The diode in the circuit is forward biased and it has an ideality factor of one. At the quiescent point, the diode has a junction capacitance of 0.5 nF. Its neutral region resistances can be neglected. Assume that the room temperature thermal equivalent voltage is 26 mV. For $\omega=2\times10^6$ rad/s, the amplitude of the small-signal component of diode current (in $\mu$A, correct to one decimal place) is _____.
+#FIG 14 0.33 0.684 0.75 0.842 | 5 sin wt mV source in series with a dc source, a diode and 100 ohm
+#Q 48 | Analog Circuits | Op-amp Circuits | Medium | 15
+An op-amp based circuit is implemented as shown below. In the above circuit, assume the op-amp to be ideal. The voltage (in volts, correct to one decimal place) at node A, connected to the negative input of the op-amp as indicated in the figure is _____.
+#FIG 15 0.30 0.120 0.78 0.325 | Inverting amplifier with 1 V input, 1 kohm, 31 kohm feedback and +/-15 V supplies
+#Q 49 | Communications | Random Processes | Medium | 15
+The input $4\,\text{sinc}(2t)$ is fed to a Hilbert transformer to obtain $y(t)$, as shown in the figure below. Here $\text{sinc}(x)=\dfrac{\sin(\pi x)}{\pi x}$. The value (accurate to two decimal places) of $\displaystyle\int_{-\infty}^{\infty}|y(t)|^2dt$ is _____.
+#FIG 15 0.35 0.467 0.72 0.523 | Block diagram of 4 sinc(2t) entering a Hilbert transformer
+#Q 50 | Communications | Digital Communications | Medium | 15
+A random variable $X$ takes values $-0.5$ and $0.5$ with probabilities $\tfrac14$ and $\tfrac34$, respectively. The noisy observation of $X$ is $Y=X+Z$, where $Z$ has uniform probability density over the interval $(-1,1)$. $X$ and $Z$ are independent. If the MAP rule based detector outputs $\hat X$ as
+$$\hat X=\begin{cases}-0.5,&Y<\alpha\\0.5,&Y\ge\alpha,\end{cases}$$
+then the value of $\alpha$ (accurate to two decimal places) is _____.
+#Q 51 | Control Systems | Frequency Response, Bode and Nyquist Plots | Medium | 16
+For a unity feedback control system with the forward path transfer function
+$$G(s)=\frac{K}{s(s+2)}$$
+The peak resonant magnitude $M_r$ of the closed-loop frequency response is 2. The corresponding value of the gain $K$ (correct to two decimal places) is _____.
+#Q 52 | Control Systems | Frequency Response, Bode and Nyquist Plots | Medium | 16
+The figure below shows the Bode magnitude and phase plots of a stable transfer function $G(s)=\dfrac{n_0}{s^3+d_2s^2+d_1s+d_0}$. Consider the negative unity feedback configuration with gain $k$ in the feedforward path. The closed loop is stable for $k<k_0$. The maximum value of $k_0$ is _____.
+#FIG 16 0.16 0.300 0.87 0.595 | Bode magnitude and phase plots of G with 20 dB at the -180 degree crossover, and the feedback loop with gain k
+#Q 53 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 16
+In the circuit shown below, the $(W/L)$ value for $M_2$ is twice that for $M_1$. The two nMOS transistors are otherwise identical. The threshold voltage $V_T$ for both transistors is 1.0 V. Note that $V_{GS}$ for $M_2$ must be $>1.0$ V.
+
+Current through the nMOS transistors can be modeled as
+$$I_{DS}=\mu C_{ox}\frac WL\left((V_{GS}-V_T)V_{DS}-\tfrac12V_{DS}^2\right)\ \text{for }V_{DS}\le V_{GS}-V_T$$
+$$I_{DS}=\mu C_{ox}\frac WL(V_{GS}-V_T)^2/2\ \text{for }V_{DS}\ge V_{GS}-V_T$$
+The voltage (in volts, accurate to two decimal places) at $V_x$ is _____.
+#FIG 16 0.18 0.755 0.34 0.880 | Two stacked nMOS with both gates at 2 V, M2 drain at 3.3 V and node Vx between them
+#Q 54 | Electronic Devices | Optoelectronic Devices | Medium | 17
+A solar cell of area 1.0 cm$^2$, operating at 1.0 sun intensity, has a short circuit current of 20 mA, and an open circuit voltage of 0.65 V. Assuming room temperature operation and thermal equivalent voltage of 26 mV, the open circuit voltage (in volts, correct to two decimal places) at 0.2 sun intensity is _____.
+#Q 55 | Electronic Devices | Carrier Transport | Easy | 17
+A junction is made between $p^-$ Si with doping density $N_{A1}=10^{15}$ cm$^{-3}$ and $p$ Si with doping density $N_{A2}=10^{17}$ cm$^{-3}$.
+
+Given: Boltzmann constant $k=1.38\times10^{-23}$ J K$^{-1}$, electronic charge $q=1.6\times10^{-19}$ C. Assume 100% acceptor ionization.
+
+At room temperature ($T=300$ K), the magnitude of the built-in potential (in volts, correct to two decimal places) across this junction will be _____.
+#Q 56 | Digital Circuits | Sequential Circuits | Hard | 17
+In the circuit shown below, a positive edge-triggered D Flip-Flop is used for sampling input data $D_{in}$ using clock $CK$. The XOR gate outputs 3.3 volts for logic HIGH and 0 volts for logic LOW levels. The data bit and clock periods are equal and the value of $\Delta T/T_{CK}=0.15$, where the parameters $\Delta T$ and $T_{CK}$ are shown in the figure. Assume that the Flip-Flop and the XOR gate are ideal.
+
+If the probability of input data bit $(D_{in})$ transition in each clock period is 0.3, the average value (in volts, accurate to two decimal places) of the voltage at node $X$, is _____.
+#FIG 17 0.16 0.455 0.92 0.603 | D flip-flop with XOR of Din and Q, and the clock and data timing diagram
+#Q 57 | Digital Circuits | Combinational Circuits | Hard | 18
+The logic gates shown in the digital circuit below use strong pull-down nMOS transistors for LOW logic level at the outputs. When the pull-downs are off, high-value resistors set the output logic levels to HIGH (i.e. the pull-ups are weak). Note that some nodes are intentionally shorted to implement "wired logic". Such shorted nodes will be HIGH only if the outputs of all the gates whose outputs are shorted are HIGH.
+
+The number of distinct values of $X_3X_2X_1X_0$ (out of the 16 possible values) that give $Y=1$ is _____.
+#FIG 18 0.32 0.160 0.75 0.306 | Gates with shorted outputs: NOT of X0 with an AND gate, XOR with NOT of X3, feeding an OR gate with X3
+#Q 58 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 18
+The cutoff frequency of TE$_{01}$ mode of an air filled rectangular waveguide having inner dimensions $a$ cm $\times$ $b$ cm $(a>b)$ is twice that of the dominant TE$_{10}$ mode. When the waveguide is operated at a frequency which is 25% higher than the cutoff frequency of the dominant mode, the guide wavelength is found to be 4 cm. The value of $b$ (in cm, correct to two decimal places) is _____.
+#Q 59 | Electromagnetics | Plane Waves and Properties | Medium | 18
+A uniform plane wave traveling in free space and having the electric field
+$$\vec E=\left(\sqrt2\,\hat a_x-\hat a_z\right)\cos\left[6\sqrt3\pi\times10^8t-2\pi\left(x+\sqrt2z\right)\right]\ \text{V/m}$$
+is incident on a dielectric medium (relative permittivity $>1$, relative permeability $=1$) as shown in the figure and there is no reflected wave. The relative permittivity (correct to two decimal places) of the dielectric medium is _____.
+#FIG 18 0.29 0.637 0.71 0.815 | Plane wave incident from free space on a dielectric half space at x = 0
+#Q 60 | Engineering Mathematics | Differential Equations | Medium | 19
+The position of a particle $y(t)$ is described by the differential equation:
+$$\frac{d^2y}{dt^2}=-\frac{dy}{dt}-\frac{5y}{4}.$$
+The initial conditions are $y(0)=1$ and $\left.\dfrac{dy}{dt}\right|_{t=0}=0$. The position (accurate to two decimal places) of the particle at $t=\pi$ is _____.
+#Q 61 | Engineering Mathematics | Complex Analysis | Medium | 19
+The contour $C$ given below is on the complex plane $z=x+jy$, where $j=\sqrt{-1}$. The value of the integral $\dfrac{1}{\pi j}\displaystyle\oint_C\frac{dz}{z^2-1}$ is _____.
+#FIG 19 0.37 0.273 0.70 0.379 | Figure-eight contour with the left loop around -1 clockwise and the right loop around 1 counterclockwise
+#Q 62 | Engineering Mathematics | Calculus | Medium | 19
+Let $r=x^2+y-z$ and $z^3-xy+yz+y^3=1$. Assume that $x$ and $y$ are independent variables. At $(x,y,z)=(2,-1,1)$, the value (correct to two decimal places) of $\dfrac{\partial r}{\partial x}$ is _____.
+#Q 63 | Networks, Signals and Systems | Circuit Analysis | Medium | 19
+Consider the network shown below with $R_1=1\ \Omega$, $R_2=2\ \Omega$ and $R_3=3\ \Omega$. The network is connected to a constant voltage source of 11 V. The magnitude of the current (in amperes, accurate to two decimal places) through the source is _____.
+#FIG 19 0.36 0.612 0.71 0.806 | Hexagonal resistor network with R1, R2 and R3 across an 11 V source
+#Q 64 | Networks, Signals and Systems | Continuous-time Signals | Medium | 20
+A band limited low-pass signal $x(t)$ of bandwidth 5 kHz is sampled at a sampling rate $f_s$. The signal $x(t)$ is reconstructed using the reconstruction filter $H(f)$ whose magnitude response is shown below. The minimum sampling rate $f_s$ (in kHz) for perfect reconstruction of $x(t)$ is _____.
+#FIG 20 0.21 0.126 0.85 0.311 | Trapezoidal reconstruction filter flat to 6 kHz and zero beyond 8 kHz
+#Q 65 | Networks, Signals and Systems | Discrete-time Signals | Medium | 20
+Let $X[k]=k+1$, $0\le k\le7$ be 8-point DFT of a sequence $x[n]$, where $X[k]=\sum_{n=0}^{N-1}x[n]e^{-j2\pi nk/N}$. The value (correct to two decimal places) of $\displaystyle\sum_{n=0}^{3}x[2n]$ is _____.

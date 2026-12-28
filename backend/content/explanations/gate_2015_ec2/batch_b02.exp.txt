@@ -1,0 +1,591 @@
+# GATE 2015 EC-2 - b02
+
+=== 2015 | EC-2 | 2 | EC | 36
+status: verified
+derived: C
+@@ concept | Concept: first order linear ODE
+$x(t)=x_\infty+(x_0-x_\infty)e^{-t/\tau}$.
+@@ understanding | Understanding the question
+Find the steady state value and the decay rate.
+@@ solution | Step-by-step solution
+The steady state is $x_\infty=10/0.2=50$ and the rate is $0.2$:
+$$x(t)=50+(1-50)e^{-0.2t}=50-49e^{-0.2t}.$$
+
+Setting $dx/dt=0$ gives this steady value directly.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+Its final value is 2, but setting the derivative to zero gives 50.
+@@ option B | incorrect
+It grows without bound, which the negative feedback term does not allow.
+@@ option C | correct
+It starts at one and settles exponentially at fifty, as required.
+@@ option D | incorrect
+A positive exponent would make the response diverge instead of settling.
+@@ takeaways | GATE takeaway
+Check the initial and final values to select the answer quickly.
+
+=== 2015 | EC-2 | 2 | EC | 37
+status: verified
+derived: 3
+@@ concept | Concept: Fourier transform evaluation
+$\int g(t)\cos(2\pi f_0t)\,dt=G(f_0)$ for even $g$.
+@@ understanding | Understanding the question
+Use the transform of the sinc function at 1 Hz.
+@@ solution | Step-by-step solution
+$\dfrac{\sin4\pi t}{4\pi t}$ has transform $\tfrac14$ for $|f|<2$. The integral with $\cos2\pi t$ is $G(1)=\tfrac14$:
+$$12\times\tfrac14=3.$$
+@@ final | Final answer
+**3**
+@@ takeaways | GATE takeaway
+A sinc transforms into a rectangle; read its height at the cosine frequency.
+
+=== 2015 | EC-2 | 2 | EC | 38
+status: verified
+derived: 0.5
+@@ concept | Concept: direct parametrisation
+$\mathrm{Re}\,z$ is not analytic, so integrate along the path.
+@@ understanding | Understanding the question
+Parametrise the circle and integrate directly.
+@@ solution | Step-by-step solution
+With $z=e^{j\theta}$ and $dz=je^{j\theta}d\theta$:
+$$\oint=j\int_0^{2\pi}\cos\theta(\cos\theta+j\sin\theta)\,d\theta=j\pi.$$
+Dividing by $2\pi j$ gives $0.5$.
+@@ final | Final answer
+**0.5**
+@@ takeaways | GATE takeaway
+Residue theorem cannot be applied to non-analytic integrands.
+
+=== 2015 | EC-2 | 2 | EC | 39
+status: review
+derived: 6
+note: The printed key is 1.5, but X is at least 2 and its expectation is 6 by first-step analysis. Official key kept in the data.
+@@ concept | Concept: expected waiting time for a pattern
+Condition on the outcomes of the first tosses.
+@@ understanding | Understanding the question
+Find the mean number of tosses needed to see two heads in a row.
+@@ solution | Step-by-step solution
+Let $E$ be the expected number of tosses.
+- A first tail (probability ½) wastes 1 toss.
+- Head then tail (¼) wastes 2 tosses.
+- Head then head (¼) finishes in 2.
+
+$$E=\tfrac12(1+E)+\tfrac14(2+E)+\tfrac14(2)\Rightarrow E=6.$$
+The printed key value 1.5 is not possible, since at least 2 tosses are needed.
+@@ final | Final answer
+**6** (the printed official key is 1.5).
+@@ takeaways | GATE takeaway
+For pattern HH with a fair coin the expected waiting time is 6 tosses.
+
+=== 2015 | EC-2 | 2 | EC | 40
+status: verified
+derived: B
+@@ concept | Concept: practical parallel resonance
+Resonance occurs when the total susceptance is zero.
+@@ understanding | Understanding the question
+Set the imaginary part of the tank admittance to zero.
+@@ solution | Step-by-step solution
+$$Y=j\omega C+\frac{R-j\omega L}{R^2+\omega^2L^2}.$$
+$\mathrm{Im}(Y)=0$ gives $\omega^2=\dfrac1{LC}-\dfrac{R^2}{L^2}$, so
+$$f_0=\frac{1}{2\pi\sqrt{LC}}\sqrt{1-\frac{R^2C}{L}}.$$
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+This is the ideal tank result, valid only if the coil resistance were zero.
+@@ option B | correct
+It follows from zeroing the susceptance including the coil resistance.
+@@ option C | incorrect
+The ratio is inverted, which makes the result imaginary for small resistance.
+@@ option D | incorrect
+The correction factor must appear under a square root, not to the first power.
+@@ takeaways | GATE takeaway
+Coil resistance lowers the resonant frequency of a parallel tank.
+
+=== 2015 | EC-2 | 2 | EC | 41
+status: verified
+derived: 1.30
+@@ concept | Concept: test source method
+With dependent sources, $R_N=V_{test}/I_{test}$.
+@@ understanding | Understanding the question
+Apply a test voltage and compute the current drawn.
+@@ solution | Step-by-step solution
+With $V$ across a-b, $I=V/4$, so the dependent source is $4I=V$ and no current flows in the series 2 Ω.
+$$I_{test}=\frac V4+\frac V2=\frac{3V}{4}\Rightarrow R_N=1.33\ \Omega$$
+@@ final | Final answer
+**1.33 Ω**
+@@ takeaways | GATE takeaway
+Keep dependent sources active while finding the equivalent resistance.
+
+=== 2015 | EC-2 | 2 | EC | 42
+status: verified
+derived: 1.4
+@@ concept | Concept: charge redistribution loss
+$W=\dfrac12\dfrac{C_1C_2}{C_1+C_2}(V_1-V_2)^2$.
+@@ understanding | Understanding the question
+Find the energy lost when the two capacitor voltages equalise.
+@@ solution | Step-by-step solution
+$$C_{eq}=\frac{3\times1}{4}=0.75\ \text F,\qquad W=\tfrac12\times0.75\times(3-1)^2=1.5\ \text J.$$
+
+The final common voltage is $1.5$ V by charge conservation.
+@@ final | Final answer
+**1.5 J**
+@@ takeaways | GATE takeaway
+The loss is independent of the resistance value.
+
+=== 2015 | EC-2 | 2 | EC | 43
+status: verified
+derived: 95
+@@ concept | Concept: drift velocity
+$v_d=\mu_nE$ and $t=L/v_d$.
+@@ understanding | Understanding the question
+Find the drift velocity and then the transit time.
+@@ solution | Step-by-step solution
+$E=10$ V/cm, so $v_d=1000\times10=10^4$ cm/s.
+$$t=\frac{1}{10^4}=10^{-4}\ \text s=100\ \mu\text s$$
+
+The current in the bar is carried almost entirely by electrons.
+@@ final | Final answer
+**100 µs**
+@@ takeaways | GATE takeaway
+Transit time does not depend on doping when mobility is given.
+
+=== 2015 | EC-2 | 2 | EC | 44
+status: verified
+derived: 4.3
+@@ concept | Concept: MOS C-V limits
+$C_{max}=C_{ox}$ and $C_{min}$ is $C_{ox}$ in series with the depletion capacitance.
+@@ understanding | Understanding the question
+Compare the oxide capacitance with the series combination.
+@@ solution | Step-by-step solution
+$$\frac{C_{max}}{C_{min}}=1+\frac{C_{ox}}{C_{dep}}=1+\frac{\varepsilon_{ox}W_{max}}{\varepsilon_st_{ox}}=1+\frac{100}{3\times10}=4.33$$
+@@ final | Final answer
+**4.33**
+@@ takeaways | GATE takeaway
+Minimum capacitance occurs at maximum depletion width.
+
+=== 2015 | EC-2 | 2 | EC | 45
+status: verified
+derived: C
+@@ concept | Concept: drift-diffusion balance
+In equilibrium the drift and diffusion currents cancel.
+@@ understanding | Understanding the question
+Add the drift and diffusion components of the electron current.
+@@ solution | Step-by-step solution
+The field is $E=\dfrac1q\dfrac{dE_c}{dx}=-\alpha$.
+$$J_n=q\mu_nnE+qD_n\frac{dn}{dx}=q\mu_nn(-\alpha)+qD_nn\frac{q\alpha}{kT}=0$$
+since $D_n=\mu_nkT/q$.
+@@ final | Final answer
+**Option C - 0.**
+@@ option A | incorrect
+This adds the two equal components with the same negative sign.
+@@ option B | incorrect
+This is only the drift component and ignores the diffusion current.
+@@ option C | correct
+Drift and diffusion are equal and opposite, so the net current is zero.
+@@ option D | incorrect
+This is only the diffusion component and ignores the drift current.
+@@ takeaways | GATE takeaway
+A doping gradient in equilibrium creates a field that stops any net current.
+
+=== 2015 | EC-2 | 2 | EC | 46
+status: verified
+derived: B
+@@ concept | Concept: maxterm form
+The maxterms are the indices not listed as minterms.
+@@ understanding | Understanding the question
+Write the product of maxterms for the missing indices.
+@@ solution | Step-by-step solution
+The missing indices are $0,3,4$:
+$$F=(X+Y+Z)(X+\bar Y+\bar Z)(\bar X+Y+Z).$$
+
+Expanding this product gives ones exactly at indices 1, 2, 5, 6 and 7.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+These sum terms correspond to indices 7, 4 and 3, which includes minterm 7.
+@@ option B | correct
+The three factors are the maxterms for the missing indices 0, 3 and 4.
+@@ option C | incorrect
+It has five factors, built from indices that are partly minterms.
+@@ option D | incorrect
+It uses the minterm indices as maxterms, which gives the complement.
+@@ takeaways | GATE takeaway
+Number of maxterms plus number of minterms equals 2 to the power n.
+
+=== 2015 | EC-2 | 2 | EC | 47
+status: verified
+derived: C
+@@ concept | Concept: decoding logic with synchronous clear
+The state that asserts clear is included in the count.
+@@ understanding | Understanding the question
+Find the first state for which the clear line goes low.
+@@ solution | Step-by-step solution
+The clear is $\overline{CLR}=Q_3\odot Q_2$, low when $Q_3\ne Q_2$. This first happens at $0100$ (4). The next clock clears the counter, so the states are $0$ to $4$: **mod 5**.
+@@ final | Final answer
+**Option C - mod-5.**
+@@ option A | incorrect
+Two states would need the clear to be asserted at count one, which it is not.
+@@ option B | incorrect
+Four states would follow if the clear acted asynchronously at count four.
+@@ option C | correct
+Count four asserts clear and the next clock returns to zero, giving five states.
+@@ option D | incorrect
+Six states would need the first assertion at count five, but it occurs at four.
+@@ takeaways | GATE takeaway
+Synchronous clear keeps the decoded state for one full clock period.
+
+=== 2015 | EC-2 | 2 | EC | 48
+status: verified
+derived: D
+@@ concept | Concept: demultiplexer from decoders
+The data goes to both enables and the MSB selects one decoder.
+@@ understanding | Understanding the question
+Assign the four signals to the decoder enable and address pins.
+@@ solution | Step-by-step solution
+- $1\bar E=P+Q$ and $2\bar E=P+\bar Q$. So P appears in both enables: **P = D_in**.
+- Q selects the decoder: **Q = S2**.
+- R drives $A_0$: **R = S0**. S drives $A_1$: **S = S1**.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+The data input must enter both enable gates, which only P does.
+@@ option B | incorrect
+S1 cannot be at P because P is the data line common to both decoders.
+@@ option C | incorrect
+The decoder select Q must be the most significant address bit S2.
+@@ option D | correct
+Data at P, S2 choosing the decoder and S0, S1 on the addresses is correct.
+@@ takeaways | GATE takeaway
+The signal common to both enables is the data input.
+
+=== 2015 | EC-2 | 2 | EC | 49
+status: verified
+derived: 0.59
+@@ concept | Concept: balanced bridge
+If the arm ratios are equal, the middle branch carries no current.
+@@ understanding | Understanding the question
+Check the bridge balance before analysing the diode.
+@@ solution | Step-by-step solution
+$2/4=3/6$, so the bridge is balanced and the diode branch carries no current. The arms are $6$ kΩ and $9$ kΩ in parallel:
+$$I_{4k}=1\times\frac{9}{6+9}=0.6\ \text{mA}.$$
+@@ final | Final answer
+**0.6 mA**
+@@ takeaways | GATE takeaway
+Test for balance first; the diode then does not matter.
+
+=== 2015 | EC-2 | 2 | EC | 50
+status: verified
+derived: 11
+@@ concept | Concept: op-amp saturation
+If feedback cannot make the inputs equal, the output saturates.
+@@ understanding | Understanding the question
+Check whether negative feedback can act on the inverting input.
+@@ solution | Step-by-step solution
+The inverting node is **grounded directly**, so feedback cannot change $V_-=0$. With $V_+=1$ V the differential input stays positive and the output saturates at $+12$ V.
+@@ final | Final answer
+**12 V**
+@@ takeaways | GATE takeaway
+Virtual short applies only when feedback can actually control the input node.
+
+=== 2015 | EC-2 | 2 | EC | 51
+status: verified
+derived: 2.7
+@@ concept | Concept: series pass transistor dissipation
+$P=V_{CE}I_C$, maximum at the highest input voltage.
+@@ understanding | Understanding the question
+Find the worst case collector-emitter voltage and current.
+@@ solution | Step-by-step solution
+$V_{in,max}=24$ V, so $V_{CE}=14$ V. The divider draws $4/10\,\text k=0.4$ mA, so $I_E=200.4$ mA.
+$$P=14\times0.2004=2.8\ \text W$$
+@@ final | Final answer
+**2.8 W**
+@@ takeaways | GATE takeaway
+Worst case dissipation is at maximum input voltage.
+
+=== 2015 | EC-2 | 2 | EC | 52
+status: verified
+derived: -1.1
+@@ concept | Concept: diode connected load
+A diode-connected BJT presents a resistance of about $1/g_m$.
+@@ understanding | Understanding the question
+Find the load resistance and multiply by the transconductance.
+@@ solution | Step-by-step solution
+Both transistors carry the same bias current, so they have equal $g_m$. The load is $1/g_{m2}$:
+$$A_v=-g_{m1}\cdot\frac{1}{g_{m2}}=-1.$$
+@@ final | Final answer
+**-1**
+@@ takeaways | GATE takeaway
+Equal bias currents give equal transconductance.
+
+=== 2015 | EC-2 | 2 | EC | 53
+status: verified
+derived: B
+@@ concept | Concept: region of convergence
+Causality and stability are fixed by the ROC.
+@@ understanding | Understanding the question
+Find the ROC that gives a non-causal and unstable system.
+@@ solution | Step-by-step solution
+$$H(s)=\frac{1}{(s-3)(s+2)}=\frac15\left(\frac1{s-3}-\frac1{s+2}\right).$$
+Neither causal nor stable means ROC $\mathrm{Re}(s)<-2$, so both terms are left-sided:
+$$h(t)=-\tfrac15e^{3t}u(-t)+\tfrac15e^{-2t}u(-t).$$
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The residue at s = 3 is positive, so its left-sided term must be negative.
+@@ option B | correct
+Both terms are anticausal with the signs given by the partial fractions.
+@@ option C | incorrect
+A right-sided term would belong to the stable ROC between the two poles.
+@@ option D | incorrect
+This corresponds to the stable strip between the poles, which is excluded.
+@@ takeaways | GATE takeaway
+A left-sided term takes the negative of its residue.
+
+=== 2015 | EC-2 | 2 | EC | 54
+status: verified
+derived: 10.9
+@@ concept | Concept: circular convolution
+The product of DFTs corresponds to circular convolution.
+@@ understanding | Understanding the question
+Compute one sample of the circular convolution.
+@@ solution | Step-by-step solution
+$$x_3[2]=\sum_{m=0}^3x_1[m]\,x_2[(2-m)\bmod4]$$
+$$=1(2)+2(3)+3(1)+0(1)=11$$
+
+The index of $x_2$ is taken modulo 4, so $x_2[-1]=x_2[3]=1$.
+@@ final | Final answer
+**11**
+@@ takeaways | GATE takeaway
+DFT multiplication gives circular, not linear, convolution.
+
+=== 2015 | EC-2 | 2 | EC | 55
+status: verified
+derived: -2
+@@ concept | Concept: time reversal in Laplace domain
+$s(-t)\leftrightarrow S(-s)$.
+@@ understanding | Understanding the question
+Transform both parts and compare coefficients.
+@@ solution | Step-by-step solution
+$$X(s)=\frac{\alpha\beta}{s+4}-\frac{\beta}{s-4}=\frac{\beta[(\alpha-1)s-4\alpha-4]}{s^2-16}.$$
+No $s$ term needs $\alpha=1$; then $-8\beta=16$, so $\beta=-2$.
+@@ final | Final answer
+**-2**
+@@ takeaways | GATE takeaway
+Match the powers of s in the numerator.
+
+=== 2015 | EC-2 | 2 | EC | 56
+status: verified
+derived: D
+@@ concept | Concept: zero input response
+$\dot x_2=-x_2$ evolves independently of $x_1$.
+@@ understanding | Understanding the question
+Solve for the state that appears in the output.
+@@ solution | Step-by-step solution
+The second state obeys $\dot x_2=-x_2$ with $x_2(0)=0$, so $x_2(t)=0$. Since $y=x_2$, the output is identically zero.
+
+The first state $x_1$ stays at 1 but is not connected to the output.
+@@ final | Final answer
+**Option D - 0.**
+@@ option A | incorrect
+A sinusoid needs imaginary eigenvalues, but they here are 0 and minus one.
+@@ option B | incorrect
+A growing exponential cannot arise because no eigenvalue is positive.
+@@ option C | incorrect
+This would need oscillatory modes, which this system does not possess.
+@@ option D | correct
+The output state starts at zero and has no input, so it stays zero.
+@@ takeaways | GATE takeaway
+Look for decoupled states before computing the transition matrix.
+
+=== 2015 | EC-2 | 2 | EC | 57
+status: verified
+derived: D
+@@ concept | Concept: underdamped step response
+The exponent is $\zeta\omega_n$ and the frequency is $\omega_d$.
+@@ understanding | Understanding the question
+Read the damping and frequency from the response.
+@@ solution | Step-by-step solution
+$\zeta\omega_n=1$ and $\omega_d=\sqrt3$, so $\omega_n^2=1+3=4$:
+$$T(s)=\frac{4}{s^2+2s+4}.$$
+
+The form $\omega_n^2/(s^2+2\zeta\omega_ns+\omega_n^2)$ applies.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+Two real poles give a non-oscillatory response, unlike the one given.
+@@ option B | incorrect
+A repeated real pole is critically damped and has no cosine term.
+@@ option C | incorrect
+This has damped frequency of root two, not the root three shown.
+@@ option D | correct
+Its poles are -1 plus or minus j root 3, matching the given response.
+@@ takeaways | GATE takeaway
+Poles are at -zeta wn plus or minus j wd.
+
+=== 2015 | EC-2 | 2 | EC | 58
+status: verified
+derived: 0.10
+@@ concept | Concept: final value theorem
+The step response settles at $G(0)$.
+@@ understanding | Understanding the question
+Read the low frequency gain from the table and convert it.
+@@ solution | Step-by-step solution
+The low frequency magnitude is $-18.5$ dB, so
+$$G(0)=10^{-18.5/20}=0.119.$$
+
+Here $G(0)=1/K$, so the spring constant is about 8.4.
+@@ final | Final answer
+**0.12**
+@@ takeaways | GATE takeaway
+The dc gain is the magnitude at very low frequency.
+
+=== 2015 | EC-2 | 2 | EC | 59
+status: verified
+derived: A
+@@ concept | Concept: output noise power
+$\sigma^2=\dfrac{N_0}{2}\int h^2(t)\,dt$.
+@@ understanding | Understanding the question
+Compute the energy of the impulse response.
+@@ solution | Step-by-step solution
+$$\int h^2dt=3A^2,\qquad\sigma^2=\frac{N_0}{2}\times3A^2=\frac32A^2N_0.$$
+The noise is stationary, so the instant $t=4$ does not matter.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The energy 3A squared times N0 by 2 gives exactly this output variance.
+@@ option B | incorrect
+This halves the answer, as if the noise density were N0 by 4 instead.
+@@ option C | incorrect
+This would correspond to an impulse response lasting only two units.
+@@ option D | incorrect
+This would correspond to an impulse response lasting only one unit.
+@@ takeaways | GATE takeaway
+The sign of h does not matter for noise power.
+
+=== 2015 | EC-2 | 2 | EC | 60
+status: verified
+derived: B
+@@ concept | Concept: autocorrelation of a moving average
+$R_Y[k]=E[Y_nY_{n+k}]$.
+@@ understanding | Understanding the question
+Expand the product using the independence of the samples.
+@@ solution | Step-by-step solution
+- $R_Y[0]=1+0.25=1.25$
+- $R_Y[\pm1]=0.5\,E[X_n^2]=0.5$
+- $R_Y[k]=0$ for $|k|\ge2$
+
+Independent zero mean samples have no cross correlation.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+This is the autocorrelation of X itself and ignores the filtering.
+@@ option B | correct
+The three non-zero values match the computed autocorrelation exactly.
+@@ option C | incorrect
+A two-tap filter cannot produce correlation beyond a lag of one.
+@@ option D | incorrect
+The lag one value is 0.5, not the square of the tap weight.
+@@ takeaways | GATE takeaway
+A length-L moving average is uncorrelated beyond lag L - 1.
+
+=== 2015 | EC-2 | 2 | EC | 61
+status: verified
+derived: A
+@@ concept | Concept: matched filter error probability
+$P_e=Q\left(\sqrt{2E_g/N_0}\right)$.
+@@ understanding | Understanding the question
+Find which pulse has the largest energy.
+@@ solution | Step-by-step solution
+The error falls as the energy rises. The energies are: rectangle $1$; triangle $\tfrac13$; ramps $\tfrac13$. The **rectangle** is best.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The rectangular pulse has unit energy, the largest among the four.
+@@ option B | incorrect
+The triangular pulse has energy of only one third, so errors are more likely.
+@@ option C | incorrect
+The falling ramp has energy one third and performs worse than the rectangle.
+@@ option D | incorrect
+The rising ramp also has energy one third, lower than the rectangle.
+@@ takeaways | GATE takeaway
+With a matched filter only the pulse energy matters, not its shape.
+
+=== 2015 | EC-2 | 2 | EC | 62
+status: verified
+derived: D
+@@ concept | Concept: complement rule
+$P(X+Y\ge1)=1-P(X=0,Y=0)$.
+@@ understanding | Understanding the question
+Use the complement of the event that both variables are zero.
+@@ solution | Step-by-step solution
+$X+Y\ge1$ fails only when both are zero. By independence that has probability $pq$, so the answer is $1-pq$.
+
+Since $P(X=0,Y=0)=P(X=0)\,P(Y=0)$.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+This is the probability that the two variables take the same value.
+@@ option B | incorrect
+This is the probability that both are zero, the complement of the event.
+@@ option C | incorrect
+This is only the probability of X equal to 0 with Y equal to 1.
+@@ option D | correct
+One minus the probability of both being zero gives the required value.
+@@ takeaways | GATE takeaway
+"At least one" is easiest through the complement.
+
+=== 2015 | EC-2 | 2 | EC | 63
+status: verified
+derived: 13.5
+@@ concept | Concept: waveguide cut-off relation
+$f_{11}^2=f_{10}^2+f_{01}^2$.
+@@ understanding | Understanding the question
+Relate the three cut-off frequencies.
+
+Find $f_c$ of TE01.
+@@ solution | Step-by-step solution
+$$f_{01}=\sqrt{15^2-6^2}=\sqrt{189}=13.75\ \text{GHz}.$$
+This follows from $f_{mn}=\dfrac c2\sqrt{(m/a)^2+(n/b)^2}$.
+
+Note that $a>b$ makes $f_{01}>f_{10}$.
+@@ final | Final answer
+**13.75 GHz**
+@@ takeaways | GATE takeaway
+Cut-off frequencies add in quadrature.
+
+=== 2015 | EC-2 | 2 | EC | 64
+status: verified
+derived: 49
+@@ concept | Concept: array factor
+The maximum occurs when the total phase difference is zero.
+@@ understanding | Understanding the question
+Set the space phase plus excitation phase to zero at 60 degrees.
+@@ solution | Step-by-step solution
+$$kd\cos\phi-\frac\pi2=0\ \text{at }\phi=60^\circ\Rightarrow kd=\pi\Rightarrow d=\frac\lambda2.$$
+$\lambda=100$ m, so $d=50$ m.
+@@ final | Final answer
+**50 m**
+@@ takeaways | GATE takeaway
+The path difference must cancel the excitation phase difference.
+
+=== 2015 | EC-2 | 2 | EC | 65
+status: verified
+derived: B
+@@ concept | Concept: polarization handedness
+Note that the wave travels along $-z$.
+@@ understanding | Understanding the question
+Find the shape and sense of rotation of the field vector.
+@@ solution | Step-by-step solution
+At $z=0$: $E_x=5\cos\omega t$, $E_y=3\sin\omega t$, an ellipse turning from $x$ to $y$. The wave travels along $-z$, so about the propagation direction this rotation is **left handed**.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The amplitudes 5 and 3 differ, so the polarization cannot be circular.
+@@ option B | correct
+It is an ellipse rotating in the left handed sense about minus z.
+@@ option C | incorrect
+This would be right only if the wave travelled along the plus z direction.
+@@ option D | incorrect
+A quarter period phase difference cannot produce linear polarization.
+@@ takeaways | GATE takeaway
+Always check the direction of propagation before naming the handedness.

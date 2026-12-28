@@ -1,0 +1,624 @@
+# GATE 2019 EC - b02
+
+=== 2019 | EC | 1 | EC | 36
+status: verified
+derived: B
+@@ concept | Concept: mean value theorem bound
+A bound on the derivative limits how fast a function can move away from a known value.
+@@ understanding | Understanding the question
+Use the derivative bound, starting from the point where the function is zero.
+@@ solution | Step-by-step solution
+By the mean value theorem, for any $x\ne-1$ there is a point $c$ between $-1$ and $x$ with
+$$f(x)-f(-1)=f'(c)\,(x+1).$$
+Since $f(-1)=0$ and $|f'(c)|\le2$, we get $|f(x)|\le2|x+1|$, so in particular $f(x)\le2|x+1|$. The bound is attained by $f(x)=2(x+1)$, so no smaller bound of this type holds.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The slope may be as large as 2, so a bound with slope one half fails, for example for $f(x)=2(x+1)$.
+@@ option B | correct
+It follows directly from the mean value theorem applied at the known zero $x=-1$.
+@@ option C | incorrect
+At $x=-1$ it happens to hold, but $f(x)=2(x+1)$ gives $f(0)=2$, which exceeds 0.
+@@ option D | incorrect
+It is centred at the wrong point: $f(x)=2(x+1)$ gives $f(0)=2>0$.
+@@ takeaways | GATE takeaway
+Always anchor a Lipschitz bound at the point where the function value is known.
+
+=== 2019 | EC | 1 | EC | 37
+status: verified
+derived: C
+@@ concept | Concept: Green's theorem and area
+The integral of x dy minus y dx around a region equals twice its area.
+@@ understanding | Understanding the question
+Convert the line integral to an area integral and compute the area.
+@@ solution | Step-by-step solution
+By Green's theorem with $P=-y$ and $Q=x$,
+$$\oint_C(x\,dy-y\,dx)=\iint_R\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dA=\iint_R2\,dA=2\,\text{Area}(R).$$
+The rectangle spans $x$ from 1 to 4 and $y$ from 1 to 3, area 6. The semicircle of radius 1 has area $\pi/2$. So the integral is $2(6+\pi/2)=12+\pi$.
+@@ final | Final answer
+**Option C - 12 + pi.**
+@@ option A | incorrect
+This is the area of the region itself; Green's theorem gives twice the area for this integrand.
+@@ option B | incorrect
+$8+\pi$ would need a rectangle of area 4, but the figure shows a 3 by 2 rectangle.
+@@ option C | correct
+It is twice the total area $6+\pi/2$. The figure's region has area 6 plus pi/2, so doubling it gives 12 plus pi, not this value.
+@@ option D | incorrect
+$16+2\pi$ uses a rectangle and a semicircle that are both larger than those in the figure.
+@@ takeaways | GATE takeaway
+Area $=\frac12\oint(x\,dy-y\,dx)$.
+
+=== 2019 | EC | 1 | EC | 38
+status: verified
+derived: C
+@@ concept | Concept: twiddle factors in FFT
+Group the DFT sum according to the butterflies drawn in the graph.
+@@ understanding | Understanding the question
+Write X[1] in terms of the butterfly differences and read off the multipliers.
+@@ solution | Step-by-step solution
+The butterflies pair $x[0],x[3]$; $x[1],x[4]$; and $x[2],x[5]$. Grouping the DFT sum,
+$$X[1]=\sum_{n=0}^{5}x[n]W_6^{n}=\sum_{r=0}^{2}W_6^{r}\left(x[r]+W_6^{3}x[r+3]\right).$$
+Since $W_6^3=-1$, this is $(x[0]-x[3])+W_6(x[1]-x[4])+W_6^2(x[2]-x[5])$. The lower output of each butterfly is exactly this difference, so $a_1=1$, $a_2=W_6$, $a_3=W_6^2$.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+The minus sign for $x[3]$ is already provided by the butterfly, so $a_1=-1$ would negate it twice.
+@@ option B | incorrect
+The two twiddle factors are interchanged: $x[1]$ needs $W_6$ and $x[2]$ needs $W_6^2$.
+@@ option C | correct
+The coefficients equal $W_6^0$, $W_6^1$ and $W_6^2$, matching the sample offsets 0, 1 and 2.
+@@ option D | incorrect
+It both negates the first branch and swaps the two twiddle factors.
+@@ takeaways | GATE takeaway
+The twiddle on each branch is $W_N^{rk}$, where $r$ is the offset of that group.
+
+=== 2019 | EC | 1 | EC | 39
+status: verified
+derived: D
+@@ concept | Concept: FIR notch design
+A complex exponential is removed when the transfer function has a zero at its frequency.
+@@ understanding | Understanding the question
+Place the filter zeros at the two frequencies present in the input.
+@@ solution | Step-by-step solution
+The input contains $e^{\pm j\pi n/2}$, so $H(z)$ must vanish at $z=e^{\pm j\pi/2}=\pm j$. The filter $H(z)=1+az^{-1}+bz^{-2}$ therefore has numerator
+$$z^2+az+b=(z-j)(z+j)=z^2+1.$$
+Hence $a=0$ and $b=1$. Check: $y[n]=x[n]+x[n-2]$, and a shift of 2 samples at $\omega=\pm\pi/2$ multiplies the exponential by $-1$, so the sum cancels.
+@@ final | Final answer
+**Option D - a = 0, b = 1.**
+@@ option A | incorrect
+With $a=b=1$ the zeros are at $e^{\pm j2\pi/3}$, which do not match the input frequencies.
+@@ option B | incorrect
+$1-z^{-2}$ has zeros at $z=\pm1$, removing DC and the highest frequency instead.
+@@ option C | incorrect
+$1-z^{-1}+z^{-2}$ has zeros at $e^{\pm j\pi/3}$, not at $\pm j$.
+@@ option D | correct
+$1+z^{-2}$ has its zeros exactly at $\pm j$, cancelling both exponentials.
+@@ takeaways | GATE takeaway
+A real notch at $\omega_0$ is $1-2\cos\omega_0\,z^{-1}+z^{-2}$.
+
+=== 2019 | EC | 1 | EC | 40
+status: verified
+derived: C
+@@ concept | Concept: star-delta transformation
+A balanced star converts to a delta with three times the impedance.
+@@ understanding | Understanding the question
+Reduce the parallel combination of a resistor delta and a capacitor star, then find the current.
+@@ solution | Step-by-step solution
+At $\omega=1000$ rad/s the capacitor impedance is $1/(j\omega C)=-j1$ k$\Omega$. The star of capacitors is balanced, so it is equivalent to a delta with $3Z_C=-j3$ k$\Omega$ on each side. Each side of the combined delta then has admittance
+$$Y_s=\frac{1}{R}+\frac{1}{3Z_C}=1+\frac{j}{3}\ \text{mS}.$$
+Between two terminals of a delta, one side is in parallel with the other two in series, so the admittance is $\dfrac32Y_s=1.5+j0.5$ mS.
+
+The current is $i=2\sin1000t$ multiplied by this admittance: the real part gives $3\sin1000t$ and the positive imaginary part gives $1\cos1000t$ (a $90^\circ$ lead).
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+It halves the in-phase current: the conductance is 1.5 mS, giving an amplitude of 3 mA.
+@@ option B | incorrect
+Equal in-phase and quadrature parts would need a susceptance equal to the conductance.
+@@ option C | correct
+It follows from the input admittance $1.5+j0.5$ mS driven by 2 V amplitude.
+@@ option D | incorrect
+The two parts are interchanged; the resistive part dominates, so the sine term must be larger.
+@@ takeaways | GATE takeaway
+For a balanced network, convert the star to a delta (or the reverse) before combining.
+
+=== 2019 | EC | 1 | EC | 41
+status: verified
+derived: B
+@@ concept | Concept: critically damped step response
+A double pole at -1 gives c(t) = 1 - (1 + t)e^(-t).
+@@ understanding | Understanding the question
+Write the step response and solve for the time at which it equals 0.94.
+@@ solution | Step-by-step solution
+$G(s)=\dfrac{1}{(s+1)^2}$ is critically damped with final value $G(0)=1$. The step response is
+$$c(t)=1-(1+t)e^{-t}.$$
+Setting $c(t)=0.94$ gives $(1+t)e^{-t}=0.06$. Testing the options: at $t=2.81$, $3.81e^{-2.81}=0.229$; at $t=3.89$, $4.89e^{-3.89}=0.100$; at $t=4.50$, $5.5e^{-4.5}=0.061$; at $t=5.25$, $6.25e^{-5.25}=0.033$. The value 0.06 is matched at $t\approx4.50$.
+@@ final | Final answer
+**Option B - 4.50 s.**
+@@ option A | incorrect
+At 5.25 s the response is already about 96.7 percent of the final value.
+@@ option B | correct
+At this time $(1+t)e^{-t}$ is about 0.061, so the output is about 94 percent.
+@@ option C | incorrect
+At 3.89 s the output is only about 90 percent of the final value.
+@@ option D | incorrect
+At 2.81 s the output is only about 77 percent of the final value.
+@@ takeaways | GATE takeaway
+For transcendental equations in MCQs, substitute the options.
+
+=== 2019 | EC | 1 | EC | 42
+status: verified
+derived: B
+@@ concept | Concept: block diagram reduction
+Write the signal equations at the summing points and eliminate internal signals.
+@@ understanding | Understanding the question
+Reduce the two feedback loops around the parallel forward path.
+@@ solution | Step-by-step solution
+Let $E$ be the output of the first summer and $W$ the output of the second. The parallel branches give
+$$W=\left(s+\frac1s\right)E=GE,\qquad G=\frac{s^2+1}{s},$$
+and $Y=W/s$. The first summer subtracts both $W$ (top loop) and $Y$ (bottom loop): $E=X-W-Y$. Substituting,
+$$E\left(1+G+\frac{G}{s}\right)=X.$$
+Therefore
+$$H=\frac{G/s}{1+G+G/s}=\frac{(s^2+1)/s^2}{(s^3+2s^2+s+1)/s^2}=\frac{s^2+1}{s^3+2s^2+s+1}.$$
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+It misses one $s^2$ term in the denominator, which comes from the outer feedback of $Y$.
+@@ option B | correct
+Both loops are included, giving the cubic denominator $s^3+2s^2+s+1$.
+@@ option C | incorrect
+A second-order result cannot arise: the parallel block and the integrator give a third-order system.
+@@ option D | incorrect
+It drops the cubic and linear terms produced by the inner loop around $W$.
+@@ takeaways | GATE takeaway
+Name the internal signals and solve the equations; it is safer than moving pick-off points.
+
+=== 2019 | EC | 1 | EC | 43
+status: verified
+derived: A
+@@ concept | Concept: controllable canonical form
+The last row of A holds the negated denominator coefficients, lowest power first.
+@@ understanding | Understanding the question
+Match the companion matrix and output row to the given transfer function.
+@@ solution | Step-by-step solution
+For $H(s)=\dfrac{b_2s^2+b_1s+b_0}{s^3+a_2s^2+a_1s+a_0}$, the controllable canonical form has last row $[-a_0\ \ -a_1\ \ -a_2]$ and $C=[b_0\ b_1\ b_2]$. Here $a_2=3$, $a_1=2$, $a_0=1$ and the numerator is $b_0=1$. So the last row is $[-1\ -2\ -3]$ and $C=[1\ 0\ 0]$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Both the characteristic polynomial and the constant numerator match the required function.
+@@ option B | incorrect
+Its characteristic polynomial is $s^3+s^2+2s+3$, with the coefficients in reverse order.
+@@ option C | incorrect
+The output row $[0\ 0\ 1]$ gives numerator $s^2$ instead of 1.
+@@ option D | incorrect
+It has both the wrong denominator $s^3+s^2+2s+3$ and the numerator $s^2$.
+@@ takeaways | GATE takeaway
+In this form, $x_1$ gives numerator 1, $x_2$ gives $s$ and $x_3$ gives $s^2$.
+
+=== 2019 | EC | 1 | EC | 44
+status: verified
+derived: D
+@@ concept | Concept: distance and error probability
+With equally likely symbols in AWGN, the error probability depends only on the distance between the signal points.
+@@ understanding | Understanding the question
+Make the distance of the orthogonal pair equal to that of the antipodal pair.
+@@ solution | Step-by-step solution
+The optimal receiver gives $P_b=Q\left(\dfrac{d}{\sqrt{2N_0}}\right)$, where $d$ is the distance between the two signals.
+
+Antipodal pair $\pm\varphi_1$: $d=2$, so $d^2=4$.
+
+Orthogonal pair $\varphi_1$ and $\sqrt E\varphi_2$: $d^2=1+E$.
+
+Equal error probability needs $1+E=4$, so $E=3$.
+@@ final | Final answer
+**Option D - E = 3.**
+@@ option A | incorrect
+With $E=0$ the signals are on-off with $d^2=1$, giving a much higher error probability.
+@@ option B | incorrect
+$E=1$ gives ordinary orthogonal signalling with $d^2=2$, worse than antipodal.
+@@ option C | incorrect
+$E=2$ gives $d^2=3$, still smaller than the antipodal value of 4.
+@@ option D | correct
+It gives $d^2=1+3=4$, the same separation as the antipodal pair.
+@@ takeaways | GATE takeaway
+Compare squared distances in signal space to compare binary schemes.
+
+=== 2019 | EC | 1 | EC | 45
+status: verified
+derived: A
+@@ concept | Concept: responsivity of a photodiode
+Responsivity is photocurrent per unit optical power.
+@@ understanding | Understanding the question
+Derive the relation between responsivity, efficiency and wavelength.
+@@ solution | Step-by-step solution
+An optical power $P$ carries $P/(h\nu)$ photons per second. A fraction $\eta$ of them produce a collected electron, so $I=\eta qP/(h\nu)$. Hence
+$$R=\frac{I}{P}=\frac{\eta q}{h\nu}=\frac{\eta q\lambda}{hc}.$$
+Since $hc/q=1.24\ \mu$m V, $R=\dfrac{\eta\lambda}{1.24}$ A/W with $\lambda$ in micrometres.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Responsivity is proportional to both efficiency and wavelength, divided by 1.24.
+@@ option B | incorrect
+It makes responsivity fall as efficiency rises, which is physically impossible.
+@@ option C | incorrect
+The constant belongs in the denominator and efficiency in the numerator.
+@@ option D | incorrect
+It makes responsivity fall with both efficiency and wavelength, the reverse of the true dependence.
+@@ takeaways | GATE takeaway
+At $\lambda=1.24\ \mu$m an ideal detector gives 1 A/W.
+
+=== 2019 | EC | 1 | EC | 46
+status: verified
+derived: C
+@@ concept | Concept: superposition of magnetic fields
+Between two antiparallel currents the two fields point the same way.
+@@ understanding | Understanding the question
+Add the fields of the two wires at the given point.
+@@ solution | Step-by-step solution
+The point is at distance $r$ from W1 and $4r-r=3r$ from W2. By Ampere's law a long wire produces $B=\mu_0I/(2\pi d)$. Because the currents are opposite, the right-hand rule gives the same direction for both fields between the wires, so they add:
+$$B=\frac{\mu_0I}{2\pi r}+\frac{\mu_0(2I)}{2\pi(3r)}=\frac{\mu_0I}{2\pi r}\left(1+\frac23\right)=\frac{5\mu_0I}{6\pi r}.$$
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+This is the difference of the two fields, which would apply to currents in the same direction.
+@@ option B | incorrect
+It does not follow from distances $r$ and $3r$; the denominator 5 has no origin here.
+@@ option C | correct
+It is the sum of the two contributions at distances $r$ and $3r$.
+@@ option D | incorrect
+It has the units of a product of two fields, not of a magnetic flux density.
+@@ takeaways | GATE takeaway
+Opposite currents: fields add between the wires and subtract outside.
+
+=== 2019 | EC | 1 | EC | 47
+status: verified
+derived: D
+@@ concept | Concept: phase and group velocity
+For this dispersion relation the product of phase and group velocity equals c squared.
+@@ understanding | Understanding the question
+Relate the two velocities using the dispersion equation.
+@@ solution | Step-by-step solution
+Squaring, $c^2k^2=\omega^2-\omega_0^2$. Differentiating, $2c^2k=2\omega\,d\omega/dk$, so
+$$v_g=\frac{d\omega}{dk}=\frac{c^2k}{\omega}=\frac{c^2}{v_p}.$$
+Hence $v_pv_g=c^2$ and
+$$v_p=\frac{(3\times10^8)^2}{2\times10^8}=4.5\times10^8\text{ m/s}.$$
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+A phase velocity below $c$ is impossible in a hollow waveguide with this dispersion.
+@@ option B | incorrect
+Equal phase and group velocities would require $c$ itself, contradicting the given value.
+@@ option C | incorrect
+$v_p=c$ occurs only when there is no cutoff, and then the group velocity would also be $c$.
+@@ option D | correct
+It satisfies $v_pv_g=c^2$ with the given group velocity.
+@@ takeaways | GATE takeaway
+In a waveguide $v_g<c<v_p$ and $v_pv_g=c^2$.
+
+=== 2019 | EC | 1 | EC | 48
+status: verified
+derived: B
+@@ concept | Concept: Zener regulator limits
+The series resistor current is the sum of the Zener current and the load current.
+@@ understanding | Understanding the question
+Find the input voltages at which the Zener current is zero and at its maximum.
+@@ solution | Step-by-step solution
+While the Zener conducts, the load voltage is 20 V and $I_L=20/1000=20$ mA. The current through $R_1$ is $I_1=I_Z+I_L$, with $0\le I_Z\le60$ mA, so $20\le I_1\le80$ mA. The input is
+$$V_i=20+I_1R_1.$$
+Minimum: $20+0.020\times200=24$ V. Maximum: $20+0.080\times200=36$ V.
+@@ final | Final answer
+**Option B - 24 V to 36 V.**
+@@ option A | incorrect
+At 22 V the divider current is too small to feed the load at 20 V, so the Zener is off.
+@@ option B | correct
+Both limits follow from Zener currents of 0 and 60 mA added to the 20 mA load current.
+@@ option C | incorrect
+Below 24 V the Zener cannot reach breakdown, so this range is in the off region.
+@@ option D | incorrect
+Between 20 V and 24 V the diode is off, and the upper limit is well below 36 V.
+@@ takeaways | GATE takeaway
+The lower limit is set by the load, the upper limit by the Zener current rating.
+
+=== 2019 | EC | 1 | EC | 49
+status: verified
+derived: C
+@@ concept | Concept: next-state analysis
+Write the D input as a function of Q and the control input A.
+@@ understanding | Understanding the question
+Find the next state for both values of A from both states.
+@@ solution | Step-by-step solution
+The multiplexer passes $Q$ when $A=1$ and $\overline Q$ when $A=0$. The NAND gate combines the multiplexer output with $Q$, and its output is $D$.
+
+**A = 0:** $D=\overline{Q\cdot\overline Q}=\overline{0}=1$. The next state is 1 from either state: $0\to1$, and a self-loop at 1.
+
+**A = 1:** $D=\overline{Q\cdot Q}=\overline Q$. The flip-flop toggles: $0\to1$ and $1\to0$.
+
+Diagram (C) shows these four transitions.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+It shows self-loops at both states for A = 0, but with A = 0 state 0 must go to state 1.
+@@ option B | incorrect
+It sends state 1 to state 0 for A = 0, whereas D is 1 whenever A is 0.
+@@ option C | correct
+It has 0 to 1 and a self-loop at 1 for A = 0, and toggling for A = 1.
+@@ option D | incorrect
+It assigns the toggle and hold actions to the wrong values of A.
+@@ takeaways | GATE takeaway
+Tabulate $D$ for each value of the select input; the next state equals $D$.
+
+=== 2019 | EC | 1 | EC | 50
+status: verified
+derived: C
+@@ concept | Concept: threshold drop in pass transistors
+An nMOS passes a high level only up to the gate voltage minus the threshold.
+@@ understanding | Understanding the question
+Find the highest voltage each output capacitor can reach.
+@@ solution | Step-by-step solution
+An nMOS stops conducting when $V_{GS}$ falls to $V_T$, so its output cannot exceed $V_G-V_T$.
+
+**Circuit 1:** the first transistor has its gate at 3 V, so it delivers $3-0.6=2.4$ V. This voltage drives the **gate** of the second transistor, whose output is then limited to $2.4-0.6=1.8$ V.
+
+**Circuit 2:** all three transistors are in series with every gate at 3 V. The first gives at most 2.4 V, and the following ones pass 2.4 V without further loss because each gate is still at 3 V. So Vout2 = 2.4 V.
+@@ final | Final answer
+**Option C - 1.8 and 2.4.**
+@@ option A | incorrect
+The series chain of circuit 2 loses the threshold only once, so its output is not 1.2 V.
+@@ option B | incorrect
+Circuit 1 suffers two threshold drops because one output drives the next gate.
+@@ option C | correct
+There are two drops in the gate-cascaded circuit and one drop in the series circuit.
+@@ option D | incorrect
+It assigns the single drop to the cascaded circuit and two drops to the series chain.
+@@ takeaways | GATE takeaway
+Drops accumulate when a passed signal drives a gate, not when it passes through series channels.
+
+=== 2019 | EC | 1 | EC | 51
+status: verified
+derived: 0.23
+@@ concept | Concept: time-varying first order circuit
+Differentiate the loop equation to obtain a separable equation in the current.
+@@ understanding | Understanding the question
+Solve the loop equation when the resistance changes linearly with time.
+@@ solution | Step-by-step solution
+KVL gives $V_s=R(t)\,i(t)+\dfrac1C\displaystyle\int i\,dt$. Differentiating (the source is constant),
+$$R\frac{di}{dt}+i\frac{dR}{dt}+\frac{i}{C}=0.$$
+With $R=1-t/3$ and $dR/dt=-1/3$:
+$$\left(1-\frac t3\right)\frac{di}{dt}=-\frac23\,i.$$
+Separating, $\dfrac{di}{i}=-\dfrac23\dfrac{dt}{1-t/3}$, which integrates to $\ln i=2\ln(1-t/3)$ using $i(0)=1$. Thus $i(t)=(1-t/3)^2$. At $t=T/2=1.5$ s, $i=(0.5)^2=0.25$ A.
+@@ final | Final answer
+**Answer: 0.25 A.**
+@@ takeaways | GATE takeaway
+Do not use $e^{-t/RC}$ when $R$ depends on time.
+
+=== 2019 | EC | 1 | EC | 52
+status: verified
+derived: 5.99
+@@ concept | Concept: marginal stability by Routh array
+A zero row in the Routh array signals a pair of roots on the imaginary axis.
+@@ understanding | Understanding the question
+Find the gain at which the closed-loop system has a pair of purely imaginary poles.
+@@ solution | Step-by-step solution
+The characteristic equation is $1+\dfrac{K}{s(s^2+3s+2)}=0$, that is
+$$s^3+3s^2+2s+K=0.$$
+For a cubic $s^3+a_2s^2+a_1s+a_0$ the roots cross the imaginary axis when $a_2a_1=a_0$. So $K=3\times2=6$. Then the equation factors as $(s+3)(s^2+2)=0$, with poles at $\pm j\sqrt2$.
+@@ final | Final answer
+**Answer: 6.00.**
+@@ takeaways | GATE takeaway
+Cubic stability condition: $a_2a_1>a_0$.
+
+=== 2019 | EC | 1 | EC | 53
+status: verified
+derived: 5.24
+@@ concept | Concept: Cauchy-Euler equation
+Try a power solution x^m and solve the auxiliary equation.
+@@ understanding | Understanding the question
+Solve the equidimensional equation and apply the two conditions.
+@@ solution | Step-by-step solution
+Substituting $y=x^m$ gives $m(m-1)-3m+3=0$, that is $m^2-4m+3=0$, so $m=1,3$. Hence $y=c_1x+c_2x^3$.
+
+From $y(1)=1$: $c_1+c_2=1$. From $y(2)=14$: $2c_1+8c_2=14$. Solving, $c_2=2$ and $c_1=-1$.
+
+So $y(1.5)=-1.5+2\times3.375=5.25$.
+@@ final | Final answer
+**Answer: 5.25.**
+@@ takeaways | GATE takeaway
+For $x^2y''+axy'+by=0$ the auxiliary equation is $m(m-1)+am+b=0$.
+
+=== 2019 | EC | 1 | EC | 54
+status: verified
+derived: -27.01
+@@ concept | Concept: Parseval's theorem
+Squared error in frequency equals 2 pi times the squared error in time.
+@@ understanding | Understanding the question
+Choose the three taps that minimise the energy of the difference sequence.
+@@ solution | Step-by-step solution
+By Parseval's theorem, $E=2\pi\sum_n|h[n]-g[n]|^2$. The error is smallest when $g[n]$ copies $h[n]$ exactly on its support, and the best support of three consecutive samples keeping the most energy is $n=-1,0,1$. So $g[-1]=-3$, $g[0]=4$, $g[1]=3$. Then
+$$10g[-1]+g[1]=10(-3)+3=-27.$$
+@@ final | Final answer
+**Answer: -27.00.**
+@@ takeaways | GATE takeaway
+Truncation (a rectangular window) is the least-squares FIR approximation.
+
+=== 2019 | EC | 1 | EC | 55
+status: verified
+derived: 17.40
+@@ concept | Concept: output power spectral density
+Uncorrelated processes add in power spectral density.
+@@ understanding | Understanding the question
+Integrate the spectra of the filtered noise and of the additive process.
+@@ solution | Step-by-step solution
+Since $X$ and $Z$ are uncorrelated (and $X$ is zero mean),
+$$S_Y(f)=|H(f)|^2S_X(f)+S_Z(f).$$
+The first part is $0.25\times5=1.25$ W/Hz over 10 Hz, contributing 12.5 W. The second is the area of the triangle: $\tfrac12\times10\times1=5$ W. The total power is $12.5+5=17.5$ W.
+@@ final | Final answer
+**Answer: 17.50 W.**
+@@ takeaways | GATE takeaway
+Square the magnitude response before multiplying by the input PSD.
+
+=== 2019 | EC | 1 | EC | 56
+status: verified
+derived: 11.80
+@@ concept | Concept: bit rate of a PCM stream
+Bit rate equals sampling rate times bits per sample.
+@@ understanding | Understanding the question
+Find the highest frequency of the AM signal and then the PCM bit rate.
+@@ solution | Step-by-step solution
+The upper sideband of the AM signal extends to $f_c+15=615$ kHz, so the Nyquist rate is $2\times615=1230$ kHz. The sampling rate is $1.2\times1230=1476$ kHz. A 256-level quantizer needs $K=\log_2256=8$ bits. The bit rate is
+$$1476\times10^3\times8=11.808\times10^6\ \text{bits/s}.$$
+@@ final | Final answer
+**Answer: 11.81 Mbps.**
+@@ takeaways | GATE takeaway
+Sample according to the highest frequency of the signal actually sampled, here the modulated one.
+
+=== 2019 | EC | 1 | EC | 57
+status: verified
+derived: 0.1
+@@ concept | Concept: MAP threshold with uniform noise
+Decide for the symbol whose prior-weighted density is larger.
+@@ understanding | Understanding the question
+Choose the threshold that minimises the weighted error areas.
+@@ solution | Step-by-step solution
+Given $X=-1$, $Y$ is uniform on $[-3,1]$; given $X=+1$, on $[-1,3]$; each density is $1/4$. In the overlap $[-1,1]$ the weighted densities are $0.2/4=0.05$ for $-1$ and $0.8/4=0.2$ for $+1$. Since $+1$ is always more likely there, the whole overlap should be decided as $+1$, giving $\theta=-1$.
+
+An error then occurs only when $X=-1$ and $Y>-1$: probability $0.2\times\dfrac{2}{4}=0.1$. No $X=+1$ sample can fall below $-1$.
+@@ final | Final answer
+**Answer: 0.1.**
+@@ takeaways | GATE takeaway
+With flat densities the optimum threshold sits at an end of the overlap region.
+
+=== 2019 | EC | 1 | EC | 58
+status: verified
+derived: 0.230
+@@ concept | Concept: Beer-Lambert absorption
+The power inside an absorbing layer decays exponentially with depth.
+@@ understanding | Understanding the question
+Find the fraction of the power entering the germanium that is absorbed, then solve for thickness.
+@@ solution | Step-by-step solution
+The oxide reflects one quarter of 20 mW, leaving 15 mW. One third (5 mW) reflects at the oxide-germanium interface, so 10 mW enters the germanium. Of this, 5 mW is absorbed and 5 mW is transmitted. Half of the entering power therefore survives:
+$$e^{-\alpha T}=\frac12\quad\Rightarrow\quad T=\frac{\ln2}{\alpha}=\frac{0.693}{3\times10^4}=2.31\times10^{-5}\text{ cm}=0.231\ \mu\text{m}.$$
+@@ final | Final answer
+**Answer: 0.231 um.**
+@@ takeaways | GATE takeaway
+Apply Beer-Lambert only to the power that actually enters the absorbing layer.
+
+=== 2019 | EC | 1 | EC | 59
+status: verified
+derived: 34.00
+@@ concept | Concept: diode equation in reverse bias
+The reverse current approaches the saturation value exponentially.
+@@ understanding | Understanding the question
+Solve the diode equation for a current of 75 percent of saturation in the reverse direction.
+@@ solution | Step-by-step solution
+The diode equation is $I=I_s\left(e^{V/V_T}-1\right)$. A reverse current of 75 percent of saturation means $I=-0.75I_s$, so $e^{V/V_T}=0.25$ and $V=-V_T\ln4$. The thermal voltage is
+$$V_T=\frac{kT}{q}=\frac{1.38\times10^{-23}\times300}{1.602\times10^{-19}}=25.84\text{ mV}.$$
+So $|V|=25.84\times1.3863=35.83$ mV.
+@@ final | Final answer
+**Answer: 35.83 mV.**
+@@ takeaways | GATE takeaway
+Planck's constant is a distractor; only $kT/q$ is needed.
+
+=== 2019 | EC | 1 | EC | 60
+status: verified
+derived: 25.40
+@@ concept | Concept: square-law saturation current
+A long-channel MOSFET follows the square law in saturation.
+@@ understanding | Understanding the question
+Apply the square-law formula with the given mobility, capacitance and geometry.
+@@ solution | Step-by-step solution
+In saturation
+$$I_{Dsat}=\frac12\mu_nC_{ox}\frac WL(V_G-V_T)^2.$$
+Here $\mu_nC_{ox}=800\times3.45\times10^{-7}=2.76\times10^{-4}$ A/V$^2$ and $W/L=10$. The overdrive is $5-0.7=4.3$ V. So
+$$I_{Dsat}=\tfrac12\times2.76\times10^{-4}\times10\times18.49=25.52\times10^{-3}\text{ A}.$$
+The doping and permittivity are not needed because $V_T$ is given and bulk-charge effects are neglected.
+@@ final | Final answer
+**Answer: 25.52 mA.**
+@@ takeaways | GATE takeaway
+Ignore data already absorbed into the given threshold voltage.
+
+=== 2019 | EC | 1 | EC | 61
+status: verified
+derived: 1.71
+@@ concept | Concept: waveguide cutoff frequencies
+The TEmn cutoff is (c/2) times the square root of (m/a)^2 + (n/b)^2.
+@@ understanding | Understanding the question
+Write both cutoff frequencies and apply the given ratio.
+@@ solution | Step-by-step solution
+The cutoff frequencies are
+$$f_{10}=\frac{c}{2w},\qquad f_{11}=\frac c2\sqrt{\frac1{w^2}+\frac1{h^2}}.$$
+Their ratio is $f_{11}/f_{10}=\sqrt{1+(w/h)^2}=2$. Hence $(w/h)^2=3$ and $w/h=\sqrt3=1.732$.
+@@ final | Final answer
+**Answer: 1.73.**
+@@ takeaways | GATE takeaway
+Divide by $f_{10}$ first; the constants cancel.
+
+=== 2019 | EC | 1 | EC | 62
+status: verified
+derived: 3.2
+@@ concept | Concept: charging through a diode
+An ideal diode lets the capacitor charge but never discharge back into the source.
+@@ understanding | Understanding the question
+Charge the capacitor during the positive half cycle and see what happens in the negative half.
+@@ solution | Step-by-step solution
+The time constant is $\tau=RC=500\times10\times10^{-6}=5$ ms. From 0 to 2 ms the source is $+10$ V and the diode conducts:
+$$V_C=10\left(1-e^{-t/5\text{ms}}\right),\qquad V_C(2\text{ ms})=10(1-e^{-0.4})=3.30\text{ V}.$$
+From 2 ms to 4 ms the source is $-10$ V, so the diode is reverse biased and no current flows. The capacitor holds its voltage, so $V_C(3\text{ ms})=3.30$ V.
+@@ final | Final answer
+**Answer: 3.3 V.**
+@@ takeaways | GATE takeaway
+With no discharge path, the capacitor voltage is frozen when the diode is off.
+
+=== 2019 | EC | 1 | EC | 63
+status: verified
+derived: 0.210
+@@ concept | Concept: inverter switching point
+At the mid-point both transistors are saturated and carry equal currents.
+@@ understanding | Understanding the question
+Equate the saturation currents at an input of half the supply.
+@@ solution | Step-by-step solution
+At $V_{in}=V_{out}=1.5$ V both devices are in saturation:
+$$\mu_nC_{ox}\left(\tfrac WL\right)_n(V_I-V_{tn})^2=\mu_pC_{ox}\left(\tfrac WL\right)_p(V_{dd}-V_I-|V_{tp}|)^2.$$
+The overdrives are $1.5-0.7=0.8$ V and $3-1.5-0.9=0.6$ V. So
+$$\frac{(W/L)_n}{(W/L)_p}=\frac{40\times0.36}{100\times0.64}=\frac{14.4}{64}=0.225.$$
+@@ final | Final answer
+**Answer: 0.225.**
+@@ takeaways | GATE takeaway
+A larger pMOS is needed because of its lower mobility and higher threshold.
+
+=== 2019 | EC | 1 | EC | 64
+status: verified
+derived: -905.0
+@@ concept | Concept: common-source amplifier with current-source load
+The gain is minus gm times the parallel output resistances.
+@@ understanding | Understanding the question
+Find the bias current from the reference branch, then the transconductance and output resistance.
+@@ solution | Step-by-step solution
+The reference branch has two identical diode-connected pMOS transistors in series across $V_{dd}=4$ V, so each has $V_{SG}=2$ V:
+$$I_D=\tfrac12\times30\times10^{-6}\times10\times(2-1)^2=150\ \mu\text{A}.$$
+The mirror copies 150 $\mu$A into the output branch. The nMOS transconductance is
+$$g_m=\sqrt{2\mu_nC_{ox}(W/L)I_D}=\sqrt{2\times60\times10^{-6}\times5\times150\times10^{-6}}=300\ \mu\text{S}.$$
+The output resistance is $r_{ds}\parallel r_{ds}=3$ M$\Omega$. The gain is
+$$A_v=-g_m(r_{ds}\parallel r_{ds})=-300\times10^{-6}\times3\times10^6=-900.$$
+Channel length modulation is ignored for the bias currents only; $r_{ds}$ still sets the small-signal gain.
+@@ final | Final answer
+**Answer: -900** (the official key accepts the magnitude 900 as well).
+@@ takeaways | GATE takeaway
+Bias with the square law, then use $r_{ds}$ only in the small-signal model.
+
+=== 2019 | EC | 1 | EC | 65
+status: verified
+derived: 5.9
+@@ concept | Concept: current mirrors and full current steering
+A mirror scales current by the ratio of W/L; a fully unbalanced pair sends all tail current to one side.
+@@ understanding | Understanding the question
+Follow the current from the reference source to the output through two mirrors.
+@@ solution | Step-by-step solution
+**Tail current:** the bottom mirror scales the 1 mA reference by $(W/L)$ ratio $3/2$, giving 1.5 mA.
+
+**Differential pair:** $V_1=0$ switches the left transistor off and $V_2=V_{dd}$ turns the right one on, so all 1.5 mA flows in the right branch, through the diode-connected pMOS with $W/L=10$.
+
+**Output mirror:** the output pMOS has $W/L=40$, four times larger, so $I_{out}=4\times1.5=6$ mA.
+@@ final | Final answer
+**Answer: 6.0 mA.**
+@@ takeaways | GATE takeaway
+Check which side of the pair is off before applying the mirror ratios.

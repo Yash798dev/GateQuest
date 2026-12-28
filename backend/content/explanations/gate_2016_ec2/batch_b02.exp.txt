@@ -1,0 +1,550 @@
+# GATE 2016 EC-2 - b02
+
+=== 2016 | EC-2 | 2 | EC | 36
+status: verified
+derived: 0.6
+@@ concept | Concept: stability of forward Euler
+For $x'=\lambda x$ stability needs $|1+h\lambda|\le1$.
+@@ understanding | Understanding the question
+Find the largest step size for a stable Euler iteration.
+@@ solution | Step-by-step solution
+The Euler update is $x_{n+1}=x_n+h(-3x_n+2)=(1-3h)x_n+2h$. It stays bounded when
+$$|1-3h|<1\iff0<h<\tfrac23.$$
+So the limit is $h=0.667$.
+@@ final | Final answer
+**0.667** (accept 0.6 to 0.7)
+@@ takeaways | GATE takeaway
+The forcing term does not affect stability, only the coefficient of x_n.
+
+=== 2016 | EC-2 | 2 | EC | 37
+status: verified
+derived: -0.03
+@@ concept | Concept: Green's theorem
+$\oint P\,dx+Q\,dy=\iint(Q_x-P_y)\,dA$.
+@@ understanding | Understanding the question
+Evaluate the closed line integral around the unit circle.
+@@ solution | Step-by-step solution
+$P=xy^2$ and $Q=x^2y$, so $Q_x-P_y=2xy-2xy=0$. By Green's theorem the integral is zero. Equivalently, the integrand is $d(x^2y^2/2)$, an exact differential.
+@@ final | Final answer
+**0**
+@@ takeaways | GATE takeaway
+A closed integral of an exact differential is always zero.
+
+=== 2016 | EC-2 | 2 | EC | 38
+status: verified
+derived: 0.32
+@@ concept | Concept: probability from a joint density
+Integrate the density over the required region.
+@@ understanding | Understanding the question
+Integrate x + y over the lower triangle of the unit square.
+@@ solution | Step-by-step solution
+$$P=\int_0^1\int_0^{1-x}(x+y)\,dy\,dx=\int_0^1\left[x(1-x)+\frac{(1-x)^2}{2}\right]dx=\frac16+\frac16=\frac13.$$
+
+The region is the triangle below the line x + y = 1 inside the unit square.
+@@ final | Final answer
+**0.333** (accept 0.32 to 0.34)
+@@ takeaways | GATE takeaway
+Sketch the region before setting the limits.
+
+=== 2016 | EC-2 | 2 | EC | 39
+status: verified
+derived: 2.9
+@@ concept | Concept: block triangular determinant
+The determinant is the product of the determinants of the diagonal blocks.
+@@ understanding | Understanding the question
+Use determinant and trace to find a and b.
+@@ solution | Step-by-step solution
+The lower-left $2\times2$ block is zero, so
+$$\det A=\begin{vmatrix}a&0\\2&5\end{vmatrix}\begin{vmatrix}2&4\\0&b\end{vmatrix}=5a\cdot2b=10ab=100.$$
+So $ab=10$. Trace: $a+5+2+b=14$, so $a+b=7$. Hence $\{a,b\}=\{5,2\}$ and $|a-b|=3$.
+@@ final | Final answer
+**3**
+@@ takeaways | GATE takeaway
+Spot the block triangular structure to avoid a full expansion.
+
+=== 2016 | EC-2 | 2 | EC | 40
+status: verified
+derived: D
+@@ concept | Concept: symmetry
+Nodes on the plane of symmetry between a and b are at the mid potential.
+@@ understanding | Understanding the question
+Use the mirror symmetry to solve the network.
+@@ solution | Step-by-step solution
+Put $a=+1$ V and $b=-1$ V. By symmetry the right corner and the inner centre node are at 0 V. Let the inner node near $a$ be $v$ and the one near $b$ be $-v$. KCL at the node near $a$:
+$$(v-1)+(v-0)+(v+v)=0\Rightarrow v=\tfrac14.$$
+Current from $a$: $2$ (to $b$) $+1$ (to the corner) $+\tfrac34=3.75$ A.
+$$R_{ab}=\frac{2}{3.75}=\frac{8}{15}\ \Omega$$
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+One sixth of an ohm is far too small for paths that include a single 1 ohm branch.
+@@ option B | incorrect
+One third would need three separate 1 ohm paths directly between a and b.
+@@ option C | incorrect
+This value does not follow from the node equations of the symmetric network.
+@@ option D | correct
+The total current of 15/4 amperes for 2 volts gives exactly eight fifteenths.
+@@ takeaways | GATE takeaway
+A resistor joining two equipotential nodes can be removed.
+
+=== 2016 | EC-2 | 2 | EC | 41
+status: verified
+derived: 4.9
+@@ concept | Concept: nodal analysis with a dependent source
+Write KCL at the middle node with $v_x$ expressed through the node voltage.
+@@ understanding | Understanding the question
+Find the current in the 3 ohm resistor.
+
+Set up one node equation for the circuit.
+@@ solution | Step-by-step solution
+Let the node voltage be $V$. Then $v_x=\dfrac58V$.
+$$\frac{60-V}{5}+0.04\left(\tfrac58V\right)=\frac V8$$
+$$12=0.3V\Rightarrow V=40\ \text V,\qquad I_{R_2}=\frac{40}{8}=5\ \text A.$$
+@@ final | Final answer
+**5 A**
+@@ takeaways | GATE takeaway
+Express the controlling variable in terms of the node voltage first.
+
+=== 2016 | EC-2 | 2 | EC | 42
+status: verified
+derived: 0.04
+@@ concept | Concept: impulse invariance
+A pole at $s=p$ maps to $z=e^{pT}$.
+@@ understanding | Understanding the question
+Map the analog poles and find the constant term of the denominator.
+@@ solution | Step-by-step solution
+$$H(s)=\frac{1}{s+2}+\frac1{s+4}.$$
+With $T=0.5$ s the poles map to $e^{-1}$ and $e^{-2}$. The constant term is their product:
+$$k=e^{-1}e^{-2}=e^{-3}=0.0498.$$
+Check: $e^{-1}+e^{-2}=0.5032$.
+@@ final | Final answer
+**0.0498** (accept 0.04 to 0.06)
+@@ takeaways | GATE takeaway
+Product of the z poles is the constant term of the denominator.
+
+=== 2016 | EC-2 | 2 | EC | 43
+status: verified
+derived: 5.9
+@@ concept | Concept: upsampling and the DFT
+Inserting zeros in time repeats the spectrum periodically.
+@@ understanding | Understanding the question
+Relate the 12-point DFT to the 4-point DFT.
+@@ solution | Step-by-step solution
+$x_1$ is $x$ with two zeros after each sample, so
+$$X_1[k]=\sum_{m=0}^{3}x[m]e^{-j2\pi k(3m)/12}=X[k\bmod4].$$
+$X_1[8]=X[0]=12$ and $X_1[11]=X[3]=-2j$, so the ratio magnitude is 6.
+@@ final | Final answer
+**6**
+@@ takeaways | GATE takeaway
+Zero insertion by L gives L copies of the original DFT.
+
+=== 2016 | EC-2 | 2 | EC | 44
+status: verified
+derived: 99
+@@ concept | Concept: energy transfer
+All inductor energy moves to the capacitor before the diode blocks the reverse current.
+@@ understanding | Understanding the question
+Find the final capacitor voltage after the switch opens.
+@@ solution | Step-by-step solution
+Before opening, $i_L=10/1=10$ A and the capacitor is uncharged. After opening, the inductor current charges the capacitor through the diode. When $i_L$ reaches zero the diode blocks, holding the voltage.
+$$\tfrac12Li^2=\tfrac12CV^2\Rightarrow V=10\sqrt{\frac{10^{-3}}{10^{-5}}}=100\ \text V.$$
+@@ final | Final answer
+**100 V**
+@@ takeaways | GATE takeaway
+The diode turns an LC oscillation into a one-time energy transfer.
+
+=== 2016 | EC-2 | 2 | EC | 45
+status: verified
+derived: B
+@@ concept | Concept: inversion charge
+Above threshold $Q_{inv}=C_{ox}(V_G-V_T)$ is linear in $V_G$.
+@@ understanding | Understanding the question
+Extrapolate the linear inversion charge.
+@@ solution | Step-by-step solution
+Each 0.5 V step adds $2\times10^{11}$ cm$^{-2}$. So at 1.8 V:
+$$n=4\times10^{11}+2\times10^{11}=6\times10^{11}\ \text{cm}^{-2}.$$
+This implies $V_T=0.3$ V.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+This adds far less than the constant increment per half volt.
+@@ option B | correct
+Linear growth with gate voltage adds the same amount for each equal step.
+@@ option C | incorrect
+This assumes the charge grows by a ratio instead of by a fixed difference.
+@@ option D | incorrect
+A quadratic law would apply to current, not to the inversion charge.
+@@ takeaways | GATE takeaway
+Inversion charge is linear in the gate overdrive.
+
+=== 2016 | EC-2 | 2 | EC | 46
+status: verified
+derived: C
+@@ concept | Concept: breakdown voltage of a one-sided junction
+$V_{BR}=\dfrac{\varepsilon E_{crit}^2}{2qN_D}$.
+@@ understanding | Understanding the question
+Relate breakdown voltage to the lightly doped side.
+@@ solution | Step-by-step solution
+Peak field $E=qN_DW/\varepsilon$ and voltage $V=\tfrac12EW$. Setting $E=E_{crit}$:
+$$V_{BR}=\frac{\varepsilon E_{crit}^2}{2qN_D}\Rightarrow N_DV_{BR}=\text{constant}.$$
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+The square root dependence belongs to the depletion width and capacitance.
+@@ option B | incorrect
+This relation would need the critical field to depend on the doping level.
+@@ option C | correct
+Breakdown voltage is inversely proportional to the doping of the lighter side.
+@@ option D | incorrect
+This says breakdown voltage rises with doping, which is the opposite of reality.
+@@ takeaways | GATE takeaway
+Lighter doping means higher breakdown voltage.
+
+=== 2016 | EC-2 | 2 | EC | 47
+status: verified
+derived: 30
+@@ concept | Concept: Poisson equation
+$\dfrac{dE}{dx}=\dfrac{qN_d^+}{\epsilon}$.
+@@ understanding | Understanding the question
+Integrate the uniform charge to find the length.
+@@ solution | Step-by-step solution
+$$E(L)=\frac{qN_d^+}{\epsilon}L\Rightarrow L=\frac{5\times10^4\times11.7\times8.85\times10^{-14}}{1.6\times10^{-19}\times10^{17}}=3.24\times10^{-6}\ \text{cm}=32.4\ \text{nm}.$$
+@@ final | Final answer
+**32.4 nm** (accept 30 to 34)
+@@ takeaways | GATE takeaway
+Uniform charge gives a linearly increasing field.
+
+=== 2016 | EC-2 | 2 | EC | 48
+status: verified
+derived: 1.18
+@@ concept | Concept: linear region current
+$I_D=k\left[(V_{GS}-V_T)V_{DS}-\tfrac12V_{DS}^2\right]$.
+@@ understanding | Understanding the question
+Use both small-signal parameters to find the threshold voltage.
+@@ solution | Step-by-step solution
+In the linear region $g_m=kV_{DS}$, so $k=\dfrac{0.5}{0.05}=10\ \mu$A/V².
+
+At $V_{DS}=0$, $g_d=k(V_{GS}-V_T)$, so $8=10(2-V_T)$ and $V_T=1.2$ V.
+@@ final | Final answer
+**1.2 V** (accept 1.18 to 1.22)
+@@ takeaways | GATE takeaway
+gm gives k in the linear region; gd at VDS = 0 gives the overdrive.
+
+=== 2016 | EC-2 | 2 | EC | 49
+status: verified
+derived: 1.9
+@@ concept | Concept: capacitor ripple with constant load
+While the diode is off, $V_C$ falls linearly at $I_O/C$.
+@@ understanding | Understanding the question
+Find the voltage drop during the discharge interval.
+@@ solution | Step-by-step solution
+Discharge rate: $\dfrac{I_O}{C}=\dfrac{1}{475\,\mu\text F}=2.105$ V/ms.
+
+The input rises at $40$ V/ms. Discharge lasts from one peak until the rising input meets $V_C$ at time $t$ after the peak:
+$$10-40(1-t)=10-2.105t\Rightarrow t=0.95\ \text{ms}.$$
+$$u=2.105\times0.95=2.0\ \text V$$
+@@ final | Final answer
+**2 V** (accept 1.9 to 2.2)
+@@ takeaways | GATE takeaway
+Ignoring the conduction time gives IT/C = 2.1 V, a close estimate.
+
+=== 2016 | EC-2 | 2 | EC | 50
+status: verified
+derived: 0.7
+@@ concept | Concept: RC charging with a comparator
+The output flips when $V_-$ crosses $V_+$.
+@@ understanding | Understanding the question
+Find when the inverting input falls to the reference level.
+@@ solution | Step-by-step solution
+With S closed, $V_-=10$ V, so $V_O=-5$ V and $V_+=V_O\times\dfrac{1}{1+4}=-1$ V.
+
+After opening, $V_-$ moves towards $-10$ V with $\tau=10\text k\times100\mu=1$ s:
+$$V_-=-10+20e^{-t}.$$
+Setting $V_-=-1$: $e^{-t}=0.45$, so $t_1=0.799$ s.
+@@ final | Final answer
+**0.8 s** (accept 0.7 to 0.9)
+@@ takeaways | GATE takeaway
+Find the threshold from the output state that exists before switching.
+
+=== 2016 | EC-2 | 2 | EC | 51
+status: verified
+derived: 400
+@@ concept | Concept: finite gain feedback
+$A_f=\dfrac{A}{1+A\beta}$.
+@@ understanding | Understanding the question
+Include the offset voltage and the finite gain.
+@@ solution | Step-by-step solution
+The non-inverting input is $25+5=30$ mV. The feedback factor is $\beta=\dfrac{1}{16}$.
+$$V_o=\frac{100}{1+100/16}\times30=\frac{100}{7.25}\times30=413.8\ \text{mV}$$
+@@ final | Final answer
+**413.8 mV** (accept 400 to 425)
+@@ takeaways | GATE takeaway
+With low open-loop gain, do not use the ideal gain 1 + R2/R1.
+
+=== 2016 | EC-2 | 2 | EC | 52
+status: verified
+derived: A
+@@ concept | Concept: address decoding
+An active-low chip select must be 0 exactly for addresses in the range.
+@@ understanding | Understanding the question
+Find the logic that is low only from 1000H to 2FFFH.
+@@ solution | Step-by-step solution
+The range has $A_{15}A_{14}=00$ and $A_{13}A_{12}=01$ or $10$. So the chip is selected when
+$$\overline{A_{15}}\,\overline{A_{14}}\,(A_{13}\oplus A_{12})=1.$$
+Complementing for the active-low signal:
+$$\overline{CS}=A_{15}+A_{14}+(A_{13}A_{12}+\overline{A_{13}}\,\overline{A_{12}}).$$
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It is 0 only when A15 and A14 are low and A13 differs from A12, as required.
+@@ option B | incorrect
+This is low for most of the address space, so other devices would clash.
+@@ option C | incorrect
+This is the active-high selection condition, the complement of what is needed.
+@@ option D | incorrect
+It is low only for addresses with A15 and A14 both high, outside the range.
+@@ takeaways | GATE takeaway
+Derive the active-high condition, then apply De Morgan for active-low.
+
+=== 2016 | EC-2 | 2 | EC | 53
+status: verified
+derived: A
+@@ concept | Concept: RC settling
+Error $e^{-t/\tau}$ of full scale must fall below $\tfrac12$ LSB.
+@@ understanding | Understanding the question
+Find the settling time of the input and hence the sampling rate.
+@@ solution | Step-by-step solution
+Total capacitance: $255\times8$ pF $=2.04$ nF, so $\tau=75\times2.04$ nF $=153$ ns.
+
+Need $e^{-t/\tau}\le\dfrac{1}{2^9}$, so $t=\tau\ln512=954$ ns.
+$$f_s\approx\frac{1}{954\ \text{ns}}=1.05\ \text{MS/s}$$
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+A settling time of about 954 ns allows roughly one million samples per second.
+@@ option B | incorrect
+This rate would correspond to settling within only about one time constant.
+@@ option C | incorrect
+At this rate the period is 16 ns, far shorter than the 153 ns time constant.
+@@ option D | incorrect
+Such a rate ignores the large input capacitance of 255 comparators.
+@@ takeaways | GATE takeaway
+Half LSB accuracy for N bits needs (N+1) ln 2 time constants.
+
+=== 2016 | EC-2 | 2 | EC | 54
+status: verified
+derived: C
+@@ concept | Concept: unambiguous state machine
+For each state, no input combination may lead to two different next states.
+@@ understanding | Understanding the question
+Check each state for overlapping conditions with different targets.
+@@ solution | Step-by-step solution
+- **A:** to itself on $Y=1$ or $X=0,Z=1$; to B on $X=Y=Z=0$; to C on $X=1,Y=0$. No conflict.
+- **B:** stays on $Y=1$; to A on $Y=Z=0$; to C on $Y=0,Z=1$. Disjoint.
+- **C:** stays on $Z=0$; to A on $X=1,Z=1$; to B on $Y=1,Z=1$. For $X=Y=Z=1$ both A and B apply. **Ambiguous.**
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+The only overlapping conditions from A both lead back to A, so there is no conflict.
+@@ option B | incorrect
+The conditions leaving B never overlap, so each input has one next state.
+@@ option C | correct
+The input X = Y = Z = 1 satisfies two arcs from C that go to different states.
+@@ option D | incorrect
+State C has a conflicting input combination, so not all are unambiguous.
+@@ takeaways | GATE takeaway
+Test each pair of outgoing conditions for a common input.
+
+=== 2016 | EC-2 | 2 | EC | 55
+status: verified
+derived: 0.95
+@@ concept | Concept: critical damping
+The fastest response without overshoot has $\zeta=1$.
+@@ understanding | Understanding the question
+Choose k to make the closed loop critically damped.
+@@ solution | Step-by-step solution
+The closed-loop characteristic equation is $s^2+2s+k=0$. Then $\omega_n=\sqrt k$ and $2\zeta\sqrt k=2$. For $\zeta=1$, $k=1$.
+@@ final | Final answer
+**1**
+@@ takeaways | GATE takeaway
+No overshoot with fastest settling means critical damping.
+
+=== 2016 | EC-2 | 2 | EC | 56
+status: verified
+derived: 59.5
+@@ concept | Concept: marginal stability
+Zero gain and phase margins mean closed-loop poles on the $j\omega$ axis.
+@@ understanding | Understanding the question
+Find the gain at the edge of stability.
+
+Apply the Routh condition to the cubic.
+@@ solution | Step-by-step solution
+Characteristic equation: $s^3+6s^2+11s+6+k=0$. For a cubic, marginal stability occurs when the product of the middle coefficients equals that of the outer ones:
+$$6\times11=1\times(6+k)\Rightarrow k=60.$$
+@@ final | Final answer
+**60**
+@@ takeaways | GATE takeaway
+For s^3 + a s^2 + b s + c, the limit is ab = c.
+
+=== 2016 | EC-2 | 2 | EC | 57
+status: verified
+derived: 0.95
+@@ concept | Concept: asymptotic phase of a real pole
+Each pole falls at $-45^\circ$/decade from $p/10$ to $10p$.
+@@ understanding | Understanding the question
+Identify the third pole from the slopes of the phase plot.
+@@ solution | Step-by-step solution
+The pole at 0.1 acts from 0.01 to 1, and the pole at 10 from 1 to 100. The plot has slope $-90^\circ$/decade from 0.1 to 10, so the third pole adds $-45^\circ$/decade over exactly 0.1 to 10. Hence $p_1=1$.
+@@ final | Final answer
+**1**
+@@ takeaways | GATE takeaway
+A pole's phase ramp is centred on its corner frequency.
+
+=== 2016 | EC-2 | 2 | EC | 58
+status: verified
+derived: -1.01
+@@ concept | Concept: PSD of precoded signals
+$S_X(f)\propto|G(f)|^2\,|1+ke^{-j2\pi f3T}|^2$.
+@@ understanding | Understanding the question
+Choose k so the precoder cancels the spectrum at 1/(3T).
+@@ solution | Step-by-step solution
+At $f=\dfrac{1}{3T}$, $e^{-j2\pi\cdot3Tf}=e^{-j2\pi}=1$. The precoder factor is $|1+k|^2$. $G(f)$ is non-zero there, so a null needs $k=-1$.
+@@ final | Final answer
+**-1**
+@@ takeaways | GATE takeaway
+Spectral nulls can be placed by the precoder, independently of the pulse shape.
+
+=== 2016 | EC-2 | 2 | EC | 59
+status: verified
+derived: 0.24
+@@ concept | Concept: passband raised cosine
+$B=R_s(1+\alpha)$.
+@@ understanding | Understanding the question
+Find the roll-off that fills the channel.
+@@ solution | Step-by-step solution
+$R_s=\dfrac{4800}{4}=1200$ symbols/s. The channel width is $1500$ Hz:
+$$1200(1+\alpha)=1500\Rightarrow\alpha=0.25.$$
+
+Sixteen-level QAM carries four bits in each symbol.
+@@ final | Final answer
+**0.25**
+@@ takeaways | GATE takeaway
+Passband signalling needs twice the baseband bandwidth.
+
+=== 2016 | EC-2 | 2 | EC | 60
+status: verified
+derived: 99
+@@ concept | Concept: power of a random process
+Power is $E[X^2]$.
+@@ understanding | Understanding the question
+Compute the mean square value of the shifted, scaled process.
+@@ solution | Step-by-step solution
+$$E[X^2]=9E[V^2]-48E[V]+64=9\times4+0+64=100.$$
+Here $E[V^2]=R_v(0)=4$.
+
+Scaling by 3 multiplies the power of V by 9, and the cross term vanishes because V has zero mean.
+@@ final | Final answer
+**100**
+@@ takeaways | GATE takeaway
+The DC offset adds its square to the power.
+
+=== 2016 | EC-2 | 2 | EC | 61
+status: verified
+derived: 0.80
+@@ concept | Concept: conditional entropy for a given input
+$H(Y|x_0)=-\sum_jP(y_j|x_0)\log_2P(y_j|x_0)$.
+@@ understanding | Understanding the question
+Find the uncertainty of the output when zero was sent.
+@@ solution | Step-by-step solution
+Given $x_0$, the output is $y_0$ with probability $\tfrac34$ and $y_1$ with $\tfrac14$.
+$$H=-\tfrac34\log_2\tfrac34-\tfrac14\log_2\tfrac14=0.311+0.5=0.811\ \text{bits}.$$
+@@ final | Final answer
+**0.811** (accept 0.80 to 0.82)
+@@ takeaways | GATE takeaway
+Knowing the input, only the channel row's entropy remains.
+
+=== 2016 | EC-2 | 2 | EC | 62
+status: verified
+derived: A
+@@ concept | Concept: isolated capacitor
+With constant charge, $W=Q^2/(2C)$.
+@@ understanding | Understanding the question
+Find the energy after doubling the separation.
+@@ solution | Step-by-step solution
+Isolation keeps $Q$ fixed. $C=\varepsilon A/d$ halves when the separation doubles. So
+$$W=\frac{Q^2}{2C}\to2E.$$
+The extra energy comes from the work done pulling the plates apart.
+@@ final | Final answer
+**Option A - 2E.**
+@@ option A | correct
+The charge is fixed and capacitance halves, so the stored energy doubles.
+@@ option B | incorrect
+No square root appears, since energy varies inversely with capacitance.
+@@ option C | incorrect
+Unchanged energy would require no work to separate the attracting plates.
+@@ option D | incorrect
+Halving would apply if the voltage were held constant by a source.
+@@ takeaways | GATE takeaway
+Isolated means constant charge; connected to a source means constant voltage.
+
+=== 2016 | EC-2 | 2 | EC | 63
+status: verified
+derived: B
+@@ concept | Concept: fringing capacitance
+The real capacitance exceeds the parallel plate value, and $Z_0=\sqrt{L/C}$.
+@@ understanding | Understanding the question
+Bound the impedance using the parallel plate capacitance.
+@@ solution | Step-by-step solution
+The parallel-plate estimate per unit length is $C_{pp}=\varepsilon_0\varepsilon_rw/t$. Fringing fields add to this, so $C>C_{pp}$. Hence
+$$Z_0=\sqrt{\frac LC}<\sqrt{\frac{Lt}{\varepsilon_0\varepsilon_rw}}.$$
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+It would require a capacitance smaller than the parallel plate value.
+@@ option B | correct
+Extra fringing capacitance lowers the impedance below the parallel plate figure.
+@@ option C | incorrect
+The expression has width and thickness interchanged and the wrong direction.
+@@ option D | incorrect
+Here w over t is inverted, so it is not the parallel plate bound.
+@@ takeaways | GATE takeaway
+Fringing always increases capacitance and lowers Z0.
+
+=== 2016 | EC-2 | 2 | EC | 64
+status: verified
+derived: 0.09
+@@ concept | Concept: open stub
+An open stub has $Y=jY_0\tan\beta L$ and disappears when $\beta L=n\pi$.
+@@ understanding | Understanding the question
+Use the matched frequencies to find the stub length.
+@@ solution | Step-by-step solution
+The junction is matched ($\Gamma=0$) when the stub admittance is zero, because the 50 Ω resistor then matches the line. This needs $\beta L=n\pi$. The first such non-zero frequency in the plot is 1 GHz:
+$$\frac{2\pi\times10^9}{2\times10^8}L=\pi\Rightarrow L=0.1\ \text m.$$
+The line T1 does not change $|\Gamma|$.
+@@ final | Final answer
+**0.1 m**
+@@ takeaways | GATE takeaway
+A lossless line in front only rotates the phase of the reflection coefficient.
+
+=== 2016 | EC-2 | 2 | EC | 65
+status: verified
+derived: C
+@@ concept | Concept: uniform acceleration in a field
+$E=\Delta V/\text{spacing}$ and $s=\tfrac12at^2$.
+@@ understanding | Understanding the question
+Find how the transit time scales with d and V.
+@@ solution | Step-by-step solution
+The field is $E=\dfrac{2V}{2d}=\dfrac Vd$, so $a=\dfrac{qV}{md}$. Travelling a distance $d$:
+$$d=\tfrac12at^2\Rightarrow t=\sqrt{\frac{2md^2}{qV}}\propto\frac{d}{\sqrt V}.$$
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+This would be the law for drift at a velocity proportional to the field.
+@@ option B | incorrect
+The dependence on d and V is inverted relative to uniform acceleration.
+@@ option C | correct
+Acceleration goes as V over d, so time grows as d over the root of V.
+@@ option D | incorrect
+The distance travelled is itself d, which adds another factor of root d.
+@@ takeaways | GATE takeaway
+Write both acceleration and distance in terms of d before solving.

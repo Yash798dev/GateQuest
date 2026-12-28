@@ -1,0 +1,143 @@
+#Q 37 | Engineering Mathematics | Vector Analysis | Easy | 51
+If the vectors $e_1=(1,0,2)$, $e_2=(0,1,0)$ and $e_3=(-2,0,1)$ form an orthogonal basis of the three-dimensional real space $\mathbb R^3$, then the vector $u=(4,3,-3)\in\mathbb R^3$ can be expressed as
+(A) $u=-\frac25e_1-3e_2-\frac{11}5e_3$
+(B) $u=-\frac25e_1-3e_2+\frac{11}5e_3$
+(C) $u=-\frac25e_1+3e_2+\frac{11}5e_3$
+(D) $u=-\frac25e_1+3e_2-\frac{11}5e_3$
+#Q 38 | Engineering Mathematics | Calculus | Medium | 51
+A triangle in the xy-plane is bounded by the straight lines $2x=3y$, $y=0$ and $x=3$. The volume above the triangle and under the plane $x+y+z=6$ is __________
+#Q 39 | Engineering Mathematics | Complex Analysis | Easy | 51
+The values of the integral $\dfrac{1}{2\pi j}\displaystyle\oint_c\frac{e^z}{z-2}\,dz$ along a closed contour $c$ in anti-clockwise direction for (i) the point $z_0=2$ inside the contour $c$, and (ii) the point $z_0=2$ outside the contour $c$, respectively, are
+(A) (i) 2.72, (ii) 0
+(B) (i) 7.39, (ii) 0
+(C) (i) 0, (ii) 2.72
+(D) (i) 0, (ii) 7.39
+#Q 40 | Networks, Signals and Systems | Continuous-time Signals | Medium | 52
+A signal $2\cos\left(\frac{2\pi}{3}t\right)-\cos(\pi t)$ is the input to an LTI system with the transfer function $H(s)=e^s+e^{-s}$. If $C_k$ denotes the $k$th coefficient in the exponential Fourier series of the output signal, then $C_3$ is equal to
+(A) 0
+(B) 1
+(C) 2
+(D) 3
+#Q 41 | Networks, Signals and Systems | Discrete-time Signals | Easy | 52
+The ROC (region of convergence) of the z-transform of a discrete-time signal is represented by the shaded region in the z-plane. If the signal $x[n]=(2.0)^{|n|}$, $-\infty<n<+\infty$, then the ROC of its z-transform is represented by
+(A) Plot A: the disc inside $|z|<0.5$
+(B) Plot B: the region outside $|z|>2$
+(C) Plot C: the annulus $0.5<|z|<2$
+(D) Plot D: no shaded region (ROC does not exist)
+#FIG 52 0.14 0.285 0.87 0.745 | Four z-plane ROC sketches labelled (A) to (D).
+#Q 42 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 53
+Assume that the circuit in the figure has reached the steady state before time $t=0$ when the 3 $\Omega$ resistor suddenly burns out, resulting in an open circuit. The current $i(t)$ (in ampere) at $t=0^+$ is __________
+#FIG 53 0.33 0.152 0.66 0.282 | Bridge of 3 F, 2 F, 2 Ω, 3 Ω and a middle 2 Ω resistor fed by 12 V through 1 Ω.
+#Q 43 | Networks, Signals and Systems | Circuit Analysis | Medium | 53
+In the figure shown, the current $i$ (in ampere) is __________
+#FIG 53 0.37 0.40 0.69 0.595 | Network with a 1 A source, 5 Ω, four 1 Ω resistors and two 8 V sources.
+#Q 44 | Networks, Signals and Systems | Circuit Analysis | Easy | 54
+The z-parameter matrix $\begin{bmatrix}z_{11}&z_{12}\\z_{21}&z_{22}\end{bmatrix}$ for the two-port network shown is
+(A) $\begin{bmatrix}2&-2\\-2&2\end{bmatrix}$
+(B) $\begin{bmatrix}2&2\\2&2\end{bmatrix}$
+(C) $\begin{bmatrix}9&-3\\6&9\end{bmatrix}$
+(D) $\begin{bmatrix}9&3\\6&9\end{bmatrix}$
+#FIG 54 0.34 0.16 0.70 0.297 | Two-port with 3 Ω on top, 6 Ω below and crossed wires connecting the ports.
+#Q 45 | Networks, Signals and Systems | Discrete-time Signals | Medium | 54
+A continuous-time speech signal $x_a(t)$ is sampled at a rate of 8 kHz and the samples are subsequently grouped in blocks, each of size $N$. The DFT of each block is to be computed in real time using the radix-2 decimation-in-frequency FFT algorithm. If the processor performs all operations sequentially, and takes 20 µs for computing each complex multiplication (including multiplications by 1 and −1) and the time required for addition/subtraction is negligible, then the maximum value of $N$ is __________
+#Q 46 | Networks, Signals and Systems | Discrete-time Signals | Easy | 54
+The direct form structure of an FIR (finite impulse response) filter is shown in the figure. The filter can be used to approximate a
+(A) low-pass filter
+(B) high-pass filter
+(C) band-pass filter
+(D) band-stop filter
+#FIG 54 0.27 0.598 0.79 0.737 | FIR structure computing 5x[n] minus 5x[n-2].
+#Q 47 | Electronic Devices | BJT | Medium | 55
+The injected excess electron concentration profile in the base region of an npn BJT, biased in the active region, is linear, as shown in the figure. If the area of the emitter-base junction is 0.001 cm$^2$, $\mu_n=800$ cm$^2$/(V-s) in the base region and depletion layer widths are negligible, then the collector current $I_C$ (in mA) at room temperature is __________ (Given: thermal voltage $V_T=26$ mV at room temperature, electronic charge $q=1.6\times10^{-19}$ C)
+#FIG 55 0.28 0.185 0.775 0.376 | Linear excess electron profile from 10^14 per cubic centimetre to zero across a 0.5 µm base.
+#Q 48 | Electronic Devices | MOS Capacitor and MOSFET | Easy | 55
+Figures I and II show two MOS capacitors of unit area. The capacitor in Figure I has insulator materials X (of thickness $t_1=1$ nm and dielectric constant $\varepsilon_1=4$) and Y (of thickness $t_2=3$ nm and dielectric constant $\varepsilon_2=20$). The capacitor in Figure II has only insulator material X of thickness $t_{Eq}$. If the capacitors are of equal capacitance, then the value of $t_{Eq}$ (in nm) is __________
+#FIG 55 0.21 0.543 0.83 0.708 | MOS stack with two dielectrics and its single-dielectric equivalent.
+#Q 49 | Analog Circuits | Diode Circuits | Medium | 56
+The I-V characteristics of the zener diodes D1 and D2 are shown in Figure I. These diodes are used in the circuit given in Figure II. If the supply voltage is varied from 0 to 100 V, then breakdown occurs in
+(A) D1 only
+(B) D2 only
+(C) both D1 and D2
+(D) none of D1 and D2
+#FIG 56 0.28 0.119 0.78 0.299 | Reverse characteristics (D1: breakdown -80 V, D2: -70 V) and the series circuit.
+#Q 50 | Analog Circuits | Op-amp Circuits | Medium | 56
+For the circuit shown in the figure, $R_1=R_2=R_3=1\ \Omega$, $L=1\ \mu$H and $C=1\ \mu$F. If the input $V_{in}=\cos(10^6t)$, then the overall voltage gain $(V_{out}/V_{in})$ of the circuit is __________
+#FIG 56 0.25 0.47 0.79 0.646 | Non-inverting stage with L and R1 followed by an inverting stage with R2, C and R3.
+#Q 51 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 57
+In the circuit shown in the figure, the channel length modulation of all transistors is non-zero $(\lambda\ne0)$. Also, all transistors operate in saturation and have negligible body effect. The ac small signal voltage gain $(V_o/V_{in})$ of the circuit is
+(A) $-g_{m1}(r_{o1}\|r_{o2}\|r_{o3})$
+(B) $-g_{m1}\left(r_{o1}\|\frac1{g_{m3}}\|r_{o3}\right)$
+(C) $-g_{m1}\left(r_{o1}\|\left(\frac1{g_{m2}}\|r_{o2}\right)\|r_{o3}\right)$
+(D) $-g_{m1}\left(r_{o1}\|\left(\frac1{g_{m3}}\|r_{o3}\right)\|r_{o2}\right)$
+#FIG 57 0.37 0.135 0.70 0.356 | Common source M1 with loads M2 (gate tied to VDD) and M3 (gate at a dc bias VG).
+#Q 52 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 57
+In the circuit shown in the figure, transistor M1 is in saturation and has transconductance $g_m=0.01$ siemens. Ignoring internal parasitic capacitances and assuming the channel length modulation $\lambda$ to be zero, the small signal input pole frequency (in kHz) is __________
+#FIG 57 0.34 0.579 0.71 0.819 | Common source amplifier with 5 kΩ source resistance, 1 kΩ drain resistor and 50 pF from drain to gate.
+#Q 53 | Digital Circuits | Combinational Circuits | Medium | 58
+Following is the K-map of a Boolean function of five variables P, Q, R, S and X. The minimum sum-of-product (SOP) expression for the function is
+(A) $\bar P\bar QS\bar X+P\bar QS\bar X+Q\bar R\bar SX+QR\bar SX$
+(B) $\bar QS\bar X+Q\bar SX$
+(C) $\bar QSX+Q\bar S\bar X$
+(D) $\bar QS+Q\bar S$
+#FIG 58 0.24 0.152 0.825 0.333 | Two four-variable K-maps for X = 0 and X = 1.
+#Q 54 | Digital Circuits | Combinational Circuits | Medium | 58
+For the circuit shown in the figure, the delays of NOR gates, multiplexers and inverters are 2 ns, 1.5 ns and 1 ns, respectively. If all the inputs P, Q, R, S and T are applied at the same time instant, the maximum propagation delay (in ns) of the circuit is __________
+#FIG 58 0.27 0.579 0.78 0.79 | Two multiplexers with NOR gates and inverters; select lines driven by T and its complement.
+#Q 55 | Digital Circuits | Sequential Circuits | Hard | 59
+For the circuit shown in the figure, the delay of the bubbled NAND gate is 2 ns and that of the counter is assumed to be zero. If the clock (Clk) frequency is 1 GHz, then the counter behaves as a
+(A) mod-5 counter
+(B) mod-6 counter
+(C) mod-7 counter
+(D) mod-8 counter
+#FIG 59 0.37 0.128 0.70 0.342 | 3-bit synchronous counter with active-low reset from a NAND of Q2, Q1 and inverted Q0.
+#Q 56 | Control Systems | Routh-Hurwitz Stability and Root Locus | Easy | 59
+The first two rows in the Routh table for the characteristic equation of a certain closed-loop control system are given as
+
+| $s^3$ | 1 | $(2K+3)$ |
+|---|---|---|
+| $s^2$ | $2K$ | 4 |
+
+The range of K for which the system is stable is
+(A) $-2.0<K<0.5$
+(B) $0<K<0.5$
+(C) $0<K<\infty$
+(D) $0.5<K<\infty$
+#Q 57 | Control Systems | State Variable Analysis | Easy | 59
+A second-order linear time-invariant system is described by the following state equations
+$$\frac{d}{dt}x_1(t)+2x_1(t)=3u(t),\qquad\frac{d}{dt}x_2(t)+x_2(t)=u(t),$$
+where $x_1(t)$ and $x_2(t)$ are the two state variables and $u(t)$ denotes the input. If the output $c(t)=x_1(t)$, then the system is
+(A) controllable but not observable
+(B) observable but not controllable
+(C) both controllable and observable
+(D) neither controllable nor observable
+#Q 58 | Control Systems | Routh-Hurwitz Stability and Root Locus | Medium | 60
+The forward-path transfer function and the feedback-path transfer function of a single loop negative feedback control system are given as $G(s)=\dfrac{K(s+2)}{s^2+2s+2}$ and $H(s)=1$, respectively. If the variable parameter $K$ is real positive, then the location of the breakaway point on the root locus diagram of the system is __________
+#Q 59 | Communications | Random Processes | Easy | 60
+A wide sense stationary random process $X(t)$ passes through the LTI system shown in the figure. If the autocorrelation function of $X(t)$ is $R_X(\tau)$, then the autocorrelation function $R_Y(\tau)$ of the output $Y(t)$ is equal to
+(A) $2R_X(\tau)+R_X(\tau-T_0)+R_X(\tau+T_0)$
+(B) $2R_X(\tau)-R_X(\tau-T_0)-R_X(\tau+T_0)$
+(C) $2R_X(\tau)+2R_X(\tau-2T_0)$
+(D) $2R_X(\tau)-2R_X(\tau-2T_0)$
+#FIG 60 0.31 0.327 0.74 0.452 | Output equals the input minus the input delayed by T0.
+#Q 60 | Communications | Information Theory | Medium | 60
+A voice-grade AWGN (additive white Gaussian noise) telephone channel has a bandwidth of 4.0 kHz and two-sided noise power spectral density $\dfrac{\eta}{2}=2.5\times10^{-5}$ Watt per Hz. If information at the rate of 52 kbps is to be transmitted over this channel with arbitrarily small bit error rate, then the minimum bit-energy $E_b$ (in mJ/bit) necessary is __________
+#Q 61 | Communications | Digital Communications | Easy | 60
+The bit error probability of a memoryless binary symmetric channel is $10^{-5}$. If $10^5$ bits are sent over this channel, then the probability that not more than one bit will be in error is __________
+#Q 62 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 60
+Consider an air-filled rectangular waveguide with dimensions $a=2.286$ cm and $b=1.016$ cm. At 10 GHz operating frequency, the value of the propagation constant (per meter) of the corresponding propagating mode is __________
+#Q 63 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 61
+Consider an air-filled rectangular waveguide with dimensions $a=2.286$ cm and $b=1.016$ cm. The increasing order of the cut-off frequencies for different modes is
+(A) TE$_{01}$ < TE$_{10}$ < TE$_{11}$ < TE$_{20}$
+(B) TE$_{20}$ < TE$_{11}$ < TE$_{10}$ < TE$_{01}$
+(C) TE$_{10}$ < TE$_{20}$ < TE$_{01}$ < TE$_{11}$
+(D) TE$_{10}$ < TE$_{11}$ < TE$_{20}$ < TE$_{01}$
+#Q 64 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 61
+A radar operating at 5 GHz uses a common antenna for transmission and reception. The antenna has a gain of 150 and is aligned for maximum directional radiation and reception to a target 1 km away having radar cross-section of 3 m$^2$. If it transmits 100 kW, then the received power (in µW) is __________
+#Q 65 | Electromagnetics | Maxwell's Equations | Medium | 62
+Consider the charge profile shown in the figure. The resultant potential distribution is best described by
+(A) Plot A: V(x) rising smoothly through zero and dropping abruptly to zero at x = a and x = b
+(B) Plot B: V(x) with a jump at x = 0 and abrupt drops at x = a and x = b
+(C) Plot C: V(x) with a jump at x = 0 and constant values outside the charged region
+(D) Plot D: V(x) rising smoothly and continuously, constant outside the charged region
+#FIG 62 0.35 0.123 0.70 0.295 | Charge density: negative ρ2 from b to 0 and positive ρ1 from 0 to a.
+#FIG 62 0.15 0.328 0.85 0.68 | Four candidate potential distributions V(x), labelled (A) to (D).

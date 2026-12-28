@@ -1,0 +1,169 @@
+#Q 36 | Engineering Mathematics | Calculus | Medium | 10
+Let $f(x)=e^{x+x^2}$ for real $x$. From among the following, choose the Taylor series approximation of $f(x)$ around $x=0$, which includes all powers of $x$ less than or equal to 3.
+(A) $1+x+x^2+x^3$
+(B) $1+x+\frac32x^2+x^3$
+(C) $1+x+\frac32x^2+\frac76x^3$
+(D) $1+x+3x^2+7x^3$
+#Q 37 | Engineering Mathematics | Calculus | Medium | 10
+A three dimensional region $R$ of finite volume is described by
+$$x^2+y^2\le z^3;\quad 0\le z\le1,$$
+where $x,y,z$ are real. The volume of $R$ (up to two decimal places) is __________.
+#Q 38 | Engineering Mathematics | Vector Analysis | Medium | 10
+Let $I=\int_C(2z\,dx+2y\,dy+2x\,dz)$ where $x,y,z$ are real, and let $C$ be the straight line segment from point $A:(0,2,1)$ to point $B:(4,1,-1)$. The value of $I$ is __________.
+#Q 39 | Engineering Mathematics | Differential Equations | Medium | 11
+Which one of the following is the general solution of the first order differential equation
+$$\frac{dy}{dx}=(x+y-1)^2,$$
+where $x,y$ are real?
+(A) $y=1+x+\tan^{-1}(x+c)$, where $c$ is a constant.
+(B) $y=1+x+\tan(x+c)$, where $c$ is a constant.
+(C) $y=1-x+\tan^{-1}(x+c)$, where $c$ is a constant.
+(D) $y=1-x+\tan(x+c)$, where $c$ is a constant.
+#Q 40 | Engineering Mathematics | Calculus | Medium | 11
+Starting with $x=1$, the solution of the equation $x^3+x=1$, after two iterations of Newton-Raphson's method (up to two decimal places) is __________
+#Q 41 | Networks, Signals and Systems | Continuous-time Signals | Medium | 11
+Let $x(t)$ be a continuous time periodic signal with fundamental period $T=1$ seconds. Let $\{a_k\}$ be the complex Fourier series coefficients of $x(t)$, where $k$ is integer valued. Consider the following statements about $x(3t)$:
+
+I. The complex Fourier series coefficients of $x(3t)$ are $\{a_k\}$ where $k$ is integer valued
+II. The complex Fourier series coefficients of $x(3t)$ are $\{3a_k\}$ where $k$ is integer valued
+III. The fundamental angular frequency of $x(3t)$ is $6\pi$ rad/s
+
+For the three statements above, which one of the following is correct?
+(A) only II and III are true
+(B) only I and III are true
+(C) only III is true
+(D) only I is true
+#Q 42 | Networks, Signals and Systems | Discrete-time Signals | Medium | 11
+Two discrete-time signals $x[n]$ and $h[n]$ are both non-zero only for $n=0,1,2$, and are zero otherwise. It is given that
+$$x[0]=1,\quad x[1]=2,\quad x[2]=1,\quad h[0]=1.$$
+Let $y[n]$ be the linear convolution of $x[n]$ and $h[n]$. Given that $y[1]=3$ and $y[2]=4$, the value of the expression $(10y[3]+y[4])$ is __________.
+#Q 43 | Networks, Signals and Systems | Discrete-time Signals | Medium | 12
+Let $h[n]$ be the impulse response of a discrete-time linear time invariant (LTI) filter. The impulse response is given by
+$$h[0]=\tfrac13;\ h[1]=\tfrac13;\ h[2]=\tfrac13;\ \text{and } h[n]=0 \text{ for } n<0 \text{ and } n>2.$$
+Let $H(\omega)$ be the discrete-time Fourier transform (DTFT) of $h[n]$, where $\omega$ is the normalized angular frequency in radians. Given that $H(\omega_0)=0$ and $0<\omega_0<\pi$, the value of $\omega_0$ (in radians) is equal to __________.
+#Q 44 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Easy | 12
+The figure shows an RLC circuit excited by the sinusoidal voltage $100\cos(3t)$ Volts, where $t$ is in seconds. The ratio $\dfrac{\text{amplitude of }V_2}{\text{amplitude of }V_1}$ is __________.
+#FIG 12 0.31 0.425 0.70 0.562 | Series loop of 4 Ω, 1 H, 5 Ω and 1/36 F; V1 across 4 Ω plus 1 H, V2 across 5 Ω plus the capacitor.
+#Q 45 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 12
+In the circuit shown, the voltage $V_{IN}(t)$ is described by:
+$$V_{IN}(t)=\begin{cases}0, & t<0\\ 15\ \text{Volts}, & t\ge0\end{cases}$$
+where $t$ is in seconds. The time (in seconds) at which the current $I$ in the circuit will reach the value 2 Amperes is __________.
+#FIG 12 0.33 0.82 0.67 0.945 | 1 Ω in series with the parallel combination of 1 H and 2 H; I is the current into the 2 H branch.
+#Q 46 | Electronic Devices | Carrier Transport | Easy | 13
+The dependence of drift velocity of electrons on electric field in a semiconductor is shown below. The semiconductor has a uniform electron concentration of $n=1\times10^{16}$ cm$^{-3}$ and electronic charge $q=1.6\times10^{-19}$ C. If a bias of 5 V is applied across a 1 $\mu$m region of this semiconductor, the resulting current density in this region, in kA/cm$^2$, is __________.
+#FIG 13 0.27 0.222 0.74 0.43 | Drift velocity rises linearly to 10^7 cm/s at 5×10^5 V/cm and is constant beyond.
+#Q 47 | Electronic Devices | Carrier Transport | Medium | 13
+As shown, a uniformly doped Silicon (Si) bar of length $L=0.1$ $\mu$m with a donor concentration $N_D=10^{16}$ cm$^{-3}$ is illuminated at $x=0$ such that electron and hole pairs are generated at the rate of $G_L=G_{L0}\left(1-\frac{x}{L}\right)$, $0\le x\le L$, where $G_{L0}=10^{17}$ cm$^{-3}$s$^{-1}$. Hole lifetime is $10^{-4}$ s, electronic charge $q=1.6\times10^{-19}$ C, hole diffusion coefficient $D_p=100$ cm$^2$/s and low level injection condition prevails. Assuming a linearly decaying steady state excess hole concentration that goes to 0 at $x=L$, the magnitude of the diffusion current density at $x=L/2$, in A/cm$^2$, is __________.
+#FIG 13 0.20 0.718 0.80 0.862 | n-type silicon bar of length 0.1 µm illuminated from the end x = 0.
+#Q 48 | Electronic Devices | P-N Junction and Zener Diode | Medium | 14
+As shown, two Silicon (Si) abrupt $p$-$n$ junction diodes are fabricated with uniform donor doping concentrations of $N_{D1}=10^{14}$ cm$^{-3}$ and $N_{D2}=10^{16}$ cm$^{-3}$ in the $n$-regions of the diodes, and uniform acceptor doping concentrations of $N_{A1}=10^{14}$ cm$^{-3}$ and $N_{A2}=10^{16}$ cm$^{-3}$ in the $p$-regions of the diodes, respectively. Assuming that the reverse bias voltage is $\gg$ built-in potentials of the diodes, the ratio $C_2/C_1$ of their reverse bias capacitances for the same applied reverse bias, is ________.
+#FIG 14 0.29 0.282 0.70 0.405 | Two symmetric p-n diodes, doped 10^14 and 10^16 per cubic centimetre.
+#Q 49 | Electronic Devices | BJT | Medium | 14
+In the figure shown, the npn transistor acts as a switch. For the input $V_{in}(t)$ as shown in the figure, the transistor switches between the cut-off and saturation regions of operation, when T is large. Assume collector-to-emitter voltage at saturation $V_{CE(sat)}=0.2$ V and base-to-emitter voltage $V_{BE}=0.7$ V. The minimum value of the common-base current gain ($\alpha$) of the transistor for the switching should be __________.
+#FIG 14 0.22 0.582 0.78 0.795 | Pulse input of 2 V applied through 12 kΩ to the base; 4.8 kΩ collector resistor to +5 V.
+#Q 50 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 15
+For the circuit shown, assume that the NMOS transistor is in saturation. Its threshold voltage $V_{tn}=1$ V and its transconductance parameter $\mu_nC_{ox}\left(\frac{W}{L}\right)=1$ mA/V$^2$. Neglect channel length modulation and body bias effects. Under these conditions, the drain current $I_D$ in mA is __________.
+#FIG 15 0.29 0.215 0.69 0.458 | NMOS with a 3 MΩ and 5 MΩ gate divider from 8 V, 1 kΩ drain resistor and 1 kΩ source resistor.
+#Q 51 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 15
+For the DC analysis of the Common-Emitter amplifier shown, neglect the base current and assume that the emitter and collector currents are equal. Given that $V_T=25$ mV, $V_{BE}=0.7$ V, and the BJT output resistance $r_o$ is practically infinite. Under these conditions, the midband voltage gain magnitude, $A_v=|v_o/v_i|$ V/V, is __________.
+#FIG 15 0.22 0.683 0.78 0.90 | CE amplifier with R1 = 73 kΩ, R2 = 47 kΩ, RC = 2 kΩ, RE = 2 kΩ bypassed by CE, and RL = 8 kΩ.
+#Q 52 | Analog Circuits | Op-amp Circuits | Hard | 16
+The amplifier circuit shown in the figure is implemented using a compensated operational amplifier (op-amp), and has an open-loop voltage gain, $A_0=10^5$ V/V and an open-loop cut-off frequency, $f_c=8$ Hz. The voltage gain of the amplifier at 15 kHz, in V/V, is__________.
+#FIG 16 0.34 0.188 0.66 0.372 | Non-inverting amplifier with R1 = 1 kΩ and R2 = 79 kΩ.
+#Q 53 | Digital Circuits | Combinational Circuits | Easy | 16
+Which one of the following gives the simplified sum of products expression for the Boolean function $F=m_0+m_2+m_3+m_5$, where $m_0,m_2,m_3$ and $m_5$ are minterms corresponding to the inputs $A,B$ and $C$ with $A$ as the MSB and $C$ as the LSB?
+(A) $\bar AB+\bar A\bar B\bar C+A\bar BC$
+(B) $\bar A\bar C+\bar AB+A\bar BC$
+(C) $\bar A\bar C+A\bar B+A\bar BC$
+(D) $\bar ABC+\bar A\bar C+A\bar BC$
+#Q 54 | Digital Circuits | Sequential Circuits | Medium | 16
+A 4-bit shift register circuit configured for right-shift operation, i.e. $D_{in}\to A$, $A\to B$, $B\to C$, $C\to D$, is shown. If the present state of the shift register is $ABCD=1101$, the number of clock cycles required to reach the state $ABCD=1111$ is __________.
+#FIG 16 0.32 0.835 0.68 0.975 | Four-bit right shift register with serial input equal to A XOR D.
+#Q 55 | Digital Circuits | Computer Organization | Easy | 17
+The following FIVE instructions were executed on an 8085 microprocessor.
+
+MVI A, 33H
+MVI B, 78H
+ADD B
+CMA
+ANI 32H
+
+The Accumulator value immediately after the execution of the fifth instruction is
+(A) 00H
+(B) 10H
+(C) 11H
+(D) 32H
+#Q 56 | Digital Circuits | Sequential Circuits | Medium | 17
+A finite state machine (FSM) is implemented using the D flip-flops A and B, and logic gates, as shown in the figure below. The four possible states of the FSM are $Q_AQ_B=00,01,10,$ and $11$.
+
+Assume that $X_{IN}$ is held at a constant logic level throughout the operation of the FSM. When the FSM is initialized to the state $Q_AQ_B=00$ and clocked, after a few clock cycles, it starts cycling through
+(A) all of the four possible states if $X_{IN}=1$
+(B) three of the four possible states if $X_{IN}=0$
+(C) only two of the four possible states if $X_{IN}=1$
+(D) only two of the four possible states if $X_{IN}=0$
+#FIG 17 0.22 0.545 0.78 0.707 | Flip-flop A is fed by QA XOR QB and flip-flop B by NAND(QA, XIN).
+#Q 57 | Control Systems | Routh-Hurwitz Stability and Root Locus | Medium | 18
+A linear time invariant (LTI) system with the transfer function
+$$G(s)=\frac{K(s^2+2s+2)}{(s^2-3s+2)}$$
+is connected in unity feedback configuration as shown in the figure. For the closed loop system shown, the root locus for $0<K<\infty$ intersects the imaginary axis for $K=1.5$. The closed loop system is stable for
+(A) $K>1.5$
+(B) $1<K<1.5$
+(C) $0<K<1$
+(D) no positive value of $K$
+#FIG 18 0.23 0.20 0.69 0.297 | Unity negative feedback loop around G(s).
+#Q 58 | Control Systems | Routh-Hurwitz Stability and Root Locus | Medium | 18
+Which one of the following options correctly describes the locations of the roots of the equation $s^4+s^2+1=0$ on the complex plane?
+(A) Four left half plane (LHP) roots
+(B) One right half plane (RHP) root, one LHP root and two roots on the imaginary axis
+(C) Two RHP roots and two LHP roots
+(D) All four roots are on the imaginary axis
+#Q 59 | Control Systems | Frequency Response, Bode and Nyquist Plots | Easy | 18
+The Nyquist plot of the transfer function
+$$G(s)=\frac{K}{(s^2+2s+2)(s+2)}$$
+does not encircle the point $(-1+j0)$ for $K=10$ but does encircle the point $(-1+j0)$ for $K=100$. Then the closed loop system (having unity gain feedback) is
+(A) stable for $K=10$ and stable for $K=100$
+(B) stable for $K=10$ and unstable for $K=100$
+(C) unstable for $K=10$ and stable for $K=100$
+(D) unstable for $K=10$ and unstable for $K=100$
+#Q 60 | Communications | Digital Communications | Medium | 19
+In binary frequency shift keying (FSK), the given signal waveforms are
+$$u_0(t)=5\cos(20000\pi t);\ 0\le t\le T,\quad u_1(t)=5\cos(22000\pi t);\ 0\le t\le T,$$
+where $T$ is the bit-duration interval and $t$ is in seconds. Both $u_0(t)$ and $u_1(t)$ are zero outside the interval $0\le t\le T$. With a matched filter (correlator) based receiver, the smallest positive value of $T$ (in milliseconds) required to have $u_0(t)$ and $u_1(t)$ uncorrelated is
+(A) 0.25 ms
+(B) 0.5 ms
+(C) 0.75 ms
+(D) 1.0 ms
+#Q 61 | Communications | Random Processes | Medium | 19
+Let $X(t)$ be a wide sense stationary random process with the power spectral density $S_X(f)$ as shown in Figure (a), where $f$ is in Hertz (Hz). The random process $X(t)$ is input to an ideal lowpass filter with the frequency response
+$$H(f)=\begin{cases}1, & |f|\le\frac12\ \text{Hz}\\ 0, & |f|>\frac12\ \text{Hz}\end{cases}$$
+as shown in Figure (b). The output of the lowpass filter is $Y(t)$.
+
+Let $E$ be the expectation operator and consider the following statements:
+
+I. $E(X(t))=E(Y(t))$
+II. $E(X^2(t))=E(Y^2(t))$
+III. $E(Y^2(t))=2$
+
+Select the correct option:
+(A) only I is true
+(B) only II and III are true
+(C) only I and II are true
+(D) only I and III are true
+#FIG 19 0.12 0.57 0.88 0.695 | (a) PSD exp(-|f|); (b) ideal lowpass filter with 1/2 Hz cutoff.
+#Q 62 | Networks, Signals and Systems | LTI Systems | Easy | 20
+A continuous time signal $x(t)=4\cos(200\pi t)+8\cos(400\pi t)$, where $t$ is in seconds, is the input to a linear time invariant (LTI) filter with the impulse response
+$$h(t)=\begin{cases}\dfrac{2\sin(300\pi t)}{\pi t}, & t\ne0\\ 600, & t=0.\end{cases}$$
+Let $y(t)$ be the output of this filter. The maximum value of $|y(t)|$ is ________.
+#Q 63 | Electromagnetics | Plane Waves and Properties | Medium | 20
+An optical fiber is kept along the $\hat z$ direction. The refractive indices for the electric fields along $\hat x$ and $\hat y$ directions in the fiber are $n_x=1.5000$ and $n_y=1.5001$, respectively ($n_x\ne n_y$ due to the imperfection in the fiber cross-section). The free space wavelength of a light wave propagating in the fiber is 1.5 $\mu$m. If the lightwave is circularly polarized at the input of the fiber, the minimum propagation distance after which it becomes linearly polarized, in centimetres, is ______________.
+#Q 64 | Electromagnetics | Plane Waves and Properties | Medium | 20
+The expression for an electric field in free space is $\mathbf E=E_0(\hat x+\hat y+j2\hat z)\,e^{-j(\omega t-kx+ky)}$, where $x,y,z$ represent the spatial coordinates, $t$ represents time, and $\omega,k$ are constants. This electric field
+(A) does not represent a plane wave.
+(B) represents a circularly polarized plane wave propagating normal to the $z$-axis.
+(C) represents an elliptically polarized plane wave propagating along the $x$-$y$ plane.
+(D) represents a linearly polarized plane wave.
+#Q 65 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 20
+A half wavelength dipole is kept in the $x$-$y$ plane and oriented along $45^\circ$ from the $x$-axis. Determine the direction of null in the radiation pattern for $0\le\phi\le\pi$. Here the angle $\theta$ $(0\le\theta\le\pi)$ is measured from the $z$-axis, and the angle $\phi$ $(0\le\phi\le2\pi)$ is measured from the $x$-axis in the $x$-$y$ plane.
+(A) $\theta=90^\circ$, $\phi=45^\circ$
+(B) $\theta=45^\circ$, $\phi=90^\circ$
+(C) $\theta=90^\circ$, $\phi=135^\circ$
+(D) $\theta=45^\circ$, $\phi=135^\circ$

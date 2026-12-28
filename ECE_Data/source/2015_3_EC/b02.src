@@ -1,0 +1,376 @@
+@Q 36 | Engineering Mathematics | Differential Equations | Easy | 66
+The Newton-Raphson method is used to solve the equation $f(x)=x^3-5x^2+6x-8=0$. Taking the initial guess as $x=5$, the solution obtained at the end of the first iteration is __________.
+%C Newton-Raphson iteration :: $x_{1}=x_0-\dfrac{f(x_0)}{f'(x_0)}$.
+%U Evaluate the function and derivative at 5 and apply one step.
+%S $f(5)=125-125+30-8=22$ and $f'(5)=75-50+6=31$.
+$$x_1=5-\frac{22}{31}=4.29$$
+
+The true root is 4, so the first iterate is already close.
+%F **4.29**
+%T Evaluate f and f' carefully before substituting.
+@Q 37 | Engineering Mathematics | Probability and Statistics | Easy | 66
+A fair die with faces {1, 2, 3, 4, 5, 6} is thrown repeatedly till '3' is observed for the first time. Let $X$ denote the number of times the die is thrown. The expected value of $X$ is ____.
+%C geometric distribution mean :: $E[X]=1/p$.
+%U Identify the distribution of the number of throws.
+%S $X$ is geometric with success probability $p=\tfrac16$:
+$$E[X]=\sum_{k=1}^\infty k\left(\tfrac56\right)^{k-1}\tfrac16=\frac1p=6.$$
+%F **6**
+%T The mean waiting time for an event of probability p is 1/p.
+@Q 38 | Engineering Mathematics | Differential Equations | Medium | 66
+Consider the differential equation
+$$\dfrac{d^2x(t)}{dt^2}+3\dfrac{dx(t)}{dt}+2x(t)=0.$$
+Given $x(0)=20$ and $x(1)=10/e$, where $e=2.718$, the value of $x(2)$ is __________.
+%C second order linear ODE :: $x=Ae^{-t}+Be^{-2t}$.
+%U Use the two conditions to find the constants.
+%S Roots are $-1,-2$.
+- $A+B=20$
+- $A/e+B/e^2=10/e\Rightarrow A+B/e=10$
+
+So $B=15.82$ and $A=4.18$.
+$$x(2)=4.18e^{-2}+15.82e^{-4}=0.855$$
+%F **0.855**
+%T Boundary conditions at two instants give two linear equations.
+@Q 39 | Engineering Mathematics | Vector Analysis | Medium | 66
+A vector field $\mathbf D=2\rho^2\mathbf a_\rho+z\,\mathbf a_z$ exists inside a cylindrical region enclosed by the surfaces $\rho=1$, $z=0$ and $z=5$. Let $S$ be the surface bounding this cylindrical region. The surface integral of this field on $S$ $\left(\oiint_S\mathbf D\cdot d\mathbf s\right)$ is _______.
+%C divergence theorem :: $\oiint\mathbf D\cdot d\mathbf s=\iiint\nabla\cdot\mathbf D\,dv$.
+%U Compute the divergence and integrate over the cylinder.
+%S $$\nabla\cdot\mathbf D=\frac1\rho\frac{\partial}{\partial\rho}(2\rho^3)+1=6\rho+1$$
+$$\int_0^5\int_0^{2\pi}\int_0^1(6\rho+1)\rho\,d\rho\,d\phi\,dz=25\pi=78.5$$
+%F **78.5**
+%T Remember the factor rho in cylindrical divergence and volume element.
+@Q 40 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 67
+In the circuit shown, the current $I$ flowing through the 50 Ω resistor will be zero if the value of capacitor $C$ (in µF) is ______.
+#FIG 67 0.09 0.07 0.82 0.235 | Source with 50 Ω and 1 mH, a shunt 1 mH and a series 1 mH with capacitor C.
+%C parallel resonance :: The current is zero when the parallel section has infinite impedance.
+%U Make the two parallel reactances equal and opposite.
+%S At $\omega=5000$ each 1 mH is $j5\ \Omega$. Infinite impedance needs
+$$j5+\left(j5-\frac{j}{\omega C}\right)=0\Rightarrow\frac1{\omega C}=10\Rightarrow C=20\ \mu\text F.$$
+%F **20 µF**
+%T Zero source current means an open circuit seen from the source.
+@Q 41 | Networks, Signals and Systems | Circuit Analysis | Easy | 67
+The ABCD parameters of the following 2-port network are
+(A) $\begin{bmatrix}3.5+j2&20.5\\20.5&3.5-j2\end{bmatrix}$
+(B) $\begin{bmatrix}3.5+j2&30.5\\0.5&3.5-j2\end{bmatrix}$
+(C) $\begin{bmatrix}10&2+j0\\2+j0&10\end{bmatrix}$
+(D) $\begin{bmatrix}7+j4&0.5\\30.5&7-j4\end{bmatrix}$
+#FIG 67 0.27 0.418 0.65 0.584 | T network with 5+j4 Ω, 5-j4 Ω and a 2 Ω shunt arm.
+%C ABCD parameters of a T network :: $A=1+Z_1/Z_3$, $B=Z_1+Z_2+Z_1Z_2/Z_3$, $C=1/Z_3$, $D=1+Z_2/Z_3$.
+%U Substitute the arm impedances into the T network formulas.
+%S With $Z_1=5+j4$, $Z_2=5-j4$, $Z_3=2$:
+$$A=3.5+j2,\ B=10+\frac{41}{2}=30.5,\ C=0.5,\ D=3.5-j2.$$
+
+One can verify $AD-BC=16.25-15.25=1$.
+%F **Option B.**
+%oA The B and C entries are wrong, and AD minus BC would not equal one.
+%oB All four entries follow from the T formulas and satisfy AD - BC = 1.
+%oC These entries do not use the series arm impedances in the correct way.
+%oD A and D are doubled and the B and C entries have been interchanged.
+%T Check reciprocity with AD - BC = 1.
+@Q 42 | Control Systems | State Variable Analysis | Easy | 67
+A network is described by the state model as
+$$\dot x_1=2x_1-x_2+3u,\quad\dot x_2=-4x_2-u,\quad y=3x_1-2x_2$$
+The transfer function $H(s)\left(=\dfrac{Y(s)}{U(s)}\right)$ is
+(A) $\dfrac{11s+35}{(s-2)(s+4)}$
+(B) $\dfrac{11s-35}{(s-2)(s+4)}$
+(C) $\dfrac{11s+38}{(s-2)(s+4)}$
+(D) $\dfrac{11s-38}{(s-2)(s+4)}$
+%C state model to transfer function :: Solve the state equations in the Laplace domain.
+%U Find each state in terms of the input and form the output.
+%S - $X_2=\dfrac{-U}{s+4}$
+- $X_1=\dfrac{3U-X_2}{s-2}=\dfrac{(3s+13)U}{(s-2)(s+4)}$
+
+$$\frac YU=\frac{3(3s+13)+2(s-2)}{(s-2)(s+4)}=\frac{11s+35}{(s-2)(s+4)}$$
+%F **Option A.**
+%oA Combining 3X1 and -2X2 over the common denominator gives this numerator.
+%oB The constant term is positive 35, not negative, after adding both parts.
+%oC The constant equals 39 minus 4, which is 35 and not 38.
+%oD Both the sign and the value of the constant term are wrong here.
+%T A triangular state matrix lets you solve one state at a time.
+@Q 43 | Electronic Devices | P-N Junction and Zener Diode | Medium | 68
+The electric field profile in the depletion region of a p-n junction in equilibrium is shown in the figure. Which one of the following statements is NOT TRUE?
+(A) The left side of the junction is n-type and the right side is p-type
+(B) Both the n-type and p-type depletion regions are uniformly doped
+(C) The potential difference across the depletion region is 700 mV
+(D) If the p-type region has a doping concentration of $10^{15}$ cm$^{-3}$, then the doping concentration in the n-type region will be $10^{16}$ cm$^{-3}$
+#FIG 68 0.03 0.467 0.45 0.609 | Triangular field profile with peak 10^4 V/cm from -0.1 to 1.0 µm.
+%C field and potential in a depletion region :: The potential is the area under the field curve.
+%U Check each statement against the field profile.
+%S $$V=\tfrac12\times10^4\ \text{V/cm}\times1.1\times10^{-4}\ \text{cm}=0.55\ \text V,$$
+not 700 mV. The positive slope on the left means donor charge (n side), the straight lines mean uniform doping, and widths 0.1 and 1.0 µm give the 10:1 doping ratio.
+%F **Option C.**
+%oA A rising field on the left means positive donor charge, so this is true.
+%oB The field varies linearly on each side, which implies uniform doping.
+%oC The triangle area gives 0.55 V, so the 700 mV statement is false.
+%oD Charge neutrality with a tenfold narrower n side gives ten times the doping.
+%T Area under E(x) is the built-in potential.
+@Q 44 | Electronic Devices | MOS Capacitor and MOSFET | Easy | 69
+The current in an enhancement mode NMOS transistor biased in saturation mode was measured to be 1 mA at a drain-source voltage of 5 V. When the drain-source voltage was increased to 6 V while keeping gate-source voltage same, the drain current increased to 1.02 mA. Assume that drain to source saturation voltage is much smaller than the applied drain-source voltage. The channel length modulation parameter $\lambda$ (in $V^{-1}$) is _______.
+%C channel length modulation :: $I_D\propto1+\lambda V_{DS}$.
+%U Take the ratio of the two currents to find lambda.
+%S $$\frac{1.02}{1}=\frac{1+6\lambda}{1+5\lambda}\Rightarrow\lambda=\frac{0.02}{0.9}=0.022\ \text V^{-1}.$$
+The simpler estimate $\Delta I/(I\,\Delta V)=0.02$ is also within the key range.
+%F **0.022 V⁻¹**
+%T Ratios cancel the unknown square-law factor.
+@Q 45 | Electronic Devices | BJT | Medium | 69
+An npn BJT having reverse saturation current $I_S=10^{-15}$ A is biased in the forward active region with $V_{BE}=700$ mV. The thermal voltage $(V_T)$ is 25 mV and the current gain $(\beta)$ may vary from 50 to 150 due to manufacturing variations. The maximum emitter current (in µA) is ________.
+%C BJT currents :: $I_C=I_Se^{V_{BE}/V_T}$ and $I_E=I_C(1+1/\beta)$.
+%U Find the collector current and use the smallest beta.
+%S $$I_C=10^{-15}e^{28}=1446\ \mu\text A.$$
+$I_E$ is largest for the smallest $\beta=50$:
+$$I_E=1446\times\frac{51}{50}=1475\ \mu\text A.$$
+%F **1475 µA**
+%T Smaller beta means more base current and so more emitter current.
+@Q 46 | Digital Circuits | Sequential Circuits | Easy | 69
+A three bit pseudo random number generator is shown. Initially the value of output $Y\equiv Y_2Y_1Y_0$ is set to 111. The value of output $Y$ after three clock cycles is
+(A) 000
+(B) 001
+(C) 010
+(D) 100
+#FIG 69 0.125 0.547 0.79 0.707 | Three D flip-flops with XOR feedback from Y1 and Y0.
+%C linear feedback shift register :: $D_2=Q_1\oplus Q_0$, $D_1=Q_2$, $D_0=Q_1$.
+%U Trace the register for three clock pulses.
+%S | Clock | $Q_2Q_1Q_0$ |
+|---|---|
+| 0 | 111 |
+| 1 | 011 |
+| 2 | 001 |
+| 3 | 100 |
+
+Here $Y_2$ receives the XOR output while the other bits shift along.
+%F **Option D - 100.**
+%oA The all-zero state never occurs because the register would stay there forever.
+%oB This is the state after two clock cycles, one short of what is asked.
+%oC This state does not appear within the first three cycles from 111.
+%oD After three shifts with XOR feedback the register reads 100.
+%T Update all flip-flops simultaneously from the old state.
+@Q 47 | Digital Circuits | Combinational Circuits | Medium | 70
+A universal logic gate can implement any Boolean function by connecting sufficient number of them appropriately. Three gates are shown.
+Which one of the following statements is TRUE?
+(A) Gate 1 is a universal gate.
+(B) Gate 2 is a universal gate.
+(C) Gate 3 is a universal gate.
+(D) None of the gates shown is a universal gate.
+#FIG 70 0.035 0.07 0.87 0.147 | Gate 1: OR; Gate 2: AND; Gate 3: OR with one inverted input.
+%C universality :: A universal set must produce NOT together with AND or OR.
+%U Check which gate can create inversion and a second operation.
+%S Gate 3 gives $F=\bar X+Y$. With $Y=0$ it gives $\bar X$ (NOT). Then $(\overline{\bar X})+Y=X+Y$ gives OR. NOT and OR are complete.
+%F **Option C.**
+%oA An OR gate cannot produce inversion, so it is not universal by itself.
+%oB An AND gate is also monotone and cannot produce a complement.
+%oC It yields NOT and OR, which together can build any Boolean function.
+%oD Gate 3 is universal when a constant zero input is available.
+%T A monotone gate (AND, OR) can never be universal.
+@Q 48 | Digital Circuits | Sequential Circuits | Medium | 70
+An SR latch is implemented using TTL gates as shown in the figure. The set and reset pulse inputs are provided using the push-button switches. It is observed that the circuit fails to work as desired. The SR latch can be made functional by changing
+(A) NOR gates to NAND gates
+(B) inverters to buffers
+(C) NOR gates to NAND gates and inverters to buffers
+(D) 5 V to ground
+#FIG 70 0.045 0.498 0.44 0.64 | Push buttons from 5 V drive inverters feeding a NOR latch.
+%C floating TTL input :: An open TTL input behaves as logic HIGH.
+%U Find what the inverter inputs see with the buttons open and pressed.
+%S With the switch open, a TTL input floats to **HIGH**, and pressing it connects 5 V, also HIGH. The input never changes. Connecting the switches to **ground** gives a LOW pulse when pressed.
+%F **Option D.**
+%oA Changing the latch gates does not help since the inputs still never change.
+%oB Buffers would still see a constant high level whether pressed or not.
+%oC Neither change creates a difference between the open and pressed states.
+%oD Grounding the switches lets a press pull the floating high input low.
+%T Unconnected TTL inputs read as logic 1.
+@Q 49 | Analog Circuits | Op-amp Circuits | Easy | 71
+In the circuit shown, assume that the opamp is ideal. If the gain $(v_o/v_{in})$ is −12, the value of $R$ (in kΩ) is _____.
+#FIG 71 0.17 0.075 0.755 0.282 | Inverting amplifier with a T network in the feedback path.
+%C T feedback network :: Effective feedback resistance is $R_a+R_b+R_aR_b/R$.
+%U Express the gain using the T network equivalent.
+%S $$\frac{v_o}{v_{in}}=-\frac{10+10+100/R}{10}=-12\Rightarrow\frac{100}{R}=100\Rightarrow R=1\ \text k\Omega.$$
+
+The node between the two 10 kΩ resistors is loaded by $R$ to ground.
+%F **1 kΩ**
+%T A T network gives large gain without very large resistors.
+@Q 50 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 71
+In the circuit shown, both the enhancement mode NMOS transistors have the following characteristics: $k_n=\mu_nC_{ox}(W/L)=1$ mA/V$^2$; $V_{TN}=1$ V. Assume that the channel length modulation parameter $\lambda$ is zero and body is shorted to source. The minimum supply voltage $V_{DD}$ (in volts) needed to ensure that transistor $M_1$ operates in saturation mode of operation is _______.
+#FIG 71 0.235 0.505 0.49 0.742 | Diode-connected M2 stacked on M1 with a 2 V gate.
+%C saturation condition :: $V_{DS}\ge V_{GS}-V_{TN}$.
+%U Find the drop across M2 and add the minimum drain voltage of M1.
+%S $M_1$ needs $V_{DS1}\ge2-1=1$ V. Both carry the same current and size, so $V_{GS2}=V_{GS1}=2$ V.
+$$V_{DD}=V_{DS1}+V_{GS2}=1+2=3\ \text V$$
+%F **3 V**
+%T Identical devices with equal current have equal gate-source voltage.
+@Q 51 | Analog Circuits | Diode Circuits | Medium | 72
+In the circuit shown, assume that the diodes $D_1$ and $D_2$ are ideal. The average value of voltage $V_{ab}$ (in Volts), across terminals 'a' and 'b' is _________.
+#FIG 72 0.15 0.085 0.78 0.277 | 6π sin ωt source with diodes D1, D2 and resistors 10 kΩ, 10 kΩ and 20 kΩ.
+%C half cycle analysis :: Analyse each half cycle with the conducting diode and average.
+%U Find Vab separately for the two half cycles.
+%S **Positive half:** $D_1$ on, $a=v_s$, $b=\tfrac23v_s$, so $V_{ab}=v_s/3$.
+
+**Negative half:** $D_2$ on, $b=v_s$, $a=v_s/2$, so $V_{ab}=|v_s|/2$.
+
+$$V_{avg}=\frac{6\pi}{\pi}\left(\frac13+\frac12\right)=5\ \text V$$
+%F **5 V**
+%T The average of a half sine over a full period is its peak divided by pi.
+@Q 52 | Networks, Signals and Systems | Discrete-time Signals | Easy | 72
+Suppose $x[n]$ is an absolutely summable discrete-time signal. Its z-transform is a rational function with two poles and two zeroes. The poles are at $z=\pm2j$. Which one of the following statements is TRUE for the signal $x[n]$?
+(A) It is a finite duration signal.
+(B) It is a causal signal.
+(C) It is a non-causal signal.
+(D) It is a periodic signal.
+%C ROC and summability :: Absolute summability requires the ROC to include the unit circle.
+%U Determine the region of convergence from the pole locations.
+%S The poles have $|z|=2$. The ROC must contain $|z|=1$, so it is $|z|<2$. A ROC inside the poles belongs to a left-sided, hence **non-causal**, signal.
+%F **Option C.**
+%oA A finite duration signal has no poles other than at zero or infinity.
+%oB A causal signal would have the ROC outside radius two, excluding the circle.
+%oC The ROC lies inside the poles, giving a left-sided non-causal sequence.
+%oD A periodic signal is not absolutely summable unless it is identically zero.
+%T Summable and poles outside the unit circle means non-causal.
+@Q 53 | Networks, Signals and Systems | Discrete-time Signals | Medium | 73
+A realization of a stable discrete time system is shown in the figure. If the system is excited by a unit step sequence input $x[n]$, the response $y[n]$ is
+(A) $4\left(-\dfrac13\right)^nu[n]-5\left(-\dfrac23\right)^nu[n]$
+(B) $5\left(-\dfrac23\right)^nu[n]-3\left(-\dfrac13\right)^nu[n]$
+(C) $5\left(\dfrac13\right)^nu[n]-5\left(\dfrac23\right)^nu[n]$
+(D) $5\left(\dfrac23\right)^nu[n]-5\left(\dfrac13\right)^nu[n]$
+#FIG 73 0.19 0.062 0.69 0.258 | Direct form II structure with coefficients 1, -2/9, -5/3 and 5/3.
+%C direct form II :: $H(z)=\dfrac{-\frac53z^{-1}+\frac53z^{-2}}{1-z^{-1}+\frac29z^{-2}}$.
+%U Read H(z) from the structure and apply a step input.
+%S The factor $(1-z^{-1})$ cancels the step:
+$$Y(z)=\frac{-\frac53z^{-1}}{(1-\frac13z^{-1})(1-\frac23z^{-1})}=\frac{5}{1-\frac13z^{-1}}-\frac{5}{1-\frac23z^{-1}}.$$
+%F **Option C.**
+%oA The poles are at positive one third and two thirds, not at negative values.
+%oB Negative poles would arise if the feedback coefficient 1 had the other sign.
+%oC The partial fractions give plus five for one third and minus five for two thirds.
+%oD This is the negative of the correct response, with y[1] of the wrong sign.
+%T Check y[1] quickly against the structure to fix the sign.
+@Q 54 | Networks, Signals and Systems | Discrete-time Signals | Easy | 73
+Let $\tilde x[n]=1+\cos\left(\dfrac{\pi n}{8}\right)$ be a periodic signal with period 16. Its DFS coefficients are defined by $a_k=\dfrac1{16}\sum_{n=0}^{15}\tilde x[n]\exp\left(-j\dfrac\pi8kn\right)$ for all $k$. The value of the coefficient $a_{31}$ is _______.
+%C periodicity of DFS :: $a_{k+N}=a_k$.
+%U Reduce the index modulo the period and read the coefficient.
+%S $\cos(\pi n/8)$ contributes $a_{\pm1}=\tfrac12$. Since $N=16$,
+$$a_{31}=a_{31-32}=a_{-1}=0.5.$$
+
+The constant term contributes only to $a_0$ and its periodic repeats.
+%F **0.5**
+%T DFS coefficients repeat with the same period as the signal.
+@Q 55 | Networks, Signals and Systems | Continuous-time Signals | Medium | 73
+Consider a continuous-time signal defined as
+$$x(t)=\left(\dfrac{\sin(\pi t/2)}{(\pi t/2)}\right)*\sum_{n=-\infty}^\infty\delta(t-10n)$$
+where '∗' denotes the convolution operation and $t$ is in seconds. The Nyquist sampling rate (in samples/sec) for $x(t)$ is _____.
+%C periodic extension :: Its spectrum consists of lines at multiples of $1/10$ Hz inside the sinc bandwidth.
+%U Find the highest spectral line that survives.
+%S The sinc has bandwidth $0.25$ Hz. The impulse train gives lines at $k/10$ Hz. Those inside $|f|<0.25$ are $0,\pm0.1,\pm0.2$. So $f_{max}=0.2$ Hz and the Nyquist rate is $0.4$.
+%F **0.4**
+%T Multiply the spectra and keep only the lines inside the passband.
+@Q 56 | Control Systems | Transient and Steady-state Analysis | Medium | 74
+The position control of a DC servo-motor is given in the figure. The values of the parameters are $K_T=1$ N-m/A, $R_a=1\ \Omega$, $L_a=0.1$ H, $J=5$ kg-m$^2$, $B=1$ N-m/(rad/sec) and $K_b=1$ V/(rad/sec). The steady-state position response (in radians) due to unit impulse disturbance torque $T_d$ is _______.
+#FIG 74 0.03 0.194 0.81 0.352 | DC motor block diagram with disturbance torque entering before the mechanical block.
+%C final value theorem :: $\theta_{ss}=\lim_{s\to0}s\,\theta(s)$.
+%U Find the disturbance transfer function and apply the final value theorem.
+%S $$\frac{\theta(s)}{T_d(s)}=\frac{-(R_a+L_as)}{s\left[(R_a+L_as)(Js+B)+K_TK_b\right]}$$
+For $T_d=1$: $\theta_{ss}=-\dfrac{1}{1\times1+1}=-0.5$ rad.
+%F **-0.5 rad**
+%T The disturbance enters with a negative sign, so the position moves backwards.
+@Q 57 | Control Systems | Routh-Hurwitz Stability and Root Locus | Easy | 74
+For the system shown in the figure, $s=-2.75$ lies on the root locus if $K$ is _______.
+#FIG 74 0.02 0.535 0.81 0.732 | Gain K and (s+3)/(s+2) in the forward path with feedback gain 10.
+%C magnitude condition :: $1+G(s)H(s)=0$ at points on the locus.
+%U Substitute the point into the characteristic equation.
+%S $$1+\frac{10K(s+3)}{s+2}=0.$$
+At $s=-2.75$: $\dfrac{0.25}{-0.75}=-\dfrac13$, so $10K=3$ and $K=0.3$.
+
+The open loop pole is at $-2$ and the zero at $-3$, so $-2.75$ lies between them.
+%F **0.3**
+%T Include the feedback gain in the open loop transfer function.
+@Q 58 | Control Systems | Routh-Hurwitz Stability and Root Locus | Medium | 74
+The characteristic equation of an LTI system is given by $F(s)=s^5+2s^4+3s^3+6s^2-4s-8=0$. The number of roots that lie strictly in the left half $s$-plane is _________.
+%C factorisation :: Find the factor giving symmetric roots.
+%U Factor the polynomial and locate all five roots.
+%S $$F(s)=(s+2)(s^4+3s^2-4)=(s+2)(s^2+4)(s-1)(s+1).$$
+The roots are $-2,-1,+1,\pm j2$. Strictly in the left half plane: $-2$ and $-1$.
+%F **2**
+%T Roots on the imaginary axis are not strictly in the left half plane.
+@Q 59 | Networks, Signals and Systems | Discrete-time Signals | Easy | 75
+Two sequences $x_1[n]$ and $x_2[n]$ have the same energy. Suppose $x_1[n]=\alpha\,0.5^nu[n]$, where $\alpha$ is a positive real number and $u[n]$ is the unit step sequence. Assume
+$$x_2[n]=\begin{cases}\sqrt{1.5}&\text{for }n=0,1\\0&\text{otherwise.}\end{cases}$$
+Then the value of $\alpha$ is _________.
+%C signal energy :: $E=\sum|x[n]|^2$.
+%U Equate the energies of the two sequences.
+%S $$E_1=\alpha^2\sum0.25^n=\frac{4\alpha^2}{3},\qquad E_2=1.5+1.5=3.$$
+So $\alpha^2=2.25$ and $\alpha=1.5$.
+
+Only the positive root is taken because $\alpha>0$.
+%F **1.5**
+%T Energy of a geometric sequence uses the square of the ratio.
+@Q 60 | Engineering Mathematics | Probability and Statistics | Easy | 75
+The variance of the random variable $X$ with probability density function $f(x)=\dfrac12|x|e^{-|x|}$ is _______.
+%C variance of a symmetric density :: Mean is zero, so variance is $E[X^2]$.
+%U Compute the second moment using symmetry.
+%S $$\mathrm{Var}(X)=2\int_0^\infty x^2\cdot\tfrac12xe^{-x}dx=\int_0^\infty x^3e^{-x}dx=3!=6.$$
+
+The mean is zero because $f(x)$ is an even function.
+%F **6**
+%T Use the gamma integral: x to the n times e to the minus x gives n factorial.
+@Q 61 | Communications | Analog Communications | Medium | 75
+The complex envelope of the bandpass signal $x(t)=-\sqrt2\left(\dfrac{\sin(\pi t/5)}{\pi t/5}\right)\sin\left(\pi t-\dfrac\pi4\right)$, centered about $f=\dfrac12$ Hz, is
+(A) $\left(\dfrac{\sin(\pi t/5)}{\pi t/5}\right)e^{j\pi/4}$
+(B) $\left(\dfrac{\sin(\pi t/5)}{\pi t/5}\right)e^{-j\pi/4}$
+(C) $\sqrt2\left(\dfrac{\sin(\pi t/5)}{\pi t/5}\right)e^{j\pi/4}$
+(D) $\sqrt2\left(\dfrac{\sin(\pi t/5)}{\pi t/5}\right)e^{-j\pi/4}$
+%C complex envelope :: $x(t)=\mathrm{Re}\{\tilde x(t)e^{j2\pi f_ct}\}$.
+%U Rewrite the signal as a cosine at the centre frequency.
+%S Since $-\sin\theta=\cos(\theta+\pi/2)$:
+$$x(t)=\sqrt2\,\mathrm{sinc}\cdot\cos\left(\pi t+\frac\pi4\right),$$
+so $\tilde x(t)=\sqrt2\left(\dfrac{\sin(\pi t/5)}{\pi t/5}\right)e^{j\pi/4}$.
+%F **Option C.**
+%oA The phase is right but the amplitude factor of root two has been lost.
+%oB Both the amplitude factor and the sign of the phase are incorrect.
+%oC It keeps the amplitude root two and the phase of plus forty-five degrees.
+%oD The amplitude is right but the phase has the opposite sign.
+%T Convert to a cosine first, then read amplitude and phase.
+@Q 62 | Communications | Random Processes | Medium | 76
+A random binary wave $y(t)$ is given by
+$$y(t)=\sum_{n=-\infty}^\infty X_n\,p(t-nT-\phi)$$
+where $p(t)=u(t)-u(t-T)$, $u(t)$ is the unit step function and $\phi$ is an independent random variable with uniform distribution in $[0,T]$. The sequence $\{X_n\}$ consists of independent and identically distributed binary valued random variables with $P\{X_n=+1\}=P\{X_n=-1\}=0.5$ for each $n$.
+
+The value of the autocorrelation $R_{yy}\left(\dfrac{3T}{4}\right)\triangleq E\left[y(t)y\left(t-\dfrac{3T}{4}\right)\right]$ equals ________.
+%C autocorrelation of a random binary wave :: $R(\tau)=1-|\tau|/T$ for $|\tau|\le T$.
+%U Evaluate the triangular autocorrelation at three quarters of T.
+%S The two samples fall in the same symbol with probability $1-\tau/T$, giving product 1; otherwise the mean is 0.
+$$R\left(\tfrac{3T}{4}\right)=1-\tfrac34=0.25$$
+%F **0.25**
+%T Random binary waves have triangular autocorrelation.
+@Q 63 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 76
+Consider the 3 m long lossless air-filled transmission line shown in the figure. It has a characteristic impedance of $120\pi\ \Omega$, is terminated by a short circuit, and is excited with a frequency of 37.5 MHz. What is the nature of the input impedance $(Z_{in})$?
+(A) Open
+(B) Short
+(C) Inductive
+(D) Capacitive
+#FIG 76 0.29 0.46 0.65 0.585 | Short-circuited 3 m transmission line.
+%C input impedance of a shorted line :: $Z_{in}=jZ_0\tan\beta l$.
+%U Find the electrical length and evaluate the tangent.
+%S $\lambda=3\times10^8/37.5\times10^6=8$ m, so $\beta l=\dfrac{2\pi\times3}{8}=135^\circ$.
+$$Z_{in}=jZ_0\tan135^\circ=-jZ_0,$$
+which is capacitive.
+%F **Option D.**
+%oA An open input occurs when the line is a quarter wavelength, which is 2 m.
+%oB A short input occurs for a half wavelength line, which would be 4 m.
+%oC The line is inductive only for lengths below a quarter wavelength.
+%oD The length lies between quarter and half wavelength, giving negative reactance.
+%T Shorted line: inductive below quarter wave, capacitive above.
+@Q 64 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 77
+A 200 m long transmission line having parameters shown in the figure is terminated into a load $R_L$. The line is connected to a 400 V source having source resistance $R_S$ through a switch, which is closed at $t=0$. The transient response of the circuit at the input of the line $(z=0)$ is also drawn in the figure. The value of $R_L$ (in Ω) is ________.
+#FIG 77 0.025 0.108 0.90 0.358 | Line with Rs = 150 Ω, R0 = 50 Ω, and the input voltage waveform stepping from 100 V to 62.5 V at 2 µs.
+%C bounce diagram :: After one round trip $V=V^+(1+\Gamma_L+\Gamma_L\Gamma_S)$.
+%U Use the two voltage levels to find the load reflection coefficient.
+%S $V^+=400\times\dfrac{50}{200}=100$ V and $\Gamma_S=0.5$. At 2 µs:
+$$100(1+1.5\,\Gamma_L)=62.5\Rightarrow\Gamma_L=-0.25$$
+$$R_L=50\times\frac{0.75}{1.25}=30\ \Omega$$
+%F **30 Ω**
+%T The returning wave and its re-reflection at the source arrive together at z = 0.
+@Q 65 | Electromagnetics | Maxwell's Equations | Easy | 77
+A coaxial capacitor of inner radius 1 mm and outer radius 5 mm has a capacitance per unit length of 172 pF/m. If the ratio of outer radius to inner radius is doubled, the capacitance per unit length (in pF/m) is ________.
+%C coaxial capacitance :: $C'=\dfrac{2\pi\varepsilon}{\ln(b/a)}$.
+%U Scale the capacitance with the logarithm of the radius ratio.
+%S The ratio changes from 5 to 10:
+$$C'_2=172\times\frac{\ln5}{\ln10}=172\times0.699=120.2\ \text{pF/m}.$$
+
+The permittivity is unchanged, so only the logarithm matters.
+%F **120.2 pF/m**
+%T Capacitance falls with the logarithm of the ratio, not linearly.

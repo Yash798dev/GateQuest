@@ -1,0 +1,527 @@
+@Q 1 | General Aptitude | Verbal Aptitude - Grammar | Easy | 27
+Choose the appropriate word/phrase, out of the four options given below, to complete the following sentence:
+
+Dhoni, as well as the other team members of Indian team, ____________ present on the occasion.
+(A) were
+(B) was
+(C) has
+(D) have
+%C subject-verb agreement :: A phrase beginning with "as well as" does not change the number of the subject.
+%U Choose the verb that agrees with the real subject of the sentence.
+%S The subject is **Dhoni**, which is singular. The phrase "as well as the other team members" is only an addition set off by commas. The sentence also needs a linking verb before "present", so the answer is **was**.
+%F **Option B - was.**
+%oA "Were" is plural and wrongly agrees with the team members instead of Dhoni.
+%oB "Was" is singular and agrees with the subject Dhoni, giving a complete sentence.
+%oC "Has present" is not a grammatical construction, since "present" is an adjective.
+%oD "Have" is plural and also cannot be followed by the adjective "present" here.
+%T Ignore "as well as" phrases when deciding the number of the verb.
+@Q 2 | General Aptitude | Verbal Aptitude - Vocabulary | Easy | 27
+Choose the word most similar in meaning to the given word:
+
+**Awkward**
+(A) Inept
+(B) Graceful
+(C) Suitable
+(D) Dreadful
+%C synonym :: "Awkward" describes a lack of skill or grace.
+%U Find the word closest in meaning to "awkward".
+%S An **awkward** person or movement is clumsy and lacks skill. The closest synonym is **inept**. "Graceful" is its opposite.
+%F **Option A - Inept.**
+%oA Inept means clumsy or lacking in skill, which is the sense of awkward.
+%oB Graceful is the opposite of awkward and therefore cannot be a synonym.
+%oC Suitable means appropriate and has no connection with being clumsy.
+%oD Dreadful means very bad or frightening, which is a different idea.
+%T Watch for antonyms placed among the options as traps.
+@Q 3 | General Aptitude | Verbal Aptitude - Vocabulary | Easy | 27
+What is the adverb for the given word below?
+
+**Misogynous**
+(A) Misogynousness
+(B) Misogynity
+(C) Misogynously
+(D) Misogynous
+%C word forms :: Most adverbs are formed by adding "-ly" to an adjective.
+%U Identify the adverb form of the adjective "misogynous".
+%S "Misogynous" is an adjective. Adding the suffix **-ly** gives the adverb **misogynously**.
+
+It describes an action done in a manner that shows hatred of women.
+%F **Option C - Misogynously.**
+%oA The suffix "-ness" forms a noun from an adjective and not an adverb.
+%oB The suffix "-ity" also signals a noun, and this form is not standard.
+%oC Adding "-ly" to the adjective gives the adverb that was asked for.
+%oD This is the original adjective itself and not its adverb form.
+%T Suffixes identify the part of speech: -ness and -ity nouns, -ly adverbs.
+@Q 4 | General Aptitude | Quantitative Aptitude - Data Interpretation | Easy | 28
+An electric bus has onboard instruments that report the total electricity consumed since the start of the trip as well as the total distance covered. During a single day of operation, the bus travels on stretches M, N, O, and P, in that order. The <u>cumulative</u> distances travelled and the corresponding electricity consumption are shown in the Table below:
+
+| Stretch | Cumulative distance (km) | Electricity used (kWh) |
+|---|---|---|
+| M | 20 | 12 |
+| N | 45 | 25 |
+| O | 75 | 45 |
+| P | 100 | 57 |
+
+The stretch where the electricity consumption per km is minimum is
+(A) M
+(B) N
+(C) O
+(D) P
+%C differences of cumulative data :: Subtract successive cumulative values to get each stretch.
+%U Find the consumption per km on each individual stretch.
+%S | Stretch | Distance | Energy | kWh/km |
+|---|---|---|---|
+| M | 20 | 12 | 0.60 |
+| N | 25 | 13 | 0.52 |
+| O | 30 | 20 | 0.67 |
+| P | 25 | 12 | 0.48 |
+%F **Option D - P.**
+%oA Stretch M uses 0.60 kWh per km, which is higher than that of stretch P.
+%oB Stretch N uses 0.52 kWh per km, slightly more than stretch P uses.
+%oC Stretch O uses about 0.67 kWh per km, the highest of the four stretches.
+%oD Stretch P uses 12 kWh over 25 km, the lowest rate of 0.48 kWh per km.
+%T Convert cumulative figures to per-interval figures before comparing.
+@Q 5 | General Aptitude | Quantitative Aptitude - Probability | Easy | 28
+Ram and Ramesh appeared in an interview for two vacancies in the same department. The probability of Ram's selection is 1/6 and that of Ramesh is 1/8. What is the probability that only one of them will be selected?
+(A) 47/48
+(B) 1/4
+(C) 13/48
+(D) 35/48
+%C exactly one of two independent events :: $p(1-q)+q(1-p)$.
+%U Add the probabilities that one is selected and the other is not.
+%S $$P=\frac16\cdot\frac78+\frac18\cdot\frac56=\frac{7}{48}+\frac{5}{48}=\frac14.$$
+
+The case in which both are selected, $\tfrac1{48}$, is excluded.
+%F **Option B - 1/4.**
+%oA This is one minus the probability that both are selected, not exactly one.
+%oB The two exclusive cases add to twelve out of forty-eight, that is one quarter.
+%oC This adds the chance that both are selected to the exactly-one probability.
+%oD This is the probability that neither of the two candidates is selected.
+%T "Only one" means one succeeds and the other fails.
+@Q 6 | General Aptitude | Verbal Aptitude - Grammar | Medium | 29
+In the following sentence certain parts are underlined and marked P, Q, and R. One of the parts may contain certain error or may not be acceptable in standard written communication. Select the part containing an error. Choose D as your answer if there is no error.
+
+The student corrected <u>all the errors</u> (P) that <u>the instructor marked</u> (Q) on the <u>answer book</u> (R).
+(A) P
+(B) Q
+(C) R
+(D) No Error
+%C sequence of tenses :: The earlier of two past actions takes the past perfect.
+%U Find the underlined part that is not acceptable in standard English.
+%S The instructor marked the errors **before** the student corrected them. The earlier action needs the past perfect: "that the instructor **had marked**". The error is in part Q.
+%F **Option B - Q.**
+%oA "All the errors" is a correct plural noun phrase and needs no change at all.
+%oB "The instructor marked" should be "the instructor had marked" for the earlier action.
+%oC "Answer book" is a standard term and is used correctly after "on the".
+%oD There is an error in the tense of part Q, so this choice cannot be right.
+%T When two past events occur, the earlier one takes "had".
+@Q 7 | General Aptitude | Analytical Aptitude - Syllogisms | Easy | 29
+Given below are two statements followed by two conclusions. Assuming these statements to be true, decide which one logically follows.
+
+Statements:
+I. All film stars are playback singers.
+II. All film directors are film stars.
+
+Conclusions:
+I. All film directors are playback singers.
+II. Some film stars are film directors.
+(A) Only conclusion I follows.
+(B) Only conclusion II follows.
+(C) Neither conclusion I nor II follows.
+(D) Both conclusions I and II follow.
+%C syllogism :: Set inclusion is transitive, and "all A are B" allows "some B are A".
+%U Test each conclusion against the two statements.
+%S Directors ⊂ Stars ⊂ Singers.
+- Conclusion I follows by transitivity.
+- Conclusion II follows by conversion of "all directors are stars".
+%F **Option D.**
+%oA Conclusion II also follows from the second statement, so this is incomplete.
+%oB Conclusion I follows too, since the inclusion of sets is transitive.
+%oC Both conclusions can be derived, so this choice is not correct at all.
+%oD Transitivity gives conclusion I and conversion gives conclusion II.
+%T Draw nested circles to check syllogisms quickly.
+@Q 8 | General Aptitude | Quantitative Aptitude - Speed and Distance | Medium | 29
+A tiger is 50 leaps of its own behind a deer. The tiger takes 5 leaps per minute to the deer's 4. If the tiger and the deer cover 8 metre and 5 metre per leap respectively, what distance in metres will the tiger have to run before it catches the deer?
+%C relative speed :: Time to catch equals initial gap divided by the difference of speeds.
+%U Find the gap in metres and the speed of each animal.
+%S - Gap $=50\times8=400$ m
+- Tiger: $5\times8=40$ m/min
+- Deer: $4\times5=20$ m/min
+
+Time $=400/20=20$ min, so the tiger runs $40\times20=800$ m.
+%F **800 m**
+%T Convert leaps into metres before using relative speed.
+@Q 9 | General Aptitude | Quantitative Aptitude - Algebra | Medium | 29
+If $a^2+b^2+c^2=1$, then $ab+bc+ac$ lies in the interval
+(A) [1, 2/3]
+(B) [−1/2, 1]
+(C) [−1, 1/2]
+(D) [2, −4]
+%C algebraic inequalities :: Use $(a+b+c)^2\ge0$ and the sum of squared differences.
+%U Find the smallest and largest possible values of the expression.
+%S - $(a+b+c)^2=1+2(ab+bc+ca)\ge0$ gives a minimum of $-\tfrac12$.
+- $(a-b)^2+(b-c)^2+(c-a)^2\ge0$ gives $ab+bc+ca\le1$.
+
+Equality at the top holds when $a=b=c=1/\sqrt3$.
+%F **Option B.**
+%oA The lower end exceeds the upper end, and negative values are also possible.
+%oB Both bounds are attained, giving the interval from minus one half to one.
+%oC The expression reaches one when all three are equal, beyond one half.
+%oD This is not a valid interval and lies outside the attainable values.
+%T Squares are never negative: that yields both bounds.
+@Q 10 | General Aptitude | Analytical Aptitude - Logical Reasoning | Easy | 29
+Lamenting the gradual sidelining of the arts in school curricula, a group of prominent artists wrote to the Chief Minister last year, asking him to allocate more funds to support arts education in schools. However, no such increase has been announced in this year's Budget. The artists expressed their deep anguish at their request not being approved, but many of them remain optimistic about funding in the future.
+
+Which of the statement(s) below is/are logically valid and can be inferred from the above statements?
+
+(i) The artists expected funding for the arts to increase this year.
+(ii) The Chief Minister was receptive to the idea of increasing funding for the arts.
+(iii) The Chief Minister is a prominent artist.
+(iv) Schools are giving less importance to arts education nowadays.
+(A) (iii) and (iv)
+(B) (i) and (iv)
+(C) (i), (ii) and (iv)
+(D) (i) and (iii)
+%C inference from a passage :: Accept only statements supported by the given facts.
+%U Test each of the four statements against the passage.
+%S - (i) is supported: they were anguished at not getting an increase.
+- (iv) is supported: the "gradual sidelining of the arts".
+- (ii) and (iii) have no support in the passage.
+%F **Option B - (i) and (iv).**
+%oA Statement (iii) is nowhere suggested by any part of the passage.
+%oB The anguish supports (i) and the sidelining of the arts supports (iv).
+%oC Nothing says the Chief Minister was receptive, so (ii) cannot be inferred.
+%oD Statement (iii) is unsupported, although statement (i) does follow.
+%T A request being sent says nothing about how the receiver felt.
+@Q 11 | Networks, Signals and Systems | Continuous-time Signals | Easy | 29
+The bilateral Laplace transform of a function $f(t)=\begin{cases}1&a\le t\le b\\0&\text{otherwise}\end{cases}$ is
+(A) $\dfrac{a-b}{s}$
+(B) $\dfrac{e^s(a-b)}{s}$
+(C) $\dfrac{e^{-as}-e^{-bs}}{s}$
+(D) $\dfrac{e^{s(a-b)}}{s}$
+%C Laplace transform of a pulse :: Integrate $e^{-st}$ over the duration of the pulse.
+%U Apply the definition of the bilateral Laplace transform.
+%S $$F(s)=\int_a^b e^{-st}dt=\left[-\frac{e^{-st}}{s}\right]_a^b=\frac{e^{-as}-e^{-bs}}{s}.$$
+
+Every $s$ is in the region of convergence since the pulse has finite duration.
+%F **Option C.**
+%oA This has no exponential terms, which must arise from the limits a and b.
+%oB The exponential factor does not depend on the pulse limits as required.
+%oC It is the difference of the delayed step transforms starting at a and b.
+%oD A single exponential cannot represent both the start and the end of a pulse.
+%T A pulse is a step at a minus a step at b.
+@Q 12 | Engineering Mathematics | Linear Algebra | Easy | 30
+The value of $x$ for which all the eigen-values of the matrix given below are real is
+$$\begin{bmatrix}10&5+j&4\\x&20&2\\4&2&-10\end{bmatrix}$$
+(A) $5+j$
+(B) $5-j$
+(C) $1-5j$
+(D) $1+5j$
+%C Hermitian matrix :: A matrix equal to its conjugate transpose has real eigenvalues.
+%U Make the matrix Hermitian by choosing x.
+%S The other entries are already Hermitian. So $a_{21}$ must be the conjugate of $a_{12}=5+j$:
+$$x=5-j.$$
+
+A Hermitian matrix equals its own conjugate transpose.
+%F **Option B.**
+%oA Repeating the same entry would give a symmetric but not a Hermitian matrix.
+%oB The conjugate of 5 + j makes the matrix Hermitian with real eigenvalues.
+%oC This value is not the conjugate of the entry above the main diagonal.
+%oD This swaps the real and imaginary parts and does not give a Hermitian matrix.
+%T Hermitian matrices always have real eigenvalues.
+@Q 13 | Engineering Mathematics | Complex Analysis | Easy | 30
+Let $f(z)=\dfrac{az+b}{cz+d}$. If $f(z_1)=f(z_2)$ for all $z_1\ne z_2$, $a=2$, $b=4$ and $c=5$, then $d$ should be equal to ________.
+%C constant bilinear transformation :: $f$ is constant when $ad-bc=0$.
+%U Find d so that the function takes the same value everywhere.
+%S $f(z_1)=f(z_2)$ for all distinct points means $f$ is constant, so the determinant vanishes:
+$$ad-bc=0\Rightarrow2d=20\Rightarrow d=10.$$
+%F **10**
+%T A bilinear map is one-to-one unless ad equals bc.
+@Q 14 | Engineering Mathematics | Differential Equations | Easy | 30
+The general solution of the differential equation $\dfrac{dy}{dx}=\dfrac{1+\cos2y}{1-\cos2x}$ is
+(A) $\tan y-\cot x=c$ ($c$ is a constant)
+(B) $\tan x-\cot y=c$ ($c$ is a constant)
+(C) $\tan y+\cot x=c$ ($c$ is a constant)
+(D) $\tan x+\cot y=c$ ($c$ is a constant)
+%C separation of variables :: Use $1+\cos2y=2\cos^2y$ and $1-\cos2x=2\sin^2x$.
+%U Separate the variables and integrate both sides.
+%S $$\sec^2y\,dy=\csc^2x\,dx\Rightarrow\tan y=-\cot x+c\Rightarrow\tan y+\cot x=c.$$
+
+The identities are $1+\cos2y=2\cos^2y$ and $1-\cos2x=2\sin^2x$.
+%F **Option C.**
+%oA The integral of cosec squared is minus cot, so the sign here is wrong.
+%oB The roles of x and y are interchanged and the sign is incorrect too.
+%oC Integrating both separated sides gives exactly this relation between x and y.
+%oD This interchanges x and y, which does not satisfy the given equation.
+%T Half-angle identities turn these into standard integrals.
+@Q 15 | Networks, Signals and Systems | Continuous-time Signals | Medium | 31
+The magnitude and phase of the complex Fourier series coefficients $a_k$ of a periodic signal $x(t)$ are shown in the figure. Choose the correct statement from the four choices given. Notation: $C$ is the set of complex numbers, $R$ is the set of purely real numbers, and $P$ is the set of purely imaginary numbers.
+(A) $x(t)\in R$
+(B) $x(t)\in P$
+(C) $x(t)\in(C-R)$
+(D) the information given is not sufficient to draw any conclusion about $x(t)$
+#FIG 32 0.29 0.115 0.66 0.325 | Line spectra of magnitude and phase of the Fourier coefficients.
+%C Fourier series symmetry :: A real signal has $a_{-k}=a_k^*$.
+%U Check the conjugate symmetry of the coefficients.
+%S The magnitude is even in $k$. The phase is $-\pi$ at $k=\pm2,\pm3$ and $0$ elsewhere. A phase of $-\pi$ is the same as $+\pi$, so the coefficients are real and even: $a_{-k}=a_k^*$. Hence $x(t)$ is **real**.
+%F **Option A.**
+%oA Real and even coefficients satisfy conjugate symmetry, so x(t) is real.
+%oB A purely imaginary signal needs a(-k) to equal minus the conjugate of a(k).
+%oC The signal is real, so it cannot lie outside the set of real numbers.
+%oD Magnitude and phase together fix all coefficients and hence the signal.
+%T A phase of minus pi and plus pi describe the same negative real number.
+@Q 16 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Easy | 31
+The voltage $(V_C)$ across the capacitor (in Volts) in the network shown is ________.
+#FIG 32 0.265 0.633 0.57 0.765 | Series RLC circuit with 80 V across R, 40 V across L and a 100 V 50 Hz source.
+%C phasor voltage triangle :: $V^2=V_R^2+(V_L-V_C)^2$.
+%U Use the phasor relation between the series element voltages.
+%S $$100^2=80^2+(40-V_C)^2\Rightarrow|40-V_C|=60.$$
+Since a voltage magnitude is positive, $V_C=100$ V.
+
+The other root, $V_C=-20$ V, is rejected as a magnitude.
+%F **100 V**
+%T Inductor and capacitor voltages are in opposite phase in a series circuit.
+@Q 17 | Networks, Signals and Systems | Circuit Analysis | Medium | 32
+In the circuit shown, the *average* value of the voltage $V_{ab}$ (in Volts) in steady state condition is ________.
+#FIG 33 0.10 0.062 0.845 0.19 | AC source, 1 kΩ, 1 µF between b and a, 1 mH, 2 kΩ and a 5 V source.
+%C superposition of dc and ac :: The average value is set by the dc sources alone.
+%U Analyse the circuit for dc with the capacitor open.
+%S For dc, the capacitor is open and the inductor is a short. No current flows, so node $a$ is at $5$ V and node $b$ is at the dc level of the sine source, $0$ V. The sine averages to zero.
+$$\langle V_{ab}\rangle=5\ \text V$$
+%F **5 V**
+%T Averages follow from the dc circuit only.
+@Q 18 | Networks, Signals and Systems | Circuit Analysis | Easy | 32
+The 2-port admittance matrix of the circuit shown is given by
+(A) $\begin{bmatrix}0.3&0.2\\0.2&0.3\end{bmatrix}$
+(B) $\begin{bmatrix}15&5\\5&15\end{bmatrix}$
+(C) $\begin{bmatrix}3.33&5\\5&3.33\end{bmatrix}$
+(D) $\begin{bmatrix}0.3&0.4\\0.4&0.3\end{bmatrix}$
+#FIG 33 0.33 0.37 0.595 0.52 | Pi network with 5 Ω series and 10 Ω shunt arms.
+%C y-parameters of a pi network :: $y_{11}=Y_a+Y_b$ and $y_{12}=-Y_b$.
+%U Write the admittance matrix of the pi network.
+%S $$y_{11}=y_{22}=\frac1{10}+\frac15=0.3,\qquad y_{12}=y_{21}=-\frac15=-0.2.$$
+The options are printed without the negative sign of the transfer terms; option A has the right magnitudes.
+%F **Option A** (transfer terms are $-0.2$ with the standard current directions).
+%R The printed option A shows +0.2 for y12 and y21; with the standard port current directions they are -0.2. Official key kept.
+%oA The magnitudes match the network, though the transfer terms should be negative.
+%oB These look like resistance sums and are not the admittances of the network.
+%oC These values are not admittances obtained from the pi network elements.
+%oD The transfer admittance magnitude is 0.2 from the 5 ohm arm, not 0.4.
+%T In a passive pi network the transfer admittances are negative.
+@Q 19 | Electronic Devices | Carrier Transport | Easy | 33
+An n-type silicon sample is uniformly illuminated with light which generates $10^{20}$ electron-hole pairs per cm$^3$ per second. The minority carrier lifetime in the sample is 1 µs. In the steady state, the hole concentration in the sample is approximately $10^x$, where $x$ is an integer. The value of $x$ is ____.
+%C excess carrier concentration :: In steady state $\delta p=G\tau$.
+%U Find the excess hole concentration produced by the light.
+%S $$\delta p=G\tau_p=10^{20}\times10^{-6}=10^{14}\ \text{cm}^{-3}.$$
+The thermal equilibrium hole density in n-type silicon is negligible compared with this, so $x=14$.
+%F **14**
+%T Generation rate times lifetime gives the steady state excess density.
+@Q 20 | Electronic Devices | Carrier Transport | Easy | 34
+A piece of silicon is doped uniformly with phosphorous with a doping concentration of $10^{16}$/cm$^3$. The expected value of mobility versus doping concentration for silicon assuming full dopant ionization is shown below. The charge of an electron is $1.6\times10^{-19}$ C. The conductivity (in S cm$^{-1}$) of the silicon sample at 300 K is ________.
+#FIG 34 0.07 0.148 0.87 0.525 | Electron and hole mobility versus doping concentration at 300 K.
+%C conductivity of doped silicon :: $\sigma=qN_D\mu_n$.
+%U Read the electron mobility from the graph and compute the conductivity.
+%S At $10^{16}$ cm$^{-3}$ the electron (solid) curve reads about $1200$ cm²/V-s.
+$$\sigma=1.6\times10^{-19}\times10^{16}\times1200=1.92\ \text{S/cm}$$
+%F **1.92 S/cm**
+%T Use the electron curve for donor doped silicon.
+@Q 21 | Analog Circuits | Diode Circuits | Easy | 34
+If the circuit shown has to function as a clamping circuit, then which one of the following conditions should be satisfied for the sinusoidal signal of period $T$?
+(A) $RC\ll T$
+(B) $RC=0.35\,T$
+(C) $RC\approx T$
+(D) $RC\gg T$
+#FIG 34 0.24 0.732 0.52 0.868 | Series capacitor with shunt diode and resistor.
+%C clamper time constant :: The capacitor voltage must stay nearly constant over a period.
+%U Find the condition that keeps the capacitor charge constant.
+%S A clamper shifts the dc level without distorting the waveform. The capacitor charges through the diode and must hardly discharge through $R$ during a period, so $RC\gg T$.
+%F **Option D.**
+%oA A small time constant lets the capacitor discharge and distorts the signal.
+%oB This time constant is less than one period, so the level would not hold.
+%oC Comparable values still give considerable droop during each period.
+%oD A very large time constant holds the capacitor voltage, giving clean clamping.
+%T Clampers need RC much larger than the signal period.
+@Q 22 | Analog Circuits | Op-amp Circuits | Medium | 35
+In the circuit shown, $V_0=V_{0A}$ for switch SW in position $A$ and $V_0=V_{0B}$ for SW in position $B$. Assume that the opamp is ideal. The value of $\dfrac{V_{0B}}{V_{0A}}$ is ____________.
+#FIG 35 0.23 0.168 0.68 0.378 | Op-amp with 5 V input and a switch that applies 1 V to either input side.
+%C ideal op-amp with superposition :: No current enters the inputs and $V_+=V_-$.
+%U Solve the node equations for both switch positions.
+%S **Position A:** $V_+=0.5$ V, and the B resistor is open. $(5-0.5)=(0.5-V_0)\Rightarrow V_{0A}=-4$ V.
+
+**Position B:** $V_+=0$. $5+1=-V_0\Rightarrow V_{0B}=-6$ V.
+
+Ratio $=1.5$.
+%F **1.5**
+%T A resistor with one end open carries no current and can be removed.
+@Q 23 | Analog Circuits | Op-amp Circuits | Easy | 35
+In the bistable circuit shown, the ideal opamp has saturation levels of $\pm5$ V. The value of $R_1$ (in kΩ) that gives a hysteresis width of 500 mV is ________.
+#FIG 35 0.23 0.585 0.64 0.74 | Non-inverting Schmitt trigger with R2 = 20 kΩ.
+%C non-inverting Schmitt trigger :: Thresholds are $\pm\dfrac{R_1}{R_2}V_{sat}$.
+%U Express the hysteresis width in terms of the resistors.
+%S $$\text{Width}=2\frac{R_1}{R_2}V_{sat}\Rightarrow0.5=2\times\frac{R_1}{20}\times5\Rightarrow R_1=1\ \text k\Omega.$$
+
+The thresholds are $\pm0.25$ V, centred on zero.
+%F **1 kΩ**
+%T The width is the difference of the two thresholds.
+@Q 24 | Digital Circuits | Combinational Circuits | Easy | 36
+In the figure shown, the output $Y$ is required to be $Y=AB+\bar C\bar D$. The gates G1 and G2 must be, respectively,
+(A) NOR, OR
+(B) OR, NAND
+(C) NAND, OR
+(D) AND, NAND
+#FIG 36 0.28 0.07 0.655 0.19 | Inverted A and B into G1; NOR of C and D; both feed G2.
+%C De Morgan's theorem :: $\overline{\bar A+\bar B}=AB$.
+%U Choose the two gates that produce the required sum of products.
+%S The lower NOR gives $\overline{C+D}=\bar C\bar D$. G1 sees $\bar A,\bar B$ and must give $AB$, so it is **NOR**. G2 adds the two terms, so it is **OR**.
+%F **Option A - NOR, OR.**
+%oA A NOR of the inverted inputs gives AB, and OR adds the second product term.
+%oB An OR of the inverted inputs gives NOT(AB), which is not the required term.
+%oC A NAND of the inverted inputs gives A + B instead of the product AB.
+%oD An AND of the inverted inputs gives the NOR of A and B, not their product.
+%T A NOR gate with inverted inputs behaves as an AND gate.
+@Q 25 | Digital Circuits | Computer Organization | Easy | 36
+In an 8085 microprocessor, which one of the following instructions changes the content of the accumulator?
+(A) MOV B,M
+(B) PCHL
+(C) RNZ
+(D) SBI BEH
+%C 8085 instruction effects :: Arithmetic and logic instructions store their results in the accumulator.
+%U Find the instruction whose execution modifies register A.
+%S `SBI BEH` subtracts the immediate byte BEH and the borrow from the accumulator and stores the result in **A**.
+
+The result also updates all the flags.
+%F **Option D - SBI BEH.**
+%oA This copies a memory byte into register B and leaves the accumulator alone.
+%oB This loads the program counter from HL and does not touch the accumulator.
+%oC This is a conditional return, which affects only the program counter and stack.
+%oD Subtract immediate with borrow writes its result back into the accumulator.
+%T Data transfers not involving A and branch instructions leave A unchanged.
+@Q 26 | Digital Circuits | Sequential Circuits | Easy | 36
+A mod-$n$ counter using a synchronous binary up-counter with synchronous clear input is shown in the figure. The value of $n$ is ________.
+#FIG 36 0.03 0.70 0.45 0.82 | 4-bit counter whose active-low clear is a NAND of QB and QC.
+%C synchronous clear :: With synchronous clear the decoded state is also part of the sequence.
+%U Find the first state that activates the clear input.
+%S The NAND is low when $Q_B=Q_C=1$, first at $0110=6$. The clear takes effect on the next clock, so the states are $0,1,\ldots,6$: **7** states.
+%F **7**
+%T Synchronous clear: n = decoded value + 1.
+@Q 27 | Networks, Signals and Systems | Continuous-time Signals | Easy | 37
+Let the signal $f(t)=0$ outside the interval $[T_1,T_2]$, where $T_1$ and $T_2$ are finite. Furthermore, $|f(t)|<\infty$. The region of convergence (RoC) of the signal's bilateral Laplace transform $F(s)$ is
+(A) a parallel strip containing the $j\Omega$ axis
+(B) a parallel strip not containing the $j\Omega$ axis
+(C) the entire $s$-plane
+(D) a half plane containing the $j\Omega$ axis
+%C ROC of finite duration signals :: A bounded signal of finite duration has a transform that converges everywhere.
+%U Determine for which s the Laplace integral converges.
+%S $$F(s)=\int_{T_1}^{T_2}f(t)e^{-st}dt$$
+is an integral of a bounded function over a finite range, so it is finite for every finite $s$.
+%F **Option C.**
+%oA A strip arises for two-sided signals of infinite duration, not finite ones.
+%oB A strip that excludes the axis applies to some infinite two-sided signals.
+%oC The integral over a finite interval converges for every value of s.
+%oD Half plane regions belong to one-sided signals of infinite duration.
+%T Finite duration and bounded means the ROC is the whole plane.
+@Q 28 | Networks, Signals and Systems | Discrete-time Signals | Medium | 37
+Two causal discrete-time signals $x[n]$ and $y[n]$ are related as $y[n]=\sum_{m=0}^nx[m]$. If the z-transform of $y[n]$ is $\dfrac{2}{z(z-1)^2}$, the value of $x[2]$ is ________.
+%C accumulation property :: $Y(z)=\dfrac{X(z)}{1-z^{-1}}$.
+%U Recover X(z) from Y(z) and find its sample at n = 2.
+%S $$X(z)=(1-z^{-1})Y(z)=\frac{2}{z^2(z-1)}=\frac{2z^{-3}}{1-z^{-1}}.$$
+So $x[n]=2u[n-3]$ and $x[2]=0$.
+
+Equivalently, $y[n]$ grows as a ramp once $x[n]$ begins.
+%F **0**
+%T The powers of z inverse in the numerator give the delay.
+@Q 29 | Control Systems | Transfer Function, Block Diagram and Signal Flow Graph | Easy | 37
+By performing cascading and/or summing/differencing operations using transfer function blocks $G_1(s)$ and $G_2(s)$, one CANNOT realize a transfer function of the form
+(A) $G_1(s)G_2(s)$
+(B) $\dfrac{G_1(s)}{G_2(s)}$
+(C) $G_1(s)\left(\dfrac{1}{G_1(s)}+G_2(s)\right)$
+(D) $G_1(s)\left(\dfrac{1}{G_1(s)}-G_2(s)\right)$
+%C realisable block operations :: Cascading multiplies and summing adds; neither inverts a block.
+%U Find the form that needs the inverse of a block.
+%S C equals $1+G_1G_2$ and D equals $1-G_1G_2$, both obtained by a cascade and a summing point. A is a cascade. $G_1/G_2$ requires **division**, which these operations cannot provide.
+%F **Option B.**
+%oA A simple cascade of the two blocks realises the product directly.
+%oB It needs the reciprocal of G2, which cascading and summing cannot create.
+%oC This simplifies to one plus G1 G2, a direct path added to the cascade.
+%oD This simplifies to one minus G1 G2, a direct path minus the cascade.
+%T Simplify the expression before judging whether it is realisable.
+@Q 30 | Control Systems | Transfer Function, Block Diagram and Signal Flow Graph | Medium | 38
+For the signal flow graph shown in the figure, the value of $\dfrac{C(s)}{R(s)}$ is
+(A) $\dfrac{G_1G_2G_3G_4}{1-G_1G_2H_1-G_3G_4H_2-G_2G_3H_3+G_1G_2G_3G_4H_1H_2}$
+(B) $\dfrac{G_1G_2G_3G_4}{1+G_1G_2H_1+G_3G_4H_2+G_2G_3H_3+G_1G_2G_3G_4H_1H_2}$
+(C) $\dfrac{1}{1+G_1G_2H_1+G_3G_4H_2+G_2G_3H_3+G_1G_2G_3G_4H_1H_2}$
+(D) $\dfrac{1}{1-G_1G_2H_1-G_3G_4H_2-G_2G_3H_3+G_1G_2G_3G_4H_1H_2}$
+#FIG 38 0.15 0.085 0.775 0.285 | Signal flow graph with three feedback loops.
+%C Mason's gain formula :: $T=\dfrac{\sum P_k\Delta_k}{\Delta}$.
+%U Identify the forward path, the loops and the non-touching pair.
+%S - Forward path: $G_1G_2G_3G_4$
+- Loops: $-G_1G_2H_1$, $-G_3G_4H_2$, $-G_2G_3H_3$
+- Non-touching pair: the first two, product $+G_1G_2G_3G_4H_1H_2$
+
+The path touches all loops, so $\Delta_1=1$.
+%F **Option B.**
+%oA The loop gains are negative, so subtracting them must give plus signs.
+%oB It has the forward path gain over the correct graph determinant.
+%oC The numerator must be the forward path gain and not unity.
+%oD Both the numerator and the signs in the denominator are incorrect.
+%T In Mason's rule, delta = 1 - loops + non-touching pairs.
+@Q 31 | Control Systems | Transient and Steady-state Analysis | Easy | 38
+A unity negative feedback system has an open-loop transfer function $G(s)=\dfrac{K}{s(s+10)}$. The gain $K$ for the system to have a damping ratio of 0.25 is ________.
+%C second order system :: $s^2+2\zeta\omega_ns+\omega_n^2$.
+%U Compare the characteristic equation with the standard form.
+%S $s^2+10s+K=0$ gives $\omega_n=\sqrt K$ and $2\zeta\sqrt K=10$:
+$$\sqrt K=\frac{10}{0.5}=20\Rightarrow K=400.$$
+
+The closed loop transfer function is $K/(s^2+10s+K)$.
+%F **400**
+%T The s coefficient fixes the product of damping ratio and natural frequency.
+@Q 32 | Communications | Digital Communications | Easy | 39
+A sinusoidal signal of amplitude $A$ is quantized by a uniform quantizer. Assume that the signal utilizes all the representation levels of the quantizer. If the signal to quantization noise ratio is 31.8 dB, the number of levels in the quantizer is ________.
+%C quantisation SNR for a sinusoid :: $\text{SQNR}=1.76+6.02n$ dB.
+%U Find the number of bits and then the number of levels.
+%S $$1.76+6.02n=31.8\Rightarrow n=4.99\approx5.$$
+The number of levels is $L=2^5=32$.
+
+A uniform quantizer with $n$ bits has $2^n$ levels.
+%F **32**
+%T Each extra bit improves the SQNR by about 6 dB.
+@Q 33 | Communications | Analog Communications | Hard | 39
+The signal $\cos\left(10\pi t+\dfrac\pi4\right)$ is ideally sampled at a sampling frequency of 15 Hz. The sampled signal is passed through a filter with impulse response $\left(\dfrac{\sin(\pi t)}{\pi t}\right)\cos\left(40\pi t-\dfrac\pi2\right)$. The filter output is
+(A) $\dfrac{15}{2}\cos\left(40\pi t-\dfrac\pi4\right)$
+(B) $\dfrac{15}{2}\left(\dfrac{\sin(\pi t)}{\pi t}\right)\cos\left(10\pi t+\dfrac\pi4\right)$
+(C) $\dfrac{15}{2}\cos\left(10\pi t-\dfrac\pi4\right)$
+(D) $\dfrac{15}{2}\left(\dfrac{\sin(\pi t)}{\pi t}\right)\cos\left(40\pi t-\dfrac\pi2\right)$
+%C spectrum of a sampled signal :: Sampling repeats the spectrum every $f_s$ and scales it by $f_s$.
+%U Find which spectral copy falls inside the passband of the filter.
+%S The samples contain tones at $\pm5+15k$ Hz with gain 15. The filter passes $20\pm0.5$ Hz with gain $\tfrac12$ and phase $-\pi/2$. The 20 Hz tone ($5+15$) has phase $\pi/4$:
+$$y(t)=\frac{15}{2}\cos\left(40\pi t-\frac\pi4\right).$$
+%F **Option A.**
+%oA It is the 20 Hz image, halved by the filter and shifted by minus ninety degrees.
+%oB The 5 Hz baseband tone lies outside the passband around 20 Hz.
+%oC The output frequency must be 20 Hz, not the original 5 Hz tone.
+%oD The sinc envelope belongs to the impulse response, not to the filtered tone.
+%T A band-pass filter picks out one image of the sampled spectrum.
+@Q 34 | Electromagnetics | Maxwell's Equations | Easy | 39
+In a source free region in vacuum, if the electrostatic potential $\varphi=2x^2+y^2+cz^2$, the value of constant $c$ must be ________.
+%C Laplace equation :: In a charge-free region $\nabla^2\varphi=0$.
+%U Apply the Laplacian to the potential and set it to zero.
+%S $$\nabla^2\varphi=4+2+2c=0\Rightarrow c=-3.$$
+A source-free region has no charge density, so Poisson's equation reduces to Laplace's equation.
+%F **-3**
+%T Source free means the potential satisfies Laplace's equation.
+@Q 35 | Electromagnetics | Plane Waves and Properties | Medium | 40
+The electric field of a uniform plane electromagnetic wave is
+$$\vec E=(\vec a_x+j4\vec a_y)\exp[j(2\pi\times10^7t-0.2z)].$$
+The polarization of the wave is
+(A) right handed circular
+(B) right handed elliptical
+(C) left handed circular
+(D) left handed elliptical
+%C polarization handedness :: Track the tip of E with time and compare with the direction of travel.
+%U Find the sense of rotation and the shape traced by the field.
+%S At $z=0$: $E_x=\cos\omega t$, $E_y=-4\sin\omega t$. The amplitudes are unequal, so the path is an ellipse. It turns from $+x$ towards $-y$, which for travel along $+z$ is **left handed**.
+%F **Option D.**
+%oA Unequal amplitudes rule out circular, and the rotation is not right handed.
+%oB The shape is elliptical but the field rotates in the left handed sense.
+%oC The handedness is right but the amplitudes 1 and 4 are not equal.
+%oD The amplitudes differ and the rotation is left handed for +z travel.
+%T For +z travel, Ey leading Ex by 90 degrees means left handed.

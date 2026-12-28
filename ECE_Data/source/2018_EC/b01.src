@@ -1,0 +1,532 @@
+@Q 1 | General Aptitude | Verbal Aptitude - Vocabulary | Easy | 1
+"By giving him the last _____ of the cake, you will ensure lasting _____ in our house today."
+
+The words that best fill the blanks in the above sentence are
+(A) peas, piece
+(B) piece, peace
+(C) peace, piece
+(D) peace, peas
+%C homophones :: "Piece" is a portion; "peace" is calm; "peas" are a vegetable.
+%U Choose between words that sound alike but differ in meaning.
+%S The first blank is something one can have of a cake: a portion, spelt "piece". The second blank is what would last in the house as a result: calm and freedom from quarrels, spelt "peace". So the sentence reads "the last piece of the cake ... lasting peace".
+%F **Option B - piece, peace.**
+%oA "Peas" are a vegetable and cannot be a part of a cake, and "lasting piece" has no sense.
+%oB A piece of cake and lasting peace both give correct and meaningful phrases.
+%oC The two words are swapped: "the last peace of the cake" is meaningless.
+%oD Neither "peace of the cake" nor "lasting peas" makes sense in this sentence.
+%T Test homophones by their meaning in each blank separately.
+@Q 2 | General Aptitude | Verbal Aptitude - Vocabulary | Easy | 1
+"Even though there is a vast scope for its _____, tourism has remained a/an _____ area."
+
+The words that best fill the blanks in the above sentence are
+(A) improvement, neglected
+(B) rejection, approved
+(C) fame, glum
+(D) interest, disinterested
+%C contrast in a sentence :: "Even though" signals that the second idea runs against the first.
+%U Pick a pair in which the second word contrasts with the promise expressed by the first.
+%S "Even though" introduces a contrast. There is large scope for something positive, yet tourism remains in a poor state. "Scope for improvement" is a natural phrase, and an area that has not received attention despite that scope is a "neglected" area.
+%F **Option A - improvement, neglected.**
+%oA "Vast scope for improvement" and "a neglected area" give the required contrast naturally.
+%oB "Scope for rejection" is not meaningful, and "approved" creates no sensible contrast.
+%oC "Glum" describes a person's mood and cannot describe an area of activity.
+%oD "Disinterested" means impartial, which does not describe a neglected sector.
+%T Let the connector (even though, despite, although) decide the polarity of the blanks.
+@Q 3 | General Aptitude | Quantitative Aptitude - Number System | Easy | 1
+If the number $715\,\blacksquare\,423$ is divisible by 3 ($\blacksquare$ denotes the missing digit in the thousandths place), then the smallest whole number in the place of $\blacksquare$ is _____.
+(A) 0
+(B) 2
+(C) 5
+(D) 6
+%C divisibility by 3 :: A number is divisible by 3 when the sum of its digits is divisible by 3.
+%U Find the smallest digit that makes the digit sum a multiple of 3.
+%S The known digits sum to $7+1+5+4+2+3=22$. We need $22+x$ divisible by 3. The next multiple of 3 after 22 is 24, so the smallest digit is $x=2$. (The other possible digits are 5 and 8.)
+%F **Option B - 2.**
+%oA With 0 the digit sum is 22, which leaves remainder 1 on division by 3.
+%oB It gives digit sum 24, a multiple of 3, and is the smallest such digit.
+%oC 5 also works (sum 27) but it is not the smallest digit that works.
+%oD With 6 the digit sum is 28, which is not divisible by 3.
+%T For 3 and 9 use the digit sum.
+@Q 4 | General Aptitude | Quantitative Aptitude - Series | Easy | 1
+What is the value of $1+\dfrac14+\dfrac1{16}+\dfrac1{64}+\dfrac1{256}+\cdots$?
+(A) 2
+(B) $\dfrac74$
+(C) $\dfrac32$
+(D) $\dfrac43$
+%C infinite geometric series :: The sum is a divided by (1 - r) when the common ratio has magnitude below 1.
+%U Sum an infinite geometric progression.
+
+Note that the terms continue without end.
+%S The series has first term $a=1$ and common ratio $r=1/4$. Since $|r|<1$ the sum is
+$$S=\frac{a}{1-r}=\frac{1}{1-\frac14}=\frac43.$$
+%F **Option D - 4/3.**
+%oA 2 is the sum of the series with common ratio one half, not one quarter.
+%oB 7/4 exceeds the true limit; the partial sums never pass 1.3334.
+%oC 3/2 is the sum of the series with common ratio one third.
+%oD It equals $1/(1-1/4)$, the sum of the infinite series.
+%T Infinite GP: $S=a/(1-r)$. It applies only when the ratio is below one in size.
+@Q 5 | General Aptitude | Quantitative Aptitude - Geometry | Easy | 1
+A 1.5 m tall person is standing at a distance of 3 m from a lamp post. The light from the lamp at the top of the post casts her shadow. The length of the shadow is twice her height. What is the height of the lamp post in meters?
+(A) 1.5
+(B) 3
+(C) 4.5
+(D) 6
+%C similar triangles :: The lamp post and the person form similar triangles with the tip of the shadow.
+%U Use proportional sides to find the lamp height.
+%S The shadow length is $2\times1.5=3$ m. The tip of the shadow is therefore $3+3=6$ m from the foot of the post. By similar triangles,
+$$\frac{H}{6}=\frac{1.5}{3},$$
+so $H=3$ m.
+%F **Option B - 3 m.**
+%oA A lamp at the person's own height would cast a shadow that never ends.
+%oB The ratio of height to base is one half for both triangles, giving 3 m.
+%oC 4.5 m would give a shadow of only 1.5 m for this person at this distance.
+%oD 6 m is the distance from the post to the shadow tip, not the height of the post.
+%T Measure the base of the large triangle up to the shadow tip.
+@Q 6 | General Aptitude | Quantitative Aptitude - Compound Interest | Easy | 1
+Leila aspires to buy a car worth Rs. 10,00,000 after 5 years. What is the minimum amount in Rupees that she should deposit now in a bank which offers 10% annual rate of interest, if the interest was compounded annually?
+(A) 5,00,000
+(B) 6,21,000
+(C) 6,66,667
+(D) 7,50,000
+%C present value :: The amount to deposit is the target divided by the compound growth factor.
+%U Discount the future price of the car back five years at 10 percent.
+%S A deposit $P$ grows to $P(1.1)^5$ in five years. Since $(1.1)^5=1.61051$,
+$$P=\frac{10{,}00{,}000}{1.61051}=6{,}20{,}921.$$
+The smallest listed amount that reaches the target is Rs. 6,21,000.
+%F **Option B - 6,21,000.**
+%oA Rs. 5,00,000 grows to only about Rs. 8,05,000 in five years, short of the price.
+%oB It grows to just over ten lakh, the required target.
+%oC This is the figure from simple interest, which needs more money than compounding does.
+%oD It would reach about twelve lakh, so it is more than the minimum needed.
+%T Present value $=FV/(1+r)^n$. Divide, do not subtract.
+@Q 7 | General Aptitude | Quantitative Aptitude - Ratio and Proportion | Easy | 2
+Two alloys A and B contain gold and copper in the ratios of 2:3 and 3:7 by mass, respectively. Equal masses of alloys A and B are melted to make an alloy C. The ratio of gold to copper in alloy C is _____.
+(A) 5:10
+(B) 7:13
+(C) 6:11
+(D) 9:13
+%C mixtures :: Add the masses of each metal, not the ratio terms.
+%U Combine equal masses of two alloys and find the new ratio.
+%S The gold fraction of A is $2/5=0.4$ and of B is $3/10=0.3$. With equal masses the gold fraction of C is the average, $0.35=7/20$. Copper is then $13/20$, so gold : copper $=7:13$.
+%F **Option B - 7:13.**
+%oA It adds the ratio terms (2+3 to 3+7), which ignores that the totals 5 and 10 differ.
+%oB It follows from the average gold fraction of 7 parts in 20.
+%oC 6:11 does not correspond to any consistent weighting of 40 and 30 percent gold.
+%oD 9:13 would mean about 41 percent gold, more than in either starting alloy.
+%T Convert ratios to fractions before mixing.
+@Q 8 | General Aptitude | Verbal Aptitude - Reading Comprehension | Easy | 2
+The Cricket Board has long recognized John's potential as a leader of the team. However, his on-field temper has always been a matter of concern for them since his junior days. While this aggression has filled stadia with die-hard fans, it has taken a toll on his own batting. Until recently, it appeared that he found it difficult to convert his aggression into big scores. Over the past three seasons though, that picture of John has been replaced by a cerebral, calculative and successful batsman-captain. After many years, it appears that the team has finally found a complete captain.
+
+Which of the following statements can be logically inferred from the above paragraph?
+
+(i) Even as a junior cricketer, John was considered a good captain.
+(ii) Finding a complete captain is a challenge.
+(iii) Fans and the Cricket Board have differing views on what they want in a captain.
+(iv) Over the past three seasons John has accumulated big scores.
+(A) (i), (ii) and (iii) only
+(B) (iii) and (iv) only
+(C) (ii) and (iv) only
+(D) (i), (ii), (iii) and (iv)
+%C inference :: Accept only statements that the passage supports.
+%U Test each of the four statements against the passage.
+%S (i) is not supported: the passage only says his temper was a concern since junior days. (ii) is supported: "after many years ... finally found a complete captain" shows it is hard to find one. (iii) is not supported: fans enjoy his aggression, but nothing is said about what fans want in a captain. (iv) is supported: the earlier difficulty in making big scores has been replaced by a successful batsman over three seasons. So only (ii) and (iv) follow.
+%F **Option C - (ii) and (iv) only.**
+%oA It includes (i) and (iii), neither of which the passage states or implies.
+%oB Statement (iii) is unsupported, and (ii), which does follow, is left out.
+%oC Both statements follow from the closing sentences of the paragraph.
+%oD Statements (i) and (iii) add claims that the passage never makes.
+%T Fans' enthusiasm is not evidence of their view on captaincy.
+@Q 9 | General Aptitude | Quantitative Aptitude - Probability | Medium | 2
+A cab was involved in a hit and run accident at night. You are given the following data about the cabs in the city and the accident.
+
+(i) 85% of cabs in the city are green and the remaining cabs are blue.
+(ii) A witness identified the cab involved in the accident as blue.
+(iii) It is known that a witness can correctly identify the cab colour only 80% of the time.
+
+Which of the following options is closest to the probability that the accident was caused by a blue cab?
+(A) 12%
+(B) 15%
+(C) 41%
+(D) 80%
+%C Bayes' theorem :: Combine the prior share of blue cabs with the reliability of the witness.
+%U Find the probability that the cab was blue given that the witness said blue.
+%S Prior: $P(B)=0.15$, $P(G)=0.85$. Likelihoods of the report "blue": $0.8$ if blue and $0.2$ if green. By Bayes' theorem,
+$$P(B\mid\text{says blue})=\frac{0.15\times0.8}{0.15\times0.8+0.85\times0.2}=\frac{0.12}{0.29}=0.41.$$
+%F **Option C - 41%.**
+%oA 12% is the joint probability of a blue cab and a correct report, before normalising.
+%oB 15% is the prior share of blue cabs, which ignores the witness altogether.
+%oC It is the posterior probability obtained by dividing 0.12 by the total 0.29.
+%oD 80% is the witness reliability, which ignores how rare blue cabs are.
+%T Do not ignore the base rate. Weigh the prior first.
+@Q 10 | General Aptitude | Verbal Aptitude - Reading Comprehension | Easy | 3
+A coastal region with unparalleled beauty is home to many species of animals. It is dotted with coral reefs and unspoilt white sandy beaches. It has remained inaccessible to tourists due to poor connectivity and lack of accommodation. A company has spotted the opportunity and is planning to develop a luxury resort with helicopter service to the nearest major city airport. Environmentalists are upset that this would lead to the region becoming crowded and polluted like any other major beach resorts.
+
+Which one of the following statements can be logically inferred from the information given in the above paragraph?
+(A) The culture and tradition of the local people will be influenced by the tourists.
+(B) The region will become crowded and polluted due to tourism.
+(C) The coral reefs are on the decline and could soon vanish.
+(D) Helicopter connectivity would lead to an increase in tourists coming to the region.
+%C inference :: A valid inference follows from stated facts and does not report an opinion as fact.
+%U Find the statement that the facts in the passage actually support.
+%S The passage states that the region has had no tourists **because** of poor connectivity and lack of accommodation. A resort with helicopter service removes both obstacles, so more tourists can be expected to come. Crowding and pollution are only the environmentalists' fear, and nothing is said about local culture or the health of the reefs.
+%F **Option D.**
+%oA The passage does not mention local people or their traditions anywhere.
+%oB This is the environmentalists' concern, not something established by the facts given.
+%oC The reefs are described as present; no decline is mentioned.
+%oD Removing the stated barrier of poor connectivity should increase tourist arrivals.
+%T Distinguish a stated fear from a logical consequence.
+@Q 11 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 4
+Two identical nMOS transistors $M_1$ and $M_2$ are connected as shown below. The circuit is used as an amplifier with the input connected between G and S terminals and the output taken between D and S terminals. $V_{bias}$ and $V_D$ are so adjusted that both transistors are in saturation. The transconductance of this combination is defined as $g_m=\dfrac{\partial i_D}{\partial v_{GS}}$ while the output resistance is $r_o=\dfrac{\partial v_{DS}}{\partial i_D}$, where $i_D$ is the current flowing into the drain of $M_2$. Let $g_{m1},g_{m2}$ be the transconductances and $r_{o1},r_{o2}$ be the output resistances of transistors $M_1$ and $M_2$, respectively.
+
+Which of the following statements about estimates for $g_m$ and $r_o$ is correct?
+(A) $g_m\approx g_{m1}g_{m2}r_{o2}$ and $r_o\approx r_{o1}+r_{o2}$
+(B) $g_m\approx g_{m1}+g_{m2}$ and $r_o\approx r_{o1}+r_{o2}$
+(C) $g_m\approx g_{m1}$ and $r_o\approx r_{o1}g_{m2}r_{o2}$
+(D) $g_m\approx g_{m1}$ and $r_o\approx r_{o2}$
+#FIG 4 0.43 0.268 0.63 0.362 | Cascode of nMOS M1 and M2 with terminals G, S, D and bias voltage
+%C cascode amplifier :: A cascode keeps the transconductance of the input device and multiplies the output resistance.
+%U Estimate the overall transconductance and output resistance of two stacked transistors.
+%S $M_1$ converts $v_{GS}$ into the current $g_{m1}v_{GS}$. $M_2$ is a common-gate device that passes nearly all of this current to the drain, so $g_m\approx g_{m1}$.
+
+Looking into the drain of $M_2$, its source sees $r_{o1}$ to ground, which degenerates $M_2$:
+$$r_o=r_{o2}+r_{o1}+g_{m2}r_{o2}r_{o1}\approx g_{m2}r_{o2}r_{o1}.$$
+%F **Option C.**
+%oA A transconductance has units of siemens; multiplying by $g_{m2}r_{o2}$ overstates it by a large factor.
+%oB The devices are in series, so their transconductances do not add.
+%oC The input device fixes $g_m$, and source degeneration by $r_{o1}$ boosts the output resistance.
+%oD It ignores the large boost of output resistance that is the main purpose of a cascode.
+%T Cascode: same $g_m$, output resistance multiplied by $g_mr_o$.
+@Q 12 | Analog Circuits | Op-amp Circuits | Medium | 4
+In the circuit shown below, the op-amp is ideal and Zener voltage of the diode is 2.5 volts. At the input, unit step voltage is applied, i.e. $v_{IN}(t)=u(t)$ volts. Also, at $t=0$, the voltage across each of the capacitors is zero.
+
+The time $t$, in milliseconds, at which the output voltage $v_{OUT}$ crosses $-10$ V is
+(A) 2.5
+(B) 5
+(C) 7.5
+(D) 10
+#FIG 4 0.29 0.5355 0.77 0.648 | Inverting integrator with two series 1 uF capacitors in feedback and a Zener across the second one
+%C integrator with Zener clamp :: A constant current charges the feedback capacitors linearly until the Zener holds one of them.
+%U Follow the two capacitor voltages before and after the Zener breaks down.
+%S The virtual ground gives a constant current $1\text{ V}/1\text{ k}\Omega=1$ mA through the feedback path. Each 1 $\mu$F capacitor charges at $I/C=1$ V/ms.
+
+**Phase 1:** both capacitors charge, so $v_{OUT}=-2t$ (with $t$ in ms). The capacitor across the Zener reaches 2.5 V at $t=2.5$ ms, when $v_{OUT}=-5$ V.
+
+**Phase 2:** the Zener conducts and holds that capacitor at 2.5 V. Only the first capacitor keeps charging:
+$$v_{OUT}=-(t+2.5).$$
+Setting $v_{OUT}=-10$ gives $t=7.5$ ms.
+%F **Option C - 7.5 ms.**
+%oA At 2.5 ms the output is only -5 V, the instant when the Zener starts conducting.
+%oB At 5 ms the output is -7.5 V, which would be -10 V only without the Zener.
+%oC After clamping, the output falls 1 V per ms and reaches -10 V at 7.5 ms.
+%oD 10 ms ignores the 2.5 V already held across the clamped capacitor.
+%T Series capacitors with one clamp: the slope halves once the clamp acts.
+@Q 13 | Analog Circuits | BJT and MOSFET Amplifiers | Easy | 4
+A good transimpedance amplifier has
+(A) low input impedance and high output impedance.
+(B) high input impedance and high output impedance.
+(C) high input impedance and low output impedance.
+(D) low input impedance and low output impedance.
+%C ideal amplifier impedances :: A current-input, voltage-output amplifier needs low impedance at both ports.
+%U Decide the ideal port impedances for current-to-voltage conversion.
+%S A transimpedance amplifier senses a **current** and delivers a **voltage**. To take all of the source current, its input should look like a short circuit (low input impedance). To deliver the same voltage whatever the load, its output should look like an ideal voltage source (low output impedance).
+%F **Option D.**
+%oA A high output impedance suits a current output, as in a current amplifier.
+%oB High impedance at the input would reject the source current it has to sense.
+%oC This pair describes a voltage amplifier, which senses voltage and delivers voltage.
+%oD A low input impedance accepts current and a low output impedance drives the load voltage.
+%T Current port: low input, high output impedance. Voltage port: the reverse.
+@Q 14 | Networks, Signals and Systems | LTI Systems | Easy | 5
+Let the input be $u$ and the output be $y$ of a system, and the other parameters are real constants. Identify which among the following systems is not a linear system:
+(A) $\dfrac{d^3y}{dt^3}+a_1\dfrac{d^2y}{dt^2}+a_2\dfrac{dy}{dt}+a_3y=b_3u+b_2\dfrac{du}{dt}+b_1\dfrac{d^2u}{dt^2}$ (with initial rest conditions)
+(B) $y(t)=\displaystyle\int_0^te^{\alpha(t-\tau)}\beta u(\tau)\,d\tau$
+(C) $y=au+b,\ b\ne0$
+(D) $y=au$
+%C linearity :: A linear system obeys superposition, so zero input must give zero output.
+%U Test which system violates superposition.
+%S A linear system satisfies $T\{c_1u_1+c_2u_2\}=c_1T\{u_1\}+c_2T\{u_2\}$, and in particular $T\{0\}=0$. The differential equation with rest conditions, the convolution integral and the pure gain all satisfy this. For $y=au+b$ with $b\ne0$, zero input gives $y=b\ne0$, so superposition fails. It is affine, not linear.
+%F **Option C.**
+%oA A constant-coefficient linear differential equation at initial rest is a linear system.
+%oB A convolution integral is linear in the input by the linearity of integration.
+%oC The constant offset makes the response to zero input nonzero, breaking linearity.
+%oD A pure scaling satisfies both additivity and homogeneity.
+%T A straight-line graph is linear as a system only if it passes through the origin.
+@Q 15 | Control Systems | Frequency Response, Bode and Nyquist Plots | Medium | 5
+The Nyquist stability criterion and the Routh criterion both are powerful analysis tools for determining the stability of feedback controllers. Identify which of the following statements is FALSE:
+(A) Both the criteria provide information relative to the stable gain range of the system.
+(B) The general shape of the Nyquist plot is readily obtained from the Bode magnitude plot for all minimum-phase systems.
+(C) The Routh criterion is not applicable in the condition of transport lag, which can be readily handled by the Nyquist criterion.
+(D) The closed-loop frequency response for a unity feedback system cannot be obtained from the Nyquist plot.
+%C properties of stability criteria :: The Nyquist plot gives the open-loop response, from which the closed-loop response can be derived.
+%U Find the incorrect statement about the Nyquist and Routh methods.
+%S For unity feedback, $T(j\omega)=\dfrac{G(j\omega)}{1+G(j\omega)}$. On the Nyquist plot, $G(j\omega)$ is the vector from the origin and $1+G(j\omega)$ the vector from $-1$, so magnitude and phase of $T$ can be read off (the basis of M and N circles). Therefore the statement that it cannot be obtained is false. The other statements are standard facts.
+%F **Option D.**
+%oA Routh gives gain limits algebraically and Nyquist gives them through the gain margin, so this is true.
+%oB For minimum-phase systems the magnitude fixes the phase, so this statement is true.
+%oC A delay term is not a polynomial, so Routh fails while Nyquist still works; this is true.
+%oD It is false because M and N circles give the closed-loop response from the Nyquist plot.
+%T Constant-M and constant-N circles map open-loop to closed-loop response.
+@Q 16 | Engineering Mathematics | Calculus | Easy | 5
+Consider $p(s)=s^3+a_2s^2+a_1s+a_0$ with all real coefficients. It is known that its derivative $p'(s)$ has no real roots. The number of real roots of $p(s)$ is
+(A) 0
+(B) 1
+(C) 2
+(D) 3
+%C monotonic polynomials :: A function whose derivative never vanishes is strictly monotonic.
+%U Deduce the number of real zeros from the behaviour of the derivative.
+%S $p'(s)=3s^2+2a_2s+a_1$ has no real root and a positive leading coefficient, so $p'(s)>0$ everywhere. Hence $p$ is strictly increasing. A cubic goes from $-\infty$ to $+\infty$, so it crosses zero, and being strictly increasing it crosses only once.
+%F **Option B - 1.**
+%oA A real cubic always has at least one real root, so zero is impossible.
+%oB Strict monotonicity together with the sign change gives exactly one root.
+%oC Two distinct real roots would force a turning point between them by Rolle's theorem.
+%oD Three real roots would require two turning points, that is two real roots of $p'$.
+%T By Rolle's theorem, roots of $p$ are separated by roots of $p'$.
+@Q 17 | Electronic Devices | P-N Junction and Zener Diode | Easy | 5
+In a p-n junction diode at equilibrium, which one of the following statements is NOT TRUE?
+(A) The hole and electron diffusion current components are in the same direction.
+(B) The hole and electron drift current components are in the same direction.
+(C) On an average, holes and electrons drift in opposite direction.
+(D) On an average, electrons drift and diffuse in the same direction.
+%C drift and diffusion at equilibrium :: For each carrier, drift exactly opposes diffusion.
+%U Compare the directions of carrier motion and current in an unbiased junction.
+%S Holes diffuse from p to n and electrons from n to p. As electrons carry negative charge, both diffusion **currents** point from p to n. The built-in field points from n to p, so holes drift towards p and electrons towards n, and both drift currents point from n to p. At equilibrium the net current of each carrier is zero, so each carrier's drift motion is **opposite** to its diffusion motion. Hence the statement in (D) is not true.
+%F **Option D.**
+%oA Opposite motions of opposite charges give currents in the same direction, so this is true.
+%oB The field moves the two carriers opposite ways, giving drift currents in one direction; true.
+%oC The field pushes positive and negative charges opposite ways, so this is true.
+%oD It is false, since drift cancels diffusion only if the two motions oppose each other.
+%T Keep particle motion and conventional current direction separate.
+@Q 18 | Digital Circuits | Combinational Circuits | Medium | 6
+The logic function $f(X,Y)$ realized by the given circuit is
+(A) NOR
+(B) AND
+(C) NAND
+(D) XOR
+#FIG 6 0.28 0.098 0.75 0.348 | CMOS gate with two series pMOS branches and two series nMOS branches driven by X, Y and their complements
+%C CMOS complex gates :: The output is high when a pMOS path to VDD conducts.
+%U Find the input combinations for which the pull-up network conducts.
+%S A pMOS conducts when its gate is low.
+
+- Left pull-up branch: gates $\overline X$ and $Y$. It conducts when $X=1$ and $Y=0$.
+- Right pull-up branch: gates $X$ and $\overline Y$. It conducts when $X=0$ and $Y=1$.
+
+So $f=X\overline Y+\overline XY=X\oplus Y$. The pull-down network conducts for the complementary cases $X=Y$.
+%F **Option D - XOR.**
+%oA NOR is high only for X = Y = 0, but both pull-up branches need exactly one input high.
+%oB AND is high for X = Y = 1, where the pull-down network is the one conducting.
+%oC NAND is high for X = Y = 0, a case in which neither pull-up branch conducts.
+%oD The output is high exactly when the two inputs differ.
+%T Read the pull-up network with active-low gates.
+@Q 19 | Digital Circuits | Combinational Circuits | Easy | 6
+A function $F(A,B,C)$ defined by three Boolean variables $A,B$ and $C$ when expressed as sum of products is given by
+$$F=\overline A\,\overline B\,\overline C+\overline AB\overline C+A\overline B\,\overline C$$
+where $\overline A,\overline B$ and $\overline C$ are the complements of the respective variables. The product of sums (POS) form of the function $F$ is
+(A) $F=(A+B+C)(A+\overline B+C)(\overline A+B+C)$
+(B) $F=(\overline A+\overline B+\overline C)(\overline A+B+\overline C)(A+\overline B+\overline C)$
+(C) $F=(A+B+\overline C)(A+\overline B+\overline C)(\overline A+B+\overline C)(\overline A+\overline B+C)(\overline A+\overline B+\overline C)$
+(D) $F=(\overline A+\overline B+C)(\overline A+B+C)(A+\overline B+C)(A+B+\overline C)(A+B+C)$
+%C minterms and maxterms :: The maxterms of a function are the row numbers missing from its minterm list.
+%U Convert a sum of minterms to the product of maxterms.
+%S The three products are minterms $m_0$, $m_2$ and $m_4$. So $F=\sum m(0,2,4)=\prod M(1,3,5,6,7)$. A maxterm uses the uncomplemented variable where the bit is 0:
+
+- $M_1=A+B+\overline C$
+- $M_3=A+\overline B+\overline C$
+- $M_5=\overline A+B+\overline C$
+- $M_6=\overline A+\overline B+C$
+- $M_7=\overline A+\overline B+\overline C$
+%F **Option C.**
+%oA These are the maxterms 0, 2 and 4, which are exactly the rows where F equals 1.
+%oB It has only three factors, but five rows of the truth table give F = 0.
+%oC Its five factors are the maxterms 1, 3, 5, 6 and 7.
+%oD It includes maxterms 0, 2 and 4, which would force F to 0 where it should be 1.
+%T POS uses exactly the rows that SOP leaves out, with complementing reversed.
+@Q 20 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 7
+The points P, Q, and R shown on the Smith chart (normalized impedance chart) in the following figure represent:
+(A) P: Open Circuit, Q: Short Circuit, R: Matched Load
+(B) P: Open Circuit, Q: Matched Load, R: Short Circuit
+(C) P: Short Circuit, Q: Matched Load, R: Open Circuit
+(D) P: Short Circuit, Q: Open Circuit, R: Matched Load
+#FIG 7 0.34 0.110 0.69 0.327 | Smith chart with points P at the left end, Q at the centre and R at the right end
+%C key points of the Smith chart :: The left end is a short, the centre is matched and the right end is open.
+%U Identify three standard points of the impedance Smith chart.
+%S The chart plots the reflection coefficient $\Gamma=\dfrac{z-1}{z+1}$.
+
+- Short circuit, $z=0$: $\Gamma=-1$, the leftmost point P.
+- Matched load, $z=1$: $\Gamma=0$, the centre Q.
+- Open circuit, $z\to\infty$: $\Gamma=+1$, the rightmost point R.
+%F **Option C.**
+%oA An open circuit lies at the right end of the chart, and the centre is the matched point.
+%oB It has open and short interchanged, which describes an admittance chart instead.
+%oC It places short, matched and open from left to right as on the impedance chart.
+%oD The centre corresponds to zero reflection, not to an open circuit.
+%T Left short, right open, centre matched on the impedance chart.
+@Q 21 | Engineering Mathematics | Linear Algebra | Easy | 7
+Let M be a real $4\times4$ matrix. Consider the following statements:
+
+S1: M has 4 linearly independent eigenvectors.
+
+S2: M has 4 distinct eigenvalues.
+
+S3: M is non-singular (invertible).
+
+Which one among the following is TRUE?
+(A) S1 implies S2
+(B) S1 implies S3
+(C) S2 implies S1
+(D) S3 implies S2
+%C diagonalisability :: Eigenvectors belonging to distinct eigenvalues are linearly independent.
+%U Find the only valid implication among the three properties.
+%S Eigenvectors corresponding to distinct eigenvalues are linearly independent. So four distinct eigenvalues give four independent eigenvectors: S2 implies S1. The other implications fail. The identity matrix has four independent eigenvectors but one repeated eigenvalue, and the zero matrix has four independent eigenvectors but is singular.
+%F **Option C - S2 implies S1.**
+%oA The identity matrix satisfies S1 but has only one distinct eigenvalue.
+%oB The zero matrix has four independent eigenvectors and is not invertible.
+%oC Distinct eigenvalues always give linearly independent eigenvectors.
+%oD The identity matrix is invertible but its eigenvalues are all equal.
+%T Use the identity and zero matrices as quick counterexamples.
+@Q 22 | Engineering Mathematics | Calculus | Easy | 7
+Let $f(x,y)=\dfrac{ax^2+by^2}{xy}$, where $a$ and $b$ are constants. If $\dfrac{\partial f}{\partial x}=\dfrac{\partial f}{\partial y}$ at $x=1$ and $y=2$, then the relation between $a$ and $b$ is
+(A) $a=\dfrac b4$
+(B) $a=\dfrac b2$
+(C) $a=2b$
+(D) $a=4b$
+%C partial differentiation :: Simplify the function before differentiating.
+%U Equate the two partial derivatives at the given point.
+%S Write $f=a\dfrac xy+b\dfrac yx$. Then
+$$f_x=\frac ay-\frac{by}{x^2},\qquad f_y=-\frac{ax}{y^2}+\frac bx.$$
+At $(1,2)$: $f_x=\dfrac a2-2b$ and $f_y=-\dfrac a4+b$. Equating, $\dfrac{3a}{4}=3b$, so $a=4b$.
+%F **Option D - a = 4b.**
+%oA It inverts the relation between the two constants.
+%oB $a=b/2$ gives $f_x=-7b/4$ and $f_y=7b/8$, which are not equal.
+%oC $a=2b$ gives $f_x=-b$ and $f_y=b/2$, which are not equal.
+%oD It gives $f_x=0$ and $f_y=0$ at the point, so they are equal.
+%T Splitting a fraction often makes differentiation immediate.
+@Q 23 | Networks, Signals and Systems | Discrete-time Signals | Medium | 7
+A discrete-time all-pass system has two of its poles at $0.25\angle0^\circ$ and $2\angle30^\circ$. Which one of the following statements about the system is TRUE?
+(A) It has two more poles at $0.5\angle30^\circ$ and $4\angle0^\circ$.
+(B) It is stable only when the impulse response is two-sided.
+(C) It has constant phase response over all frequencies.
+(D) It has constant phase response over the entire z-plane.
+%C all-pass systems and ROC :: An LTI system is stable when its region of convergence contains the unit circle.
+%U Decide which ROC gives stability for poles inside and outside the unit circle.
+%S One pole has magnitude 0.25 (inside the unit circle) and one has magnitude 2 (outside). For stability the ROC must contain $|z|=1$, so it must be the ring between a pole inside and a pole outside, such as $0.25<|z|<2$. A ring-shaped ROC corresponds to a two-sided impulse response.
+
+An all-pass filter has reciprocal-conjugate **zeros** for its poles and a constant magnitude response, not a constant phase.
+%F **Option B.**
+%oA The reciprocal-conjugate points $4\angle0^\circ$ and $0.5\angle30^\circ$ are the zeros, not additional poles.
+%oB With poles on both sides of the unit circle, only an annular ROC is stable.
+%oC An all-pass system has constant magnitude; its phase varies with frequency.
+%oD The phase is certainly not constant over the z-plane, since it changes around poles and zeros.
+%T All-pass means flat magnitude on the unit circle.
+@Q 24 | Networks, Signals and Systems | Continuous-time Signals | Medium | 8
+Let $x(t)$ be a periodic function with period $T=10$. The Fourier series coefficients for this series are denoted by $a_k$, that is
+$$x(t)=\sum_{k=-\infty}^{\infty}a_ke^{jk\frac{2\pi}{T}t}$$
+The same function $x(t)$ can also be considered as a periodic function with period $T'=40$. Let $b_k$ be the Fourier series coefficients when period is taken as $T'$. If $\sum_{k=-\infty}^{\infty}|a_k|=16$, then $\sum_{k=-\infty}^{\infty}|b_k|$ is equal to
+(A) 256
+(B) 64
+(C) 16
+(D) 4
+%C Fourier series with a multiple period :: Using a multiple of the period only inserts zero coefficients.
+%U Relate the coefficients for period 40 to those for period 10.
+%S With period 40 the basis frequencies are $k\,2\pi/40$. The signal contains only the frequencies $m\,2\pi/10=4m\,2\pi/40$. So
+$$b_{4m}=a_m,\qquad b_k=0\ \text{when }k\text{ is not a multiple of }4.$$
+Therefore $\sum|b_k|=\sum|a_m|=16$.
+%F **Option C - 16.**
+%oA 256 would multiply the sum by 16, but the coefficient values are unchanged.
+%oB 64 multiplies by the period ratio 4, although the extra coefficients are all zero.
+%oC The same nonzero values appear, only at indices spaced four apart.
+%oD 4 divides by the period ratio, but the averaging over four periods leaves each value unchanged.
+%T Changing the assumed period re-indexes the coefficients without changing them.
+@Q 25 | Communications | Analog Communications | Easy | 8
+Consider the following amplitude modulated signal:
+$$s(t)=\cos(2000\pi t)+4\cos(2400\pi t)+\cos(2800\pi t).$$
+The ratio (accurate to three decimal places) of the power of the message signal to the power of the carrier signal is _____.
+%C AM spectrum and power :: The largest central component is the carrier; the symmetric pair are sidebands carrying the message.
+%U Separate carrier and sidebands and compare their powers.
+%S The carrier is $4\cos2400\pi t$ and the sidebands are at $\pm400\pi$ rad/s from it, each of amplitude 1. Carrier power is $4^2/2=8$. The message is carried in the sidebands, with power $\tfrac12+\tfrac12=1$. The ratio is $1/8=0.125$.
+%F **Answer: 0.125.**
+%V 0.125
+%T Sinusoid power is amplitude squared over two.
+@Q 26 | Communications | Information Theory | Medium | 8
+Consider a binary channel code in which each codeword has a fixed length of 5 bits. The Hamming distance between any pair of distinct codewords in this code is at least 2. The maximum number of codewords such a code can contain is _____.
+%C minimum distance 2 codes :: A single parity bit gives the largest code with minimum distance 2.
+%U Find the largest set of 5-bit words that differ pairwise in at least two places.
+%S Take all 4-bit words and append an even parity bit. This gives $2^4=16$ words, and any two differ in at least 2 bits. No larger code exists: if there were more than 16 words, two of them would share the same first four bits and could differ in only one bit.
+%F **Answer: 16.**
+%T For minimum distance 2 the maximum size is $2^{n-1}$.
+@Q 27 | Communications | Digital Communications | Medium | 8
+A binary source generates symbols $X\in\{-1,1\}$ which are transmitted over a noisy channel. The probability of transmitting $X=1$ is 0.5. Input to the threshold detector is $R=X+N$. The probability density function $f_N(n)$ of the noise $N$ is shown below. If the detection threshold is zero, then the probability of error (correct to two decimal places) is _____.
+#FIG 8 0.19 0.553 0.85 0.700 | Triangular noise density from -2 to 2 with peak 0.5
+%C error probability from a noise density :: The error probability is the area of the density beyond the decision distance.
+%U Integrate the triangular density over the region that causes an error.
+%S When $X=1$, an error occurs if $1+N<0$, that is $N<-1$. The density falls linearly from 0.5 at $n=0$ to 0 at $n=-2$, so $f_N(-1)=0.25$. The area from $-2$ to $-1$ is a triangle:
+$$\tfrac12\times1\times0.25=0.125.$$
+By symmetry the error for $X=-1$ is the same, so $P_e=0.125$.
+%F **Answer: 0.125** (about 0.12 to 0.13).
+%V 0.125
+%T Sketch the shifted density and take the area on the wrong side of the threshold.
+@Q 28 | Electronic Devices | P-N Junction and Zener Diode | Easy | 8
+A p-n step junction diode with a contact potential of 0.65 V has a depletion width of 1 $\mu$m at equilibrium. The forward voltage (in volts, correct to two decimal places) at which this width reduces to 0.6 $\mu$m is _____.
+%C depletion width versus bias :: The width of a step junction is proportional to the square root of (Vbi - V).
+%U Use the square-root law to find the bias giving the new width.
+%S Since $W\propto\sqrt{V_{bi}-V}$,
+$$\left(\frac{0.6}{1}\right)^2=\frac{0.65-V}{0.65}.$$
+So $0.65-V=0.36\times0.65=0.234$ and $V=0.416$ V.
+%F **Answer: 0.42 V.**
+%T Take ratios so the doping and permittivity cancel.
+@Q 29 | Digital Circuits | Sequential Circuits | Easy | 9
+A traffic signal cycles from GREEN to YELLOW, YELLOW to RED and RED to GREEN. In each cycle, GREEN is turned on for 70 seconds, YELLOW is turned on for 5 seconds and the RED is turned on for 75 seconds. This traffic light has to be implemented using a finite state machine (FSM). The only input to this FSM is a clock of 5 second period. The minimum number of flip-flops required to implement this FSM is _____.
+%C counting states of an FSM :: Every clock period within a cycle needs its own state.
+%U Count the clock periods in one cycle and the bits needed to encode them.
+%S The cycle lasts $70+5+75=150$ s, which is $150/5=30$ clock periods. The FSM must distinguish 30 states, so it needs $\lceil\log_230\rceil=5$ flip-flops, since $2^4=16<30\le32$.
+%F **Answer: 5.**
+%T Count time steps, not colours.
+@Q 30 | Electronic Devices | MOS Capacitor and MOSFET | Easy | 9
+There are two photolithography systems: one with light source of wavelength $\lambda_1=156$ nm (System 1) and another with light source of wavelength $\lambda_2=325$ nm (System 2). Both photolithography systems are otherwise identical. If the minimum feature sizes that can be realized using System1 and System2 are $L_{min1}$ and $L_{min2}$ respectively, the ratio $L_{min1}/L_{min2}$ (correct to two decimal places) is _____.
+%C Rayleigh resolution limit :: The minimum feature size is proportional to the exposure wavelength.
+%U Compare the resolution of two otherwise identical exposure tools.
+%S The resolution limit is $L_{min}=k_1\lambda/NA$. With the same optics and process, $k_1$ and $NA$ are equal, so
+$$\frac{L_{min1}}{L_{min2}}=\frac{\lambda_1}{\lambda_2}=\frac{156}{325}=0.48.$$
+%F **Answer: 0.48.**
+%T Shorter wavelength prints smaller features.
+@Q 31 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 9
+A lossy transmission line has resistance per unit length $R=0.05\ \Omega$/m. The line is distortionless and has characteristic impedance of 50 $\Omega$. The attenuation constant (in Np/m, correct to three decimal places) of the line is _____.
+%C distortionless line :: When R/L = G/C the attenuation is R divided by Z0.
+%U Find the attenuation of a distortionless line from R and Z0.
+%S For a distortionless line $R/L=G/C$, $Z_0=\sqrt{L/C}=\sqrt{R/G}$ and $\alpha=\sqrt{RG}$. Hence $G=R/Z_0^2$ and
+$$\alpha=\sqrt{R\cdot\frac{R}{Z_0^2}}=\frac{R}{Z_0}=\frac{0.05}{50}=0.001\text{ Np/m}.$$
+%F **Answer: 0.001 Np/m.**
+%T Distortionless: $\alpha=R/Z_0$ and $\beta=\omega\sqrt{LC}$.
+@Q 32 | Engineering Mathematics | Linear Algebra | Easy | 9
+Consider matrix $A=\begin{bmatrix}k&2k\\k^2-k&k^2\end{bmatrix}$ and vector $x=\begin{bmatrix}x_1\\x_2\end{bmatrix}$. The number of distinct real values of $k$ for which the equation $Ax=0$ has infinitely many solutions is _____.
+%C homogeneous systems :: Ax = 0 has nontrivial solutions exactly when det A = 0.
+%U Set the determinant to zero and count the distinct roots.
+%S $$\det A=k\cdot k^2-2k(k^2-k)=k^3-2k^3+2k^2=k^2(2-k).$$
+This vanishes for $k=0$ and $k=2$. For $k=0$ the matrix is zero, and for $k=2$ its rows are proportional, so both give infinitely many solutions. There are 2 distinct values.
+%F **Answer: 2.**
+%T A repeated root counts once when distinct values are asked.
+@Q 33 | Engineering Mathematics | Probability and Statistics | Easy | 9
+Let $X_1,X_2,X_3$ and $X_4$ be independent normal random variables with zero mean and unit variance. The probability that $X_4$ is the smallest among the four is _____.
+%C symmetry of i.i.d. variables :: Each of n identically distributed independent continuous variables is equally likely to be the smallest.
+%U Use symmetry instead of integrating the joint density.
+%S The four variables are independent with the same continuous distribution, so ties have probability zero and each variable is equally likely to be the minimum. Therefore
+$$P(X_4\text{ smallest})=\frac14=0.25.$$
+%F **Answer: 0.25.**
+%T For i.i.d. continuous variables all orderings are equally likely.
+@Q 34 | Engineering Mathematics | Calculus | Easy | 9
+Taylor series expansion of $f(x)=\displaystyle\int_0^xe^{-t^2/2}\,dt$ around $x=0$ has the form
+$$f(x)=a_0+a_1x+a_2x^2+\cdots$$
+The coefficient $a_2$ (correct to two decimal places) is equal to _____.
+%C Taylor series of an integral :: Differentiate using the fundamental theorem of calculus.
+%U Find the second-order coefficient of the series of an integral function.
+%S $f'(x)=e^{-x^2/2}$ and $f''(x)=-x\,e^{-x^2/2}$. So $a_2=f''(0)/2!=0$. This agrees with the fact that $f$ is an odd function: $f(x)=x-\dfrac{x^3}{6}+\cdots$ has no even powers.
+%F **Answer: 0.**
+%T Odd functions have no even-power terms.
+@Q 35 | Networks, Signals and Systems | Circuit Analysis | Easy | 10
+The ABCD matrix for a two-port network is defined by:
+$$\begin{bmatrix}V_1\\I_1\end{bmatrix}=\begin{bmatrix}A&B\\C&D\end{bmatrix}\begin{bmatrix}V_2\\-I_2\end{bmatrix}$$
+The parameter $B$ for the given two-port network (in ohms, correct to two decimal places) is _____.
+#FIG 10 0.32 0.180 0.75 0.312 | T network with 2 ohm series arms and a 5 ohm shunt arm
+%C B parameter of a T network :: B is V1 divided by -I2 with the output shorted.
+%U Short port 2 and find the ratio of input voltage to output current.
+%S $B=\left.\dfrac{V_1}{-I_2}\right|_{V_2=0}$. With port 2 shorted, the input resistance is $2+(5\parallel2)=2+\dfrac{10}{7}=\dfrac{24}{7}\ \Omega$. So $I_1=\dfrac{7V_1}{24}$, and by current division $-I_2=I_1\dfrac{5}{7}=\dfrac{5V_1}{24}$. Hence $B=24/5=4.8\ \Omega$.
+%F **Answer: 4.80 ohms.**
+%T For a T network, $B=Z_1+Z_2+Z_1Z_2/Z_3$.

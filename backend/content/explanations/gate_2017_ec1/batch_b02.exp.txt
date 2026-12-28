@@ -1,0 +1,659 @@
+# GATE 2017 EC-1 - b02
+
+=== 2017 | EC-1 | 1 | EC | 36
+status: review
+derived: C
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: series substitution
+Substitute $u=x+x^2$ in $e^u=1+u+\frac{u^2}{2}+\frac{u^3}{6}+\cdots$ and collect powers.
+@@ understanding | Understanding the question
+Expand the exponential up to the cubic term.
+@@ solution | Step-by-step solution
+With $u=x+x^2$:
+- $u = x+x^2$
+- $u^2/2 = (x^2+2x^3+\cdots)/2 = \tfrac12x^2+x^3$
+- $u^3/6 = \tfrac16x^3+\cdots$
+
+Adding, $f(x)\approx 1+x+\tfrac32x^2+\tfrac76x^3$.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+It treats both the squared and cubed terms with unit coefficients, ignoring the expansion.
+@@ option B | incorrect
+It omits the one sixth x cubed contributed by the third power of u.
+@@ option C | correct
+All contributions up to the cubic power are included with the correct factorials.
+@@ option D | incorrect
+These are the derivatives' values at zero without dividing by the factorials.
+@@ takeaways | GATE takeaway
+Coefficient of $x^n$ is $f^{(n)}(0)/n!$; substitution avoids differentiating.
+
+=== 2017 | EC-1 | 1 | EC | 37
+status: review
+derived: 0.78
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: volume by slicing
+Integrate the cross-sectional area along the axis.
+@@ understanding | Understanding the question
+Find the volume of a solid of revolution whose radius is $z^{3/2}$.
+@@ solution | Step-by-step solution
+At height $z$ the cross-section is a disc of radius squared $z^3$, so its area is $\pi z^3$.
+$$V=\int_0^1\pi z^3\,dz=\frac{\pi}{4}=0.785.$$
+@@ final | Final answer
+**0.79** (accept 0.78 to 0.79)
+@@ takeaways | GATE takeaway
+Here $r^2=z^3$, so no square root is needed in the disc area.
+
+=== 2017 | EC-1 | 1 | EC | 38
+status: review
+derived: -11
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: conservative field
+If the integrand is an exact differential $d\phi$, the integral is $\phi(B)-\phi(A)$.
+@@ understanding | Understanding the question
+Evaluate the line integral, using a potential function if one exists.
+@@ solution | Step-by-step solution
+Notice that $d(2xz+y^2)=2z\,dx+2y\,dy+2x\,dz$. So $\phi=2xz+y^2$.
+- $\phi(B)=2(4)(-1)+1^2=-7$
+- $\phi(A)=0+2^2=4$
+
+$$I=\phi(B)-\phi(A)=-11.$$
+@@ final | Final answer
+**-11**
+@@ takeaways | GATE takeaway
+Test for exactness before parametrising a line integral.
+
+=== 2017 | EC-1 | 1 | EC | 39
+status: review
+derived: D
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: substitution for f(ax+by+c)
+Put $u=x+y-1$ to make the equation separable.
+@@ understanding | Understanding the question
+Solve the equation with a linear substitution.
+@@ solution | Step-by-step solution
+Let $u=x+y-1$. Then $u'=1+y'=1+u^2$. Separating:
+$$\int\frac{du}{1+u^2}=\int dx\ \Rightarrow\ \tan^{-1}u=x+c\ \Rightarrow\ u=\tan(x+c).$$
+Hence $y=1-x+\tan(x+c)$.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+The sign of x is wrong and an inverse tangent appears where a tangent is needed.
+@@ option B | incorrect
+Differentiating it gives a derivative of 1 plus sec squared, which does not match.
+@@ option C | incorrect
+The relation must be inverted, giving a tangent of x plus c rather than its inverse.
+@@ option D | correct
+Its derivative is sec squared minus one, equal to tan squared, which is u squared.
+@@ takeaways | GATE takeaway
+For $y'=f(ax+by+c)$, substitute $u=ax+by+c$.
+
+=== 2017 | EC-1 | 1 | EC | 40
+status: review
+derived: 0.68
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: Newton-Raphson method
+$x_{n+1}=x_n-\dfrac{f(x_n)}{f'(x_n)}$.
+@@ understanding | Understanding the question
+Apply two Newton iterations to $f(x)=x^3+x-1$.
+@@ solution | Step-by-step solution
+$f(x)=x^3+x-1$ and $f'(x)=3x^2+1$.
+- $x_1=1-\dfrac{1}{4}=0.75$
+- $f(0.75)=0.171875$, $f'(0.75)=2.6875$
+- $x_2=0.75-\dfrac{0.171875}{2.6875}=0.686$
+@@ final | Final answer
+**0.69** (accept 0.68 to 0.69)
+@@ takeaways | GATE takeaway
+Rewrite the equation as f(x) = 0 before iterating.
+
+=== 2017 | EC-1 | 1 | EC | 41
+status: review
+derived: B
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: time scaling of Fourier series
+Scaling time changes the fundamental frequency but not the coefficients.
+@@ understanding | Understanding the question
+Find the coefficients and frequency of the compressed signal.
+@@ solution | Step-by-step solution
+$x(t)=\sum a_ke^{jk2\pi t}$, so $x(3t)=\sum a_ke^{jk6\pi t}$.
+
+The coefficients are still $a_k$ (I true, II false), and the fundamental frequency is $6\pi$ rad/s (III true).
+@@ final | Final answer
+**Option B - only I and III are true.**
+@@ option A | incorrect
+Statement II is false because time compression does not multiply the coefficients by 3.
+@@ option B | correct
+The coefficients are unchanged and the period shrinks to one third of a second.
+@@ option C | incorrect
+Statement I is also true, so III is not the only correct statement.
+@@ option D | incorrect
+Statement III is also true, since the new period of 1/3 s gives 6 pi rad per second.
+@@ takeaways | GATE takeaway
+Time scaling affects the Fourier transform's amplitude but not Fourier series coefficients.
+
+=== 2017 | EC-1 | 1 | EC | 42
+status: review
+derived: 31
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: linear convolution
+$y[n]=\sum_k x[k]h[n-k]$.
+@@ understanding | Understanding the question
+Recover the unknown samples of h and then compute the last two outputs.
+@@ solution | Step-by-step solution
+- $y[1]=x[0]h[1]+x[1]h[0]=h[1]+2=3\Rightarrow h[1]=1$
+- $y[2]=x[0]h[2]+x[1]h[1]+x[2]h[0]=h[2]+3=4\Rightarrow h[2]=1$
+- $y[3]=x[1]h[2]+x[2]h[1]=2+1=3$
+- $y[4]=x[2]h[2]=1$
+
+So $10y[3]+y[4]=31$.
+@@ final | Final answer
+**31**
+@@ takeaways | GATE takeaway
+Deconvolution of short sequences is solved one sample at a time from n = 0.
+
+=== 2017 | EC-1 | 1 | EC | 43
+status: review
+derived: 2.05
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: moving-average filter nulls
+A length-3 moving average has $H=\frac13 e^{-j\omega}(1+2\cos\omega)$.
+@@ understanding | Understanding the question
+Find the frequency where the three-point average has zero response.
+@@ solution | Step-by-step solution
+$$H(\omega)=\tfrac13\left(1+e^{-j\omega}+e^{-j2\omega}\right)=\tfrac13e^{-j\omega}(1+2\cos\omega).$$
+Setting it to zero: $\cos\omega_0=-\tfrac12$, so $\omega_0=\dfrac{2\pi}{3}=2.09$ rad.
+@@ final | Final answer
+**2.09 rad** (accept 2.05 to 2.15)
+@@ takeaways | GATE takeaway
+An N-point moving average has nulls at multiples of 2 pi / N.
+
+=== 2017 | EC-1 | 1 | EC | 44
+status: review
+derived: 2.55
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: series impedance ratio
+With a common current, voltage amplitudes are in the ratio of impedance magnitudes.
+@@ understanding | Understanding the question
+Compare the impedances of the two series blocks at 3 rad/s.
+@@ solution | Step-by-step solution
+At $\omega=3$:
+- $Z_1=4+j3(1)=4+j3$, so $|Z_1|=5$.
+- $Z_2=5+\dfrac{1}{j3(1/36)}=5-j12$, so $|Z_2|=13$.
+
+$$\frac{|V_2|}{|V_1|}=\frac{13}{5}=2.6$$
+@@ final | Final answer
+**2.6**
+@@ takeaways | GATE takeaway
+There is no need to compute the current when only a voltage ratio is asked.
+
+=== 2017 | EC-1 | 1 | EC | 45
+status: review
+derived: 0.33
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: parallel inductors with a resistor
+Parallel inductors starting from rest share the current inversely to their inductances.
+@@ understanding | Understanding the question
+Find when the current in the 2 H inductor reaches 2 A after the step.
+@@ solution | Step-by-step solution
+Equivalent inductance: $L_{eq}=\dfrac{1\times2}{1+2}=\dfrac23$ H, so $\tau=L_{eq}/R=\dfrac23$ s.
+
+The total current is $i(t)=15\left(1-e^{-1.5t}\right)$ A.
+
+The 2 H branch carries the fraction $\dfrac{1}{1+2}=\dfrac13$, so $I(t)=5\left(1-e^{-1.5t}\right)$.
+
+Setting $I=2$: $e^{-1.5t}=0.6$, so $t=\dfrac{-\ln 0.6}{1.5}=0.3405$ s.
+@@ final | Final answer
+**0.34 s** (accept 0.33 to 0.35)
+@@ takeaways | GATE takeaway
+In a parallel inductor pair the larger inductor takes the smaller current.
+
+=== 2017 | EC-1 | 1 | EC | 46
+status: review
+derived: 1.6
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: drift current with velocity saturation
+$J=qnv_d$, with $v_d$ read from the velocity-field curve.
+@@ understanding | Understanding the question
+Find the field, then the velocity from the graph, then the current density.
+@@ solution | Step-by-step solution
+Field: $E=\dfrac{5\ \text{V}}{10^{-4}\ \text{cm}}=5\times10^4$ V/cm. This is below $5\times10^5$ V/cm, so the region is linear.
+$$v_d=10^7\times\frac{5\times10^4}{5\times10^5}=10^6\ \text{cm/s}$$
+$$J=qnv_d=1.6\times10^{-19}\times10^{16}\times10^6=1600\ \text{A/cm}^2=1.6\ \text{kA/cm}^2$$
+@@ final | Final answer
+**1.6 kA/cm²**
+@@ takeaways | GATE takeaway
+Always check which side of the saturation field the operating point lies on.
+
+=== 2017 | EC-1 | 1 | EC | 47
+status: review
+derived: 16
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: diffusion current
+$J_p=-qD_p\,\dfrac{d\,\delta p}{dx}$.
+@@ understanding | Understanding the question
+Build the linear excess hole profile and take its slope.
+@@ solution | Step-by-step solution
+The question states that the excess profile is linear and vanishes at $x=L$. Its value at $x=0$ is set by the local generation:
+$$\delta p(0)=G_{L0}\tau_p=10^{17}\times10^{-4}=10^{13}\ \text{cm}^{-3}.$$
+With $L=10^{-5}$ cm,
+$$|J_p|=qD_p\frac{\delta p(0)}{L}=1.6\times10^{-19}\times100\times\frac{10^{13}}{10^{-5}}=16\ \text{A/cm}^2.$$
+The slope is constant, so it holds at $x=L/2$.
+@@ final | Final answer
+**16 A/cm²**
+@@ takeaways | GATE takeaway
+Convert micrometres to centimetres before using D in cm²/s.
+
+=== 2017 | EC-1 | 1 | EC | 48
+status: review
+derived: 10
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: junction capacitance
+$C_j\propto\sqrt{\dfrac{N_AN_D}{(N_A+N_D)(V_{bi}+V_R)}}$.
+@@ understanding | Understanding the question
+Compare the depletion capacitances of the two diodes at the same reverse voltage.
+@@ solution | Step-by-step solution
+With $V_R\gg V_{bi}$, the voltage term is the same for both, so $C\propto\sqrt{N_{eff}}$ where $N_{eff}=\dfrac{N_AN_D}{N_A+N_D}$.
+- Diode 1: $N_{eff}=5\times10^{13}$
+- Diode 2: $N_{eff}=5\times10^{15}$
+
+$$\frac{C_2}{C_1}=\sqrt{100}=10$$
+@@ final | Final answer
+**10**
+@@ takeaways | GATE takeaway
+Depletion capacitance grows as the square root of the effective doping.
+
+=== 2017 | EC-1 | 1 | EC | 49
+status: review
+derived: 0.89
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: saturation condition
+Saturation requires $\beta I_B\ge I_{C(sat)}$, and $\alpha=\beta/(1+\beta)$.
+@@ understanding | Understanding the question
+Find the smallest gain that still saturates the transistor with a 2 V input.
+@@ solution | Step-by-step solution
+$$I_{C(sat)}=\frac{5-0.2}{4.8\,\text{k}}=1\ \text{mA},\qquad I_B=\frac{2-0.7}{12\,\text{k}}=0.10833\ \text{mA}$$
+$$\beta_{min}=\frac{1}{0.10833}=9.23,\qquad \alpha_{min}=\frac{9.23}{10.23}=0.902$$
+@@ final | Final answer
+**0.90** (accept 0.89 to 0.91)
+@@ takeaways | GATE takeaway
+The question asks for alpha, so convert from beta at the end.
+
+=== 2017 | EC-1 | 1 | EC | 50
+status: review
+derived: 2
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: MOSFET bias with source degeneration
+In saturation $I_D=\frac12k(V_{GS}-V_t)^2$.
+@@ understanding | Understanding the question
+Solve the gate-source loop together with the square law.
+@@ solution | Step-by-step solution
+Gate voltage: $V_G=8\times\dfrac{5}{8}=5$ V. Source voltage: $V_S=I_D\times1$ (mA and kΩ).
+$$I_D=\tfrac12(1)(5-I_D-1)^2=\tfrac12(4-I_D)^2$$
+$$I_D^2-10I_D+16=0\Rightarrow I_D=2\ \text{or}\ 8$$
+$I_D=8$ mA would give $V_{GS}<V_t$, so $I_D=2$ mA. Check: $V_D=6$ V, $V_S=2$ V, $V_{DS}=4\ge V_{GS}-V_t=2$, so saturation holds.
+@@ final | Final answer
+**2 mA**
+@@ takeaways | GATE takeaway
+Reject the quadratic root that puts the gate-source voltage below threshold.
+
+=== 2017 | EC-1 | 1 | EC | 51
+status: review
+derived: 128
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: bypassed CE gain
+$|A_v|=g_m(R_C\parallel R_L)$ with $g_m=I_C/V_T$.
+@@ understanding | Understanding the question
+Find the DC collector current and then the small-signal gain.
+@@ solution | Step-by-step solution
+$V_B=12\times\dfrac{47}{73+47}=4.7$ V, so $V_E=4.0$ V and $I_C\approx I_E=\dfrac{4}{2\,\text{k}}=2$ mA.
+
+$g_m=\dfrac{2}{25}=0.08$ A/V. At midband $C_E$ shorts $R_E$, and $R_C\parallel R_L=2\parallel8=1.6$ kΩ.
+$$|A_v|=0.08\times1600=128$$
+@@ final | Final answer
+**128**
+@@ takeaways | GATE takeaway
+Include the load resistor in the collector's AC resistance.
+
+=== 2017 | EC-1 | 1 | EC | 52
+status: review
+derived: 43.3
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: gain-bandwidth product
+A feedback amplifier with one-pole op-amp has bandwidth $f_c(1+A_0\beta)$.
+@@ understanding | Understanding the question
+Find the closed-loop bandwidth and then the gain magnitude at 15 kHz.
+@@ solution | Step-by-step solution
+Feedback factor $\beta=\dfrac{1}{1+79}=\dfrac1{80}$, so $1+A_0\beta=1251$.
+- DC gain: $A_f=\dfrac{10^5}{1251}=79.94$
+- Bandwidth: $f_H=8\times1251=10.008$ kHz
+
+At 15 kHz:
+$$|A|=\frac{79.94}{\sqrt{1+(15/10.008)^2}}=\frac{79.94}{1.802}=44.4$$
+@@ final | Final answer
+**44.4 V/V** (accept 43.3 to 45.3)
+@@ takeaways | GATE takeaway
+Do not use the DC gain of 80 when the frequency exceeds the closed-loop bandwidth.
+
+=== 2017 | EC-1 | 1 | EC | 53
+status: review
+derived: B
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: K-map minimisation
+Group adjacent minterms to remove one variable per pair.
+@@ understanding | Understanding the question
+Minimise the three-variable function with four minterms.
+@@ solution | Step-by-step solution
+The minterms are $000,010,011,101$.
+- $m_0$ and $m_2$ differ only in B: $\bar A\bar C$.
+- $m_2$ and $m_3$ differ only in C: $\bar AB$.
+- $m_5$ has no adjacent 1: $A\bar BC$.
+
+$$F=\bar A\bar C+\bar AB+A\bar BC$$
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+It is logically correct but not minimal, since the second term can still be reduced.
+@@ option B | correct
+All three terms are prime implicants and together cover exactly the four minterms.
+@@ option C | incorrect
+The term A B-bar would include minterm 4, which is not part of the function.
+@@ option D | incorrect
+It is correct in value but the first term is larger than the reducible pair A-bar B.
+@@ takeaways | GATE takeaway
+An option can be logically equal yet not simplified; pick the minimal one.
+
+=== 2017 | EC-1 | 1 | EC | 54
+status: review
+derived: 10
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: linear feedback shift register
+Each clock shifts the register right and loads $A\oplus D$ into A.
+@@ understanding | Understanding the question
+Step the register until it shows all ones.
+@@ solution | Step-by-step solution
+Here $D_{in}=A\oplus D$.
+
+| Clock | ABCD |
+|---|---|
+| 0 | 1101 |
+| 1 | 0110 |
+| 2 | 0011 |
+| 3 | 1001 |
+| 4 | 0100 |
+| 5 | 0010 |
+| 6 | 0001 |
+| 7 | 1000 |
+| 8 | 1100 |
+| 9 | 1110 |
+| 10 | 1111 |
+
+So 10 clock cycles are needed.
+@@ final | Final answer
+**10**
+@@ takeaways | GATE takeaway
+Compute the feedback bit from the old state before shifting.
+
+=== 2017 | EC-1 | 1 | EC | 55
+status: review
+derived: B
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: 8085 arithmetic and logic instructions
+ADD adds a register to A, CMA complements A, and ANI ANDs A with an immediate byte.
+@@ understanding | Understanding the question
+Trace the accumulator through five instructions.
+@@ solution | Step-by-step solution
+- After MVI A: A = 33H.
+- After ADD B: 33H + 78H = ABH.
+- After CMA: complement of ABH = 54H.
+- ANI 32H: 0101 0100 AND 0011 0010 = 0001 0000 = **10H**.
+@@ final | Final answer
+**Option B - 10H.**
+@@ option A | incorrect
+At least bit 4 is set in both 54H and 32H, so the result cannot be zero.
+@@ option B | correct
+Only bit 4 is common to 54H and the mask 32H, which gives 10H.
+@@ option C | incorrect
+Bit 0 is zero in both operands, so the result cannot have that bit set.
+@@ option D | incorrect
+The result equals the mask only if 54H had all the mask bits set, which it does not.
+@@ takeaways | GATE takeaway
+Do logic operations in binary, not directly in hexadecimal.
+
+=== 2017 | EC-1 | 1 | EC | 56
+status: review
+derived: D
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: state transition analysis
+Write the next-state equations and follow them from the initial state.
+@@ understanding | Understanding the question
+Find the repeating cycle for each constant value of the input.
+@@ solution | Step-by-step solution
+$D_A=Q_A\oplus Q_B$ and $D_B=\overline{Q_AX_{IN}}$.
+
+**$X_{IN}=0$** ($D_B=1$): $00\to01\to11\to01\to11\ldots$, a cycle of two states.
+
+**$X_{IN}=1$** ($D_B=\bar Q_A$): $00\to01\to11\to00\ldots$, a cycle of three states.
+@@ final | Final answer
+**Option D - only two states when XIN = 0.**
+@@ option A | incorrect
+With the input at 1 the state 10 is never reached, so only three states are visited.
+@@ option B | incorrect
+With the input at 0 the machine settles into 01 and 11, which is only two states.
+@@ option C | incorrect
+With the input at 1 the cycle is 00, 01, 11, which contains three states.
+@@ option D | correct
+After leaving 00 the machine alternates between 01 and 11 indefinitely.
+@@ takeaways | GATE takeaway
+Exclude the transient start state if it is never revisited.
+
+=== 2017 | EC-1 | 1 | EC | 57
+status: review
+derived: A
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: stability of a second-order polynomial
+All coefficients must have the same sign.
+@@ understanding | Understanding the question
+Find the range of K for which the closed-loop poles lie in the left half plane.
+@@ solution | Step-by-step solution
+Characteristic equation: $1+G(s)=0$:
+$$(1+K)s^2+(2K-3)s+(2+2K)=0.$$
+For $K>0$ the first and last coefficients are positive, so stability needs $2K-3>0$, that is $K>1.5$. The locus starts at the right half plane poles $s=1,2$ and crosses into the left half plane at $K=1.5$.
+@@ final | Final answer
+**Option A - K > 1.5.**
+@@ option A | correct
+The middle coefficient becomes positive only above 1.5, giving left half plane roots.
+@@ option B | incorrect
+For gains below 1.5 the middle coefficient is negative, so the loop is unstable.
+@@ option C | incorrect
+Small gains leave the poles near the unstable open-loop poles at 1 and 2.
+@@ option D | incorrect
+Gains above 1.5 give all positive coefficients, so stable values do exist.
+@@ takeaways | GATE takeaway
+For a quadratic, Routh-Hurwitz reduces to all coefficients having one sign.
+
+=== 2017 | EC-1 | 1 | EC | 58
+status: review
+derived: C
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: roots of an even polynomial
+Substitute $x=s^2$; roots are symmetric about the origin.
+@@ understanding | Understanding the question
+Locate the four roots of the biquadratic.
+@@ solution | Step-by-step solution
+With $x=s^2$: $x^2+x+1=0$, so $x=e^{\pm j120^\circ}$. Then
+$$s=\pm e^{\pm j60^\circ}=\pm\tfrac12\pm j\tfrac{\sqrt3}{2}.$$
+Two roots have real part $+\tfrac12$ and two have $-\tfrac12$.
+@@ final | Final answer
+**Option C - two RHP and two LHP roots.**
+@@ option A | incorrect
+An even polynomial has roots symmetric about the origin, so all cannot lie on the left.
+@@ option B | incorrect
+Imaginary-axis roots need s squared real and negative, but here it is complex.
+@@ option C | correct
+The square roots of the two complex values give a symmetric pair on each side.
+@@ option D | incorrect
+Purely imaginary roots would require the values of s squared to be negative reals.
+@@ takeaways | GATE takeaway
+Missing odd powers means symmetric roots, so check for right half plane roots.
+
+=== 2017 | EC-1 | 1 | EC | 59
+status: review
+derived: B
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: Nyquist stability criterion
+$Z=N+P$, where P is the number of open-loop RHP poles and N the clockwise encirclements.
+@@ understanding | Understanding the question
+Use the encirclement information to decide closed-loop stability.
+@@ solution | Step-by-step solution
+The open-loop poles are $-1\pm j$ and $-2$, so $P=0$. Stability then requires no encirclement of $-1$.
+- $K=10$: $N=0$, so $Z=0$: stable.
+- $K=100$: it encircles, so $Z>0$: unstable.
+
+Routh check: $s^3+4s^2+6s+4+K$ is stable for $K<20$.
+@@ final | Final answer
+**Option B - stable for K = 10 and unstable for K = 100.**
+@@ option A | incorrect
+The encirclement at K = 100 gives closed loop poles in the right half plane.
+@@ option B | correct
+With no open loop right half plane poles, only the non-encircling gain is stable.
+@@ option C | incorrect
+This reverses the meaning of encirclement for an open loop stable system.
+@@ option D | incorrect
+At K = 10 there is no encirclement, so that case is stable.
+@@ takeaways | GATE takeaway
+For open-loop stable systems, encircling -1 means closed-loop instability.
+
+=== 2017 | EC-1 | 1 | EC | 60
+status: review
+derived: B
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: orthogonality of FSK tones
+Coherent orthogonality with equal phases needs a minimum spacing $\Delta f=1/(2T)$.
+@@ understanding | Understanding the question
+Find the shortest bit duration for which the two tones are orthogonal.
+@@ solution | Step-by-step solution
+$f_0=10$ kHz and $f_1=11$ kHz.
+$$\int_0^T u_0u_1\,dt=\frac{25}{2}\left[\frac{\sin 2\pi(1000)T}{2\pi(1000)}+\frac{\sin 2\pi(21000)T}{2\pi(21000)}\right]$$
+At $T=0.5$ ms both sines are zero ($\sin\pi=0$, $\sin 21\pi=0$). This is the smallest such value: $T=1/(2\Delta f)$.
+@@ final | Final answer
+**Option B - 0.5 ms.**
+@@ option A | incorrect
+At 0.25 ms the difference-frequency term has a sine of one and does not vanish.
+@@ option B | correct
+This is half the reciprocal of the 1 kHz tone spacing, the first zero of correlation.
+@@ option C | incorrect
+At 0.75 ms the difference-frequency term equals minus one, so tones are correlated.
+@@ option D | incorrect
+One millisecond also gives orthogonality but is not the smallest such duration.
+@@ takeaways | GATE takeaway
+Coherent FSK needs spacing 1/(2T); non-coherent FSK needs 1/T.
+
+=== 2017 | EC-1 | 1 | EC | 61
+status: review
+derived: A
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: filtering a WSS process
+The output mean is $H(0)\,\mu_X$ and the power is $\int|H(f)|^2S_X(f)\,df$.
+@@ understanding | Understanding the question
+Compare the means and powers at the input and output.
+@@ solution | Step-by-step solution
+**I:** $E[Y]=H(0)E[X]=E[X]$. True.
+
+**II, III:**
+$$E[X^2]=\int_{-\infty}^{\infty}e^{-|f|}df=2,\qquad E[Y^2]=\int_{-1/2}^{1/2}e^{-|f|}df=2(1-e^{-1/2})=0.787.$$
+The powers differ (II false) and the output power is not 2 (III false).
+@@ final | Final answer
+**Option A - only I is true.**
+@@ option A | correct
+The filter has unit gain at DC, so the mean passes while some power is removed.
+@@ option B | incorrect
+Both II and III fail because the filter removes all power above half a hertz.
+@@ option C | incorrect
+Statement II is false, since part of the spectrum lies outside the passband.
+@@ option D | incorrect
+Statement III gives the input power of 2, whereas the output power is about 0.787.
+@@ takeaways | GATE takeaway
+Mean depends on H(0); power depends on the whole passband.
+
+=== 2017 | EC-1 | 1 | EC | 62
+status: review
+derived: 8
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: ideal lowpass filter
+$\dfrac{\sin(2\pi Wt)}{\pi t}$ has unit gain for $|f|<W$.
+@@ understanding | Understanding the question
+Identify the filter and find which input tones pass.
+@@ solution | Step-by-step solution
+$h(t)=2\dfrac{\sin(2\pi\cdot150t)}{\pi t}$ is an ideal lowpass filter with cutoff 150 Hz and gain 2.
+
+The 100 Hz tone passes and the 200 Hz tone is blocked:
+$$y(t)=8\cos(200\pi t),$$
+so $\max|y|=8$.
+@@ final | Final answer
+**8**
+@@ takeaways | GATE takeaway
+Include the filter gain, here 2, in the output amplitude.
+
+=== 2017 | EC-1 | 1 | EC | 63
+status: review
+derived: 0.36
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: birefringence
+The two components accumulate a phase difference $\Delta\phi=\dfrac{2\pi}{\lambda_0}\,\Delta n\,d$.
+@@ understanding | Understanding the question
+Find the length that changes the phase difference by a quarter cycle.
+@@ solution | Step-by-step solution
+Circular polarization has a $\pi/2$ phase difference. Linear polarization needs $0$ or $\pi$, so the extra phase needed is $\pi/2$:
+$$\frac{2\pi}{\lambda_0}\Delta n\,d=\frac{\pi}{2}\Rightarrow d=\frac{\lambda_0}{4\Delta n}=\frac{1.5\times10^{-6}}{4\times10^{-4}}=3.75\times10^{-3}\ \text{m}=0.375\ \text{cm}.$$
+@@ final | Final answer
+**0.375 cm** (accept 0.36 to 0.38)
+@@ takeaways | GATE takeaway
+A quarter-wave length converts circular to linear polarization.
+
+=== 2017 | EC-1 | 1 | EC | 64
+status: review
+derived: C
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: polarization of a plane wave
+Compare the magnitudes and phases of two orthogonal transverse components.
+@@ understanding | Understanding the question
+Find the propagation direction and the polarization of the field.
+@@ solution | Step-by-step solution
+The spatial phase is $k(x-y)$, so the wave travels along $(\hat x-\hat y)/\sqrt2$, which lies in the x-y plane. Also $(\hat x-\hat y)\cdot\mathbf E=0$, so the wave is transverse.
+
+The two transverse components are $E_0(\hat x+\hat y)$, of magnitude $\sqrt2E_0$, and $E_0\,j2\hat z$, of magnitude $2E_0$. They are $90^\circ$ apart in time and unequal, so the polarization is **elliptical**.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+The phase is linear in position and the field is transverse, so it is a plane wave.
+@@ option B | incorrect
+Circular polarization needs equal amplitudes, but here they are root two and two.
+@@ option C | correct
+Unequal quadrature components give an ellipse, and the wave vector has no z part.
+@@ option D | incorrect
+Linear polarization needs the components to be in phase, but they are in quadrature.
+@@ takeaways | GATE takeaway
+Equal amplitudes in quadrature give circular; unequal amplitudes in quadrature give elliptical.
+
+=== 2017 | EC-1 | 1 | EC | 65
+status: review
+derived: A
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: dipole radiation pattern
+A linear dipole has nulls along its own axis.
+@@ understanding | Understanding the question
+Find the direction of the dipole axis in spherical coordinates.
+@@ solution | Step-by-step solution
+The dipole lies in the x-y plane, so its axis has $\theta=90^\circ$. It makes $45^\circ$ with the x-axis, so $\phi=45^\circ$ (the other end, $\phi=225^\circ$, is outside the range). Radiation is zero along this axis.
+@@ final | Final answer
+**Option A - θ = 90°, φ = 45°.**
+@@ option A | correct
+This is the direction of the dipole axis, where a dipole radiates nothing.
+@@ option B | incorrect
+This direction is tilted out of the plane and is not along the dipole axis.
+@@ option C | incorrect
+This direction is broadside to the dipole, where the radiation is maximum.
+@@ option D | incorrect
+This direction is off the dipole axis, so the radiated field there is non-zero.
+@@ takeaways | GATE takeaway
+Dipole: null along the wire, maximum perpendicular to it.

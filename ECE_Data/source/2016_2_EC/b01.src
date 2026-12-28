@@ -1,0 +1,528 @@
+@Q 1 | General Aptitude | Verbal Aptitude - Grammar | Easy | 22
+Based on the given statements, select the appropriate option with respect to grammar and usage.
+
+Statements
+(i) The height of Mr. X is 6 feet.
+(ii) The height of Mr. Y is 5 feet.
+(A) Mr. X is longer than Mr. Y.
+(B) Mr. X is more elongated than Mr. Y.
+(C) Mr. X is taller than Mr. Y.
+(D) Mr. X is lengthier than Mr. Y.
+%C choice of adjective :: The height of a person is compared with "tall" and "taller".
+%U Choose the adjective that correctly compares the heights of two people.
+%S Both statements are about **height**. For people, the adjective that describes height is "tall", with the comparative "taller". Words such as "long" and "lengthy" describe objects, distances or durations, not the height of a person.
+%F **Option C - Mr. X is taller than Mr. Y.**
+%oA "Longer" is used for objects, distances or time, not for how tall a person is.
+%oB "Elongated" means stretched out in shape and is not used to compare human heights.
+%oC "Taller" is the standard comparative for the vertical height of a person.
+%oD "Lengthier" refers mostly to speeches, documents or durations that run long.
+%T People and buildings are tall; ropes and roads are long.
+@Q 2 | General Aptitude | Verbal Aptitude - Vocabulary | Easy | 22
+The students ___________ the teacher on teachers' day for twenty years of dedicated teaching.
+(A) facilitated
+(B) felicitated
+(C) fantasized
+(D) facillitated
+%C confusable words :: "Felicitate" means to honour or congratulate; "facilitate" means to make something easier.
+%U Pick the word for honouring a teacher.
+
+Note the spelling of each choice.
+%S The students are honouring the teacher for long service. The verb for formally congratulating or honouring someone is **felicitated**. "Facilitated" means made easier, which does not fit.
+%F **Option B - felicitated.**
+%oA "Facilitated" means made a task easier, and a teacher is not a task to be eased.
+%oB "Felicitated" means congratulated or honoured, which suits a teachers' day event.
+%oC "Fantasized" means imagined something pleasing and has no sense of honouring.
+%oD "Facillitated" is a misspelling, and even the correct form would have the wrong meaning.
+%T Felicitate = congratulate; facilitate = make easy.
+@Q 3 | General Aptitude | Verbal Aptitude - Vocabulary | Easy | 22
+After India's cricket world cup victory in 1985, Shrotria who was playing both tennis and cricket till then, decided to concentrate only on cricket. And the rest is history.
+
+What does the underlined phrase ("the rest is history") mean in this context?
+(A) history will rest in peace
+(B) rest is recorded in history books
+(C) rest is well known
+(D) rest is archaic
+%C idiom "the rest is history" :: The idiom means that what happened afterwards is familiar to everyone.
+%U Interpret the idiom at the end of the passage.
+%S A speaker says "and the rest is history" when the events that followed are so famous that they need not be narrated. So it means the rest is **well known**.
+%F **Option C - rest is well known.**
+%oA This takes "rest" to mean repose, which completely misreads the idiom.
+%oB The idiom is figurative and does not claim the events were written in textbooks.
+%oC It states that what followed is familiar, which is exactly the idiom's meaning.
+%oD "Archaic" means outdated, which is unrelated to the sense of the phrase.
+%T Idioms should be read figuratively, not word by word.
+@Q 4 | General Aptitude | Quantitative Aptitude - Algebra | Easy | 22
+Given (9 inches)$^{1/2}$ = (0.25 yards)$^{1/2}$, which one of the following statements is TRUE?
+(A) 3 inches = 0.5 yards
+(B) 9 inches = 1.5 yards
+(C) 9 inches = 0.25 yards
+(D) 81 inches = 0.0625 yards
+%C equality of powers :: If $\sqrt a=\sqrt b$ for positive quantities, then $a=b$.
+%U Remove the square roots from the given equation.
+%S Squaring both sides of $(9\text{ in})^{1/2}=(0.25\text{ yd})^{1/2}$ gives
+$$9\ \text{inches}=0.25\ \text{yards}.$$
+This agrees with 1 yard = 36 inches.
+%F **Option C.**
+%oA It takes square roots of the numbers but not of the units, which is invalid.
+%oB Nine inches is a quarter of a yard, so it cannot equal one and a half yards.
+%oC Squaring both sides gives this directly, and it matches 36 inches to a yard.
+%oD Squaring only the numbers again changes the equality and mixes up the units.
+%T Units must be raised to the same power as the numbers.
+@Q 5 | General Aptitude | Quantitative Aptitude - Time and Work | Easy | 22
+S, M, E and F are working in shifts in a team to finish a project. M works with twice the efficiency of others but for half as many days as E worked. S and M have 6 hour shifts in a day, whereas E and F have 12 hours shifts. What is the ratio of contribution of M to contribution of E in the project?
+(A) 1:1
+(B) 1:2
+(C) 1:4
+(D) 2:1
+%C contribution :: Contribution = efficiency x hours per day x number of days.
+%U Compare the total work of M with that of E.
+%S Let E have efficiency 1 and work $d$ days.
+- E: $1\times12\times d=12d$
+- M: $2\times6\times\dfrac d2=6d$
+
+Ratio M : E $=6d:12d=1:2$.
+%F **Option B - 1:2.**
+%oA Equal contribution would ignore that M's shift is half as long as E's shift.
+%oB M's doubled efficiency is cancelled by half the days, leaving half the hours.
+%oC A quarter would arise only if M's higher efficiency were left out.
+%oD M does less work than E, so the ratio cannot favour M.
+%T Multiply all three factors before taking the ratio.
+@Q 6 | General Aptitude | Analytical Aptitude - Data Interpretation | Easy | 23
+The Venn diagram shows the preference of the student population for leisure activities.
+
+From the data given, the number of students who like to read books or play sports is _____.
+(A) 44
+(B) 51
+(C) 79
+(D) 108
+#FIG 23 0.365 0.09 0.685 0.296 | Venn diagram of Read books, Watch TV and Play sports with region counts 13, 12, 19, 7, 44, 17 and 15.
+%C union of sets :: Add each region belonging to either set exactly once.
+%U Count students inside the reading circle or the sports circle.
+%S Regions inside "Read books" or "Play sports": $13, 12, 7, 44, 17, 15$.
+$$13+12+7+44+17+15=108$$
+Only the region with 19 (TV alone) is excluded.
+%F **Option D - 108.**
+%oA This is only the region common to reading and sports outside television.
+%oB This counts just those who like both reading and sports, 44 plus 7.
+%oC This omits some regions of the two circles and so undercounts the union.
+%oD It adds all six regions that lie inside at least one of the two circles.
+%T "Or" means union; count every region once.
+@Q 7 | General Aptitude | Analytical Aptitude - Logical Reasoning | Medium | 23
+Social science disciplines were in existence in an amorphous form until the colonial period when they were institutionalized. In varying degrees, they were intended to further the colonial interest. In the time of globalization and the economic rise of postcolonial countries like India, conventional ways of knowledge production have become obsolete.
+
+Which of the following can be logically inferred from the above statements?
+
+(i) Social science disciplines have become obsolete.
+(ii) Social science disciplines had a pre-colonial origin.
+(iii) Social science disciplines always promote colonialism.
+(iv) Social science must maintain disciplinary boundaries.
+(A) (ii) only
+(B) (i) and (iii) only
+(C) (ii) and (iv) only
+(D) (iii) and (iv) only
+%C inference :: Only what follows necessarily from the passage can be inferred.
+%U Test each statement against the passage.
+%S - (i): "conventional ways of knowledge production" are obsolete, not the disciplines themselves.
+- (ii): they existed in an amorphous form **until** the colonial period, so they originated before it. Valid.
+- (iii): "in varying degrees" and in that period, not always.
+- (iv): boundaries are never discussed.
+%F **Option A - (ii) only.**
+%oA Existence before institutionalisation shows a pre-colonial origin, and nothing else follows.
+%oB The passage neither calls the disciplines obsolete nor says they always serve colonialism.
+%oC Statement (iv) about disciplinary boundaries has no support anywhere in the passage.
+%oD Both "always" in (iii) and the duty in (iv) go far beyond what is stated.
+%T Words like "always" and "must" usually make an inference invalid.
+@Q 8 | General Aptitude | Analytical Aptitude - Spatial Aptitude | Medium | 23
+Two and a quarter hours back, when seen in a mirror, the reflection of a wall clock without number markings seemed to show 1:30. What is the actual current time shown by the clock?
+(A) 8:15
+(B) 11:15
+(C) 12:15
+(D) 12:45
+%C mirror image of a clock :: Actual time = 12:00 minus the mirror time.
+%U Undo the mirror reflection and add the elapsed time.
+%S The mirror shows 1:30, so the real time then was $12{:}00-1{:}30=10{:}30$. Adding 2 h 15 min:
+$$10{:}30+2{:}15=12{:}45.$$
+%F **Option D - 12:45.**
+%oA This does not result from reflecting 1:30 and adding the elapsed time.
+%oB It would mean the real time earlier was 9:00, which is not the mirror of 1:30.
+%oC It would mean the real time earlier was 10:00, but the reflection gives 10:30.
+%oD Reflecting gives 10:30, and two and a quarter hours later it is 12:45.
+%T Subtract the mirror reading from 11:60 to get the true time.
+@Q 9 | General Aptitude | Quantitative Aptitude - Geometry | Medium | 23
+**M** and **N** start from the same location. **M** travels 10 km East and then 10 km North-East. **N** travels 5 km South and then 4 km South-East. What is the shortest distance (in km) between **M** and **N** at the end of their travel?
+(A) 18.60
+(B) 22.50
+(C) 20.61
+(D) 25.00
+%C coordinates :: Resolve each leg into east and north components and use the distance formula.
+%U Find both end points and the straight-line distance between them.
+%S - M: $(10+10\cos45^\circ,\ 10\sin45^\circ)=(17.07,\ 7.07)$
+- N: $(4\cos45^\circ,\ -5-4\sin45^\circ)=(2.83,\ -7.83)$
+
+$$d=\sqrt{14.24^2+14.90^2}=20.61\ \text{km}$$
+%F **Option C - 20.61 km.**
+%oA This is smaller than the distance given by the component differences.
+%oB This is larger than the computed separation of the two end points.
+%oC The differences of 14.24 km east and 14.90 km north give this distance.
+%oD A distance of 25 km does not follow from the given legs.
+%T North-East and South-East mean 45 degree legs with equal components.
+@Q 10 | General Aptitude | Quantitative Aptitude - Maxima and Minima | Medium | 24
+A wire of length 340 mm is to be cut into two parts. One of the parts is to be made into a square and the other into a rectangle where sides are in the ratio of 1:2. What is the length of the side of the square (in mm) such that the combined area of the square and the rectangle is a **MINIMUM**?
+(A) 30
+(B) 40
+(C) 120
+(D) 180
+%C minimisation :: Write total area in one variable and set its derivative to zero.
+%U Choose the square's side that makes the total area smallest.
+%S Let the square side be $s$ and the rectangle $w\times2w$. Then $4s+6w=340$, so $w=\dfrac{170-2s}{3}$.
+$$A=s^2+2w^2,\qquad \frac{dA}{ds}=2s-\frac{8w}{3}=0\Rightarrow s=\frac{4w}3.$$
+Substituting: $4s+\dfrac{9s}{2}=340$, so $s=40$ mm.
+%F **Option B - 40 mm.**
+%oA At 30 mm the derivative is still negative, so the area can be reduced further.
+%oB The derivative of the total area vanishes at this side length, giving the minimum.
+%oC At 120 mm the square is so large that the total area is far above the minimum.
+%oD A side of 180 mm needs more than the whole 340 mm of wire for the square.
+%T Check that the second derivative is positive for a minimum.
+@Q 11 | Engineering Mathematics | Linear Algebra | Easy | 25
+The value of $x$ for which the matrix $A=\begin{bmatrix}3&2&4\\9&7&13\\-6&-4&-9+x\end{bmatrix}$ has zero as an eigenvalue is ________
+%C zero eigenvalue :: A matrix has eigenvalue zero exactly when it is singular.
+%U Find x that makes the determinant vanish.
+%S Row 3 is nearly $-2\times$ row 1 $=(-6,-4,-8)$. If $-9+x=-8$, rows 1 and 3 are proportional and $\det A=0$. So $x=1$.
+
+Expanding the determinant gives $\det A=3(x-1)$, confirming it.
+%F **1**
+%T Look for proportional rows before expanding.
+@Q 12 | Engineering Mathematics | Complex Analysis | Easy | 25
+Consider the complex valued function $f(z)=2z^3+b\,|z|^3$ where $z$ is a complex variable. The value of $b$ for which the function $f(z)$ is analytic is ________
+%C analyticity :: A function containing $|z|$ non-trivially does not satisfy the Cauchy-Riemann equations in a region.
+%U Find b that keeps f analytic.
+
+Recall which functions of z satisfy the Cauchy-Riemann equations.
+%S $2z^3$ is analytic everywhere. $|z|^3$ is real valued and non-constant, so it cannot satisfy the Cauchy-Riemann equations on any open region. The sum is analytic only if the non-analytic term disappears, so $b=0$.
+%F **0**
+%T A non-constant real valued function is never analytic.
+@Q 13 | Engineering Mathematics | Calculus | Easy | 25
+As $x$ varies from $-1$ to $+3$, which one of the following describes the behaviour of the function $f(x)=x^3-3x^2+1$?
+(A) $f(x)$ increases monotonically.
+(B) $f(x)$ increases, then decreases and increases again.
+(C) $f(x)$ decreases, then increases and decreases again.
+(D) $f(x)$ increases and then decreases.
+%C sign of derivative :: The function rises where $f'>0$ and falls where $f'<0$.
+%U Study the sign of the derivative over the interval.
+%S $f'(x)=3x^2-6x=3x(x-2)$.
+- $-1<x<0$: $f'>0$, increasing.
+- $0<x<2$: $f'<0$, decreasing.
+- $2<x<3$: $f'>0$, increasing.
+
+It is a cubic with two turning points.
+%F **Option B.**
+%oA The derivative is negative between 0 and 2, so the function is not monotonic.
+%oB The two roots of the derivative split the interval into rise, fall and rise.
+%oC The function starts by rising at x = -1, where the derivative equals nine.
+%oD There is a second turning point at x = 2 after which the function rises again.
+%T Turning points are the simple roots of the derivative.
+@Q 14 | Engineering Mathematics | Calculus | Easy | 25
+How many distinct values of $x$ satisfy the equation $\sin(x)=x/2$, where $x$ is in radians?
+(A) 1
+(B) 2
+(C) 3
+(D) 4 or more
+%C graphical solution :: Count intersections of $y=\sin x$ and the line $y=x/2$.
+%U Count how often the line crosses the sine curve.
+%S $x=0$ is one solution. The line has slope $\tfrac12<1$, so for $x>0$ the sine starts above it and crosses once, near $x=1.9$. By odd symmetry there is another near $-1.9$. For $|x|>2$, $|x/2|>1$, so there are no more.
+%F **Option C - 3.**
+%oA The origin is a solution, but two more exist symmetrically on either side.
+%oB Solutions of an odd equation come in pairs plus zero, so the count is odd.
+%oC They are x = 0 and approximately plus and minus 1.895 radians.
+%oD The line leaves the range of sine beyond 2, so no further crossings occur.
+%T Use the bound |sin x| <= 1 to limit the search.
+@Q 15 | Engineering Mathematics | Vector Analysis | Easy | 25
+Consider the time-varying vector $\mathbf I=\hat{\mathbf x}\,15\cos(\omega t)+\hat{\mathbf y}\,5\sin(\omega t)$ in Cartesian coordinates, where $\omega>0$ is a constant. When the vector magnitude $|\mathbf I|$ is at its minimum value, the angle $\theta$ that $\mathbf I$ makes with the $x$ axis (in degrees, such that $0\le\theta\le180$) is ________
+%C ellipse traced by a vector :: The tip traces an ellipse; the minimum length is along the minor axis.
+%U Find the direction of the vector when it is shortest.
+%S $$|\mathbf I|^2=225\cos^2\omega t+25\sin^2\omega t=25+200\cos^2\omega t.$$
+It is minimum when $\cos\omega t=0$. Then $\mathbf I=\pm5\hat{\mathbf y}$, which lies along the $y$ axis, so $\theta=90^\circ$.
+%F **90**
+%T The shortest vector of an ellipse lies along the minor axis.
+@Q 16 | Networks, Signals and Systems | Circuit Analysis | Easy | 25
+In the circuit shown below, $V_S$ is a constant voltage source and $I_L$ is a constant current load. The value of $I_L$ that maximizes the power absorbed by the constant current load is
+(A) $\dfrac{V_S}{4R}$
+(B) $\dfrac{V_S}{2R}$
+(C) $\dfrac{V_S}{R}$
+(D) $\infty$
+#FIG 25 0.35 0.61 0.71 0.715 | Voltage source VS in series with R feeding a constant current load IL.
+%C maximum power with a current load :: $P=(V_S-I_LR)\,I_L$.
+%U Maximise the load power with respect to the load current.
+%S The load voltage is $V_S-I_LR$, so
+$$P=V_SI_L-I_L^2R,\qquad \frac{dP}{dI_L}=V_S-2I_LR=0.$$
+So $I_L=\dfrac{V_S}{2R}$.
+
+The source current equals the load current.
+%F **Option B.**
+%oA At this current the derivative is still positive, so power can be increased.
+%oB Half the source voltage then drops on R and half on the load, giving maximum power.
+%oC At this current the whole voltage drops on R and the load absorbs no power.
+%oD Very large current makes the load voltage negative, so it delivers power instead.
+%T Maximum power still occurs at half the open-circuit voltage.
+@Q 17 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 26
+The switch has been in position 1 for a long time and abruptly changes to position 2 at $t=0$. If time $t$ is in seconds, the capacitor voltage $V_C$ (in volts) for $t>0$ is given by
+(A) $4(1-\exp(-t/0.5))$
+(B) $10-6\exp(-t/0.5)$
+(C) $4(1-\exp(-t/0.6))$
+(D) $10-6\exp(-t/0.6)$
+#FIG 26 0.33 0.108 0.74 0.215 | 10 V with 3 Ω and 2 Ω on the left; 0.1 F switched to 4 Ω, 2 Ω shunt and a 5 A source with series 2 Ω on the right.
+%C first order step response :: $v(t)=v(\infty)+[v(0)-v(\infty)]e^{-t/\tau}$.
+%U Find the initial value, final value and time constant.
+%S - Position 1: $v(0)=10\times\dfrac{2}{3+2}=4$ V.
+- Position 2: the right side has Thevenin voltage $5\times2=10$ V and resistance $4+2=6\ \Omega$. The $2\ \Omega$ in series with the current source has no effect.
+- $\tau=6\times0.1=0.6$ s, $v(\infty)=10$ V.
+
+$$V_C=10-6e^{-t/0.6}$$
+%F **Option D.**
+%oA It starts from zero and ends at 4 V, confusing the initial value with the final one.
+%oB The time constant is wrong because the resistance seen is 6 ohms, not 5 ohms.
+%oC The capacitor does not start uncharged, since it held 4 V in position 1.
+%oD It starts at 4 V, ends at 10 V and has the correct 0.6 second time constant.
+%T A resistor in series with a current source does not affect the Thevenin resistance.
+@Q 18 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Easy | 26
+The figure shows an RLC circuit with a sinusoidal current source. At resonance, the ratio $|\mathbf{I_L}|/|\mathbf{I_R}|$, i.e., the ratio of the magnitudes of the inductor current phasor and the resistor current phasor, is ________
+#FIG 26 0.34 0.373 0.73 0.47 | Parallel RLC with R = 10 Ω, L = 10 mH, C = 10 µF driven by a current source.
+%C parallel resonance current magnification :: $|I_L|/|I_R|=R/(\omega_0L)=Q$.
+%U Find the quality factor of the parallel circuit.
+%S $$\omega_0=\frac1{\sqrt{LC}}=\frac{1}{\sqrt{10^{-2}\times10^{-5}}}=3162\ \text{rad/s},\qquad \omega_0L=31.6\ \Omega.$$
+Both elements share the same voltage, so
+$$\frac{|I_L|}{|I_R|}=\frac{R}{\omega_0L}=\frac{10}{31.6}=0.316.$$
+%F **0.316** (accept 0.30 to 0.34)
+%T For a parallel RLC, Q = R times sqrt(C/L).
+@Q 19 | Networks, Signals and Systems | Circuit Analysis | Easy | 26
+The z-parameter matrix for the two-port network shown is
+$$\begin{bmatrix}2j\omega&j\omega\\j\omega&3+2j\omega\end{bmatrix},$$
+where the entries are in $\Omega$. Suppose $Z_b(j\omega)=R_b+j\omega$. Then the value of $R_b$ (in $\Omega$) equals ________
+#FIG 26 0.38 0.67 0.68 0.742 | T network with series arms Za and Zb and shunt arm Zc.
+%C T network z-parameters :: $z_{11}=Z_a+Z_c$, $z_{12}=Z_c$, $z_{22}=Z_b+Z_c$.
+%U Extract the series arm on port 2 from the z-matrix.
+%S $Z_c=z_{12}=j\omega$. Then
+$$Z_b=z_{22}-z_{12}=3+2j\omega-j\omega=3+j\omega.$$
+So $R_b=3\ \Omega$.
+
+The other arm follows from z11 minus z12, but it is not needed here.
+%F **3**
+%T For a T network, the shunt arm is z12.
+@Q 20 | Networks, Signals and Systems | Continuous-time Signals | Easy | 26
+The energy of the signal $x(t)=\dfrac{\sin(4\pi t)}{4\pi t}$ is ________
+%C Parseval's theorem :: The energy of a sinc is the area of its squared rectangular spectrum.
+%U Find the energy of a sinc pulse.
+
+Use the frequency domain to integrate the square.
+%S $x(t)=\text{sinc}(4t)$, whose transform is a rectangle of height $\tfrac14$ over $|f|<2$ Hz.
+$$E=\int|X(f)|^2df=\left(\tfrac14\right)^2\times4=0.25.$$
+%F **0.25**
+%T Energy of sinc(at) is 1/a. Energy of sinc(at) equals 1/a, so here it is 1/4.
+@Q 21 | Electronic Devices | BJT | Easy | 27
+The Ebers-Moll model of a BJT is valid
+(A) only in active mode
+(B) only in active and saturation modes
+(C) only in active and cut-off modes
+(D) in active, saturation and cut-off modes
+%C Ebers-Moll model :: It represents both junctions as diodes coupled by current sources, for any bias polarity.
+%U Decide in which operating regions the model applies.
+%S The model writes the terminal currents with exponential terms in **both** junction voltages. Either junction may be forward or reverse biased, so it describes active, saturation, cut-off and reverse-active operation.
+%F **Option D.**
+%oA The model includes the collector junction diode, so it is not limited to active mode.
+%oB Reverse biasing both junctions is also covered, so cut-off is included.
+%oC Forward biasing both junctions is handled, so saturation is included too.
+%oD Its two coupled diode equations hold for every combination of junction bias.
+%T Ebers-Moll is a large-signal model for all regions.
+@Q 22 | Electronic Devices | MOS Capacitor and MOSFET | Easy | 27
+A long-channel NMOS transistor is biased in the linear region with $V_{DS}=50$ mV and is used as a resistance. Which one of the following statements is **NOT** correct?
+(A) If the device width $W$ is increased, the resistance decreases.
+(B) If the threshold voltage is reduced, the resistance decreases.
+(C) If the device length $L$ is increased, the resistance increases.
+(D) If $V_{GS}$ is increased, the resistance increases.
+%C MOSFET on resistance :: $R_{on}=\dfrac{1}{\mu C_{ox}\frac WL(V_{GS}-V_T)}$.
+%U Find the statement that contradicts the resistance formula.
+%S From the formula, $R_{on}$ falls when $W$ rises, when $V_T$ falls or when $V_{GS}$ rises, and grows with $L$. A higher $V_{GS}$ creates more channel charge, so the resistance **decreases**.
+%F **Option D is not correct.**
+%oA A wider channel conducts more current, so this statement is true.
+%oB A lower threshold raises the overdrive voltage, so this statement is true.
+%oC A longer channel adds series resistance, so this statement is true.
+%oD It is false, because increasing the gate voltage lowers the channel resistance.
+%T Note the word NOT and check each dependence against Ron.
+@Q 23 | Analog Circuits | Diode Circuits | Easy | 27
+Assume that the diode in the figure has $V_{on}=0.7$ V, but is otherwise ideal. The magnitude of the current $i_2$ (in mA) is equal to ________
+#FIG 27 0.41 0.35 0.64 0.482 | 2 V source with R1 = 2 kΩ in parallel with a diode, in series with R2 = 6 kΩ.
+%C diode state assumption :: Assume the diode is off and check the voltage across it.
+%U Determine whether the diode conducts and find the current in R2.
+%S With the diode off, the current is $2/(2+6)=0.25$ mA and the voltage across $R_1$ (and the diode) is $0.5$ V. This is less than $0.7$ V, so the diode is indeed off.
+
+$i_2=0.25$ mA.
+%F **0.25 mA**
+%T Always verify the assumed diode state.
+@Q 24 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 27
+Resistor $R_1$ in the circuit below has been adjusted so that $I_1=1$ mA. The bipolar transistors Q1 and Q2 are perfectly matched and have very high current gain, so their base currents are negligible. The supply voltage $V_{cc}$ is 6 V. The thermal voltage $kT/q$ is 26 mV. The value of $R_2$ (in $\Omega$) for which $I_2=100\ \mu$A is ________
+#FIG 27 0.45 0.623 0.61 0.798 | Widlar current source with R1 from VCC, Q1 diode connected and R2 in the emitter of Q2.
+%C Widlar current source :: $I_2R_2=V_T\ln(I_1/I_2)$.
+%U Find the emitter resistor for a tenfold smaller output current.
+%S Since $V_{BE1}=V_{BE2}+I_2R_2$,
+$$R_2=\frac{V_T}{I_2}\ln\frac{I_1}{I_2}=\frac{26\ \text{mV}}{0.1\ \text{mA}}\ln10=598.7\ \Omega.$$
+%F **598.7 Ω** (accept 570 to 610)
+%T The Widlar source makes small currents with small resistors.
+@Q 25 | Analog Circuits | BJT and MOSFET Amplifiers | Easy | 28
+Which one of the following statements is correct about an ac-coupled common-emitter amplifier operating in the mid-band region?
+(A) The device parasitic capacitances behave like open circuits, whereas coupling and bypass capacitances behave like short circuits.
+(B) The device parasitic capacitances, coupling capacitances and bypass capacitances behave like open circuits.
+(C) The device parasitic capacitances, coupling capacitances and bypass capacitances behave like short circuits.
+(D) The device parasitic capacitances behave like short circuits, whereas coupling and bypass capacitances behave like open circuits.
+%C mid-band approximation :: Large capacitors are shorts and tiny ones are opens in the mid-band.
+%U State how each kind of capacitance behaves at mid-band frequencies.
+%S Coupling and bypass capacitors are large (µF), so their reactance is negligible in mid-band: **short**. Parasitic capacitances are tiny (pF), so their reactance is very large: **open**.
+%F **Option A.**
+%oA Small parasitics have huge reactance and large capacitors have tiny reactance.
+%oB Open coupling capacitors would stop the signal from reaching the amplifier at all.
+%oC Shorted parasitic capacitances would shunt the signal and destroy the gain.
+%oD This is the reverse of the true behaviour of small and large capacitances.
+%T Mid-band gain has no frequency dependence because all capacitors are idealised.
+@Q 26 | Digital Circuits | Combinational Circuits | Medium | 28
+Transistor geometries in a CMOS inverter have been adjusted to meet the requirement for worst case charge and discharge times for driving a load capacitor C. This design is to be converted to that of a NOR circuit in the same technology, so that its worst case charge and discharge times while driving the same capacitor are similar. The channel lengths of all transistors are to be kept unchanged. Which one of the following statements is correct?
+(A) Widths of PMOS transistors should be doubled, while widths of NMOS transistors should be halved.
+(B) Widths of PMOS transistors should be doubled, while widths of NMOS transistors should not be changed.
+(C) Widths of PMOS transistors should be halved, while widths of NMOS transistors should not be changed.
+(D) Widths of PMOS transistors should be unchanged, while widths of NMOS transistors should be halved.
+#FIG 28 0.37 0.355 0.69 0.488 | CMOS inverter and the two-input CMOS NOR gate that replaces it.
+%C transistor sizing :: Series transistors add resistance; the worst case for parallel ones is a single device on.
+%U Size the NOR gate to match the inverter's delays.
+%S - **Pull-up:** two PMOS in series. Each must have half the resistance, so each needs **double** width.
+- **Pull-down:** two NMOS in parallel. In the worst case only one conducts, so each keeps the **same** width.
+%F **Option B.**
+%oA Halving the NMOS width would double the worst case discharge time.
+%oB It restores the series pull-up resistance and keeps the single NMOS discharge path.
+%oC Narrower series PMOS devices would make charging four times slower.
+%oD Unchanged PMOS in series would charge twice as slowly as in the inverter.
+%T NOR needs wide series PMOS; NAND needs wide series NMOS.
+@Q 27 | Digital Circuits | Sequential Circuits | Medium | 28
+Assume that all the digital gates in the circuit shown in the figure are ideal, the resistor $R=10$ k$\Omega$ and the supply voltage is 5 V. The D flip-flops D$_1$, D$_2$, D$_3$, D$_4$ and D$_5$ are initialized with logic values 0, 1, 0, 1 and 0, respectively. The clock has a 30% duty cycle. The average power dissipated (in mW) in the resistor $R$ is ________
+#FIG 28 0.21 0.718 0.84 0.84 | Five D flip-flops connected as a ring, with an OR gate of the D3 and D5 outputs driving R.
+%C ring counter :: The initial pattern circulates with period 5 clocks.
+%U Find the fraction of time the OR output is high.
+%S The bits rotate each clock. Reading $(Q_3,Q_5)$ over five states:
+
+| State | Q1..Q5 | Q3 OR Q5 |
+|---|---|---|
+| 0 | 01010 | 0 |
+| 1 | 00101 | 1 |
+| 2 | 10010 | 0 |
+| 3 | 01001 | 1 |
+| 4 | 10100 | 1 |
+
+The output is high 3/5 of the time, so
+$$P=\frac35\times\frac{5^2}{10\,\text k}=1.5\ \text{mW}.$$
+The clock duty cycle does not matter for edge-triggered flip-flops.
+%F **1.5 mW**
+%T Outputs of edge-triggered counters change once per period, whatever the clock duty cycle.
+@Q 28 | Digital Circuits | Combinational Circuits | Easy | 29
+A 4:1 multiplexer is to be used for generating the output carry of a full adder. A and B are the bits to be added while $C_{in}$ is the input carry and $C_{out}$ is the output carry. A and B are to be used as the select bits with A being the more significant select bit. Which one of the following statements correctly describes the choice of signals to be connected to the inputs $I_0, I_1, I_2$ and $I_3$ so that the output is $C_{out}$?
+(A) $I_0=0$, $I_1=C_{in}$, $I_2=C_{in}$ and $I_3=1$
+(B) $I_0=1$, $I_1=C_{in}$, $I_2=C_{in}$ and $I_3=1$
+(C) $I_0=C_{in}$, $I_1=0$, $I_2=1$ and $I_3=C_{in}$
+(D) $I_0=0$, $I_1=C_{in}$, $I_2=1$ and $I_3=C_{in}$
+#FIG 29 0.45 0.135 0.60 0.228 | 4:1 multiplexer with select lines A and B and output Cout.
+%C multiplexer implementation :: Each data input is the function evaluated at that select combination.
+%U Express the carry for each value of A and B.
+%S $C_{out}=1$ when at least two of $A,B,C_{in}$ are 1.
+
+| AB | Cout |
+|---|---|
+| 00 | 0 |
+| 01 | $C_{in}$ |
+| 10 | $C_{in}$ |
+| 11 | 1 |
+%F **Option A.**
+%oA It gives no carry for 00, passes Cin for one high bit and forces carry for two.
+%oB With A and B both 0 there can be no carry, so I0 cannot be 1.
+%oC Both A = B = 0 and A = B = 1 would wrongly depend on the input carry.
+%oD For AB = 10 the carry depends on Cin, and for AB = 11 it is always 1.
+%T Majority function: 0, C, C, 1.
+@Q 29 | Control Systems | Transient and Steady-state Analysis | Easy | 29
+The response of the system $G(s)=\dfrac{s-2}{(s+1)(s+3)}$ to the unit step input $u(t)$ is $y(t)$. The value of $\dfrac{dy}{dt}$ at $t=0^+$ is _________
+%C initial value theorem :: $y'(0^+)$ equals the impulse response at $0^+$, $\lim_{s\to\infty}sG(s)$.
+%U Find the initial slope of the step response.
+%S The derivative of the step response is the impulse response. So
+$$y'(0^+)=\lim_{s\to\infty}sG(s)=\lim_{s\to\infty}\frac{s(s-2)}{(s+1)(s+3)}=1.$$
+%F **1**
+%T Derivative of step response = impulse response.
+@Q 30 | Control Systems | Frequency Response, Bode and Nyquist Plots | Easy | 29
+The number and direction of encirclements around the point $-1+j0$ in the complex plane by the Nyquist plot of $G(s)=\dfrac{1-s}{4+2s}$ is
+(A) zero.
+(B) one, anti-clockwise.
+(C) one, clockwise.
+(D) two, clockwise.
+%C Nyquist plot of a first order system :: It is a circle between the values at $\omega=0$ and $\omega\to\infty$.
+%U Locate the Nyquist circle relative to the point -1.
+%S $G(0)=0.25$ and $G(j\infty)=-0.5$. The full plot for $-\infty<\omega<\infty$ is a circle with these points as ends of a diameter on the real axis. The point $-1$ lies outside it, so there is **no** encirclement.
+%F **Option A - zero.**
+%oA The leftmost point of the plot is -0.5, so the point -1 is never enclosed.
+%oB An anticlockwise encirclement would need the curve to reach beyond -1.
+%oC A clockwise encirclement is impossible because -1 lies outside the circle.
+%oD A single first order factor cannot wind twice around any point.
+%T Check the end values at zero and infinite frequency first.
+@Q 31 | Communications | Information Theory | Easy | 29
+A discrete memoryless source has an alphabet $\{a_1,a_2,a_3,a_4\}$ with corresponding probabilities $\left\{\frac12,\frac14,\frac18,\frac18\right\}$. The minimum required average codeword length in bits to represent this source for error-free reconstruction is ________
+%C source coding theorem :: The minimum average length equals the entropy when probabilities are powers of one half.
+%U Compute the entropy of the source.
+
+Use probabilities to get the entropy.
+%S $$H=\tfrac12(1)+\tfrac14(2)+\tfrac18(3)+\tfrac18(3)=1.75\ \text{bits}.$$
+A Huffman code with lengths 1, 2, 3, 3 achieves it.
+%F **1.75**
+%T Dyadic probabilities let Huffman coding reach the entropy exactly.
+@Q 32 | Communications | Digital Communications | Easy | 29
+A speech signal is sampled at 8 kHz and encoded into PCM format using 8 bits/sample. The PCM data is transmitted through a baseband channel via 4-level PAM. The minimum bandwidth (in kHz) required for transmission is ________
+%C Nyquist bandwidth :: Minimum baseband bandwidth is half the symbol rate.
+%U Find the symbol rate and then the bandwidth.
+%S $R_b=8000\times8=64$ kbps. Each 4-level symbol carries 2 bits, so $R_s=32$ ksymbol/s. The minimum bandwidth is $R_s/2=16$ kHz.
+%F **16 kHz**
+%T Bits per symbol = log2(number of levels).
+@Q 33 | Electromagnetics | Maxwell's Equations | Easy | 29
+A uniform and constant magnetic field $\mathbf B=\hat{\mathbf z}B$ exists in the $\hat{\mathbf z}$ direction in vacuum. A particle of mass $m$ with a small charge $q$ is introduced into this region with an initial velocity $\mathbf v=\hat{\mathbf x}v_x+\hat{\mathbf z}v_z$. Given that $B, m, q, v_x$ and $v_z$ are all non-zero, which one of the following describes the eventual trajectory of the particle?
+(A) Helical motion in the $\hat{\mathbf z}$ direction.
+(B) Circular motion in the $xy$ plane.
+(C) Linear motion in the $\hat{\mathbf z}$ direction.
+(D) Linear motion in the $\hat{\mathbf x}$ direction.
+%C Lorentz force :: $\mathbf F=q\,\mathbf v\times\mathbf B$ acts only on the velocity component normal to B.
+%U Combine the motions parallel and perpendicular to the field.
+%S The component $v_z$ is parallel to $\mathbf B$ and feels no force, so it stays constant. The perpendicular component $v_x$ is turned into a circle in the $xy$ plane. Circle plus steady drift along $z$ is a **helix**.
+%F **Option A.**
+%oA Uniform rotation in the transverse plane plus constant axial velocity gives a helix.
+%oB A pure circle would need the velocity component along the field to be zero.
+%oC Straight motion along z would need no velocity component across the field.
+%oD The x velocity is continuously rotated by the field, so it cannot stay straight.
+%T Velocity along B is unaffected; velocity across B circulates.
+@Q 34 | Electromagnetics | Plane Waves and Properties | Medium | 30
+Let the electric field vector of a plane electromagnetic wave propagating in a homogenous medium be expressed as $\mathbf E=\hat{\mathbf x}E_xe^{-j(\omega t-\beta z)}$, where the propagation constant $\beta$ is a function of the angular frequency $\omega$. Assume that $\beta(\omega)$ and $E_x$ are known and are real. From the information available, which one of the following **CANNOT** be determined?
+(A) The type of polarization of the wave.
+(B) The group velocity of the wave.
+(C) The phase velocity of the wave.
+(D) The power flux through the $z=0$ plane.
+%C plane wave quantities :: Power density is $|E|^2/(2\eta)$ and needs the wave impedance of the medium.
+%U Find the quantity that needs information not given.
+%S - Polarization: the field has only an $x$ component, so it is linear.
+- $v_p=\omega/\beta$ and $v_g=d\omega/d\beta$ follow from $\beta(\omega)$.
+- Power flux needs $\eta=\sqrt{\mu/\varepsilon}$. $\beta$ gives only the product $\mu\varepsilon$, not the ratio.
+%F **Option D.**
+%oA The single x component shows linear polarization, so this can be determined.
+%oB Differentiating the known function beta of omega gives the group velocity.
+%oC The ratio of omega to beta gives the phase velocity directly.
+%oD The intrinsic impedance of the medium is unknown, so power cannot be found.
+%T Beta fixes mu times epsilon; impedance needs mu over epsilon.
+@Q 35 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 30
+Light from free space is incident at an angle $\theta_i$ to the normal of the facet of a step-index large core optical fibre. The core and cladding refractive indices are $n_1=1.5$ and $n_2=1.4$, respectively. The maximum value of $\theta_i$ (in degrees) for which the incident light will be guided in the core of the fibre is ________
+#FIG 30 0.28 0.283 0.78 0.40 | Light entering the end face of a step-index fibre with core n1 and cladding n2.
+%C numerical aperture :: $\sin\theta_{max}=\sqrt{n_1^2-n_2^2}$.
+%U Find the acceptance angle of the fibre.
+
+Also convert the sine of the angle to degrees.
+%S $$\sin\theta_{max}=\sqrt{1.5^2-1.4^2}=\sqrt{0.29}=0.5385,\qquad\theta_{max}=32.6^\circ.$$
+
+Snell's law at the end face combined with the critical angle at the core-cladding wall gives this numerical aperture for light entering from air.
+%F **32.6°** (accept 32 to 33)
+%T NA combines Snell's law at the face with total internal reflection at the wall.

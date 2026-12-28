@@ -1,0 +1,733 @@
+# GATE 2017 EC-2 - b01
+
+=== 2017 | EC-2 | 2 | GA | 1
+status: verified
+derived: C
+@@ concept | Concept: usage of "respectively"
+"Respectively" matches items in one list with items in another in the same order.
+@@ understanding | Understanding the question
+Pick the word that links two dates with two weekdays in order.
+@@ solution | Step-by-step solution
+The sentence pairs two dates with two days: the ninth with Monday and the tenth with Tuesday. The word that signals this one-to-one matching in the stated order is "respectively".
+@@ final | Final answer
+**Option C - respectively.**
+@@ option A | incorrect
+"Figuratively" means in a non-literal sense, which has nothing to do with dates.
+@@ option B | incorrect
+"Retrospectively" means looking back in time and does not pair the two lists.
+@@ option C | correct
+It states that the two dates correspond to the two days in the same order.
+@@ option D | incorrect
+"Rightfully" means by right or justly, which does not fit a statement of dates.
+@@ takeaways | GATE takeaway
+Use "respectively" when two ordered lists correspond item by item.
+
+=== 2017 | EC-2 | 2 | GA | 2
+status: verified
+derived: A
+@@ concept | Concept: comparatives
+A comparison of two things uses the comparative form followed by "than".
+@@ understanding | Understanding the question
+Choose the correct degree of the adjective and its linking word.
+@@ solution | Step-by-step solution
+Two books are being compared, so the comparative degree "easier" is needed, not the superlative. A comparative is followed by "than". So: "It is easier to read this year's textbook than the last year's."
+@@ final | Final answer
+**Option A - easier, than.**
+@@ option A | correct
+It uses the comparative form with "than", the standard way to compare two things.
+@@ option B | incorrect
+"Most easy" is a superlative and cannot be used to compare only two items.
+@@ option C | incorrect
+A comparative adjective is followed by "than", never by "from".
+@@ option D | incorrect
+"Easiest" is superlative and "from" is not a comparison word.
+@@ takeaways | GATE takeaway
+Two items take the comparative and "than"; three or more take the superlative.
+
+=== 2017 | EC-2 | 2 | GA | 3
+status: verified
+derived: B
+@@ concept | Concept: testing a conditional rule
+Check only the cases that could violate the rule.
+@@ understanding | Understanding the question
+Find which unknown facts could reveal an underage beer drinker.
+@@ solution | Step-by-step solution
+The rule is violated only by someone who is 18 or younger **and** drinking beer.
+
+- P is 16, so P's drink must be checked.
+- Q is 25, so any drink is allowed.
+- R drinks a milkshake, so age does not matter.
+- S drinks beer, so S's age must be checked.
+@@ final | Final answer
+**Option B - P's drink and S's age.**
+@@ option A | incorrect
+It misses S, who is drinking beer and might be underage.
+@@ option B | correct
+These are the only two people who could possibly be breaking the rule.
+@@ option C | incorrect
+It misses P, who is underage and might be drinking beer.
+@@ option D | incorrect
+Q is over 18, so checking Q's drink cannot reveal any violation.
+@@ takeaways | GATE takeaway
+To test "if beer then over 18", check beer drinkers and the underage.
+
+=== 2017 | EC-2 | 2 | GA | 4
+status: verified
+derived: A
+@@ concept | Concept: coordinate method
+Track the position as east and north coordinates.
+@@ understanding | Understanding the question
+Follow each leg of the walk and find the final position relative to P.
+@@ solution | Step-by-step solution
+Put P at $(0,0)$. After the first two legs, $Q=(4,3)$, at distance 5 from P. Walking 15 km from Q towards P means moving along $(-4,-3)/5$, a displacement of $(-12,-9)$, to the point $(-8,-6)$. Going 6 km North gives $(-8,0)$. She is 8 km due West of P, so she must go 8 km East.
+@@ final | Final answer
+**Option A - 8 km, East.**
+@@ option A | correct
+The final position is 8 km west of P, so walking 8 km east returns her.
+@@ option B | incorrect
+Her north coordinate is zero at the end, so no northward walk is required.
+@@ option C | incorrect
+The east offset is 8 km, not 6 km; 6 is the final northward leg.
+@@ option D | incorrect
+She is neither 10 km away nor south of P at the end.
+@@ takeaways | GATE takeaway
+Use coordinates and the 3-4-5 triangle to handle "towards P".
+
+=== 2017 | EC-2 | 2 | GA | 5
+status: verified
+derived: D
+@@ concept | Concept: inclusion-exclusion
+The union is the sum of singles minus pairs plus the triple.
+@@ understanding | Understanding the question
+Solve the inclusion-exclusion formula for the triple intersection.
+@@ solution | Step-by-step solution
+$$500=329+186+295-83-217-63+x.$$
+The singles sum to 810 and the pairs to 363, so $500=447+x$ and $x=53$.
+
+Substituting back gives 500 on both sides, as required.
+@@ final | Final answer
+**Option D - 53.**
+@@ option A | incorrect
+With 37 in all three the union would be only 484 students, not 500.
+@@ option B | incorrect
+With 43 in all three the union would be 490, short of the 500 students.
+@@ option C | incorrect
+With 47 in all three the union would be 494, still short of 500.
+@@ option D | correct
+It makes the inclusion-exclusion total exactly 500.
+@@ takeaways | GATE takeaway
+$|A\cup B\cup C|=\sum|A|-\sum|A\cap B|+|A\cap B\cap C|$.
+
+=== 2017 | EC-2 | 2 | GA | 6
+status: verified
+derived: A
+@@ concept | Concept: author's opinion
+The opinion is in the reason the author gives for the omission.
+@@ understanding | Understanding the question
+Identify why the author says the book does not contain a history.
+@@ solution | Step-by-step solution
+The author gives the reason explicitly: being "too near the seat of events" and "too intimately associated with the actors" prevented the perspective needed for impartial recording. So the author believes close involvement denies the necessary perspective.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It restates the author's stated reason for not attempting an impartial history.
+@@ option B | incorrect
+The author makes no claim that these matters are in fact recorded impartially.
+@@ option C | incorrect
+This is the opposite of what the author says about close association.
+@@ option D | incorrect
+The passage never links the actors in events with impartial recording.
+@@ takeaways | GATE takeaway
+Look for the clause beginning with "for" or "because".
+
+=== 2017 | EC-2 | 2 | GA | 7
+status: review
+derived: B
+note: Official key is D, but (D) is true whenever P and R are married. Under the usual closed-family reading the necessarily false statement is (B). Official key retained.
+@@ concept | Concept: family tree deduction
+Build the relations that are forced, then test each statement.
+@@ understanding | Understanding the question
+Decide which statement cannot hold in any family consistent with the data.
+@@ solution | Step-by-step solution
+Z is the grandfather of S, the daughter of P. P's parents are X and Y, so Z must be the father of P's **spouse**. Z and W are the parents of R.
+
+If the only child of Z is R (all people involved are among the eight named), P's spouse must be R. Then statement (B), "P and R are not married to each other", would be the one that is necessarily false, and statement (D) would be true. If Z may have another, unnamed child who married P, then none of the four statements is forced to be false.
+
+The official answer key gives (D). That answer does not follow from either reading, since Q married to R is impossible when P and R are married.
+@@ final | Final answer
+**Official key: option D.** The logic points to option B when only the named people are considered; treat this key with caution.
+@@ option A | incorrect
+This can be true: if R is P's spouse, then X is R's mother-in-law.
+@@ option B | incorrect
+With only the named people, P's spouse must be R, so this statement would be false; the key does not accept it.
+@@ option C | incorrect
+This can be true, since the sex of P is not given anywhere in the question.
+@@ option D | correct
+This is the option marked correct by the official key, although it is consistent with P being married to R.
+@@ takeaways | GATE takeaway
+Draw the family tree and test whether each statement is possible.
+
+=== 2017 | EC-2 | 2 | GA | 8
+status: verified
+derived: C
+@@ concept | Concept: work equivalence
+Equate the total work from the two teams.
+@@ understanding | Understanding the question
+Find the work rate of a woman relative to a man, then size a one-week team.
+@@ solution | Step-by-step solution
+Let the weekly rates of a man and a woman be $m$ and $w$. Then
+$$2(1200m+500w)=3(900m+250w),$$
+so $2400m+1000w=2700m+750w$, giving $w=1.2m$. The total work is $2(1200+600)m=3600m$ man-weeks. To finish in one week, 3600 men are needed.
+@@ final | Final answer
+**Option C - 3600.**
+@@ option A | incorrect
+3000 men would do only five sixths of the work in one week.
+@@ option B | incorrect
+3300 men would leave 300 man-weeks of work unfinished.
+@@ option C | correct
+It equals the total work of 3600 man-weeks divided by one week.
+@@ option D | incorrect
+3900 men is more than required and would finish before the week ends.
+@@ takeaways | GATE takeaway
+Convert everyone to one unit of labour.
+
+=== 2017 | EC-2 | 2 | GA | 9
+status: verified
+derived: C
+@@ concept | Concept: complementary counting
+Subtract the numbers containing the forbidden pattern from the total.
+@@ understanding | Understanding the question
+Count three digit numbers that do not contain the block 21.
+@@ solution | Step-by-step solution
+There are 900 three-digit numbers. Those containing "21":
+
+- in the first two places: $21x$ with $x=0,\dots,9$, giving 10;
+- in the last two places: $x21$ with $x=1,\dots,9$, giving 9.
+
+The two cases cannot occur together. So the count is $900-19=881$.
+@@ final | Final answer
+**Option C - 881.**
+@@ option A | incorrect
+781 subtracts 119 numbers, far more than the 19 that contain the block 21.
+@@ option B | incorrect
+791 does not arise from removing the two placements of the block.
+@@ option C | correct
+It is the total 900 less the 19 numbers containing 21.
+@@ option D | incorrect
+891 removes only 9 numbers and forgets the ten of the form 21x.
+@@ takeaways | GATE takeaway
+Remember that the leading digit cannot be zero.
+
+=== 2017 | EC-2 | 2 | GA | 10
+status: verified
+derived: B
+@@ concept | Concept: gradient from contour spacing
+The path is steepest where the most height is lost over the least distance.
+@@ understanding | Understanding the question
+Compare the number of contour lines crossed per unit distance on the four paths.
+@@ solution | Step-by-step solution
+Every contour crossed is a 25 m change of height. Starting at P (above 575 m), the path towards R crosses the most contours and they are packed closely: it reaches the region below 425 m within a short distance. The paths towards Q, S and T cross fewer contours over similar or greater distances. So P to R has the greatest drop per kilometre.
+@@ final | Final answer
+**Option B - P to R.**
+@@ option A | incorrect
+Towards Q the contours are crossed over a comparable distance but the total fall is smaller.
+@@ option B | correct
+The contours are most closely spaced along this direction, giving the largest gradient.
+@@ option C | incorrect
+Towards S the contour lines are spread further apart, so the slope is gentler.
+@@ option D | incorrect
+Towards T the fall ends near 500 m, a smaller height change for a similar distance.
+@@ takeaways | GATE takeaway
+Closely spaced contour lines mean a steep slope.
+
+=== 2017 | EC-2 | 2 | EC | 11
+status: verified
+derived: 4
+@@ concept | Concept: rank and linear dependence
+The rank is the number of linearly independent rows.
+@@ understanding | Understanding the question
+Find how many of the five rows are independent.
+@@ solution | Step-by-step solution
+Adding all five rows gives the zero row, since every column has one $+1$ and one $-1$. So the rank is at most 4. Rows 1, 3, 2 and 5 are independent, as each introduces a new pivot in successive columns. Hence the rank is 4.
+@@ final | Final answer
+**Answer: 4.**
+@@ takeaways | GATE takeaway
+A matrix whose columns each contain +1 and -1 (an incidence matrix) has rank n - 1 for a connected graph.
+
+=== 2017 | EC-2 | 2 | EC | 12
+status: verified
+derived: A
+@@ concept | Concept: characteristic equation
+Distinct real roots give a sum of two exponentials.
+@@ understanding | Understanding the question
+Find the roots of the auxiliary equation.
+@@ solution | Step-by-step solution
+The auxiliary equation is $m^2+2m-5=0$, so
+$$m=\frac{-2\pm\sqrt{4+20}}{2}=-1\pm\sqrt6.$$
+The general solution is $y=K_1e^{(-1+\sqrt6)x}+K_2e^{(-1-\sqrt6)x}$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Both exponents are the roots of $m^2+2m-5=0$. These are the roots given by the quadratic formula.
+@@ option B | incorrect
+The value $\sqrt8$ would correspond to the equation $m^2+2m-7=0$.
+@@ option C | incorrect
+A real part of $-2$ would need the first derivative coefficient to be 4.
+@@ option D | incorrect
+Both the real part and the radical are wrong for this equation.
+@@ takeaways | GATE takeaway
+The sum of the roots equals minus the coefficient of the first derivative.
+
+=== 2017 | EC-2 | 2 | EC | 13
+status: verified
+derived: 54.0
+@@ concept | Concept: angle between planes
+The angle between planes equals the angle between their normals.
+@@ understanding | Understanding the question
+Use the dot product of the two normal vectors.
+@@ solution | Step-by-step solution
+The normals are $n_1=(1,1,1)$ and $n_2=(2,-1,2)$.
+$$\cos\theta=\frac{|n_1\cdot n_2|}{|n_1||n_2|}=\frac{3}{\sqrt3\cdot3}=\frac1{\sqrt3}.$$
+So $\theta=54.74^\circ$.
+@@ final | Final answer
+**Answer: 54.74 degrees.**
+@@ takeaways | GATE takeaway
+Take the absolute value of the dot product to get the smaller angle.
+
+=== 2017 | EC-2 | 2 | EC | 14
+status: verified
+derived: B
+@@ concept | Concept: residues at simple and higher order poles
+For a pole of order m, differentiate m - 1 times.
+@@ understanding | Understanding the question
+Compute the residue at z = 4 and at the triple pole z = -1.
+@@ solution | Step-by-step solution
+At $z=4$: $\text{Res}=\dfrac{1}{(4+1)^3}=\dfrac1{125}$.
+
+At $z=-1$ (order 3):
+$$\text{Res}=\frac1{2!}\frac{d^2}{dz^2}(z-4)^{-1}\Big|_{-1}=\frac{1}{(z-4)^3}\Big|_{-1}=-\frac1{125}.$$
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The value $-1/27$ does not arise; the distance between the poles is 5, not 3.
+@@ option B | correct
+The two residues are equal and opposite, as required since f decays like $1/z^4$.
+@@ option C | incorrect
+Neither value matches the computed residues of this function.
+@@ option D | incorrect
+The second residue needs $(-5)^3$ in the denominator, not $-5$.
+@@ takeaways | GATE takeaway
+If $f$ decays faster than $1/z$, the residues sum to zero.
+
+=== 2017 | EC-2 | 2 | EC | 15
+status: verified
+derived: 0.19
+@@ concept | Concept: series resonance
+Current in phase with the source means the circuit is at resonance.
+@@ understanding | Understanding the question
+Use the resonant frequency to compare capacitor and resistor voltages.
+@@ solution | Step-by-step solution
+At resonance $\omega_0=1/\sqrt{LC}=1/\sqrt{25}=0.2$ rad/s. The same current flows through R and C, so
+$$\frac{|V_C|}{|V_R|}=\frac{1/(\omega_0C)}{R}=\frac{1/(0.2\times5)}{5}=\frac15=0.2.$$
+@@ final | Final answer
+**Answer: 0.2.**
+@@ takeaways | GATE takeaway
+This ratio is the quality factor of a series RLC circuit.
+
+=== 2017 | EC-2 | 2 | EC | 16
+status: verified
+derived: 2.12
+@@ concept | Concept: series-parallel combinations
+The overall value depends only on which resistor is placed in series.
+@@ understanding | Understanding the question
+Evaluate the three distinct choices for the series resistor.
+@@ solution | Step-by-step solution
+- $A=10$: $10+(5\parallel2)=10+\tfrac{10}{7}=11.43\ \Omega$.
+- $A=5$: $5+(10\parallel2)=5+\tfrac{5}{3}=6.67\ \Omega$.
+- $A=2$: $2+(10\parallel5)=2+\tfrac{10}{3}=5.33\ \Omega$.
+
+The ratio of maximum to minimum is $11.43/5.33=2.14$.
+@@ final | Final answer
+**Answer: 2.14.**
+@@ takeaways | GATE takeaway
+Putting the largest resistor in series maximises the total.
+
+=== 2017 | EC-2 | 2 | EC | 17
+status: verified
+derived: C
+@@ concept | Concept: frequency response at band edges
+Evaluate H at zero frequency and at pi.
+@@ understanding | Understanding the question
+Classify the filter from its gain at low, high and middle frequencies.
+@@ solution | Step-by-step solution
+$H(1)=5-7+7-5=0$ at $\omega=0$. At $\omega=\pi$, $H(-1)=5+7-7-5=0$. The response is zero at both ends but not identically zero (for example at $\omega=\pi/2$ it is nonzero). So it passes a middle band: a band-pass filter.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+A low-pass filter must have nonzero gain at zero frequency, but $H(1)=0$.
+@@ option B | incorrect
+A high-pass filter must have nonzero gain at $\omega=\pi$, but $H(-1)=0$.
+@@ option C | correct
+Zero gain at both ends with gain in between defines a band-pass response.
+@@ option D | incorrect
+A band-stop filter passes both the low and high ends, the opposite of this.
+@@ takeaways | GATE takeaway
+An antisymmetric FIR of odd length has zeros at both z = 1 and z = -1.
+
+=== 2017 | EC-2 | 2 | EC | 18
+status: verified
+derived: B
+@@ concept | Concept: linearity and time invariance
+A moving integrator is a convolution with a rectangular pulse.
+@@ understanding | Understanding the question
+Test superposition and the effect of shifting the input.
+@@ solution | Step-by-step solution
+Integration is linear, so superposition holds. If the input is delayed by $t_0$, the output is $\int_{t-T}^{t}x(u-t_0)du=\int_{t-t_0-T}^{t-t_0}x(v)dv=y(t-t_0)$. So the system is time-invariant. It is the convolution of $x$ with a rectangle of width $T$.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+Moving limits follow the time variable uniformly, so the behaviour does not change with time.
+@@ option B | correct
+The system satisfies both superposition and shift invariance.
+@@ option C | incorrect
+It passes both tests, so neither property is violated.
+@@ option D | incorrect
+The integral is a linear operation on the input, so the system cannot be non-linear.
+@@ takeaways | GATE takeaway
+Fixed-length sliding window integrals are LTI.
+
+=== 2017 | EC-2 | 2 | EC | 19
+status: verified
+derived: C
+@@ concept | Concept: saturation region model
+In saturation the drain current is set by VGS, with a slight dependence on VDS.
+@@ understanding | Understanding the question
+Identify the circuit model of a saturated MOSFET with channel length modulation.
+@@ solution | Step-by-step solution
+The bias conditions put the device in saturation. The drain current is $I_D=\tfrac12\mu_nC_{ox}\tfrac WL(V_{GS}-V_{TH})^2(1+\lambda V_{DS})$. It behaves mainly as a current source controlled by $V_{GS}$. Because $\lambda\ne0$, the current rises slightly with $V_{DS}$, giving a finite output resistance $r_o=1/(\lambda I_D)$.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+A saturated MOSFET fixes the current, not the voltage, so it is not a voltage source.
+@@ option B | incorrect
+The drain voltage is set by the external circuit, so the voltage source model is wrong.
+@@ option C | correct
+A current source in parallel with $r_o=1/(\lambda I_D)$ describes the device.
+@@ option D | incorrect
+Infinite output impedance would require channel length modulation to be absent.
+@@ takeaways | GATE takeaway
+$r_o=1/(\lambda I_D)$. Modulation makes the output resistance finite.
+
+=== 2017 | EC-2 | 2 | EC | 20
+status: verified
+derived: C
+@@ concept | Concept: Early effect
+A wider collector depletion region narrows the neutral base.
+@@ understanding | Understanding the question
+Trace the effect of a larger collector reverse bias on base width and gain.
+@@ solution | Step-by-step solution
+A larger reverse bias widens the base-collector depletion region, which eats into the base. The neutral base becomes narrower, fewer electrons recombine while crossing it, so the base current falls and $\beta=I_C/I_B$ rises. This is the Early effect.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+The depletion region expands into the base, so the neutral base cannot become wider.
+@@ option B | incorrect
+Both parts are reversed relative to base-width modulation.
+@@ option C | correct
+A narrower base means less recombination and therefore a larger current gain.
+@@ option D | incorrect
+A narrower base reduces recombination, which raises rather than lowers the gain.
+@@ takeaways | GATE takeaway
+Base-width modulation also gives the collector a finite output resistance.
+
+=== 2017 | EC-2 | 2 | EC | 21
+status: verified
+derived: 0.45
+@@ concept | Concept: transconductance in the triode region
+In the linear region gm is proportional to VDS.
+@@ understanding | Understanding the question
+Determine the region of operation and differentiate the current with respect to VGS.
+@@ solution | Step-by-step solution
+$V_{GS}-V_{TH}=0.4$ V and $V_{DS}=0.1$ V is smaller, so the device is in the **triode** region:
+$$I_D=\mu_nC_{ox}\frac WL\left[(V_{GS}-V_{TH})V_{DS}-\frac{V_{DS}^2}2\right].$$
+Then $g_m=\dfrac{\partial I_D}{\partial V_{GS}}=\mu_nC_{ox}\dfrac WLV_{DS}=100\times10^{-6}\times50\times0.1=0.5$ mA/V.
+@@ final | Final answer
+**Answer: 0.5 mA/V.**
+@@ takeaways | GATE takeaway
+Always check the region before using a formula for $g_m$.
+
+=== 2017 | EC-2 | 2 | EC | 22
+status: verified
+derived: 3.15
+@@ concept | Concept: average of a half-wave rectified sine
+The dc value is the peak divided by pi.
+@@ understanding | Understanding the question
+Find the mean of the rectified output.
+
+Assume the diode is ideal.
+@@ solution | Step-by-step solution
+The ideal diode passes only the positive half cycles, so $V_o$ is a half-wave rectified sinusoid of peak 10 V. Its average is
+$$V_{dc}=\frac{V_m}{\pi}=\frac{10}{\pi}=3.18\text{ V}.$$
+@@ final | Final answer
+**Answer: 3.18 V.**
+@@ takeaways | GATE takeaway
+Half-wave: $V_m/\pi$; full-wave: $2V_m/\pi$.
+
+=== 2017 | EC-2 | 2 | EC | 23
+status: review
+derived: A
+note: The stated condition 10*tau << T with R = 10 ohm would give a minimum of -28 V; the official answer assumes the capacitor holds its clamped voltage.
+@@ concept | Concept: clipping and clamping
+The diode pair limits the positive output to the diode drop plus the Zener voltage.
+@@ understanding | Understanding the question
+Find the positive clamp level and the negative excursion after the capacitor has charged.
+@@ solution | Step-by-step solution
+The series branch conducts when D1 is forward biased and D2 breaks down, so the output cannot exceed $0.7+6.8=7.5$ V.
+
+The intended clamper analysis: in the positive half the capacitor charges to $14-7.5=6.5$ V and keeps that charge. When the input switches to $-14$ V, the diode branch is off and the output is $-14-6.5=-20.5$ V.
+
+**Caution:** this assumes the capacitor holds its charge. With $R=10\ \Omega$ and the stated $10\tau\ll T$, the capacitor would actually charge fully to 14 V through the resistor, and the negative spike would reach $-28$ V, which is not among the options. The data are inconsistent, and the official answer follows the clamper approximation.
+@@ final | Final answer
+**Option A - 7.5 V and -20.5 V.**
+@@ option A | correct
+It matches the clamp level of 7.5 V and the held capacitor voltage of 6.5 V.
+@@ option B | incorrect
+A positive limit of 6.1 V would subtract the diode drop instead of adding it.
+@@ option C | incorrect
+The positive level is right but $-21.2$ V corresponds to a held voltage of 7.2 V, with no basis here.
+@@ option D | incorrect
+Both values are inconsistent with a clamp of 0.7 V plus 6.8 V.
+@@ takeaways | GATE takeaway
+A forward diode in series with a Zener clips at the sum of the two voltages.
+
+=== 2017 | EC-2 | 2 | EC | 24
+status: verified
+derived: 5.5
+@@ concept | Concept: voltage divider bias
+With alpha equal to one the base current is zero.
+@@ understanding | Understanding the question
+Find the base voltage, the emitter current and then the collector-emitter voltage.
+@@ solution | Step-by-step solution
+$\alpha=1$ means $I_B=0$. So $V_B=18\times\dfrac{16}{44+16}=4.8$ V and $V_E=4.8-0.8=4$ V. Then $I_E=4/2\text{k}=2$ mA and $I_C=2$ mA. The collector voltage is $V_C=18-2\times4=10$ V. Hence $V_{CE}=10-4=6$ V.
+@@ final | Final answer
+**Answer: 6 V.**
+@@ takeaways | GATE takeaway
+Unity alpha means infinite beta, so the divider is unloaded.
+
+=== 2017 | EC-2 | 2 | EC | 25
+status: review
+derived: MTA
+note: Official key: marks to all. The printed figure shorts input P to the inverter output.
+@@ concept | Concept: CMOS pass structure
+The gate signal selects which source terminal reaches the output.
+@@ understanding | Understanding the question
+Analyse the circuit and note the defect in the drawing.
+@@ solution | Step-by-step solution
+The intended circuit is a two-transistor XOR: the pMOS has source $Q$, the nMOS has source $\overline Q$, and $P$ drives both gates. Then $P=0$ turns on the pMOS and gives $Y=Q$, while $P=1$ turns on the nMOS and gives $Y=\overline Q$, so $Y=P\oplus Q$.
+
+However, the figure as printed also connects the P line to the node at the inverter output, which shorts input P to $\overline Q$. The circuit is then not a valid logic circuit. For this reason marks were awarded to all candidates.
+@@ final | Final answer
+**Marks to all.** The intended function appears to be XOR, but the printed figure is defective.
+@@ option A | incorrect
+XNOR would need the two source connections Q and its complement to be interchanged.
+@@ option B | incorrect
+This is the intended function, but the printed wiring shorts P to the inverter output.
+@@ option C | incorrect
+NOR cannot be produced by selecting between Q and its complement with P.
+@@ option D | incorrect
+OR would need the output to be high whenever either input is high, which the structure does not give.
+@@ takeaways | GATE takeaway
+When a figure shorts two driven signals, the logic function is undefined.
+
+=== 2017 | EC-2 | 2 | EC | 26
+status: verified
+derived: B
+@@ concept | Concept: multiplexer logic
+A 2-to-1 multiplexer gives S'I0 + S I1.
+@@ understanding | Understanding the question
+Write the output of each multiplexer in turn.
+@@ solution | Step-by-step solution
+The first multiplexer (select $X$, inputs $Y$ and 0) gives $M=\overline XY$. The second (select $Z$, inputs $M$ and $\overline M$) gives
+$$F=\overline ZM+Z\overline M=\overline XY\overline Z+Z(X+\overline Y)=\overline XY\overline Z+XZ+\overline YZ.$$
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The first term needs $Y$ uncomplemented, and the second should involve Z.
+@@ option B | correct
+It equals $\overline ZM+Z\overline M$ with $M=\overline XY$.
+@@ option C | incorrect
+The term $XY$ is wrong: the complement of M contains $X$ combined with Z.
+@@ option D | incorrect
+The first term has $\overline Y$, but M is high only when Y is 1.
+@@ takeaways | GATE takeaway
+With inputs M and its complement, the second multiplexer is an XOR of M and Z.
+
+=== 2017 | EC-2 | 2 | EC | 27
+status: verified
+derived: B
+@@ concept | Concept: DRAM cell
+A DRAM cell is one transistor and one capacitor.
+@@ understanding | Understanding the question
+Identify the correct property of dynamic RAM.
+@@ solution | Step-by-step solution
+A DRAM bit is stored as charge on a small capacitor, accessed through a single transistor. The charge leaks away, so it must be refreshed periodically. Latches are used in SRAM, not DRAM, and a single-port cell cannot be read and written at the same time.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+Leakage discharges the capacitor, so refreshing is essential.
+@@ option B | correct
+The stored bit is the charge on the cell capacitor.
+@@ option C | incorrect
+A latch-based cell is the structure of static RAM.
+@@ option D | incorrect
+One port and one bit line allow only one operation at a time.
+@@ takeaways | GATE takeaway
+DRAM: capacitor and refresh; SRAM: latch and no refresh.
+
+=== 2017 | EC-2 | 2 | EC | 28
+status: verified
+derived: 0.95
+@@ concept | Concept: block diagram equations
+Write the output of each summing junction.
+@@ understanding | Understanding the question
+Solve for Y in terms of X.
+
+The block diagram has one feedback path and one feedforward path.
+@@ solution | Step-by-step solution
+The first summer gives $E=X-Y$. The second gives $Y=G E+X=2(X-Y)+X=3X-2Y$. So $3Y=3X$ and $Y/X=1$.
+
+The fixed gain of 2 cancels out of the final ratio.
+@@ final | Final answer
+**Answer: 1.**
+@@ takeaways | GATE takeaway
+Name the summer outputs and solve algebraically.
+
+=== 2017 | EC-2 | 2 | EC | 29
+status: verified
+derived: 4.99
+@@ concept | Concept: decoupled state equations
+A diagonal system can be solved one state at a time.
+@@ understanding | Understanding the question
+Find the steady value of each state.
+
+Note which state the input actually drives.
+@@ solution | Step-by-step solution
+$\dot x_1=0$ with $x_1(0)=0$ gives $x_1\equiv0$. $\dot x_2=-9x_2+45$ is stable with steady value $45/9=5$. So the limit is $\sqrt{0+25}=5$.
+@@ final | Final answer
+**Answer: 5.**
+@@ takeaways | GATE takeaway
+The pole at the origin is harmless here because the input does not excite it.
+
+=== 2017 | EC-2 | 2 | EC | 30
+status: verified
+derived: D
+@@ concept | Concept: lead and lag compensation
+Lead improves transient response; lag improves steady-state accuracy.
+@@ understanding | Understanding the question
+Find the false statement about compensators.
+@@ solution | Step-by-step solution
+A lead compensator adds phase and bandwidth, reducing settling time. A lag compensator raises low-frequency gain and reduces steady-state error. A compensator adds a pole and a zero, so it can raise the system order. A lag compensator contributes phase **lag**, so it cannot be guaranteed to stabilise an unstable system.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+This is correct, since the added phase lead speeds up the response.
+@@ option B | incorrect
+This is correct, as the lag network boosts the low-frequency gain.
+@@ option C | incorrect
+This is correct, because a new pole is introduced unless it cancels exactly.
+@@ option D | correct
+The word "always" is false: the extra phase lag can even worsen stability.
+@@ takeaways | GATE takeaway
+Statements with "always" deserve suspicion.
+
+=== 2017 | EC-2 | 2 | EC | 31
+status: verified
+derived: C
+@@ concept | Concept: capacity of the BSC
+C = 1 - H(p), where H is the binary entropy function.
+@@ understanding | Understanding the question
+Identify the shape of one minus the binary entropy.
+@@ solution | Step-by-step solution
+$C(p)=1+p\log_2p+(1-p)\log_2(1-p)$. At $p=0$ and $p=1$ the channel is deterministic and $C=1$. At $p=0.5$ the output is independent of the input and $C=0$. Since $H(p)$ is a smooth concave curve, $1-H(p)$ is a smooth convex U-shaped curve, shown in graph (C).
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+It has the right end values but straight lines, whereas the entropy function is curved.
+@@ option B | incorrect
+It is largest at p = 0.5, where the channel actually conveys nothing.
+@@ option C | correct
+It is convex, equal to 1 at both ends and 0 at the middle, matching 1 - H(p).
+@@ option D | incorrect
+This is the shape of the entropy H(p) itself, not of the capacity.
+@@ takeaways | GATE takeaway
+A channel that always flips bits (p = 1) still has full capacity.
+
+=== 2017 | EC-2 | 2 | EC | 32
+status: verified
+derived: 2.0
+@@ concept | Concept: mean of a random process
+Expectation is linear.
+@@ understanding | Understanding the question
+Take the expected value at the given time.
+@@ solution | Step-by-step solution
+$E[X(2)]=E[U]+2E[V]$. $E[U]=0$ and the mean of a uniform variable on $(0,2)$ is 1. So $E[X(2)]=0+2\times1=2$.
+
+No correlation information enters this calculation.
+@@ final | Final answer
+**Answer: 2.**
+@@ takeaways | GATE takeaway
+Independence is not even needed for the mean.
+
+=== 2017 | EC-2 | 2 | EC | 33
+status: verified
+derived: 7
+@@ concept | Concept: SQNR of uniform quantization
+For a full-scale sinusoid SQNR = 6.02 n + 1.76 dB.
+@@ understanding | Understanding the question
+Find the smallest integer number of bits that meets 40 dB.
+@@ solution | Step-by-step solution
+$$6.02n+1.76\ge40\Rightarrow n\ge\frac{38.24}{6.02}=6.35.$$
+The number of bits must be an integer, so $n=7$.
+
+Seven bits give about 43.9 dB, which satisfies the requirement.
+@@ final | Final answer
+**Answer: 7.**
+@@ takeaways | GATE takeaway
+Round up: 6 bits give only about 37.9 dB.
+
+=== 2017 | EC-2 | 2 | EC | 34
+status: verified
+derived: C
+@@ concept | Concept: connected conductors
+Conductors joined by a wire share one potential; the surface field is V divided by the radius.
+@@ understanding | Understanding the question
+Compare potentials and surface fields of two connected spheres.
+@@ solution | Step-by-step solution
+The wire makes both spheres one conductor, so $V_a=V_b=V$. For an isolated sphere $V=Q/(4\pi\varepsilon r)$ and $E=Q/(4\pi\varepsilon r^2)$, so $E=V/r$. Since $a<b$, $E_a=V/a>V/b=E_b$.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+The potential is right but the field is larger on the smaller sphere, not the larger one.
+@@ option B | incorrect
+A potential difference would drive current through the wire until it vanished.
+@@ option C | correct
+Equal potentials and a field inversely proportional to radius give this result.
+@@ option D | incorrect
+Equal fields would require equal radii once the potentials are the same.
+@@ takeaways | GATE takeaway
+Charge concentrates on sharply curved surfaces.
+
+=== 2017 | EC-2 | 2 | EC | 35
+status: verified
+derived: 48.0
+@@ concept | Concept: VSWR and reflected power
+Reflected power fraction is the square of the reflection coefficient magnitude.
+@@ understanding | Understanding the question
+Convert VSWR to reflection coefficient and square it.
+@@ solution | Step-by-step solution
+$$|\Gamma|=\frac{S-1}{S+1}=\frac{4.8}{6.8}=0.706.$$
+The reflected power fraction is $|\Gamma|^2=0.498$, that is about 49.8 percent.
+@@ final | Final answer
+**Answer: 49.8%.**
+@@ takeaways | GATE takeaway
+Power reflects as $|\Gamma|^2$, not $|\Gamma|$.

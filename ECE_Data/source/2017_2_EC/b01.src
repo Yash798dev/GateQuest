@@ -1,0 +1,522 @@
+@Q 1 | General Aptitude | Verbal Aptitude - Vocabulary | Easy | 28
+The ninth and the tenth of this month are Monday and Tuesday _____.
+(A) figuratively
+(B) retrospectively
+(C) respectively
+(D) rightfully
+%C usage of "respectively" :: "Respectively" matches items in one list with items in another in the same order.
+%U Pick the word that links two dates with two weekdays in order.
+%S The sentence pairs two dates with two days: the ninth with Monday and the tenth with Tuesday. The word that signals this one-to-one matching in the stated order is "respectively".
+%F **Option C - respectively.**
+%oA "Figuratively" means in a non-literal sense, which has nothing to do with dates.
+%oB "Retrospectively" means looking back in time and does not pair the two lists.
+%oC It states that the two dates correspond to the two days in the same order.
+%oD "Rightfully" means by right or justly, which does not fit a statement of dates.
+%T Use "respectively" when two ordered lists correspond item by item.
+@Q 2 | General Aptitude | Verbal Aptitude - Grammar | Easy | 28
+It is _____ to read this year's textbook _____ the last year's.
+(A) easier, than
+(B) most easy, than
+(C) easier, from
+(D) easiest, from
+%C comparatives :: A comparison of two things uses the comparative form followed by "than".
+%U Choose the correct degree of the adjective and its linking word.
+%S Two books are being compared, so the comparative degree "easier" is needed, not the superlative. A comparative is followed by "than". So: "It is easier to read this year's textbook than the last year's."
+%F **Option A - easier, than.**
+%oA It uses the comparative form with "than", the standard way to compare two things.
+%oB "Most easy" is a superlative and cannot be used to compare only two items.
+%oC A comparative adjective is followed by "than", never by "from".
+%oD "Easiest" is superlative and "from" is not a comparison word.
+%T Two items take the comparative and "than"; three or more take the superlative.
+@Q 3 | General Aptitude | Analytical Aptitude - Logical Reasoning | Easy | 28
+A rule states that in order to drink beer, one must be over 18 years old. In a bar, there are 4 people. P is 16 years old, Q is 25 years old, R is drinking milkshake and S is drinking a beer. What must be checked to ensure that the rule is being followed?
+(A) Only P's drink
+(B) Only P's drink and S's age
+(C) Only S's age
+(D) Only P's drink, Q's drink and S's age
+%C testing a conditional rule :: Check only the cases that could violate the rule.
+%U Find which unknown facts could reveal an underage beer drinker.
+%S The rule is violated only by someone who is 18 or younger **and** drinking beer.
+
+- P is 16, so P's drink must be checked.
+- Q is 25, so any drink is allowed.
+- R drinks a milkshake, so age does not matter.
+- S drinks beer, so S's age must be checked.
+%F **Option B - P's drink and S's age.**
+%oA It misses S, who is drinking beer and might be underage.
+%oB These are the only two people who could possibly be breaking the rule.
+%oC It misses P, who is underage and might be drinking beer.
+%oD Q is over 18, so checking Q's drink cannot reveal any violation.
+%T To test "if beer then over 18", check beer drinkers and the underage.
+@Q 4 | General Aptitude | Analytical Aptitude - Direction Sense | Easy | 28
+Fatima starts from point P, goes North for 3 km, and then East for 4 km to reach point Q. She then turns to face point P and goes 15 km in that direction. She then goes North for 6 km. How far is she from point P, and in which direction should she go to reach point P?
+(A) 8 km, East
+(B) 12 km, North
+(C) 6 km, East
+(D) 10 km, North
+%C coordinate method :: Track the position as east and north coordinates.
+%U Follow each leg of the walk and find the final position relative to P.
+%S Put P at $(0,0)$. After the first two legs, $Q=(4,3)$, at distance 5 from P. Walking 15 km from Q towards P means moving along $(-4,-3)/5$, a displacement of $(-12,-9)$, to the point $(-8,-6)$. Going 6 km North gives $(-8,0)$. She is 8 km due West of P, so she must go 8 km East.
+%F **Option A - 8 km, East.**
+%oA The final position is 8 km west of P, so walking 8 km east returns her.
+%oB Her north coordinate is zero at the end, so no northward walk is required.
+%oC The east offset is 8 km, not 6 km; 6 is the final northward leg.
+%oD She is neither 10 km away nor south of P at the end.
+%T Use coordinates and the 3-4-5 triangle to handle "towards P".
+@Q 5 | General Aptitude | Quantitative Aptitude - Set Theory | Easy | 29
+500 students are taking one or more courses out of Chemistry, Physics, and Mathematics. Registration records indicate course enrolment as follows: Chemistry (329), Physics (186), Mathematics (295), Chemistry and Physics (83), Chemistry and Mathematics (217), and Physics and Mathematics (63). How many students are taking all 3 subjects?
+(A) 37
+(B) 43
+(C) 47
+(D) 53
+%C inclusion-exclusion :: The union is the sum of singles minus pairs plus the triple.
+%U Solve the inclusion-exclusion formula for the triple intersection.
+%S $$500=329+186+295-83-217-63+x.$$
+The singles sum to 810 and the pairs to 363, so $500=447+x$ and $x=53$.
+
+Substituting back gives 500 on both sides, as required.
+%F **Option D - 53.**
+%oA With 37 in all three the union would be only 484 students, not 500.
+%oB With 43 in all three the union would be 490, short of the 500 students.
+%oC With 47 in all three the union would be 494, still short of 500.
+%oD It makes the inclusion-exclusion total exactly 500.
+%T $|A\cup B\cup C|=\sum|A|-\sum|A\cap B|+|A\cap B\cap C|$.
+@Q 6 | General Aptitude | Verbal Aptitude - Reading Comprehension | Easy | 29
+"If you are looking for a history of India, or for an account of the rise and fall of the British Raj, or for the reason of the cleaving of the subcontinent into two mutually antagonistic parts and the effects this mutilation will have in the respective sections, and ultimately on Asia, you will not find it in these pages; for though I have spent a lifetime in the country, I lived too near the seat of events, and was too intimately associated with the actors, to get the perspective needed for the impartial recording of these matters."
+
+Which of the following statements best reflects the author's opinion?
+(A) An intimate association does not allow for the necessary perspective.
+(B) Matters are recorded with an impartial perspective.
+(C) An intimate association offers an impartial perspective.
+(D) Actors are typically associated with the impartial recording of matters.
+%C author's opinion :: The opinion is in the reason the author gives for the omission.
+%U Identify why the author says the book does not contain a history.
+%S The author gives the reason explicitly: being "too near the seat of events" and "too intimately associated with the actors" prevented the perspective needed for impartial recording. So the author believes close involvement denies the necessary perspective.
+%F **Option A.**
+%oA It restates the author's stated reason for not attempting an impartial history.
+%oB The author makes no claim that these matters are in fact recorded impartially.
+%oC This is the opposite of what the author says about close association.
+%oD The passage never links the actors in events with impartial recording.
+%T Look for the clause beginning with "for" or "because".
+@Q 7 | General Aptitude | Analytical Aptitude - Blood Relations | Medium | 29
+Each of P, Q, R, S, W, X, Y and Z has been married at most once. X and Y are married and have two children P and Q. Z is the grandfather of the daughter S of P. Further, Z and W are married and are parents of R. Which one of the following must necessarily be FALSE?
+(A) X is the mother-in-law of R
+(B) P and R are not married to each other
+(C) P is a son of X and Y
+(D) Q cannot be married to R
+%C family tree deduction :: Build the relations that are forced, then test each statement.
+%U Decide which statement cannot hold in any family consistent with the data.
+%S Z is the grandfather of S, the daughter of P. P's parents are X and Y, so Z must be the father of P's **spouse**. Z and W are the parents of R.
+
+If the only child of Z is R (all people involved are among the eight named), P's spouse must be R. Then statement (B), "P and R are not married to each other", would be the one that is necessarily false, and statement (D) would be true. If Z may have another, unnamed child who married P, then none of the four statements is forced to be false.
+
+The official answer key gives (D). That answer does not follow from either reading, since Q married to R is impossible when P and R are married.
+%F **Official key: option D.** The logic points to option B when only the named people are considered; treat this key with caution.
+%oA This can be true: if R is P's spouse, then X is R's mother-in-law.
+%oB With only the named people, P's spouse must be R, so this statement would be false; the key does not accept it.
+%oC This can be true, since the sex of P is not given anywhere in the question.
+%oD This is the option marked correct by the official key, although it is consistent with P being married to R.
+%V B
+%R Official key is D, but (D) is true whenever P and R are married. Under the usual closed-family reading the necessarily false statement is (B). Official key retained.
+%T Draw the family tree and test whether each statement is possible.
+@Q 8 | General Aptitude | Quantitative Aptitude - Time and Work | Medium | 29
+1200 men and 500 women can build a bridge in 2 weeks. 900 men and 250 women will take 3 weeks to build the same bridge. How many men will be needed to build the bridge in one week?
+(A) 3000
+(B) 3300
+(C) 3600
+(D) 3900
+%C work equivalence :: Equate the total work from the two teams.
+%U Find the work rate of a woman relative to a man, then size a one-week team.
+%S Let the weekly rates of a man and a woman be $m$ and $w$. Then
+$$2(1200m+500w)=3(900m+250w),$$
+so $2400m+1000w=2700m+750w$, giving $w=1.2m$. The total work is $2(1200+600)m=3600m$ man-weeks. To finish in one week, 3600 men are needed.
+%F **Option C - 3600.**
+%oA 3000 men would do only five sixths of the work in one week.
+%oB 3300 men would leave 300 man-weeks of work unfinished.
+%oC It equals the total work of 3600 man-weeks divided by one week.
+%oD 3900 men is more than required and would finish before the week ends.
+%T Convert everyone to one unit of labour.
+@Q 9 | General Aptitude | Quantitative Aptitude - Permutations | Medium | 30
+The number of 3-digit numbers such that the digit 1 is never to the immediate right of 2 is
+(A) 781
+(B) 791
+(C) 881
+(D) 891
+%C complementary counting :: Subtract the numbers containing the forbidden pattern from the total.
+%U Count three digit numbers that do not contain the block 21.
+%S There are 900 three-digit numbers. Those containing "21":
+
+- in the first two places: $21x$ with $x=0,\dots,9$, giving 10;
+- in the last two places: $x21$ with $x=1,\dots,9$, giving 9.
+
+The two cases cannot occur together. So the count is $900-19=881$.
+%F **Option C - 881.**
+%oA 781 subtracts 119 numbers, far more than the 19 that contain the block 21.
+%oB 791 does not arise from removing the two placements of the block.
+%oC It is the total 900 less the 19 numbers containing 21.
+%oD 891 removes only 9 numbers and forgets the ten of the form 21x.
+%T Remember that the leading digit cannot be zero.
+@Q 10 | General Aptitude | Analytical Aptitude - Contour Map | Medium | 30
+A contour line joins locations having the same height above the mean sea level. The following is a contour plot of a geographical region. Contour lines are shown at 25 m intervals in this plot.
+
+Which of the following is the steepest path leaving from P?
+(A) P to Q
+(B) P to R
+(C) P to S
+(D) P to T
+#FIG 30 0.24 0.348 0.78 0.578 | Contour map with point P at the summit and arrows towards Q, R, S and T
+%C gradient from contour spacing :: The path is steepest where the most height is lost over the least distance.
+%U Compare the number of contour lines crossed per unit distance on the four paths.
+%S Every contour crossed is a 25 m change of height. Starting at P (above 575 m), the path towards R crosses the most contours and they are packed closely: it reaches the region below 425 m within a short distance. The paths towards Q, S and T cross fewer contours over similar or greater distances. So P to R has the greatest drop per kilometre.
+%F **Option B - P to R.**
+%oA Towards Q the contours are crossed over a comparable distance but the total fall is smaller.
+%oB The contours are most closely spaced along this direction, giving the largest gradient.
+%oC Towards S the contour lines are spread further apart, so the slope is gentler.
+%oD Towards T the fall ends near 500 m, a smaller height change for a similar distance.
+%T Closely spaced contour lines mean a steep slope.
+@Q 11 | Engineering Mathematics | Linear Algebra | Easy | 2
+The rank of the matrix
+$$\begin{bmatrix}1&-1&0&0&0\\0&0&1&-1&0\\0&1&-1&0&0\\-1&0&0&0&1\\0&0&0&1&-1\end{bmatrix}$$
+is _____.
+%C rank and linear dependence :: The rank is the number of linearly independent rows.
+%U Find how many of the five rows are independent.
+%S Adding all five rows gives the zero row, since every column has one $+1$ and one $-1$. So the rank is at most 4. Rows 1, 3, 2 and 5 are independent, as each introduces a new pivot in successive columns. Hence the rank is 4.
+%F **Answer: 4.**
+%T A matrix whose columns each contain +1 and -1 (an incidence matrix) has rank n - 1 for a connected graph.
+@Q 12 | Engineering Mathematics | Differential Equations | Easy | 2
+The general solution of the differential equation
+$$\frac{d^2y}{dx^2}+2\frac{dy}{dx}-5y=0$$
+in terms of arbitrary constants $K_1$ and $K_2$ is
+(A) $K_1e^{(-1+\sqrt6)x}+K_2e^{(-1-\sqrt6)x}$
+(B) $K_1e^{(-1+\sqrt8)x}+K_2e^{(-1-\sqrt8)x}$
+(C) $K_1e^{(-2+\sqrt6)x}+K_2e^{(-2-\sqrt6)x}$
+(D) $K_1e^{(-2+\sqrt8)x}+K_2e^{(-2-\sqrt8)x}$
+%C characteristic equation :: Distinct real roots give a sum of two exponentials.
+%U Find the roots of the auxiliary equation.
+%S The auxiliary equation is $m^2+2m-5=0$, so
+$$m=\frac{-2\pm\sqrt{4+20}}{2}=-1\pm\sqrt6.$$
+The general solution is $y=K_1e^{(-1+\sqrt6)x}+K_2e^{(-1-\sqrt6)x}$.
+%F **Option A.**
+%oA Both exponents are the roots of $m^2+2m-5=0$. These are the roots given by the quadratic formula.
+%oB The value $\sqrt8$ would correspond to the equation $m^2+2m-7=0$.
+%oC A real part of $-2$ would need the first derivative coefficient to be 4.
+%oD Both the real part and the radical are wrong for this equation.
+%T The sum of the roots equals minus the coefficient of the first derivative.
+@Q 13 | Engineering Mathematics | Vector Analysis | Easy | 2
+The smaller angle (in degrees) between the planes $x+y+z=1$ and $2x-y+2z=0$ is _____.
+%C angle between planes :: The angle between planes equals the angle between their normals.
+%U Use the dot product of the two normal vectors.
+%S The normals are $n_1=(1,1,1)$ and $n_2=(2,-1,2)$.
+$$\cos\theta=\frac{|n_1\cdot n_2|}{|n_1||n_2|}=\frac{3}{\sqrt3\cdot3}=\frac1{\sqrt3}.$$
+So $\theta=54.74^\circ$.
+%F **Answer: 54.74 degrees.**
+%T Take the absolute value of the dot product to get the smaller angle.
+@Q 14 | Engineering Mathematics | Complex Analysis | Medium | 3
+The residues of a function
+$$f(z)=\frac{1}{(z-4)(z+1)^3}$$
+are
+(A) $\dfrac{-1}{27}$ and $\dfrac{-1}{125}$
+(B) $\dfrac{1}{125}$ and $\dfrac{-1}{125}$
+(C) $\dfrac{-1}{27}$ and $\dfrac15$
+(D) $\dfrac{1}{125}$ and $\dfrac{-1}{5}$
+%C residues at simple and higher order poles :: For a pole of order m, differentiate m - 1 times.
+%U Compute the residue at z = 4 and at the triple pole z = -1.
+%S At $z=4$: $\text{Res}=\dfrac{1}{(4+1)^3}=\dfrac1{125}$.
+
+At $z=-1$ (order 3):
+$$\text{Res}=\frac1{2!}\frac{d^2}{dz^2}(z-4)^{-1}\Big|_{-1}=\frac{1}{(z-4)^3}\Big|_{-1}=-\frac1{125}.$$
+%F **Option B.**
+%oA The value $-1/27$ does not arise; the distance between the poles is 5, not 3.
+%oB The two residues are equal and opposite, as required since f decays like $1/z^4$.
+%oC Neither value matches the computed residues of this function.
+%oD The second residue needs $(-5)^3$ in the denominator, not $-5$.
+%T If $f$ decays faster than $1/z$, the residues sum to zero.
+@Q 15 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Easy | 3
+In the circuit shown, V is a sinusoidal voltage source. The current I is in phase with voltage V. The ratio $\dfrac{\text{amplitude of voltage across the capacitor}}{\text{amplitude of voltage across the resistor}}$ is _____.
+#FIG 3 0.26 0.590 0.69 0.705 | Series RLC circuit with 5 ohm, 5 H and 5 F
+%C series resonance :: Current in phase with the source means the circuit is at resonance.
+%U Use the resonant frequency to compare capacitor and resistor voltages.
+%S At resonance $\omega_0=1/\sqrt{LC}=1/\sqrt{25}=0.2$ rad/s. The same current flows through R and C, so
+$$\frac{|V_C|}{|V_R|}=\frac{1/(\omega_0C)}{R}=\frac{1/(0.2\times5)}{5}=\frac15=0.2.$$
+%F **Answer: 0.2.**
+%T This ratio is the quality factor of a series RLC circuit.
+@Q 16 | Networks, Signals and Systems | Circuit Analysis | Easy | 3
+A connection is made consisting of resistance A in series with a parallel combination of resistances B and C. Three resistors of value 10 $\Omega$, 5 $\Omega$, 2 $\Omega$ are provided. Consider all possible permutations of the given resistors into the positions A, B, C, and identify the configurations with maximum possible overall resistance, and also the ones with minimum possible overall resistance. The ratio of maximum to minimum values of the resistances (up to second decimal place) is _____.
+%C series-parallel combinations :: The overall value depends only on which resistor is placed in series.
+%U Evaluate the three distinct choices for the series resistor.
+%S - $A=10$: $10+(5\parallel2)=10+\tfrac{10}{7}=11.43\ \Omega$.
+- $A=5$: $5+(10\parallel2)=5+\tfrac{5}{3}=6.67\ \Omega$.
+- $A=2$: $2+(10\parallel5)=2+\tfrac{10}{3}=5.33\ \Omega$.
+
+The ratio of maximum to minimum is $11.43/5.33=2.14$.
+%F **Answer: 2.14.**
+%T Putting the largest resistor in series maximises the total.
+@Q 17 | Networks, Signals and Systems | Discrete-time Signals | Easy | 4
+An LTI system with unit sample response $h[n]=5\delta[n]-7\delta[n-1]+7\delta[n-3]-5\delta[n-4]$ is a
+(A) low-pass filter
+(B) high-pass filter
+(C) band-pass filter
+(D) band-stop filter
+%C frequency response at band edges :: Evaluate H at zero frequency and at pi.
+%U Classify the filter from its gain at low, high and middle frequencies.
+%S $H(1)=5-7+7-5=0$ at $\omega=0$. At $\omega=\pi$, $H(-1)=5+7-7-5=0$. The response is zero at both ends but not identically zero (for example at $\omega=\pi/2$ it is nonzero). So it passes a middle band: a band-pass filter.
+%F **Option C.**
+%oA A low-pass filter must have nonzero gain at zero frequency, but $H(1)=0$.
+%oB A high-pass filter must have nonzero gain at $\omega=\pi$, but $H(-1)=0$.
+%oC Zero gain at both ends with gain in between defines a band-pass response.
+%oD A band-stop filter passes both the low and high ends, the opposite of this.
+%T An antisymmetric FIR of odd length has zeros at both z = 1 and z = -1.
+@Q 18 | Networks, Signals and Systems | LTI Systems | Easy | 4
+The input $x(t)$ and the output $y(t)$ of a continuous-time system are related as
+$$y(t)=\int_{t-T}^{t}x(u)\,du.$$
+The system is
+(A) linear and time-variant
+(B) linear and time-invariant
+(C) non-linear and time-variant
+(D) non-linear and time-invariant
+%C linearity and time invariance :: A moving integrator is a convolution with a rectangular pulse.
+%U Test superposition and the effect of shifting the input.
+%S Integration is linear, so superposition holds. If the input is delayed by $t_0$, the output is $\int_{t-T}^{t}x(u-t_0)du=\int_{t-t_0-T}^{t-t_0}x(v)dv=y(t-t_0)$. So the system is time-invariant. It is the convolution of $x$ with a rectangle of width $T$.
+%F **Option B.**
+%oA Moving limits follow the time variable uniformly, so the behaviour does not change with time.
+%oB The system satisfies both superposition and shift invariance.
+%oC It passes both tests, so neither property is violated.
+%oD The integral is a linear operation on the input, so the system cannot be non-linear.
+%T Fixed-length sliding window integrals are LTI.
+@Q 19 | Analog Circuits | BJT and MOSFET Amplifiers | Easy | 4
+An n-channel enhancement mode MOSFET is biased at $V_{GS}>V_{TH}$ and $V_{DS}>(V_{GS}-V_{TH})$, where $V_{GS}$ is the gate-to-source voltage, $V_{DS}$ is the drain-to-source voltage and $V_{TH}$ is the threshold voltage. Considering channel length modulation effect to be significant, the MOSFET behaves as a
+(A) voltage source with zero output impedance
+(B) voltage source with non-zero output impedance
+(C) current source with finite output impedance
+(D) current source with infinite output impedance
+%C saturation region model :: In saturation the drain current is set by VGS, with a slight dependence on VDS.
+%U Identify the circuit model of a saturated MOSFET with channel length modulation.
+%S The bias conditions put the device in saturation. The drain current is $I_D=\tfrac12\mu_nC_{ox}\tfrac WL(V_{GS}-V_{TH})^2(1+\lambda V_{DS})$. It behaves mainly as a current source controlled by $V_{GS}$. Because $\lambda\ne0$, the current rises slightly with $V_{DS}$, giving a finite output resistance $r_o=1/(\lambda I_D)$.
+%F **Option C.**
+%oA A saturated MOSFET fixes the current, not the voltage, so it is not a voltage source.
+%oB The drain voltage is set by the external circuit, so the voltage source model is wrong.
+%oC A current source in parallel with $r_o=1/(\lambda I_D)$ describes the device.
+%oD Infinite output impedance would require channel length modulation to be absent.
+%T $r_o=1/(\lambda I_D)$. Modulation makes the output resistance finite.
+@Q 20 | Electronic Devices | BJT | Easy | 5
+An npn bipolar junction transistor (BJT) is operating in the active region. If the reverse bias across the base-collector junction is increased, then
+(A) the effective base width increases and common-emitter current gain increases
+(B) the effective base width increases and common-emitter current gain decreases
+(C) the effective base width decreases and common-emitter current gain increases
+(D) the effective base width decreases and common-emitter current gain decreases
+%C Early effect :: A wider collector depletion region narrows the neutral base.
+%U Trace the effect of a larger collector reverse bias on base width and gain.
+%S A larger reverse bias widens the base-collector depletion region, which eats into the base. The neutral base becomes narrower, fewer electrons recombine while crossing it, so the base current falls and $\beta=I_C/I_B$ rises. This is the Early effect.
+%F **Option C.**
+%oA The depletion region expands into the base, so the neutral base cannot become wider.
+%oB Both parts are reversed relative to base-width modulation.
+%oC A narrower base means less recombination and therefore a larger current gain.
+%oD A narrower base reduces recombination, which raises rather than lowers the gain.
+%T Base-width modulation also gives the collector a finite output resistance.
+@Q 21 | Electronic Devices | MOS Capacitor and MOSFET | Easy | 5
+Consider an n-channel MOSFET having width $W$, length $L$, electron mobility in the channel $\mu_n$ and oxide capacitance per unit area $C_{ox}$. If gate-to-source voltage $V_{GS}=0.7$ V, drain-to-source voltage $V_{DS}=0.1$ V, $(\mu_nC_{ox})=100\ \mu$A/V$^2$, threshold voltage $V_{TH}=0.3$ V and $(W/L)=50$, then the transconductance $g_m$ (in mA/V) is _____.
+%C transconductance in the triode region :: In the linear region gm is proportional to VDS.
+%U Determine the region of operation and differentiate the current with respect to VGS.
+%S $V_{GS}-V_{TH}=0.4$ V and $V_{DS}=0.1$ V is smaller, so the device is in the **triode** region:
+$$I_D=\mu_nC_{ox}\frac WL\left[(V_{GS}-V_{TH})V_{DS}-\frac{V_{DS}^2}2\right].$$
+Then $g_m=\dfrac{\partial I_D}{\partial V_{GS}}=\mu_nC_{ox}\dfrac WLV_{DS}=100\times10^{-6}\times50\times0.1=0.5$ mA/V.
+%F **Answer: 0.5 mA/V.**
+%T Always check the region before using a formula for $g_m$.
+@Q 22 | Analog Circuits | Diode Circuits | Easy | 5
+The output $V_o$ of the diode circuit shown in the figure is connected to an averaging DC voltmeter. The reading on the DC voltmeter in Volts, neglecting the voltage drop across the diode, is _____.
+#FIG 5 0.17 0.822 0.55 0.942 | Half-wave rectifier with 10 sin wt source and 1 kohm load
+%C average of a half-wave rectified sine :: The dc value is the peak divided by pi.
+%U Find the mean of the rectified output.
+
+Assume the diode is ideal.
+%S The ideal diode passes only the positive half cycles, so $V_o$ is a half-wave rectified sinusoid of peak 10 V. Its average is
+$$V_{dc}=\frac{V_m}{\pi}=\frac{10}{\pi}=3.18\text{ V}.$$
+%F **Answer: 3.18 V.**
+%T Half-wave: $V_m/\pi$; full-wave: $2V_m/\pi$.
+@Q 23 | Analog Circuits | Diode Circuits | Hard | 6
+In the figure, D1 is a real silicon pn junction diode with a drop of 0.7 V under forward bias condition and D2 is a Zener diode with breakdown voltage of $-6.8$ V. The input $V_{in}(t)$ is a periodic square wave of period T, whose one period is shown in the figure.
+
+Assuming $10\tau\ll T$, where $\tau$ is the time constant of the circuit, the maximum and minimum values of the output waveform are respectively,
+(A) 7.5 V and $-20.5$ V
+(B) 6.1 V and $-21.9$ V
+(C) 7.5 V and $-21.2$ V
+(D) 6.1 V and $-22.6$ V
+#FIG 6 0.25 0.235 0.80 0.422 | Square-wave input, series 10 uF capacitor, 10 ohm resistor and series D1-Zener branch across the output
+%C clipping and clamping :: The diode pair limits the positive output to the diode drop plus the Zener voltage.
+%U Find the positive clamp level and the negative excursion after the capacitor has charged.
+%S The series branch conducts when D1 is forward biased and D2 breaks down, so the output cannot exceed $0.7+6.8=7.5$ V.
+
+The intended clamper analysis: in the positive half the capacitor charges to $14-7.5=6.5$ V and keeps that charge. When the input switches to $-14$ V, the diode branch is off and the output is $-14-6.5=-20.5$ V.
+
+**Caution:** this assumes the capacitor holds its charge. With $R=10\ \Omega$ and the stated $10\tau\ll T$, the capacitor would actually charge fully to 14 V through the resistor, and the negative spike would reach $-28$ V, which is not among the options. The data are inconsistent, and the official answer follows the clamper approximation.
+%F **Option A - 7.5 V and -20.5 V.**
+%oA It matches the clamp level of 7.5 V and the held capacitor voltage of 6.5 V.
+%oB A positive limit of 6.1 V would subtract the diode drop instead of adding it.
+%oC The positive level is right but $-21.2$ V corresponds to a held voltage of 7.2 V, with no basis here.
+%oD Both values are inconsistent with a clamp of 0.7 V plus 6.8 V.
+%R The stated condition 10*tau << T with R = 10 ohm would give a minimum of -28 V; the official answer assumes the capacitor holds its clamped voltage.
+%T A forward diode in series with a Zener clips at the sum of the two voltages.
+@Q 24 | Analog Circuits | BJT and MOSFET Amplifiers | Easy | 7
+Consider the circuit shown in the figure. Assume base-to-emitter voltage $V_{BE}=0.8$ V and common-base current gain $(\alpha)$ of the transistor is unity. The value of the collector-to-emitter voltage $V_{CE}$ (in volt) is _____.
+#FIG 7 0.33 0.205 0.66 0.528 | Voltage-divider biased BJT with 44 kohm, 16 kohm, 4 kohm, 2 kohm and 18 V supply
+%C voltage divider bias :: With alpha equal to one the base current is zero.
+%U Find the base voltage, the emitter current and then the collector-emitter voltage.
+%S $\alpha=1$ means $I_B=0$. So $V_B=18\times\dfrac{16}{44+16}=4.8$ V and $V_E=4.8-0.8=4$ V. Then $I_E=4/2\text{k}=2$ mA and $I_C=2$ mA. The collector voltage is $V_C=18-2\times4=10$ V. Hence $V_{CE}=10-4=6$ V.
+%F **Answer: 6 V.**
+%T Unity alpha means infinite beta, so the divider is unloaded.
+@Q 25 | Digital Circuits | Combinational Circuits | Medium | 8
+For the circuit shown in the figure, P and Q are the inputs and Y is the output.
+
+The logic implemented by the circuit is
+(A) XNOR
+(B) XOR
+(C) NOR
+(D) OR
+#FIG 8 0.35 0.233 0.80 0.472 | PMOS and NMOS output stage with inputs P, Q and an inverter
+%C CMOS pass structure :: The gate signal selects which source terminal reaches the output.
+%U Analyse the circuit and note the defect in the drawing.
+%S The intended circuit is a two-transistor XOR: the pMOS has source $Q$, the nMOS has source $\overline Q$, and $P$ drives both gates. Then $P=0$ turns on the pMOS and gives $Y=Q$, while $P=1$ turns on the nMOS and gives $Y=\overline Q$, so $Y=P\oplus Q$.
+
+However, the figure as printed also connects the P line to the node at the inverter output, which shorts input P to $\overline Q$. The circuit is then not a valid logic circuit. For this reason marks were awarded to all candidates.
+%F **Marks to all.** The intended function appears to be XOR, but the printed figure is defective.
+%oA XNOR would need the two source connections Q and its complement to be interchanged.
+%oB This is the intended function, but the printed wiring shorts P to the inverter output.
+%oC NOR cannot be produced by selecting between Q and its complement with P.
+%oD OR would need the output to be high whenever either input is high, which the structure does not give.
+%R Official key: marks to all. The printed figure shorts input P to the inverter output.
+%T When a figure shorts two driven signals, the logic function is undefined.
+@Q 26 | Digital Circuits | Combinational Circuits | Easy | 9
+Consider the circuit shown in the figure.
+
+The Boolean expression F implemented by the circuit is
+(A) $\overline X\,\overline Y\,\overline Z+XY+\overline YZ$
+(B) $\overline XY\overline Z+XZ+\overline YZ$
+(C) $\overline XY\overline Z+XY+\overline YZ$
+(D) $\overline X\,\overline Y\,\overline Z+XZ+\overline YZ$
+#FIG 9 0.35 0.160 0.80 0.385 | Two cascaded 2-to-1 multiplexers with an inverter, selects X and Z
+%C multiplexer logic :: A 2-to-1 multiplexer gives S'I0 + S I1.
+%U Write the output of each multiplexer in turn.
+%S The first multiplexer (select $X$, inputs $Y$ and 0) gives $M=\overline XY$. The second (select $Z$, inputs $M$ and $\overline M$) gives
+$$F=\overline ZM+Z\overline M=\overline XY\overline Z+Z(X+\overline Y)=\overline XY\overline Z+XZ+\overline YZ.$$
+%F **Option B.**
+%oA The first term needs $Y$ uncomplemented, and the second should involve Z.
+%oB It equals $\overline ZM+Z\overline M$ with $M=\overline XY$.
+%oC The term $XY$ is wrong: the complement of M contains $X$ combined with Z.
+%oD The first term has $\overline Y$, but M is high only when Y is 1.
+%T With inputs M and its complement, the second multiplexer is an XOR of M and Z.
+@Q 27 | Digital Circuits | Semiconductor Memories | Easy | 9
+In a DRAM,
+(A) periodic refreshing is not required
+(B) information is stored in a capacitor
+(C) information is stored in a latch
+(D) both read and write operations can be performed simultaneously
+%C DRAM cell :: A DRAM cell is one transistor and one capacitor.
+%U Identify the correct property of dynamic RAM.
+%S A DRAM bit is stored as charge on a small capacitor, accessed through a single transistor. The charge leaks away, so it must be refreshed periodically. Latches are used in SRAM, not DRAM, and a single-port cell cannot be read and written at the same time.
+%F **Option B.**
+%oA Leakage discharges the capacitor, so refreshing is essential.
+%oB The stored bit is the charge on the cell capacitor.
+%oC A latch-based cell is the structure of static RAM.
+%oD One port and one bit line allow only one operation at a time.
+%T DRAM: capacitor and refresh; SRAM: latch and no refresh.
+@Q 28 | Control Systems | Transfer Function, Block Diagram and Signal Flow Graph | Easy | 10
+For the system shown in the figure, $Y(s)/X(s)=$ _____.
+#FIG 10 0.19 0.196 0.94 0.408 | Block diagram with G = 2, negative feedback of Y and feedforward of X
+%C block diagram equations :: Write the output of each summing junction.
+%U Solve for Y in terms of X.
+
+The block diagram has one feedback path and one feedforward path.
+%S The first summer gives $E=X-Y$. The second gives $Y=G E+X=2(X-Y)+X=3X-2Y$. So $3Y=3X$ and $Y/X=1$.
+
+The fixed gain of 2 cancels out of the final ratio.
+%F **Answer: 1.**
+%T Name the summer outputs and solve algebraically.
+@Q 29 | Control Systems | State Variable Analysis | Easy | 10
+Consider the state space realization
+$$\begin{bmatrix}\dot x_1(t)\\\dot x_2(t)\end{bmatrix}=\begin{bmatrix}0&0\\0&-9\end{bmatrix}\begin{bmatrix}x_1(t)\\x_2(t)\end{bmatrix}+\begin{bmatrix}0\\45\end{bmatrix}u(t),$$
+with the initial condition $\begin{bmatrix}x_1(0)\\x_2(0)\end{bmatrix}=\begin{bmatrix}0\\0\end{bmatrix}$, where $u(t)$ denotes the unit step function. The value of $\lim\limits_{t\to\infty}\left|\sqrt{x_1^2(t)+x_2^2(t)}\right|$ is _____.
+%C decoupled state equations :: A diagonal system can be solved one state at a time.
+%U Find the steady value of each state.
+
+Note which state the input actually drives.
+%S $\dot x_1=0$ with $x_1(0)=0$ gives $x_1\equiv0$. $\dot x_2=-9x_2+45$ is stable with steady value $45/9=5$. So the limit is $\sqrt{0+25}=5$.
+%F **Answer: 5.**
+%T The pole at the origin is harmless here because the input does not excite it.
+@Q 30 | Control Systems | Compensators and PID Controllers | Easy | 11
+Which of the following statements is **incorrect**?
+(A) Lead compensator is used to reduce the settling time.
+(B) Lag compensator is used to reduce the steady state error.
+(C) Lead compensator may increase the order of a system.
+(D) Lag compensator always stabilizes an unstable system.
+%C lead and lag compensation :: Lead improves transient response; lag improves steady-state accuracy.
+%U Find the false statement about compensators.
+%S A lead compensator adds phase and bandwidth, reducing settling time. A lag compensator raises low-frequency gain and reduces steady-state error. A compensator adds a pole and a zero, so it can raise the system order. A lag compensator contributes phase **lag**, so it cannot be guaranteed to stabilise an unstable system.
+%F **Option D.**
+%oA This is correct, since the added phase lead speeds up the response.
+%oB This is correct, as the lag network boosts the low-frequency gain.
+%oC This is correct, because a new pole is introduced unless it cancels exactly.
+%oD The word "always" is false: the extra phase lag can even worsen stability.
+%T Statements with "always" deserve suspicion.
+@Q 31 | Communications | Information Theory | Easy | 11
+Which one of the following graphs shows the Shannon capacity (channel capacity) in bits of a memoryless binary symmetric channel with crossover probability p?
+(A) Graph (A)
+(B) Graph (B)
+(C) Graph (C)
+(D) Graph (D)
+#FIG 11 0.015 0.530 0.94 0.942 | Four candidate capacity versus crossover probability graphs
+%C capacity of the BSC :: C = 1 - H(p), where H is the binary entropy function.
+%U Identify the shape of one minus the binary entropy.
+%S $C(p)=1+p\log_2p+(1-p)\log_2(1-p)$. At $p=0$ and $p=1$ the channel is deterministic and $C=1$. At $p=0.5$ the output is independent of the input and $C=0$. Since $H(p)$ is a smooth concave curve, $1-H(p)$ is a smooth convex U-shaped curve, shown in graph (C).
+%F **Option C.**
+%oA It has the right end values but straight lines, whereas the entropy function is curved.
+%oB It is largest at p = 0.5, where the channel actually conveys nothing.
+%oC It is convex, equal to 1 at both ends and 0 at the middle, matching 1 - H(p).
+%oD This is the shape of the entropy H(p) itself, not of the capacity.
+%T A channel that always flips bits (p = 1) still has full capacity.
+@Q 32 | Communications | Random Processes | Easy | 12
+Consider the random process
+$$X(t)=U+Vt,$$
+where U is a zero-mean Gaussian random variable and V is a random variable uniformly distributed between 0 and 2. Assume that U and V are statistically independent. The mean value of the random process at $t=2$ is _____.
+%C mean of a random process :: Expectation is linear.
+%U Take the expected value at the given time.
+%S $E[X(2)]=E[U]+2E[V]$. $E[U]=0$ and the mean of a uniform variable on $(0,2)$ is 1. So $E[X(2)]=0+2\times1=2$.
+
+No correlation information enters this calculation.
+%F **Answer: 2.**
+%T Independence is not even needed for the mean.
+@Q 33 | Communications | Digital Communications | Easy | 12
+A sinusoidal message signal is converted to a PCM signal using a uniform quantizer. The required signal-to-quantization noise ratio (SQNR) at the output of the quantizer is 40 dB. The minimum number of bits per sample needed to achieve the desired SQNR is _____.
+%C SQNR of uniform quantization :: For a full-scale sinusoid SQNR = 6.02 n + 1.76 dB.
+%U Find the smallest integer number of bits that meets 40 dB.
+%S $$6.02n+1.76\ge40\Rightarrow n\ge\frac{38.24}{6.02}=6.35.$$
+The number of bits must be an integer, so $n=7$.
+
+Seven bits give about 43.9 dB, which satisfies the requirement.
+%F **Answer: 7.**
+%T Round up: 6 bits give only about 37.9 dB.
+@Q 34 | Electromagnetics | Maxwell's Equations | Medium | 12
+Two conducting spheres S1 and S2 of radii $a$ and $b$ $(b>a)$ respectively, are placed far apart and connected by a long, thin conducting wire, as shown in the figure.
+
+For some charge placed on this structure, the potential and surface electric field on S1 are $V_a$ and $E_a$, and that on S2 are $V_b$ and $E_b$, respectively. Then, which of the following is **CORRECT**?
+(A) $V_a=V_b$ and $E_a<E_b$
+(B) $V_a>V_b$ and $E_a>E_b$
+(C) $V_a=V_b$ and $E_a>E_b$
+(D) $V_a>V_b$ and $E_a=E_b$
+#FIG 12 0.30 0.615 0.69 0.748 | Large sphere S2 and small sphere S1 joined by a thin wire
+%C connected conductors :: Conductors joined by a wire share one potential; the surface field is V divided by the radius.
+%U Compare potentials and surface fields of two connected spheres.
+%S The wire makes both spheres one conductor, so $V_a=V_b=V$. For an isolated sphere $V=Q/(4\pi\varepsilon r)$ and $E=Q/(4\pi\varepsilon r^2)$, so $E=V/r$. Since $a<b$, $E_a=V/a>V/b=E_b$.
+%F **Option C.**
+%oA The potential is right but the field is larger on the smaller sphere, not the larger one.
+%oB A potential difference would drive current through the wire until it vanished.
+%oC Equal potentials and a field inversely proportional to radius give this result.
+%oD Equal fields would require equal radii once the potentials are the same.
+%T Charge concentrates on sharply curved surfaces.
+@Q 35 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 13
+A two-wire transmission line terminates in a television set. The VSWR measured on the line is 5.8. The percentage of power that is reflected from the television set is _____.
+%C VSWR and reflected power :: Reflected power fraction is the square of the reflection coefficient magnitude.
+%U Convert VSWR to reflection coefficient and square it.
+%S $$|\Gamma|=\frac{S-1}{S+1}=\frac{4.8}{6.8}=0.706.$$
+The reflected power fraction is $|\Gamma|^2=0.498$, that is about 49.8 percent.
+%F **Answer: 49.8%.**
+%T Power reflects as $|\Gamma|^2$, not $|\Gamma|$.

@@ -1,0 +1,420 @@
+@Q 36 | Engineering Mathematics | Differential Equations | Easy | 40
+Consider the differential equation $\dfrac{dx}{dt}=10-0.2x$ with initial condition $x(0)=1$. The response $x(t)$ for $t>0$ is
+(A) $2-e^{-0.2t}$
+(B) $2-e^{0.2t}$
+(C) $50-49e^{-0.2t}$
+(D) $50-49e^{0.2t}$
+%C first order linear ODE :: $x(t)=x_\infty+(x_0-x_\infty)e^{-t/\tau}$.
+%U Find the steady state value and the decay rate.
+%S The steady state is $x_\infty=10/0.2=50$ and the rate is $0.2$:
+$$x(t)=50+(1-50)e^{-0.2t}=50-49e^{-0.2t}.$$
+
+Setting $dx/dt=0$ gives this steady value directly.
+%F **Option C.**
+%oA Its final value is 2, but setting the derivative to zero gives 50.
+%oB It grows without bound, which the negative feedback term does not allow.
+%oC It starts at one and settles exponentially at fifty, as required.
+%oD A positive exponent would make the response diverge instead of settling.
+%T Check the initial and final values to select the answer quickly.
+@Q 37 | Networks, Signals and Systems | Continuous-time Signals | Medium | 40
+The value of the integral $\displaystyle\int_{-\infty}^{\infty}12\cos(2\pi t)\dfrac{\sin(4\pi t)}{4\pi t}\,dt$ is ____________.
+%C Fourier transform evaluation :: $\int g(t)\cos(2\pi f_0t)\,dt=G(f_0)$ for even $g$.
+%U Use the transform of the sinc function at 1 Hz.
+%S $\dfrac{\sin4\pi t}{4\pi t}$ has transform $\tfrac14$ for $|f|<2$. The integral with $\cos2\pi t$ is $G(1)=\tfrac14$:
+$$12\times\tfrac14=3.$$
+%F **3**
+%T A sinc transforms into a rectangle; read its height at the cosine frequency.
+@Q 38 | Engineering Mathematics | Complex Analysis | Medium | 40
+If $C$ denotes the counterclockwise unit circle, the value of the contour integral $\dfrac{1}{2\pi j}\displaystyle\oint_C\mathrm{Re}\{z\}\,dz$ is ________.
+%C direct parametrisation :: $\mathrm{Re}\,z$ is not analytic, so integrate along the path.
+%U Parametrise the circle and integrate directly.
+%S With $z=e^{j\theta}$ and $dz=je^{j\theta}d\theta$:
+$$\oint=j\int_0^{2\pi}\cos\theta(\cos\theta+j\sin\theta)\,d\theta=j\pi.$$
+Dividing by $2\pi j$ gives $0.5$.
+%F **0.5**
+%T Residue theorem cannot be applied to non-analytic integrands.
+@Q 39 | Engineering Mathematics | Probability and Statistics | Medium | 41
+Let the random variable $X$ represent the number of times a fair coin needs to be tossed till two consecutive heads appear for the first time. The expectation of $X$ is ________.
+%C expected waiting time for a pattern :: Condition on the outcomes of the first tosses.
+%U Find the mean number of tosses needed to see two heads in a row.
+%S Let $E$ be the expected number of tosses.
+- A first tail (probability ½) wastes 1 toss.
+- Head then tail (¼) wastes 2 tosses.
+- Head then head (¼) finishes in 2.
+
+$$E=\tfrac12(1+E)+\tfrac14(2+E)+\tfrac14(2)\Rightarrow E=6.$$
+The printed key value 1.5 is not possible, since at least 2 tosses are needed.
+%F **6** (the printed official key is 1.5).
+%V 6
+%R The printed key is 1.5, but X is at least 2 and its expectation is 6 by first-step analysis. Official key kept in the data.
+%T For pattern HH with a fair coin the expected waiting time is 6 tosses.
+@Q 40 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 41
+An $LC$ tank circuit consists of an ideal capacitor $C$ connected in parallel with a coil of inductance $L$ having an internal resistance $R$. The resonant frequency of the tank circuit is
+(A) $\dfrac{1}{2\pi\sqrt{LC}}$
+(B) $\dfrac{1}{2\pi\sqrt{LC}}\sqrt{1-R^2\dfrac CL}$
+(C) $\dfrac{1}{2\pi\sqrt{LC}}\sqrt{1-\dfrac{L}{R^2C}}$
+(D) $\dfrac{1}{2\pi\sqrt{LC}}\left(1-R^2\dfrac CL\right)$
+%C practical parallel resonance :: Resonance occurs when the total susceptance is zero.
+%U Set the imaginary part of the tank admittance to zero.
+%S $$Y=j\omega C+\frac{R-j\omega L}{R^2+\omega^2L^2}.$$
+$\mathrm{Im}(Y)=0$ gives $\omega^2=\dfrac1{LC}-\dfrac{R^2}{L^2}$, so
+$$f_0=\frac{1}{2\pi\sqrt{LC}}\sqrt{1-\frac{R^2C}{L}}.$$
+%F **Option B.**
+%oA This is the ideal tank result, valid only if the coil resistance were zero.
+%oB It follows from zeroing the susceptance including the coil resistance.
+%oC The ratio is inverted, which makes the result imaginary for small resistance.
+%oD The correction factor must appear under a square root, not to the first power.
+%T Coil resistance lowers the resonant frequency of a parallel tank.
+@Q 41 | Networks, Signals and Systems | Circuit Analysis | Medium | 41
+In the circuit shown, the Norton equivalent resistance (in Ω) across terminals a-b is ________.
+#FIG 41 0.245 0.69 0.66 0.84 | Dependent voltage source 4I with 2 Ω series, 2 Ω shunt and 4 Ω shunt resistors.
+%C test source method :: With dependent sources, $R_N=V_{test}/I_{test}$.
+%U Apply a test voltage and compute the current drawn.
+%S With $V$ across a-b, $I=V/4$, so the dependent source is $4I=V$ and no current flows in the series 2 Ω.
+$$I_{test}=\frac V4+\frac V2=\frac{3V}{4}\Rightarrow R_N=1.33\ \Omega$$
+%F **1.33 Ω**
+%T Keep dependent sources active while finding the equivalent resistance.
+@Q 42 | Networks, Signals and Systems | Circuit Analysis | Medium | 42
+In the circuit shown, the initial voltages across the capacitors $C_1$ and $C_2$ are 1 V and 3 V, respectively. The switch is closed at time $t=0$. The total energy dissipated (in Joules) in the resistor $R$ until steady state is reached, is __________.
+#FIG 42 0.28 0.10 0.64 0.20 | Two capacitors of 3 F and 1 F connected through a switch and 10 Ω.
+%C charge redistribution loss :: $W=\dfrac12\dfrac{C_1C_2}{C_1+C_2}(V_1-V_2)^2$.
+%U Find the energy lost when the two capacitor voltages equalise.
+%S $$C_{eq}=\frac{3\times1}{4}=0.75\ \text F,\qquad W=\tfrac12\times0.75\times(3-1)^2=1.5\ \text J.$$
+
+The final common voltage is $1.5$ V by charge conservation.
+%F **1.5 J**
+%T The loss is independent of the resistance value.
+@Q 43 | Electronic Devices | Carrier Transport | Easy | 42
+A dc voltage of 10 V is applied across an n-type silicon bar having a rectangular cross-section and a length of 1 cm as shown in figure. The donor doping concentration $N_D$ and the mobility of electrons $\mu_n$ are $10^{16}$ cm$^{-3}$ and 1000 cm$^2$V$^{-1}$s$^{-1}$, respectively. The average time (in µs) taken by the electrons to move from one end of the bar to other end is ________.
+#FIG 42 0.23 0.45 0.61 0.578 | n-type silicon bar of length 1 cm across 10 V.
+%C drift velocity :: $v_d=\mu_nE$ and $t=L/v_d$.
+%U Find the drift velocity and then the transit time.
+%S $E=10$ V/cm, so $v_d=1000\times10=10^4$ cm/s.
+$$t=\frac{1}{10^4}=10^{-4}\ \text s=100\ \mu\text s$$
+
+The current in the bar is carried almost entirely by electrons.
+%F **100 µs**
+%T Transit time does not depend on doping when mobility is given.
+@Q 44 | Electronic Devices | MOS Capacitor and MOSFET | Medium | 42
+In a MOS capacitor with an oxide layer thickness of 10 nm, the maximum depletion layer thickness is 100 nm. The permittivities of the semiconductor and the oxide layer are $\varepsilon_s$ and $\varepsilon_{ox}$ respectively. Assuming $\varepsilon_s/\varepsilon_{ox}=3$, the ratio of the maximum capacitance to the minimum capacitance of this MOS capacitor is ________.
+%C MOS C-V limits :: $C_{max}=C_{ox}$ and $C_{min}$ is $C_{ox}$ in series with the depletion capacitance.
+%U Compare the oxide capacitance with the series combination.
+%S $$\frac{C_{max}}{C_{min}}=1+\frac{C_{ox}}{C_{dep}}=1+\frac{\varepsilon_{ox}W_{max}}{\varepsilon_st_{ox}}=1+\frac{100}{3\times10}=4.33$$
+%F **4.33**
+%T Minimum capacitance occurs at maximum depletion width.
+@Q 45 | Electronic Devices | Carrier Transport | Medium | 43
+The energy band diagram and the electron density profile $n(x)$ in a semiconductor are shown in the figures. Assume that $n(x)=10^{15}e^{\left(\frac{q\alpha x}{kT}\right)}$ cm$^{-3}$, with $\alpha=0.1$ V/cm and $x$ expressed in cm. Given $\dfrac{kT}{q}=0.026$ V, $D_n=36$ cm$^2$s$^{-1}$, and $\dfrac D\mu=\dfrac{kT}{q}$. The electron current density (in A/cm$^2$) at $x=0$ is
+(A) $-4.4\times10^{-2}$
+(B) $-2.2\times10^{-2}$
+(C) 0
+(D) $2.2\times10^{-2}$
+#FIG 43 0.13 0.122 0.78 0.33 | Energy band diagram with slope -0.1 eV/cm and logarithmic electron density profile.
+%C drift-diffusion balance :: In equilibrium the drift and diffusion currents cancel.
+%U Add the drift and diffusion components of the electron current.
+%S The field is $E=\dfrac1q\dfrac{dE_c}{dx}=-\alpha$.
+$$J_n=q\mu_nnE+qD_n\frac{dn}{dx}=q\mu_nn(-\alpha)+qD_nn\frac{q\alpha}{kT}=0$$
+since $D_n=\mu_nkT/q$.
+%F **Option C - 0.**
+%oA This adds the two equal components with the same negative sign.
+%oB This is only the drift component and ignores the diffusion current.
+%oC Drift and diffusion are equal and opposite, so the net current is zero.
+%oD This is only the diffusion component and ignores the drift current.
+%T A doping gradient in equilibrium creates a field that stops any net current.
+@Q 46 | Digital Circuits | Combinational Circuits | Easy | 43
+A function of Boolean variables $X$, $Y$ and $Z$ is expressed in terms of the min-terms as
+$$F(X,Y,Z)=\Sigma(1,2,5,6,7)$$
+Which one of the product of sums given below is equal to the function $F(X,Y,Z)$?
+(A) $(\bar X+\bar Y+\bar Z)\cdot(\bar X+Y+Z)\cdot(X+\bar Y+\bar Z)$
+(B) $(X+Y+Z)\cdot(X+\bar Y+\bar Z)\cdot(\bar X+Y+Z)$
+(C) $(\bar X+\bar Y+Z)\cdot(\bar X+Y+\bar Z)\cdot(X+\bar Y+Z)\cdot(X+Y+\bar Z)\cdot(X+Y+Z)$
+(D) $(X+Y+\bar Z)\cdot(\bar X+Y+Z)\cdot(\bar X+Y+\bar Z)\cdot(\bar X+\bar Y+Z)\cdot(\bar X+\bar Y+\bar Z)$
+%C maxterm form :: The maxterms are the indices not listed as minterms.
+%U Write the product of maxterms for the missing indices.
+%S The missing indices are $0,3,4$:
+$$F=(X+Y+Z)(X+\bar Y+\bar Z)(\bar X+Y+Z).$$
+
+Expanding this product gives ones exactly at indices 1, 2, 5, 6 and 7.
+%F **Option B.**
+%oA These sum terms correspond to indices 7, 4 and 3, which includes minterm 7.
+%oB The three factors are the maxterms for the missing indices 0, 3 and 4.
+%oC It has five factors, built from indices that are partly minterms.
+%oD It uses the minterm indices as maxterms, which gives the complement.
+%T Number of maxterms plus number of minterms equals 2 to the power n.
+@Q 47 | Digital Circuits | Sequential Circuits | Medium | 44
+The figure shows a binary counter with synchronous clear input. With the decoding logic shown, the counter works as a
+(A) mod-2 counter
+(B) mod-4 counter
+(C) mod-5 counter
+(D) mod-6 counter
+#FIG 44 0.355 0.06 0.57 0.222 | Binary counter whose active-low clear is driven by an XNOR of Q3 and Q2.
+%C decoding logic with synchronous clear :: The state that asserts clear is included in the count.
+%U Find the first state for which the clear line goes low.
+%S The clear is $\overline{CLR}=Q_3\odot Q_2$, low when $Q_3\ne Q_2$. This first happens at $0100$ (4). The next clock clears the counter, so the states are $0$ to $4$: **mod 5**.
+%F **Option C - mod-5.**
+%oA Two states would need the clear to be asserted at count one, which it is not.
+%oB Four states would follow if the clear acted asynchronously at count four.
+%oC Count four asserts clear and the next clock returns to zero, giving five states.
+%oD Six states would need the first assertion at count five, but it occurs at four.
+%T Synchronous clear keeps the decoded state for one full clock period.
+@Q 48 | Digital Circuits | Combinational Circuits | Medium | 44
+A 1-to-8 demultiplexer with data input $D_{in}$, address inputs $S_0$, $S_1$, $S_2$ (with $S_0$ as the LSB) and $\bar Y_0$ to $\bar Y_7$ as the eight demultiplexed outputs, is to be designed using two 2-to-4 decoders (with enable input $\bar E$ and address inputs $A_0$ and $A_1$) as shown in the figure. $D_{in}$, $S_0$, $S_1$ and $S_2$ are to be connected to P, Q, R and S, but not necessarily in this order. The respective input connections to P, Q, R, and S terminals should be
+(A) $S_2$, $D_{in}$, $S_0$, $S_1$
+(B) $S_1$, $D_{in}$, $S_0$, $S_2$
+(C) $D_{in}$, $S_0$, $S_1$, $S_2$
+(D) $D_{in}$, $S_2$, $S_0$, $S_1$
+#FIG 44 0.18 0.54 0.63 0.715 | Two 2-to-4 decoders with enable logic driven by P and Q.
+%C demultiplexer from decoders :: The data goes to both enables and the MSB selects one decoder.
+%U Assign the four signals to the decoder enable and address pins.
+%S - $1\bar E=P+Q$ and $2\bar E=P+\bar Q$. So P appears in both enables: **P = D_in**.
+- Q selects the decoder: **Q = S2**.
+- R drives $A_0$: **R = S0**. S drives $A_1$: **S = S1**.
+%F **Option D.**
+%oA The data input must enter both enable gates, which only P does.
+%oB S1 cannot be at P because P is the data line common to both decoders.
+%oC The decoder select Q must be the most significant address bit S2.
+%oD Data at P, S2 choosing the decoder and S0, S1 on the addresses is correct.
+%T The signal common to both enables is the data input.
+@Q 49 | Analog Circuits | Diode Circuits | Medium | 45
+The diode in the circuit given below has $V_{ON}=0.7$ V but is ideal otherwise. The current (in mA) in the 4 kΩ resistor is ________.
+#FIG 45 0.27 0.085 0.645 0.253 | Resistor bridge of 2, 3, 4 and 6 kΩ fed by 1 mA with a diode and 1 kΩ across the middle.
+%C balanced bridge :: If the arm ratios are equal, the middle branch carries no current.
+%U Check the bridge balance before analysing the diode.
+%S $2/4=3/6$, so the bridge is balanced and the diode branch carries no current. The arms are $6$ kΩ and $9$ kΩ in parallel:
+$$I_{4k}=1\times\frac{9}{6+9}=0.6\ \text{mA}.$$
+%F **0.6 mA**
+%T Test for balance first; the diode then does not matter.
+@Q 50 | Analog Circuits | Op-amp Circuits | Easy | 45
+Assuming that the opamp in the circuit shown below is ideal, the output voltage $V_o$ (in volts) is ________.
+#FIG 45 0.245 0.47 0.68 0.655 | Op-amp with inverting input grounded, 1 V at the non-inverting input and ±12 V supplies.
+%C op-amp saturation :: If feedback cannot make the inputs equal, the output saturates.
+%U Check whether negative feedback can act on the inverting input.
+%S The inverting node is **grounded directly**, so feedback cannot change $V_-=0$. With $V_+=1$ V the differential input stays positive and the output saturates at $+12$ V.
+%F **12 V**
+%T Virtual short applies only when feedback can actually control the input node.
+@Q 51 | Analog Circuits | Op-amp Circuits | Medium | 46
+For the voltage regulator circuit shown, the input voltage $(V_{in})$ is 20 V ± 20% and the regulated output voltage $(V_{out})$ is 10 V. Assume the opamp to be ideal. For a load $R_L$ drawing 200 mA, the maximum power dissipation in $Q_1$ (in Watts) is ________.
+#FIG 46 0.155 0.088 0.73 0.275 | Series pass regulator with a 4 V reference and feedback divider.
+%C series pass transistor dissipation :: $P=V_{CE}I_C$, maximum at the highest input voltage.
+%U Find the worst case collector-emitter voltage and current.
+%S $V_{in,max}=24$ V, so $V_{CE}=14$ V. The divider draws $4/10\,\text k=0.4$ mA, so $I_E=200.4$ mA.
+$$P=14\times0.2004=2.8\ \text W$$
+%F **2.8 W**
+%T Worst case dissipation is at maximum input voltage.
+@Q 52 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 46
+In the ac equivalent circuit shown, the two BJTs are biased in active region and have identical parameters with $\beta\gg1$. The open circuit small signal voltage gain is approximately ________.
+#FIG 46 0.34 0.495 0.575 0.705 | npn amplifier with a diode-connected pnp load.
+%C diode connected load :: A diode-connected BJT presents a resistance of about $1/g_m$.
+%U Find the load resistance and multiply by the transconductance.
+%S Both transistors carry the same bias current, so they have equal $g_m$. The load is $1/g_{m2}$:
+$$A_v=-g_{m1}\cdot\frac{1}{g_{m2}}=-1.$$
+%F **-1**
+%T Equal bias currents give equal transconductance.
+@Q 53 | Networks, Signals and Systems | LTI Systems | Medium | 47
+Input $x(t)$ and output $y(t)$ of an LTI system are related by the differential equation $y''(t)-y'(t)-6y(t)=x(t)$. If the system is neither causal nor stable, the impulse response $h(t)$ of the system is
+(A) $\dfrac15e^{3t}u(-t)+\dfrac15e^{-2t}u(-t)$
+(B) $-\dfrac15e^{3t}u(-t)+\dfrac15e^{-2t}u(-t)$
+(C) $\dfrac15e^{3t}u(-t)-\dfrac15e^{-2t}u(t)$
+(D) $-\dfrac15e^{3t}u(-t)-\dfrac15e^{-2t}u(t)$
+%C region of convergence :: Causality and stability are fixed by the ROC.
+%U Find the ROC that gives a non-causal and unstable system.
+%S $$H(s)=\frac{1}{(s-3)(s+2)}=\frac15\left(\frac1{s-3}-\frac1{s+2}\right).$$
+Neither causal nor stable means ROC $\mathrm{Re}(s)<-2$, so both terms are left-sided:
+$$h(t)=-\tfrac15e^{3t}u(-t)+\tfrac15e^{-2t}u(-t).$$
+%F **Option B.**
+%oA The residue at s = 3 is positive, so its left-sided term must be negative.
+%oB Both terms are anticausal with the signs given by the partial fractions.
+%oC A right-sided term would belong to the stable ROC between the two poles.
+%oD This corresponds to the stable strip between the poles, which is excluded.
+%T A left-sided term takes the negative of its residue.
+@Q 54 | Networks, Signals and Systems | Discrete-time Signals | Medium | 47
+Consider two real sequences with time-origin marked by the bold value,
+$$x_1[n]=\{\mathbf1,2,3,0\},\quad x_2[n]=\{\mathbf1,3,2,1\}$$
+Let $X_1(k)$ and $X_2(k)$ be 4-point DFTs of $x_1[n]$ and $x_2[n]$, respectively. Another sequence $x_3[n]$ is derived by taking 4-point inverse DFT of $X_3(k)=X_1(k)X_2(k)$. The value of $x_3[2]$ is ______.
+%C circular convolution :: The product of DFTs corresponds to circular convolution.
+%U Compute one sample of the circular convolution.
+%S $$x_3[2]=\sum_{m=0}^3x_1[m]\,x_2[(2-m)\bmod4]$$
+$$=1(2)+2(3)+3(1)+0(1)=11$$
+
+The index of $x_2$ is taken modulo 4, so $x_2[-1]=x_2[3]=1$.
+%F **11**
+%T DFT multiplication gives circular, not linear, convolution.
+@Q 55 | Networks, Signals and Systems | Continuous-time Signals | Medium | 47
+Let $x(t)=\alpha s(t)+s(-t)$ with $s(t)=\beta e^{-4t}u(t)$, where $u(t)$ is unit step function. If the bilateral Laplace transform of $x(t)$ is
+$$X(s)=\frac{16}{s^2-16}\quad-4<\mathrm{Re}\{s\}<4;$$
+then the value of $\beta$ is ________.
+%C time reversal in Laplace domain :: $s(-t)\leftrightarrow S(-s)$.
+%U Transform both parts and compare coefficients.
+%S $$X(s)=\frac{\alpha\beta}{s+4}-\frac{\beta}{s-4}=\frac{\beta[(\alpha-1)s-4\alpha-4]}{s^2-16}.$$
+No $s$ term needs $\alpha=1$; then $-8\beta=16$, so $\beta=-2$.
+%F **-2**
+%T Match the powers of s in the numerator.
+@Q 56 | Control Systems | State Variable Analysis | Easy | 48
+The state variable representation of a system is given as
+$$\dot x=\begin{bmatrix}0&1\\0&-1\end{bmatrix}x;\quad x(0)=\begin{bmatrix}1\\0\end{bmatrix};\quad y=[0\ \ 1]x$$
+The response $y(t)$ is
+(A) $\sin(t)$
+(B) $1-e^t$
+(C) $1-\cos(t)$
+(D) 0
+%C zero input response :: $\dot x_2=-x_2$ evolves independently of $x_1$.
+%U Solve for the state that appears in the output.
+%S The second state obeys $\dot x_2=-x_2$ with $x_2(0)=0$, so $x_2(t)=0$. Since $y=x_2$, the output is identically zero.
+
+The first state $x_1$ stays at 1 but is not connected to the output.
+%F **Option D - 0.**
+%oA A sinusoid needs imaginary eigenvalues, but they here are 0 and minus one.
+%oB A growing exponential cannot arise because no eigenvalue is positive.
+%oC This would need oscillatory modes, which this system does not possess.
+%oD The output state starts at zero and has no input, so it stays zero.
+%T Look for decoupled states before computing the transition matrix.
+@Q 57 | Control Systems | Transient and Steady-state Analysis | Medium | 48
+The output of a standard second-order system for a unit step input is given as $y(t)=1-\dfrac{2}{\sqrt3}e^{-t}\cos\left(\sqrt3t-\dfrac\pi6\right)$. The transfer function of the system is
+(A) $\dfrac{2}{(s+2)(s+\sqrt3)}$
+(B) $\dfrac{1}{s^2+2s+1}$
+(C) $\dfrac{3}{s^2+2s+3}$
+(D) $\dfrac{4}{s^2+2s+4}$
+%C underdamped step response :: The exponent is $\zeta\omega_n$ and the frequency is $\omega_d$.
+%U Read the damping and frequency from the response.
+%S $\zeta\omega_n=1$ and $\omega_d=\sqrt3$, so $\omega_n^2=1+3=4$:
+$$T(s)=\frac{4}{s^2+2s+4}.$$
+
+The form $\omega_n^2/(s^2+2\zeta\omega_ns+\omega_n^2)$ applies.
+%F **Option D.**
+%oA Two real poles give a non-oscillatory response, unlike the one given.
+%oB A repeated real pole is critically damped and has no cosine term.
+%oC This has damped frequency of root two, not the root three shown.
+%oD Its poles are -1 plus or minus j root 3, matching the given response.
+%T Poles are at -zeta wn plus or minus j wd.
+@Q 58 | Control Systems | Frequency Response, Bode and Nyquist Plots | Easy | 48
+The transfer function of a mass-spring-damper system is given by
+$$G(s)=\frac{1}{Ms^2+Bs+K}$$
+The frequency response data for the system are given in the following table.
+
+| ω in rad/s | \|G(jω)\| in dB | arg G(jω) in deg |
+|---|---|---|
+| 0.01 | −18.5 | −0.2 |
+| 0.1 | −18.5 | −1.3 |
+| 0.2 | −18.4 | −2.6 |
+| 1 | −16 | −16.9 |
+| 2 | −11.4 | −89.4 |
+| 3 | −21.5 | −151 |
+| 5 | −32.8 | −167 |
+| 10 | −45.3 | −174.5 |
+
+The unit step response of the system approaches a steady state value of ________.
+%C final value theorem :: The step response settles at $G(0)$.
+%U Read the low frequency gain from the table and convert it.
+%S The low frequency magnitude is $-18.5$ dB, so
+$$G(0)=10^{-18.5/20}=0.119.$$
+
+Here $G(0)=1/K$, so the spring constant is about 8.4.
+%F **0.12**
+%T The dc gain is the magnitude at very low frequency.
+@Q 59 | Communications | Random Processes | Medium | 49
+A zero mean white Gaussian noise having power spectral density $\dfrac{N_0}{2}$ is passed through an LTI filter whose impulse response $h(t)$ is shown in the figure. The variance of the filtered noise at $t=4$ is
+(A) $\dfrac32A^2N_0$
+(B) $\dfrac34A^2N_0$
+(C) $A^2N_0$
+(D) $\dfrac12A^2N_0$
+#FIG 49 0.24 0.238 0.55 0.392 | Impulse response alternating between A and -A over three unit intervals.
+%C output noise power :: $\sigma^2=\dfrac{N_0}{2}\int h^2(t)\,dt$.
+%U Compute the energy of the impulse response.
+%S $$\int h^2dt=3A^2,\qquad\sigma^2=\frac{N_0}{2}\times3A^2=\frac32A^2N_0.$$
+The noise is stationary, so the instant $t=4$ does not matter.
+%F **Option A.**
+%oA The energy 3A squared times N0 by 2 gives exactly this output variance.
+%oB This halves the answer, as if the noise density were N0 by 4 instead.
+%oC This would correspond to an impulse response lasting only two units.
+%oD This would correspond to an impulse response lasting only one unit.
+%T The sign of h does not matter for noise power.
+@Q 60 | Communications | Random Processes | Easy | 49
+$\{X_n\}_{n=-\infty}^{\infty}$ is an independent and identically distributed (i.i.d.) random process with $X_n$ equally likely to be $+1$ or $-1$. $\{Y_n\}_{n=-\infty}^{\infty}$ is another random process obtained as $Y_n=X_n+0.5X_{n-1}$. The autocorrelation function of $\{Y_n\}$, denoted by $R_Y[k]$, is
+(A) Plot A: a single value 1 at k = 0
+(B) Plot B: 1.25 at k = 0 and 0.5 at k = ±1
+(C) Plot C: values continuing for all k
+(D) Plot D: 1.25 at k = 0 and 0.25 at k = ±1
+#FIG 50 0.02 0.128 0.85 0.452 | Four candidate autocorrelation sequences.
+%C autocorrelation of a moving average :: $R_Y[k]=E[Y_nY_{n+k}]$.
+%U Expand the product using the independence of the samples.
+%S - $R_Y[0]=1+0.25=1.25$
+- $R_Y[\pm1]=0.5\,E[X_n^2]=0.5$
+- $R_Y[k]=0$ for $|k|\ge2$
+
+Independent zero mean samples have no cross correlation.
+%F **Option B.**
+%oA This is the autocorrelation of X itself and ignores the filtering.
+%oB The three non-zero values match the computed autocorrelation exactly.
+%oC A two-tap filter cannot produce correlation beyond a lag of one.
+%oD The lag one value is 0.5, not the square of the tap weight.
+%T A length-L moving average is uncorrelated beyond lag L - 1.
+@Q 61 | Communications | Digital Communications | Easy | 50
+Consider a binary, digital communication system which uses pulses $g(t)$ and $-g(t)$ for transmitting bits over an AWGN channel. If the receiver uses a matched filter, which one of the following pulses will give the minimum probability of bit error?
+(A) Pulse A: rectangle of height 1 over (0,1)
+(B) Pulse B: triangle peaking at 1
+(C) Pulse C: falling ramp from 1
+(D) Pulse D: rising ramp to 1
+#FIG 51 0.02 0.098 0.745 0.435 | Four candidate pulses of unit duration and height.
+%C matched filter error probability :: $P_e=Q\left(\sqrt{2E_g/N_0}\right)$.
+%U Find which pulse has the largest energy.
+%S The error falls as the energy rises. The energies are: rectangle $1$; triangle $\tfrac13$; ramps $\tfrac13$. The **rectangle** is best.
+%F **Option A.**
+%oA The rectangular pulse has unit energy, the largest among the four.
+%oB The triangular pulse has energy of only one third, so errors are more likely.
+%oC The falling ramp has energy one third and performs worse than the rectangle.
+%oD The rising ramp also has energy one third, lower than the rectangle.
+%T With a matched filter only the pulse energy matters, not its shape.
+@Q 62 | Engineering Mathematics | Probability and Statistics | Easy | 50
+Let $X\in\{0,1\}$ and $Y\in\{0,1\}$ be two independent binary random variables. If $P(X=0)=p$ and $P(Y=0)=q$, then $P(X+Y\ge1)$ is equal to
+(A) $pq+(1-p)(1-q)$
+(B) $pq$
+(C) $p(1-q)$
+(D) $1-pq$
+%C complement rule :: $P(X+Y\ge1)=1-P(X=0,Y=0)$.
+%U Use the complement of the event that both variables are zero.
+%S $X+Y\ge1$ fails only when both are zero. By independence that has probability $pq$, so the answer is $1-pq$.
+
+Since $P(X=0,Y=0)=P(X=0)\,P(Y=0)$.
+%F **Option D.**
+%oA This is the probability that the two variables take the same value.
+%oB This is the probability that both are zero, the complement of the event.
+%oC This is only the probability of X equal to 0 with Y equal to 1.
+%oD One minus the probability of both being zero gives the required value.
+%T "At least one" is easiest through the complement.
+@Q 63 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 50
+An air-filled rectangular waveguide of internal dimensions $a$ cm $\times$ $b$ cm $(a>b)$ has a cutoff frequency of 6 GHz for the dominant $TE_{10}$ mode. For the same waveguide, if the cutoff frequency of the $TM_{11}$ mode is 15 GHz, the cutoff frequency of the $TE_{01}$ mode in GHz is __________.
+%C waveguide cut-off relation :: $f_{11}^2=f_{10}^2+f_{01}^2$.
+%U Relate the three cut-off frequencies.
+
+Find $f_c$ of TE01.
+%S $$f_{01}=\sqrt{15^2-6^2}=\sqrt{189}=13.75\ \text{GHz}.$$
+This follows from $f_{mn}=\dfrac c2\sqrt{(m/a)^2+(n/b)^2}$.
+
+Note that $a>b$ makes $f_{01}>f_{10}$.
+%F **13.75 GHz**
+%T Cut-off frequencies add in quadrature.
+@Q 64 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 52
+Two half-wave dipole antennas placed as shown in the figure are excited with sinusoidally varying currents of frequency 3 MHz and phase shift of $\pi/2$ between them (the element at the origin leads in phase). If the maximum radiated E-field at the point P in the x-y plane occurs at an azimuthal angle of $60^\circ$, the distance $d$ (in meters) between the antennas is __________.
+#FIG 52 0.20 0.232 0.73 0.438 | Two z-directed dipoles spaced d along the x axis with observation point P.
+%C array factor :: The maximum occurs when the total phase difference is zero.
+%U Set the space phase plus excitation phase to zero at 60 degrees.
+%S $$kd\cos\phi-\frac\pi2=0\ \text{at }\phi=60^\circ\Rightarrow kd=\pi\Rightarrow d=\frac\lambda2.$$
+$\lambda=100$ m, so $d=50$ m.
+%F **50 m**
+%T The path difference must cancel the excitation phase difference.
+@Q 65 | Electromagnetics | Plane Waves and Properties | Medium | 52
+The electric field of a plane wave propagating in a lossless non-magnetic medium is given by the following expression
+$$E(z,t)=\mathbf a_x\,5\cos(2\pi\times10^9t+\beta z)+\mathbf a_y\,3\cos\left(2\pi\times10^9t+\beta z-\frac\pi2\right)$$
+The type of the polarization is
+(A) Right Hand Circular.
+(B) Left Hand Elliptical.
+(C) Right Hand Elliptical.
+(D) Linear.
+%C polarization handedness :: Note that the wave travels along $-z$.
+%U Find the shape and sense of rotation of the field vector.
+%S At $z=0$: $E_x=5\cos\omega t$, $E_y=3\sin\omega t$, an ellipse turning from $x$ to $y$. The wave travels along $-z$, so about the propagation direction this rotation is **left handed**.
+%F **Option B.**
+%oA The amplitudes 5 and 3 differ, so the polarization cannot be circular.
+%oB It is an ellipse rotating in the left handed sense about minus z.
+%oC This would be right only if the wave travelled along the plus z direction.
+%oD A quarter period phase difference cannot produce linear polarization.
+%T Always check the direction of propagation before naming the handedness.

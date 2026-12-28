@@ -1,0 +1,835 @@
+# GATE 2017 EC-1 - b01
+
+=== 2017 | EC-1 | 1 | GA | 1
+status: review
+derived: A
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: meaning of "sharp tongue"
+A "sharp tongue" is an idiom for a habit of speaking harshly or critically.
+@@ understanding | Understanding the question
+Choose the word that completes what a sharp tongue can sometimes become.
+@@ solution | Step-by-step solution
+"To have a sharp tongue" means to speak in a cutting, critical way. Such speech can cause emotional pain, so the natural completion is that it can occasionally turn **hurtful**.
+@@ final | Final answer
+**Option A - hurtful.**
+@@ option A | correct
+It matches the idiom: harsh, cutting speech can easily cause pain to the listener.
+@@ option B | incorrect
+"Turn left" is a direction and has no connection with a person's way of speaking.
+@@ option C | incorrect
+"Methodical" means orderly and systematic, which does not follow from being sharp-tongued.
+@@ option D | incorrect
+"Vital" means essential to life or very important, which does not fit the meaning here.
+@@ takeaways | GATE takeaway
+Read an idiom as a whole and pick the word that agrees with its figurative meaning.
+
+=== 2017 | EC-1 | 1 | GA | 2
+status: review
+derived: A
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: third conditional
+An unreal past condition uses "had + past participle" in the if-clause and "would/could have + past participle" in the result clause.
+@@ understanding | Understanding the question
+Complete an inverted conditional sentence about something that did not happen in the past.
+@@ solution | Step-by-step solution
+"Had I ____ informed earlier" is the inverted form of "if I had ____ informed earlier". The passive past perfect needs **been**: "had I been informed". The result clause needs a modal perfect: "I **could have** made arrangements".
+@@ final | Final answer
+**Option A - could have, been.**
+@@ option A | correct
+It gives a modal perfect in the result clause and the passive past perfect in the condition.
+@@ option B | incorrect
+"Had I being informed" is ungrammatical because "had" must be followed by a past participle.
+@@ option C | incorrect
+"I had made arrangements had I have informed" mixes tenses and breaks the conditional form.
+@@ option D | incorrect
+"I had been made arrangements" is a wrong passive, since the speaker is the one making them.
+@@ takeaways | GATE takeaway
+"Had I been X, I could have Y" is the inverted third conditional.
+
+=== 2017 | EC-1 | 1 | GA | 3
+status: review
+derived: D
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: weighted average of percentage changes
+The overall percentage change is a weighted average of the changes of the parts, so it must lie between the smallest and largest of them.
+@@ understanding | Understanding the question
+Check whether the two part-wise changes can combine into an overall fall of 25%.
+@@ solution | Step-by-step solution
+Total consumption is household $H$ plus other $O$, with $H, O \ge 0$. The overall change is
+$$\frac{-20H + 70O}{H+O}\ \%.$$
+This is a weighted average of $-20\%$ and $+70\%$, so it must lie between those two values. The stated overall change of $-25\%$ is below $-20\%$. Solving $-20H+70O=-25(H+O)$ gives $95\,O=-5H$, which would need a negative consumption.
+@@ final | Final answer
+**Option D - there are errors in the official's statement.**
+@@ option A | incorrect
+With 8/17 the overall change would be a positive value, not a fall of 25 percent.
+@@ option B | incorrect
+With 1/17 the other use dominates and total consumption would rise sharply in summer.
+@@ option C | incorrect
+With 17/8 the weighted average is still positive, so it cannot give a 25 percent fall.
+@@ option D | correct
+No non-negative split of consumption can give a fall bigger than the largest individual fall.
+@@ takeaways | GATE takeaway
+A weighted average can never fall outside the range of the values being averaged.
+
+=== 2017 | EC-1 | 1 | GA | 4
+status: review
+derived: B
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: pie chart angle
+A share of $p\%$ takes $p\%$ of $360^\circ$.
+@@ understanding | Understanding the question
+Convert a percentage share into the central angle of a pie slice.
+@@ solution | Step-by-step solution
+The full circle of $360^\circ$ stands for 100% of the deaths. A share of 40% therefore needs
+$$\frac{40}{100}\times 360^\circ = 144^\circ.$$
+@@ final | Final answer
+**Option B - 144 degrees.**
+@@ option A | incorrect
+An angle of 120 degrees is one third of the circle, about 33.3 percent rather than 40.
+@@ option B | correct
+It equals 0.4 times 360 degrees, exactly the slice required for a 40 percent share.
+@@ option C | incorrect
+An angle of 160 degrees corresponds to about 44.4 percent of the pie, which is too large.
+@@ option D | incorrect
+An angle of 212 degrees is about 58.9 percent, close to the remaining share instead.
+@@ takeaways | GATE takeaway
+One percent of a pie chart equals 3.6 degrees.
+
+=== 2017 | EC-1 | 1 | GA | 5
+status: review
+derived: B
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: syllogisms
+A conclusion is valid only if it holds in every diagram consistent with the premises.
+@@ understanding | Understanding the question
+Decide which statements must follow from the three premises.
+@@ solution | Step-by-step solution
+- **ii:** some shelves are chairs, and all chairs are benches. So those shelves are benches. It always holds.
+- **i** and **iii:** the tables that are shelves need not be the shelves that are chairs. We can draw a case with no table among the chairs or benches, so neither is forced.
+- **iv:** "all chairs are benches" does not imply its converse.
+@@ final | Final answer
+**Option B - only ii.**
+@@ option A | incorrect
+The tables and the benches can be completely separate while all premises remain true.
+@@ option B | correct
+Every shelf that is a chair is also a bench, so at least one shelf must be a bench.
+@@ option C | incorrect
+Statement iii is not forced, because the table-shelves may differ from the chair-shelves.
+@@ option D | incorrect
+"All chairs are benches" cannot be reversed to say that all benches are chairs.
+@@ takeaways | GATE takeaway
+"Some A are B" and "some B are C" give no link between A and C.
+
+=== 2017 | EC-1 | 1 | GA | 6
+status: review
+derived: D
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: contextual synonym
+"Antagonistic" describes active opposition or enmity between parties.
+@@ understanding | Understanding the question
+Find the word closest to "antagonistic" as used about the two parts of the subcontinent.
+@@ solution | Step-by-step solution
+The passage speaks of the subcontinent being cleft into two "mutually antagonistic parts". The separation is already conveyed by "cleaving"; "antagonistic" adds that the two parts are opposed to each other as enemies, that is, **hostile**.
+@@ final | Final answer
+**Option D - hostile.**
+@@ option A | incorrect
+"Impartial" means unbiased and neutral, which is nearly the opposite of being antagonistic.
+@@ option B | incorrect
+"Argumentative" describes a person fond of arguing and is too mild for two opposed nations.
+@@ option C | incorrect
+"Separated" only repeats the idea of cleaving and does not express enmity between the parts.
+@@ option D | correct
+It conveys opposition and enmity, which is exactly what "mutually antagonistic" means.
+@@ takeaways | GATE takeaway
+Choose the synonym that keeps the meaning of the sentence, not one that repeats a nearby idea.
+
+=== 2017 | EC-1 | 1 | GA | 7
+status: review
+derived: A
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: circular arrangement
+Fix one person, then place the others using relative offsets.
+@@ understanding | Understanding the question
+Arrange eight people around a table and find the person three places to the left of V.
+@@ solution | Step-by-step solution
+Number the seats 0 to 7, with "left" meaning $+1$, and put T at seat 0.
+- Z is third to the left of T, so Z is at seat 3.
+- Z is second to the right of S, so S is at seat 5.
+- U sits between S and Y, and Y is next to T. So U is at seat 6 and Y at seat 7.
+- T's other neighbour V is at seat 1.
+
+Seats 2 and 4 remain for W and X. Seat 4 is opposite T, so W cannot be there: W is at 2 and X at 4. Third to the left of V is seat $1+3=4$, which is **X**.
+@@ final | Final answer
+**Option A - X.**
+@@ option A | correct
+X occupies the seat opposite T, which is exactly three places to the left of V.
+@@ option B | incorrect
+W sits one place to the left of V, between V and Z, not three places away.
+@@ option C | incorrect
+U sits between S and Y on the other side of the table from that position.
+@@ option D | incorrect
+T is V's immediate neighbour, only one place to the right of V.
+@@ takeaways | GATE takeaway
+Use the "not opposite" clue last to decide between the two remaining seats.
+
+=== 2017 | EC-1 | 1 | GA | 8
+status: review
+derived: A
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: traffic flow
+Vehicles passing per unit time equals speed divided by the road length each vehicle occupies.
+@@ understanding | Understanding the question
+Find how much road a truck-car pair needs and how many pairs pass a point in one hour.
+@@ solution | Step-by-step solution
+A truck with its gap occupies $10+20=30$ m and a car with its gap $5+15=20$ m, so one pair occupies 50 m.
+
+The speed is $36$ km/h $=10$ m/s, so a pair passes every $5$ s. In one hour, $3600/5=720$ pairs pass, which is **1440 vehicles**.
+@@ final | Final answer
+**Option A - 1440.**
+@@ option A | correct
+It counts 720 truck-car pairs per hour, and each pair contains two vehicles.
+@@ option B | incorrect
+This would need an average of 30 m per vehicle, but the average here is only 25 m.
+@@ option C | incorrect
+This is the number of truck-car pairs, not the number of individual vehicles.
+@@ option D | incorrect
+This would need 60 m of road for every vehicle, far more than the rules demand.
+@@ takeaways | GATE takeaway
+Convert km/h to m/s by multiplying by 5/18, and remember to count both vehicles in a pair.
+
+=== 2017 | EC-1 | 1 | GA | 9
+status: review
+derived: A
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: complement counting
+Count all subsets and remove those that break the condition.
+@@ understanding | Understanding the question
+Count the subsets of six people that include at least one Indian.
+@@ solution | Step-by-step solution
+A set of 6 people has $2^6=64$ subsets. Subsets containing **no** Indian are chosen only from the 3 Chinese: $2^3=8$, including the empty set. So the number with at least one Indian is
+$$64-8=56.$$
+Direct check: $(2^3-1)\times 2^3 = 7\times 8 = 56$.
+@@ final | Final answer
+**Option A - 56.**
+@@ option A | correct
+It equals all 64 subsets minus the 8 subsets made only of Chinese members.
+@@ option B | incorrect
+It removes 12 subsets, but only 8 subsets have no Indian member at all.
+@@ option C | incorrect
+It removes 16 subsets, which double counts the groups that lack an Indian.
+@@ option D | incorrect
+It removes 20 subsets, far more than the number without any Indian.
+@@ takeaways | GATE takeaway
+"At least one" problems are fastest with total minus none.
+
+=== 2017 | EC-1 | 1 | GA | 10
+status: review
+derived: C
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: reading contour maps
+Moving towards the centre of nested contours goes uphill; moving away from it goes downhill.
+@@ understanding | Understanding the question
+Follow the dashed path and note how the contour heights change along it.
+@@ solution | Step-by-step solution
+1. P lies inside the innermost contour of the left hill, a peak. Leaving P, the path crosses contours of decreasing height, so it goes **down**.
+2. It then crosses the low ground between the two hills and moves into the nested contours of the right hill, crossing lines of increasing height up to the 575 m contour, so it goes **up**.
+3. Q lies outside the inner contours of the right hill, so after the summit region the path goes **down** again.
+@@ final | Final answer
+**Option C - Down-Up-Down.**
+@@ option A | incorrect
+The path cannot start going up, because P is already at the top of the left hill.
+@@ option B | incorrect
+It ends with a fourth climb, but the last stretch towards Q loses height.
+@@ option C | correct
+Descent from the left peak, climb on the right hill and a final descent match the plot.
+@@ option D | incorrect
+The path starts from a summit, so its first movement has to be downhill.
+@@ takeaways | GATE takeaway
+Read the trend of contour values, not the shape of the path on the page.
+
+=== 2017 | EC-1 | 1 | EC | 11
+status: review
+derived: C
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: eigenvalue of a constant row-sum matrix
+If every row of a matrix sums to $s$, then $s$ is an eigenvalue with eigenvector $[1,1,\dots,1]^T$.
+@@ understanding | Understanding the question
+Find the single real eigenvalue of this circulant matrix.
+@@ solution | Step-by-step solution
+Every row contains the numbers 1 to 5 once, so each row sums to $15$. Hence
+$$A\begin{bmatrix}1\\1\\1\\1\\1\end{bmatrix}=15\begin{bmatrix}1\\1\\1\\1\\1\end{bmatrix},$$
+so $\lambda=15$ is a real eigenvalue. Since there is only one real eigenvalue, it must be 15. (The other four are complex conjugate pairs.)
+@@ final | Final answer
+**Option C - 15.**
+@@ option A | incorrect
+The value -2.5 is the real part of complex eigenvalue pairs' average, not a real eigenvalue.
+@@ option B | incorrect
+Zero would make the matrix singular, but this circulant has no zero eigenvalue.
+@@ option C | correct
+It is the common row sum, with the all-ones vector as its eigenvector.
+@@ option D | incorrect
+The value 25 does not equal the row sum, so the all-ones vector cannot produce it.
+@@ takeaways | GATE takeaway
+Check the row sums first whenever a matrix has an obvious repeating pattern.
+
+=== 2017 | EC-1 | 1 | EC | 12
+status: review
+derived: C
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: rank
+Rank is the number of linearly independent rows.
+@@ understanding | Understanding the question
+Count how many rows of the matrix are independent.
+@@ solution | Step-by-step solution
+Row 3 is $\tfrac35$ times row 1, since $\tfrac35(5,10,10)=(3,6,6)$. So the rank is at most 2.
+
+Rows 1 and 2 are not multiples of each other, because row 2 has a zero in the second position while row 1 does not. So they are independent and the rank is exactly 2.
+@@ final | Final answer
+**Option C - rank 2.**
+@@ option A | incorrect
+Only the zero matrix has rank zero, and this matrix has many non-zero entries.
+@@ option B | incorrect
+Rank 1 needs every row to be a multiple of one row, but row 2 is not a multiple of row 1.
+@@ option C | correct
+Two rows are independent and the third is a multiple of the first, giving rank two.
+@@ option D | incorrect
+Rank 3 needs a non-zero determinant, but proportional rows make the determinant zero.
+@@ takeaways | GATE takeaway
+Look for proportional rows before expanding a determinant.
+
+=== 2017 | EC-1 | 1 | EC | 13
+status: review
+derived: B
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: linear independence of functions
+Functions are independent on an interval if $c_1y_1+c_2y_2+c_3y_3=0$ for all $x$ there forces all $c_i=0$.
+@@ understanding | Understanding the question
+Decide whether $1, x, x^2$ are independent on each of the two intervals.
+@@ solution | Step-by-step solution
+Suppose $c_1+c_2x+c_3x^2=0$ for every $x$ in an interval. A non-zero polynomial of degree at most 2 has at most two roots, but an interval has infinitely many points. So $c_1=c_2=c_3=0$.
+
+This holds on any interval, so the functions are independent on both $[-1,0]$ and $[0,1]$. The Wronskian equals $2\ne0$, which confirms it.
+@@ final | Final answer
+**Option B - both I and III are true.**
+@@ option A | incorrect
+Statement II is false, since no non-trivial combination vanishes on the whole of [0, 1].
+@@ option B | correct
+The functions are independent on both intervals, which is exactly what I and III say.
+@@ option C | incorrect
+Both II and IV claim dependence, but the Wronskian is 2 everywhere.
+@@ option D | incorrect
+Statement IV is false, since the functions are also independent on [-1, 0].
+@@ takeaways | GATE takeaway
+A non-zero Wronskian proves independence; powers of x are independent on every interval.
+
+=== 2017 | EC-1 | 1 | EC | 14
+status: review
+derived: 0.027
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: classical probability
+Probability is favourable outcomes divided by total equally likely outcomes.
+@@ understanding | Understanding the question
+Find the chance that three dice show identical faces.
+@@ solution | Step-by-step solution
+Total outcomes: $6^3=216$. Favourable outcomes are $(1,1,1),(2,2,2),\dots,(6,6,6)$, which is 6.
+$$P=\frac{6}{216}=\frac1{36}=0.02778\approx0.028$$
+@@ final | Final answer
+**0.028** (accept 0.027 to 0.028)
+@@ takeaways | GATE takeaway
+After the first die, each remaining die must match it: $(1/6)^2$.
+
+=== 2017 | EC-1 | 1 | EC | 15
+status: review
+derived: D
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: ROC, causality and stability
+An LTI system is stable if the ROC includes the $j\omega$ axis and causal if the ROC is to the right of the rightmost pole.
+@@ understanding | Understanding the question
+Check how a right half plane pole affects stability with and without causality.
+@@ solution | Step-by-step solution
+- A pole at $s=a>0$ does not by itself prevent stability. With the left-sided response $h(t)=-e^{at}u(-t)$, the ROC is $\mathrm{Re}(s)<a$, which includes the $j\omega$ axis. The system is stable but not causal. So **I is false**.
+- A causal system has its ROC to the right of all poles. With a pole in the RHP, that region cannot include the $j\omega$ axis, so it is unstable. So **II is true**.
+@@ final | Final answer
+**Option D - only II is true.**
+@@ option A | incorrect
+Statement I fails because an anticausal system can be stable with a right half plane pole.
+@@ option B | incorrect
+Statement II is true, so it is wrong to say that neither statement holds.
+@@ option C | incorrect
+This picks the false statement and rejects the true one, which is the reverse of the facts.
+@@ option D | correct
+Only the causal case forces instability when a pole lies in the right half plane.
+@@ takeaways | GATE takeaway
+Stability is decided by the ROC, not by pole positions alone.
+
+=== 2017 | EC-1 | 1 | EC | 16
+status: review
+derived: A
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: causality and BIBO stability
+Causal means the output uses no future input; stable means every bounded input gives a bounded output.
+@@ understanding | Understanding the question
+Test this piecewise system for causality and stability.
+@@ solution | Step-by-step solution
+**Causality:** $y[n]$ uses only $x[n]$ and $x[n-1]$, never a future sample. So it is causal.
+
+**Stability:** let $|x[n]|\le M$. For $0\le n\le10$, $|y[n]|\le 10M$. Elsewhere $|y[n]|\le 2M$. The factor $n$ does not grow without limit because it is used only up to 10. So the output is bounded and the system is stable.
+@@ final | Final answer
+**Option A - causal and stable.**
+@@ option A | correct
+No future samples are used and the output is bounded by ten times the input bound.
+@@ option B | incorrect
+The multiplier n is limited to at most 10, so the output cannot grow without bound.
+@@ option C | incorrect
+No term such as x[n+1] appears anywhere, so the system cannot be non-causal.
+@@ option D | incorrect
+Both properties hold, so denying causality and stability is wrong on each count.
+@@ takeaways | GATE takeaway
+A time-varying gain only breaks stability if it is unbounded.
+
+=== 2017 | EC-1 | 1 | EC | 17
+status: review
+derived: 1
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: phasor voltage division
+In a series circuit the current is common, so the phase difference of two voltages equals the difference of their impedance angles.
+@@ understanding | Understanding the question
+Find the frequency where the two voltages differ in phase by 45 degrees.
+@@ solution | Step-by-step solution
+The same current $I$ flows through all series elements.
+- $V_1 = I\times 1$, which is in phase with $I$.
+- $V_2 = I(1+j\omega)$, which leads $I$ by $\tan^{-1}\omega$.
+
+The phase difference is therefore $\tan^{-1}\omega$. Setting $\tan^{-1}\omega=\pi/4$ gives $\omega=1$ rad/s.
+@@ final | Final answer
+**1 rad/s**
+@@ takeaways | GATE takeaway
+Use the common series current as the phase reference.
+
+=== 2017 | EC-1 | 1 | EC | 18
+status: review
+derived: A
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: Fourier series symmetry
+Odd symmetry removes cosine terms; half-wave symmetry removes even harmonics.
+@@ understanding | Understanding the question
+Use the two symmetries of $x(t)$ to find which coefficients vanish.
+@@ solution | Step-by-step solution
+The period is $T=2\pi/\omega_0$, so $\pi/\omega_0=T/2$.
+- $x(t)=-x(-t)$ means $x$ is **odd**, so $a_0=0$ and $a_n=0$ for all $n$.
+- $x(t)=-x(t-T/2)$ is **half-wave symmetry**, so only odd harmonics exist. Hence $b_n=0$ for even $n$.
+@@ final | Final answer
+**Option A - all $a_n$ are zero and $b_n$ are zero for even $n$.**
+@@ option A | correct
+Odd symmetry removes every cosine and half-wave symmetry removes the even sines.
+@@ option B | incorrect
+Half-wave symmetry keeps the odd harmonics, so the odd sine terms must not vanish.
+@@ option C | incorrect
+An odd signal has no cosine terms at all, so odd cosines cannot survive as implied here.
+@@ option D | incorrect
+This keeps even cosine terms, which an odd function cannot contain.
+@@ takeaways | GATE takeaway
+Odd gives sines only; half-wave gives odd harmonics only.
+
+=== 2017 | EC-1 | 1 | EC | 19
+status: review
+derived: A
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: amphoteric dopant
+A group IV atom donates an electron on a group III site and accepts one on a group V site.
+@@ understanding | Understanding the question
+Decide how silicon behaves on each sublattice of GaAs.
+@@ solution | Step-by-step solution
+Gallium is group III, arsenic is group V and silicon is group IV.
+- On a **Ga** site, Si has one more valence electron than needed, so it is a **donor** (n-type).
+- On an **As** site, Si has one electron fewer than needed, so it is an **acceptor** (p-type).
+
+Silicon is therefore an amphoteric dopant in GaAs.
+@@ final | Final answer
+**Option A - p-type on As sites, n-type on Ga sites.**
+@@ option A | correct
+One fewer electron than arsenic and one more than gallium gives exactly these two roles.
+@@ option B | incorrect
+This reverses the roles; an extra electron relative to gallium cannot make an acceptor.
+@@ option C | incorrect
+On a gallium site silicon has a spare electron, so it cannot be p-type there.
+@@ option D | incorrect
+On an arsenic site silicon is short of one electron, so it cannot be n-type there.
+@@ takeaways | GATE takeaway
+Compare the dopant's group with the group of the atom it replaces.
+
+=== 2017 | EC-1 | 1 | EC | 20
+status: review
+derived: D
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: built-in potential of a high-low junction
+For an $n^+$-$n$ junction, $V_{bi}=\frac{kT}{q}\ln\frac{N_{D1}}{N_{D2}}$.
+@@ understanding | Understanding the question
+Find the contact potential between two differently doped n-type regions.
+@@ solution | Step-by-step solution
+In equilibrium the Fermi level is flat, and $n=N_D$ on each side. So
+$$V_{bi}=\frac{kT}{q}\ln\frac{N_{D1}}{N_{D2}}=0.025\ln(10^3)=0.025\times6.908=0.1727\ \text{V}.$$
+The intrinsic concentration cancels out.
+@@ final | Final answer
+**Option D - 0.173 V.**
+@@ option A | incorrect
+This is close to using a p-n formula with the product of the two doping levels.
+@@ option B | incorrect
+This equals 0.025 times ln of the heavy doping over ni, ignoring the lighter side.
+@@ option C | incorrect
+This is 0.025 times ln of the light doping over ni, which is only one side's Fermi shift.
+@@ option D | correct
+It is the thermal voltage times the natural log of the doping ratio of one thousand.
+@@ takeaways | GATE takeaway
+For like-type junctions use the ratio of dopings, not their product over ni squared.
+
+=== 2017 | EC-1 | 1 | EC | 21
+status: review
+derived: C
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: law of the junction
+At a junction edge $\Delta n/n_0=e^{V/V_T}-1$; it is $-1$ under reverse bias and large and positive under forward bias.
+@@ understanding | Understanding the question
+Read the bias of each junction from the carrier values at its edges.
+@@ solution | Step-by-step solution
+At the emitter-base junction the normalized excess values are $-1$, so $e^{V_{EB}/V_T}\approx0$: the **emitter junction is reverse biased**.
+
+At the collector-base junction the values are $+10^5$: the **collector junction is forward biased**.
+
+Reverse-biased emitter with forward-biased collector is the **inverse active** mode.
+@@ final | Final answer
+**Option C - inverse active.**
+@@ option A | incorrect
+Forward active needs positive excess carriers at the emitter junction, not minus one.
+@@ option B | incorrect
+Saturation needs both junctions forward biased, but the emitter junction shows depletion.
+@@ option C | correct
+The emitter junction is reverse biased and the collector junction forward biased.
+@@ option D | incorrect
+Cutoff needs both junctions reverse biased, yet the collector side shows large injection.
+@@ takeaways | GATE takeaway
+A value of -1 means reverse bias; a large positive value means forward bias.
+
+=== 2017 | EC-1 | 1 | EC | 22
+status: review
+derived: B
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: Schmitt trigger thresholds
+The thresholds are the values of $V_+$ for the two saturated output levels.
+@@ understanding | Understanding the question
+Find the non-inverting node voltage when the output is at +15 V and at -15 V.
+@@ solution | Step-by-step solution
+No current enters the op-amp, so by superposition at the non-inverting node:
+$$V_+=\frac{5V_{out}+10(3)}{15}=\frac{V_{out}+6}{3}.$$
+- $V_{out}=+15$ V gives $V_+=+7$ V (upper threshold).
+- $V_{out}=-15$ V gives $V_+=-3$ V (lower threshold).
+@@ final | Final answer
+**Option B - +7 V and -3 V.**
+@@ option A | incorrect
+These are the thresholds only if the 3 V source were replaced by ground.
+@@ option B | correct
+The 3 V source shifts the symmetric thresholds of plus and minus 5 V upward by 2 V.
+@@ option C | incorrect
+This applies the offset with the wrong sign, shifting both thresholds downward.
+@@ option D | incorrect
+The 3 V source value is not itself a threshold; the divider must be applied to the output.
+@@ takeaways | GATE takeaway
+A reference source in the feedback divider shifts the centre of the hysteresis loop.
+
+=== 2017 | EC-1 | 1 | EC | 23
+status: review
+derived: C
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: ideal amplifier types
+A transconductance amplifier takes a voltage in and delivers a current out.
+@@ understanding | Understanding the question
+Choose the input and output resistances of a voltage-to-current amplifier.
+@@ solution | Step-by-step solution
+The input is a **voltage**: to take the whole source voltage without loading it, $R_{in}$ should be high.
+
+The output is a **current**: to deliver it fully to the load, like a current source, $R_{out}$ should be high.
+@@ final | Final answer
+**Option C - high input and output resistances.**
+@@ option A | incorrect
+This describes a voltage amplifier, whose output should behave like a voltage source.
+@@ option B | incorrect
+This describes a current amplifier, which senses current and supplies current.
+@@ option C | correct
+A voltage sensing input and a current source output both call for high resistance.
+@@ option D | incorrect
+Low input resistance would load the voltage source and reduce the sensed signal.
+@@ takeaways | GATE takeaway
+Voltage ports: high in, low out. Current ports: low in, high out.
+
+=== 2017 | EC-1 | 1 | EC | 24
+status: review
+derived: D
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: Miller effect
+A capacitance bridging an inverting gain stage appears at the input multiplied by $(1+|A_v|)$.
+@@ understanding | Understanding the question
+Identify which cutoff frequency the Miller capacitance affects and in which direction.
+@@ solution | Step-by-step solution
+The base-collector capacitance $C_\mu$ is between input and output of an inverting stage. Referred to the input it becomes $C_\mu(1+|A_v|)$. This large capacitance forms a low-pass filter with the source resistance, so the **upper (high-frequency) cutoff is reduced**.
+@@ final | Final answer
+**Option D - a decrease in the high-frequency cutoff frequency.**
+@@ option A | incorrect
+The low-frequency cutoff is set by coupling and bypass capacitors, not by Miller effect.
+@@ option B | incorrect
+A larger effective input capacitance can only lower the upper cutoff, never raise it.
+@@ option C | incorrect
+Miller capacitance is far too small to matter at low frequencies, where it acts as open.
+@@ option D | correct
+The multiplied input capacitance creates a lower-frequency pole and shrinks bandwidth.
+@@ takeaways | GATE takeaway
+Miller effect trades gain for bandwidth in inverting stages.
+
+=== 2017 | EC-1 | 1 | EC | 25
+status: review
+derived: B
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: race condition in an SR latch
+Releasing both inputs of a NAND latch together leaves the final state to whichever gate is faster.
+@@ understanding | Understanding the question
+Find the final outputs when both NAND inputs go from 0 to 1 at the same instant.
+@@ solution | Step-by-step solution
+With $P=Q=0$, both outputs are 1. When $P=Q=1$, each gate becomes an inverter of the other output, and both want to go to 0.
+
+Since the delays are unequal, one gate switches first. If X falls first, Y sees a 0 and stays at 1. If Y falls first, X stays at 1. So the latch settles to complementary outputs, which one depends on the delays.
+@@ final | Final answer
+**Option B - either X = 1, Y = 0 or X = 0, Y = 1.**
+@@ option A | incorrect
+Both outputs at 1 is unstable once both inputs are 1, since NAND(1, 1) is 0.
+@@ option B | correct
+The faster gate wins the race and forces the other output to remain high.
+@@ option C | incorrect
+The states 1,1 and 0,0 are not stable for a cross-coupled NAND pair with both inputs high.
+@@ option D | incorrect
+Both outputs cannot remain 0, because a 0 on either feedback path forces the other to 1.
+@@ takeaways | GATE takeaway
+P = Q = 0 followed by 1,1 is the classic forbidden transition of a NAND latch.
+
+=== 2017 | EC-1 | 1 | EC | 26
+status: review
+derived: C
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: T-states
+One T-state equals one period of the processor clock.
+@@ understanding | Understanding the question
+Convert the execution time into a count of clock periods.
+@@ solution | Step-by-step solution
+One T-state lasts $T=\dfrac{1}{5\ \text{MHz}}=0.2\ \mu$s. Therefore
+$$N=\frac{1.4\ \mu\text{s}}{0.2\ \mu\text{s}}=7\ \text{T-states}.$$
+@@ final | Final answer
+**Option C - 7.**
+@@ option A | incorrect
+One T-state lasts only 0.2 microseconds, far less than the given execution time.
+@@ option B | incorrect
+Six T-states would take 1.2 microseconds, which is shorter than the stated time.
+@@ option C | correct
+Seven periods of 0.2 microseconds add up to exactly 1.4 microseconds.
+@@ option D | incorrect
+Eight T-states would need 1.6 microseconds, longer than the stated time.
+@@ takeaways | GATE takeaway
+Number of T-states = execution time x clock frequency.
+
+=== 2017 | EC-1 | 1 | EC | 27
+status: review
+derived: 30
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: transparent latch
+Q follows D while CK is high and holds its value while CK is low.
+@@ understanding | Understanding the question
+Track the latch output over one period of the clocks.
+@@ solution | Step-by-step solution
+Take one period $T$ starting at a rising edge of CLK1.
+- CLK1 (D) is high from $0$ to $0.5T$.
+- CLK2 (CK) is high from $0.2T$ to $0.7T$.
+
+| Interval | CK | D | Q |
+|---|---|---|---|
+| $0$ to $0.2T$ | low | 1 | holds 0 |
+| $0.2T$ to $0.5T$ | high | 1 | 1 |
+| $0.5T$ to $0.7T$ | high | 0 | 0 |
+| $0.7T$ to $T$ | low | 0 | holds 0 |
+
+Q is high for $0.3T$, so the duty cycle is **30%**.
+@@ final | Final answer
+**30**
+@@ takeaways | GATE takeaway
+For a latch, output high = overlap of CK high with D high, plus any time a stored 1 is held.
+
+=== 2017 | EC-1 | 1 | EC | 28
+status: review
+derived: 1
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: system type and steady-state error
+A type-1 system has zero step error and a finite ramp error $1/K_v$.
+@@ understanding | Understanding the question
+Use the two error values to find the number of integrators.
+@@ solution | Step-by-step solution
+Zero step error requires at least one integrator: $p\ge1$. A finite, non-zero ramp error occurs only for type 1, so $p=1$.
+
+Check: $K_v=\lim_{s\to0}sG(s)=\dfrac{1}{2\times3}=\dfrac16$, so $e_{ss}=1/K_v=6$. This matches.
+@@ final | Final answer
+**1**
+@@ takeaways | GATE takeaway
+Finite ramp error means exactly one pole at the origin.
+
+=== 2017 | EC-1 | 1 | EC | 29
+status: review
+derived: A
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: high-frequency Bode slope
+As $\omega\to\infty$ the slope is $-20(q-p)$ dB/decade.
+@@ understanding | Understanding the question
+Find which pole-zero count gives a final slope of -60 dB per decade.
+@@ solution | Step-by-step solution
+At high frequency $|G(j\omega)|\approx\omega^{p-q}$, so the slope is $20(p-q)$ dB/decade. Setting $-20(q-p)=-60$ gives $q-p=3$.
+
+Only $p=0$, $q=3$ has a difference of 3.
+@@ final | Final answer
+**Option A - p = 0 and q = 3.**
+@@ option A | correct
+Three more poles than zeros gives the required slope of minus 60 dB per decade.
+@@ option B | incorrect
+The difference is six, which would give a slope of minus 120 dB per decade.
+@@ option C | incorrect
+The difference is one, which would give a slope of only minus 20 dB per decade.
+@@ option D | incorrect
+The difference is two, which would give a slope of minus 40 dB per decade.
+@@ takeaways | GATE takeaway
+Each excess pole adds -20 dB/decade at high frequency.
+
+=== 2017 | EC-1 | 1 | EC | 30
+status: review
+derived: A
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: lag compensator
+A lag network $\frac{s+z}{s+p}$ has its pole closer to the origin than its zero $(p<z)$.
+@@ understanding | Understanding the question
+Pick the plot that gives negative phase at all frequencies with one pole and one zero.
+@@ solution | Step-by-step solution
+The phase of $\dfrac{s+z}{s+p}$ is $\tan^{-1}(\omega/z)-\tan^{-1}(\omega/p)$. For a lag it must be negative, which needs $p<z$: the **pole is nearer the origin** than the zero. Plot A shows exactly this.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The pole lies closer to the origin than the zero, so the phase is negative at every frequency.
+@@ option B | incorrect
+A zero nearer the origin than the pole gives positive phase, which is a lead compensator.
+@@ option C | incorrect
+This has two pole-zero pairs of mixed type, a lag-lead style network, not a simple lag.
+@@ option D | incorrect
+This also has two pairs with mixed ordering and is not the plain lag configuration.
+@@ takeaways | GATE takeaway
+Lag: pole first from the origin. Lead: zero first from the origin.
+
+=== 2017 | EC-1 | 1 | EC | 31
+status: review
+derived: 0
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: mutual information
+$I(X;Y)$ measures shared information and is zero for independent variables.
+@@ understanding | Understanding the question
+Find the mutual information of two independent random variables.
+@@ solution | Step-by-step solution
+For independent variables, $p(x_1,x_2)=p(x_1)p(x_2)$, so
+$$I(X_1;X_2)=E\left[\log_2\frac{p(x_1,x_2)}{p(x_1)p(x_2)}\right]=E[\log_2 1]=0.$$
+The means and variances are irrelevant.
+@@ final | Final answer
+**0 bits**
+@@ takeaways | GATE takeaway
+Independence implies zero mutual information, whatever the distributions.
+
+=== 2017 | EC-1 | 1 | EC | 32
+status: review
+derived: D
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: DPCM
+DPCM quantizes the prediction error, which has a smaller range than the signal.
+@@ understanding | Understanding the question
+Identify what is fed to the quantizer in DPCM.
+@@ solution | Step-by-step solution
+A predictor estimates the current sample from past reconstructed samples. The quantizer input is the **error** $e[n]=m[n]-\hat m[n]$. As neighbouring samples are correlated, $e[n]$ is small and needs fewer bits.
+@@ final | Final answer
+**Option D - the difference between the sample and its prediction is quantized.**
+@@ option A | incorrect
+Adding the prediction would increase the dynamic range and defeat the purpose of DPCM.
+@@ option B | incorrect
+Quantizing the sample directly is ordinary PCM, which does not use any predictor.
+@@ option C | incorrect
+A random signal carries no information about the sample and cannot reduce its range.
+@@ option D | correct
+Removing the predictable part leaves a small error that can be coded with fewer bits.
+@@ takeaways | GATE takeaway
+DPCM = PCM applied to the prediction error.
+
+=== 2017 | EC-1 | 1 | EC | 33
+status: review
+derived: B
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: Nyquist criterion for zero ISI
+$\sum_k P(f-kR_s)$ must be constant.
+@@ understanding | Understanding the question
+Find the spectrum whose copies spaced 2 kHz apart add to a constant.
+@@ solution | Step-by-step solution
+Here $R_s=2$ kHz, so it is enough to check $0\le f\le1$ kHz and its neighbours.
+
+For spectrum B:
+- For $|f|<0.8$ kHz only the central part contributes: sum $=1$.
+- For $0.8<f<1.2$, write $f=0.8+t$. The right ramp gives $t/0.4$. The copy shifted by 2 kHz contributes $P(f-2)=P(-1.2+t)=1-t/0.4$. The sum is 1.
+
+So the folded spectrum is constant and the ISI is zero. A, C and D do not sum to a constant.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+Its copies overlap from 0.8 to 1.2 kHz, giving a sum of 2 there and 1 elsewhere.
+@@ option B | correct
+The rising ramp and the shifted falling ramp complement each other to give a constant 1.
+@@ option C | incorrect
+Its roll-off is centred at 1.1 kHz, not at 1 kHz, so the sum reaches 2 around 1 kHz.
+@@ option D | incorrect
+The triangular copies add to a value that varies with frequency, so ISI is present.
+@@ takeaways | GATE takeaway
+The roll-off need not look like a raised cosine; only the folded sum must be flat.
+
+=== 2017 | EC-1 | 1 | EC | 34
+status: review
+derived: 0.85
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: attenuation constant
+The real part of $\gamma$ is $\alpha$ in Np/m, and 1 Np = 8.686 dB.
+@@ understanding | Understanding the question
+Convert the real part of the propagation constant into dB per metre.
+@@ solution | Step-by-step solution
+$|V(l)|=e^{-\alpha l}$ with $\alpha=0.1$ Np/m. Over 1 m,
+$$\text{Attenuation}=-20\log_{10}(e^{-0.1})=20\times0.1\times0.4343=0.8686\ \text{dB/m}.$$
+@@ final | Final answer
+**0.87 dB/m** (accept 0.85 to 0.88)
+@@ takeaways | GATE takeaway
+Multiply nepers by 8.686 to get decibels.
+
+=== 2017 | EC-1 | 1 | EC | 35
+status: review
+derived: C
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: Friis transmission equation
+$P_r=P_t\dfrac{A_tA_r}{\lambda^2 d^2}$, and capacity depends on the received SNR.
+@@ understanding | Understanding the question
+Find how the received power changes when both areas and the distance double.
+@@ solution | Step-by-step solution
+In terms of effective areas,
+$$P_r=P_t\frac{A_tA_r}{\lambda^2d^2}.$$
+Doubling $A_t$, $A_r$ and $d$ multiplies $P_r$ by $\dfrac{2\times2}{2^2}=1$. The SNR is unchanged, so $C=B\log_2(1+P_r/N)$ is unchanged.
+@@ final | Final answer
+**Option C - remains unchanged.**
+@@ option A | incorrect
+The received power does not rise, since the area gain is cancelled by the path loss.
+@@ option B | incorrect
+The larger distance loss is fully compensated by the two larger antenna areas.
+@@ option C | correct
+Numerator and denominator both grow by four, leaving signal to noise ratio the same.
+@@ option D | incorrect
+No square-root factor arises, because capacity depends on the unchanged received power.
+@@ takeaways | GATE takeaway
+With antenna areas fixed by size, received power goes as AtAr/(lambda d) squared.

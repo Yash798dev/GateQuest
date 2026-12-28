@@ -1,0 +1,384 @@
+@Q 40 | Networks, Signals and Systems | Continuous-time Signals | Medium | 12
+The Laplace transform of the causal periodic square wave of period $T$ shown in the figure below is
+(A) $F(s)=\dfrac{1}{1+e^{-sT/2}}$
+(B) $F(s)=\dfrac{1}{s\left(1+e^{-sT/2}\right)}$
+(C) $F(s)=\dfrac{1}{s(1-e^{-sT})}$
+(D) $F(s)=\dfrac{1}{1-e^{-sT}}$
+#FIG 12 0.29 0.115 0.75 0.273 | Causal square wave of amplitude 1, high for the first half of every period T.
+%C Laplace transform of periodic signals :: $F(s)=\dfrac{1}{1-e^{-sT}}\displaystyle\int_0^Tf(t)e^{-st}dt$.
+%U Transform one period and apply the periodicity factor.
+%S One period:
+$$\int_0^{T/2}e^{-st}dt=\frac{1-e^{-sT/2}}{s}.$$
+Dividing by $1-e^{-sT}=(1-e^{-sT/2})(1+e^{-sT/2})$:
+$$F(s)=\frac{1}{s\left(1+e^{-sT/2}\right)}.$$
+This is the expression printed as option B. The official key, however, awards **marks to all** for this question.
+%F **B mathematically; the official key is Marks to All.**
+%oA It lacks the factor 1/s that comes from integrating the rectangular pulse.
+%oB It matches the derivation, although the official key did not single out any option.
+%oC It is the transform of a unit impulse-free step repeated, not of this half-wave pulse.
+%oD This is the transform of a periodic impulse train with period T.
+%T Factor 1 - exp(-sT) as a difference of squares to simplify.
+%R Official key is MTA (marks to all), but the printed data give option B; verify against the original paper.
+@Q 41 | Networks, Signals and Systems | LTI Systems | Medium | 12
+A network consisting of a finite number of linear resistor (R), inductor (L), and capacitor (C) elements, connected all in series or all in parallel, is excited with a source of the form
+$$\sum_{k=1}^{3}a_k\cos(k\omega_0t),\ \text{where } a_k\ne0,\ \omega_0\ne0.$$
+The source has nonzero impedance. Which one of the following is a possible form of the output measured across a resistor in the network?
+(A) $\sum_{k=1}^{3}b_k\cos(k\omega_0t+\phi_k)$, where $b_k\ne a_k,\ \forall k$
+(B) $\sum_{k=1}^{4}b_k\cos(k\omega_0t+\phi_k)$, where $b_k\ne0,\ \forall k$
+(C) $\sum_{k=1}^{3}a_k\cos(k\omega_0t+\phi_k)$
+(D) $\sum_{k=1}^{2}a_k\cos(k\omega_0t+\phi_k)$
+%C LTI response to sinusoids :: An LTI network changes amplitude and phase but creates no new frequencies.
+%U Find the output form allowed for a linear passive network with a source impedance.
+%S A linear network outputs only the input frequencies $\omega_0,2\omega_0,3\omega_0$. Because the source has a non-zero impedance, part of each component drops across it, so the amplitude across a resistor differs from $a_k$.
+%F **Option A.**
+%oA The same three frequencies appear, each with a changed amplitude and phase.
+%oB A fourth harmonic cannot be produced by a linear time-invariant network.
+%oC Keeping all input amplitudes would need zero drop across the source impedance.
+%oD Unchanged amplitudes are impossible, and this form also drops a harmonic.
+%T Linear circuits never create new frequencies.
+@Q 42 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Easy | 12
+A first-order low-pass filter of time constant $T$ is excited with different input signals (with zero initial conditions up to $t=0$). Match the excitation signals X, Y, Z with the corresponding time responses for $t\ge0$:
+
+X: Impulse
+Y: Unit step
+Z: Ramp
+P: $1-e^{-t/T}$
+Q: $t-T(1-e^{-t/T})$
+R: $e^{-t/T}$
+(A) X→R, Y→Q, Z→P
+(B) X→Q, Y→P, Z→R
+(C) X→R, Y→P, Z→Q
+(D) X→P, Y→R, Z→Q
+%C integration property :: Integrating the input integrates the output of an LTI system.
+%U Match impulse, step and ramp with their responses.
+%S For $H(s)=\dfrac{1}{1+sT}$:
+- Impulse: $\tfrac1Te^{-t/T}$, the exponential form R.
+- Step (integral of impulse): $1-e^{-t/T}$, P.
+- Ramp (integral of step): $t-T(1-e^{-t/T})$, Q.
+%F **Option C.**
+%oA The step and ramp responses have been interchanged in this option.
+%oB The impulse response cannot grow with time as the expression Q does.
+%oC Each response is the integral of the one before, matching R, P and Q.
+%oD A decaying exponential is the impulse response, not the step response.
+%T Impulse, step and ramp responses are successive integrals.
+@Q 43 | Networks, Signals and Systems | Circuit Analysis | Hard | 13
+An AC voltage source $V=10\sin(t)$ volts is applied to the following network. Assume that $R_1=3$ k$\Omega$, $R_2=6$ k$\Omega$ and $R_3=9$ k$\Omega$, and that the diode is ideal. RMS current $I_{rms}$ (in mA) through the diode is ________
+#FIG 13 0.23 0.115 0.79 0.405 | Cube-shaped resistor network between nodes a and h, fed by an AC source through a series diode.
+%C cube symmetry :: Across a body diagonal, nodes in the same layer are at equal potential.
+%U Reduce the cube of resistors and find the half-wave RMS current.
+%S The terminals a and h are opposite corners of the cube.
+- The three edges at a are each $R_1$: in parallel $=1$ kΩ.
+- The six middle edges are each $R_2$: in parallel $=1$ kΩ.
+- The three edges at h are each $R_3$: in parallel $=3$ kΩ.
+
+$R_{eq}=5$ kΩ. Peak current $=10/5=2$ mA. The diode makes it a half-wave current, so
+$$I_{rms}=\frac{I_m}{2}=1\ \text{mA}.$$
+%F **1 mA**
+%T Half-wave RMS is half the peak; full-wave RMS is peak over root two.
+@Q 44 | Networks, Signals and Systems | Circuit Analysis | Medium | 13
+In the circuit shown in the figure, the maximum power (in watt) delivered to the resistor $R$ is __________
+#FIG 13 0.24 0.553 0.80 0.678 | 5 V source with 3 kΩ and 2 kΩ defining v0; a dependent source 100 v0 feeds 10 kΩ, 40 kΩ and R.
+%C maximum power transfer :: $P_{max}=\dfrac{V_{th}^2}{4R_{th}}$.
+%U Find the Thevenin equivalent seen by R.
+
+Reduce the circuit seen by R to one source.
+%S $v_0=5\times\dfrac{2}{5}=2$ V, so the dependent source is $200$ V.
+
+$V_{th}=200\times\dfrac{40}{50}=160$ V and $R_{th}=10\parallel40=8$ kΩ.
+$$P_{max}=\frac{160^2}{4\times8000}=0.8\ \text{W}$$
+%F **0.8 W**
+%T The input loop is independent of R, so solve it first.
+@Q 45 | Networks, Signals and Systems | Discrete-time Signals | Medium | 13
+Consider the signal
+$$x[n]=6\delta[n+2]+3\delta[n+1]+8\delta[n]+7\delta[n-1]+4\delta[n-2].$$
+If $X(e^{j\omega})$ is the discrete-time Fourier transform of $x[n]$, then $\dfrac1\pi\displaystyle\int_{-\pi}^{\pi}X(e^{j\omega})\sin^2(2\omega)\,d\omega$ is equal to _________
+%C DTFT synthesis :: $\int_{-\pi}^{\pi}X(e^{j\omega})e^{j\omega n}d\omega=2\pi x[n]$.
+%U Evaluate the weighted integral using samples of x.
+%S $\sin^22\omega=\tfrac12-\tfrac14(e^{j4\omega}+e^{-j4\omega})$. So the integral is
+$$\pi x[0]-\frac{\pi}{2}\left(x[4]+x[-4]\right)=8\pi.$$
+Since $x[\pm4]=0$, dividing by $\pi$ gives 8.
+%F **8**
+%T Expand trigonometric weights into exponentials to pick out samples.
+@Q 46 | Electronic Devices | P-N Junction and Zener Diode | Hard | 14
+Consider a silicon p-n junction with a uniform acceptor doping concentration of $10^{17}$ cm$^{-3}$ on the p-side and a uniform donor doping concentration of $10^{16}$ cm$^{-3}$ on the n-side. No external voltage is applied to the diode. Given: $kT/q=26$ mV, $n_i=1.5\times10^{10}$ cm$^{-3}$, $\varepsilon_{Si}=12\varepsilon_0$, $\varepsilon_0=8.85\times10^{-14}$ F/m, and $q=1.6\times10^{-19}$ C. The charge per unit junction area (nC cm$^{-2}$) in the depletion region on the p-side is ___________
+%C depletion charge :: $|Q|=\sqrt{2q\varepsilon V_{bi}\dfrac{N_AN_D}{N_A+N_D}}$.
+%U Find the built-in potential and then the depletion charge on the p-side.
+%S $$V_{bi}=0.026\ln\frac{10^{17}\times10^{16}}{(1.5\times10^{10})^2}=0.757\ \text{V},\qquad N_{eff}=9.09\times10^{15}\ \text{cm}^{-3}.$$
+
+The p-side holds ionised acceptors, so the charge is **negative**.
+
+Using $\varepsilon_0$ exactly as printed ($8.85\times10^{-14}$ F/**m**, so $\varepsilon_{Si}=1.062\times10^{-14}$ F/cm) gives $|Q|=4.84$ nC/cm², so $Q=-4.8$ nC/cm².
+
+The physical constant is $8.85\times10^{-14}$ F/**cm**; with it the magnitude would be $48.4$ nC/cm². The official key follows the printed unit.
+%F **-4.8 nC/cm²** (accept -5.0 to -4.6)
+%T Check the unit of the permittivity: the usual value 8.85e-14 is in F/cm.
+%R The paper prints the permittivity in F/m instead of F/cm; the key (-4.8) follows the printed unit, the physical value would be about -48 nC/cm2.
+@Q 47 | Electronic Devices | MOS Capacitor and MOSFET | Easy | 14
+Consider an n-channel metal oxide semiconductor field effect transistor (MOSFET) with a gate-to-source voltage of 1.8 V. Assume that $\frac WL=4$, $\mu_NC_{ox}=70\times10^{-6}$ AV$^{-2}$, the threshold voltage is 0.3 V, and the channel length modulation parameter is 0.09 V$^{-1}$. In the saturation region, the drain conductance (in micro siemens) is ________
+%C drain conductance :: $g_d=\lambda\cdot\tfrac12\mu C_{ox}\dfrac WL(V_{GS}-V_T)^2$.
+%U Differentiate the saturation current with respect to drain voltage.
+%S $I_D=\tfrac12\mu C_{ox}\tfrac WL(V_{GS}-V_T)^2(1+\lambda V_{DS})$.
+$$g_d=\frac{\partial I_D}{\partial V_{DS}}=0.09\times\tfrac12\times70\times10^{-6}\times4\times1.5^2=28.35\ \mu\text{S}$$
+%F **28.35 µS** (accept 28 to 29)
+%T gd is approximately lambda times ID.
+@Q 48 | Electronic Devices | Carrier Transport | Medium | 14
+The figure below shows the doping distribution in a p-type semiconductor in log scale. The magnitude of the electric field (in kV/cm) in the semiconductor due to non uniform doping is _________
+#FIG 14 0.28 0.326 0.78 0.473 | Acceptor doping rising from 10^14 to 10^16 per cubic centimetre between 1 µm and 2 µm, a straight line on a log scale.
+%C built-in field from graded doping :: $|E|=\dfrac{kT}{q}\left|\dfrac{1}{N_A}\dfrac{dN_A}{dx}\right|$.
+%U Find the field caused by an exponential doping profile.
+%S A straight line on a log scale means $N_A$ is exponential, so
+$$\frac{d\ln N_A}{dx}=\frac{\ln(10^{16}/10^{14})}{1\ \mu\text m}=\frac{4.605}{10^{-4}\ \text{cm}}.$$
+$$|E|=0.026\times4.605\times10^4=1.2\ \text{kV/cm}$$
+%F **1.2 kV/cm** (accept 1.10 to 1.25)
+%T Exponential doping gives a constant built-in field.
+@Q 49 | Electronic Devices | Carrier Transport | Easy | 14
+Consider a silicon sample at T = 300 K, with a uniform donor density $N_d=5\times10^{16}$ cm$^{-3}$, illuminated uniformly such that the optical generation rate is $G_{opt}=1.5\times10^{20}$ cm$^{-3}$s$^{-1}$ throughout the sample. The incident radiation is turned off at $t=0$. Assume low-level injection to be valid and ignore surface effects. The carrier lifetimes are $\tau_{p0}=0.1\ \mu$s and $\tau_{n0}=0.5\ \mu$s. The hole concentration at $t=0$ and the hole concentration at $t=0.3\ \mu$s, respectively, are
+(A) $1.5\times10^{13}$ cm$^{-3}$ and $7.47\times10^{11}$ cm$^{-3}$
+(B) $1.5\times10^{13}$ cm$^{-3}$ and $8.23\times10^{11}$ cm$^{-3}$
+(C) $7.5\times10^{13}$ cm$^{-3}$ and $3.73\times10^{11}$ cm$^{-3}$
+(D) $7.5\times10^{13}$ cm$^{-3}$ and $4.12\times10^{11}$ cm$^{-3}$
+#FIG 14 0.41 0.648 0.64 0.735 | Uniformly illuminated n-type silicon sample.
+%C minority carrier decay :: $\delta p(0)=G\tau_p$ and $\delta p(t)=\delta p(0)e^{-t/\tau_p}$.
+%U Find the steady excess holes and their value after three lifetimes.
+%S Holes are the minority carriers, so use $\tau_{p0}$:
+$$p(0)=G\tau_{p0}=1.5\times10^{20}\times10^{-7}=1.5\times10^{13}.$$
+$$p(0.3\,\mu s)=1.5\times10^{13}e^{-3}=7.47\times10^{11}\ \text{cm}^{-3}.$$
+The equilibrium value $n_i^2/N_d$ is negligible.
+%F **Option A.**
+%oA Both values follow from the hole lifetime of 0.1 microsecond and a decay of e cubed.
+%oB The second value is not the result of multiplying by the factor exp(-3).
+%oC This uses the electron lifetime for the initial value, which is for majority carriers.
+%oD The initial concentration is wrong because it uses a lifetime of 0.5 microsecond.
+%T Always use the minority carrier lifetime.
+@Q 50 | Analog Circuits | Op-amp Circuits | Medium | 15
+An ideal opamp has voltage sources $V_1,V_3,V_5,\dots,V_{N-1}$ connected to the non-inverting input and $V_2,V_4,V_6,\dots,V_N$ connected to the inverting input as shown in the figure below ($+V_{CC}=15$ volt, $-V_{CC}=-15$ volt). The voltages $V_1,V_2,V_3,V_4,V_5,V_6,\dots$ are $1,-1/2,1/3,-1/4,1/5,-1/6,\dots$ volt, respectively. As $N$ approaches infinity, the output voltage (in volt) is ___________
+#FIG 15 0.29 0.148 0.77 0.397 | Op-amp with many 10 kΩ inputs to the inverting node and many 1 kΩ inputs to the non-inverting node.
+%C summing difference amplifier :: With matched ratios the output is the sum of one set minus the sum of the other.
+%U Find the output for an unbounded number of inputs.
+%S Let $n=N/2$. At the non-inverting node $V_+=\dfrac{\sum V_{odd}}{n+1}$. At the inverting node, $V_o=(n+1)V_- -\sum V_{even}$. With $V_-=V_+$:
+$$V_o=\sum V_{odd}-\sum V_{even}=1+\tfrac12+\tfrac13+\tfrac14+\cdots$$
+The harmonic series diverges, so the output saturates at $+V_{CC}=15$ V.
+%F **15 V**
+%T Check whether the series converges before quoting a linear answer; the rails limit the output.
+@Q 51 | Electronic Devices | Optoelectronic Devices | Medium | 15
+A $p$-$i$-$n$ photodiode of responsivity 0.8 A/W is connected to the inverting input of an ideal opamp as shown in the figure, $+V_{cc}=15$ V, $-V_{cc}=-15$ V, Load resistor $R_L=10$ k$\Omega$. If 10 $\mu$W of power is incident on the photodiode, then the value of the photocurrent (in $\mu$A) through the load is ________
+#FIG 15 0.33 0.497 0.72 0.72 | Reverse biased photodiode feeding a transimpedance amplifier with a 1 MΩ feedback resistor and 10 kΩ load.
+%C transimpedance amplifier :: The photocurrent flows through the feedback resistor and sets the output voltage.
+%U Convert optical power to current, then find the load current.
+%S Photocurrent $I_{ph}=0.8\times10\ \mu\text W=8\ \mu$A. It flows through $R_f=1$ MΩ, so $|V_o|=8$ V (within the $\pm15$ V rails). The load current is
+$$I_L=\frac{8\ \text V}{10\ \text k\Omega}=800\ \mu\text A.$$
+The sign depends on the reference direction, so $\pm800$ is accepted.
+%F **800 µA** (-800 also accepted)
+%T The question asks for the load current, not the diode's 8 µA.
+@Q 52 | Digital Circuits | Number Representations | Medium | 16
+Identify the circuit below.
+(A) Binary to Gray code converter
+(B) Binary to XS3 converter
+(C) Gray to Binary converter
+(D) XS3 to Binary converter
+#FIG 16 0.27 0.10 0.78 0.297 | 3:8 decoder whose outputs are permuted into the inputs of an 8:3 encoder.
+%C decoder-encoder code conversion :: The wiring between decoder and encoder defines the truth table.
+%U Read the mapping and compare it with standard codes.
+%S The wiring gives: $0\to0,\ 1\to1,\ 2\to3,\ 3\to2,\ 4\to6,\ 5\to7,\ 6\to4,\ 7\to5$.
+
+Binary to Gray needs $0,1,3,2,6,7,5,4$; Gray to binary needs $0,1,3,2,7,6,4,5$. The drawn wiring matches neither (the last entries differ), and XS3 is impossible for three bits. Hence the official key is **marks to all**.
+%F **No option matches the figure (official key: Marks to All).**
+%oA The last two connections are swapped relative to the true binary to Gray mapping.
+%oB Excess-3 adds three to the input, but input 0 maps to 0 in this circuit.
+%oC Gray to binary would map input 4 to output 7, which the figure does not do.
+%oD Excess-3 to binary subtracts three, which does not fit the wiring shown.
+%T Write out all eight mappings before naming the converter.
+%R Official key is MTA: the wiring in the figure matches none of the four converters.
+@Q 53 | Digital Circuits | Combinational Circuits | Easy | 16
+The functionality implemented by the circuit below is
+(A) 2-to-1 multiplexer
+(B) 4-to-1 multiplexer
+(C) 7-to-1 multiplexer
+(D) 6-to-1 multiplexer
+#FIG 16 0.37 0.44 0.69 0.66 | A 2:4 decoder enabling four tristate buffers whose outputs are tied to Y.
+%C multiplexer using tristate buffers :: One-hot enables connect exactly one data input to a shared output.
+%U Identify the function of the decoder with tristate buffers.
+%S The decoder activates exactly one of its four outputs according to $C_1C_0$. That output enables one buffer, so Y takes the corresponding input among P, Q, R, S. This is a **4-to-1 multiplexer**.
+%F **Option B.**
+%oA A 2-to-1 multiplexer has two data inputs and one select line only.
+%oB Four data inputs are selected one at a time by two select lines.
+%oC Seven inputs would need at least three select lines and more buffers.
+%oD Six inputs are not available, since only four buffers drive the output.
+%T Number of data inputs equals the number of tristate buffers.
+@Q 54 | Digital Circuits | Computer Organization | Medium | 17
+In an 8085 system, a PUSH operation requires more clock cycles than a POP operation. Which one of the following options is the correct reason for this?
+(A) For POP, the data transceivers remain in the same direction as for instruction fetch (memory to processor), whereas for PUSH their direction has to be reversed.
+(B) Memory write operations are slower than memory read operations in an 8085 based system.
+(C) The stack pointer needs to be pre-decremented before writing registers in a PUSH, whereas a POP operation uses the address already in the stack pointer.
+(D) Order of registers has to be interchanged for a PUSH operation, whereas POP uses their natural order.
+%C 8085 stack timing :: PUSH takes 12 T-states and POP takes 10 T-states.
+%U Explain the extra T-states in PUSH.
+
+Compare the machine cycles of the two instructions.
+%S PUSH decrements SP **before** each write. This needs a longer opcode fetch cycle (6 T-states instead of 4). POP reads from the address already in SP and increments it while the data is transferred.
+%F **Option C.**
+%oA Reversing the bus transceivers costs no additional T-states in the 8085.
+%oB Read and write machine cycles both take three T-states in the 8085.
+%oC The initial decrement lengthens the PUSH opcode fetch by two T-states.
+%oD Register order is fixed by hardware and does not add any clock cycles.
+%T PUSH pre-decrements; POP post-increments.
+@Q 55 | Control Systems | Routh-Hurwitz Stability and Root Locus | Easy | 17
+The open-loop transfer function of a unity-feedback control system is
+$$G(s)=\frac{K}{s^2+5s+5}$$
+The value of $K$ at the breakaway point of the feedback control system's root-locus plot is ________
+%C breakaway point :: Solve $dK/ds=0$ on the real axis.
+%U Find the gain where the two locus branches meet.
+%S Characteristic equation: $K=-(s^2+5s+5)$.
+$$\frac{dK}{ds}=-(2s+5)=0\Rightarrow s=-2.5$$
+$$K=-(6.25-12.5+5)=1.25$$
+
+Both branches start at the open-loop poles and meet midway between them on the real axis.
+%F **1.25**
+%T At breakaway, a quadratic has a double root: the discriminant is zero.
+@Q 56 | Control Systems | Transient and Steady-state Analysis | Medium | 17
+The open-loop transfer function of a unity-feedback control system is given by
+$$G(s)=\frac{K}{s(s+2)}$$
+For the peak overshoot of the closed-loop system to a unit step input to be 10%, the value of K is ____________
+%C peak overshoot :: $M_p=e^{-\pi\zeta/\sqrt{1-\zeta^2}}$.
+%U Find the damping ratio for 10% overshoot, then K.
+%S $$\zeta=\frac{-\ln0.1}{\sqrt{\pi^2+\ln^2 0.1}}=0.591$$
+The closed loop is $s^2+2s+K$, so $2\zeta\sqrt K=2$, giving
+$$K=\frac1{\zeta^2}=2.86.$$
+%F **2.86** (accept 2.7 to 3.0)
+%T 10 percent overshoot corresponds to a damping ratio of about 0.59.
+@Q 57 | Control Systems | Transfer Function, Block Diagram and Signal Flow Graph | Easy | 17
+The transfer function of a linear time invariant system is given by
+$$H(s)=2s^4-5s^3+5s-2$$
+The number of zeros in the right half of the s-plane is ________
+%C factorisation :: Find the roots of the polynomial and count those with positive real part.
+%U Locate the zeros of a fourth-order polynomial.
+%S $H(1)=0$ and $H(-1)=0$, so $(s^2-1)$ is a factor:
+$$H(s)=(s^2-1)(2s^2-5s+2)=(s-1)(s+1)(2s-1)(s-2).$$
+Zeros: $1,-1,0.5,2$. Three lie in the right half plane.
+%F **3**
+%T Try s = 1 and s = -1 first. Try s = 1 and s = -1 first, then factor.
+@Q 58 | Communications | Information Theory | Easy | 17
+Consider a discrete memoryless source with alphabet $S=\{s_0,s_1,s_2,s_3,s_4,\dots\}$ and respective probabilities of occurrence $P=\left\{\frac12,\frac14,\frac18,\frac1{16},\frac1{32},\dots\right\}$. The entropy of the source (in bits) is _______
+%C entropy :: $H=-\sum p_k\log_2p_k$.
+%U Sum the entropy series for geometric probabilities.
+%S $p_k=2^{-k}$ for $k=1,2,\dots$, so $-\log_2p_k=k$ and
+$$H=\sum_{k=1}^{\infty}\frac{k}{2^k}=2\ \text{bits}.$$
+
+Using the series sum of k x^k at x = 1/2 gives (1/2)/(1/4) = 2.
+%F **2**
+%T The sum of k x^k is x/(1-x)^2.
+@Q 59 | Communications | Information Theory | Easy | 17
+A digital communication system uses a repetition code for channel encoding/decoding. During transmission, each bit is repeated three times (0 is transmitted as 000, and 1 is transmitted as 111). It is assumed that the source puts out symbols independently and with equal probability. The decoder operates as follows: In a block of three received bits, if the number of zeros exceeds the number of ones, the decoder decides in favor of a 0, and if the number of ones exceeds the number of zeros, the decoder decides in favor of a 1. Assuming a binary symmetric channel with crossover probability $p=0.1$, the average probability of error is ________
+%C majority decoding :: An error occurs when two or more of the three bits are flipped.
+%U Find the probability of at least two bit errors.
+%S $$P_e=\binom32p^2(1-p)+p^3=3(0.01)(0.9)+0.001=0.028$$
+
+Each bit is flipped independently with probability 0.1. A single flip is corrected by the majority vote, while two flips (three ways) or three flips (one way) cause a wrong decision.
+%F **0.028**
+%T Majority logic fails when more than half the bits are wrong.
+@Q 60 | Communications | Digital Communications | Medium | 18
+An analog pulse $s(t)$ is transmitted over an additive white Gaussian noise (AWGN) channel. The received signal is $r(t)=s(t)+n(t)$, where $n(t)$ is additive white Gaussian noise with power spectral density $\frac{N_0}{2}$. The received signal is passed through a filter with impulse response $h(t)$. Let $E_s$ and $E_h$ denote the energies of the pulse $s(t)$ and the filter $h(t)$, respectively. When the signal-to-noise ratio (SNR) is maximized at the output of the filter ($\text{SNR}_{max}$), which of the following holds?
+(A) $E_s=E_h$ ; $\text{SNR}_{max}=\dfrac{2E_s}{N_0}$
+(B) $E_s=E_h$ ; $\text{SNR}_{max}=\dfrac{E_s}{2N_0}$
+(C) $E_s>E_h$ ; $\text{SNR}_{max}>\dfrac{2E_s}{N_0}$
+(D) $E_s<E_h$ ; $\text{SNR}_{max}=\dfrac{2E_h}{N_0}$
+%C matched filter :: $h(t)=s(T-t)$ maximises the output SNR to $2E_s/N_0$.
+%U State the energies and the SNR for the matched filter.
+%S By the Cauchy-Schwarz inequality the SNR is largest when $h(t)=ks(T-t)$. With unit scaling, $E_h=E_s$, and
+$$\text{SNR}_{max}=\frac{2E_s}{N_0}.$$
+%F **Option A.**
+%oA The matched filter is the time-reversed pulse, with equal energy and SNR of 2Es/N0.
+%oB The maximum SNR is four times this value for noise density N0 over 2.
+%oC No filter can exceed the Cauchy-Schwarz bound of 2Es/N0.
+%oD The maximum depends on the signal energy, not on the filter energy.
+%T Matched filter output SNR depends only on pulse energy and N0.
+@Q 61 | Electromagnetics | Maxwell's Equations | Medium | 18
+The current density in a medium is given by
+$$\vec J=\frac{400\sin\theta}{2\pi(r^2+4)}\,\hat a_r\ \text{Am}^{-2}$$
+The total current and the average current density flowing through the portion of a spherical surface $r=0.8$ m, $\frac{\pi}{12}\le\theta\le\frac\pi4$, $0\le\phi\le2\pi$ are given, respectively, by
+(A) 15.09 A, 12.86 Am$^{-2}$
+(B) 18.73 A, 13.65 Am$^{-2}$
+(C) 12.86 A, 9.23 Am$^{-2}$
+(D) 10.28 A, 7.56 Am$^{-2}$
+%C flux through a spherical cap :: $I=\int\!\!\int J_r\,r^2\sin\theta\,d\theta\,d\phi$.
+%U Integrate the current density over the spherical band.
+%S $$I=\frac{400r^2}{r^2+4}\int_{\pi/12}^{\pi/4}\sin^2\theta\,d\theta=\frac{400(0.64)}{4.64}\times0.1368=7.45\ \text A.$$
+Area $=2\pi r^2\left(\cos\frac{\pi}{12}-\cos\frac\pi4\right)=1.04$ m², so $J_{avg}=7.16$ A/m².
+
+None of the options equals these values, which is why the official key is **marks to all**.
+%F **7.45 A and 7.16 A/m² (official key: Marks to All).**
+%oA The total current of 15.09 A is about twice the value obtained by integration.
+%oB The pair 18.73 A and 13.65 A per square metre does not follow from the data.
+%oC A current of 12.86 A is inconsistent with the integral, which gives 7.45 A.
+%oD These are the closest values but still differ from 7.45 A and 7.16 A per square metre.
+%T Include r squared sin(theta) in the spherical surface element.
+%R Official key is MTA: correct values (7.45 A, 7.16 A/m2) match none of the options.
+@Q 62 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 18
+An antenna pointing in a certain direction has a noise temperature of 50 K. The ambient temperature is 290 K. The antenna is connected to a pre-amplifier that has a noise figure of 2 dB and an available gain of 40 dB over an effective bandwidth of 12 MHz. The effective input noise temperature $T_e$ for the amplifier and the noise power $P_{ao}$ at the output of the preamplifier, respectively, are
+(A) $T_e=169.36$ K and $P_{ao}=3.73\times10^{-10}$ W
+(B) $T_e=170.8$ K and $P_{ao}=4.56\times10^{-10}$ W
+(C) $T_e=182.5$ K and $P_{ao}=3.85\times10^{-10}$ W
+(D) $T_e=160.62$ K and $P_{ao}=4.6\times10^{-10}$ W
+%C noise temperature :: $T_e=(F-1)T_0$ and $P_{ao}=k(T_a+T_e)BG$.
+%U Convert the noise figure to temperature and find the output noise power.
+%S $F=10^{0.2}=1.585$, so $T_e=0.585\times290=169.6$ K.
+$$P_{ao}=1.38\times10^{-23}(50+169.6)(12\times10^6)(10^4)=3.64\times10^{-10}\ \text W$$
+Option A is the matching choice; small differences come from rounding.
+%F **Option A.**
+%oA Its temperature matches 169.6 K and its power is the closest to 3.64e-10 W.
+%oB The output power of 4.56e-10 W is well above the computed noise power.
+%oC A temperature of 182.5 K does not correspond to a noise figure of 2 dB.
+%oD A temperature of 160.62 K is too low for a noise figure of 2 dB.
+%T Convert dB values to ratios before using them.
+@Q 63 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 18
+Two lossless X-band horn antennas are separated by a distance of $200\lambda$. The amplitude reflection coefficients at the terminals of the transmitting and receiving antennas are 0.15 and 0.18, respectively. The maximum directivities of the transmitting and receiving antennas (over the isotropic antenna) are 18 dB and 22 dB, respectively. Assuming that the input power in the lossless transmission line connected to the antenna is 2 W, and that the antennas are perfectly aligned and polarization matched, the power (in mW) delivered to the load at the receiver is ________
+%C Friis equation with mismatch :: $P_r=P_t\left(\dfrac{\lambda}{4\pi R}\right)^2G_tG_r(1-|\Gamma_t|^2)(1-|\Gamma_r|^2)$.
+%U Apply the link equation including both mismatch losses.
+%S - $\left(\dfrac{1}{4\pi\times200}\right)^2=1.583\times10^{-7}$
+- $G_tG_r=10^{(18+22)/10}=10^4$
+- Mismatch: $(1-0.0225)(1-0.0324)=0.9458$
+
+$$P_r=2\times1.583\times10^{-7}\times10^4\times0.9458=3.0\ \text{mW}$$
+%F **2.99 mW** (accept 2.7 to 3.3)
+%T Mismatch loss is 1 minus the square of the reflection coefficient at each end.
+@Q 64 | Electromagnetics | Plane Waves and Properties | Medium | 19
+The electric field of a uniform plane wave travelling along the negative $z$ direction is given by the following equation:
+$$\vec E_w^i=(\hat a_x+j\hat a_y)E_0e^{jkz}$$
+This wave is incident upon a receiving antenna placed at the origin and whose radiated electric field towards the incident wave is given by the following equation:
+$$\vec E_a=(\hat a_x+2\hat a_y)E_I\frac1re^{-jkr}$$
+The polarization of the incident wave, the polarization of the antenna and losses due to the polarization mismatch are, respectively,
+(A) Linear, Circular (clockwise), −5 dB
+(B) Circular (clockwise), Linear, −5 dB
+(C) Circular (clockwise), Linear, −3 dB
+(D) Circular (anti clockwise), Linear, −3 dB
+%C polarization loss factor :: $\text{PLF}=|\hat\rho_w\cdot\hat\rho_a|^2$.
+%U Classify both polarizations and compute the mismatch loss.
+%S - Incident wave: equal $x$ and $y$ amplitudes with $90^\circ$ phase, so **circular**. With propagation along $-z$, this is right-hand circular in the IEEE sense (called clockwise).
+- Antenna: the $x$ and $y$ parts are in phase, so **linear**.
+- $\text{PLF}=\left|\dfrac{(\hat a_x+j\hat a_y)\cdot(\hat a_x+2\hat a_y)}{\sqrt2\sqrt5}\right|^2=\dfrac{5}{10}=0.5=-3$ dB
+
+The official key accepts C or D, because the clockwise label depends on the viewing convention.
+%F **Option C** (D also accepted).
+%oA The incident field is circular and the antenna field linear, not the other way round.
+%oB The mismatch factor is one half, which is minus 3 dB and not minus 5 dB.
+%oC Equal quadrature parts give circular, in-phase parts give linear, and the loss is half.
+%oD It differs only in the sense of rotation and is also accepted by the official key.
+%T A linearly polarized antenna receiving a circular wave always loses 3 dB.
+@Q 65 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 19
+The far-zone power density radiated by a helical antenna is approximated as:
+$$\vec W_{rad}=\vec W_{average}\approx\hat a_rC_0\frac{1}{r^2}\cos^4\theta$$
+The radiated power density is symmetrical with respect to $\phi$ and exists only in the upper hemisphere: $0\le\theta\le\frac\pi2$; $0\le\phi\le2\pi$; $C_0$ is a constant. The power radiated by the antenna (in watts) and the maximum directivity of the antenna, respectively, are
+(A) $1.5C_0$, 10 dB
+(B) $1.256C_0$, 10 dB
+(C) $1.256C_0$, 12 dB
+(D) $1.5C_0$, 12 dB
+%C directivity :: $D_{max}=\dfrac{4\pi U_{max}}{P_{rad}}$.
+%U Integrate the power density and find the directivity.
+%S $$P_{rad}=C_0\int_0^{2\pi}\int_0^{\pi/2}\cos^4\theta\sin\theta\,d\theta\,d\phi=\frac{2\pi C_0}{5}=1.256C_0.$$
+$U_{max}=C_0$, so $D=\dfrac{4\pi}{2\pi/5}=10$, which is $10$ dB.
+%F **Option B.**
+%oA The radiated power is two fifths of pi times C0, which is not 1.5 C0.
+%oB Both the integrated power and the directivity of ten match this option.
+%oC The directivity of 10 is 10 dB, whereas 12 dB would be about 15.8.
+%oD Both values are wrong: the power is 1.256 C0 and the directivity is 10 dB.
+%T For cos^n patterns over a hemisphere, D = 2(n+1).

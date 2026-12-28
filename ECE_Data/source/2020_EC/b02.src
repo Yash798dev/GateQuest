@@ -241,7 +241,7 @@ The components in the circuit given below are ideal. If R = 2 kΩ and C = 1 μF,
 (B) 34.46
 (C) 59.68
 (D) 79.58
-#FIG 14 0.21 0.283 0.62 0.444 | Inverting op-amp low pass with R and C in feedback and 2C, 2R from the inverting node to ground
+#FIG 14 0.21 0.283 0.66 0.444 | Inverting op-amp low pass with R and C in feedback and 2C, 2R from the inverting node to ground
 %C virtual ground :: Elements connected from the virtual ground to ground carry no current.
 %U Find the pole of the inverting amplifier.
 %S The inverting input is a virtual ground, so 2C and 2R have zero voltage across them and can be removed. The gain is $-\frac{R\|\frac1{sC}}{R}=\frac{-1}{1+sRC}$. $f_c=\frac1{2\pi RC}=\frac1{2\pi\times2\times10^{-3}}=79.58$ Hz.
@@ -302,7 +302,7 @@ A uniform plane wave in vacuum is transverse, so $\vec k\cdot\vec H_0=0$ with $\
 %T Read the wave vector from the phase, including signs.
 @Q 56 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 16
 For a 2-port network consisting of an ideal lossless transformer, the parameter $S_{21}$ (rounded off to two decimal places) for a reference impedance of 10 Ω, is _______.
-#FIG 16 0.30 0.108 0.58 0.235 | Ideal 2:1 transformer as a two-port between Port 1 and Port 2
+#FIG 16 0.30 0.108 0.63 0.235 | Ideal 2:1 transformer as a two-port between Port 1 and Port 2
 %C S-parameters of an ideal transformer :: For turns ratio $n=N_2/N_1$ with equal port impedances, $S_{21}=\frac{2n}{1+n^2}$.
 %U Compute the forward transmission coefficient of the 2:1 transformer.
 %S With the other port terminated in 10 Ω, port 1 sees $4\times10=40$ Ω. $S_{21}=2V_2/V_s$: $V_1=V_s\frac{40}{50}=0.8V_s$, $V_2=0.4V_s$, so $S_{21}=0.8$.

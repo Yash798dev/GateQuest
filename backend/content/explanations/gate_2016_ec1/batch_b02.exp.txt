@@ -1,0 +1,533 @@
+# GATE 2016 EC-1 - b02
+
+=== 2016 | EC-1 | 1 | EC | 40
+status: review
+derived: MTA
+note: Official key is MTA (marks to all), but the printed data give option B; verify against the original paper.
+@@ concept | Concept: Laplace transform of periodic signals
+$F(s)=\dfrac{1}{1-e^{-sT}}\displaystyle\int_0^Tf(t)e^{-st}dt$.
+@@ understanding | Understanding the question
+Transform one period and apply the periodicity factor.
+@@ solution | Step-by-step solution
+One period:
+$$\int_0^{T/2}e^{-st}dt=\frac{1-e^{-sT/2}}{s}.$$
+Dividing by $1-e^{-sT}=(1-e^{-sT/2})(1+e^{-sT/2})$:
+$$F(s)=\frac{1}{s\left(1+e^{-sT/2}\right)}.$$
+This is the expression printed as option B. The official key, however, awards **marks to all** for this question.
+@@ final | Final answer
+**B mathematically; the official key is Marks to All.**
+@@ option A | incorrect
+It lacks the factor 1/s that comes from integrating the rectangular pulse.
+@@ option B | incorrect
+It matches the derivation, although the official key did not single out any option.
+@@ option C | incorrect
+It is the transform of a unit impulse-free step repeated, not of this half-wave pulse.
+@@ option D | incorrect
+This is the transform of a periodic impulse train with period T.
+@@ takeaways | GATE takeaway
+Factor 1 - exp(-sT) as a difference of squares to simplify.
+
+=== 2016 | EC-1 | 1 | EC | 41
+status: verified
+derived: A
+@@ concept | Concept: LTI response to sinusoids
+An LTI network changes amplitude and phase but creates no new frequencies.
+@@ understanding | Understanding the question
+Find the output form allowed for a linear passive network with a source impedance.
+@@ solution | Step-by-step solution
+A linear network outputs only the input frequencies $\omega_0,2\omega_0,3\omega_0$. Because the source has a non-zero impedance, part of each component drops across it, so the amplitude across a resistor differs from $a_k$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The same three frequencies appear, each with a changed amplitude and phase.
+@@ option B | incorrect
+A fourth harmonic cannot be produced by a linear time-invariant network.
+@@ option C | incorrect
+Keeping all input amplitudes would need zero drop across the source impedance.
+@@ option D | incorrect
+Unchanged amplitudes are impossible, and this form also drops a harmonic.
+@@ takeaways | GATE takeaway
+Linear circuits never create new frequencies.
+
+=== 2016 | EC-1 | 1 | EC | 42
+status: verified
+derived: C
+@@ concept | Concept: integration property
+Integrating the input integrates the output of an LTI system.
+@@ understanding | Understanding the question
+Match impulse, step and ramp with their responses.
+@@ solution | Step-by-step solution
+For $H(s)=\dfrac{1}{1+sT}$:
+- Impulse: $\tfrac1Te^{-t/T}$, the exponential form R.
+- Step (integral of impulse): $1-e^{-t/T}$, P.
+- Ramp (integral of step): $t-T(1-e^{-t/T})$, Q.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+The step and ramp responses have been interchanged in this option.
+@@ option B | incorrect
+The impulse response cannot grow with time as the expression Q does.
+@@ option C | correct
+Each response is the integral of the one before, matching R, P and Q.
+@@ option D | incorrect
+A decaying exponential is the impulse response, not the step response.
+@@ takeaways | GATE takeaway
+Impulse, step and ramp responses are successive integrals.
+
+=== 2016 | EC-1 | 1 | EC | 43
+status: verified
+derived: 0.9
+@@ concept | Concept: cube symmetry
+Across a body diagonal, nodes in the same layer are at equal potential.
+@@ understanding | Understanding the question
+Reduce the cube of resistors and find the half-wave RMS current.
+@@ solution | Step-by-step solution
+The terminals a and h are opposite corners of the cube.
+- The three edges at a are each $R_1$: in parallel $=1$ kΩ.
+- The six middle edges are each $R_2$: in parallel $=1$ kΩ.
+- The three edges at h are each $R_3$: in parallel $=3$ kΩ.
+
+$R_{eq}=5$ kΩ. Peak current $=10/5=2$ mA. The diode makes it a half-wave current, so
+$$I_{rms}=\frac{I_m}{2}=1\ \text{mA}.$$
+@@ final | Final answer
+**1 mA**
+@@ takeaways | GATE takeaway
+Half-wave RMS is half the peak; full-wave RMS is peak over root two.
+
+=== 2016 | EC-1 | 1 | EC | 44
+status: verified
+derived: 0.78
+@@ concept | Concept: maximum power transfer
+$P_{max}=\dfrac{V_{th}^2}{4R_{th}}$.
+@@ understanding | Understanding the question
+Find the Thevenin equivalent seen by R.
+
+Reduce the circuit seen by R to one source.
+@@ solution | Step-by-step solution
+$v_0=5\times\dfrac{2}{5}=2$ V, so the dependent source is $200$ V.
+
+$V_{th}=200\times\dfrac{40}{50}=160$ V and $R_{th}=10\parallel40=8$ kΩ.
+$$P_{max}=\frac{160^2}{4\times8000}=0.8\ \text{W}$$
+@@ final | Final answer
+**0.8 W**
+@@ takeaways | GATE takeaway
+The input loop is independent of R, so solve it first.
+
+=== 2016 | EC-1 | 1 | EC | 45
+status: verified
+derived: 7.9
+@@ concept | Concept: DTFT synthesis
+$\int_{-\pi}^{\pi}X(e^{j\omega})e^{j\omega n}d\omega=2\pi x[n]$.
+@@ understanding | Understanding the question
+Evaluate the weighted integral using samples of x.
+@@ solution | Step-by-step solution
+$\sin^22\omega=\tfrac12-\tfrac14(e^{j4\omega}+e^{-j4\omega})$. So the integral is
+$$\pi x[0]-\frac{\pi}{2}\left(x[4]+x[-4]\right)=8\pi.$$
+Since $x[\pm4]=0$, dividing by $\pi$ gives 8.
+@@ final | Final answer
+**8**
+@@ takeaways | GATE takeaway
+Expand trigonometric weights into exponentials to pick out samples.
+
+=== 2016 | EC-1 | 1 | EC | 46
+status: review
+derived: -5.0
+note: The paper prints the permittivity in F/m instead of F/cm; the key (-4.8) follows the printed unit, the physical value would be about -48 nC/cm2.
+@@ concept | Concept: depletion charge
+$|Q|=\sqrt{2q\varepsilon V_{bi}\dfrac{N_AN_D}{N_A+N_D}}$.
+@@ understanding | Understanding the question
+Find the built-in potential and then the depletion charge on the p-side.
+@@ solution | Step-by-step solution
+$$V_{bi}=0.026\ln\frac{10^{17}\times10^{16}}{(1.5\times10^{10})^2}=0.757\ \text{V},\qquad N_{eff}=9.09\times10^{15}\ \text{cm}^{-3}.$$
+
+The p-side holds ionised acceptors, so the charge is **negative**.
+
+Using $\varepsilon_0$ exactly as printed ($8.85\times10^{-14}$ F/**m**, so $\varepsilon_{Si}=1.062\times10^{-14}$ F/cm) gives $|Q|=4.84$ nC/cm², so $Q=-4.8$ nC/cm².
+
+The physical constant is $8.85\times10^{-14}$ F/**cm**; with it the magnitude would be $48.4$ nC/cm². The official key follows the printed unit.
+@@ final | Final answer
+**-4.8 nC/cm²** (accept -5.0 to -4.6)
+@@ takeaways | GATE takeaway
+Check the unit of the permittivity: the usual value 8.85e-14 is in F/cm.
+
+=== 2016 | EC-1 | 1 | EC | 47
+status: verified
+derived: 28
+@@ concept | Concept: drain conductance
+$g_d=\lambda\cdot\tfrac12\mu C_{ox}\dfrac WL(V_{GS}-V_T)^2$.
+@@ understanding | Understanding the question
+Differentiate the saturation current with respect to drain voltage.
+@@ solution | Step-by-step solution
+$I_D=\tfrac12\mu C_{ox}\tfrac WL(V_{GS}-V_T)^2(1+\lambda V_{DS})$.
+$$g_d=\frac{\partial I_D}{\partial V_{DS}}=0.09\times\tfrac12\times70\times10^{-6}\times4\times1.5^2=28.35\ \mu\text{S}$$
+@@ final | Final answer
+**28.35 µS** (accept 28 to 29)
+@@ takeaways | GATE takeaway
+gd is approximately lambda times ID.
+
+=== 2016 | EC-1 | 1 | EC | 48
+status: verified
+derived: 1.10
+@@ concept | Concept: built-in field from graded doping
+$|E|=\dfrac{kT}{q}\left|\dfrac{1}{N_A}\dfrac{dN_A}{dx}\right|$.
+@@ understanding | Understanding the question
+Find the field caused by an exponential doping profile.
+@@ solution | Step-by-step solution
+A straight line on a log scale means $N_A$ is exponential, so
+$$\frac{d\ln N_A}{dx}=\frac{\ln(10^{16}/10^{14})}{1\ \mu\text m}=\frac{4.605}{10^{-4}\ \text{cm}}.$$
+$$|E|=0.026\times4.605\times10^4=1.2\ \text{kV/cm}$$
+@@ final | Final answer
+**1.2 kV/cm** (accept 1.10 to 1.25)
+@@ takeaways | GATE takeaway
+Exponential doping gives a constant built-in field.
+
+=== 2016 | EC-1 | 1 | EC | 49
+status: verified
+derived: A
+@@ concept | Concept: minority carrier decay
+$\delta p(0)=G\tau_p$ and $\delta p(t)=\delta p(0)e^{-t/\tau_p}$.
+@@ understanding | Understanding the question
+Find the steady excess holes and their value after three lifetimes.
+@@ solution | Step-by-step solution
+Holes are the minority carriers, so use $\tau_{p0}$:
+$$p(0)=G\tau_{p0}=1.5\times10^{20}\times10^{-7}=1.5\times10^{13}.$$
+$$p(0.3\,\mu s)=1.5\times10^{13}e^{-3}=7.47\times10^{11}\ \text{cm}^{-3}.$$
+The equilibrium value $n_i^2/N_d$ is negligible.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Both values follow from the hole lifetime of 0.1 microsecond and a decay of e cubed.
+@@ option B | incorrect
+The second value is not the result of multiplying by the factor exp(-3).
+@@ option C | incorrect
+This uses the electron lifetime for the initial value, which is for majority carriers.
+@@ option D | incorrect
+The initial concentration is wrong because it uses a lifetime of 0.5 microsecond.
+@@ takeaways | GATE takeaway
+Always use the minority carrier lifetime.
+
+=== 2016 | EC-1 | 1 | EC | 50
+status: verified
+derived: 14.9
+@@ concept | Concept: summing difference amplifier
+With matched ratios the output is the sum of one set minus the sum of the other.
+@@ understanding | Understanding the question
+Find the output for an unbounded number of inputs.
+@@ solution | Step-by-step solution
+Let $n=N/2$. At the non-inverting node $V_+=\dfrac{\sum V_{odd}}{n+1}$. At the inverting node, $V_o=(n+1)V_- -\sum V_{even}$. With $V_-=V_+$:
+$$V_o=\sum V_{odd}-\sum V_{even}=1+\tfrac12+\tfrac13+\tfrac14+\cdots$$
+The harmonic series diverges, so the output saturates at $+V_{CC}=15$ V.
+@@ final | Final answer
+**15 V**
+@@ takeaways | GATE takeaway
+Check whether the series converges before quoting a linear answer; the rails limit the output.
+
+=== 2016 | EC-1 | 1 | EC | 51
+status: verified
+derived: 790
+@@ concept | Concept: transimpedance amplifier
+The photocurrent flows through the feedback resistor and sets the output voltage.
+@@ understanding | Understanding the question
+Convert optical power to current, then find the load current.
+@@ solution | Step-by-step solution
+Photocurrent $I_{ph}=0.8\times10\ \mu\text W=8\ \mu$A. It flows through $R_f=1$ MΩ, so $|V_o|=8$ V (within the $\pm15$ V rails). The load current is
+$$I_L=\frac{8\ \text V}{10\ \text k\Omega}=800\ \mu\text A.$$
+The sign depends on the reference direction, so $\pm800$ is accepted.
+@@ final | Final answer
+**800 µA** (-800 also accepted)
+@@ takeaways | GATE takeaway
+The question asks for the load current, not the diode's 8 µA.
+
+=== 2016 | EC-1 | 1 | EC | 52
+status: review
+derived: MTA
+note: Official key is MTA: the wiring in the figure matches none of the four converters.
+@@ concept | Concept: decoder-encoder code conversion
+The wiring between decoder and encoder defines the truth table.
+@@ understanding | Understanding the question
+Read the mapping and compare it with standard codes.
+@@ solution | Step-by-step solution
+The wiring gives: $0\to0,\ 1\to1,\ 2\to3,\ 3\to2,\ 4\to6,\ 5\to7,\ 6\to4,\ 7\to5$.
+
+Binary to Gray needs $0,1,3,2,6,7,5,4$; Gray to binary needs $0,1,3,2,7,6,4,5$. The drawn wiring matches neither (the last entries differ), and XS3 is impossible for three bits. Hence the official key is **marks to all**.
+@@ final | Final answer
+**No option matches the figure (official key: Marks to All).**
+@@ option A | incorrect
+The last two connections are swapped relative to the true binary to Gray mapping.
+@@ option B | incorrect
+Excess-3 adds three to the input, but input 0 maps to 0 in this circuit.
+@@ option C | incorrect
+Gray to binary would map input 4 to output 7, which the figure does not do.
+@@ option D | incorrect
+Excess-3 to binary subtracts three, which does not fit the wiring shown.
+@@ takeaways | GATE takeaway
+Write out all eight mappings before naming the converter.
+
+=== 2016 | EC-1 | 1 | EC | 53
+status: verified
+derived: B
+@@ concept | Concept: multiplexer using tristate buffers
+One-hot enables connect exactly one data input to a shared output.
+@@ understanding | Understanding the question
+Identify the function of the decoder with tristate buffers.
+@@ solution | Step-by-step solution
+The decoder activates exactly one of its four outputs according to $C_1C_0$. That output enables one buffer, so Y takes the corresponding input among P, Q, R, S. This is a **4-to-1 multiplexer**.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+A 2-to-1 multiplexer has two data inputs and one select line only.
+@@ option B | correct
+Four data inputs are selected one at a time by two select lines.
+@@ option C | incorrect
+Seven inputs would need at least three select lines and more buffers.
+@@ option D | incorrect
+Six inputs are not available, since only four buffers drive the output.
+@@ takeaways | GATE takeaway
+Number of data inputs equals the number of tristate buffers.
+
+=== 2016 | EC-1 | 1 | EC | 54
+status: verified
+derived: C
+@@ concept | Concept: 8085 stack timing
+PUSH takes 12 T-states and POP takes 10 T-states.
+@@ understanding | Understanding the question
+Explain the extra T-states in PUSH.
+
+Compare the machine cycles of the two instructions.
+@@ solution | Step-by-step solution
+PUSH decrements SP **before** each write. This needs a longer opcode fetch cycle (6 T-states instead of 4). POP reads from the address already in SP and increments it while the data is transferred.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+Reversing the bus transceivers costs no additional T-states in the 8085.
+@@ option B | incorrect
+Read and write machine cycles both take three T-states in the 8085.
+@@ option C | correct
+The initial decrement lengthens the PUSH opcode fetch by two T-states.
+@@ option D | incorrect
+Register order is fixed by hardware and does not add any clock cycles.
+@@ takeaways | GATE takeaway
+PUSH pre-decrements; POP post-increments.
+
+=== 2016 | EC-1 | 1 | EC | 55
+status: verified
+derived: 1.2
+@@ concept | Concept: breakaway point
+Solve $dK/ds=0$ on the real axis.
+@@ understanding | Understanding the question
+Find the gain where the two locus branches meet.
+@@ solution | Step-by-step solution
+Characteristic equation: $K=-(s^2+5s+5)$.
+$$\frac{dK}{ds}=-(2s+5)=0\Rightarrow s=-2.5$$
+$$K=-(6.25-12.5+5)=1.25$$
+
+Both branches start at the open-loop poles and meet midway between them on the real axis.
+@@ final | Final answer
+**1.25**
+@@ takeaways | GATE takeaway
+At breakaway, a quadratic has a double root: the discriminant is zero.
+
+=== 2016 | EC-1 | 1 | EC | 56
+status: verified
+derived: 2.7
+@@ concept | Concept: peak overshoot
+$M_p=e^{-\pi\zeta/\sqrt{1-\zeta^2}}$.
+@@ understanding | Understanding the question
+Find the damping ratio for 10% overshoot, then K.
+@@ solution | Step-by-step solution
+$$\zeta=\frac{-\ln0.1}{\sqrt{\pi^2+\ln^2 0.1}}=0.591$$
+The closed loop is $s^2+2s+K$, so $2\zeta\sqrt K=2$, giving
+$$K=\frac1{\zeta^2}=2.86.$$
+@@ final | Final answer
+**2.86** (accept 2.7 to 3.0)
+@@ takeaways | GATE takeaway
+10 percent overshoot corresponds to a damping ratio of about 0.59.
+
+=== 2016 | EC-1 | 1 | EC | 57
+status: verified
+derived: 3
+@@ concept | Concept: factorisation
+Find the roots of the polynomial and count those with positive real part.
+@@ understanding | Understanding the question
+Locate the zeros of a fourth-order polynomial.
+@@ solution | Step-by-step solution
+$H(1)=0$ and $H(-1)=0$, so $(s^2-1)$ is a factor:
+$$H(s)=(s^2-1)(2s^2-5s+2)=(s-1)(s+1)(2s-1)(s-2).$$
+Zeros: $1,-1,0.5,2$. Three lie in the right half plane.
+@@ final | Final answer
+**3**
+@@ takeaways | GATE takeaway
+Try s = 1 and s = -1 first. Try s = 1 and s = -1 first, then factor.
+
+=== 2016 | EC-1 | 1 | EC | 58
+status: verified
+derived: 1.8
+@@ concept | Concept: entropy
+$H=-\sum p_k\log_2p_k$.
+@@ understanding | Understanding the question
+Sum the entropy series for geometric probabilities.
+@@ solution | Step-by-step solution
+$p_k=2^{-k}$ for $k=1,2,\dots$, so $-\log_2p_k=k$ and
+$$H=\sum_{k=1}^{\infty}\frac{k}{2^k}=2\ \text{bits}.$$
+
+Using the series sum of k x^k at x = 1/2 gives (1/2)/(1/4) = 2.
+@@ final | Final answer
+**2**
+@@ takeaways | GATE takeaway
+The sum of k x^k is x/(1-x)^2.
+
+=== 2016 | EC-1 | 1 | EC | 59
+status: verified
+derived: 0.025
+@@ concept | Concept: majority decoding
+An error occurs when two or more of the three bits are flipped.
+@@ understanding | Understanding the question
+Find the probability of at least two bit errors.
+@@ solution | Step-by-step solution
+$$P_e=\binom32p^2(1-p)+p^3=3(0.01)(0.9)+0.001=0.028$$
+
+Each bit is flipped independently with probability 0.1. A single flip is corrected by the majority vote, while two flips (three ways) or three flips (one way) cause a wrong decision.
+@@ final | Final answer
+**0.028**
+@@ takeaways | GATE takeaway
+Majority logic fails when more than half the bits are wrong.
+
+=== 2016 | EC-1 | 1 | EC | 60
+status: verified
+derived: A
+@@ concept | Concept: matched filter
+$h(t)=s(T-t)$ maximises the output SNR to $2E_s/N_0$.
+@@ understanding | Understanding the question
+State the energies and the SNR for the matched filter.
+@@ solution | Step-by-step solution
+By the Cauchy-Schwarz inequality the SNR is largest when $h(t)=ks(T-t)$. With unit scaling, $E_h=E_s$, and
+$$\text{SNR}_{max}=\frac{2E_s}{N_0}.$$
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The matched filter is the time-reversed pulse, with equal energy and SNR of 2Es/N0.
+@@ option B | incorrect
+The maximum SNR is four times this value for noise density N0 over 2.
+@@ option C | incorrect
+No filter can exceed the Cauchy-Schwarz bound of 2Es/N0.
+@@ option D | incorrect
+The maximum depends on the signal energy, not on the filter energy.
+@@ takeaways | GATE takeaway
+Matched filter output SNR depends only on pulse energy and N0.
+
+=== 2016 | EC-1 | 1 | EC | 61
+status: review
+derived: MTA
+note: Official key is MTA: correct values (7.45 A, 7.16 A/m2) match none of the options.
+@@ concept | Concept: flux through a spherical cap
+$I=\int\!\!\int J_r\,r^2\sin\theta\,d\theta\,d\phi$.
+@@ understanding | Understanding the question
+Integrate the current density over the spherical band.
+@@ solution | Step-by-step solution
+$$I=\frac{400r^2}{r^2+4}\int_{\pi/12}^{\pi/4}\sin^2\theta\,d\theta=\frac{400(0.64)}{4.64}\times0.1368=7.45\ \text A.$$
+Area $=2\pi r^2\left(\cos\frac{\pi}{12}-\cos\frac\pi4\right)=1.04$ m², so $J_{avg}=7.16$ A/m².
+
+None of the options equals these values, which is why the official key is **marks to all**.
+@@ final | Final answer
+**7.45 A and 7.16 A/m² (official key: Marks to All).**
+@@ option A | incorrect
+The total current of 15.09 A is about twice the value obtained by integration.
+@@ option B | incorrect
+The pair 18.73 A and 13.65 A per square metre does not follow from the data.
+@@ option C | incorrect
+A current of 12.86 A is inconsistent with the integral, which gives 7.45 A.
+@@ option D | incorrect
+These are the closest values but still differ from 7.45 A and 7.16 A per square metre.
+@@ takeaways | GATE takeaway
+Include r squared sin(theta) in the spherical surface element.
+
+=== 2016 | EC-1 | 1 | EC | 62
+status: verified
+derived: A
+@@ concept | Concept: noise temperature
+$T_e=(F-1)T_0$ and $P_{ao}=k(T_a+T_e)BG$.
+@@ understanding | Understanding the question
+Convert the noise figure to temperature and find the output noise power.
+@@ solution | Step-by-step solution
+$F=10^{0.2}=1.585$, so $T_e=0.585\times290=169.6$ K.
+$$P_{ao}=1.38\times10^{-23}(50+169.6)(12\times10^6)(10^4)=3.64\times10^{-10}\ \text W$$
+Option A is the matching choice; small differences come from rounding.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Its temperature matches 169.6 K and its power is the closest to 3.64e-10 W.
+@@ option B | incorrect
+The output power of 4.56e-10 W is well above the computed noise power.
+@@ option C | incorrect
+A temperature of 182.5 K does not correspond to a noise figure of 2 dB.
+@@ option D | incorrect
+A temperature of 160.62 K is too low for a noise figure of 2 dB.
+@@ takeaways | GATE takeaway
+Convert dB values to ratios before using them.
+
+=== 2016 | EC-1 | 1 | EC | 63
+status: verified
+derived: 2.7
+@@ concept | Concept: Friis equation with mismatch
+$P_r=P_t\left(\dfrac{\lambda}{4\pi R}\right)^2G_tG_r(1-|\Gamma_t|^2)(1-|\Gamma_r|^2)$.
+@@ understanding | Understanding the question
+Apply the link equation including both mismatch losses.
+@@ solution | Step-by-step solution
+- $\left(\dfrac{1}{4\pi\times200}\right)^2=1.583\times10^{-7}$
+- $G_tG_r=10^{(18+22)/10}=10^4$
+- Mismatch: $(1-0.0225)(1-0.0324)=0.9458$
+
+$$P_r=2\times1.583\times10^{-7}\times10^4\times0.9458=3.0\ \text{mW}$$
+@@ final | Final answer
+**2.99 mW** (accept 2.7 to 3.3)
+@@ takeaways | GATE takeaway
+Mismatch loss is 1 minus the square of the reflection coefficient at each end.
+
+=== 2016 | EC-1 | 1 | EC | 64
+status: verified
+derived: C
+@@ concept | Concept: polarization loss factor
+$\text{PLF}=|\hat\rho_w\cdot\hat\rho_a|^2$.
+@@ understanding | Understanding the question
+Classify both polarizations and compute the mismatch loss.
+@@ solution | Step-by-step solution
+- Incident wave: equal $x$ and $y$ amplitudes with $90^\circ$ phase, so **circular**. With propagation along $-z$, this is right-hand circular in the IEEE sense (called clockwise).
+- Antenna: the $x$ and $y$ parts are in phase, so **linear**.
+- $\text{PLF}=\left|\dfrac{(\hat a_x+j\hat a_y)\cdot(\hat a_x+2\hat a_y)}{\sqrt2\sqrt5}\right|^2=\dfrac{5}{10}=0.5=-3$ dB
+
+The official key accepts C or D, because the clockwise label depends on the viewing convention.
+@@ final | Final answer
+**Option C** (D also accepted).
+@@ option A | incorrect
+The incident field is circular and the antenna field linear, not the other way round.
+@@ option B | incorrect
+The mismatch factor is one half, which is minus 3 dB and not minus 5 dB.
+@@ option C | correct
+Equal quadrature parts give circular, in-phase parts give linear, and the loss is half.
+@@ option D | incorrect
+It differs only in the sense of rotation and is also accepted by the official key.
+@@ takeaways | GATE takeaway
+A linearly polarized antenna receiving a circular wave always loses 3 dB.
+
+=== 2016 | EC-1 | 1 | EC | 65
+status: verified
+derived: B
+@@ concept | Concept: directivity
+$D_{max}=\dfrac{4\pi U_{max}}{P_{rad}}$.
+@@ understanding | Understanding the question
+Integrate the power density and find the directivity.
+@@ solution | Step-by-step solution
+$$P_{rad}=C_0\int_0^{2\pi}\int_0^{\pi/2}\cos^4\theta\sin\theta\,d\theta\,d\phi=\frac{2\pi C_0}{5}=1.256C_0.$$
+$U_{max}=C_0$, so $D=\dfrac{4\pi}{2\pi/5}=10$, which is $10$ dB.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The radiated power is two fifths of pi times C0, which is not 1.5 C0.
+@@ option B | correct
+Both the integrated power and the directivity of ten match this option.
+@@ option C | incorrect
+The directivity of 10 is 10 dB, whereas 12 dB would be about 15.8.
+@@ option D | incorrect
+Both values are wrong: the power is 1.256 C0 and the directivity is 10 dB.
+@@ takeaways | GATE takeaway
+For cos^n patterns over a hemisphere, D = 2(n+1).

@@ -1,0 +1,746 @@
+# GATE 2016 EC-2 - b01
+
+=== 2016 | EC-2 | 2 | GA | 1
+status: verified
+derived: C
+@@ concept | Concept: choice of adjective
+The height of a person is compared with "tall" and "taller".
+@@ understanding | Understanding the question
+Choose the adjective that correctly compares the heights of two people.
+@@ solution | Step-by-step solution
+Both statements are about **height**. For people, the adjective that describes height is "tall", with the comparative "taller". Words such as "long" and "lengthy" describe objects, distances or durations, not the height of a person.
+@@ final | Final answer
+**Option C - Mr. X is taller than Mr. Y.**
+@@ option A | incorrect
+"Longer" is used for objects, distances or time, not for how tall a person is.
+@@ option B | incorrect
+"Elongated" means stretched out in shape and is not used to compare human heights.
+@@ option C | correct
+"Taller" is the standard comparative for the vertical height of a person.
+@@ option D | incorrect
+"Lengthier" refers mostly to speeches, documents or durations that run long.
+@@ takeaways | GATE takeaway
+People and buildings are tall; ropes and roads are long.
+
+=== 2016 | EC-2 | 2 | GA | 2
+status: verified
+derived: B
+@@ concept | Concept: confusable words
+"Felicitate" means to honour or congratulate; "facilitate" means to make something easier.
+@@ understanding | Understanding the question
+Pick the word for honouring a teacher.
+
+Note the spelling of each choice.
+@@ solution | Step-by-step solution
+The students are honouring the teacher for long service. The verb for formally congratulating or honouring someone is **felicitated**. "Facilitated" means made easier, which does not fit.
+@@ final | Final answer
+**Option B - felicitated.**
+@@ option A | incorrect
+"Facilitated" means made a task easier, and a teacher is not a task to be eased.
+@@ option B | correct
+"Felicitated" means congratulated or honoured, which suits a teachers' day event.
+@@ option C | incorrect
+"Fantasized" means imagined something pleasing and has no sense of honouring.
+@@ option D | incorrect
+"Facillitated" is a misspelling, and even the correct form would have the wrong meaning.
+@@ takeaways | GATE takeaway
+Felicitate = congratulate; facilitate = make easy.
+
+=== 2016 | EC-2 | 2 | GA | 3
+status: verified
+derived: C
+@@ concept | Concept: idiom "the rest is history"
+The idiom means that what happened afterwards is familiar to everyone.
+@@ understanding | Understanding the question
+Interpret the idiom at the end of the passage.
+@@ solution | Step-by-step solution
+A speaker says "and the rest is history" when the events that followed are so famous that they need not be narrated. So it means the rest is **well known**.
+@@ final | Final answer
+**Option C - rest is well known.**
+@@ option A | incorrect
+This takes "rest" to mean repose, which completely misreads the idiom.
+@@ option B | incorrect
+The idiom is figurative and does not claim the events were written in textbooks.
+@@ option C | correct
+It states that what followed is familiar, which is exactly the idiom's meaning.
+@@ option D | incorrect
+"Archaic" means outdated, which is unrelated to the sense of the phrase.
+@@ takeaways | GATE takeaway
+Idioms should be read figuratively, not word by word.
+
+=== 2016 | EC-2 | 2 | GA | 4
+status: verified
+derived: C
+@@ concept | Concept: equality of powers
+If $\sqrt a=\sqrt b$ for positive quantities, then $a=b$.
+@@ understanding | Understanding the question
+Remove the square roots from the given equation.
+@@ solution | Step-by-step solution
+Squaring both sides of $(9\text{ in})^{1/2}=(0.25\text{ yd})^{1/2}$ gives
+$$9\ \text{inches}=0.25\ \text{yards}.$$
+This agrees with 1 yard = 36 inches.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+It takes square roots of the numbers but not of the units, which is invalid.
+@@ option B | incorrect
+Nine inches is a quarter of a yard, so it cannot equal one and a half yards.
+@@ option C | correct
+Squaring both sides gives this directly, and it matches 36 inches to a yard.
+@@ option D | incorrect
+Squaring only the numbers again changes the equality and mixes up the units.
+@@ takeaways | GATE takeaway
+Units must be raised to the same power as the numbers.
+
+=== 2016 | EC-2 | 2 | GA | 5
+status: verified
+derived: B
+@@ concept | Concept: contribution
+Contribution = efficiency x hours per day x number of days.
+@@ understanding | Understanding the question
+Compare the total work of M with that of E.
+@@ solution | Step-by-step solution
+Let E have efficiency 1 and work $d$ days.
+- E: $1\times12\times d=12d$
+- M: $2\times6\times\dfrac d2=6d$
+
+Ratio M : E $=6d:12d=1:2$.
+@@ final | Final answer
+**Option B - 1:2.**
+@@ option A | incorrect
+Equal contribution would ignore that M's shift is half as long as E's shift.
+@@ option B | correct
+M's doubled efficiency is cancelled by half the days, leaving half the hours.
+@@ option C | incorrect
+A quarter would arise only if M's higher efficiency were left out.
+@@ option D | incorrect
+M does less work than E, so the ratio cannot favour M.
+@@ takeaways | GATE takeaway
+Multiply all three factors before taking the ratio.
+
+=== 2016 | EC-2 | 2 | GA | 6
+status: verified
+derived: D
+@@ concept | Concept: union of sets
+Add each region belonging to either set exactly once.
+@@ understanding | Understanding the question
+Count students inside the reading circle or the sports circle.
+@@ solution | Step-by-step solution
+Regions inside "Read books" or "Play sports": $13, 12, 7, 44, 17, 15$.
+$$13+12+7+44+17+15=108$$
+Only the region with 19 (TV alone) is excluded.
+@@ final | Final answer
+**Option D - 108.**
+@@ option A | incorrect
+This is only the region common to reading and sports outside television.
+@@ option B | incorrect
+This counts just those who like both reading and sports, 44 plus 7.
+@@ option C | incorrect
+This omits some regions of the two circles and so undercounts the union.
+@@ option D | correct
+It adds all six regions that lie inside at least one of the two circles.
+@@ takeaways | GATE takeaway
+"Or" means union; count every region once.
+
+=== 2016 | EC-2 | 2 | GA | 7
+status: verified
+derived: A
+@@ concept | Concept: inference
+Only what follows necessarily from the passage can be inferred.
+@@ understanding | Understanding the question
+Test each statement against the passage.
+@@ solution | Step-by-step solution
+- (i): "conventional ways of knowledge production" are obsolete, not the disciplines themselves.
+- (ii): they existed in an amorphous form **until** the colonial period, so they originated before it. Valid.
+- (iii): "in varying degrees" and in that period, not always.
+- (iv): boundaries are never discussed.
+@@ final | Final answer
+**Option A - (ii) only.**
+@@ option A | correct
+Existence before institutionalisation shows a pre-colonial origin, and nothing else follows.
+@@ option B | incorrect
+The passage neither calls the disciplines obsolete nor says they always serve colonialism.
+@@ option C | incorrect
+Statement (iv) about disciplinary boundaries has no support anywhere in the passage.
+@@ option D | incorrect
+Both "always" in (iii) and the duty in (iv) go far beyond what is stated.
+@@ takeaways | GATE takeaway
+Words like "always" and "must" usually make an inference invalid.
+
+=== 2016 | EC-2 | 2 | GA | 8
+status: verified
+derived: D
+@@ concept | Concept: mirror image of a clock
+Actual time = 12:00 minus the mirror time.
+@@ understanding | Understanding the question
+Undo the mirror reflection and add the elapsed time.
+@@ solution | Step-by-step solution
+The mirror shows 1:30, so the real time then was $12{:}00-1{:}30=10{:}30$. Adding 2 h 15 min:
+$$10{:}30+2{:}15=12{:}45.$$
+@@ final | Final answer
+**Option D - 12:45.**
+@@ option A | incorrect
+This does not result from reflecting 1:30 and adding the elapsed time.
+@@ option B | incorrect
+It would mean the real time earlier was 9:00, which is not the mirror of 1:30.
+@@ option C | incorrect
+It would mean the real time earlier was 10:00, but the reflection gives 10:30.
+@@ option D | correct
+Reflecting gives 10:30, and two and a quarter hours later it is 12:45.
+@@ takeaways | GATE takeaway
+Subtract the mirror reading from 11:60 to get the true time.
+
+=== 2016 | EC-2 | 2 | GA | 9
+status: verified
+derived: C
+@@ concept | Concept: coordinates
+Resolve each leg into east and north components and use the distance formula.
+@@ understanding | Understanding the question
+Find both end points and the straight-line distance between them.
+@@ solution | Step-by-step solution
+- M: $(10+10\cos45^\circ,\ 10\sin45^\circ)=(17.07,\ 7.07)$
+- N: $(4\cos45^\circ,\ -5-4\sin45^\circ)=(2.83,\ -7.83)$
+
+$$d=\sqrt{14.24^2+14.90^2}=20.61\ \text{km}$$
+@@ final | Final answer
+**Option C - 20.61 km.**
+@@ option A | incorrect
+This is smaller than the distance given by the component differences.
+@@ option B | incorrect
+This is larger than the computed separation of the two end points.
+@@ option C | correct
+The differences of 14.24 km east and 14.90 km north give this distance.
+@@ option D | incorrect
+A distance of 25 km does not follow from the given legs.
+@@ takeaways | GATE takeaway
+North-East and South-East mean 45 degree legs with equal components.
+
+=== 2016 | EC-2 | 2 | GA | 10
+status: verified
+derived: B
+@@ concept | Concept: minimisation
+Write total area in one variable and set its derivative to zero.
+@@ understanding | Understanding the question
+Choose the square's side that makes the total area smallest.
+@@ solution | Step-by-step solution
+Let the square side be $s$ and the rectangle $w\times2w$. Then $4s+6w=340$, so $w=\dfrac{170-2s}{3}$.
+$$A=s^2+2w^2,\qquad \frac{dA}{ds}=2s-\frac{8w}{3}=0\Rightarrow s=\frac{4w}3.$$
+Substituting: $4s+\dfrac{9s}{2}=340$, so $s=40$ mm.
+@@ final | Final answer
+**Option B - 40 mm.**
+@@ option A | incorrect
+At 30 mm the derivative is still negative, so the area can be reduced further.
+@@ option B | correct
+The derivative of the total area vanishes at this side length, giving the minimum.
+@@ option C | incorrect
+At 120 mm the square is so large that the total area is far above the minimum.
+@@ option D | incorrect
+A side of 180 mm needs more than the whole 340 mm of wire for the square.
+@@ takeaways | GATE takeaway
+Check that the second derivative is positive for a minimum.
+
+=== 2016 | EC-2 | 2 | EC | 11
+status: verified
+derived: 0.95
+@@ concept | Concept: zero eigenvalue
+A matrix has eigenvalue zero exactly when it is singular.
+@@ understanding | Understanding the question
+Find x that makes the determinant vanish.
+@@ solution | Step-by-step solution
+Row 3 is nearly $-2\times$ row 1 $=(-6,-4,-8)$. If $-9+x=-8$, rows 1 and 3 are proportional and $\det A=0$. So $x=1$.
+
+Expanding the determinant gives $\det A=3(x-1)$, confirming it.
+@@ final | Final answer
+**1**
+@@ takeaways | GATE takeaway
+Look for proportional rows before expanding.
+
+=== 2016 | EC-2 | 2 | EC | 12
+status: verified
+derived: 0.0
+@@ concept | Concept: analyticity
+A function containing $|z|$ non-trivially does not satisfy the Cauchy-Riemann equations in a region.
+@@ understanding | Understanding the question
+Find b that keeps f analytic.
+
+Recall which functions of z satisfy the Cauchy-Riemann equations.
+@@ solution | Step-by-step solution
+$2z^3$ is analytic everywhere. $|z|^3$ is real valued and non-constant, so it cannot satisfy the Cauchy-Riemann equations on any open region. The sum is analytic only if the non-analytic term disappears, so $b=0$.
+@@ final | Final answer
+**0**
+@@ takeaways | GATE takeaway
+A non-constant real valued function is never analytic.
+
+=== 2016 | EC-2 | 2 | EC | 13
+status: verified
+derived: B
+@@ concept | Concept: sign of derivative
+The function rises where $f'>0$ and falls where $f'<0$.
+@@ understanding | Understanding the question
+Study the sign of the derivative over the interval.
+@@ solution | Step-by-step solution
+$f'(x)=3x^2-6x=3x(x-2)$.
+- $-1<x<0$: $f'>0$, increasing.
+- $0<x<2$: $f'<0$, decreasing.
+- $2<x<3$: $f'>0$, increasing.
+
+It is a cubic with two turning points.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The derivative is negative between 0 and 2, so the function is not monotonic.
+@@ option B | correct
+The two roots of the derivative split the interval into rise, fall and rise.
+@@ option C | incorrect
+The function starts by rising at x = -1, where the derivative equals nine.
+@@ option D | incorrect
+There is a second turning point at x = 2 after which the function rises again.
+@@ takeaways | GATE takeaway
+Turning points are the simple roots of the derivative.
+
+=== 2016 | EC-2 | 2 | EC | 14
+status: verified
+derived: C
+@@ concept | Concept: graphical solution
+Count intersections of $y=\sin x$ and the line $y=x/2$.
+@@ understanding | Understanding the question
+Count how often the line crosses the sine curve.
+@@ solution | Step-by-step solution
+$x=0$ is one solution. The line has slope $\tfrac12<1$, so for $x>0$ the sine starts above it and crosses once, near $x=1.9$. By odd symmetry there is another near $-1.9$. For $|x|>2$, $|x/2|>1$, so there are no more.
+@@ final | Final answer
+**Option C - 3.**
+@@ option A | incorrect
+The origin is a solution, but two more exist symmetrically on either side.
+@@ option B | incorrect
+Solutions of an odd equation come in pairs plus zero, so the count is odd.
+@@ option C | correct
+They are x = 0 and approximately plus and minus 1.895 radians.
+@@ option D | incorrect
+The line leaves the range of sine beyond 2, so no further crossings occur.
+@@ takeaways | GATE takeaway
+Use the bound |sin x| <= 1 to limit the search.
+
+=== 2016 | EC-2 | 2 | EC | 15
+status: verified
+derived: 90
+@@ concept | Concept: ellipse traced by a vector
+The tip traces an ellipse; the minimum length is along the minor axis.
+@@ understanding | Understanding the question
+Find the direction of the vector when it is shortest.
+@@ solution | Step-by-step solution
+$$|\mathbf I|^2=225\cos^2\omega t+25\sin^2\omega t=25+200\cos^2\omega t.$$
+It is minimum when $\cos\omega t=0$. Then $\mathbf I=\pm5\hat{\mathbf y}$, which lies along the $y$ axis, so $\theta=90^\circ$.
+@@ final | Final answer
+**90**
+@@ takeaways | GATE takeaway
+The shortest vector of an ellipse lies along the minor axis.
+
+=== 2016 | EC-2 | 2 | EC | 16
+status: verified
+derived: B
+@@ concept | Concept: maximum power with a current load
+$P=(V_S-I_LR)\,I_L$.
+@@ understanding | Understanding the question
+Maximise the load power with respect to the load current.
+@@ solution | Step-by-step solution
+The load voltage is $V_S-I_LR$, so
+$$P=V_SI_L-I_L^2R,\qquad \frac{dP}{dI_L}=V_S-2I_LR=0.$$
+So $I_L=\dfrac{V_S}{2R}$.
+
+The source current equals the load current.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+At this current the derivative is still positive, so power can be increased.
+@@ option B | correct
+Half the source voltage then drops on R and half on the load, giving maximum power.
+@@ option C | incorrect
+At this current the whole voltage drops on R and the load absorbs no power.
+@@ option D | incorrect
+Very large current makes the load voltage negative, so it delivers power instead.
+@@ takeaways | GATE takeaway
+Maximum power still occurs at half the open-circuit voltage.
+
+=== 2016 | EC-2 | 2 | EC | 17
+status: verified
+derived: D
+@@ concept | Concept: first order step response
+$v(t)=v(\infty)+[v(0)-v(\infty)]e^{-t/\tau}$.
+@@ understanding | Understanding the question
+Find the initial value, final value and time constant.
+@@ solution | Step-by-step solution
+- Position 1: $v(0)=10\times\dfrac{2}{3+2}=4$ V.
+- Position 2: the right side has Thevenin voltage $5\times2=10$ V and resistance $4+2=6\ \Omega$. The $2\ \Omega$ in series with the current source has no effect.
+- $\tau=6\times0.1=0.6$ s, $v(\infty)=10$ V.
+
+$$V_C=10-6e^{-t/0.6}$$
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+It starts from zero and ends at 4 V, confusing the initial value with the final one.
+@@ option B | incorrect
+The time constant is wrong because the resistance seen is 6 ohms, not 5 ohms.
+@@ option C | incorrect
+The capacitor does not start uncharged, since it held 4 V in position 1.
+@@ option D | correct
+It starts at 4 V, ends at 10 V and has the correct 0.6 second time constant.
+@@ takeaways | GATE takeaway
+A resistor in series with a current source does not affect the Thevenin resistance.
+
+=== 2016 | EC-2 | 2 | EC | 18
+status: verified
+derived: 0.30
+@@ concept | Concept: parallel resonance current magnification
+$|I_L|/|I_R|=R/(\omega_0L)=Q$.
+@@ understanding | Understanding the question
+Find the quality factor of the parallel circuit.
+@@ solution | Step-by-step solution
+$$\omega_0=\frac1{\sqrt{LC}}=\frac{1}{\sqrt{10^{-2}\times10^{-5}}}=3162\ \text{rad/s},\qquad \omega_0L=31.6\ \Omega.$$
+Both elements share the same voltage, so
+$$\frac{|I_L|}{|I_R|}=\frac{R}{\omega_0L}=\frac{10}{31.6}=0.316.$$
+@@ final | Final answer
+**0.316** (accept 0.30 to 0.34)
+@@ takeaways | GATE takeaway
+For a parallel RLC, Q = R times sqrt(C/L).
+
+=== 2016 | EC-2 | 2 | EC | 19
+status: verified
+derived: 2.98
+@@ concept | Concept: T network z-parameters
+$z_{11}=Z_a+Z_c$, $z_{12}=Z_c$, $z_{22}=Z_b+Z_c$.
+@@ understanding | Understanding the question
+Extract the series arm on port 2 from the z-matrix.
+@@ solution | Step-by-step solution
+$Z_c=z_{12}=j\omega$. Then
+$$Z_b=z_{22}-z_{12}=3+2j\omega-j\omega=3+j\omega.$$
+So $R_b=3\ \Omega$.
+
+The other arm follows from z11 minus z12, but it is not needed here.
+@@ final | Final answer
+**3**
+@@ takeaways | GATE takeaway
+For a T network, the shunt arm is z12.
+
+=== 2016 | EC-2 | 2 | EC | 20
+status: verified
+derived: 0.24
+@@ concept | Concept: Parseval's theorem
+The energy of a sinc is the area of its squared rectangular spectrum.
+@@ understanding | Understanding the question
+Find the energy of a sinc pulse.
+
+Use the frequency domain to integrate the square.
+@@ solution | Step-by-step solution
+$x(t)=\text{sinc}(4t)$, whose transform is a rectangle of height $\tfrac14$ over $|f|<2$ Hz.
+$$E=\int|X(f)|^2df=\left(\tfrac14\right)^2\times4=0.25.$$
+@@ final | Final answer
+**0.25**
+@@ takeaways | GATE takeaway
+Energy of sinc(at) is 1/a. Energy of sinc(at) equals 1/a, so here it is 1/4.
+
+=== 2016 | EC-2 | 2 | EC | 21
+status: verified
+derived: D
+@@ concept | Concept: Ebers-Moll model
+It represents both junctions as diodes coupled by current sources, for any bias polarity.
+@@ understanding | Understanding the question
+Decide in which operating regions the model applies.
+@@ solution | Step-by-step solution
+The model writes the terminal currents with exponential terms in **both** junction voltages. Either junction may be forward or reverse biased, so it describes active, saturation, cut-off and reverse-active operation.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+The model includes the collector junction diode, so it is not limited to active mode.
+@@ option B | incorrect
+Reverse biasing both junctions is also covered, so cut-off is included.
+@@ option C | incorrect
+Forward biasing both junctions is handled, so saturation is included too.
+@@ option D | correct
+Its two coupled diode equations hold for every combination of junction bias.
+@@ takeaways | GATE takeaway
+Ebers-Moll is a large-signal model for all regions.
+
+=== 2016 | EC-2 | 2 | EC | 22
+status: verified
+derived: D
+@@ concept | Concept: MOSFET on resistance
+$R_{on}=\dfrac{1}{\mu C_{ox}\frac WL(V_{GS}-V_T)}$.
+@@ understanding | Understanding the question
+Find the statement that contradicts the resistance formula.
+@@ solution | Step-by-step solution
+From the formula, $R_{on}$ falls when $W$ rises, when $V_T$ falls or when $V_{GS}$ rises, and grows with $L$. A higher $V_{GS}$ creates more channel charge, so the resistance **decreases**.
+@@ final | Final answer
+**Option D is not correct.**
+@@ option A | incorrect
+A wider channel conducts more current, so this statement is true.
+@@ option B | incorrect
+A lower threshold raises the overdrive voltage, so this statement is true.
+@@ option C | incorrect
+A longer channel adds series resistance, so this statement is true.
+@@ option D | correct
+It is false, because increasing the gate voltage lowers the channel resistance.
+@@ takeaways | GATE takeaway
+Note the word NOT and check each dependence against Ron.
+
+=== 2016 | EC-2 | 2 | EC | 23
+status: verified
+derived: 0.25
+@@ concept | Concept: diode state assumption
+Assume the diode is off and check the voltage across it.
+@@ understanding | Understanding the question
+Determine whether the diode conducts and find the current in R2.
+@@ solution | Step-by-step solution
+With the diode off, the current is $2/(2+6)=0.25$ mA and the voltage across $R_1$ (and the diode) is $0.5$ V. This is less than $0.7$ V, so the diode is indeed off.
+
+$i_2=0.25$ mA.
+@@ final | Final answer
+**0.25 mA**
+@@ takeaways | GATE takeaway
+Always verify the assumed diode state.
+
+=== 2016 | EC-2 | 2 | EC | 24
+status: verified
+derived: 570
+@@ concept | Concept: Widlar current source
+$I_2R_2=V_T\ln(I_1/I_2)$.
+@@ understanding | Understanding the question
+Find the emitter resistor for a tenfold smaller output current.
+@@ solution | Step-by-step solution
+Since $V_{BE1}=V_{BE2}+I_2R_2$,
+$$R_2=\frac{V_T}{I_2}\ln\frac{I_1}{I_2}=\frac{26\ \text{mV}}{0.1\ \text{mA}}\ln10=598.7\ \Omega.$$
+@@ final | Final answer
+**598.7 Ω** (accept 570 to 610)
+@@ takeaways | GATE takeaway
+The Widlar source makes small currents with small resistors.
+
+=== 2016 | EC-2 | 2 | EC | 25
+status: verified
+derived: A
+@@ concept | Concept: mid-band approximation
+Large capacitors are shorts and tiny ones are opens in the mid-band.
+@@ understanding | Understanding the question
+State how each kind of capacitance behaves at mid-band frequencies.
+@@ solution | Step-by-step solution
+Coupling and bypass capacitors are large (µF), so their reactance is negligible in mid-band: **short**. Parasitic capacitances are tiny (pF), so their reactance is very large: **open**.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Small parasitics have huge reactance and large capacitors have tiny reactance.
+@@ option B | incorrect
+Open coupling capacitors would stop the signal from reaching the amplifier at all.
+@@ option C | incorrect
+Shorted parasitic capacitances would shunt the signal and destroy the gain.
+@@ option D | incorrect
+This is the reverse of the true behaviour of small and large capacitances.
+@@ takeaways | GATE takeaway
+Mid-band gain has no frequency dependence because all capacitors are idealised.
+
+=== 2016 | EC-2 | 2 | EC | 26
+status: verified
+derived: B
+@@ concept | Concept: transistor sizing
+Series transistors add resistance; the worst case for parallel ones is a single device on.
+@@ understanding | Understanding the question
+Size the NOR gate to match the inverter's delays.
+@@ solution | Step-by-step solution
+- **Pull-up:** two PMOS in series. Each must have half the resistance, so each needs **double** width.
+- **Pull-down:** two NMOS in parallel. In the worst case only one conducts, so each keeps the **same** width.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+Halving the NMOS width would double the worst case discharge time.
+@@ option B | correct
+It restores the series pull-up resistance and keeps the single NMOS discharge path.
+@@ option C | incorrect
+Narrower series PMOS devices would make charging four times slower.
+@@ option D | incorrect
+Unchanged PMOS in series would charge twice as slowly as in the inverter.
+@@ takeaways | GATE takeaway
+NOR needs wide series PMOS; NAND needs wide series NMOS.
+
+=== 2016 | EC-2 | 2 | EC | 27
+status: verified
+derived: 1.45
+@@ concept | Concept: ring counter
+The initial pattern circulates with period 5 clocks.
+@@ understanding | Understanding the question
+Find the fraction of time the OR output is high.
+@@ solution | Step-by-step solution
+The bits rotate each clock. Reading $(Q_3,Q_5)$ over five states:
+
+| State | Q1..Q5 | Q3 OR Q5 |
+|---|---|---|
+| 0 | 01010 | 0 |
+| 1 | 00101 | 1 |
+| 2 | 10010 | 0 |
+| 3 | 01001 | 1 |
+| 4 | 10100 | 1 |
+
+The output is high 3/5 of the time, so
+$$P=\frac35\times\frac{5^2}{10\,\text k}=1.5\ \text{mW}.$$
+The clock duty cycle does not matter for edge-triggered flip-flops.
+@@ final | Final answer
+**1.5 mW**
+@@ takeaways | GATE takeaway
+Outputs of edge-triggered counters change once per period, whatever the clock duty cycle.
+
+=== 2016 | EC-2 | 2 | EC | 28
+status: verified
+derived: A
+@@ concept | Concept: multiplexer implementation
+Each data input is the function evaluated at that select combination.
+@@ understanding | Understanding the question
+Express the carry for each value of A and B.
+@@ solution | Step-by-step solution
+$C_{out}=1$ when at least two of $A,B,C_{in}$ are 1.
+
+| AB | Cout |
+|---|---|
+| 00 | 0 |
+| 01 | $C_{in}$ |
+| 10 | $C_{in}$ |
+| 11 | 1 |
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It gives no carry for 00, passes Cin for one high bit and forces carry for two.
+@@ option B | incorrect
+With A and B both 0 there can be no carry, so I0 cannot be 1.
+@@ option C | incorrect
+Both A = B = 0 and A = B = 1 would wrongly depend on the input carry.
+@@ option D | incorrect
+For AB = 10 the carry depends on Cin, and for AB = 11 it is always 1.
+@@ takeaways | GATE takeaway
+Majority function: 0, C, C, 1.
+
+=== 2016 | EC-2 | 2 | EC | 29
+status: verified
+derived: 0.96
+@@ concept | Concept: initial value theorem
+$y'(0^+)$ equals the impulse response at $0^+$, $\lim_{s\to\infty}sG(s)$.
+@@ understanding | Understanding the question
+Find the initial slope of the step response.
+@@ solution | Step-by-step solution
+The derivative of the step response is the impulse response. So
+$$y'(0^+)=\lim_{s\to\infty}sG(s)=\lim_{s\to\infty}\frac{s(s-2)}{(s+1)(s+3)}=1.$$
+@@ final | Final answer
+**1**
+@@ takeaways | GATE takeaway
+Derivative of step response = impulse response.
+
+=== 2016 | EC-2 | 2 | EC | 30
+status: verified
+derived: A
+@@ concept | Concept: Nyquist plot of a first order system
+It is a circle between the values at $\omega=0$ and $\omega\to\infty$.
+@@ understanding | Understanding the question
+Locate the Nyquist circle relative to the point -1.
+@@ solution | Step-by-step solution
+$G(0)=0.25$ and $G(j\infty)=-0.5$. The full plot for $-\infty<\omega<\infty$ is a circle with these points as ends of a diameter on the real axis. The point $-1$ lies outside it, so there is **no** encirclement.
+@@ final | Final answer
+**Option A - zero.**
+@@ option A | correct
+The leftmost point of the plot is -0.5, so the point -1 is never enclosed.
+@@ option B | incorrect
+An anticlockwise encirclement would need the curve to reach beyond -1.
+@@ option C | incorrect
+A clockwise encirclement is impossible because -1 lies outside the circle.
+@@ option D | incorrect
+A single first order factor cannot wind twice around any point.
+@@ takeaways | GATE takeaway
+Check the end values at zero and infinite frequency first.
+
+=== 2016 | EC-2 | 2 | EC | 31
+status: verified
+derived: 1.74
+@@ concept | Concept: source coding theorem
+The minimum average length equals the entropy when probabilities are powers of one half.
+@@ understanding | Understanding the question
+Compute the entropy of the source.
+
+Use probabilities to get the entropy.
+@@ solution | Step-by-step solution
+$$H=\tfrac12(1)+\tfrac14(2)+\tfrac18(3)+\tfrac18(3)=1.75\ \text{bits}.$$
+A Huffman code with lengths 1, 2, 3, 3 achieves it.
+@@ final | Final answer
+**1.75**
+@@ takeaways | GATE takeaway
+Dyadic probabilities let Huffman coding reach the entropy exactly.
+
+=== 2016 | EC-2 | 2 | EC | 32
+status: verified
+derived: 15.9
+@@ concept | Concept: Nyquist bandwidth
+Minimum baseband bandwidth is half the symbol rate.
+@@ understanding | Understanding the question
+Find the symbol rate and then the bandwidth.
+@@ solution | Step-by-step solution
+$R_b=8000\times8=64$ kbps. Each 4-level symbol carries 2 bits, so $R_s=32$ ksymbol/s. The minimum bandwidth is $R_s/2=16$ kHz.
+@@ final | Final answer
+**16 kHz**
+@@ takeaways | GATE takeaway
+Bits per symbol = log2(number of levels).
+
+=== 2016 | EC-2 | 2 | EC | 33
+status: verified
+derived: A
+@@ concept | Concept: Lorentz force
+$\mathbf F=q\,\mathbf v\times\mathbf B$ acts only on the velocity component normal to B.
+@@ understanding | Understanding the question
+Combine the motions parallel and perpendicular to the field.
+@@ solution | Step-by-step solution
+The component $v_z$ is parallel to $\mathbf B$ and feels no force, so it stays constant. The perpendicular component $v_x$ is turned into a circle in the $xy$ plane. Circle plus steady drift along $z$ is a **helix**.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Uniform rotation in the transverse plane plus constant axial velocity gives a helix.
+@@ option B | incorrect
+A pure circle would need the velocity component along the field to be zero.
+@@ option C | incorrect
+Straight motion along z would need no velocity component across the field.
+@@ option D | incorrect
+The x velocity is continuously rotated by the field, so it cannot stay straight.
+@@ takeaways | GATE takeaway
+Velocity along B is unaffected; velocity across B circulates.
+
+=== 2016 | EC-2 | 2 | EC | 34
+status: verified
+derived: D
+@@ concept | Concept: plane wave quantities
+Power density is $|E|^2/(2\eta)$ and needs the wave impedance of the medium.
+@@ understanding | Understanding the question
+Find the quantity that needs information not given.
+@@ solution | Step-by-step solution
+- Polarization: the field has only an $x$ component, so it is linear.
+- $v_p=\omega/\beta$ and $v_g=d\omega/d\beta$ follow from $\beta(\omega)$.
+- Power flux needs $\eta=\sqrt{\mu/\varepsilon}$. $\beta$ gives only the product $\mu\varepsilon$, not the ratio.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+The single x component shows linear polarization, so this can be determined.
+@@ option B | incorrect
+Differentiating the known function beta of omega gives the group velocity.
+@@ option C | incorrect
+The ratio of omega to beta gives the phase velocity directly.
+@@ option D | correct
+The intrinsic impedance of the medium is unknown, so power cannot be found.
+@@ takeaways | GATE takeaway
+Beta fixes mu times epsilon; impedance needs mu over epsilon.
+
+=== 2016 | EC-2 | 2 | EC | 35
+status: verified
+derived: 32
+@@ concept | Concept: numerical aperture
+$\sin\theta_{max}=\sqrt{n_1^2-n_2^2}$.
+@@ understanding | Understanding the question
+Find the acceptance angle of the fibre.
+
+Also convert the sine of the angle to degrees.
+@@ solution | Step-by-step solution
+$$\sin\theta_{max}=\sqrt{1.5^2-1.4^2}=\sqrt{0.29}=0.5385,\qquad\theta_{max}=32.6^\circ.$$
+
+Snell's law at the end face combined with the critical angle at the core-cladding wall gives this numerical aperture for light entering from air.
+@@ final | Final answer
+**32.6°** (accept 32 to 33)
+@@ takeaways | GATE takeaway
+NA combines Snell's law at the face with total internal reflection at the wall.

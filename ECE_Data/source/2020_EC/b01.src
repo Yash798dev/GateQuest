@@ -142,7 +142,7 @@ The following figure shows the data of students enrolled in 5 years (2014 to 201
 (B) 23 : 8
 (C) 23 : 31
 (D) 31 : 23
-#FIG 3 0.27 0.082 0.67 0.284 | Bar chart of students (thousands) in schools P and Q for 2014 to 2018
+#FIG 3 0.27 0.082 0.67 0.300 | Bar chart of students (thousands) in schools P and Q for 2014 to 2018
 %C ratio of averages :: Averages over the same number of years reduce to a ratio of totals.
 %U Total school P's enrolment and the yearly differences.
 %S From the chart: P = 3, 5, 5, 6, 4 (total 23) and Q = 4, 7, 8, 7, 5. The differences are 1, 2, 3, 1, 1 (total 8). Ratio $=\frac{23/5}{8/5}=23:8$.
@@ -363,7 +363,7 @@ Which one of the following pole-zero plots corresponds to the transfer function 
 (B) Third order pole at the origin; zeros at z = −1, j and −j.
 (C) Third order pole at the origin; zeros at z = −1 and a conjugate pair on the unit circle in the right half plane.
 (D) Fourth order pole at the origin; zeros at z = 1, −1, j and −j.
-#FIG 6 0.08 0.450 0.50 0.868 | Pole-zero plots for options (A) and (B)
+#FIG 6 0.08 0.450 0.50 0.892 | Pole-zero plots for options (A) and (B)
 #FIG 7 0.08 0.028 0.50 0.445 | Pole-zero plots for options (C) and (D)
 %C zeros of an FIR filter :: Factor $H(z)$ to find the zeros; the causal FIR poles are at the origin.
 %U Factorise the transfer function of the four-tap filter.
@@ -377,7 +377,7 @@ Zeros: $z=1,\ \pm j$. Poles: three at the origin.
 %T Test z = 1 and z = −1 first to eliminate options.
 @Q 25 | Networks, Signals and Systems | Circuit Analysis | Easy | 7
 In the given circuit, the two-port network has the impedance matrix $[Z]=\begin{bmatrix}40&60\\60&120\end{bmatrix}$. The value of $Z_L$ for which maximum power is transferred to the load is ___________ Ω.
-#FIG 7 0.20 0.552 0.66 0.680 | 120 V source with 10 Ohm feeding a two-port Z network loaded by Z_L
+#FIG 7 0.14 0.552 0.68 0.680 | 120 V source with 10 Ohm feeding a two-port Z network loaded by Z_L
 %C output impedance of a two-port :: $Z_{out}=z_{22}-\frac{z_{12}z_{21}}{z_{11}+Z_s}$.
 %U Find the Thevenin impedance seen by the load.
 %S With source resistance 10 Ω:

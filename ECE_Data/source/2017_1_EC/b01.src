@@ -1,0 +1,596 @@
+@Q 1 | General Aptitude | Verbal Aptitude - Vocabulary | Easy | 21
+She has a sharp tongue and it can occasionally turn __________
+(A) hurtful
+(B) left
+(C) methodical
+(D) vital
+%C meaning of "sharp tongue" :: A "sharp tongue" is an idiom for a habit of speaking harshly or critically.
+%U Choose the word that completes what a sharp tongue can sometimes become.
+%S "To have a sharp tongue" means to speak in a cutting, critical way. Such speech can cause emotional pain, so the natural completion is that it can occasionally turn **hurtful**.
+%F **Option A - hurtful.**
+%oA It matches the idiom: harsh, cutting speech can easily cause pain to the listener.
+%oB "Turn left" is a direction and has no connection with a person's way of speaking.
+%oC "Methodical" means orderly and systematic, which does not follow from being sharp-tongued.
+%oD "Vital" means essential to life or very important, which does not fit the meaning here.
+%T Read an idiom as a whole and pick the word that agrees with its figurative meaning.
+@Q 2 | General Aptitude | Verbal Aptitude - Grammar | Easy | 21
+I __________ made arrangements had I __________ informed earlier.
+(A) could have, been
+(B) would have, being
+(C) had, have
+(D) had been, been
+%C third conditional :: An unreal past condition uses "had + past participle" in the if-clause and "would/could have + past participle" in the result clause.
+%U Complete an inverted conditional sentence about something that did not happen in the past.
+%S "Had I ____ informed earlier" is the inverted form of "if I had ____ informed earlier". The passive past perfect needs **been**: "had I been informed". The result clause needs a modal perfect: "I **could have** made arrangements".
+%F **Option A - could have, been.**
+%oA It gives a modal perfect in the result clause and the passive past perfect in the condition.
+%oB "Had I being informed" is ungrammatical because "had" must be followed by a past participle.
+%oC "I had made arrangements had I have informed" mixes tenses and breaks the conditional form.
+%oD "I had been made arrangements" is a wrong passive, since the speaker is the one making them.
+%T "Had I been X, I could have Y" is the inverted third conditional.
+@Q 3 | General Aptitude | Quantitative Aptitude - Percentages | Easy | 21
+In the summer, water consumption is known to decrease overall by 25%. A Water Board official states that in the summer household consumption decreases by 20%, while other consumption increases by 70%.
+
+Which of the following statements is correct?
+(A) The ratio of household to other consumption is 8/17
+(B) The ratio of household to other consumption is 1/17
+(C) The ratio of household to other consumption is 17/8
+(D) There are errors in the official's statement.
+%C weighted average of percentage changes :: The overall percentage change is a weighted average of the changes of the parts, so it must lie between the smallest and largest of them.
+%U Check whether the two part-wise changes can combine into an overall fall of 25%.
+%S Total consumption is household $H$ plus other $O$, with $H, O \ge 0$. The overall change is
+$$\frac{-20H + 70O}{H+O}\ \%.$$
+This is a weighted average of $-20\%$ and $+70\%$, so it must lie between those two values. The stated overall change of $-25\%$ is below $-20\%$. Solving $-20H+70O=-25(H+O)$ gives $95\,O=-5H$, which would need a negative consumption.
+%F **Option D - there are errors in the official's statement.**
+%oA With 8/17 the overall change would be a positive value, not a fall of 25 percent.
+%oB With 1/17 the other use dominates and total consumption would rise sharply in summer.
+%oC With 17/8 the weighted average is still positive, so it cannot give a 25 percent fall.
+%oD No non-negative split of consumption can give a fall bigger than the largest individual fall.
+%T A weighted average can never fall outside the range of the values being averaged.
+@Q 4 | General Aptitude | Quantitative Aptitude - Data Interpretation | Easy | 21
+40% of deaths on city roads may be attributed to drunken driving. The number of degrees needed to represent this as a slice of a pie chart is
+(A) 120
+(B) 144
+(C) 160
+(D) 212
+%C pie chart angle :: A share of $p\%$ takes $p\%$ of $360^\circ$.
+%U Convert a percentage share into the central angle of a pie slice.
+%S The full circle of $360^\circ$ stands for 100% of the deaths. A share of 40% therefore needs
+$$\frac{40}{100}\times 360^\circ = 144^\circ.$$
+%F **Option B - 144 degrees.**
+%oA An angle of 120 degrees is one third of the circle, about 33.3 percent rather than 40.
+%oB It equals 0.4 times 360 degrees, exactly the slice required for a 40 percent share.
+%oC An angle of 160 degrees corresponds to about 44.4 percent of the pie, which is too large.
+%oD An angle of 212 degrees is about 58.9 percent, close to the remaining share instead.
+%T One percent of a pie chart equals 3.6 degrees.
+@Q 5 | General Aptitude | Analytical Aptitude - Logical Reasoning | Medium | 22
+Some tables are shelves. Some shelves are chairs. All chairs are benches. Which of the following conclusions can be deduced from the preceding sentences?
+
+i. At least one bench is a table
+ii. At least one shelf is a bench
+iii. At least one chair is a table
+iv. All benches are chairs
+(A) Only i
+(B) Only ii
+(C) Only ii and iii
+(D) Only iv
+%C syllogisms :: A conclusion is valid only if it holds in every diagram consistent with the premises.
+%U Decide which statements must follow from the three premises.
+%S - **ii:** some shelves are chairs, and all chairs are benches. So those shelves are benches. It always holds.
+- **i** and **iii:** the tables that are shelves need not be the shelves that are chairs. We can draw a case with no table among the chairs or benches, so neither is forced.
+- **iv:** "all chairs are benches" does not imply its converse.
+%F **Option B - only ii.**
+%oA The tables and the benches can be completely separate while all premises remain true.
+%oB Every shelf that is a chair is also a bench, so at least one shelf must be a bench.
+%oC Statement iii is not forced, because the table-shelves may differ from the chair-shelves.
+%oD "All chairs are benches" cannot be reversed to say that all benches are chairs.
+%T "Some A are B" and "some B are C" give no link between A and C.
+@Q 6 | General Aptitude | Verbal Aptitude - Vocabulary | Easy | 22
+"If you are looking for a history of India, or for an account of the rise and fall of the British Raj, or for the reason of the cleaving of the subcontinent into two mutually antagonistic parts and the effects this mutilation will have in the respective sections, and ultimately on Asia, you will not find it in these pages; for though I have spent a lifetime in the country, I lived too near the seat of events, and was too intimately associated with the actors, to get the perspective needed for the impartial recording of these matters".
+
+Here, the word 'antagonistic' is closest in meaning to
+(A) impartial
+(B) argumentative
+(C) separated
+(D) hostile
+%C contextual synonym :: "Antagonistic" describes active opposition or enmity between parties.
+%U Find the word closest to "antagonistic" as used about the two parts of the subcontinent.
+%S The passage speaks of the subcontinent being cleft into two "mutually antagonistic parts". The separation is already conveyed by "cleaving"; "antagonistic" adds that the two parts are opposed to each other as enemies, that is, **hostile**.
+%F **Option D - hostile.**
+%oA "Impartial" means unbiased and neutral, which is nearly the opposite of being antagonistic.
+%oB "Argumentative" describes a person fond of arguing and is too mild for two opposed nations.
+%oC "Separated" only repeats the idea of cleaving and does not express enmity between the parts.
+%oD It conveys opposition and enmity, which is exactly what "mutually antagonistic" means.
+%T Choose the synonym that keeps the meaning of the sentence, not one that repeats a nearby idea.
+@Q 7 | General Aptitude | Analytical Aptitude - Seating Arrangement | Medium | 22
+S, T, U, V, W, X, Y, and Z are seated around a circular table. T's neighbours are Y and V. Z is seated third to the left of T and second to the right of S. U's neighbours are S and Y; and T and W are not seated opposite each other. Who is third to the left of V?
+(A) X
+(B) W
+(C) U
+(D) T
+%C circular arrangement :: Fix one person, then place the others using relative offsets.
+%U Arrange eight people around a table and find the person three places to the left of V.
+%S Number the seats 0 to 7, with "left" meaning $+1$, and put T at seat 0.
+- Z is third to the left of T, so Z is at seat 3.
+- Z is second to the right of S, so S is at seat 5.
+- U sits between S and Y, and Y is next to T. So U is at seat 6 and Y at seat 7.
+- T's other neighbour V is at seat 1.
+
+Seats 2 and 4 remain for W and X. Seat 4 is opposite T, so W cannot be there: W is at 2 and X at 4. Third to the left of V is seat $1+3=4$, which is **X**.
+%F **Option A - X.**
+%oA X occupies the seat opposite T, which is exactly three places to the left of V.
+%oB W sits one place to the left of V, between V and Z, not three places away.
+%oC U sits between S and Y on the other side of the table from that position.
+%oD T is V's immediate neighbour, only one place to the right of V.
+%T Use the "not opposite" clue last to decide between the two remaining seats.
+@Q 8 | General Aptitude | Quantitative Aptitude - Speed and Distance | Medium | 22
+Trucks (10 m long) and cars (5 m long) go on a single lane bridge. There must be a gap of at least 20 m after each truck and a gap of at least 15 m after each car. Trucks and cars travel at a speed of 36 km/h. If cars and trucks go alternately, what is the maximum number of vehicles that can use the bridge in one hour?
+(A) 1440
+(B) 1200
+(C) 720
+(D) 600
+%C traffic flow :: Vehicles passing per unit time equals speed divided by the road length each vehicle occupies.
+%U Find how much road a truck-car pair needs and how many pairs pass a point in one hour.
+%S A truck with its gap occupies $10+20=30$ m and a car with its gap $5+15=20$ m, so one pair occupies 50 m.
+
+The speed is $36$ km/h $=10$ m/s, so a pair passes every $5$ s. In one hour, $3600/5=720$ pairs pass, which is **1440 vehicles**.
+%F **Option A - 1440.**
+%oA It counts 720 truck-car pairs per hour, and each pair contains two vehicles.
+%oB This would need an average of 30 m per vehicle, but the average here is only 25 m.
+%oC This is the number of truck-car pairs, not the number of individual vehicles.
+%oD This would need 60 m of road for every vehicle, far more than the rules demand.
+%T Convert km/h to m/s by multiplying by 5/18, and remember to count both vehicles in a pair.
+@Q 9 | General Aptitude | Quantitative Aptitude - Permutations and Combinations | Easy | 23
+There are 3 Indians and 3 Chinese in a group of 6 people. How many subgroups of this group can we choose so that every subgroup has at least one Indian?
+(A) 56
+(B) 52
+(C) 48
+(D) 44
+%C complement counting :: Count all subsets and remove those that break the condition.
+%U Count the subsets of six people that include at least one Indian.
+%S A set of 6 people has $2^6=64$ subsets. Subsets containing **no** Indian are chosen only from the 3 Chinese: $2^3=8$, including the empty set. So the number with at least one Indian is
+$$64-8=56.$$
+Direct check: $(2^3-1)\times 2^3 = 7\times 8 = 56$.
+%F **Option A - 56.**
+%oA It equals all 64 subsets minus the 8 subsets made only of Chinese members.
+%oB It removes 12 subsets, but only 8 subsets have no Indian member at all.
+%oC It removes 16 subsets, which double counts the groups that lack an Indian.
+%oD It removes 20 subsets, far more than the number without any Indian.
+%T "At least one" problems are fastest with total minus none.
+@Q 10 | General Aptitude | Analytical Aptitude - Data Interpretation | Medium | 23
+A contour line joins locations having the same height above the mean sea level. The following is a contour plot of a geographical region. Contour lines are shown at 25 m intervals in this plot.
+
+The path from P to Q is best described by
+(A) Up-Down-Up-Down
+(B) Down-Up-Down-Up
+(C) Down-Up-Down
+(D) Up-Down-Up
+#FIG 23 0.21 0.283 0.81 0.515 | Contour plot with the dashed path from P on the left hill to Q beyond the right hill.
+%C reading contour maps :: Moving towards the centre of nested contours goes uphill; moving away from it goes downhill.
+%U Follow the dashed path and note how the contour heights change along it.
+%S 1. P lies inside the innermost contour of the left hill, a peak. Leaving P, the path crosses contours of decreasing height, so it goes **down**.
+2. It then crosses the low ground between the two hills and moves into the nested contours of the right hill, crossing lines of increasing height up to the 575 m contour, so it goes **up**.
+3. Q lies outside the inner contours of the right hill, so after the summit region the path goes **down** again.
+%F **Option C - Down-Up-Down.**
+%oA The path cannot start going up, because P is already at the top of the left hill.
+%oB It ends with a fourth climb, but the last stretch towards Q loses height.
+%oC Descent from the left peak, climb on the right hill and a final descent match the plot.
+%oD The path starts from a summit, so its first movement has to be downhill.
+%T Read the trend of contour values, not the shape of the path on the page.
+@Q 11 | Engineering Mathematics | Linear Algebra | Easy | 2
+Consider the $5\times5$ matrix
+$$A=\begin{bmatrix}1&2&3&4&5\\5&1&2&3&4\\4&5&1&2&3\\3&4&5&1&2\\2&3&4&5&1\end{bmatrix}.$$
+It is given that $A$ has only one real eigenvalue. Then the real eigenvalue of $A$ is
+(A) $-2.5$
+(B) $0$
+(C) $15$
+(D) $25$
+%C eigenvalue of a constant row-sum matrix :: If every row of a matrix sums to $s$, then $s$ is an eigenvalue with eigenvector $[1,1,\dots,1]^T$.
+%U Find the single real eigenvalue of this circulant matrix.
+%S Every row contains the numbers 1 to 5 once, so each row sums to $15$. Hence
+$$A\begin{bmatrix}1\\1\\1\\1\\1\end{bmatrix}=15\begin{bmatrix}1\\1\\1\\1\\1\end{bmatrix},$$
+so $\lambda=15$ is a real eigenvalue. Since there is only one real eigenvalue, it must be 15. (The other four are complex conjugate pairs.)
+%F **Option C - 15.**
+%oA The value -2.5 is the real part of complex eigenvalue pairs' average, not a real eigenvalue.
+%oB Zero would make the matrix singular, but this circulant has no zero eigenvalue.
+%oC It is the common row sum, with the all-ones vector as its eigenvector.
+%oD The value 25 does not equal the row sum, so the all-ones vector cannot produce it.
+%T Check the row sums first whenever a matrix has an obvious repeating pattern.
+@Q 12 | Engineering Mathematics | Linear Algebra | Easy | 2
+The rank of the matrix $M=\begin{bmatrix}5&10&10\\1&0&2\\3&6&6\end{bmatrix}$ is
+(A) 0
+(B) 1
+(C) 2
+(D) 3
+%C rank :: Rank is the number of linearly independent rows.
+%U Count how many rows of the matrix are independent.
+%S Row 3 is $\tfrac35$ times row 1, since $\tfrac35(5,10,10)=(3,6,6)$. So the rank is at most 2.
+
+Rows 1 and 2 are not multiples of each other, because row 2 has a zero in the second position while row 1 does not. So they are independent and the rank is exactly 2.
+%F **Option C - rank 2.**
+%oA Only the zero matrix has rank zero, and this matrix has many non-zero entries.
+%oB Rank 1 needs every row to be a multiple of one row, but row 2 is not a multiple of row 1.
+%oC Two rows are independent and the third is a multiple of the first, giving rank two.
+%oD Rank 3 needs a non-zero determinant, but proportional rows make the determinant zero.
+%T Look for proportional rows before expanding a determinant.
+@Q 13 | Engineering Mathematics | Differential Equations | Medium | 2
+Consider the following statements about the linear dependence of the real valued functions $y_1=1$, $y_2=x$ and $y_3=x^2$, over the field of real numbers.
+
+I. $y_1$, $y_2$ and $y_3$ are linearly independent on $-1\le x\le0$
+II. $y_1$, $y_2$ and $y_3$ are linearly dependent on $0\le x\le1$
+III. $y_1$, $y_2$ and $y_3$ are linearly independent on $0\le x\le1$
+IV. $y_1$, $y_2$ and $y_3$ are linearly dependent on $-1\le x\le0$
+
+Which one among the following is correct?
+(A) Both I and II are true
+(B) Both I and III are true
+(C) Both II and IV are true
+(D) Both III and IV are true
+%C linear independence of functions :: Functions are independent on an interval if $c_1y_1+c_2y_2+c_3y_3=0$ for all $x$ there forces all $c_i=0$.
+%U Decide whether $1, x, x^2$ are independent on each of the two intervals.
+%S Suppose $c_1+c_2x+c_3x^2=0$ for every $x$ in an interval. A non-zero polynomial of degree at most 2 has at most two roots, but an interval has infinitely many points. So $c_1=c_2=c_3=0$.
+
+This holds on any interval, so the functions are independent on both $[-1,0]$ and $[0,1]$. The Wronskian equals $2\ne0$, which confirms it.
+%F **Option B - both I and III are true.**
+%oA Statement II is false, since no non-trivial combination vanishes on the whole of [0, 1].
+%oB The functions are independent on both intervals, which is exactly what I and III say.
+%oC Both II and IV claim dependence, but the Wronskian is 2 everywhere.
+%oD Statement IV is false, since the functions are also independent on [-1, 0].
+%T A non-zero Wronskian proves independence; powers of x are independent on every interval.
+@Q 14 | Engineering Mathematics | Probability and Statistics | Easy | 3
+Three fair cubical dice are thrown simultaneously. The probability that all three dice have the same number of dots on the faces showing up is (up to third decimal place) ______.
+%C classical probability :: Probability is favourable outcomes divided by total equally likely outcomes.
+%U Find the chance that three dice show identical faces.
+%S Total outcomes: $6^3=216$. Favourable outcomes are $(1,1,1),(2,2,2),\dots,(6,6,6)$, which is 6.
+$$P=\frac{6}{216}=\frac1{36}=0.02778\approx0.028$$
+%F **0.028** (accept 0.027 to 0.028)
+%T After the first die, each remaining die must match it: $(1/6)^2$.
+@Q 15 | Networks, Signals and Systems | LTI Systems | Medium | 3
+Consider the following statements for continuous-time linear time invariant (LTI) systems.
+
+I. There is no bounded input bounded output (BIBO) stable system with a pole in the right half of the complex plane.
+II. There is no causal and BIBO stable system with a pole in the right half of the complex plane.
+
+Which one among the following is correct?
+(A) Both I and II are true
+(B) Both I and II are not true
+(C) Only I is true
+(D) Only II is true
+%C ROC, causality and stability :: An LTI system is stable if the ROC includes the $j\omega$ axis and causal if the ROC is to the right of the rightmost pole.
+%U Check how a right half plane pole affects stability with and without causality.
+%S - A pole at $s=a>0$ does not by itself prevent stability. With the left-sided response $h(t)=-e^{at}u(-t)$, the ROC is $\mathrm{Re}(s)<a$, which includes the $j\omega$ axis. The system is stable but not causal. So **I is false**.
+- A causal system has its ROC to the right of all poles. With a pole in the RHP, that region cannot include the $j\omega$ axis, so it is unstable. So **II is true**.
+%F **Option D - only II is true.**
+%oA Statement I fails because an anticausal system can be stable with a right half plane pole.
+%oB Statement II is true, so it is wrong to say that neither statement holds.
+%oC This picks the false statement and rejects the true one, which is the reverse of the facts.
+%oD Only the causal case forces instability when a pole lies in the right half plane.
+%T Stability is decided by the ROC, not by pole positions alone.
+@Q 16 | Networks, Signals and Systems | Discrete-time Signals | Easy | 3
+Consider a single input single output discrete-time system with $x[n]$ as input and $y[n]$ as output, where the two are related as
+$$y[n]=\begin{cases}n\,|x[n]|, & 0\le n\le10\\ x[n]-x[n-1], & \text{otherwise.}\end{cases}$$
+Which one of the following statements is true about the system?
+(A) It is causal and stable
+(B) It is causal but not stable
+(C) It is not causal but stable
+(D) It is neither causal nor stable
+%C causality and BIBO stability :: Causal means the output uses no future input; stable means every bounded input gives a bounded output.
+%U Test this piecewise system for causality and stability.
+%S **Causality:** $y[n]$ uses only $x[n]$ and $x[n-1]$, never a future sample. So it is causal.
+
+**Stability:** let $|x[n]|\le M$. For $0\le n\le10$, $|y[n]|\le 10M$. Elsewhere $|y[n]|\le 2M$. The factor $n$ does not grow without limit because it is used only up to 10. So the output is bounded and the system is stable.
+%F **Option A - causal and stable.**
+%oA No future samples are used and the output is bounded by ten times the input bound.
+%oB The multiplier n is limited to at most 10, so the output cannot grow without bound.
+%oC No term such as x[n+1] appears anywhere, so the system cannot be non-causal.
+%oD Both properties hold, so denying causality and stability is wrong on each count.
+%T A time-varying gain only breaks stability if it is unbounded.
+@Q 17 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 4
+In the circuit shown, the positive angular frequency $\omega$ (in radians per second) at which the magnitude of the phase difference between the voltages $V_1$ and $V_2$ equals $\frac{\pi}{4}$ radians, is ________.
+#FIG 4 0.29 0.176 0.70 0.318 | Source 100 cos(ωt) driving a series 1 Ω, 1 H and 1 Ω; V2 is across the 1 Ω plus 1 H, V1 across the last 1 Ω.
+%C phasor voltage division :: In a series circuit the current is common, so the phase difference of two voltages equals the difference of their impedance angles.
+%U Find the frequency where the two voltages differ in phase by 45 degrees.
+%S The same current $I$ flows through all series elements.
+- $V_1 = I\times 1$, which is in phase with $I$.
+- $V_2 = I(1+j\omega)$, which leads $I$ by $\tan^{-1}\omega$.
+
+The phase difference is therefore $\tan^{-1}\omega$. Setting $\tan^{-1}\omega=\pi/4$ gives $\omega=1$ rad/s.
+%F **1 rad/s**
+%T Use the common series current as the phase reference.
+@Q 18 | Networks, Signals and Systems | Continuous-time Signals | Medium | 4
+A periodic signal $x(t)$ has a trigonometric Fourier series expansion
+$$x(t)=a_0+\sum_{n=1}^{\infty}\left(a_n\cos n\omega_0 t+b_n\sin n\omega_0 t\right)$$
+If $x(t)=-x(-t)=-x(t-\pi/\omega_0)$, we can conclude that
+(A) $a_n$ are zero for all $n$ and $b_n$ are zero for $n$ even
+(B) $a_n$ are zero for all $n$ and $b_n$ are zero for $n$ odd
+(C) $a_n$ are zero for $n$ even and $b_n$ are zero for $n$ odd
+(D) $a_n$ are zero for $n$ odd and $b_n$ are zero for $n$ even
+%C Fourier series symmetry :: Odd symmetry removes cosine terms; half-wave symmetry removes even harmonics.
+%U Use the two symmetries of $x(t)$ to find which coefficients vanish.
+%S The period is $T=2\pi/\omega_0$, so $\pi/\omega_0=T/2$.
+- $x(t)=-x(-t)$ means $x$ is **odd**, so $a_0=0$ and $a_n=0$ for all $n$.
+- $x(t)=-x(t-T/2)$ is **half-wave symmetry**, so only odd harmonics exist. Hence $b_n=0$ for even $n$.
+%F **Option A - all $a_n$ are zero and $b_n$ are zero for even $n$.**
+%oA Odd symmetry removes every cosine and half-wave symmetry removes the even sines.
+%oB Half-wave symmetry keeps the odd harmonics, so the odd sine terms must not vanish.
+%oC An odd signal has no cosine terms at all, so odd cosines cannot survive as implied here.
+%oD This keeps even cosine terms, which an odd function cannot contain.
+%T Odd gives sines only; half-wave gives odd harmonics only.
+@Q 19 | Electronic Devices | Energy Bands and Semiconductors | Easy | 4
+A bar of Gallium Arsenide (GaAs) is doped with Silicon such that the Silicon atoms occupy Gallium and Arsenic sites in the GaAs crystal. Which one of the following statements is true?
+(A) Silicon atoms act as $p$-type dopants in Arsenic sites and $n$-type dopants in Gallium sites
+(B) Silicon atoms act as $n$-type dopants in Arsenic sites and $p$-type dopants in Gallium sites
+(C) Silicon atoms act as $p$-type dopants in Arsenic as well as Gallium sites
+(D) Silicon atoms act as $n$-type dopants in Arsenic as well as Gallium sites
+%C amphoteric dopant :: A group IV atom donates an electron on a group III site and accepts one on a group V site.
+%U Decide how silicon behaves on each sublattice of GaAs.
+%S Gallium is group III, arsenic is group V and silicon is group IV.
+- On a **Ga** site, Si has one more valence electron than needed, so it is a **donor** (n-type).
+- On an **As** site, Si has one electron fewer than needed, so it is an **acceptor** (p-type).
+
+Silicon is therefore an amphoteric dopant in GaAs.
+%F **Option A - p-type on As sites, n-type on Ga sites.**
+%oA One fewer electron than arsenic and one more than gallium gives exactly these two roles.
+%oB This reverses the roles; an extra electron relative to gallium cannot make an acceptor.
+%oC On a gallium site silicon has a spare electron, so it cannot be p-type there.
+%oD On an arsenic site silicon is short of one electron, so it cannot be n-type there.
+%T Compare the dopant's group with the group of the atom it replaces.
+@Q 20 | Electronic Devices | P-N Junction and Zener Diode | Medium | 5
+An $n^+$-$n$ Silicon device is fabricated with uniform and non-degenerate donor doping concentrations of $N_{D1}=1\times10^{18}$ cm$^{-3}$ and $N_{D2}=1\times10^{15}$ cm$^{-3}$ corresponding to the $n^+$ and $n$ regions respectively. At the operational temperature $T$, assume complete impurity ionization, $kT/q=25$ mV, and intrinsic carrier concentration to be $n_i=1\times10^{10}$ cm$^{-3}$. What is the magnitude of the built-in potential of this device?
+(A) 0.748 V
+(B) 0.460 V
+(C) 0.288 V
+(D) 0.173 V
+%C built-in potential of a high-low junction :: For an $n^+$-$n$ junction, $V_{bi}=\frac{kT}{q}\ln\frac{N_{D1}}{N_{D2}}$.
+%U Find the contact potential between two differently doped n-type regions.
+%S In equilibrium the Fermi level is flat, and $n=N_D$ on each side. So
+$$V_{bi}=\frac{kT}{q}\ln\frac{N_{D1}}{N_{D2}}=0.025\ln(10^3)=0.025\times6.908=0.1727\ \text{V}.$$
+The intrinsic concentration cancels out.
+%F **Option D - 0.173 V.**
+%oA This is close to using a p-n formula with the product of the two doping levels.
+%oB This equals 0.025 times ln of the heavy doping over ni, ignoring the lighter side.
+%oC This is 0.025 times ln of the light doping over ni, which is only one side's Fermi shift.
+%oD It is the thermal voltage times the natural log of the doping ratio of one thousand.
+%T For like-type junctions use the ratio of dopings, not their product over ni squared.
+@Q 21 | Electronic Devices | BJT | Medium | 5
+For a narrow base PNP BJT, the excess minority carrier concentrations ($\Delta n_E$ for emitter, $\Delta p_B$ for base, $\Delta n_C$ for collector) normalized to equilibrium minority carrier concentrations ($n_{E0}$ for emitter, $p_{B0}$ for base, $n_{C0}$ for collector) in the quasi-neutral emitter, base and collector regions are shown below. Which one of the following biasing modes is the transistor operating in?
+(A) Forward active
+(B) Saturation
+(C) Inverse active
+(D) Cutoff
+#FIG 5 0.15 0.36 0.85 0.575 | Normalized excess minority carrier profiles: -1 at both sides of the emitter junction and 10^5 at both sides of the collector junction.
+%C law of the junction :: At a junction edge $\Delta n/n_0=e^{V/V_T}-1$; it is $-1$ under reverse bias and large and positive under forward bias.
+%U Read the bias of each junction from the carrier values at its edges.
+%S At the emitter-base junction the normalized excess values are $-1$, so $e^{V_{EB}/V_T}\approx0$: the **emitter junction is reverse biased**.
+
+At the collector-base junction the values are $+10^5$: the **collector junction is forward biased**.
+
+Reverse-biased emitter with forward-biased collector is the **inverse active** mode.
+%F **Option C - inverse active.**
+%oA Forward active needs positive excess carriers at the emitter junction, not minus one.
+%oB Saturation needs both junctions forward biased, but the emitter junction shows depletion.
+%oC The emitter junction is reverse biased and the collector junction forward biased.
+%oD Cutoff needs both junctions reverse biased, yet the collector side shows large injection.
+%T A value of -1 means reverse bias; a large positive value means forward bias.
+@Q 22 | Analog Circuits | Op-amp Circuits | Medium | 5
+For the operational amplifier circuit shown, the output saturation voltages are $\pm15$ V. The upper and lower threshold voltages for the circuit are, respectively,
+(A) +5 V and -5 V
+(B) +7 V and -3 V
+(C) +3 V and -7 V
+(D) +3 V and -3 V
+#FIG 5 0.32 0.744 0.69 0.945 | Inverting Schmitt trigger: input at the inverting terminal; 10 kΩ from output to the non-inverting node and 5 kΩ from that node to a 3 V source.
+%C Schmitt trigger thresholds :: The thresholds are the values of $V_+$ for the two saturated output levels.
+%U Find the non-inverting node voltage when the output is at +15 V and at -15 V.
+%S No current enters the op-amp, so by superposition at the non-inverting node:
+$$V_+=\frac{5V_{out}+10(3)}{15}=\frac{V_{out}+6}{3}.$$
+- $V_{out}=+15$ V gives $V_+=+7$ V (upper threshold).
+- $V_{out}=-15$ V gives $V_+=-3$ V (lower threshold).
+%F **Option B - +7 V and -3 V.**
+%oA These are the thresholds only if the 3 V source were replaced by ground.
+%oB The 3 V source shifts the symmetric thresholds of plus and minus 5 V upward by 2 V.
+%oC This applies the offset with the wrong sign, shifting both thresholds downward.
+%oD The 3 V source value is not itself a threshold; the divider must be applied to the output.
+%T A reference source in the feedback divider shifts the centre of the hysteresis loop.
+@Q 23 | Analog Circuits | Op-amp Circuits | Easy | 6
+A good transconductance amplifier should have
+(A) high input resistance and low output resistance
+(B) low input resistance and high output resistance
+(C) high input and output resistances
+(D) low input and output resistances
+%C ideal amplifier types :: A transconductance amplifier takes a voltage in and delivers a current out.
+%U Choose the input and output resistances of a voltage-to-current amplifier.
+%S The input is a **voltage**: to take the whole source voltage without loading it, $R_{in}$ should be high.
+
+The output is a **current**: to deliver it fully to the load, like a current source, $R_{out}$ should be high.
+%F **Option C - high input and output resistances.**
+%oA This describes a voltage amplifier, whose output should behave like a voltage source.
+%oB This describes a current amplifier, which senses current and supplies current.
+%oC A voltage sensing input and a current source output both call for high resistance.
+%oD Low input resistance would load the voltage source and reduce the sensed signal.
+%T Voltage ports: high in, low out. Current ports: low in, high out.
+@Q 24 | Analog Circuits | BJT and MOSFET Amplifiers | Easy | 6
+The Miller effect in the context of a Common Emitter amplifier explains
+(A) an increase in the low-frequency cutoff frequency
+(B) an increase in the high-frequency cutoff frequency
+(C) a decrease in the low-frequency cutoff frequency
+(D) a decrease in the high-frequency cutoff frequency
+%C Miller effect :: A capacitance bridging an inverting gain stage appears at the input multiplied by $(1+|A_v|)$.
+%U Identify which cutoff frequency the Miller capacitance affects and in which direction.
+%S The base-collector capacitance $C_\mu$ is between input and output of an inverting stage. Referred to the input it becomes $C_\mu(1+|A_v|)$. This large capacitance forms a low-pass filter with the source resistance, so the **upper (high-frequency) cutoff is reduced**.
+%F **Option D - a decrease in the high-frequency cutoff frequency.**
+%oA The low-frequency cutoff is set by coupling and bypass capacitors, not by Miller effect.
+%oB A larger effective input capacitance can only lower the upper cutoff, never raise it.
+%oC Miller capacitance is far too small to matter at low frequencies, where it acts as open.
+%oD The multiplied input capacitance creates a lower-frequency pole and shrinks bandwidth.
+%T Miller effect trades gain for bandwidth in inverting stages.
+@Q 25 | Digital Circuits | Sequential Circuits | Medium | 6
+In the latch circuit shown, the NAND gates have non-zero, but unequal propagation delays. The present input condition is: P = Q = '0'. If the input condition is changed simultaneously to P = Q = '1', the outputs X and Y are
+(A) X = '1', Y = '1'
+(B) either X = '1', Y = '0' or X = '0', Y = '1'
+(C) either X = '1', Y = '1' or X = '0', Y = '0'
+(D) X = '0', Y = '0'
+#FIG 6 0.37 0.627 0.675 0.76 | Cross-coupled NAND latch with inputs P and Q and outputs X and Y.
+%C race condition in an SR latch :: Releasing both inputs of a NAND latch together leaves the final state to whichever gate is faster.
+%U Find the final outputs when both NAND inputs go from 0 to 1 at the same instant.
+%S With $P=Q=0$, both outputs are 1. When $P=Q=1$, each gate becomes an inverter of the other output, and both want to go to 0.
+
+Since the delays are unequal, one gate switches first. If X falls first, Y sees a 0 and stays at 1. If Y falls first, X stays at 1. So the latch settles to complementary outputs, which one depends on the delays.
+%F **Option B - either X = 1, Y = 0 or X = 0, Y = 1.**
+%oA Both outputs at 1 is unstable once both inputs are 1, since NAND(1, 1) is 0.
+%oB The faster gate wins the race and forces the other output to remain high.
+%oC The states 1,1 and 0,0 are not stable for a cross-coupled NAND pair with both inputs high.
+%oD Both outputs cannot remain 0, because a 0 on either feedback path forces the other to 1.
+%T P = Q = 0 followed by 1,1 is the classic forbidden transition of a NAND latch.
+@Q 26 | Digital Circuits | Computer Organization | Easy | 7
+The clock frequency of an 8085 microprocessor is 5 MHz. If the time required to execute an instruction is 1.4 $\mu$s, then the number of T-states needed for executing the instruction is
+(A) 1
+(B) 6
+(C) 7
+(D) 8
+%C T-states :: One T-state equals one period of the processor clock.
+%U Convert the execution time into a count of clock periods.
+%S One T-state lasts $T=\dfrac{1}{5\ \text{MHz}}=0.2\ \mu$s. Therefore
+$$N=\frac{1.4\ \mu\text{s}}{0.2\ \mu\text{s}}=7\ \text{T-states}.$$
+%F **Option C - 7.**
+%oA One T-state lasts only 0.2 microseconds, far less than the given execution time.
+%oB Six T-states would take 1.2 microseconds, which is shorter than the stated time.
+%oC Seven periods of 0.2 microseconds add up to exactly 1.4 microseconds.
+%oD Eight T-states would need 1.6 microseconds, longer than the stated time.
+%T Number of T-states = execution time x clock frequency.
+@Q 27 | Digital Circuits | Sequential Circuits | Medium | 7
+Consider the D-Latch shown in the figure, which is transparent when its clock input CK is high and has zero propagation delay. In the figure, the clock signal CLK1 has a 50% duty cycle and CLK2 is a one-fifth period delayed version of CLK1. The duty cycle at the output of the latch in percentage is __________.
+#FIG 7 0.115 0.372 0.885 0.51 | Timing of CLK1 and CLK2 (delayed by T/5) and a D-latch with D = CLK1 and CK = CLK2.
+%C transparent latch :: Q follows D while CK is high and holds its value while CK is low.
+%U Track the latch output over one period of the clocks.
+%S Take one period $T$ starting at a rising edge of CLK1.
+- CLK1 (D) is high from $0$ to $0.5T$.
+- CLK2 (CK) is high from $0.2T$ to $0.7T$.
+
+| Interval | CK | D | Q |
+|---|---|---|---|
+| $0$ to $0.2T$ | low | 1 | holds 0 |
+| $0.2T$ to $0.5T$ | high | 1 | 1 |
+| $0.5T$ to $0.7T$ | high | 0 | 0 |
+| $0.7T$ to $T$ | low | 0 | holds 0 |
+
+Q is high for $0.3T$, so the duty cycle is **30%**.
+%F **30**
+%T For a latch, output high = overlap of CK high with D high, plus any time a stored 1 is held.
+@Q 28 | Control Systems | Transient and Steady-state Analysis | Medium | 7
+The open loop transfer function
+$$G(s)=\frac{(s+1)}{s^p(s+2)(s+3)}$$
+where $p$ is an integer, is connected in unity feedback configuration as shown in the figure. Given that the steady state error is zero for unit step input and is 6 for unit ramp input, the value of the parameter $p$ is ________.
+#FIG 7 0.27 0.74 0.72 0.835 | Unity negative feedback loop around G(s).
+%C system type and steady-state error :: A type-1 system has zero step error and a finite ramp error $1/K_v$.
+%U Use the two error values to find the number of integrators.
+%S Zero step error requires at least one integrator: $p\ge1$. A finite, non-zero ramp error occurs only for type 1, so $p=1$.
+
+Check: $K_v=\lim_{s\to0}sG(s)=\dfrac{1}{2\times3}=\dfrac16$, so $e_{ss}=1/K_v=6$. This matches.
+%F **1**
+%T Finite ramp error means exactly one pole at the origin.
+@Q 29 | Control Systems | Frequency Response, Bode and Nyquist Plots | Easy | 8
+Consider a stable system with transfer function
+$$G(s)=\frac{s^p+b_1s^{p-1}+\cdots+b_p}{s^q+a_1s^{q-1}+\cdots+a_q}$$
+where $b_1,\dots,b_p$ and $a_1,\dots,a_q$ are real valued constants. The slope of the Bode log magnitude curve of $G(s)$ converges to $-60$ dB/decade as $\omega\to\infty$. A possible pair of values for $p$ and $q$ is
+(A) $p=0$ and $q=3$
+(B) $p=1$ and $q=7$
+(C) $p=2$ and $q=3$
+(D) $p=3$ and $q=5$
+%C high-frequency Bode slope :: As $\omega\to\infty$ the slope is $-20(q-p)$ dB/decade.
+%U Find which pole-zero count gives a final slope of -60 dB per decade.
+%S At high frequency $|G(j\omega)|\approx\omega^{p-q}$, so the slope is $20(p-q)$ dB/decade. Setting $-20(q-p)=-60$ gives $q-p=3$.
+
+Only $p=0$, $q=3$ has a difference of 3.
+%F **Option A - p = 0 and q = 3.**
+%oA Three more poles than zeros gives the required slope of minus 60 dB per decade.
+%oB The difference is six, which would give a slope of minus 120 dB per decade.
+%oC The difference is one, which would give a slope of only minus 20 dB per decade.
+%oD The difference is two, which would give a slope of minus 40 dB per decade.
+%T Each excess pole adds -20 dB/decade at high frequency.
+@Q 30 | Control Systems | Compensators and PID Controllers | Easy | 8
+Which of the following can be the pole-zero configuration of a phase-lag controller (lag compensator)?
+(A) Plot A: a pole near the origin and a zero farther to the left on the negative real axis
+(B) Plot B: a zero near the origin and a pole farther to the left on the negative real axis
+(C) Plot C: from left to right, pole, zero, zero, pole on the negative real axis
+(D) Plot D: from left to right, zero, pole, pole, zero on the negative real axis
+#FIG 8 0.02 0.395 0.90 0.765 | Four s-plane pole-zero plots labelled (A) to (D).
+%C lag compensator :: A lag network $\frac{s+z}{s+p}$ has its pole closer to the origin than its zero $(p<z)$.
+%U Pick the plot that gives negative phase at all frequencies with one pole and one zero.
+%S The phase of $\dfrac{s+z}{s+p}$ is $\tan^{-1}(\omega/z)-\tan^{-1}(\omega/p)$. For a lag it must be negative, which needs $p<z$: the **pole is nearer the origin** than the zero. Plot A shows exactly this.
+%F **Option A.**
+%oA The pole lies closer to the origin than the zero, so the phase is negative at every frequency.
+%oB A zero nearer the origin than the pole gives positive phase, which is a lead compensator.
+%oC This has two pole-zero pairs of mixed type, a lag-lead style network, not a simple lag.
+%oD This also has two pairs with mixed ordering and is not the plain lag configuration.
+%T Lag: pole first from the origin. Lead: zero first from the origin.
+@Q 31 | Communications | Information Theory | Easy | 8
+Let $(X_1,X_2)$ be independent random variables. $X_1$ has mean 0 and variance 1, while $X_2$ has mean 1 and variance 4. The mutual information $I(X_1;X_2)$ between $X_1$ and $X_2$ in bits is ________.
+%C mutual information :: $I(X;Y)$ measures shared information and is zero for independent variables.
+%U Find the mutual information of two independent random variables.
+%S For independent variables, $p(x_1,x_2)=p(x_1)p(x_2)$, so
+$$I(X_1;X_2)=E\left[\log_2\frac{p(x_1,x_2)}{p(x_1)p(x_2)}\right]=E[\log_2 1]=0.$$
+The means and variances are irrelevant.
+%F **0 bits**
+%T Independence implies zero mutual information, whatever the distributions.
+@Q 32 | Communications | Digital Communications | Easy | 9
+Which one of the following statements about differential pulse code modulation (DPCM) is true?
+(A) The sum of message signal sample with its prediction is quantized
+(B) The message signal sample is directly quantized, and its prediction is not used
+(C) The difference of message signal sample and a random signal is quantized
+(D) The difference of message signal sample with its prediction is quantized
+%C DPCM :: DPCM quantizes the prediction error, which has a smaller range than the signal.
+%U Identify what is fed to the quantizer in DPCM.
+%S A predictor estimates the current sample from past reconstructed samples. The quantizer input is the **error** $e[n]=m[n]-\hat m[n]$. As neighbouring samples are correlated, $e[n]$ is small and needs fewer bits.
+%F **Option D - the difference between the sample and its prediction is quantized.**
+%oA Adding the prediction would increase the dynamic range and defeat the purpose of DPCM.
+%oB Quantizing the sample directly is ordinary PCM, which does not use any predictor.
+%oC A random signal carries no information about the sample and cannot reduce its range.
+%oD Removing the predictable part leaves a small error that can be coded with fewer bits.
+%T DPCM = PCM applied to the prediction error.
+@Q 33 | Communications | Digital Communications | Medium | 9
+In a digital communication system, the overall pulse shape $p(t)$ at the receiver before the sampler has the Fourier transform $P(f)$. If the symbols are transmitted at the rate of 2000 symbols per second, for which of the following cases is the inter symbol interference zero?
+(A) Spectrum A: a rectangle of height 1 from -1.2 kHz to 1.2 kHz
+(B) Spectrum B: a flat part of height 1 for |f| up to 0.8 kHz and triangular ramps on 0.8 to 1.2 kHz that rise to 1 at |f| = 1.2 kHz
+(C) Spectrum C: a trapezoid flat up to 1 kHz that falls to zero at 1.2 kHz
+(D) Spectrum D: a triangle with peak 1 at f = 0 and zeros at 1.2 kHz
+#FIG 9 0.02 0.378 0.90 0.728 | Four candidate spectra P(f), labelled (A) to (D), with frequency in kHz.
+%C Nyquist criterion for zero ISI :: $\sum_k P(f-kR_s)$ must be constant.
+%U Find the spectrum whose copies spaced 2 kHz apart add to a constant.
+%S Here $R_s=2$ kHz, so it is enough to check $0\le f\le1$ kHz and its neighbours.
+
+For spectrum B:
+- For $|f|<0.8$ kHz only the central part contributes: sum $=1$.
+- For $0.8<f<1.2$, write $f=0.8+t$. The right ramp gives $t/0.4$. The copy shifted by 2 kHz contributes $P(f-2)=P(-1.2+t)=1-t/0.4$. The sum is 1.
+
+So the folded spectrum is constant and the ISI is zero. A, C and D do not sum to a constant.
+%F **Option B.**
+%oA Its copies overlap from 0.8 to 1.2 kHz, giving a sum of 2 there and 1 elsewhere.
+%oB The rising ramp and the shifted falling ramp complement each other to give a constant 1.
+%oC Its roll-off is centred at 1.1 kHz, not at 1 kHz, so the sum reaches 2 around 1 kHz.
+%oD The triangular copies add to a value that varies with frequency, so ISI is present.
+%T The roll-off need not look like a raised cosine; only the folded sum must be flat.
+@Q 34 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 9
+The voltage of an electromagnetic wave propagating in a coaxial cable with uniform characteristic impedance is $V(l)=e^{-\gamma l+j\omega t}$ Volts, where $l$ is the distance along the length of the cable in metres, $\gamma=(0.1+j40)$ m$^{-1}$ is the complex propagation constant, and $\omega=2\pi\times10^9$ rad/s is the angular frequency. The absolute value of the attenuation in the cable in dB/metre is __________.
+%C attenuation constant :: The real part of $\gamma$ is $\alpha$ in Np/m, and 1 Np = 8.686 dB.
+%U Convert the real part of the propagation constant into dB per metre.
+%S $|V(l)|=e^{-\alpha l}$ with $\alpha=0.1$ Np/m. Over 1 m,
+$$\text{Attenuation}=-20\log_{10}(e^{-0.1})=20\times0.1\times0.4343=0.8686\ \text{dB/m}.$$
+%F **0.87 dB/m** (accept 0.85 to 0.88)
+%T Multiply nepers by 8.686 to get decibels.
+@Q 35 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 10
+Consider a wireless communication link between a transmitter and a receiver located in free space, with finite and strictly positive capacity. If the effective areas of the transmitter and the receiver antennas, and the distance between them are all doubled, and everything else remains unchanged, the maximum capacity of the wireless link
+(A) increases by a factor of 2
+(B) decreases by a factor of 2
+(C) remains unchanged
+(D) decreases by a factor of $\sqrt2$
+%C Friis transmission equation :: $P_r=P_t\dfrac{A_tA_r}{\lambda^2 d^2}$, and capacity depends on the received SNR.
+%U Find how the received power changes when both areas and the distance double.
+%S In terms of effective areas,
+$$P_r=P_t\frac{A_tA_r}{\lambda^2d^2}.$$
+Doubling $A_t$, $A_r$ and $d$ multiplies $P_r$ by $\dfrac{2\times2}{2^2}=1$. The SNR is unchanged, so $C=B\log_2(1+P_r/N)$ is unchanged.
+%F **Option C - remains unchanged.**
+%oA The received power does not rise, since the area gain is cancelled by the path loss.
+%oB The larger distance loss is fully compensated by the two larger antenna areas.
+%oC Numerator and denominator both grow by four, leaving signal to noise ratio the same.
+%oD No square-root factor arises, because capacity depends on the unchanged received power.
+%T With antenna areas fixed by size, received power goes as AtAr/(lambda d) squared.

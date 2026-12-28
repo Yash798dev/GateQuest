@@ -1,0 +1,423 @@
+@Q 36 | Engineering Mathematics | Calculus | Hard | 13
+The values of the integrals
+$$\int_0^1\left(\int_0^1\frac{x-y}{(x+y)^3}dy\right)dx\quad\text{and}\quad\int_0^1\left(\int_0^1\frac{x-y}{(x+y)^3}dx\right)dy$$
+are
+(A) same and equal to 0.5
+(B) same and equal to $-0.5$
+(C) 0.5 and $-0.5$, respectively
+(D) $-0.5$ and 0.5, respectively
+%C iterated integrals of a singular function :: Order of integration matters when the integrand is not absolutely integrable.
+%U Evaluate both iterated integrals.
+
+Watch the singularity at the origin.
+%S Write $\dfrac{x-y}{(x+y)^3}=\dfrac{2x}{(x+y)^3}-\dfrac{1}{(x+y)^2}$. The inner integral over $y$ is
+$$\left[-\frac{x}{(x+y)^2}+\frac{1}{x+y}\right]_0^1=\left[\frac{y}{(x+y)^2}\right]_0^1=\frac{1}{(1+x)^2}.$$
+Integrating over $x$ from 0 to 1 gives $\tfrac12$. The integrand is antisymmetric in $x$ and $y$, so the other order gives $-\tfrac12$.
+%F **Option C.**
+%oA The two orders cannot agree at 0.5, because swapping the variables reverses the sign.
+%oB Only the second order gives $-0.5$; the first gives $+0.5$.
+%oC The first order evaluates to one half and antisymmetry gives minus one half for the second.
+%oD The signs are reversed: integrating over y first gives the positive value.
+%T Fubini's theorem fails for this integrand because of the singularity at the origin.
+@Q 37 | Engineering Mathematics | Complex Analysis | Medium | 14
+An integral $I$ over a counterclockwise circle $C$ is given by
+$$I=\oint_C\frac{z^2-1}{z^2+1}e^z\,dz.$$
+If $C$ is defined as $|z|=3$, then the value of $I$ is
+(A) $-\pi i\sin(1)$
+(B) $-2\pi i\sin(1)$
+(C) $-3\pi i\sin(1)$
+(D) $-4\pi i\sin(1)$
+%C residue theorem :: The integral is 2 pi i times the sum of the enclosed residues.
+%U Find the residues at the two poles inside the circle.
+%S The poles $z=\pm i$ lie inside $|z|=3$. With $f=\dfrac{(z^2-1)e^z}{z^2+1}$,
+$$\text{Res}_{i}=\frac{-2e^{i}}{2i}=ie^{i},\qquad\text{Res}_{-i}=\frac{-2e^{-i}}{-2i}=-ie^{-i}.$$
+Their sum is $i(e^i-e^{-i})=-2\sin1$. So $I=2\pi i(-2\sin1)=-4\pi i\sin1$.
+%F **Option D.**
+%oA This is a quarter of the value, as if only one residue were used with half weight.
+%oB It is the sum of residues multiplied by $\pi i$ instead of $2\pi i$.
+%oC A factor of 3 cannot arise from the residue theorem here; the radius does not enter.
+%oD It equals $2\pi i$ times the residue sum $-2\sin1$.
+%T The radius matters only in deciding which poles are enclosed.
+@Q 38 | Engineering Mathematics | Vector Analysis | Easy | 14
+If the vector function $\vec F=\hat a_x(3y-k_1z)+\hat a_y(k_2x-2z)-\hat a_z(k_3y+z)$ is irrotational, then the values of the constants $k_1,k_2$ and $k_3$, respectively, are
+(A) 0.3, $-2.5$, 0.5
+(B) 0.0, 3.0, 2.0
+(C) 0.3, 0.33, 0.5
+(D) 4.0, 3.0, 2.0
+%C irrotational field :: Every component of the curl must be zero.
+%U Set the curl to zero component by component.
+%S $\nabla\times F=0$ requires:
+
+- x: $\dfrac{\partial F_z}{\partial y}-\dfrac{\partial F_y}{\partial z}=-k_3+2=0$, so $k_3=2$.
+- y: $\dfrac{\partial F_x}{\partial z}-\dfrac{\partial F_z}{\partial x}=-k_1=0$.
+- z: $\dfrac{\partial F_y}{\partial x}-\dfrac{\partial F_x}{\partial y}=k_2-3=0$, so $k_2=3$.
+%F **Option B - 0, 3, 2.**
+%oA None of the three values satisfies the curl conditions.
+%oB All three components of the curl vanish with these constants.
+%oC These values leave every component of the curl nonzero.
+%oD The values of k2 and k3 are right but k1 = 4 leaves a nonzero y component.
+%T Irrotational means curl zero; solenoidal means divergence zero.
+@Q 39 | Engineering Mathematics | Probability and Statistics | Easy | 14
+Passengers try repeatedly to get a seat reservation in any train running between two stations until they are successful. If there is 40% chance of getting reservation in any attempt by a passenger, then the average number of attempts that passengers need to make to get a seat reserved is _____.
+%C geometric distribution :: The mean number of trials to the first success is 1/p.
+%U Find the expected number of attempts until success.
+%S The number of attempts $N$ is geometric with $p=0.4$: $P(N=k)=(0.6)^{k-1}(0.4)$. Its mean is $E[N]=1/p=1/0.4=2.5$.
+
+So on average 2.5 attempts are needed.
+%F **Answer: 2.5.**
+%T Mean of a geometric variable counting trials is the reciprocal of the success probability.
+@Q 40 | Engineering Mathematics | Calculus | Easy | 14
+The minimum value of the function $f(x)=\tfrac13x(x^2-3)$ in the interval $-100\le x\le100$ occurs at $x=$ _____.
+%C global extrema on an interval :: Compare stationary points with the end points.
+%U Find where the smallest value over the closed interval occurs.
+%S $f'(x)=x^2-1=0$ gives $x=\pm1$. The local minimum is at $x=1$, $f(1)=-2/3$. At the left end, $f(-100)\approx-333233$, which is far smaller. So the minimum over the interval occurs at $x=-100$.
+%F **Answer: -100.**
+%T For odd-degree polynomials the end points usually give the global extrema.
+@Q 41 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 15
+The switch in the circuit, shown in the figure, was open for a long time and is closed at $t=0$.
+
+The current $i(t)$ (in ampere) at $t=0.5$ seconds is _____.
+#FIG 15 0.25 0.147 0.80 0.376 | 10 A source with 5 ohm, a switch and a 5 ohm plus 2.5 H branch in parallel
+%C first order transient :: The inductor current is continuous and decays through its own loop.
+%U Find the inductor current after switching and apply KCL at the switch.
+%S Before closing, the inductor is a short and the 10 A splits equally between the two 5 $\Omega$ branches, so $i_L(0)=5$ A. After closing, the switch shorts the top node to the bottom: the parallel 5 $\Omega$ carries nothing, and the inductor discharges through its 5 $\Omega$:
+$$i_L=5e^{-5t/2.5}=5e^{-2t}.$$
+The switch current is $i=10-i_L$. At $t=0.5$: $10-5e^{-1}=8.16$ A.
+%F **Answer: 8.16 A.**
+%T A closed switch isolates the two sides into independent loops.
+@Q 42 | Networks, Signals and Systems | Circuit Analysis | Hard | 15
+Consider the circuit shown in the figure.
+
+The Thevenin equivalent resistance (in $\Omega$) across P-Q is _____.
+#FIG 15 0.31 0.620 0.83 0.864 | Network with a 10 V source, four 1 ohm resistors and a dependent source 3 i0
+%C Thevenin resistance with dependent sources :: Deactivate independent sources and apply a test source.
+%U Zero the 10 V source and find the ratio of test voltage to test current.
+%S Shorting the 10 V source joins the two left nodes; take this as ground. The dependent source then fixes $V_P=3i_0$. With $V=V_P-V_Q$, the 1 $\Omega$ resistor gives $i_0=V$. So $V_P=3V$ and $V_Q=2V$.
+
+A test current $I_t$ enters P and leaves at Q. KCL at Q: $i_0=\dfrac{V_Q}{1}+I_t$, so $I_t=V-2V=-V$. Therefore
+$$R_{th}=\frac{V}{I_t}=-1\ \Omega.$$
+%F **Answer: -1 ohm.**
+%T Dependent sources can produce a negative Thevenin resistance.
+@Q 43 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 16
+Consider an LTI system with magnitude response
+$$|H(f)|=\begin{cases}1-\dfrac{|f|}{20},&|f|\le20\\0,&|f|>20\end{cases}$$
+and phase response $\arg\{H(f)\}=-2f$. If the input to the system is
+$$x(t)=8\cos\left(20\pi t+\tfrac\pi4\right)+16\sin\left(40\pi t+\tfrac\pi8\right)+24\cos\left(80\pi t+\tfrac\pi{16}\right),$$
+then the average power of the output signal $y(t)$ is _____.
+%C frequency response to sinusoids :: Each sinusoid is scaled by the gain at its frequency; phase does not affect power.
+%U Find the gain at each input frequency and add the output powers.
+%S The frequencies are 10 Hz, 20 Hz and 40 Hz. The gains are $|H(10)|=0.5$, $|H(20)|=0$ and $|H(40)|=0$. Only the first term survives, with amplitude $8\times0.5=4$. The average power is $4^2/2=8$.
+%F **Answer: 8.**
+%T Average power of $A\cos(\omega t+\theta)$ is $A^2/2$.
+@Q 44 | Networks, Signals and Systems | Continuous-time Signals | Medium | 16
+The transfer function of a causal LTI system is $H(s)=1/s$. If the input to the system is $x(t)=[\sin(t)/\pi t]\,u(t)$, where $u(t)$ is a unit step function, the system output $y(t)$ as $t\to\infty$ is _____.
+%C integrator and the Dirichlet integral :: The output of an integrator is the running integral of the input.
+%U Evaluate the limit of the running integral.
+%S $H(s)=1/s$ is an integrator, so
+$$y(\infty)=\int_0^{\infty}\frac{\sin t}{\pi t}dt=\frac1\pi\cdot\frac\pi2=\frac12.$$
+
+This is the known Dirichlet integral.
+%F **Answer: 0.5.**
+%T $\int_0^\infty\frac{\sin t}{t}dt=\frac{\pi}{2}$.
+@Q 45 | Networks, Signals and Systems | LTI Systems | Medium | 17
+Consider the parallel combination of two LTI systems shown in the figure.
+
+The impulse responses of the systems are
+$$h_1(t)=2\delta(t+2)-3\delta(t+1),\qquad h_2(t)=\delta(t-2).$$
+If the input $x(t)$ is a unit step signal, then the energy of $y(t)$ is _____.
+#FIG 17 0.27 0.163 0.86 0.310 | Parallel connection of h1 and h2 with a summer
+%C step response of shifted impulses :: Parallel systems add their impulse responses.
+%U Form the output as a sum of shifted steps and integrate its square.
+%S $y(t)=2u(t+2)-3u(t+1)+u(t-2)$. Piecewise:
+
+- $-2<t<-1$: $y=2$;
+- $-1<t<2$: $y=-1$;
+- $t>2$: $y=0$.
+
+The energy is $2^2\times1+(-1)^2\times3=4+3=7$.
+%F **Answer: 7.**
+%T The coefficients sum to zero, so the output has finite energy.
+@Q 46 | Electronic Devices | MOS Capacitor and MOSFET | Medium | 17
+A MOS capacitor is fabricated on p-type Si (Silicon) where the metal work function is 4.1 eV and electron affinity of Si is 4.0 eV. $E_C-E_F=0.9$ eV, where $E_C$ and $E_F$ are the conduction band minimum and the Fermi energy levels of Si, respectively. Oxide $\epsilon_r=3.9$, $\epsilon_o=8.85\times10^{-14}$ F/cm, oxide thickness $t_{ox}=0.1\ \mu$m and electronic charge $q=1.6\times10^{-19}$ C. If the measured flat band voltage of this capacitor is $-1$ V, then the magnitude of the fixed charge at the oxide-semiconductor interface, in nC/cm$^2$, is _____.
+%C flat band voltage :: VFB equals the work function difference minus the fixed charge over Cox.
+%U Find the work function difference and use it to isolate the fixed charge.
+%S $\phi_s=\chi+(E_C-E_F)=4.9$ eV, so $\phi_{ms}=4.1-4.9=-0.8$ V. Then
+$$V_{FB}=\phi_{ms}-\frac{Q_f}{C_{ox}}\Rightarrow\frac{Q_f}{C_{ox}}=0.2\text{ V}.$$
+$C_{ox}=\dfrac{3.9\times8.85\times10^{-14}}{10^{-5}}=3.45\times10^{-8}$ F/cm$^2$. So $Q_f=6.9$ nC/cm$^2$.
+%F **Answer: 6.9 nC/cm2.**
+%T Positive oxide charge shifts the flat band voltage negative.
+@Q 47 | Electronic Devices | Optoelectronic Devices | Easy | 17
+For a particular intensity of incident light on a silicon pn junction solar cell, the photocurrent density $(J_L)$ is 2.5 mA/cm$^2$ and the open-circuit voltage $(V_{oc})$ is 0.451 V. Consider thermal voltage $(V_T)$ to be 25 mV. If the intensity of the incident light is increased by 20 times, assuming that the temperature remains unchanged, $V_{oc}$ (in volts) will be _____.
+%C logarithmic Voc :: Voc = VT ln(JL/Js) for JL much larger than Js.
+%U Find the change in open circuit voltage for twenty times the photocurrent.
+%S The photocurrent is proportional to intensity, so
+$$V_{oc2}=V_{oc1}+V_T\ln20=0.451+0.025\times2.996=0.526\text{ V}.$$
+
+A twenty-fold rise adds about 75 mV.
+%F **Answer: 0.526 V.**
+%T Each tenfold increase of light adds about $2.3V_T$ to $V_{oc}$.
+@Q 48 | Electronic Devices | MOS Capacitor and MOSFET | Easy | 18
+Two n-channel MOSFETs, T1 and T2, are identical in all respects except that the width of T2 is double that of T1. Both the transistors are biased in the saturation region of operation, but the gate overdrive voltage $(V_{GS}-V_{TH})$ of T2 is double that of T1. If the drain current and transconductance of T1 are $I_{D1}$ and $g_{m1}$ respectively, the corresponding values of these two parameters for T2 are
+(A) $8I_{D1}$ and $2g_{m1}$
+(B) $8I_{D1}$ and $4g_{m1}$
+(C) $4I_{D1}$ and $4g_{m1}$
+(D) $4I_{D1}$ and $2g_{m1}$
+%C square-law scaling :: ID scales as W times the overdrive squared; gm as W times the overdrive.
+%U Scale current and transconductance with width and overdrive.
+%S $I_D\propto W(V_{GS}-V_{TH})^2$, so $I_{D2}=2\times2^2I_{D1}=8I_{D1}$. $g_m\propto W(V_{GS}-V_{TH})$, so $g_{m2}=2\times2\,g_{m1}=4g_{m1}$.
+%F **Option B.**
+%oA The current is right but the transconductance also gains from the doubled width.
+%oB Both scalings follow directly from the square-law expressions.
+%oC The current needs an extra factor of two from the width.
+%oD These values ignore the doubling of the width altogether.
+%T $g_m=2I_D/V_{ov}$ gives a quick check.
+@Q 49 | Electronic Devices | P-N Junction and Zener Diode | Easy | 18
+An abrupt pn junction (located at $x=0$) is uniformly doped on both p and n sides. The width of the depletion region is W and the electric field variation in the x-direction is $E(x)$. Which of the following figures represents the electric field profile near the pn junction?
+(A) Field profile (A)
+(B) Field profile (B)
+(C) Field profile (C)
+(D) Field profile (D)
+#FIG 18 0.02 0.488 0.88 0.955 | Four candidate electric field profiles with the n side on the left and p side on the right
+%C field in an abrupt junction :: Uniform doping gives a linear field with its peak at the junction.
+%U Choose the shape and the sign of the field.
+%S Uniform charge density gives, by Gauss's law, a field that varies **linearly** with $x$ and peaks at the junction: a triangle. In the figures the n side is on the left. The ionised donors there are positive and the acceptors on the right negative, so the field points from n to p, the $+x$ direction. $E$ is positive: a triangle above the axis.
+%F **Option A.**
+%oA A positive triangle peaking at x = 0 matches the charge distribution.
+%oB A rectangular field would mean there is no space charge inside the depletion region.
+%oC The shape is right but a negative field would need the p side on the left.
+%oD It has both the wrong shape and the wrong sign of the field.
+%T The field points from the n side to the p side.
+@Q 50 | Electronic Devices | MOS Capacitor and MOSFET | Medium | 19
+Assuming that transistors $M_1$ and $M_2$ are identical and have a threshold voltage of 1 V, the state of transistors $M_1$ and $M_2$ are respectively
+(A) Saturation, Saturation
+(B) Linear, Linear
+(C) Linear, Saturation
+(D) Saturation, Linear
+#FIG 19 0.39 0.128 0.63 0.376 | Two series nMOS with gates at 2 V and 2.5 V and supply 3 V
+%C series MOSFET regions :: Assume a region and verify it with the middle node voltage.
+%U Find the node voltage between the transistors and test each device.
+%S Let $V_x$ be the middle node. If both were saturated, equal currents would need $1=1.5-V_x$, so $V_x=0.5$ V, but then $M_1$ has $V_{DS}<V_{ov}=1$ V, a contradiction. With $M_1$ linear and $M_2$ saturated:
+$$V_x-\frac{V_x^2}{2}=\frac{(1.5-V_x)^2}{2}\Rightarrow V_x=0.59\text{ V}.$$
+Check: $M_1$ has $V_{DS}=0.59<1$ (linear) and $M_2$ has $V_{DS}=2.41>0.91$ (saturation).
+%F **Option C.**
+%oA Both saturated leads to a node voltage that puts M1 in the linear region.
+%oB M2 has a drain to source voltage far above its overdrive, so it is saturated.
+%oC The solved node voltage satisfies both region conditions.
+%oD It reverses the states of the two transistors. M1 cannot be saturated here.
+%T In a series stack the lower device is normally the one in the linear region.
+@Q 51 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 19
+In the circuit shown, transistors $Q_1$ and $Q_2$ are biased at a collector current of 2.6 mA. Assuming that transistor current gains are sufficiently large to assume collector current equal to emitter current and thermal voltage of 26 mV, the magnitude of voltage gain $V_o/V_s$ in the mid-band frequency range is _____ (up to second decimal place).
+#FIG 19 0.34 0.678 0.68 0.982 | npn Q1 with 1 kohm collector load and pnp Q2 with bypassed base at its emitter
+%C degenerated common-emitter stage :: The resistance seen at the emitter adds to the intrinsic emitter resistance.
+%U Find the resistance at Q1's emitter and compute the gain.
+%S Each transistor has $r_e=V_T/I_C=26/2.6=10\ \Omega$. The base of $Q_2$ is ac grounded by the capacitor, so looking into its emitter gives $r_{e2}=10\ \Omega$. Then
+$$\left|\frac{V_o}{V_s}\right|=\frac{R_C}{r_{e1}+r_{e2}}=\frac{1000}{20}=50.$$
+%F **Answer: 50.00.**
+%T A common-base emitter input presents a resistance of only $r_e$.
+@Q 52 | Analog Circuits | Op-amp Circuits | Hard | 20
+In the voltage reference circuit shown in the figure, the op-amp is ideal and the transistors $Q_1,Q_2,\ldots,Q_{32}$ are identical in all respects and have infinitely large values of common-emitter current gain $(\beta)$. The collector current $(I_C)$ of the transistors is related to their base-emitter voltage $(V_{BE})$ by the relation $I_C=I_S\exp(V_{BE}/V_T)$, where $I_S$ is the saturation current. Assume that the voltage $V_p$ shown in the figure is 0.7 V and the thermal voltage $V_T=26$ mV.
+
+The output voltage $V_{out}$ (in volts) is _____.
+#FIG 20 0.27 0.265 0.74 0.515 | Band-gap reference with an op-amp, two 20 kohm, one 5 kohm and 32 diode-connected transistors
+%C band-gap reference :: Equal currents in unequal junction areas give a delta VBE proportional to temperature.
+%U Use the virtual short to find the branch current and then the output voltage.
+%S The op-amp inputs are at equal voltage, so the two 20 k$\Omega$ resistors drop equal voltages and carry equal currents $I$. $Q_1$ carries $I$; the other 31 transistors share $I$. The difference of base-emitter voltages appears across 5 k$\Omega$:
+$$5000\,I=V_T\ln31=0.026\times3.434=0.0893\text{ V}\Rightarrow I=17.86\ \mu\text{A}.$$
+Then $V_{out}=V_p+(5+20)\text{k}\cdot I=0.7+0.446=1.146$ V.
+%F **Answer: 1.146 V.**
+%T Count the parallel devices: Q2 to Q32 are 31 transistors.
+@Q 53 | Digital Circuits | Sequential Circuits | Easy | 21
+The state diagram of a finite state machine (FSM) designed to detect an overlapping sequence of three bits is shown in the figure. The FSM has an input 'In' and an output 'Out'. The initial state of the FSM is $S_0$.
+
+If the input sequence is 10101101001101, starting with the left-most bit, then the number of times 'Out' will be 1 is _____.
+#FIG 21 0.28 0.228 0.72 0.520 | State diagram with states S0 to S3 and labelled transitions
+%C overlapping sequence detector :: Out is 1 each time the pattern 101 is completed, allowing reuse of bits.
+%U Count the overlapping occurrences of the detected pattern.
+%S The output is 1 on the transition from $S_2$ with input 1, that is after "10" followed by "1". So the machine detects 101 with overlap. In $1\,0\,1\,0\,1\,1\,0\,1\,0\,0\,1\,1\,0\,1$ the pattern 101 starts at positions 1, 3, 6 and 12. So the output is 1 four times.
+%F **Answer: 4.**
+%T For overlapping detection the last bit of one match can start the next.
+@Q 54 | Digital Circuits | Combinational Circuits | Hard | 22
+Figure I shows a 4-bit ripple carry adder realized using full adders and Figure II shows the circuit of a full-adder (FA). The propagation delay of the XOR, AND and OR gates in Figure II are 20 ns, 15 ns and 10 ns, respectively. Assume all the inputs to the 4-bit adder are initially reset to 0.
+
+At $t=0$, the inputs to the 4-bit adder are changed to $X_3X_2X_1X_0=1100$, $Y_3Y_2Y_1Y_0=0100$ and $Z_0=1$. The output of the ripple carry adder will be stable at $t$ (in ns) = _____.
+#FIG 22 0.12 0.248 0.88 0.692 | Four-bit ripple carry adder and the gate-level full adder
+%C data dependent propagation delay :: Only signals that actually change contribute to the settling time.
+%U Trace which gate outputs change and when.
+%S **Stage 0** ($X=0,Y=0,Z_0=1$): $S_0$ becomes 1 at 20 ns; the carry $Z_1$ stays 0.
+
+**Stage 1** ($0,0$): nothing changes.
+
+**Stage 2** ($1,1$): the XOR stays 0; the AND becomes 1 at 15 ns and $Z_3$ becomes 1 at $15+10=25$ ns.
+
+**Stage 3** ($1,0$): the first XOR becomes 1 at 20 ns. $S_3$ rises at 40 ns and falls again at $25+20=45$ ns. The second AND becomes 1 at $25+15=40$ ns, so $Z_4$ becomes 1 at $40+10=50$ ns.
+
+The last change is at 50 ns.
+%F **Answer: 50 ns.**
+%T Do not add worst-case delays; follow the actual input transition.
+@Q 55 | Digital Circuits | Combinational Circuits | Easy | 23
+A programmable logic array (PLA) is shown in the figure.
+
+The Boolean function F implemented is
+(A) $\overline P\,\overline QR+\overline PQR+P\overline Q\,\overline R$
+(B) $(\overline P+\overline Q+R)(\overline P+Q+R)(P+\overline Q+\overline R)$
+(C) $\overline P\,\overline QR+\overline PQR+P\overline QR$
+(D) $(\overline P+\overline Q+R)(\overline P+Q+R)(P+\overline Q+R)$
+#FIG 23 0.27 0.193 0.88 0.550 | PLA with three product lines feeding an OR gate
+%C reading a PLA :: Each horizontal line is the AND of the crossed columns, and the OR gate sums the lines.
+%U Read the crosses on each product line.
+
+Identify which columns are crossed.
+%S The columns are $P,\overline P,Q,\overline Q,R,\overline R$.
+
+- Line 1 has crosses at $\overline P,\overline Q,R$.
+- Line 2 has crosses at $\overline P,Q,R$.
+- Line 3 has crosses at $P,\overline Q,R$.
+
+So $F=\overline P\,\overline QR+\overline PQR+P\overline QR$.
+%F **Option C.**
+%oA The third line is connected to R, not to its complement.
+%oB A PLA with AND lines feeding an OR gives a sum of products, not a product of sums.
+%oC It lists the three product terms exactly as programmed.
+%oD This is a product of sums form, which does not match the AND-OR structure.
+%T AND plane first, OR plane second: always a sum of products.
+@Q 56 | Control Systems | Routh-Hurwitz Stability and Root Locus | Easy | 24
+A unity feedback control system is characterized by the open-loop transfer function
+$$G(s)=\frac{2(s+1)}{s^3+ks^2+2s+1}.$$
+The value of $k$ for which the system oscillates at 2 rad/s is _____.
+%C sustained oscillation :: The characteristic equation has roots on the imaginary axis at the oscillation frequency.
+%U Substitute s = j2 in the characteristic equation and solve for k.
+%S The characteristic equation is $s^3+ks^2+4s+3=0$. Putting $s=j\omega$: the imaginary part gives $\omega(4-\omega^2)=0$, so $\omega=2$. The real part gives $3-k\omega^2=0$, so $k=3/4=0.75$.
+%F **Answer: 0.75.**
+%T At marginal stability both real and imaginary parts vanish separately.
+@Q 57 | Control Systems | State Variable Analysis | Easy | 24
+A second-order LTI system is described by the following state equations,
+$$\frac d{dt}x_1(t)-x_2(t)=0,\qquad\frac d{dt}x_2(t)+2x_1(t)+3x_2(t)=r(t)$$
+where $x_1(t)$ and $x_2(t)$ are the two state variables and $r(t)$ denotes the input. The output $c(t)=x_1(t)$. The system is
+(A) undamped (oscillatory)
+(B) underdamped
+(C) critically damped
+(D) overdamped
+%C damping from the characteristic polynomial :: Compare the damping ratio with one.
+%U Form the second order differential equation in x1.
+%S Since $x_2=\dot x_1$, we get $\ddot x_1+3\dot x_1+2x_1=r$. The characteristic equation $s^2+3s+2=0$ has $\omega_n=\sqrt2$ and $\zeta=3/(2\sqrt2)=1.06>1$. The poles are real and distinct ($-1,-2$), so the system is overdamped.
+%F **Option D.**
+%oA An undamped system needs poles on the imaginary axis and no damping term.
+%oB Underdamped systems have complex poles, but these are real.
+%oC Critical damping needs a repeated real pole. The roots -1 and -2 are not equal.
+%oD Two distinct real negative poles mean the system is overdamped.
+%T $\zeta>1$ corresponds to distinct real poles.
+@Q 58 | Control Systems | Frequency Response, Bode and Nyquist Plots | Hard | 25
+A unity feedback control system is characterized by the open-loop transfer function
+$$G(s)=\frac{10K(s+2)}{s^3+3s^2+10}.$$
+The Nyquist path and the corresponding Nyquist plot of $G(s)$ are shown in the figures below.
+
+If $0<K<1$, then the number of poles of the closed-loop transfer function that lie in the right-half of the s-plane is
+(A) 0
+(B) 1
+(C) 2
+(D) 3
+#FIG 25 0.12 0.200 0.89 0.490 | Nyquist contour and Nyquist plot of G(s) with real axis crossings at -K and 2K
+%C Nyquist criterion :: Z = N + P, where N counts clockwise encirclements of -1.
+%U Count open-loop right half plane poles and encirclements of -1.
+%S Routh on $s^3+3s^2+10$: the first column is $1,3,-10/3,10$, with two sign changes, so $P=2$.
+
+The leftmost real-axis point of the plot is $-K$. For $0<K<1$ the point $-1$ lies to the left of the whole plot, so it is not encircled: $N=0$.
+
+Then $Z=N+P=2$.
+%F **Option C - 2.**
+%oA Zero would need two counterclockwise encirclements to cancel the open-loop poles.
+%oB One closed-loop pole would need one counterclockwise encirclement, which does not occur.
+%oC With no encirclement, both unstable open-loop poles remain unstable in closed loop.
+%oD Three would need a clockwise encirclement in addition to the two open-loop poles.
+%T Small gain cannot move unstable open-loop poles into the left half plane.
+@Q 59 | Networks, Signals and Systems | Continuous-time Signals | Medium | 25
+The signal $x(t)=\sin(14000\pi t)$, where t is in seconds, is sampled at a rate of 9000 samples per second. The sampled signal is the input to an ideal lowpass filter with frequency response $H(f)$ as follows:
+$$H(f)=\begin{cases}1,&|f|\le12\text{ kHz}\\0,&|f|>12\text{ kHz}\end{cases}$$
+What is the number of sinusoids in the output and their frequencies in kHz?
+(A) Number = 1, frequency = 7
+(B) Number = 3, frequencies = 2, 7, 11
+(C) Number = 2, frequencies = 2, 7
+(D) Number = 2, frequencies = 7, 11
+%C spectrum of a sampled sinusoid :: Sampling repeats the lines at plus and minus f0 around every multiple of fs.
+%U List the spectral lines that lie within the filter passband.
+%S The signal frequency is 7 kHz and $f_s=9$ kHz. The sampled spectrum has lines at $|kf_s\pm7|$: for $k=0$: 7; for $k=1$: 2 and 16; for $k=2$: 11 and 25. Those within 12 kHz are 2, 7 and 11 kHz.
+%F **Option B.**
+%oA The baseband tone is present, but the images at 2 and 11 kHz also pass the wide filter.
+%oB All three lines lie below the 12 kHz cutoff. All lie inside the passband.
+%oC It omits the image at $2\times9-7=11$ kHz. The 11 kHz image also passes.
+%oD It omits the alias at $9-7=2$ kHz. The 2 kHz alias also passes.
+%T List all images up to the filter cutoff, not only up to fs/2.
+@Q 60 | Communications | Analog Communications | Medium | 26
+The unmodulated carrier power in an AM transmitter is 5 kW. This carrier is modulated by a sinusoidal modulating signal. The maximum percentage of modulation is 50%. If it is reduced to 40%, then the maximum unmodulated carrier power (in kW) that can be used without overloading the transmitter is _____.
+%C AM total power :: Total power = carrier power times (1 + m^2/2).
+%U Keep the total transmitted power fixed and find the new carrier power.
+%S The transmitter's maximum total power is $5\left(1+\dfrac{0.5^2}{2}\right)=5.625$ kW. With $m=0.4$,
+$$P_c=\frac{5.625}{1+0.08}=5.208\text{ kW}.$$
+%F **Answer: 5.21 kW.**
+%T Lower modulation depth leaves room for more carrier power.
+@Q 61 | Communications | Analog Communications | Medium | 26
+A modulating signal given by $x(t)=5\sin(4\pi10^3t-10\pi\cos2\pi10^3t)$ V is fed to a phase modulator with phase deviation constant $k_p=5$ rad/V. If the carrier frequency is 20 kHz, the instantaneous frequency (in kHz) at $t=0.5$ ms is _____.
+%C instantaneous frequency of PM :: fi = fc + (kp / 2 pi) dx/dt.
+%U Differentiate the message and evaluate at the given time.
+%S Let $\theta=4000\pi t-10\pi\cos2000\pi t$. Then
+$$\dot x=5\cos\theta\,(4000\pi+10\pi\cdot2000\pi\sin2000\pi t).$$
+At $t=0.5$ ms, $2000\pi t=\pi$, so $\sin=0$ and $\theta=2\pi+10\pi=12\pi$, giving $\cos\theta=1$. Thus $\dot x=20000\pi$ V/s and
+$$f_i=20000+\frac{5}{2\pi}\times20000\pi=70000\text{ Hz}.$$
+%F **Answer: 70 kHz.**
+%T Apply the chain rule carefully for nested sinusoids.
+@Q 62 | Communications | Information Theory | Easy | 26
+Consider a binary memoryless channel characterized by the transition probability diagram shown in the figure.
+
+The channel is
+(A) lossless
+(B) noiseless
+(C) useless
+(D) deterministic
+#FIG 26 0.35 0.621 0.66 0.780 | Binary channel with transition probabilities 0.25 and 0.75 from both inputs
+%C channel classification :: A channel is useless when the output is independent of the input.
+%U Compare the output distributions for the two inputs.
+%S For input 0, the outputs 0 and 1 occur with probabilities 0.25 and 0.75. For input 1 the probabilities are also 0.25 and 0.75. The output is therefore statistically independent of the input, so $I(X;Y)=0$ and the capacity is zero. Such a channel is called useless.
+%F **Option C.**
+%oA A lossless channel has $H(X|Y)=0$, meaning the input is recovered exactly from the output.
+%oB A noiseless channel is both lossless and deterministic, which this is not.
+%oC Identical rows of the transition matrix mean the output carries no information.
+%oD A deterministic channel would have transition probabilities of only 0 and 1.
+%T Identical rows in the channel matrix imply zero capacity.
+@Q 63 | Electromagnetics | Maxwell's Equations | Medium | 27
+An electron $(q_1)$ is moving in free space with velocity $10^5$ m/s towards a stationary electron $(q_2)$ far away. The closest distance that this moving electron gets to the stationary electron before the repulsive force diverts its path is _____ $\times10^{-8}$ m.
+[Given, mass of electron $m=9.11\times10^{-31}$ kg, charge of electron $e=-1.6\times10^{-19}$ C, and permittivity $\varepsilon_0=(1/36\pi)\times10^{-9}$ F/m]
+%C energy conservation in an electrostatic field :: Kinetic energy converts to potential energy at closest approach.
+%U Equate the initial kinetic energy with the Coulomb potential energy.
+%S With the second electron held stationary,
+$$\frac12mv^2=\frac{e^2}{4\pi\varepsilon_0r}.$$
+Since $1/(4\pi\varepsilon_0)=9\times10^9$,
+$$r=\frac{2\times9\times10^9\times(1.6\times10^{-19})^2}{9.11\times10^{-31}\times10^{10}}=5.06\times10^{-8}\text{ m}.$$
+%F **Answer: 5.06 (times 10^-8 m).**
+%T The question treats the second electron as fixed.
+@Q 64 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 27
+Standard air-filled rectangular waveguides of dimensions $a=2.29$ cm and $b=1.02$ cm are designed for radar applications. It is desired that these waveguides operate only in the dominant TE$_{10}$ mode with the operating frequency at least 25% above the cutoff frequency of the TE$_{10}$ mode but not higher than 95% of the next higher cutoff frequency. The range of the allowable operating frequency $f$ is
+(A) 8.19 GHz $\le f\le$ 13.1 GHz
+(B) 8.19 GHz $\le f\le$ 12.45 GHz
+(C) 6.55 GHz $\le f\le$ 13.1 GHz
+(D) 1.64 GHz $\le f\le$ 10.24 GHz
+%C waveguide single-mode band :: The next mode after TE10 has the second lowest cutoff frequency.
+%U Compute the cutoffs and apply the 125% and 95% margins.
+%S $f_{10}=\dfrac{c}{2a}=6.55$ GHz. The candidates for the next mode are $f_{20}=c/a=13.1$ GHz and $f_{01}=c/2b=14.7$ GHz, so the next is 13.1 GHz. The range is
+$$1.25\times6.55=8.19\text{ GHz}\le f\le0.95\times13.1=12.45\text{ GHz}.$$
+%F **Option B.**
+%oA The upper limit omits the 95 percent margin below the next cutoff.
+%oB Both margins are applied to the correct cutoff frequencies.
+%oC It is the whole single-mode band with neither margin applied.
+%oD These values do not correspond to the cutoff frequencies of this guide.
+%T For $a>2b$, the second mode is TE$_{20}$.
+@Q 65 | Electromagnetics | Plane Waves and Properties | Medium | 27
+The permittivity of water at optical frequencies is $1.75\varepsilon_0$. It is found that an isotropic light source at a distance d under water forms an illuminated circular area of radius 5 m, as shown in the figure. The critical angle is $\theta_c$.
+
+The value of d (in meter) is _____.
+#FIG 27 0.24 0.674 0.77 0.918 | Underwater point source with rays to the surface and a 5 m illuminated radius
+%C total internal reflection :: Light leaves the water only within the critical angle cone.
+%U Find the critical angle and use the geometry of the cone.
+%S $\sin\theta_c=\sqrt{\varepsilon_0/\varepsilon}=1/\sqrt{1.75}=0.756$, so $\tan\theta_c=\dfrac{1}{\sqrt{1.75-1}}=1.1547$. The illuminated radius is $r=d\tan\theta_c$, hence
+$$d=\frac{5}{1.1547}=4.33\text{ m}.$$
+%F **Answer: 4.33 m.**
+%T $\tan\theta_c=1/\sqrt{n^2-1}$ for a water-to-air interface.

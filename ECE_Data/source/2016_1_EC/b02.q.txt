@@ -1,0 +1,134 @@
+#Q 40 | Networks, Signals and Systems | Continuous-time Signals | Medium | 12
+The Laplace transform of the causal periodic square wave of period $T$ shown in the figure below is
+(A) $F(s)=\dfrac{1}{1+e^{-sT/2}}$
+(B) $F(s)=\dfrac{1}{s\left(1+e^{-sT/2}\right)}$
+(C) $F(s)=\dfrac{1}{s(1-e^{-sT})}$
+(D) $F(s)=\dfrac{1}{1-e^{-sT}}$
+#FIG 12 0.29 0.115 0.75 0.273 | Causal square wave of amplitude 1, high for the first half of every period T.
+#Q 41 | Networks, Signals and Systems | LTI Systems | Medium | 12
+A network consisting of a finite number of linear resistor (R), inductor (L), and capacitor (C) elements, connected all in series or all in parallel, is excited with a source of the form
+$$\sum_{k=1}^{3}a_k\cos(k\omega_0t),\ \text{where } a_k\ne0,\ \omega_0\ne0.$$
+The source has nonzero impedance. Which one of the following is a possible form of the output measured across a resistor in the network?
+(A) $\sum_{k=1}^{3}b_k\cos(k\omega_0t+\phi_k)$, where $b_k\ne a_k,\ \forall k$
+(B) $\sum_{k=1}^{4}b_k\cos(k\omega_0t+\phi_k)$, where $b_k\ne0,\ \forall k$
+(C) $\sum_{k=1}^{3}a_k\cos(k\omega_0t+\phi_k)$
+(D) $\sum_{k=1}^{2}a_k\cos(k\omega_0t+\phi_k)$
+#Q 42 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Easy | 12
+A first-order low-pass filter of time constant $T$ is excited with different input signals (with zero initial conditions up to $t=0$). Match the excitation signals X, Y, Z with the corresponding time responses for $t\ge0$:
+
+X: Impulse
+Y: Unit step
+Z: Ramp
+P: $1-e^{-t/T}$
+Q: $t-T(1-e^{-t/T})$
+R: $e^{-t/T}$
+(A) X→R, Y→Q, Z→P
+(B) X→Q, Y→P, Z→R
+(C) X→R, Y→P, Z→Q
+(D) X→P, Y→R, Z→Q
+#Q 43 | Networks, Signals and Systems | Circuit Analysis | Hard | 13
+An AC voltage source $V=10\sin(t)$ volts is applied to the following network. Assume that $R_1=3$ k$\Omega$, $R_2=6$ k$\Omega$ and $R_3=9$ k$\Omega$, and that the diode is ideal. RMS current $I_{rms}$ (in mA) through the diode is ________
+#FIG 13 0.23 0.115 0.79 0.405 | Cube-shaped resistor network between nodes a and h, fed by an AC source through a series diode.
+#Q 44 | Networks, Signals and Systems | Circuit Analysis | Medium | 13
+In the circuit shown in the figure, the maximum power (in watt) delivered to the resistor $R$ is __________
+#FIG 13 0.24 0.553 0.80 0.678 | 5 V source with 3 kΩ and 2 kΩ defining v0; a dependent source 100 v0 feeds 10 kΩ, 40 kΩ and R.
+#Q 45 | Networks, Signals and Systems | Discrete-time Signals | Medium | 13
+Consider the signal
+$$x[n]=6\delta[n+2]+3\delta[n+1]+8\delta[n]+7\delta[n-1]+4\delta[n-2].$$
+If $X(e^{j\omega})$ is the discrete-time Fourier transform of $x[n]$, then $\dfrac1\pi\displaystyle\int_{-\pi}^{\pi}X(e^{j\omega})\sin^2(2\omega)\,d\omega$ is equal to _________
+#Q 46 | Electronic Devices | P-N Junction and Zener Diode | Hard | 14
+Consider a silicon p-n junction with a uniform acceptor doping concentration of $10^{17}$ cm$^{-3}$ on the p-side and a uniform donor doping concentration of $10^{16}$ cm$^{-3}$ on the n-side. No external voltage is applied to the diode. Given: $kT/q=26$ mV, $n_i=1.5\times10^{10}$ cm$^{-3}$, $\varepsilon_{Si}=12\varepsilon_0$, $\varepsilon_0=8.85\times10^{-14}$ F/m, and $q=1.6\times10^{-19}$ C. The charge per unit junction area (nC cm$^{-2}$) in the depletion region on the p-side is ___________
+#Q 47 | Electronic Devices | MOS Capacitor and MOSFET | Easy | 14
+Consider an n-channel metal oxide semiconductor field effect transistor (MOSFET) with a gate-to-source voltage of 1.8 V. Assume that $\frac WL=4$, $\mu_NC_{ox}=70\times10^{-6}$ AV$^{-2}$, the threshold voltage is 0.3 V, and the channel length modulation parameter is 0.09 V$^{-1}$. In the saturation region, the drain conductance (in micro siemens) is ________
+#Q 48 | Electronic Devices | Carrier Transport | Medium | 14
+The figure below shows the doping distribution in a p-type semiconductor in log scale. The magnitude of the electric field (in kV/cm) in the semiconductor due to non uniform doping is _________
+#FIG 14 0.28 0.326 0.78 0.473 | Acceptor doping rising from 10^14 to 10^16 per cubic centimetre between 1 µm and 2 µm, a straight line on a log scale.
+#Q 49 | Electronic Devices | Carrier Transport | Easy | 14
+Consider a silicon sample at T = 300 K, with a uniform donor density $N_d=5\times10^{16}$ cm$^{-3}$, illuminated uniformly such that the optical generation rate is $G_{opt}=1.5\times10^{20}$ cm$^{-3}$s$^{-1}$ throughout the sample. The incident radiation is turned off at $t=0$. Assume low-level injection to be valid and ignore surface effects. The carrier lifetimes are $\tau_{p0}=0.1\ \mu$s and $\tau_{n0}=0.5\ \mu$s. The hole concentration at $t=0$ and the hole concentration at $t=0.3\ \mu$s, respectively, are
+(A) $1.5\times10^{13}$ cm$^{-3}$ and $7.47\times10^{11}$ cm$^{-3}$
+(B) $1.5\times10^{13}$ cm$^{-3}$ and $8.23\times10^{11}$ cm$^{-3}$
+(C) $7.5\times10^{13}$ cm$^{-3}$ and $3.73\times10^{11}$ cm$^{-3}$
+(D) $7.5\times10^{13}$ cm$^{-3}$ and $4.12\times10^{11}$ cm$^{-3}$
+#FIG 14 0.41 0.648 0.64 0.735 | Uniformly illuminated n-type silicon sample.
+#Q 50 | Analog Circuits | Op-amp Circuits | Medium | 15
+An ideal opamp has voltage sources $V_1,V_3,V_5,\dots,V_{N-1}$ connected to the non-inverting input and $V_2,V_4,V_6,\dots,V_N$ connected to the inverting input as shown in the figure below ($+V_{CC}=15$ volt, $-V_{CC}=-15$ volt). The voltages $V_1,V_2,V_3,V_4,V_5,V_6,\dots$ are $1,-1/2,1/3,-1/4,1/5,-1/6,\dots$ volt, respectively. As $N$ approaches infinity, the output voltage (in volt) is ___________
+#FIG 15 0.29 0.148 0.77 0.397 | Op-amp with many 10 kΩ inputs to the inverting node and many 1 kΩ inputs to the non-inverting node.
+#Q 51 | Electronic Devices | Optoelectronic Devices | Medium | 15
+A $p$-$i$-$n$ photodiode of responsivity 0.8 A/W is connected to the inverting input of an ideal opamp as shown in the figure, $+V_{cc}=15$ V, $-V_{cc}=-15$ V, Load resistor $R_L=10$ k$\Omega$. If 10 $\mu$W of power is incident on the photodiode, then the value of the photocurrent (in $\mu$A) through the load is ________
+#FIG 15 0.33 0.497 0.72 0.72 | Reverse biased photodiode feeding a transimpedance amplifier with a 1 MΩ feedback resistor and 10 kΩ load.
+#Q 52 | Digital Circuits | Number Representations | Medium | 16
+Identify the circuit below.
+(A) Binary to Gray code converter
+(B) Binary to XS3 converter
+(C) Gray to Binary converter
+(D) XS3 to Binary converter
+#FIG 16 0.27 0.10 0.78 0.297 | 3:8 decoder whose outputs are permuted into the inputs of an 8:3 encoder.
+#Q 53 | Digital Circuits | Combinational Circuits | Easy | 16
+The functionality implemented by the circuit below is
+(A) 2-to-1 multiplexer
+(B) 4-to-1 multiplexer
+(C) 7-to-1 multiplexer
+(D) 6-to-1 multiplexer
+#FIG 16 0.37 0.44 0.69 0.66 | A 2:4 decoder enabling four tristate buffers whose outputs are tied to Y.
+#Q 54 | Digital Circuits | Computer Organization | Medium | 17
+In an 8085 system, a PUSH operation requires more clock cycles than a POP operation. Which one of the following options is the correct reason for this?
+(A) For POP, the data transceivers remain in the same direction as for instruction fetch (memory to processor), whereas for PUSH their direction has to be reversed.
+(B) Memory write operations are slower than memory read operations in an 8085 based system.
+(C) The stack pointer needs to be pre-decremented before writing registers in a PUSH, whereas a POP operation uses the address already in the stack pointer.
+(D) Order of registers has to be interchanged for a PUSH operation, whereas POP uses their natural order.
+#Q 55 | Control Systems | Routh-Hurwitz Stability and Root Locus | Easy | 17
+The open-loop transfer function of a unity-feedback control system is
+$$G(s)=\frac{K}{s^2+5s+5}$$
+The value of $K$ at the breakaway point of the feedback control system's root-locus plot is ________
+#Q 56 | Control Systems | Transient and Steady-state Analysis | Medium | 17
+The open-loop transfer function of a unity-feedback control system is given by
+$$G(s)=\frac{K}{s(s+2)}$$
+For the peak overshoot of the closed-loop system to a unit step input to be 10%, the value of K is ____________
+#Q 57 | Control Systems | Transfer Function, Block Diagram and Signal Flow Graph | Easy | 17
+The transfer function of a linear time invariant system is given by
+$$H(s)=2s^4-5s^3+5s-2$$
+The number of zeros in the right half of the s-plane is ________
+#Q 58 | Communications | Information Theory | Easy | 17
+Consider a discrete memoryless source with alphabet $S=\{s_0,s_1,s_2,s_3,s_4,\dots\}$ and respective probabilities of occurrence $P=\left\{\frac12,\frac14,\frac18,\frac1{16},\frac1{32},\dots\right\}$. The entropy of the source (in bits) is _______
+#Q 59 | Communications | Information Theory | Easy | 17
+A digital communication system uses a repetition code for channel encoding/decoding. During transmission, each bit is repeated three times (0 is transmitted as 000, and 1 is transmitted as 111). It is assumed that the source puts out symbols independently and with equal probability. The decoder operates as follows: In a block of three received bits, if the number of zeros exceeds the number of ones, the decoder decides in favor of a 0, and if the number of ones exceeds the number of zeros, the decoder decides in favor of a 1. Assuming a binary symmetric channel with crossover probability $p=0.1$, the average probability of error is ________
+#Q 60 | Communications | Digital Communications | Medium | 18
+An analog pulse $s(t)$ is transmitted over an additive white Gaussian noise (AWGN) channel. The received signal is $r(t)=s(t)+n(t)$, where $n(t)$ is additive white Gaussian noise with power spectral density $\frac{N_0}{2}$. The received signal is passed through a filter with impulse response $h(t)$. Let $E_s$ and $E_h$ denote the energies of the pulse $s(t)$ and the filter $h(t)$, respectively. When the signal-to-noise ratio (SNR) is maximized at the output of the filter ($\text{SNR}_{max}$), which of the following holds?
+(A) $E_s=E_h$ ; $\text{SNR}_{max}=\dfrac{2E_s}{N_0}$
+(B) $E_s=E_h$ ; $\text{SNR}_{max}=\dfrac{E_s}{2N_0}$
+(C) $E_s>E_h$ ; $\text{SNR}_{max}>\dfrac{2E_s}{N_0}$
+(D) $E_s<E_h$ ; $\text{SNR}_{max}=\dfrac{2E_h}{N_0}$
+#Q 61 | Electromagnetics | Maxwell's Equations | Medium | 18
+The current density in a medium is given by
+$$\vec J=\frac{400\sin\theta}{2\pi(r^2+4)}\,\hat a_r\ \text{Am}^{-2}$$
+The total current and the average current density flowing through the portion of a spherical surface $r=0.8$ m, $\frac{\pi}{12}\le\theta\le\frac\pi4$, $0\le\phi\le2\pi$ are given, respectively, by
+(A) 15.09 A, 12.86 Am$^{-2}$
+(B) 18.73 A, 13.65 Am$^{-2}$
+(C) 12.86 A, 9.23 Am$^{-2}$
+(D) 10.28 A, 7.56 Am$^{-2}$
+#Q 62 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 18
+An antenna pointing in a certain direction has a noise temperature of 50 K. The ambient temperature is 290 K. The antenna is connected to a pre-amplifier that has a noise figure of 2 dB and an available gain of 40 dB over an effective bandwidth of 12 MHz. The effective input noise temperature $T_e$ for the amplifier and the noise power $P_{ao}$ at the output of the preamplifier, respectively, are
+(A) $T_e=169.36$ K and $P_{ao}=3.73\times10^{-10}$ W
+(B) $T_e=170.8$ K and $P_{ao}=4.56\times10^{-10}$ W
+(C) $T_e=182.5$ K and $P_{ao}=3.85\times10^{-10}$ W
+(D) $T_e=160.62$ K and $P_{ao}=4.6\times10^{-10}$ W
+#Q 63 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 18
+Two lossless X-band horn antennas are separated by a distance of $200\lambda$. The amplitude reflection coefficients at the terminals of the transmitting and receiving antennas are 0.15 and 0.18, respectively. The maximum directivities of the transmitting and receiving antennas (over the isotropic antenna) are 18 dB and 22 dB, respectively. Assuming that the input power in the lossless transmission line connected to the antenna is 2 W, and that the antennas are perfectly aligned and polarization matched, the power (in mW) delivered to the load at the receiver is ________
+#Q 64 | Electromagnetics | Plane Waves and Properties | Medium | 19
+The electric field of a uniform plane wave travelling along the negative $z$ direction is given by the following equation:
+$$\vec E_w^i=(\hat a_x+j\hat a_y)E_0e^{jkz}$$
+This wave is incident upon a receiving antenna placed at the origin and whose radiated electric field towards the incident wave is given by the following equation:
+$$\vec E_a=(\hat a_x+2\hat a_y)E_I\frac1re^{-jkr}$$
+The polarization of the incident wave, the polarization of the antenna and losses due to the polarization mismatch are, respectively,
+(A) Linear, Circular (clockwise), −5 dB
+(B) Circular (clockwise), Linear, −5 dB
+(C) Circular (clockwise), Linear, −3 dB
+(D) Circular (anti clockwise), Linear, −3 dB
+#Q 65 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 19
+The far-zone power density radiated by a helical antenna is approximated as:
+$$\vec W_{rad}=\vec W_{average}\approx\hat a_rC_0\frac{1}{r^2}\cos^4\theta$$
+The radiated power density is symmetrical with respect to $\phi$ and exists only in the upper hemisphere: $0\le\theta\le\frac\pi2$; $0\le\phi\le2\pi$; $C_0$ is a constant. The power radiated by the antenna (in watts) and the maximum directivity of the antenna, respectively, are
+(A) $1.5C_0$, 10 dB
+(B) $1.256C_0$, 10 dB
+(C) $1.256C_0$, 12 dB
+(D) $1.5C_0$, 12 dB

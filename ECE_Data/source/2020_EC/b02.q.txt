@@ -103,7 +103,7 @@ The components in the circuit given below are ideal. If R = 2 kΩ and C = 1 μF,
 (B) 34.46
 (C) 59.68
 (D) 79.58
-#FIG 14 0.21 0.283 0.62 0.444 | Inverting op-amp low pass with R and C in feedback and 2C, 2R from the inverting node to ground
+#FIG 14 0.21 0.283 0.66 0.444 | Inverting op-amp low pass with R and C in feedback and 2C, 2R from the inverting node to ground
 #Q 52 | Communications | Analog Communications | Easy | 14
 For the modulated signal $x(t)=m(t)\cos(2\pi f_ct)$, the message signal $m(t)=4\cos(1000\pi t)$ and the carrier frequency $f_c$ is 1 MHz. The signal x(t) is passed through a demodulator, as shown in the figure below. The output y(t) of the demodulator is
 (A) cos(460πt).
@@ -125,7 +125,7 @@ In the voltage regulator shown below, $V_I$ is the unregulated input at 15 V. As
 The magnetic field of a uniform plane wave in vacuum is given by $\vec H(x,y,z,t)=(\hat a_x+2\hat a_y+b\hat a_z)\cos(\omega t+3x-y-z)$. The value of b is ________.
 #Q 56 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 16
 For a 2-port network consisting of an ideal lossless transformer, the parameter $S_{21}$ (rounded off to two decimal places) for a reference impedance of 10 Ω, is _______.
-#FIG 16 0.30 0.108 0.58 0.235 | Ideal 2:1 transformer as a two-port between Port 1 and Port 2
+#FIG 16 0.30 0.108 0.63 0.235 | Ideal 2:1 transformer as a two-port between Port 1 and Port 2
 #Q 57 | Communications | Analog Communications | Medium | 16
 $S_{PM}(t)=\cos(1000\pi t+K_pm(t))$ and $S_{FM}(t)=\cos\left(1000\pi t+K_f\int_{-\infty}^tm(\tau)d\tau\right)$ are the phase modulated and the frequency modulated waveforms corresponding to the message signal m(t) shown in the figure. $K_p$ is in radians/volt and $K_f$ in radians/second/volt. If the highest instantaneous frequencies of $S_{PM}(t)$ and $S_{FM}(t)$ are same, then the value of the ratio $K_p/K_f$ is _______ seconds.
 #FIG 16 0.27 0.535 0.61 0.687 | Trapezoidal message rising from 0 to 10 V between 1 s and 3 s, flat to 6 s, falling to 0 at 7 s

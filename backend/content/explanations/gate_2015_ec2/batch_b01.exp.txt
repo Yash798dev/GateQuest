@@ -1,0 +1,727 @@
+# GATE 2015 EC-2 - b01
+
+=== 2015 | EC-2 | 2 | GA | 1
+status: verified
+derived: B
+@@ concept | Concept: subject-verb agreement
+A phrase beginning with "as well as" does not change the number of the subject.
+@@ understanding | Understanding the question
+Choose the verb that agrees with the real subject of the sentence.
+@@ solution | Step-by-step solution
+The subject is **Dhoni**, which is singular. The phrase "as well as the other team members" is only an addition set off by commas. The sentence also needs a linking verb before "present", so the answer is **was**.
+@@ final | Final answer
+**Option B - was.**
+@@ option A | incorrect
+"Were" is plural and wrongly agrees with the team members instead of Dhoni.
+@@ option B | correct
+"Was" is singular and agrees with the subject Dhoni, giving a complete sentence.
+@@ option C | incorrect
+"Has present" is not a grammatical construction, since "present" is an adjective.
+@@ option D | incorrect
+"Have" is plural and also cannot be followed by the adjective "present" here.
+@@ takeaways | GATE takeaway
+Ignore "as well as" phrases when deciding the number of the verb.
+
+=== 2015 | EC-2 | 2 | GA | 2
+status: verified
+derived: A
+@@ concept | Concept: synonym
+"Awkward" describes a lack of skill or grace.
+@@ understanding | Understanding the question
+Find the word closest in meaning to "awkward".
+@@ solution | Step-by-step solution
+An **awkward** person or movement is clumsy and lacks skill. The closest synonym is **inept**. "Graceful" is its opposite.
+@@ final | Final answer
+**Option A - Inept.**
+@@ option A | correct
+Inept means clumsy or lacking in skill, which is the sense of awkward.
+@@ option B | incorrect
+Graceful is the opposite of awkward and therefore cannot be a synonym.
+@@ option C | incorrect
+Suitable means appropriate and has no connection with being clumsy.
+@@ option D | incorrect
+Dreadful means very bad or frightening, which is a different idea.
+@@ takeaways | GATE takeaway
+Watch for antonyms placed among the options as traps.
+
+=== 2015 | EC-2 | 2 | GA | 3
+status: verified
+derived: C
+@@ concept | Concept: word forms
+Most adverbs are formed by adding "-ly" to an adjective.
+@@ understanding | Understanding the question
+Identify the adverb form of the adjective "misogynous".
+@@ solution | Step-by-step solution
+"Misogynous" is an adjective. Adding the suffix **-ly** gives the adverb **misogynously**.
+
+It describes an action done in a manner that shows hatred of women.
+@@ final | Final answer
+**Option C - Misogynously.**
+@@ option A | incorrect
+The suffix "-ness" forms a noun from an adjective and not an adverb.
+@@ option B | incorrect
+The suffix "-ity" also signals a noun, and this form is not standard.
+@@ option C | correct
+Adding "-ly" to the adjective gives the adverb that was asked for.
+@@ option D | incorrect
+This is the original adjective itself and not its adverb form.
+@@ takeaways | GATE takeaway
+Suffixes identify the part of speech: -ness and -ity nouns, -ly adverbs.
+
+=== 2015 | EC-2 | 2 | GA | 4
+status: verified
+derived: D
+@@ concept | Concept: differences of cumulative data
+Subtract successive cumulative values to get each stretch.
+@@ understanding | Understanding the question
+Find the consumption per km on each individual stretch.
+@@ solution | Step-by-step solution
+| Stretch | Distance | Energy | kWh/km |
+|---|---|---|---|
+| M | 20 | 12 | 0.60 |
+| N | 25 | 13 | 0.52 |
+| O | 30 | 20 | 0.67 |
+| P | 25 | 12 | 0.48 |
+@@ final | Final answer
+**Option D - P.**
+@@ option A | incorrect
+Stretch M uses 0.60 kWh per km, which is higher than that of stretch P.
+@@ option B | incorrect
+Stretch N uses 0.52 kWh per km, slightly more than stretch P uses.
+@@ option C | incorrect
+Stretch O uses about 0.67 kWh per km, the highest of the four stretches.
+@@ option D | correct
+Stretch P uses 12 kWh over 25 km, the lowest rate of 0.48 kWh per km.
+@@ takeaways | GATE takeaway
+Convert cumulative figures to per-interval figures before comparing.
+
+=== 2015 | EC-2 | 2 | GA | 5
+status: verified
+derived: B
+@@ concept | Concept: exactly one of two independent events
+$p(1-q)+q(1-p)$.
+@@ understanding | Understanding the question
+Add the probabilities that one is selected and the other is not.
+@@ solution | Step-by-step solution
+$$P=\frac16\cdot\frac78+\frac18\cdot\frac56=\frac{7}{48}+\frac{5}{48}=\frac14.$$
+
+The case in which both are selected, $\tfrac1{48}$, is excluded.
+@@ final | Final answer
+**Option B - 1/4.**
+@@ option A | incorrect
+This is one minus the probability that both are selected, not exactly one.
+@@ option B | correct
+The two exclusive cases add to twelve out of forty-eight, that is one quarter.
+@@ option C | incorrect
+This adds the chance that both are selected to the exactly-one probability.
+@@ option D | incorrect
+This is the probability that neither of the two candidates is selected.
+@@ takeaways | GATE takeaway
+"Only one" means one succeeds and the other fails.
+
+=== 2015 | EC-2 | 2 | GA | 6
+status: verified
+derived: B
+@@ concept | Concept: sequence of tenses
+The earlier of two past actions takes the past perfect.
+@@ understanding | Understanding the question
+Find the underlined part that is not acceptable in standard English.
+@@ solution | Step-by-step solution
+The instructor marked the errors **before** the student corrected them. The earlier action needs the past perfect: "that the instructor **had marked**". The error is in part Q.
+@@ final | Final answer
+**Option B - Q.**
+@@ option A | incorrect
+"All the errors" is a correct plural noun phrase and needs no change at all.
+@@ option B | correct
+"The instructor marked" should be "the instructor had marked" for the earlier action.
+@@ option C | incorrect
+"Answer book" is a standard term and is used correctly after "on the".
+@@ option D | incorrect
+There is an error in the tense of part Q, so this choice cannot be right.
+@@ takeaways | GATE takeaway
+When two past events occur, the earlier one takes "had".
+
+=== 2015 | EC-2 | 2 | GA | 7
+status: verified
+derived: D
+@@ concept | Concept: syllogism
+Set inclusion is transitive, and "all A are B" allows "some B are A".
+@@ understanding | Understanding the question
+Test each conclusion against the two statements.
+@@ solution | Step-by-step solution
+Directors ⊂ Stars ⊂ Singers.
+- Conclusion I follows by transitivity.
+- Conclusion II follows by conversion of "all directors are stars".
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+Conclusion II also follows from the second statement, so this is incomplete.
+@@ option B | incorrect
+Conclusion I follows too, since the inclusion of sets is transitive.
+@@ option C | incorrect
+Both conclusions can be derived, so this choice is not correct at all.
+@@ option D | correct
+Transitivity gives conclusion I and conversion gives conclusion II.
+@@ takeaways | GATE takeaway
+Draw nested circles to check syllogisms quickly.
+
+=== 2015 | EC-2 | 2 | GA | 8
+status: verified
+derived: 800
+@@ concept | Concept: relative speed
+Time to catch equals initial gap divided by the difference of speeds.
+@@ understanding | Understanding the question
+Find the gap in metres and the speed of each animal.
+@@ solution | Step-by-step solution
+- Gap $=50\times8=400$ m
+- Tiger: $5\times8=40$ m/min
+- Deer: $4\times5=20$ m/min
+
+Time $=400/20=20$ min, so the tiger runs $40\times20=800$ m.
+@@ final | Final answer
+**800 m**
+@@ takeaways | GATE takeaway
+Convert leaps into metres before using relative speed.
+
+=== 2015 | EC-2 | 2 | GA | 9
+status: verified
+derived: B
+@@ concept | Concept: algebraic inequalities
+Use $(a+b+c)^2\ge0$ and the sum of squared differences.
+@@ understanding | Understanding the question
+Find the smallest and largest possible values of the expression.
+@@ solution | Step-by-step solution
+- $(a+b+c)^2=1+2(ab+bc+ca)\ge0$ gives a minimum of $-\tfrac12$.
+- $(a-b)^2+(b-c)^2+(c-a)^2\ge0$ gives $ab+bc+ca\le1$.
+
+Equality at the top holds when $a=b=c=1/\sqrt3$.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The lower end exceeds the upper end, and negative values are also possible.
+@@ option B | correct
+Both bounds are attained, giving the interval from minus one half to one.
+@@ option C | incorrect
+The expression reaches one when all three are equal, beyond one half.
+@@ option D | incorrect
+This is not a valid interval and lies outside the attainable values.
+@@ takeaways | GATE takeaway
+Squares are never negative: that yields both bounds.
+
+=== 2015 | EC-2 | 2 | GA | 10
+status: verified
+derived: B
+@@ concept | Concept: inference from a passage
+Accept only statements supported by the given facts.
+@@ understanding | Understanding the question
+Test each of the four statements against the passage.
+@@ solution | Step-by-step solution
+- (i) is supported: they were anguished at not getting an increase.
+- (iv) is supported: the "gradual sidelining of the arts".
+- (ii) and (iii) have no support in the passage.
+@@ final | Final answer
+**Option B - (i) and (iv).**
+@@ option A | incorrect
+Statement (iii) is nowhere suggested by any part of the passage.
+@@ option B | correct
+The anguish supports (i) and the sidelining of the arts supports (iv).
+@@ option C | incorrect
+Nothing says the Chief Minister was receptive, so (ii) cannot be inferred.
+@@ option D | incorrect
+Statement (iii) is unsupported, although statement (i) does follow.
+@@ takeaways | GATE takeaway
+A request being sent says nothing about how the receiver felt.
+
+=== 2015 | EC-2 | 2 | EC | 11
+status: verified
+derived: C
+@@ concept | Concept: Laplace transform of a pulse
+Integrate $e^{-st}$ over the duration of the pulse.
+@@ understanding | Understanding the question
+Apply the definition of the bilateral Laplace transform.
+@@ solution | Step-by-step solution
+$$F(s)=\int_a^b e^{-st}dt=\left[-\frac{e^{-st}}{s}\right]_a^b=\frac{e^{-as}-e^{-bs}}{s}.$$
+
+Every $s$ is in the region of convergence since the pulse has finite duration.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+This has no exponential terms, which must arise from the limits a and b.
+@@ option B | incorrect
+The exponential factor does not depend on the pulse limits as required.
+@@ option C | correct
+It is the difference of the delayed step transforms starting at a and b.
+@@ option D | incorrect
+A single exponential cannot represent both the start and the end of a pulse.
+@@ takeaways | GATE takeaway
+A pulse is a step at a minus a step at b.
+
+=== 2015 | EC-2 | 2 | EC | 12
+status: verified
+derived: B
+@@ concept | Concept: Hermitian matrix
+A matrix equal to its conjugate transpose has real eigenvalues.
+@@ understanding | Understanding the question
+Make the matrix Hermitian by choosing x.
+@@ solution | Step-by-step solution
+The other entries are already Hermitian. So $a_{21}$ must be the conjugate of $a_{12}=5+j$:
+$$x=5-j.$$
+
+A Hermitian matrix equals its own conjugate transpose.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+Repeating the same entry would give a symmetric but not a Hermitian matrix.
+@@ option B | correct
+The conjugate of 5 + j makes the matrix Hermitian with real eigenvalues.
+@@ option C | incorrect
+This value is not the conjugate of the entry above the main diagonal.
+@@ option D | incorrect
+This swaps the real and imaginary parts and does not give a Hermitian matrix.
+@@ takeaways | GATE takeaway
+Hermitian matrices always have real eigenvalues.
+
+=== 2015 | EC-2 | 2 | EC | 13
+status: verified
+derived: 9.9
+@@ concept | Concept: constant bilinear transformation
+$f$ is constant when $ad-bc=0$.
+@@ understanding | Understanding the question
+Find d so that the function takes the same value everywhere.
+@@ solution | Step-by-step solution
+$f(z_1)=f(z_2)$ for all distinct points means $f$ is constant, so the determinant vanishes:
+$$ad-bc=0\Rightarrow2d=20\Rightarrow d=10.$$
+@@ final | Final answer
+**10**
+@@ takeaways | GATE takeaway
+A bilinear map is one-to-one unless ad equals bc.
+
+=== 2015 | EC-2 | 2 | EC | 14
+status: verified
+derived: C
+@@ concept | Concept: separation of variables
+Use $1+\cos2y=2\cos^2y$ and $1-\cos2x=2\sin^2x$.
+@@ understanding | Understanding the question
+Separate the variables and integrate both sides.
+@@ solution | Step-by-step solution
+$$\sec^2y\,dy=\csc^2x\,dx\Rightarrow\tan y=-\cot x+c\Rightarrow\tan y+\cot x=c.$$
+
+The identities are $1+\cos2y=2\cos^2y$ and $1-\cos2x=2\sin^2x$.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+The integral of cosec squared is minus cot, so the sign here is wrong.
+@@ option B | incorrect
+The roles of x and y are interchanged and the sign is incorrect too.
+@@ option C | correct
+Integrating both separated sides gives exactly this relation between x and y.
+@@ option D | incorrect
+This interchanges x and y, which does not satisfy the given equation.
+@@ takeaways | GATE takeaway
+Half-angle identities turn these into standard integrals.
+
+=== 2015 | EC-2 | 2 | EC | 15
+status: verified
+derived: A
+@@ concept | Concept: Fourier series symmetry
+A real signal has $a_{-k}=a_k^*$.
+@@ understanding | Understanding the question
+Check the conjugate symmetry of the coefficients.
+@@ solution | Step-by-step solution
+The magnitude is even in $k$. The phase is $-\pi$ at $k=\pm2,\pm3$ and $0$ elsewhere. A phase of $-\pi$ is the same as $+\pi$, so the coefficients are real and even: $a_{-k}=a_k^*$. Hence $x(t)$ is **real**.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Real and even coefficients satisfy conjugate symmetry, so x(t) is real.
+@@ option B | incorrect
+A purely imaginary signal needs a(-k) to equal minus the conjugate of a(k).
+@@ option C | incorrect
+The signal is real, so it cannot lie outside the set of real numbers.
+@@ option D | incorrect
+Magnitude and phase together fix all coefficients and hence the signal.
+@@ takeaways | GATE takeaway
+A phase of minus pi and plus pi describe the same negative real number.
+
+=== 2015 | EC-2 | 2 | EC | 16
+status: verified
+derived: 100
+@@ concept | Concept: phasor voltage triangle
+$V^2=V_R^2+(V_L-V_C)^2$.
+@@ understanding | Understanding the question
+Use the phasor relation between the series element voltages.
+@@ solution | Step-by-step solution
+$$100^2=80^2+(40-V_C)^2\Rightarrow|40-V_C|=60.$$
+Since a voltage magnitude is positive, $V_C=100$ V.
+
+The other root, $V_C=-20$ V, is rejected as a magnitude.
+@@ final | Final answer
+**100 V**
+@@ takeaways | GATE takeaway
+Inductor and capacitor voltages are in opposite phase in a series circuit.
+
+=== 2015 | EC-2 | 2 | EC | 17
+status: verified
+derived: 4.9
+@@ concept | Concept: superposition of dc and ac
+The average value is set by the dc sources alone.
+@@ understanding | Understanding the question
+Analyse the circuit for dc with the capacitor open.
+@@ solution | Step-by-step solution
+For dc, the capacitor is open and the inductor is a short. No current flows, so node $a$ is at $5$ V and node $b$ is at the dc level of the sine source, $0$ V. The sine averages to zero.
+$$\langle V_{ab}\rangle=5\ \text V$$
+@@ final | Final answer
+**5 V**
+@@ takeaways | GATE takeaway
+Averages follow from the dc circuit only.
+
+=== 2015 | EC-2 | 2 | EC | 18
+status: review
+derived: A
+note: The printed option A shows +0.2 for y12 and y21; with the standard port current directions they are -0.2. Official key kept.
+@@ concept | Concept: y-parameters of a pi network
+$y_{11}=Y_a+Y_b$ and $y_{12}=-Y_b$.
+@@ understanding | Understanding the question
+Write the admittance matrix of the pi network.
+@@ solution | Step-by-step solution
+$$y_{11}=y_{22}=\frac1{10}+\frac15=0.3,\qquad y_{12}=y_{21}=-\frac15=-0.2.$$
+The options are printed without the negative sign of the transfer terms; option A has the right magnitudes.
+@@ final | Final answer
+**Option A** (transfer terms are $-0.2$ with the standard current directions).
+@@ option A | correct
+The magnitudes match the network, though the transfer terms should be negative.
+@@ option B | incorrect
+These look like resistance sums and are not the admittances of the network.
+@@ option C | incorrect
+These values are not admittances obtained from the pi network elements.
+@@ option D | incorrect
+The transfer admittance magnitude is 0.2 from the 5 ohm arm, not 0.4.
+@@ takeaways | GATE takeaway
+In a passive pi network the transfer admittances are negative.
+
+=== 2015 | EC-2 | 2 | EC | 19
+status: verified
+derived: 14
+@@ concept | Concept: excess carrier concentration
+In steady state $\delta p=G\tau$.
+@@ understanding | Understanding the question
+Find the excess hole concentration produced by the light.
+@@ solution | Step-by-step solution
+$$\delta p=G\tau_p=10^{20}\times10^{-6}=10^{14}\ \text{cm}^{-3}.$$
+The thermal equilibrium hole density in n-type silicon is negligible compared with this, so $x=14$.
+@@ final | Final answer
+**14**
+@@ takeaways | GATE takeaway
+Generation rate times lifetime gives the steady state excess density.
+
+=== 2015 | EC-2 | 2 | EC | 20
+status: verified
+derived: 1.8
+@@ concept | Concept: conductivity of doped silicon
+$\sigma=qN_D\mu_n$.
+@@ understanding | Understanding the question
+Read the electron mobility from the graph and compute the conductivity.
+@@ solution | Step-by-step solution
+At $10^{16}$ cm$^{-3}$ the electron (solid) curve reads about $1200$ cm²/V-s.
+$$\sigma=1.6\times10^{-19}\times10^{16}\times1200=1.92\ \text{S/cm}$$
+@@ final | Final answer
+**1.92 S/cm**
+@@ takeaways | GATE takeaway
+Use the electron curve for donor doped silicon.
+
+=== 2015 | EC-2 | 2 | EC | 21
+status: verified
+derived: D
+@@ concept | Concept: clamper time constant
+The capacitor voltage must stay nearly constant over a period.
+@@ understanding | Understanding the question
+Find the condition that keeps the capacitor charge constant.
+@@ solution | Step-by-step solution
+A clamper shifts the dc level without distorting the waveform. The capacitor charges through the diode and must hardly discharge through $R$ during a period, so $RC\gg T$.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+A small time constant lets the capacitor discharge and distorts the signal.
+@@ option B | incorrect
+This time constant is less than one period, so the level would not hold.
+@@ option C | incorrect
+Comparable values still give considerable droop during each period.
+@@ option D | correct
+A very large time constant holds the capacitor voltage, giving clean clamping.
+@@ takeaways | GATE takeaway
+Clampers need RC much larger than the signal period.
+
+=== 2015 | EC-2 | 2 | EC | 22
+status: verified
+derived: 1.5
+@@ concept | Concept: ideal op-amp with superposition
+No current enters the inputs and $V_+=V_-$.
+@@ understanding | Understanding the question
+Solve the node equations for both switch positions.
+@@ solution | Step-by-step solution
+**Position A:** $V_+=0.5$ V, and the B resistor is open. $(5-0.5)=(0.5-V_0)\Rightarrow V_{0A}=-4$ V.
+
+**Position B:** $V_+=0$. $5+1=-V_0\Rightarrow V_{0B}=-6$ V.
+
+Ratio $=1.5$.
+@@ final | Final answer
+**1.5**
+@@ takeaways | GATE takeaway
+A resistor with one end open carries no current and can be removed.
+
+=== 2015 | EC-2 | 2 | EC | 23
+status: verified
+derived: 1
+@@ concept | Concept: non-inverting Schmitt trigger
+Thresholds are $\pm\dfrac{R_1}{R_2}V_{sat}$.
+@@ understanding | Understanding the question
+Express the hysteresis width in terms of the resistors.
+@@ solution | Step-by-step solution
+$$\text{Width}=2\frac{R_1}{R_2}V_{sat}\Rightarrow0.5=2\times\frac{R_1}{20}\times5\Rightarrow R_1=1\ \text k\Omega.$$
+
+The thresholds are $\pm0.25$ V, centred on zero.
+@@ final | Final answer
+**1 kΩ**
+@@ takeaways | GATE takeaway
+The width is the difference of the two thresholds.
+
+=== 2015 | EC-2 | 2 | EC | 24
+status: verified
+derived: A
+@@ concept | Concept: De Morgan's theorem
+$\overline{\bar A+\bar B}=AB$.
+@@ understanding | Understanding the question
+Choose the two gates that produce the required sum of products.
+@@ solution | Step-by-step solution
+The lower NOR gives $\overline{C+D}=\bar C\bar D$. G1 sees $\bar A,\bar B$ and must give $AB$, so it is **NOR**. G2 adds the two terms, so it is **OR**.
+@@ final | Final answer
+**Option A - NOR, OR.**
+@@ option A | correct
+A NOR of the inverted inputs gives AB, and OR adds the second product term.
+@@ option B | incorrect
+An OR of the inverted inputs gives NOT(AB), which is not the required term.
+@@ option C | incorrect
+A NAND of the inverted inputs gives A + B instead of the product AB.
+@@ option D | incorrect
+An AND of the inverted inputs gives the NOR of A and B, not their product.
+@@ takeaways | GATE takeaway
+A NOR gate with inverted inputs behaves as an AND gate.
+
+=== 2015 | EC-2 | 2 | EC | 25
+status: verified
+derived: D
+@@ concept | Concept: 8085 instruction effects
+Arithmetic and logic instructions store their results in the accumulator.
+@@ understanding | Understanding the question
+Find the instruction whose execution modifies register A.
+@@ solution | Step-by-step solution
+`SBI BEH` subtracts the immediate byte BEH and the borrow from the accumulator and stores the result in **A**.
+
+The result also updates all the flags.
+@@ final | Final answer
+**Option D - SBI BEH.**
+@@ option A | incorrect
+This copies a memory byte into register B and leaves the accumulator alone.
+@@ option B | incorrect
+This loads the program counter from HL and does not touch the accumulator.
+@@ option C | incorrect
+This is a conditional return, which affects only the program counter and stack.
+@@ option D | correct
+Subtract immediate with borrow writes its result back into the accumulator.
+@@ takeaways | GATE takeaway
+Data transfers not involving A and branch instructions leave A unchanged.
+
+=== 2015 | EC-2 | 2 | EC | 26
+status: verified
+derived: 7
+@@ concept | Concept: synchronous clear
+With synchronous clear the decoded state is also part of the sequence.
+@@ understanding | Understanding the question
+Find the first state that activates the clear input.
+@@ solution | Step-by-step solution
+The NAND is low when $Q_B=Q_C=1$, first at $0110=6$. The clear takes effect on the next clock, so the states are $0,1,\ldots,6$: **7** states.
+@@ final | Final answer
+**7**
+@@ takeaways | GATE takeaway
+Synchronous clear: n = decoded value + 1.
+
+=== 2015 | EC-2 | 2 | EC | 27
+status: verified
+derived: C
+@@ concept | Concept: ROC of finite duration signals
+A bounded signal of finite duration has a transform that converges everywhere.
+@@ understanding | Understanding the question
+Determine for which s the Laplace integral converges.
+@@ solution | Step-by-step solution
+$$F(s)=\int_{T_1}^{T_2}f(t)e^{-st}dt$$
+is an integral of a bounded function over a finite range, so it is finite for every finite $s$.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+A strip arises for two-sided signals of infinite duration, not finite ones.
+@@ option B | incorrect
+A strip that excludes the axis applies to some infinite two-sided signals.
+@@ option C | correct
+The integral over a finite interval converges for every value of s.
+@@ option D | incorrect
+Half plane regions belong to one-sided signals of infinite duration.
+@@ takeaways | GATE takeaway
+Finite duration and bounded means the ROC is the whole plane.
+
+=== 2015 | EC-2 | 2 | EC | 28
+status: verified
+derived: 0
+@@ concept | Concept: accumulation property
+$Y(z)=\dfrac{X(z)}{1-z^{-1}}$.
+@@ understanding | Understanding the question
+Recover X(z) from Y(z) and find its sample at n = 2.
+@@ solution | Step-by-step solution
+$$X(z)=(1-z^{-1})Y(z)=\frac{2}{z^2(z-1)}=\frac{2z^{-3}}{1-z^{-1}}.$$
+So $x[n]=2u[n-3]$ and $x[2]=0$.
+
+Equivalently, $y[n]$ grows as a ramp once $x[n]$ begins.
+@@ final | Final answer
+**0**
+@@ takeaways | GATE takeaway
+The powers of z inverse in the numerator give the delay.
+
+=== 2015 | EC-2 | 2 | EC | 29
+status: verified
+derived: B
+@@ concept | Concept: realisable block operations
+Cascading multiplies and summing adds; neither inverts a block.
+@@ understanding | Understanding the question
+Find the form that needs the inverse of a block.
+@@ solution | Step-by-step solution
+C equals $1+G_1G_2$ and D equals $1-G_1G_2$, both obtained by a cascade and a summing point. A is a cascade. $G_1/G_2$ requires **division**, which these operations cannot provide.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+A simple cascade of the two blocks realises the product directly.
+@@ option B | correct
+It needs the reciprocal of G2, which cascading and summing cannot create.
+@@ option C | incorrect
+This simplifies to one plus G1 G2, a direct path added to the cascade.
+@@ option D | incorrect
+This simplifies to one minus G1 G2, a direct path minus the cascade.
+@@ takeaways | GATE takeaway
+Simplify the expression before judging whether it is realisable.
+
+=== 2015 | EC-2 | 2 | EC | 30
+status: verified
+derived: B
+@@ concept | Concept: Mason's gain formula
+$T=\dfrac{\sum P_k\Delta_k}{\Delta}$.
+@@ understanding | Understanding the question
+Identify the forward path, the loops and the non-touching pair.
+@@ solution | Step-by-step solution
+- Forward path: $G_1G_2G_3G_4$
+- Loops: $-G_1G_2H_1$, $-G_3G_4H_2$, $-G_2G_3H_3$
+- Non-touching pair: the first two, product $+G_1G_2G_3G_4H_1H_2$
+
+The path touches all loops, so $\Delta_1=1$.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The loop gains are negative, so subtracting them must give plus signs.
+@@ option B | correct
+It has the forward path gain over the correct graph determinant.
+@@ option C | incorrect
+The numerator must be the forward path gain and not unity.
+@@ option D | incorrect
+Both the numerator and the signs in the denominator are incorrect.
+@@ takeaways | GATE takeaway
+In Mason's rule, delta = 1 - loops + non-touching pairs.
+
+=== 2015 | EC-2 | 2 | EC | 31
+status: verified
+derived: 400
+@@ concept | Concept: second order system
+$s^2+2\zeta\omega_ns+\omega_n^2$.
+@@ understanding | Understanding the question
+Compare the characteristic equation with the standard form.
+@@ solution | Step-by-step solution
+$s^2+10s+K=0$ gives $\omega_n=\sqrt K$ and $2\zeta\sqrt K=10$:
+$$\sqrt K=\frac{10}{0.5}=20\Rightarrow K=400.$$
+
+The closed loop transfer function is $K/(s^2+10s+K)$.
+@@ final | Final answer
+**400**
+@@ takeaways | GATE takeaway
+The s coefficient fixes the product of damping ratio and natural frequency.
+
+=== 2015 | EC-2 | 2 | EC | 32
+status: verified
+derived: 32
+@@ concept | Concept: quantisation SNR for a sinusoid
+$\text{SQNR}=1.76+6.02n$ dB.
+@@ understanding | Understanding the question
+Find the number of bits and then the number of levels.
+@@ solution | Step-by-step solution
+$$1.76+6.02n=31.8\Rightarrow n=4.99\approx5.$$
+The number of levels is $L=2^5=32$.
+
+A uniform quantizer with $n$ bits has $2^n$ levels.
+@@ final | Final answer
+**32**
+@@ takeaways | GATE takeaway
+Each extra bit improves the SQNR by about 6 dB.
+
+=== 2015 | EC-2 | 2 | EC | 33
+status: verified
+derived: A
+@@ concept | Concept: spectrum of a sampled signal
+Sampling repeats the spectrum every $f_s$ and scales it by $f_s$.
+@@ understanding | Understanding the question
+Find which spectral copy falls inside the passband of the filter.
+@@ solution | Step-by-step solution
+The samples contain tones at $\pm5+15k$ Hz with gain 15. The filter passes $20\pm0.5$ Hz with gain $\tfrac12$ and phase $-\pi/2$. The 20 Hz tone ($5+15$) has phase $\pi/4$:
+$$y(t)=\frac{15}{2}\cos\left(40\pi t-\frac\pi4\right).$$
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It is the 20 Hz image, halved by the filter and shifted by minus ninety degrees.
+@@ option B | incorrect
+The 5 Hz baseband tone lies outside the passband around 20 Hz.
+@@ option C | incorrect
+The output frequency must be 20 Hz, not the original 5 Hz tone.
+@@ option D | incorrect
+The sinc envelope belongs to the impulse response, not to the filtered tone.
+@@ takeaways | GATE takeaway
+A band-pass filter picks out one image of the sampled spectrum.
+
+=== 2015 | EC-2 | 2 | EC | 34
+status: verified
+derived: -3.1
+@@ concept | Concept: Laplace equation
+In a charge-free region $\nabla^2\varphi=0$.
+@@ understanding | Understanding the question
+Apply the Laplacian to the potential and set it to zero.
+@@ solution | Step-by-step solution
+$$\nabla^2\varphi=4+2+2c=0\Rightarrow c=-3.$$
+A source-free region has no charge density, so Poisson's equation reduces to Laplace's equation.
+@@ final | Final answer
+**-3**
+@@ takeaways | GATE takeaway
+Source free means the potential satisfies Laplace's equation.
+
+=== 2015 | EC-2 | 2 | EC | 35
+status: verified
+derived: D
+@@ concept | Concept: polarization handedness
+Track the tip of E with time and compare with the direction of travel.
+@@ understanding | Understanding the question
+Find the sense of rotation and the shape traced by the field.
+@@ solution | Step-by-step solution
+At $z=0$: $E_x=\cos\omega t$, $E_y=-4\sin\omega t$. The amplitudes are unequal, so the path is an ellipse. It turns from $+x$ towards $-y$, which for travel along $+z$ is **left handed**.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+Unequal amplitudes rule out circular, and the rotation is not right handed.
+@@ option B | incorrect
+The shape is elliptical but the field rotates in the left handed sense.
+@@ option C | incorrect
+The handedness is right but the amplitudes 1 and 4 are not equal.
+@@ option D | correct
+The amplitudes differ and the rotation is left handed for +z travel.
+@@ takeaways | GATE takeaway
+For +z travel, Ey leading Ex by 90 degrees means left handed.

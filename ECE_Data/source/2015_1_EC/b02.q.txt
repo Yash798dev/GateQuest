@@ -1,0 +1,148 @@
+#Q 34 | Electromagnetics | Maxwell's Equations | Easy | 13
+Consider a straight, infinitely long, current carrying conductor lying on the z-axis. Which one of the following plots (in linear scale) qualitatively represents the dependence of $H_\phi$ on $r$, where $H_\phi$ is the magnitude of the azimuthal component of magnetic field outside the conductor and $r$ is the radial distance from the conductor?
+(A) Plot A: constant
+(B) Plot B: linearly decreasing
+(C) Plot C: decreasing hyperbolically
+(D) Plot D: concave decreasing curve
+#FIG 13 0.025 0.395 0.77 0.79 | Four candidate plots of the azimuthal field against radial distance.
+#Q 35 | Electromagnetics | Plane Waves and Properties | Easy | 14
+The electric field component of a plane wave traveling in a lossless dielectric medium is given by $\vec E(z,t)=\hat a_y\,2\cos\left(10^8t-\dfrac{z}{\sqrt2}\right)$ V/m. The wavelength (in m) for the wave is ____________.
+#Q 36 | Engineering Mathematics | Differential Equations | Easy | 14
+The solution of the differential equation $\dfrac{d^2y}{dt^2}+2\dfrac{dy}{dt}+y=0$ with $y(0)=y'(0)=1$ is
+(A) $(2-t)e^t$
+(B) $(1+2t)e^{-t}$
+(C) $(2+t)e^{-t}$
+(D) $(1-2t)e^t$
+#Q 37 | Engineering Mathematics | Vector Analysis | Easy | 14
+A vector $\vec P$ is given by $\vec P=x^3y\,\vec a_x-x^2y^2\,\vec a_y-x^2yz\,\vec a_z$. Which one of the following statements is TRUE?
+(A) $\vec P$ is solenoidal, but not irrotational
+(B) $\vec P$ is irrotational, but not solenoidal
+(C) $\vec P$ is neither solenoidal nor irrotational
+(D) $\vec P$ is both solenoidal and irrotational
+#Q 38 | Engineering Mathematics | Calculus | Medium | 15
+Which one of the following graphs describes the function $f(x)=e^{-x}(x^2+x+1)$?
+(A) Graph A: monotonically decreasing
+(B) Graph B: rises to a maximum and then decays
+(C) Graph C: dips to a minimum, rises to a maximum and decays
+(D) Graph D: dips below zero, rises and decays
+#FIG 15 0.025 0.065 0.72 0.32 | Four candidate graphs of f(x) for non-negative x.
+#Q 39 | Engineering Mathematics | Calculus | Easy | 15
+The maximum area (in square units) of a rectangle whose vertices lie on the ellipse $x^2+4y^2=1$ is ________.
+#Q 40 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Easy | 15
+The damping ratio of a series $RLC$ circuit can be expressed as
+(A) $\dfrac{R^2C}{2L}$
+(B) $\dfrac{2L}{R^2C}$
+(C) $\dfrac R2\sqrt{\dfrac CL}$
+(D) $\dfrac2R\sqrt{\dfrac LC}$
+#Q 41 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Easy | 16
+In the circuit shown, switch SW is closed at $t=0$. Assuming zero initial conditions, the value of $v_c(t)$ (in Volts) at $t=1$ sec is ________.
+#FIG 16 0.15 0.08 0.79 0.232 | 10 V source, switch, 3 Ω series resistor, 2 Ω shunt resistor and a 5/6 F capacitor.
+#Q 42 | Networks, Signals and Systems | Circuit Analysis | Medium | 16
+In the given circuit, the maximum power (in Watts) that can be transferred to the load $R_L$ is ________.
+#FIG 16 0.255 0.43 0.655 0.587 | 4 V rms source with 2 Ω series resistance, j2 Ω shunt inductor and load RL.
+#Q 43 | Electronic Devices | P-N Junction and Zener Diode | Easy | 16
+The built-in potential of an abrupt p-n junction is 0.75 V. If its junction capacitance $(C_J)$ at a reverse bias $(V_R)$ of 1.25 V is 5 pF, the value of $C_J$ (in pF) when $V_R=7.25$ V is ________.
+#Q 44 | Electronic Devices | MOS Capacitor and MOSFET | Easy | 17
+A MOSFET in saturation has a drain current of 1 mA for $V_{DS}=0.5$ V. If the channel length modulation coefficient is 0.05 V$^{-1}$, the output resistance (in kΩ) of the MOSFET is __________.
+#Q 45 | Electronic Devices | P-N Junction and Zener Diode | Medium | 17
+For a silicon diode with long P and N regions, the acceptor and donor impurity concentrations are $1\times10^{17}$ cm$^{-3}$ and $1\times10^{15}$ cm$^{-3}$, respectively. The lifetimes of electrons in P region and holes in N region are both 100 µs. The electron and hole diffusion coefficients are 49 cm$^2$/s and 36 cm$^2$/s, respectively. Assume $kT/q=26$ mV, the intrinsic carrier concentration is $1\times10^{10}$ cm$^{-3}$, and $q=1.6\times10^{-19}$ C. When a forward voltage of 208 mV is applied across the diode, the hole current density (in nA/cm$^2$) injected from P region to N region is ____________.
+#Q 46 | Digital Circuits | Combinational Circuits | Easy | 17
+The Boolean expression $F(X,Y,Z)=\bar XY\bar Z+X\bar Y\bar Z+XY\bar Z+XYZ$ converted into the canonical product of sum (POS) form is
+(A) $(X+Y+Z)(X+Y+\bar Z)(X+\bar Y+\bar Z)(\bar X+Y+\bar Z)$
+(B) $(X+\bar Y+Z)(\bar X+Y+\bar Z)(\bar X+\bar Y+Z)(\bar X+\bar Y+\bar Z)$
+(C) $(X+Y+Z)(\bar X+Y+\bar Z)(X+\bar Y+Z)(\bar X+\bar Y+\bar Z)$
+(D) $(X+\bar Y+\bar Z)(\bar X+Y+Z)(\bar X+\bar Y+Z)(X+Y+Z)$
+#Q 47 | Digital Circuits | Combinational Circuits | Medium | 17
+All the logic gates shown in the figure have a propagation delay of 20 ns. Let $A=C=0$ and $B=1$ until time $t=0$. At $t=0$, all the inputs flip (i.e., $A=C=1$ and $B=0$) and remain in that state. For $t>0$, output $Z=1$ for a duration (in ns) of ________.
+#FIG 17 0.255 0.80 0.67 0.878 | Inverter on B feeding an AND gate with A, followed by an XOR gate with C.
+#Q 48 | Digital Circuits | Combinational Circuits | Medium | 18
+A 3-input majority gate is defined by the logic function $M(a,b,c)=ab+bc+ca$. Which one of the following gates is represented by the function $M(\overline{M(a,b,c)},M(a,b,\bar c),c)$?
+(A) 3-input NAND gate
+(B) 3-input XOR gate
+(C) 3-input NOR gate
+(D) 3-input XNOR gate
+#Q 49 | Electronic Devices | MOS Capacitor and MOSFET | Medium | 18
+For the NMOSFET in the circuit shown, the threshold voltage is $V_{th}$, where $V_{th}>0$. The source voltage $V_{SS}$ is varied from 0 to $V_{DD}$. Neglecting the channel length modulation, the drain current $I_D$ as a function of $V_{SS}$ is represented by
+(A) Plot A: a falling parabola reaching zero at $V_{DD}-V_{th}$
+(B) Plot B: zero up to $V_{th}$ and then rising
+(C) Plot C: rising and saturating
+(D) Plot D: a straight line falling to zero at $V_{DD}-V_{th}$
+#FIG 18 0.03 0.368 0.70 0.868 | Diode-connected NMOS with variable source voltage and four candidate plots.
+#Q 50 | Analog Circuits | Op-amp Circuits | Medium | 19
+In the circuit shown, assume that the opamp is ideal. The bridge output voltage $V_0$ (in mV) for $\delta=0.05$ is ________.
+#FIG 19 0.035 0.128 0.82 0.378 | Resistive bridge inside the feedback loop of an op-amp driven by 1 V with a 50 Ω resistor to ground.
+#Q 51 | Analog Circuits | Op-amp Circuits | Medium | 19
+The circuit shown in the figure has an ideal opamp. The oscillation frequency and the condition to sustain the oscillations, respectively, are
+(A) $\dfrac{1}{CR}$ and $R_1=R_2$
+(B) $\dfrac{1}{CR}$ and $R_1=4R_2$
+(C) $\dfrac{1}{2CR}$ and $R_1=R_2$
+(D) $\dfrac{1}{2CR}$ and $R_1=4R_2$
+#FIG 19 0.055 0.592 0.44 0.76 | Wien bridge oscillator with series 2R-C and parallel R-2C arms.
+#Q 52 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 20
+In the circuit shown, $I_1=80$ mA and $I_2=4$ mA. Transistors $T_1$ and $T_2$ are identical. Assume that the thermal voltage $V_T$ is 26 mV at 27 °C. At 50 °C, the value of the voltage $V_{12}=V_1-V_2$ (in mV) is ________.
+#FIG 20 0.36 0.11 0.575 0.315 | Two diode-connected transistors biased by current sources I1 and I2.
+#Q 53 | Networks, Signals and Systems | Discrete-time Signals | Medium | 20
+Two sequences $[a,b,c]$ and $[A,B,C]$ are related as
+$$\begin{bmatrix}A\\B\\C\end{bmatrix}=\begin{bmatrix}1&1&1\\1&W_3^{-1}&W_3^{-2}\\1&W_3^{-2}&W_3^{-4}\end{bmatrix}\begin{bmatrix}a\\b\\c\end{bmatrix}\quad\text{where }W_3=e^{j2\pi/3}.$$
+If another sequence $[p,q,r]$ is derived as
+$$\begin{bmatrix}p\\q\\r\end{bmatrix}=\begin{bmatrix}1&1&1\\1&W_3^1&W_3^2\\1&W_3^2&W_3^4\end{bmatrix}\begin{bmatrix}1&0&0\\0&W_3^2&0\\0&0&W_3^4\end{bmatrix}\begin{bmatrix}A/3\\B/3\\C/3\end{bmatrix},$$
+then the relationship between the sequences $[p,q,r]$ and $[a,b,c]$ is
+(A) $[p,q,r]=[b,a,c]$
+(B) $[p,q,r]=[b,c,a]$
+(C) $[p,q,r]=[c,a,b]$
+(D) $[p,q,r]=[c,b,a]$
+#Q 54 | Networks, Signals and Systems | Discrete-time Signals | Easy | 21
+For the discrete-time system shown in the figure, the poles of the system transfer function are located at
+(A) 2, 3
+(B) $\dfrac12$, 3
+(C) $\dfrac12$, $\dfrac13$
+(D) 2, $\dfrac13$
+#FIG 21 0.11 0.064 0.64 0.194 | Recursive structure with feedback gains 5/6 after one delay and -1/6 after two delays.
+#Q 55 | Networks, Signals and Systems | Discrete-time Signals | Medium | 21
+The pole-zero diagram of a causal and stable discrete-time system is shown in the figure. The zero at the origin has multiplicity 4. The impulse response of the system is $h[n]$. If $h[0]=1$, we can conclude
+(A) $h[n]$ is real for all $n$
+(B) $h[n]$ is purely imaginary for all $n$
+(C) $h[n]$ is real for only even $n$
+(D) $h[n]$ is purely imaginary for only odd $n$
+#FIG 21 0.27 0.496 0.64 0.722 | Four poles at plus or minus 0.5 plus or minus j0.5 and a fourth order zero at the origin.
+#Q 56 | Control Systems | Routh-Hurwitz Stability and Root Locus | Medium | 22
+The open-loop transfer function of a plant in a unity feedback configuration is given as $G(s)=\dfrac{K(s+4)}{(s+8)(s^2-9)}$. The value of the gain $K(>0)$ for which $-1+j2$ lies on the root locus is ________.
+#Q 57 | Control Systems | Compensators and PID Controllers | Easy | 22
+A lead compensator network includes a parallel combination of $R$ and $C$ in the feed-forward path. If the transfer function of the compensator is $G_c(s)=\dfrac{s+2}{s+4}$, the value of $RC$ is ________.
+#Q 58 | Control Systems | Routh-Hurwitz Stability and Root Locus | Easy | 22
+A plant transfer function is given as $G(s)=\left(K_P+\dfrac{K_I}{s}\right)\dfrac{1}{s(s+2)}$. When the plant operates in a unity feedback configuration, the condition for the stability of the closed loop system is
+(A) $K_P>\dfrac{K_I}{2}>0$
+(B) $2K_I>K_P>0$
+(C) $2K_I<K_P$
+(D) $2K_I>K_P$
+#Q 59 | Communications | Digital Communications | Easy | 23
+The input $X$ to the Binary Symmetric Channel (BSC) shown in the figure is '1' with probability 0.8. The cross-over probability is 1/7. If the received bit $Y=0$, the conditional probability that '1' was transmitted is ________.
+#FIG 23 0.26 0.094 0.66 0.222 | Binary symmetric channel with crossover probability 1/7.
+#Q 60 | Communications | Digital Communications | Easy | 23
+The transmitted signal in a GSM system is of 200 kHz bandwidth and 8 users share a common bandwidth using TDMA. If at a given time 12 users are talking in a cell, the total bandwidth of the signal received by the base station of the cell will be at least (in kHz) ________.
+#Q 61 | Communications | Analog Communications | Medium | 23
+In the system shown in Figure (a), $m(t)$ is a low-pass signal with bandwidth $W$ Hz. The frequency response of the band-pass filter $H(f)$ is shown in Figure (b). If it is desired that the output signal $z(t)=10x(t)$, the maximum value of $W$ (in Hz) should be strictly less than ________.
+#FIG 23 0.11 0.684 0.82 0.95 | Amplifier with square-law term followed by a 700 to 1700 Hz band-pass filter.
+#Q 62 | Communications | Digital Communications | Medium | 24
+A source emits bit 0 with probability $\tfrac13$ and bit 1 with probability $\tfrac23$. The emitted bits are communicated to the receiver. The receiver decides for either 0 or 1 based on the received value $R$. It is given that the conditional density functions of $R$ are
+$$f_{R|0}(r)=\begin{cases}\tfrac14,&-3\le r\le1\\0,&\text{otherwise}\end{cases}\qquad f_{R|1}(r)=\begin{cases}\tfrac16,&-1\le r\le5\\0,&\text{otherwise}\end{cases}$$
+The minimum decision error probability is
+(A) 0
+(B) 1/12
+(C) 1/9
+(D) 1/6
+#Q 63 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 24
+The longitudinal component of the magnetic field inside an air-filled rectangular waveguide made of a perfect electric conductor is given by
+$$H_z(x,y,z,t)=0.1\cos(25\pi x)\cos(30.3\pi y)\cos(12\pi\times10^9t-\beta z)\ \text{(A/m)}$$
+The cross-sectional dimensions of the waveguide are given as $a=0.08$ m and $b=0.033$ m. The mode of propagation inside the waveguide is
+(A) $TM_{12}$
+(B) $TM_{21}$
+(C) $TE_{21}$
+(D) $TE_{12}$
+#Q 64 | Electromagnetics | Plane Waves and Properties | Medium | 25
+The electric field intensity of a plane wave traveling in free space is given by the following expression
+$$\mathbf E(x,t)=\mathbf a_y\,24\pi\cos(\omega t-k_0x)\ \text{(V/m)}$$
+In this field, consider a square area 10 cm x 10 cm on a plane $x+y=1$. The total time-averaged power (in mW) passing through the square area is ________.
+#Q 65 | Electromagnetics | Plane Waves and Properties | Medium | 25
+Consider a uniform plane wave with amplitude $(E_0)$ of 10 V/m and 1.1 GHz frequency travelling in air, and incident normally on a dielectric medium with complex relative permittivity $(\varepsilon_r)$ and permeability $(\mu_r)$ as shown in the figure. The magnitude of the transmitted electric field component (in V/m) after it has travelled a distance of 10 cm inside the dielectric region is __________.
+#FIG 25 0.23 0.349 0.705 0.547 | Plane wave from air entering a medium with relative permeability and permittivity 1 - j2.

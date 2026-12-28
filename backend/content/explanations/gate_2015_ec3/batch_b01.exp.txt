@@ -1,0 +1,725 @@
+# GATE 2015 EC-3 - b01
+
+=== 2015 | EC-3 | 3 | GA | 1
+status: verified
+derived: B
+@@ concept | Concept: past conditional
+A past perfect condition takes "should/would have + past participle" in the result.
+@@ understanding | Understanding the question
+Choose the verb form that matches the past condition "had wanted".
+@@ solution | Step-by-step solution
+The condition "If the athlete **had wanted**" refers to the past. The advice about what was necessary then is "he **should have practised** several hours every day".
+@@ final | Final answer
+**Option B - should have practised.**
+@@ option A | incorrect
+"Should practise" refers to the present or future, not to the finished race.
+@@ option B | correct
+It expresses a past obligation that matches the past perfect condition.
+@@ option C | incorrect
+The simple past does not express the obligation implied by the condition.
+@@ option D | incorrect
+"Should be practising" describes an ongoing present duty, not a past one.
+@@ takeaways | GATE takeaway
+A past perfect if-clause needs a perfect form in the main clause.
+
+=== 2015 | EC-3 | 3 | GA | 2
+status: verified
+derived: B
+@@ concept | Concept: one word substitution
+"Viaticum" comes from the Latin "via", meaning road or way.
+@@ understanding | Understanding the question
+Find the single word associated with a road or journey.
+@@ solution | Step-by-step solution
+**Viaticum** is derived from *via* (road). It originally meant provisions for a journey. None of the other words relates to a road.
+@@ final | Final answer
+**Option B - Viaticum.**
+@@ option A | incorrect
+Pertinacious means stubbornly persistent and has nothing to do with a road.
+@@ option B | correct
+Viaticum is built on the Latin word for road and concerns a journey.
+@@ option C | incorrect
+Clandestine means secret or hidden, which is unrelated to a road or way.
+@@ option D | incorrect
+Ravenous means extremely hungry and does not connote a road at all.
+@@ takeaways | GATE takeaway
+Latin roots such as "via" often reveal the meaning of a word.
+
+=== 2015 | EC-3 | 3 | GA | 3
+status: verified
+derived: B
+@@ concept | Concept: parts of speech
+"Let us" must be followed by the base form of a verb.
+@@ understanding | Understanding the question
+Find which of the four words can act as a verb.
+@@ solution | Step-by-step solution
+"Let us" requires a verb. **Alternate** (to take turns) is the only verb in the list; the others are nouns or adjectives.
+@@ final | Final answer
+**Option B - alternate.**
+@@ option A | incorrect
+"Introvert" is used as a noun for a reserved person, not as a common verb.
+@@ option B | correct
+"Alternate" is a verb meaning to take turns, so the sentence is complete.
+@@ option C | incorrect
+"Atheist" is a noun for a person who does not believe in any god.
+@@ option D | incorrect
+"Altruist" is a noun for an unselfish person and cannot follow "let us".
+@@ takeaways | GATE takeaway
+Identify the part of speech needed before judging meanings.
+
+=== 2015 | EC-3 | 3 | GA | 4
+status: verified
+derived: C
+@@ concept | Concept: letter series
+Group length increases by one and the number of skipped letters also increases by one.
+@@ understanding | Understanding the question
+Find the pattern of group sizes and gaps.
+@@ solution | Step-by-step solution
+A | skip B | CD | skip EF | GHI | skip JKL | **MNOP** | skip QRST | UVWXY.
+
+The groups have 1, 2, 3, 4 and 5 letters, and the gaps have 1, 2, 3 and 4 letters.
+@@ final | Final answer
+**Option C - MNOP.**
+@@ option A | incorrect
+LMN has only three letters, but the fourth group must contain four letters.
+@@ option B | incorrect
+MNO starts correctly but is one letter short of the required length of four.
+@@ option C | correct
+It has four letters and starts after skipping J, K and L, as required.
+@@ option D | incorrect
+NOPQ has the right length but starts one letter later than it should.
+@@ takeaways | GATE takeaway
+Check both the length of each group and the gap between groups.
+
+=== 2015 | EC-3 | 3 | GA | 5
+status: verified
+derived: A
+@@ concept | Concept: monotonic functions
+An increasing function preserves inequalities.
+@@ understanding | Understanding the question
+Decide which of the four inequalities always hold.
+@@ solution | Step-by-step solution
+$\ln$ and $e^x$ are strictly increasing, so (i) and (ii) always hold. (iii) depends on the values (e.g. $x=4,y=2$ gives equality) and $\cos$ is not monotonic.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Both functions are increasing everywhere in this range, so both must hold.
+@@ option B | incorrect
+Statement (iii) fails for x = 4 and y = 2, where both sides equal 16.
+@@ option C | incorrect
+Neither statement is guaranteed, since cosine oscillates and (iii) can fail.
+@@ option D | incorrect
+Statement (iv) is not always true because cosine is not an increasing function.
+@@ takeaways | GATE takeaway
+One counterexample is enough to reject a "must be true" claim.
+
+=== 2015 | EC-3 | 3 | GA | 6
+status: verified
+derived: A
+@@ concept | Concept: case after a preposition
+Pronouns after "between" take the objective case.
+@@ understanding | Understanding the question
+Choose the grammatical way of saying the sentence.
+@@ solution | Step-by-step solution
+"Between" is a preposition, so both pronouns must be in the **objective case**: "between you and **me**". By convention the other person is named first.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Both pronouns are objective and the other person is mentioned first.
+@@ option B | incorrect
+"I" is subjective and cannot follow a preposition such as between.
+@@ option C | incorrect
+"You and I" is a common error, since "I" cannot be the object of between.
+@@ option D | incorrect
+This drops the idea that the secret is shared between the two of them.
+@@ takeaways | GATE takeaway
+Say "between you and me", never "between you and I".
+
+=== 2015 | EC-3 | 3 | GA | 7
+status: verified
+derived: B
+@@ concept | Concept: para jumbles
+Follow the time order and match pronouns with what they refer to.
+@@ understanding | Understanding the question
+Arrange the middle sentences in a logical order.
+@@ solution | Step-by-step solution
+After rising in the morning, the family visits relatives (5). "Doing this" in (2) refers to that visit. Then comes sunset (4) and later the night (3). Order: **5, 2, 4, 3**.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+Sentence 2 says "doing this", which needs an activity mentioned just before it.
+@@ option B | correct
+The order follows the day from visits to sunset rituals and night fireworks.
+@@ option C | incorrect
+Night fireworks cannot come before the daytime visits to relatives.
+@@ option D | incorrect
+Sunset rituals would come before the visits, which breaks the time order.
+@@ takeaways | GATE takeaway
+Words such as "this" and time markers fix the sequence.
+
+=== 2015 | EC-3 | 3 | GA | 8
+status: verified
+derived: 1.9
+@@ concept | Concept: cone from a sector
+The arc of the sector becomes the base circumference and the sheet radius the slant height.
+@@ understanding | Understanding the question
+Find the radius and height of the cone formed.
+@@ solution | Step-by-step solution
+90% of the circle remains, so $2\pi r=0.9\times2\pi\times30\Rightarrow r=27$ cm.
+$$h=\sqrt{30^2-27^2}=13.08\ \text{cm},\qquad\frac rh=2.06$$
+@@ final | Final answer
+**2.06**
+@@ takeaways | GATE takeaway
+Slant height equals the radius of the original sheet.
+
+=== 2015 | EC-3 | 3 | GA | 9
+status: verified
+derived: C
+@@ concept | Concept: complementary angles
+$\tan\theta\tan(90^\circ-\theta)=1$.
+@@ understanding | Understanding the question
+Combine the logarithms and pair the complementary angles.
+@@ solution | Step-by-step solution
+The sum is $\log(\tan1^\circ\tan2^\circ\cdots\tan89^\circ)$. The pairs $(1^\circ,89^\circ),\ldots,(44^\circ,46^\circ)$ each give 1, and $\tan45^\circ=1$. So the sum is $\log1=0$.
+@@ final | Final answer
+**Option C - 0.**
+@@ option A | incorrect
+A sum of one would need the product of tangents to equal the log base.
+@@ option B | incorrect
+This irrational value cannot arise from a product that equals exactly one.
+@@ option C | correct
+All pairs multiply to one, so the logarithm of the product is zero.
+@@ option D | incorrect
+A negative sum would need the product of the tangents to be below one.
+@@ takeaways | GATE takeaway
+Pair terms from both ends in long trigonometric products.
+
+=== 2015 | EC-3 | 3 | GA | 10
+status: verified
+derived: B
+@@ concept | Concept: placement of "only"
+"Only" limits the word or phrase that follows it.
+@@ understanding | Understanding the question
+Find which statement places "only" correctly for the facts given.
+@@ solution | Step-by-step solution
+She is in Bagdogra on every May date except the 21st. So the limit is on the number of **days** in Kochi: "for **only one day** in May".
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+Here "only" limits the month, which wrongly talks about other months.
+@@ option B | correct
+"Only" restricts the duration to one day, exactly what the dates imply.
+@@ option C | incorrect
+"Only in Kochi" suggests something about places, and she also passes Mumbai.
+@@ option D | incorrect
+This claims no other person will be in Kochi, which is not stated anywhere.
+@@ takeaways | GATE takeaway
+The position of "only" changes the meaning of a sentence.
+
+=== 2015 | EC-3 | 3 | EC | 11
+status: verified
+derived: C
+@@ concept | Concept: determinant properties
+$\det(A^TA^{-1})=\det A^T/\det A$.
+@@ understanding | Understanding the question
+Use the properties of determinants instead of multiplying.
+@@ solution | Step-by-step solution
+$\det A^T=\det A=1+\tan^2x\ne0$, so
+$$\det(A^TA^{-1})=\frac{\det A^T}{\det A}=1.$$
+
+Here $\det A=\sec^2x$, which cancels between numerator and denominator.
+@@ final | Final answer
+**Option C - 1.**
+@@ option A | incorrect
+This is the determinant of A itself, not of the product with the inverse.
+@@ option B | incorrect
+The matrix product is a rotation, but its determinant is always one.
+@@ option C | correct
+Transpose keeps the determinant and inverse reciprocates it, giving one.
+@@ option D | incorrect
+A zero determinant would require A to be singular, which it is not.
+@@ takeaways | GATE takeaway
+det(AB) = det A times det B saves matrix multiplication.
+
+=== 2015 | EC-3 | 3 | EC | 12
+status: verified
+derived: A
+@@ concept | Concept: partial derivatives
+Differentiate with respect to one variable while holding the other fixed.
+@@ understanding | Understanding the question
+Compute both partial derivatives and equate them.
+@@ solution | Step-by-step solution
+$$\frac{\partial}{\partial y}(x^2+y^2)=2y,\qquad\frac{\partial}{\partial x}(6y+4x)=4.$$
+Equating gives $y=2$.
+
+The contour is therefore a straight line parallel to the $x$ axis.
+@@ final | Final answer
+**Option A - y = 2.**
+@@ option A | correct
+Setting 2y equal to 4 gives the horizontal line y = 2.
+@@ option B | incorrect
+This would result from differentiating the first function with respect to x.
+@@ option C | incorrect
+The derivatives do not involve both x and y together, so no such line arises.
+@@ option D | incorrect
+Equating 2y with 4 does not link x and y in any way.
+@@ takeaways | GATE takeaway
+Terms without the variable of differentiation vanish.
+
+=== 2015 | EC-3 | 3 | EC | 13
+status: verified
+derived: B
+@@ concept | Concept: basic contour integral
+Only the power $(z-z_0)^{-1}$ gives a non-zero result.
+@@ understanding | Understanding the question
+Parametrise the circle and evaluate the integral.
+@@ solution | Step-by-step solution
+With $z-z_0=re^{j\theta}$:
+$$\oint=\int_0^{2\pi}\frac{jre^{j\theta}}{r^{n+1}e^{j(n+1)\theta}}d\theta=\frac{j}{r^n}\int_0^{2\pi}e^{-jn\theta}d\theta=0$$
+for $n\ne0$.
+@@ final | Final answer
+**Option B - 0.**
+@@ option A | incorrect
+A value proportional to 2 pi j arises only when n equals zero.
+@@ option B | correct
+A complete period of the complex exponential integrates to zero.
+@@ option C | incorrect
+The result does not depend on n in this linear way at all.
+@@ option D | incorrect
+The integral vanishes and cannot grow with the integer n.
+@@ takeaways | GATE takeaway
+Only the 1/(z - z0) term survives a closed contour.
+
+=== 2015 | EC-3 | 3 | EC | 14
+status: verified
+derived: 0.14
+@@ concept | Concept: Laplace transform at zero
+$\int_0^\infty g(t)\,dt=G(0)$.
+@@ understanding | Understanding the question
+Find the transform of the damped sine and set s to zero.
+@@ solution | Step-by-step solution
+$$G(s)=\frac{2\pi}{(s+1)^2+4\pi^2}\Rightarrow G(0)=\frac{2\pi}{1+4\pi^2}=0.155.$$
+
+This is the area of the decaying oscillation counted with sign.
+@@ final | Final answer
+**0.155**
+@@ takeaways | GATE takeaway
+Area under a causal signal is its Laplace transform at s = 0.
+
+=== 2015 | EC-3 | 3 | EC | 15
+status: verified
+derived: 2
+@@ concept | Concept: arithmetico-geometric series
+$\sum nr^n=\dfrac{r}{(1-r)^2}$.
+@@ understanding | Understanding the question
+Apply the standard sum of n times r to the power n.
+@@ solution | Step-by-step solution
+Differentiating the geometric series and multiplying by $r$ gives
+$$\sum nr^n=\frac{r}{(1-r)^2}=\frac{0.5}{0.25}=2.$$
+
+The series converges since the ratio is below one.
+@@ final | Final answer
+**2**
+@@ takeaways | GATE takeaway
+Differentiate a geometric series to bring down the factor n.
+
+=== 2015 | EC-3 | 3 | EC | 16
+status: verified
+derived: 10
+@@ concept | Concept: nodal analysis
+The Thevenin voltage is the open circuit node voltage.
+@@ understanding | Understanding the question
+Write one KCL equation at the top node.
+
+There is a single unknown node voltage.
+@@ solution | Step-by-step solution
+$$\frac{12-V}{3}+1=\frac{V}{6}\Rightarrow24-2V+6=V\Rightarrow V=10\ \text V.$$
+
+With nothing connected at a-b, this node voltage is the open circuit voltage.
+@@ final | Final answer
+**10 V**
+@@ takeaways | GATE takeaway
+One node equation is enough when there is a single unknown node.
+
+=== 2015 | EC-3 | 3 | EC | 17
+status: verified
+derived: 7.95
+@@ concept | Concept: nodal analysis with dependent sources
+The dependent voltage source fixes the right node.
+@@ understanding | Understanding the question
+Write KCL at the left node in terms of Vx.
+@@ solution | Step-by-step solution
+The right node is $0.25V_X$. At the left node:
+$$5=\frac{V_X}{20}+0.5V_X+\frac{V_X-0.25V_X}{10}=0.625V_X$$
+$$V_X=8\ \text V$$
+@@ final | Final answer
+**8 V**
+@@ takeaways | GATE takeaway
+Elements across an ideal voltage source do not affect its node voltage.
+
+=== 2015 | EC-3 | 3 | EC | 18
+status: verified
+derived: 0.49
+@@ concept | Concept: capacitors at high frequency
+A capacitor behaves as a short circuit.
+@@ understanding | Understanding the question
+Replace all capacitors by shorts and reduce the network.
+@@ solution | Step-by-step solution
+The two middle nodes are joined, giving $1\text k\|1\text k=500\ \Omega$ above and $500\ \Omega$ below, in series across the $1$ V source. The output is across the upper part:
+$$V_0=0.5\ \text V.$$
+@@ final | Final answer
+**0.5 V**
+@@ takeaways | GATE takeaway
+At very high frequency short all capacitors; at dc open them.
+
+=== 2015 | EC-3 | 3 | EC | 19
+status: verified
+derived: D
+@@ concept | Concept: thermal oxidation
+Dry oxidation gives a dense, high quality thin oxide.
+@@ understanding | Understanding the question
+Choose the process that yields the best gate oxide.
+@@ solution | Step-by-step solution
+The gate oxide must be thin, uniform and nearly free of defects. **Dry oxidation** grows slowly and gives the best density and Si-SiO₂ interface.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+Sputtered oxide is damaged and porous, so it is unsuitable for the gate.
+@@ option B | incorrect
+Molecular beam epitaxy is used for crystalline layers, not thermal gate oxide.
+@@ option C | incorrect
+Wet oxidation is fast but gives a less dense oxide, used for thick field oxide.
+@@ option D | correct
+Dry oxidation gives slow controlled growth of a high quality dense oxide.
+@@ takeaways | GATE takeaway
+Dry for gate oxide, wet for thick field oxide.
+
+=== 2015 | EC-3 | 3 | EC | 20
+status: verified
+derived: D
+@@ concept | Concept: effect of base width
+A wider base suffers less fractional modulation and has more recombination.
+@@ understanding | Understanding the question
+Determine which parameter rises with a wider base.
+@@ solution | Step-by-step solution
+A wider base raises recombination (lower $\beta$) and transit time (lower $f_T$). The change in collector-side depletion width is now a smaller fraction of the base, so the **Early voltage increases**.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+More recombination in a wider base reduces the current gain instead.
+@@ option B | incorrect
+The base transit time grows with the square of width, lowering the frequency.
+@@ option C | incorrect
+The emitter-base junction capacitance does not depend on the base width.
+@@ option D | correct
+Base width modulation matters less in a wide base, so Early voltage rises.
+@@ takeaways | GATE takeaway
+Narrow base: high gain and speed, but low Early voltage.
+
+=== 2015 | EC-3 | 3 | EC | 21
+status: verified
+derived: 2
+@@ concept | Concept: pnp dc bias
+Find the base current from the base loop and then the collector drop.
+@@ understanding | Understanding the question
+Compute the base current, collector current and collector voltage.
+@@ solution | Step-by-step solution
+$$I_B=\frac{3-0.6}{60\,\text k}=40\ \mu\text A,\quad I_C=2\ \text{mA},\quad V_C=1\ \text V.$$
+$$V_{EC}=3-1=2\ \text V$$
+
+Since $V_{EC}$ is well above 0.2 V, saturation is ruled out.
+@@ final | Final answer
+**2 V**
+@@ takeaways | GATE takeaway
+V_EC of 2 V confirms the transistor is in the active region.
+
+=== 2015 | EC-3 | 3 | EC | 22
+status: verified
+derived: 159
+@@ concept | Concept: first order active filter
+No current enters the opamp, so only the RC at the input sets the pole.
+@@ understanding | Understanding the question
+Identify the RC network that fixes the cut-off.
+@@ solution | Step-by-step solution
+The second 10 kΩ carries no current. The pole is set by 10 kΩ and 0.1 µF:
+$$f_c=\frac{1}{2\pi\times10^4\times10^{-7}}=159\ \text{Hz}$$
+@@ final | Final answer
+**159 Hz**
+@@ takeaways | GATE takeaway
+A resistor in series with an ideal opamp input has no effect.
+
+=== 2015 | EC-3 | 3 | EC | 23
+status: verified
+derived: 100
+@@ concept | Concept: voltage doubler
+A clamper followed by a peak detector doubles the peak.
+@@ understanding | Understanding the question
+Find the clamper output and then the peak held by the output capacitor.
+@@ solution | Step-by-step solution
+$D_1$ and the 1 µF capacitor clamp the top node so that it swings from $0$ to $100$ V. $D_2$ charges the 0.5 µF capacitor to the peak:
+$$V_{ab}=100\ \text V.$$
+@@ final | Final answer
+**100 V**
+@@ takeaways | GATE takeaway
+Output of an ideal doubler is twice the peak input.
+
+=== 2015 | EC-3 | 3 | EC | 24
+status: verified
+derived: A
+@@ concept | Concept: ripple counter with reset
+Negative edge clocking from Q gives up counting.
+@@ understanding | Understanding the question
+Determine the direction and the state that triggers reset.
+@@ solution | Step-by-step solution
+Each flip-flop is clocked by the falling edge of the previous $Q$, so it counts **up**. The NAND resets when $Q_2=Q_0=1$, first at $101$ (5). So the states are 0 to 4: mod 5.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It counts upward and is reset on reaching five, leaving five stable states.
+@@ option B | incorrect
+The counting direction is upward and reset occurs at five, not six.
+@@ option C | incorrect
+Falling edge clocking from the Q outputs gives an up count, not down.
+@@ option D | incorrect
+Six states would require the reset at count six, but it occurs at five.
+@@ takeaways | GATE takeaway
+Asynchronous reset: modulus equals the decoded count.
+
+=== 2015 | EC-3 | 3 | EC | 25
+status: verified
+derived: C
+@@ concept | Concept: diode logic
+With cathodes at the inputs and a pull-up, any low input pulls the output low.
+@@ understanding | Understanding the question
+Find the output for low and high input combinations.
+@@ solution | Step-by-step solution
+If any input is 0 V, its diode conducts and $V_0=0$. Only when all inputs are 10 V is no diode pulling down and $V_0=10$ V: an **AND** gate.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+An OR gate needs anodes at the inputs with a pull-down resistor.
+@@ option B | incorrect
+A passive diode network cannot invert, so it cannot form a NOR gate.
+@@ option C | correct
+The output is high only when all three inputs are high, which is AND.
+@@ option D | incorrect
+Exclusive OR needs inversion and cannot be built from these diodes alone.
+@@ takeaways | GATE takeaway
+Pull-up with diode cathodes to inputs = AND.
+
+=== 2015 | EC-3 | 3 | EC | 26
+status: verified
+derived: C
+@@ concept | Concept: multiplication by repeated addition
+Add one number as many times as the other.
+@@ understanding | Understanding the question
+Find the program with a correct accumulation loop.
+@@ solution | Step-by-step solution
+Program C clears A, adds C to A, decrements B and repeats while B is not zero. So C is added B times, giving $B\times C$ in the accumulator.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+It never adds anything to the accumulator, so no product is formed.
+@@ option B | incorrect
+Comparing does not change the accumulator, which stays at zero.
+@@ option C | correct
+The loop adds C once for each count of B, which gives the product.
+@@ option D | incorrect
+It adds C only once and then increments B without any loop.
+@@ takeaways | GATE takeaway
+A multiply loop needs an add, a counter decrement and a conditional jump.
+
+=== 2015 | EC-3 | 3 | EC | 27
+status: verified
+derived: B
+@@ concept | Concept: relation between responses
+$\delta(t)=\dfrac{du(t)}{dt}$.
+@@ understanding | Understanding the question
+Relate the impulse to the step and apply linearity.
+@@ solution | Step-by-step solution
+Since the impulse is the derivative of the step and the system is LTI,
+$$h(t)=\frac{ds(t)}{dt},$$
+where $s(t)$ is the step response.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+One differentiation of the ramp response gives the step response only.
+@@ option B | correct
+The derivative of the step response is the response to an impulse.
+@@ option C | incorrect
+Integrating the ramp response moves further away from the impulse.
+@@ option D | incorrect
+Integrating the step response gives the ramp response instead.
+@@ takeaways | GATE takeaway
+Operations on the input carry over to the output of an LTI system.
+
+=== 2015 | EC-3 | 3 | EC | 28
+status: verified
+derived: A
+@@ concept | Concept: dc gain of an FIR filter
+$H(e^{j0})=\sum\alpha_i$.
+@@ understanding | Understanding the question
+Find the coefficients whose sum is zero.
+@@ solution | Step-by-step solution
+A null at $\omega=0$ means $\alpha_0+\alpha_1+\alpha_2+\alpha_3=0$. Only option A satisfies this for every choice of $\alpha_0$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The two end coefficients cancel and the middle ones are zero, sum zero.
+@@ option B | incorrect
+The sum equals two because the middle coefficients are both one.
+@@ option C | incorrect
+The sum equals twice alpha one, which is not zero in general.
+@@ option D | incorrect
+The sum equals twice alpha zero, which is not zero in general.
+@@ takeaways | GATE takeaway
+Zero dc gain means the coefficients add to zero.
+
+=== 2015 | EC-3 | 3 | EC | 29
+status: verified
+derived: 8970
+@@ concept | Concept: Bode slopes
+A change of 40 dB at 40 dB/decade spans one decade.
+@@ understanding | Understanding the question
+Find the two zero dB crossover frequencies.
+@@ solution | Step-by-step solution
+- Rising part: $40$ dB over one decade, so $f_L=300/10=30$ Hz.
+- Falling part: $f_H=900\times10=9000$ Hz.
+
+$f_H-f_L=8970$ Hz.
+@@ final | Final answer
+**8970 Hz**
+@@ takeaways | GATE takeaway
+Divide the dB change by the slope to get the number of decades.
+
+=== 2015 | EC-3 | 3 | EC | 30
+status: verified
+derived: 84.0
+@@ concept | Concept: phase margin
+$PM=180^\circ+\angle G(j\omega_{gc})$.
+@@ understanding | Understanding the question
+Find the gain crossover frequency and the phase there.
+@@ solution | Step-by-step solution
+$|G|=1$: $\omega^2(\omega^2+100)=100\Rightarrow\omega_{gc}=0.995$ rad/s.
+$$PM=180-90-\tan^{-1}(0.0995)=84.3^\circ$$
+
+A large phase margin like this means a well damped loop.
+@@ final | Final answer
+**84.3°**
+@@ takeaways | GATE takeaway
+Solve the magnitude equation as a quadratic in omega squared.
+
+=== 2015 | EC-3 | 3 | EC | 31
+status: verified
+derived: A
+@@ concept | Concept: lead compensator
+The zero is nearer to the origin than the pole.
+@@ understanding | Understanding the question
+Find the condition for a positive phase angle.
+@@ solution | Step-by-step solution
+The phase is $\tan^{-1}(\omega/a)-\tan^{-1}(\omega/b)$. It is positive for all $\omega$ when $a<b$.
+
+For $a=b$ there would be no phase shift at any frequency.
+@@ final | Final answer
+**Option A - a < b.**
+@@ option A | correct
+The zero then lies closer to the origin and contributes more phase lead.
+@@ option B | incorrect
+This places the pole nearer the origin and gives a lag compensator.
+@@ option C | incorrect
+The gain K does not change the phase angle of the compensator at all.
+@@ option D | incorrect
+Phase depends only on a and b, so a condition on K is irrelevant.
+@@ takeaways | GATE takeaway
+Lead: zero first. Lag: pole first.
+
+=== 2015 | EC-3 | 3 | EC | 32
+status: verified
+derived: D
+@@ concept | Concept: GSM modulation
+GSM uses a constant envelope, bandwidth efficient scheme.
+@@ understanding | Understanding the question
+Recall the modulation adopted by the GSM standard.
+@@ solution | Step-by-step solution
+GSM uses **GMSK**: its constant envelope allows efficient nonlinear power amplifiers, and Gaussian filtering keeps the spectrum compact.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+Four level QAM needs linear amplification and is not the GSM choice.
+@@ option B | incorrect
+Sixteen phase PSK is sensitive to noise and is not used in GSM.
+@@ option C | incorrect
+Walsh codes are spreading codes used in CDMA, not a GSM modulation.
+@@ option D | correct
+GMSK is the constant envelope modulation specified for GSM.
+@@ takeaways | GATE takeaway
+GSM means GMSK with TDMA on 200 kHz carriers.
+
+=== 2015 | EC-3 | 3 | EC | 33
+status: verified
+derived: C
+@@ concept | Concept: Carson's rule
+$BW\approx2(\beta+1)f_m$.
+@@ understanding | Understanding the question
+Express the phase modulation bandwidth in terms of the message.
+@@ solution | Step-by-step solution
+For PM the modulation index is $\beta=A_m$ (with unit phase sensitivity), so
+$$BW=2(A_m+1)f_m,$$
+which depends on both.
+
+A larger $A_m$ produces more significant sidebands spaced by $f_m$.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+The message frequency sets the spacing of the sidebands, so it matters.
+@@ option B | incorrect
+The amplitude sets the modulation index and therefore the number of sidebands.
+@@ option C | correct
+Carson's rule contains both the amplitude and the frequency of the message.
+@@ option D | incorrect
+The bandwidth of angle modulation clearly changes with the message.
+@@ takeaways | GATE takeaway
+In PM the index depends on the message amplitude only.
+
+=== 2015 | EC-3 | 3 | EC | 34
+status: verified
+derived: B
+@@ concept | Concept: directivity and aperture
+$D=\dfrac{4\pi A_e}{\lambda^2}$.
+@@ understanding | Understanding the question
+Relate the number of elements to directivity.
+@@ solution | Step-by-step solution
+More elements make a larger aperture. A larger effective area gives a narrower beam and higher directivity, since $D=4\pi A_e/\lambda^2$.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+Efficiency concerns losses and does not determine the beam directivity.
+@@ option B | correct
+A bigger array has a larger effective area and hence a larger directivity.
+@@ option C | incorrect
+Impedance matching affects power transfer, not the shape of the pattern.
+@@ option D | incorrect
+Transmitted power changes field strength but leaves directivity unchanged.
+@@ takeaways | GATE takeaway
+Directivity is set by the electrical size of the aperture.
+
+=== 2015 | EC-3 | 3 | EC | 35
+status: verified
+derived: B
+@@ concept | Concept: lumped model of a line
+$R$ models conductor loss and $G$ dielectric loss.
+@@ understanding | Understanding the question
+Decide which elements vanish for this cable.
+@@ solution | Step-by-step solution
+Brass has finite conductivity, so the series **R** is present. $\tan\delta=0$ means a lossless dielectric, so $G=0$. The model has series R, L and shunt C only.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+It includes a shunt conductance, which is zero for a lossless dielectric.
+@@ option B | correct
+Lossy brass gives R and lossless Teflon removes G, leaving this circuit.
+@@ option C | incorrect
+It omits the conductor resistance and keeps a conductance that is zero.
+@@ option D | incorrect
+It includes the shunt conductance that a lossless dielectric does not have.
+@@ takeaways | GATE takeaway
+Loss tangent zero means G = 0; real metal means R is not zero.

@@ -1,0 +1,389 @@
+@Q 36 | Analog Circuits | Diode Circuits | Medium | 11
+The circuit shown in the figure is used to provide regulated voltage (5 V) across the 1 k$\Omega$ resistor. Assume that the Zener diode has a constant reverse breakdown voltage for a current range, starting from a minimum required Zener current, $I_{Zmin}=2$ mA to its maximum allowable current. The input voltage $V_I$ may vary by 5% from its nominal value of 6 V. The resistance of the diode in the breakdown region is negligible.
+
+The value of $R$ and the minimum required power dissipation rating of the diode, respectively, are
+(A) 186 $\Omega$ and 10 mW
+(B) 100 $\Omega$ and 40 mW
+(C) 100 $\Omega$ and 10 mW
+(D) 186 $\Omega$ and 40 mW
+#FIG 11 0.28 0.212 0.78 0.336 | Zener regulator with series resistor R, variable input VI and 1 kohm load
+%C worst-case Zener design :: R is fixed by the minimum input; the power rating is fixed by the maximum input.
+%U Size the series resistor and the diode rating for the whole input range.
+%S The input lies between $5.7$ V and $6.3$ V. The load current is $5/1\text{k}=5$ mA.
+
+**Series resistor:** at minimum input the Zener must still receive 2 mA, so
+$$R=\frac{5.7-5}{5+2\text{ mA}}=\frac{0.7}{7\text{ mA}}=100\ \Omega.$$
+
+**Diode rating:** at maximum input, $I_R=(6.3-5)/100=13$ mA, so $I_Z=13-5=8$ mA and $P_Z=5\times8=40$ mW.
+%F **Option B - 100 ohms and 40 mW.**
+%oA With 186 ohms the minimum input cannot supply even the load current, so regulation fails.
+%oB It satisfies the minimum Zener current at 5.7 V and covers the 8 mA worst case at 6.3 V.
+%oC A 10 mW rating corresponds to 2 mA, the minimum current rather than the maximum.
+%oD The resistance is too large to keep the diode in breakdown at the lowest input.
+%T Design R at minimum input and rate the Zener at maximum input.
+@Q 37 | Communications | Analog Communications | Medium | 11
+Let $c(t)=A_c\cos(2\pi f_ct)$ and $m(t)=\cos(2\pi f_mt)$. It is given that $f_c\gg5f_m$. The signal $c(t)+m(t)$ is applied to the input of a non-linear device, whose output $v_o(t)$ is related to the input $v_i(t)$ as $v_o(t)=av_i(t)+bv_i^2(t)$, where $a$ and $b$ are positive constants. The output of the non-linear device is passed through an ideal band-pass filter with center frequency $f_c$ and bandwidth $3f_m$, to produce an amplitude modulated (AM) wave. If it is desired to have the sideband power of the AM wave to be half of the carrier power, then $a/b$ is
+(A) 0.25
+(B) 0.5
+(C) 1
+(D) 2
+%C square-law modulator :: The cross term of the square gives the sidebands around the carrier.
+%U Identify the components near the carrier frequency and set the modulation index.
+%S The terms of $v_o$ near $f_c$ are $a\,A_c\cos\omega_ct$ and the cross term $2bA_c\cos\omega_ct\cos\omega_mt$. So the filter output is
+$$aA_c\left(1+\frac{2b}{a}\cos\omega_mt\right)\cos\omega_ct,$$
+an AM wave with modulation index $\mu=2b/a$. Sideband power to carrier power is $\mu^2/2$. Setting $\mu^2/2=1/2$ gives $\mu=1$, so $a/b=2$.
+%F **Option D - 2.**
+%oA $a/b=0.25$ gives $\mu=8$, a heavily overmodulated wave with far too much sideband power.
+%oB $a/b=0.5$ gives $\mu=4$ and sideband power eight times the carrier power.
+%oC $a/b=1$ gives $\mu=2$ and sideband power twice the carrier power.
+%oD It gives $\mu=1$, so the sidebands carry exactly half the carrier power.
+%T In AM, $P_{sb}/P_c=\mu^2/2$. Square-law devices give DSB plus carrier.
+@Q 38 | Communications | Random Processes | Medium | 11
+Consider a white Gaussian noise process $N(t)$ with two-sided power spectral density $S_N(f)=0.5$ W/Hz as input to a filter with impulse response $0.5e^{-t^2/2}$ (where $t$ is in seconds) resulting in output $Y(t)$. The power in $Y(t)$ in watts is
+(A) 0.11
+(B) 0.22
+(C) 0.33
+(D) 0.44
+%C white noise through a filter :: The output power is the PSD level times the energy of the impulse response.
+%U Compute the noise power at the output using Parseval's theorem.
+%S For white noise of two-sided PSD $S_0$,
+$$P_Y=S_0\int|H(f)|^2df=S_0\int_{-\infty}^{\infty}h^2(t)\,dt.$$
+Here $h^2(t)=0.25e^{-t^2}$ and $\int e^{-t^2}dt=\sqrt\pi$. So $P_Y=0.5\times0.25\times\sqrt\pi=0.2216$ W.
+%F **Option B - 0.22 W.**
+%oA 0.11 is half the correct value, as if the impulse response existed only for positive time.
+%oB It equals $0.125\sqrt\pi$, the PSD times the energy of the response.
+%oC 0.33 does not correspond to the Gaussian integral of the squared response.
+%oD 0.44 doubles the result, as if the PSD were one-sided 1 W/Hz over both halves.
+%T $\int_{-\infty}^{\infty}e^{-t^2}dt=\sqrt\pi$.
+@Q 39 | Control Systems | State Variable Analysis | Medium | 12
+The state equation and the output equation of a control system are given below:
+$$\dot x=\begin{bmatrix}-4&-1.5\\4&0\end{bmatrix}x+\begin{bmatrix}2\\0\end{bmatrix}u,\qquad y=\begin{bmatrix}1.5&0.625\end{bmatrix}x.$$
+The transfer function representation of the system is
+(A) $\dfrac{3s+5}{s^2+4s+6}$
+(B) $\dfrac{3s-1.875}{s^2+4s+6}$
+(C) $\dfrac{4s+1.5}{s^2+4s+6}$
+(D) $\dfrac{6s+5}{s^2+4s+6}$
+%C transfer function from state space :: G(s) = C (sI - A)^-1 B.
+%U Invert sI - A and multiply by the input and output matrices.
+%S $$sI-A=\begin{bmatrix}s+4&1.5\\-4&s\end{bmatrix},\qquad\det=s^2+4s+6.$$
+The adjugate is $\begin{bmatrix}s&-1.5\\4&s+4\end{bmatrix}$, so $\text{adj}\cdot B=\begin{bmatrix}2s\\8\end{bmatrix}$. Multiplying by $C$: $1.5(2s)+0.625(8)=3s+5$. Hence $G(s)=\dfrac{3s+5}{s^2+4s+6}$.
+%F **Option A.**
+%oA Numerator and denominator follow directly from the adjugate and determinant.
+%oB A negative constant arises only from using the wrong off-diagonal entry of the adjugate.
+%oC The leading coefficient is $1.5\times2=3$ and the constant is 5, not 4 and 1.5.
+%oD The coefficient of $s$ is 3; 6 would double the input gain.
+%T Only the first column of the adjugate matters when $B$ has one nonzero entry at the top.
+@Q 40 | Electronic Devices | Optoelectronic Devices | Easy | 12
+Red (R), Green (G) and Blue (B) Light Emitting Diodes (LEDs) were fabricated using p-n junctions of three different inorganic semiconductors having different band-gaps. The built-in voltages of red, green and blue diodes are $V_R$, $V_G$ and $V_B$, respectively. Assume donor and acceptor doping to be the same ($N_A$ and $N_D$, respectively) in the p and n sides of all the three diodes. Which one of the following relationships about the built-in voltages is TRUE?
+(A) $V_R>V_G>V_B$
+(B) $V_R<V_G<V_B$
+(C) $V_R=V_G=V_B$
+(D) $V_R>V_G<V_B$
+%C built-in potential and band gap :: A wider band gap means a smaller intrinsic concentration and a larger built-in voltage.
+%U Order the built-in voltages of three materials by their band gaps.
+%S Photon energy increases from red to green to blue, so $E_{g,R}<E_{g,G}<E_{g,B}$. The built-in voltage is $V_{bi}=V_T\ln\dfrac{N_AN_D}{n_i^2}$, and $n_i^2\propto e^{-E_g/kT}$ becomes smaller as $E_g$ grows. With equal doping, $V_R<V_G<V_B$.
+%F **Option B.**
+%oA This order would need the red material to have the widest band gap.
+%oB Built-in voltage rises with band gap, which rises from red to blue.
+%oC Equal values would need equal intrinsic concentrations, which different band gaps rule out.
+%oD There is no reason for green to be lower than both; its gap lies between the others.
+%T $E_g(\text{eV})\approx1.24/\lambda(\mu\text{m})$.
+@Q 41 | Digital Circuits | Combinational Circuits | Medium | 12
+A four-variable Boolean function is realized using $4\times1$ multiplexers as shown in the figure. The minimized expression for $F(U,V,W,X)$ is
+(A) $(UV+\overline U\,\overline V)\overline W$
+(B) $(UV+\overline U\,\overline V)(\overline W\,\overline X+\overline WX)$
+(C) $(U\overline V+\overline UV)\overline W$
+(D) $(U\overline V+\overline UV)(\overline W\,\overline X+\overline WX)$
+#FIG 12 0.15 0.535 0.975 0.757 | Two cascaded 4x1 multiplexers with select lines U V and W X
+%C multiplexer expansion :: The output is the sum of each data input times its select-line minterm.
+%U Find the first multiplexer output and feed it through the second.
+%S The first multiplexer has $I_0=0$, $I_1=I_2=V_{CC}$, $I_3=0$ with select lines $U,V$:
+$$M=\overline UV+U\overline V.$$
+The second has $I_0=I_1=M$ and $I_2=I_3=0$ with select lines $W,X$:
+$$F=M(\overline W\,\overline X+\overline WX)=M\overline W.$$
+So $F=(U\overline V+\overline UV)\overline W$.
+%F **Option C.**
+%oA It uses XNOR of U and V, but the first multiplexer is high for unequal U and V.
+%oB It has the wrong U-V term and is not minimised, since X cancels.
+%oC It is the XOR of U and V gated by the complement of W.
+%oD Although logically correct, it is not minimised: the X terms combine to give only $\overline W$.
+%T When two adjacent data inputs are equal, that select variable drops out.
+@Q 42 | Digital Circuits | Semiconductor Memories | Easy | 13
+A $2\times2$ ROM array is built with the help of diodes as shown in the circuit below. Here W0 and W1 are signals that select the word lines and B0 and B1 are signals that are output of the sense amps based on the stored data corresponding to the bit lines during the read operation.
+
+The bits stored in the array are $\begin{bmatrix}D_{00}&D_{01}\\D_{10}&D_{11}\end{bmatrix}$, with rows W0, W1 and columns B0, B1.
+
+During the read operation, the selected word line goes high and the other word line is in a high impedance state. As per the implementation shown in the circuit diagram above, what are the bits corresponding to $D_{ij}$ (where $i=0$ or 1 and $j=0$ or 1) stored in the ROM?
+(A) $\begin{bmatrix}1&0\\0&1\end{bmatrix}$
+(B) $\begin{bmatrix}0&1\\1&0\end{bmatrix}$
+(C) $\begin{bmatrix}1&0\\1&0\end{bmatrix}$
+(D) $\begin{bmatrix}1&1\\0&0\end{bmatrix}$
+#FIG 13 0.22 0.134 0.91 0.346 | Diode ROM with word lines W0, W1, bit lines B0, B1, pull-down transistors and the data matrix
+%C diode ROM :: A diode at a crosspoint pulls the bit line high when its word line is selected.
+%U Read the positions of the diodes to obtain the stored bits.
+%S Each bit line is weakly pulled to ground by an nMOS. When a word line is driven high, a diode connected from that word line to a bit line pulls the bit line high (logic 1); a bit line without a diode stays low (logic 0).
+
+The diodes are at (W0, B0) and (W1, B1) only. So $D_{00}=1$, $D_{01}=0$, $D_{10}=0$, $D_{11}=1$.
+%F **Option A.**
+%oA Ones appear exactly where the two diodes are placed, on the main diagonal.
+%oB It places the diodes on the other diagonal, which is not what the circuit shows.
+%oC Both ones in column B0 would need a diode from W1 to B0, which is absent.
+%oD Both ones in row W0 would need a diode from W0 to B1, which is absent.
+%T In a diode ROM a diode stores a 1.
+@Q 43 | Electromagnetics | Plane Waves and Properties | Easy | 13
+The distance (in meters) a wave has to propagate in a medium having a skin depth of 0.1 m so that the amplitude of the wave attenuates by 20 dB, is
+(A) 0.12
+(B) 0.23
+(C) 0.46
+(D) 2.3
+%C skin depth :: The amplitude falls as exp(-d/delta).
+%U Find the distance at which the field drops by a factor of ten.
+%S A 20 dB reduction in amplitude is a factor of 10. With skin depth $\delta=0.1$ m, the amplitude is $e^{-d/\delta}$:
+$$e^{-d/0.1}=\frac1{10}\quad\Rightarrow\quad d=0.1\ln10=0.23\text{ m}.$$
+%F **Option B - 0.23 m.**
+%oA At 0.12 m the amplitude has fallen by only about 10 dB.
+%oB It equals $0.1\ln10$, a tenfold reduction of amplitude.
+%oC 0.46 m corresponds to 40 dB, a hundredfold reduction of amplitude.
+%oD 2.3 m forgets to multiply $\ln10$ by the skin depth of 0.1 m.
+%T One skin depth is 8.686 dB of attenuation.
+@Q 44 | Engineering Mathematics | Differential Equations | Medium | 13
+A curve passes through the point $(x=1,y=0)$ and satisfies the differential equation $\dfrac{dy}{dx}=\dfrac{x^2+y^2}{2y}+\dfrac yx$. The equation that describes the curve is
+(A) $\ln\left(1+\dfrac{y^2}{x^2}\right)=x-1$
+(B) $\dfrac12\ln\left(1+\dfrac{y^2}{x^2}\right)=x-1$
+(C) $\ln\left(1+\dfrac yx\right)=x-1$
+(D) $\dfrac12\ln\left(1+\dfrac yx\right)=x-1$
+%C substitution v = y/x :: The substitution turns the equation into a separable one.
+%U Solve the differential equation and apply the point condition.
+%S Put $y=vx$, so $y'=v+xv'$. The right side is $\dfrac{x^2(1+v^2)}{2vx}+v=\dfrac{x(1+v^2)}{2v}+v$. Cancelling $v$ on both sides,
+$$x\frac{dv}{dx}=\frac{x(1+v^2)}{2v}\quad\Rightarrow\quad\frac{2v\,dv}{1+v^2}=dx.$$
+Integrating, $\ln(1+v^2)=x+c$. At $x=1$, $v=0$, so $c=-1$.
+%F **Option A.**
+%oA It satisfies both the differential equation and the point (1, 0).
+%oB The factor one half is wrong because $2v\,dv/(1+v^2)$ integrates to the full logarithm.
+%oC The integral involves $v^2$, not $v$. Here y appears only through y squared over x squared.
+%oD Both the argument and the factor differ from the integrated expression.
+%T $\int\frac{2v}{1+v^2}dv=\ln(1+v^2)$.
+@Q 45 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Easy | 14
+For the circuit given in the figure, the voltage $V_C$ (in volts) across the capacitor is
+(A) $1.25\sqrt2\sin(5t-0.25\pi)$
+(B) $1.25\sqrt2\sin(5t-0.125\pi)$
+(C) $2.5\sqrt2\sin(5t-0.25\pi)$
+(D) $2.5\sqrt2\sin(5t-0.125\pi)$
+#FIG 14 0.36 0.108 0.71 0.243 | Series loop of 5 sin 5t source, two 100 kohm resistors and a 1 uF capacitor
+%C sinusoidal steady state :: Use the phasor voltage divider.
+%U Find the capacitor phasor voltage at 5 rad/s.
+%S The capacitive reactance is $\dfrac1{\omega C}=\dfrac1{5\times10^{-6}}=200$ k$\Omega$. The two resistors total 200 k$\Omega$. So
+$$V_C=5\cdot\frac{-j200}{200-j200}=\frac{5}{\sqrt2}\angle-45^\circ.$$
+Since $5/\sqrt2=2.5\sqrt2$, $v_C(t)=2.5\sqrt2\sin(5t-0.25\pi)$.
+%F **Option C.**
+%oA The amplitude is half the correct value, as if the divider ratio were one quarter.
+%oB Both the amplitude and the phase are halved relative to the divider result.
+%oC Equal resistance and reactance give amplitude $5/\sqrt2$ and a 45 degree lag.
+%oD The amplitude is right but the lag is 45 degrees, not 22.5 degrees.
+%T When $R=X_C$ the output is $1/\sqrt2$ of the input, lagging by $45^\circ$.
+@Q 46 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Easy | 14
+For the circuit given in the figure, the magnitude of the loop current (in amperes, correct to three decimal places) 0.5 second after closing the switch is _____.
+#FIG 14 0.29 0.424 0.73 0.576 | Series loop of a 1 V source, switch, two 1 ohm resistors and a 1 H inductor
+%C first order RL transient :: The current rises exponentially with time constant L/R.
+%U Find the current of a series RL circuit half a second after switching.
+%S The total resistance is $1+1=2\ \Omega$, so the final current is $1/2=0.5$ A and $\tau=L/R=0.5$ s. Hence
+$$i(t)=0.5\left(1-e^{-2t}\right),\qquad i(0.5)=0.5(1-e^{-1})=0.316\text{ A}.$$
+%F **Answer: 0.316 A.**
+%T At $t=\tau$ the response has reached 63.2 percent of its final value.
+@Q 47 | Electronic Devices | P-N Junction and Zener Diode | Hard | 14
+A dc current of 26 $\mu$A flows through the circuit shown. The diode in the circuit is forward biased and it has an ideality factor of one. At the quiescent point, the diode has a junction capacitance of 0.5 nF. Its neutral region resistances can be neglected. Assume that the room temperature thermal equivalent voltage is 26 mV. For $\omega=2\times10^6$ rad/s, the amplitude of the small-signal component of diode current (in $\mu$A, correct to one decimal place) is _____.
+#FIG 14 0.33 0.684 0.75 0.842 | 5 sin wt mV source in series with a dc source, a diode and 100 ohm
+%C small-signal diode model :: A forward-biased diode is its dynamic resistance in parallel with its capacitance.
+%U Replace the diode by its small-signal model and find the current amplitude.
+%S The dynamic resistance is $r_d=\eta V_T/I_{DQ}=26\text{ mV}/26\ \mu\text{A}=1000\ \Omega$. The capacitive reactance is $1/(\omega C)=1/(2\times10^6\times0.5\times10^{-9})=1000\ \Omega$. So the diode impedance is
+$$Z_d=1000\parallel(-j1000)=500-j500\ \Omega.$$
+Adding the 100 $\Omega$ resistor, $Z=600-j500$, with $|Z|=781\ \Omega$. The current amplitude is $5\text{ mV}/781=6.40\ \mu$A. This is the total current through the diode, including its capacitive part.
+%F **Answer: 6.4 uA.**
+%T In small-signal analysis dc sources are shorted and the diode becomes $r_d\parallel C$.
+@Q 48 | Analog Circuits | Op-amp Circuits | Medium | 15
+An op-amp based circuit is implemented as shown below. In the above circuit, assume the op-amp to be ideal. The voltage (in volts, correct to one decimal place) at node A, connected to the negative input of the op-amp as indicated in the figure is _____.
+#FIG 15 0.30 0.120 0.78 0.325 | Inverting amplifier with 1 V input, 1 kohm, 31 kohm feedback and +/-15 V supplies
+%C op-amp saturation :: A virtual short holds only while the output stays within the supply rails.
+%U Check whether the amplifier saturates and then find the inverting node voltage.
+%S The linear gain would be $-31/1=-31$, giving $-31$ V, which is beyond the $-15$ V supply. So the output saturates at $-15$ V and the virtual ground is lost. Node A is then set by the resistive divider between the 1 V source and the $-15$ V output:
+$$V_A=\frac{1\times31+(-15)\times1}{1+31}=\frac{16}{32}=0.5\text{ V}.$$
+%F **Answer: 0.5 V.**
+%T Always check the output against the rails before using the virtual short.
+@Q 49 | Communications | Random Processes | Medium | 15
+The input $4\,\text{sinc}(2t)$ is fed to a Hilbert transformer to obtain $y(t)$, as shown in the figure below. Here $\text{sinc}(x)=\dfrac{\sin(\pi x)}{\pi x}$. The value (accurate to two decimal places) of $\displaystyle\int_{-\infty}^{\infty}|y(t)|^2dt$ is _____.
+#FIG 15 0.35 0.467 0.72 0.523 | Block diagram of 4 sinc(2t) entering a Hilbert transformer
+%C Hilbert transform and energy :: A Hilbert transformer changes only phase, so it preserves energy.
+%U Find the energy of the input, which equals the energy of the output.
+%S The Hilbert transformer has $|H(f)|=1$ for $f\ne0$, so the output energy equals the input energy. The Fourier transform of $4\,\text{sinc}(2t)$ is a rectangle of height 2 for $|f|<1$. By Parseval,
+$$E=\int_{-1}^{1}4\,df=8.$$
+%F **Answer: 8.00.**
+%T $4\,\text{sinc}(2t)\leftrightarrow2\,\text{rect}(f/2)$.
+@Q 50 | Communications | Digital Communications | Medium | 15
+A random variable $X$ takes values $-0.5$ and $0.5$ with probabilities $\tfrac14$ and $\tfrac34$, respectively. The noisy observation of $X$ is $Y=X+Z$, where $Z$ has uniform probability density over the interval $(-1,1)$. $X$ and $Z$ are independent. If the MAP rule based detector outputs $\hat X$ as
+$$\hat X=\begin{cases}-0.5,&Y<\alpha\\0.5,&Y\ge\alpha,\end{cases}$$
+then the value of $\alpha$ (accurate to two decimal places) is _____.
+%C MAP detection with uniform noise :: Choose the hypothesis with the larger prior-weighted likelihood at each observation.
+%U Compare weighted densities where the two conditional densities overlap.
+%S Given $X=-0.5$, $Y$ is uniform on $(-1.5,0.5)$; given $X=0.5$, on $(-0.5,1.5)$, each with density $1/2$. In the overlap $(-0.5,0.5)$ the weighted densities are $\tfrac14\cdot\tfrac12$ and $\tfrac34\cdot\tfrac12$, so $+0.5$ always wins there. The decision changes to $+0.5$ already at the start of the overlap, so $\alpha=-0.5$.
+%F **Answer: -0.50.**
+%T With uniform noise the MAP boundary lies at an edge of the overlap, favouring the likelier symbol.
+@Q 51 | Control Systems | Frequency Response, Bode and Nyquist Plots | Medium | 16
+For a unity feedback control system with the forward path transfer function
+$$G(s)=\frac{K}{s(s+2)}$$
+The peak resonant magnitude $M_r$ of the closed-loop frequency response is 2. The corresponding value of the gain $K$ (correct to two decimal places) is _____.
+%C resonant peak of a second order system :: Mr = 1 / (2 zeta sqrt(1 - zeta^2)).
+%U Find the damping ratio from the resonant peak and convert it to the gain.
+%S The closed loop is $\dfrac{K}{s^2+2s+K}$, so $\omega_n=\sqrt K$ and $\zeta=1/\sqrt K$. From
+$$\frac{1}{2\zeta\sqrt{1-\zeta^2}}=2$$
+we get $\zeta^2(1-\zeta^2)=1/16$, so $\zeta^2=\dfrac{1-\sqrt{3}/2}{2}=0.06699$ (the root below 0.5, needed for a resonant peak). Hence $K=1/\zeta^2=14.93$.
+%F **Answer: 14.93.**
+%T A resonant peak exists only for $\zeta<0.707$, which selects the root.
+@Q 52 | Control Systems | Frequency Response, Bode and Nyquist Plots | Medium | 16
+The figure below shows the Bode magnitude and phase plots of a stable transfer function $G(s)=\dfrac{n_0}{s^3+d_2s^2+d_1s+d_0}$. Consider the negative unity feedback configuration with gain $k$ in the feedforward path. The closed loop is stable for $k<k_0$. The maximum value of $k_0$ is _____.
+#FIG 16 0.16 0.300 0.87 0.595 | Bode magnitude and phase plots of G with 20 dB at the -180 degree crossover, and the feedback loop with gain k
+%C gain margin :: The loop reaches instability when the gain at the phase crossover becomes unity.
+%U Read the gain at the -180 degree frequency and find the gain that brings it to 0 dB.
+%S From the plots, at the frequency where the phase is $-180^\circ$ the magnitude $|G|$ is 20 dB, that is a factor of 10. The closed loop becomes unstable when $k|G|=1$ at that frequency:
+$$k_0=\frac1{10}=0.1.$$
+%F **Answer: 0.1.**
+%T Gain margin in dB is the negative of the loop gain in dB at phase crossover.
+@Q 53 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 16
+In the circuit shown below, the $(W/L)$ value for $M_2$ is twice that for $M_1$. The two nMOS transistors are otherwise identical. The threshold voltage $V_T$ for both transistors is 1.0 V. Note that $V_{GS}$ for $M_2$ must be $>1.0$ V.
+
+Current through the nMOS transistors can be modeled as
+$$I_{DS}=\mu C_{ox}\frac WL\left((V_{GS}-V_T)V_{DS}-\tfrac12V_{DS}^2\right)\ \text{for }V_{DS}\le V_{GS}-V_T$$
+$$I_{DS}=\mu C_{ox}\frac WL(V_{GS}-V_T)^2/2\ \text{for }V_{DS}\ge V_{GS}-V_T$$
+The voltage (in volts, accurate to two decimal places) at $V_x$ is _____.
+#FIG 16 0.18 0.755 0.34 0.880 | Two stacked nMOS with both gates at 2 V, M2 drain at 3.3 V and node Vx between them
+%C series connected MOSFETs :: Identify the region of each device and equate the currents.
+%U Find the middle node voltage of two stacked transistors with a common gate voltage.
+%S Both gates are at 2 V. $M_2$ has $V_{GS}=2-V_x$ and $V_{DS}=3.3-V_x$, larger than $V_{GS}-V_T=1-V_x$, so it is **saturated**. $M_1$ has $V_{GS}-V_T=1$ V and $V_{DS}=V_x<1$, so it is in **triode**. Equating currents with $(W/L)_2=2(W/L)_1$:
+$$2\cdot\frac{(1-V_x)^2}{2}=V_x-\frac{V_x^2}{2}.$$
+This gives $1.5V_x^2-3V_x+1=0$, and the root below 1 is $V_x=1-\dfrac{1}{\sqrt3}=0.42$ V.
+%F **Answer: 0.42 V.**
+%T In a stack with a shared gate voltage, the lower device is in triode and the upper one saturated.
+@Q 54 | Electronic Devices | Optoelectronic Devices | Medium | 17
+A solar cell of area 1.0 cm$^2$, operating at 1.0 sun intensity, has a short circuit current of 20 mA, and an open circuit voltage of 0.65 V. Assuming room temperature operation and thermal equivalent voltage of 26 mV, the open circuit voltage (in volts, correct to two decimal places) at 0.2 sun intensity is _____.
+%C open circuit voltage of a solar cell :: Voc increases logarithmically with the photocurrent.
+%U Scale the photocurrent with intensity and find the change in open circuit voltage.
+%S $V_{oc}\approx V_T\ln(I_{sc}/I_0)$, and $I_{sc}$ is proportional to intensity. Going from 1.0 sun to 0.2 sun,
+$$V_{oc2}=V_{oc1}+V_T\ln0.2=0.65-0.026\times1.609=0.608\text{ V}.$$
+%F **Answer: 0.61 V.**
+%T A fivefold drop of light costs only about $V_T\ln5=42$ mV.
+@Q 55 | Electronic Devices | Carrier Transport | Easy | 17
+A junction is made between $p^-$ Si with doping density $N_{A1}=10^{15}$ cm$^{-3}$ and $p$ Si with doping density $N_{A2}=10^{17}$ cm$^{-3}$.
+
+Given: Boltzmann constant $k=1.38\times10^{-23}$ J K$^{-1}$, electronic charge $q=1.6\times10^{-19}$ C. Assume 100% acceptor ionization.
+
+At room temperature ($T=300$ K), the magnitude of the built-in potential (in volts, correct to two decimal places) across this junction will be _____.
+%C built-in potential of a high-low junction :: For regions of the same type the potential depends on the ratio of the doping densities.
+%U Find the potential step between two differently doped p regions.
+%S In equilibrium, $p_1/p_2=e^{qV/kT}$ in magnitude, so
+$$V=\frac{kT}{q}\ln\frac{N_{A2}}{N_{A1}}.$$
+With $kT/q=0.02588$ V and $\ln100=4.605$, $V=0.119$ V.
+%F **Answer: 0.12 V.**
+%T For an isotype junction use the doping ratio; $n_i$ is not needed.
+@Q 56 | Digital Circuits | Sequential Circuits | Hard | 17
+In the circuit shown below, a positive edge-triggered D Flip-Flop is used for sampling input data $D_{in}$ using clock $CK$. The XOR gate outputs 3.3 volts for logic HIGH and 0 volts for logic LOW levels. The data bit and clock periods are equal and the value of $\Delta T/T_{CK}=0.15$, where the parameters $\Delta T$ and $T_{CK}$ are shown in the figure. Assume that the Flip-Flop and the XOR gate are ideal.
+
+If the probability of input data bit $(D_{in})$ transition in each clock period is 0.3, the average value (in volts, accurate to two decimal places) of the voltage at node $X$, is _____.
+#FIG 17 0.16 0.455 0.92 0.603 | D flip-flop with XOR of Din and Q, and the clock and data timing diagram
+%C XOR phase detector timing :: X is high while the current input differs from the sampled value.
+%U Find the fraction of each period for which input and stored bit differ.
+%S The data changes $\Delta T$ after each rising clock edge. From the edge until $\Delta T$, the input still equals the bit just sampled, so $X=0$. From $\Delta T$ to the next edge the input holds the new bit while $Q$ holds the old one, so $X=1$ only if the data made a transition. The high time is $T_{CK}-\Delta T=0.85\,T_{CK}$, occurring with probability 0.3:
+$$\overline{V_X}=3.3\times0.3\times0.85=0.84\text{ V}.$$
+%F **Answer: 0.84 V.**
+%T Average voltage = high level times probability times duty fraction.
+@Q 57 | Digital Circuits | Combinational Circuits | Hard | 18
+The logic gates shown in the digital circuit below use strong pull-down nMOS transistors for LOW logic level at the outputs. When the pull-downs are off, high-value resistors set the output logic levels to HIGH (i.e. the pull-ups are weak). Note that some nodes are intentionally shorted to implement "wired logic". Such shorted nodes will be HIGH only if the outputs of all the gates whose outputs are shorted are HIGH.
+
+The number of distinct values of $X_3X_2X_1X_0$ (out of the 16 possible values) that give $Y=1$ is _____.
+#FIG 18 0.32 0.160 0.75 0.306 | Gates with shorted outputs: NOT of X0 with an AND gate, XOR with NOT of X3, feeding an OR gate with X3
+%C wired-AND logic :: Shorted open-drain outputs behave as the AND of the individual outputs.
+%U Replace each shorted node by an AND and simplify the output.
+%S Let $M$ be the shorted node of the XOR output and the inverter of $X_3$: $M=(X_1\oplus X_2)\overline{X_3}$. The AND gate then gives $X_0M$. Its output is shorted with the inverter output $\overline{X_0}$, so the node is
+$$N=\overline{X_0}\cdot(X_0M)=0.$$
+The OR gate gives $Y=N+X_3=X_3$. So $Y=1$ for the 8 combinations with $X_3=1$.
+%F **Answer: 8.**
+%T Look for a variable ANDed with its own complement at a wired node.
+@Q 58 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 18
+The cutoff frequency of TE$_{01}$ mode of an air filled rectangular waveguide having inner dimensions $a$ cm $\times$ $b$ cm $(a>b)$ is twice that of the dominant TE$_{10}$ mode. When the waveguide is operated at a frequency which is 25% higher than the cutoff frequency of the dominant mode, the guide wavelength is found to be 4 cm. The value of $b$ (in cm, correct to two decimal places) is _____.
+%C guide wavelength :: The guide wavelength is the free space wavelength divided by sqrt(1 - (fc/f)^2).
+%U Use the guide wavelength to find the operating wavelength and then the dimensions.
+%S $f_{c01}=c/2b=2\,(c/2a)$ gives $a=2b$. Operating at $f=1.25f_c$,
+$$\lambda_g=\frac{\lambda}{\sqrt{1-(1/1.25)^2}}=\frac{\lambda}{0.6}=4\text{ cm},$$
+so $\lambda=2.4$ cm. The cutoff wavelength of TE$_{10}$ is $\lambda_c=1.25\lambda=3$ cm $=2a$. Hence $a=1.5$ cm and $b=0.75$ cm.
+%F **Answer: 0.75 cm.**
+%T $f=1.25f_c$ makes the square-root factor exactly 0.6.
+@Q 59 | Electromagnetics | Plane Waves and Properties | Medium | 18
+A uniform plane wave traveling in free space and having the electric field
+$$\vec E=\left(\sqrt2\,\hat a_x-\hat a_z\right)\cos\left[6\sqrt3\pi\times10^8t-2\pi\left(x+\sqrt2z\right)\right]\ \text{V/m}$$
+is incident on a dielectric medium (relative permittivity $>1$, relative permeability $=1$) as shown in the figure and there is no reflected wave. The relative permittivity (correct to two decimal places) of the dielectric medium is _____.
+#FIG 18 0.29 0.637 0.71 0.815 | Plane wave incident from free space on a dielectric half space at x = 0
+%C Brewster angle :: A parallel polarised wave is not reflected when tan(theta) equals sqrt(relative permittivity).
+%U Find the angle of incidence from the wave vector and apply the Brewster condition.
+%S The wave vector is along $\hat a_x+\sqrt2\,\hat a_z$ and the interface normal is $\hat a_x$, so $\tan\theta_i=\sqrt2$. The electric field $\sqrt2\hat a_x-\hat a_z$ lies in the plane of incidence (parallel polarisation) and is perpendicular to $k$. No reflection means $\theta_i$ is the Brewster angle:
+$$\tan\theta_B=\sqrt{\varepsilon_r}=\sqrt2\quad\Rightarrow\quad\varepsilon_r=2.$$
+%F **Answer: 2.00.**
+%T Zero reflection at oblique incidence on a non-magnetic dielectric happens only for parallel polarisation.
+@Q 60 | Engineering Mathematics | Differential Equations | Medium | 19
+The position of a particle $y(t)$ is described by the differential equation:
+$$\frac{d^2y}{dt^2}=-\frac{dy}{dt}-\frac{5y}{4}.$$
+The initial conditions are $y(0)=1$ and $\left.\dfrac{dy}{dt}\right|_{t=0}=0$. The position (accurate to two decimal places) of the particle at $t=\pi$ is _____.
+%C damped second order equation :: Complex roots give a decaying sinusoid.
+%U Solve the initial value problem and evaluate at pi.
+%S The characteristic equation $m^2+m+\tfrac54=0$ has roots $m=-\tfrac12\pm j$. So
+$$y=e^{-t/2}(A\cos t+B\sin t).$$
+$y(0)=1$ gives $A=1$; $y'(0)=-\tfrac12A+B=0$ gives $B=\tfrac12$. At $t=\pi$, $y=-e^{-\pi/2}=-0.208$.
+%F **Answer: -0.21.**
+%T At $t=\pi$ the sine term vanishes, so only the cosine coefficient matters.
+@Q 61 | Engineering Mathematics | Complex Analysis | Medium | 19
+The contour $C$ given below is on the complex plane $z=x+jy$, where $j=\sqrt{-1}$. The value of the integral $\dfrac{1}{\pi j}\displaystyle\oint_C\frac{dz}{z^2-1}$ is _____.
+#FIG 19 0.37 0.273 0.70 0.379 | Figure-eight contour with the left loop around -1 clockwise and the right loop around 1 counterclockwise
+%C residues with orientation :: Each pole contributes 2 pi j times its residue, with sign set by the direction of the loop.
+%U Apply the residue theorem to each loop of the figure-eight separately.
+%S $\dfrac{1}{z^2-1}$ has residue $+\tfrac12$ at $z=1$ and $-\tfrac12$ at $z=-1$. The right loop around $z=1$ is counterclockwise and contributes $2\pi j\times\tfrac12=\pi j$. The left loop around $z=-1$ is clockwise and contributes $-2\pi j\times(-\tfrac12)=\pi j$. The total is $2\pi j$, so
+$$\frac{1}{\pi j}\oint_C\frac{dz}{z^2-1}=2.$$
+%F **Answer: 2.**
+%T A clockwise loop reverses the sign of the residue contribution.
+@Q 62 | Engineering Mathematics | Calculus | Medium | 19
+Let $r=x^2+y-z$ and $z^3-xy+yz+y^3=1$. Assume that $x$ and $y$ are independent variables. At $(x,y,z)=(2,-1,1)$, the value (correct to two decimal places) of $\dfrac{\partial r}{\partial x}$ is _____.
+%C implicit partial differentiation :: When z depends on x and y, its derivative enters the chain rule.
+%U Differentiate r with respect to x while z varies according to the constraint.
+%S $\dfrac{\partial r}{\partial x}=2x-\dfrac{\partial z}{\partial x}$. Differentiating the constraint with respect to $x$ with $y$ fixed:
+$$3z^2z_x-y+yz_x=0\quad\Rightarrow\quad z_x=\frac{y}{3z^2+y}=\frac{-1}{2}.$$
+So $\dfrac{\partial r}{\partial x}=4+0.5=4.5$.
+%F **Answer: 4.50.**
+%T State which variables are independent before differentiating.
+@Q 63 | Networks, Signals and Systems | Circuit Analysis | Medium | 19
+Consider the network shown below with $R_1=1\ \Omega$, $R_2=2\ \Omega$ and $R_3=3\ \Omega$. The network is connected to a constant voltage source of 11 V. The magnitude of the current (in amperes, accurate to two decimal places) through the source is _____.
+#FIG 19 0.36 0.612 0.71 0.806 | Hexagonal resistor network with R1, R2 and R3 across an 11 V source
+%C symmetry in resistive networks :: Nodes at equal potential can be merged and resistors between them removed.
+%U Use left-right symmetry to reduce the network.
+%S The network is symmetric about the vertical axis through the source terminals. So the two upper side nodes are at one potential, say U, and the two lower side nodes at another, L. The two $R_2$ resistors carry no current.
+
+- Source to U: two $R_1$ in parallel, $0.5\ \Omega$.
+- U to L: two $R_1$ and two $R_3$ in parallel, conductance $1+1+\tfrac13+\tfrac13=\tfrac83$ S, that is $0.375\ \Omega$.
+- L to source: two $R_1$ in parallel, $0.5\ \Omega$.
+
+The total is $1.375\ \Omega$ and $I=11/1.375=8$ A.
+%F **Answer: 8.00 A.**
+%T Look for mirror symmetry before writing node equations.
+@Q 64 | Networks, Signals and Systems | Continuous-time Signals | Medium | 20
+A band limited low-pass signal $x(t)$ of bandwidth 5 kHz is sampled at a sampling rate $f_s$. The signal $x(t)$ is reconstructed using the reconstruction filter $H(f)$ whose magnitude response is shown below. The minimum sampling rate $f_s$ (in kHz) for perfect reconstruction of $x(t)$ is _____.
+#FIG 20 0.21 0.126 0.85 0.311 | Trapezoidal reconstruction filter flat to 6 kHz and zero beyond 8 kHz
+%C sampling and reconstruction :: The first spectral image must lie entirely in the stop band of the filter.
+%U Find the sampling rate that pushes the first image beyond the filter cutoff.
+%S The baseband spectrum extends to 5 kHz and lies within the flat region up to 6 kHz. The first image extends from $f_s-5$ to $f_s+5$ kHz. It must not enter the range where $H(f)\ne0$, that is below 8 kHz:
+$$f_s-5\ge8\quad\Rightarrow\quad f_s\ge13\text{ kHz}.$$
+%F **Answer: 13.**
+%T With a non-ideal filter the rate needed exceeds the Nyquist rate of 10 kHz.
+@Q 65 | Networks, Signals and Systems | Discrete-time Signals | Medium | 20
+Let $X[k]=k+1$, $0\le k\le7$ be 8-point DFT of a sequence $x[n]$, where $X[k]=\sum_{n=0}^{N-1}x[n]e^{-j2\pi nk/N}$. The value (correct to two decimal places) of $\displaystyle\sum_{n=0}^{3}x[2n]$ is _____.
+%C DFT decimation property :: The even-indexed samples are selected by the DFT terms at k = 0 and N/2.
+%U Express the sum of even samples using the DFT values.
+%S Note that $\tfrac12\left(1+(-1)^n\right)$ is 1 for even $n$ and 0 for odd $n$. So
+$$\sum_{n\text{ even}}x[n]=\frac12\sum_nx[n]+\frac12\sum_n(-1)^nx[n]=\frac12\left(X[0]+X[4]\right).$$
+Here $X[0]=\sum x[n]$ and $X[4]=\sum(-1)^nx[n]$. With $X[0]=1$ and $X[4]=5$, the sum is $3$.
+%F **Answer: 3.00.**
+%T No inverse DFT is needed: use $X[0]$ and $X[N/2]$.

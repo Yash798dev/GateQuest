@@ -1,0 +1,155 @@
+#Q 36 | Engineering Mathematics | Differential Equations | Easy | 40
+Consider the differential equation $\dfrac{dx}{dt}=10-0.2x$ with initial condition $x(0)=1$. The response $x(t)$ for $t>0$ is
+(A) $2-e^{-0.2t}$
+(B) $2-e^{0.2t}$
+(C) $50-49e^{-0.2t}$
+(D) $50-49e^{0.2t}$
+#Q 37 | Networks, Signals and Systems | Continuous-time Signals | Medium | 40
+The value of the integral $\displaystyle\int_{-\infty}^{\infty}12\cos(2\pi t)\dfrac{\sin(4\pi t)}{4\pi t}\,dt$ is ____________.
+#Q 38 | Engineering Mathematics | Complex Analysis | Medium | 40
+If $C$ denotes the counterclockwise unit circle, the value of the contour integral $\dfrac{1}{2\pi j}\displaystyle\oint_C\mathrm{Re}\{z\}\,dz$ is ________.
+#Q 39 | Engineering Mathematics | Probability and Statistics | Medium | 41
+Let the random variable $X$ represent the number of times a fair coin needs to be tossed till two consecutive heads appear for the first time. The expectation of $X$ is ________.
+#Q 40 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 41
+An $LC$ tank circuit consists of an ideal capacitor $C$ connected in parallel with a coil of inductance $L$ having an internal resistance $R$. The resonant frequency of the tank circuit is
+(A) $\dfrac{1}{2\pi\sqrt{LC}}$
+(B) $\dfrac{1}{2\pi\sqrt{LC}}\sqrt{1-R^2\dfrac CL}$
+(C) $\dfrac{1}{2\pi\sqrt{LC}}\sqrt{1-\dfrac{L}{R^2C}}$
+(D) $\dfrac{1}{2\pi\sqrt{LC}}\left(1-R^2\dfrac CL\right)$
+#Q 41 | Networks, Signals and Systems | Circuit Analysis | Medium | 41
+In the circuit shown, the Norton equivalent resistance (in Ω) across terminals a-b is ________.
+#FIG 41 0.245 0.69 0.66 0.84 | Dependent voltage source 4I with 2 Ω series, 2 Ω shunt and 4 Ω shunt resistors.
+#Q 42 | Networks, Signals and Systems | Circuit Analysis | Medium | 42
+In the circuit shown, the initial voltages across the capacitors $C_1$ and $C_2$ are 1 V and 3 V, respectively. The switch is closed at time $t=0$. The total energy dissipated (in Joules) in the resistor $R$ until steady state is reached, is __________.
+#FIG 42 0.28 0.10 0.64 0.20 | Two capacitors of 3 F and 1 F connected through a switch and 10 Ω.
+#Q 43 | Electronic Devices | Carrier Transport | Easy | 42
+A dc voltage of 10 V is applied across an n-type silicon bar having a rectangular cross-section and a length of 1 cm as shown in figure. The donor doping concentration $N_D$ and the mobility of electrons $\mu_n$ are $10^{16}$ cm$^{-3}$ and 1000 cm$^2$V$^{-1}$s$^{-1}$, respectively. The average time (in µs) taken by the electrons to move from one end of the bar to other end is ________.
+#FIG 42 0.23 0.45 0.61 0.578 | n-type silicon bar of length 1 cm across 10 V.
+#Q 44 | Electronic Devices | MOS Capacitor and MOSFET | Medium | 42
+In a MOS capacitor with an oxide layer thickness of 10 nm, the maximum depletion layer thickness is 100 nm. The permittivities of the semiconductor and the oxide layer are $\varepsilon_s$ and $\varepsilon_{ox}$ respectively. Assuming $\varepsilon_s/\varepsilon_{ox}=3$, the ratio of the maximum capacitance to the minimum capacitance of this MOS capacitor is ________.
+#Q 45 | Electronic Devices | Carrier Transport | Medium | 43
+The energy band diagram and the electron density profile $n(x)$ in a semiconductor are shown in the figures. Assume that $n(x)=10^{15}e^{\left(\frac{q\alpha x}{kT}\right)}$ cm$^{-3}$, with $\alpha=0.1$ V/cm and $x$ expressed in cm. Given $\dfrac{kT}{q}=0.026$ V, $D_n=36$ cm$^2$s$^{-1}$, and $\dfrac D\mu=\dfrac{kT}{q}$. The electron current density (in A/cm$^2$) at $x=0$ is
+(A) $-4.4\times10^{-2}$
+(B) $-2.2\times10^{-2}$
+(C) 0
+(D) $2.2\times10^{-2}$
+#FIG 43 0.13 0.122 0.78 0.33 | Energy band diagram with slope -0.1 eV/cm and logarithmic electron density profile.
+#Q 46 | Digital Circuits | Combinational Circuits | Easy | 43
+A function of Boolean variables $X$, $Y$ and $Z$ is expressed in terms of the min-terms as
+$$F(X,Y,Z)=\Sigma(1,2,5,6,7)$$
+Which one of the product of sums given below is equal to the function $F(X,Y,Z)$?
+(A) $(\bar X+\bar Y+\bar Z)\cdot(\bar X+Y+Z)\cdot(X+\bar Y+\bar Z)$
+(B) $(X+Y+Z)\cdot(X+\bar Y+\bar Z)\cdot(\bar X+Y+Z)$
+(C) $(\bar X+\bar Y+Z)\cdot(\bar X+Y+\bar Z)\cdot(X+\bar Y+Z)\cdot(X+Y+\bar Z)\cdot(X+Y+Z)$
+(D) $(X+Y+\bar Z)\cdot(\bar X+Y+Z)\cdot(\bar X+Y+\bar Z)\cdot(\bar X+\bar Y+Z)\cdot(\bar X+\bar Y+\bar Z)$
+#Q 47 | Digital Circuits | Sequential Circuits | Medium | 44
+The figure shows a binary counter with synchronous clear input. With the decoding logic shown, the counter works as a
+(A) mod-2 counter
+(B) mod-4 counter
+(C) mod-5 counter
+(D) mod-6 counter
+#FIG 44 0.355 0.06 0.57 0.222 | Binary counter whose active-low clear is driven by an XNOR of Q3 and Q2.
+#Q 48 | Digital Circuits | Combinational Circuits | Medium | 44
+A 1-to-8 demultiplexer with data input $D_{in}$, address inputs $S_0$, $S_1$, $S_2$ (with $S_0$ as the LSB) and $\bar Y_0$ to $\bar Y_7$ as the eight demultiplexed outputs, is to be designed using two 2-to-4 decoders (with enable input $\bar E$ and address inputs $A_0$ and $A_1$) as shown in the figure. $D_{in}$, $S_0$, $S_1$ and $S_2$ are to be connected to P, Q, R and S, but not necessarily in this order. The respective input connections to P, Q, R, and S terminals should be
+(A) $S_2$, $D_{in}$, $S_0$, $S_1$
+(B) $S_1$, $D_{in}$, $S_0$, $S_2$
+(C) $D_{in}$, $S_0$, $S_1$, $S_2$
+(D) $D_{in}$, $S_2$, $S_0$, $S_1$
+#FIG 44 0.18 0.54 0.63 0.715 | Two 2-to-4 decoders with enable logic driven by P and Q.
+#Q 49 | Analog Circuits | Diode Circuits | Medium | 45
+The diode in the circuit given below has $V_{ON}=0.7$ V but is ideal otherwise. The current (in mA) in the 4 kΩ resistor is ________.
+#FIG 45 0.27 0.085 0.645 0.253 | Resistor bridge of 2, 3, 4 and 6 kΩ fed by 1 mA with a diode and 1 kΩ across the middle.
+#Q 50 | Analog Circuits | Op-amp Circuits | Easy | 45
+Assuming that the opamp in the circuit shown below is ideal, the output voltage $V_o$ (in volts) is ________.
+#FIG 45 0.245 0.47 0.68 0.655 | Op-amp with inverting input grounded, 1 V at the non-inverting input and ±12 V supplies.
+#Q 51 | Analog Circuits | Op-amp Circuits | Medium | 46
+For the voltage regulator circuit shown, the input voltage $(V_{in})$ is 20 V ± 20% and the regulated output voltage $(V_{out})$ is 10 V. Assume the opamp to be ideal. For a load $R_L$ drawing 200 mA, the maximum power dissipation in $Q_1$ (in Watts) is ________.
+#FIG 46 0.155 0.088 0.73 0.275 | Series pass regulator with a 4 V reference and feedback divider.
+#Q 52 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 46
+In the ac equivalent circuit shown, the two BJTs are biased in active region and have identical parameters with $\beta\gg1$. The open circuit small signal voltage gain is approximately ________.
+#FIG 46 0.34 0.495 0.575 0.705 | npn amplifier with a diode-connected pnp load.
+#Q 53 | Networks, Signals and Systems | LTI Systems | Medium | 47
+Input $x(t)$ and output $y(t)$ of an LTI system are related by the differential equation $y''(t)-y'(t)-6y(t)=x(t)$. If the system is neither causal nor stable, the impulse response $h(t)$ of the system is
+(A) $\dfrac15e^{3t}u(-t)+\dfrac15e^{-2t}u(-t)$
+(B) $-\dfrac15e^{3t}u(-t)+\dfrac15e^{-2t}u(-t)$
+(C) $\dfrac15e^{3t}u(-t)-\dfrac15e^{-2t}u(t)$
+(D) $-\dfrac15e^{3t}u(-t)-\dfrac15e^{-2t}u(t)$
+#Q 54 | Networks, Signals and Systems | Discrete-time Signals | Medium | 47
+Consider two real sequences with time-origin marked by the bold value,
+$$x_1[n]=\{\mathbf1,2,3,0\},\quad x_2[n]=\{\mathbf1,3,2,1\}$$
+Let $X_1(k)$ and $X_2(k)$ be 4-point DFTs of $x_1[n]$ and $x_2[n]$, respectively. Another sequence $x_3[n]$ is derived by taking 4-point inverse DFT of $X_3(k)=X_1(k)X_2(k)$. The value of $x_3[2]$ is ______.
+#Q 55 | Networks, Signals and Systems | Continuous-time Signals | Medium | 47
+Let $x(t)=\alpha s(t)+s(-t)$ with $s(t)=\beta e^{-4t}u(t)$, where $u(t)$ is unit step function. If the bilateral Laplace transform of $x(t)$ is
+$$X(s)=\frac{16}{s^2-16}\quad-4<\mathrm{Re}\{s\}<4;$$
+then the value of $\beta$ is ________.
+#Q 56 | Control Systems | State Variable Analysis | Easy | 48
+The state variable representation of a system is given as
+$$\dot x=\begin{bmatrix}0&1\\0&-1\end{bmatrix}x;\quad x(0)=\begin{bmatrix}1\\0\end{bmatrix};\quad y=[0\ \ 1]x$$
+The response $y(t)$ is
+(A) $\sin(t)$
+(B) $1-e^t$
+(C) $1-\cos(t)$
+(D) 0
+#Q 57 | Control Systems | Transient and Steady-state Analysis | Medium | 48
+The output of a standard second-order system for a unit step input is given as $y(t)=1-\dfrac{2}{\sqrt3}e^{-t}\cos\left(\sqrt3t-\dfrac\pi6\right)$. The transfer function of the system is
+(A) $\dfrac{2}{(s+2)(s+\sqrt3)}$
+(B) $\dfrac{1}{s^2+2s+1}$
+(C) $\dfrac{3}{s^2+2s+3}$
+(D) $\dfrac{4}{s^2+2s+4}$
+#Q 58 | Control Systems | Frequency Response, Bode and Nyquist Plots | Easy | 48
+The transfer function of a mass-spring-damper system is given by
+$$G(s)=\frac{1}{Ms^2+Bs+K}$$
+The frequency response data for the system are given in the following table.
+
+| ω in rad/s | \|G(jω)\| in dB | arg G(jω) in deg |
+|---|---|---|
+| 0.01 | −18.5 | −0.2 |
+| 0.1 | −18.5 | −1.3 |
+| 0.2 | −18.4 | −2.6 |
+| 1 | −16 | −16.9 |
+| 2 | −11.4 | −89.4 |
+| 3 | −21.5 | −151 |
+| 5 | −32.8 | −167 |
+| 10 | −45.3 | −174.5 |
+
+The unit step response of the system approaches a steady state value of ________.
+#Q 59 | Communications | Random Processes | Medium | 49
+A zero mean white Gaussian noise having power spectral density $\dfrac{N_0}{2}$ is passed through an LTI filter whose impulse response $h(t)$ is shown in the figure. The variance of the filtered noise at $t=4$ is
+(A) $\dfrac32A^2N_0$
+(B) $\dfrac34A^2N_0$
+(C) $A^2N_0$
+(D) $\dfrac12A^2N_0$
+#FIG 49 0.24 0.238 0.55 0.392 | Impulse response alternating between A and -A over three unit intervals.
+#Q 60 | Communications | Random Processes | Easy | 49
+$\{X_n\}_{n=-\infty}^{\infty}$ is an independent and identically distributed (i.i.d.) random process with $X_n$ equally likely to be $+1$ or $-1$. $\{Y_n\}_{n=-\infty}^{\infty}$ is another random process obtained as $Y_n=X_n+0.5X_{n-1}$. The autocorrelation function of $\{Y_n\}$, denoted by $R_Y[k]$, is
+(A) Plot A: a single value 1 at k = 0
+(B) Plot B: 1.25 at k = 0 and 0.5 at k = ±1
+(C) Plot C: values continuing for all k
+(D) Plot D: 1.25 at k = 0 and 0.25 at k = ±1
+#FIG 50 0.02 0.128 0.85 0.452 | Four candidate autocorrelation sequences.
+#Q 61 | Communications | Digital Communications | Easy | 50
+Consider a binary, digital communication system which uses pulses $g(t)$ and $-g(t)$ for transmitting bits over an AWGN channel. If the receiver uses a matched filter, which one of the following pulses will give the minimum probability of bit error?
+(A) Pulse A: rectangle of height 1 over (0,1)
+(B) Pulse B: triangle peaking at 1
+(C) Pulse C: falling ramp from 1
+(D) Pulse D: rising ramp to 1
+#FIG 51 0.02 0.098 0.745 0.435 | Four candidate pulses of unit duration and height.
+#Q 62 | Engineering Mathematics | Probability and Statistics | Easy | 50
+Let $X\in\{0,1\}$ and $Y\in\{0,1\}$ be two independent binary random variables. If $P(X=0)=p$ and $P(Y=0)=q$, then $P(X+Y\ge1)$ is equal to
+(A) $pq+(1-p)(1-q)$
+(B) $pq$
+(C) $p(1-q)$
+(D) $1-pq$
+#Q 63 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 50
+An air-filled rectangular waveguide of internal dimensions $a$ cm $\times$ $b$ cm $(a>b)$ has a cutoff frequency of 6 GHz for the dominant $TE_{10}$ mode. For the same waveguide, if the cutoff frequency of the $TM_{11}$ mode is 15 GHz, the cutoff frequency of the $TE_{01}$ mode in GHz is __________.
+#Q 64 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 52
+Two half-wave dipole antennas placed as shown in the figure are excited with sinusoidally varying currents of frequency 3 MHz and phase shift of $\pi/2$ between them (the element at the origin leads in phase). If the maximum radiated E-field at the point P in the x-y plane occurs at an azimuthal angle of $60^\circ$, the distance $d$ (in meters) between the antennas is __________.
+#FIG 52 0.20 0.232 0.73 0.438 | Two z-directed dipoles spaced d along the x axis with observation point P.
+#Q 65 | Electromagnetics | Plane Waves and Properties | Medium | 52
+The electric field of a plane wave propagating in a lossless non-magnetic medium is given by the following expression
+$$E(z,t)=\mathbf a_x\,5\cos(2\pi\times10^9t+\beta z)+\mathbf a_y\,3\cos\left(2\pi\times10^9t+\beta z-\frac\pi2\right)$$
+The type of the polarization is
+(A) Right Hand Circular.
+(B) Left Hand Elliptical.
+(C) Right Hand Elliptical.
+(D) Linear.

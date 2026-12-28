@@ -1,0 +1,810 @@
+# GATE 2019 EC - b01
+
+=== 2019 | EC | 1 | GA | 1
+status: verified
+derived: B
+@@ concept | Concept: subject-verb agreement
+Each verb agrees with its own subject, even when a relative clause sits between them.
+@@ understanding | Understanding the question
+The sentence has two blanks with two different subjects, and each verb must agree with the right one.
+@@ solution | Step-by-step solution
+In the relative clause "that the company _____", the subject is "the company", which is singular, so the verb is "uses". The main subject of the sentence is "The strategies", which is plural, so the main verb is "include". Reading the whole sentence: "The strategies that the company uses to sell its products include house-to-house marketing."
+@@ final | Final answer
+**Option B - uses, include.**
+@@ option A | incorrect
+"Use" does not agree with the singular "company", and "includes" does not agree with the plural "strategies".
+@@ option B | correct
+"Company uses" and "strategies include" both satisfy subject-verb agreement.
+@@ option C | incorrect
+"Includes" is singular and cannot follow the plural main subject "strategies".
+@@ option D | incorrect
+"Including" is not a finite verb, so the sentence would be left without a main verb.
+@@ takeaways | GATE takeaway
+Strip out the relative clause to find the true subject of the main verb.
+
+=== 2019 | EC | 1 | GA | 2
+status: verified
+derived: B
+@@ concept | Concept: prepositions of time
+"At" is used for a precise point in time.
+@@ understanding | Understanding the question
+Choose the preposition conventionally used before the word "dawn".
+@@ solution | Step-by-step solution
+English uses "at" with points of time (at dawn, at noon, at night, at 5 o'clock), "on" with days and dates, and "in" with longer periods such as months, years or parts of the day written with an article (in the morning). Dawn is treated as a point in time, so the boat arrived at dawn.
+@@ final | Final answer
+**Option B - at.**
+@@ option A | incorrect
+"In" goes with longer stretches of time, such as "in the morning" or "in June", not with "dawn".
+@@ option B | correct
+"At" marks a point of time, and "at dawn" is the standard expression.
+@@ option C | incorrect
+"On" is used with days and dates, such as "on Monday", not with a time of day like dawn.
+@@ option D | incorrect
+"Under" expresses position or condition and cannot introduce a time of arrival.
+@@ takeaways | GATE takeaway
+Remember: at + point of time, on + day, in + period.
+
+=== 2019 | EC | 1 | GA | 3
+status: verified
+derived: C
+@@ concept | Concept: adding rates of work
+Rates add when machines work together; times do not.
+@@ understanding | Understanding the question
+Find the joint completion time of two machines working in parallel.
+@@ solution | Step-by-step solution
+Treat the order as one unit of work. The first machine does $1/4$ of the order per hour and the second does $1/2$ per hour. Together they do $\frac14+\frac12=\frac34$ of the order per hour. The time needed is the reciprocal of this combined rate: $\frac{1}{3/4}=\frac43$ hours, which is 1 hour 20 minutes. This is sensibly less than the faster machine alone (2 hours).
+@@ final | Final answer
+**Option C - 4/3 hours.**
+@@ option A | incorrect
+Two thirds of an hour would need a combined rate of 1.5 orders per hour, twice the actual rate.
+@@ option B | incorrect
+$3/4$ is the combined rate in orders per hour, not the time; the time is its reciprocal.
+@@ option C | correct
+It is the reciprocal of the combined rate $3/4$, which gives the correct joint time.
+@@ option D | incorrect
+$7/3$ hours exceeds the 2 hours the faster machine needs alone, which is impossible.
+@@ takeaways | GATE takeaway
+Combined time $= \dfrac{t_1 t_2}{t_1+t_2}$ for two workers.
+
+=== 2019 | EC | 1 | GA | 4
+status: verified
+derived: B
+@@ concept | Concept: permutations with fixed positions
+Fix the constrained items and count arrangements of the rest.
+@@ understanding | Understanding the question
+Two books have fixed places, so only the remaining three books can be permuted.
+@@ solution | Step-by-step solution
+R must be the first book from the right and S the second from the right. Both positions are completely determined, so they contribute only one way. The other three books P, Q and T fill the remaining three positions in any order, which gives $3! = 3\times2\times1 = 6$ arrangements.
+@@ final | Final answer
+**Option B - 6.**
+@@ option A | incorrect
+Two arrangements would correspond to permuting only two books, but three books are free.
+@@ option B | correct
+Three free books in three free places give $3! = 6$ orders.
+@@ option C | incorrect
+Twelve would double count by also swapping R and S, whose positions are fixed by the question.
+@@ option D | incorrect
+120 is $5!$, the count with no restriction at all on R and S.
+@@ takeaways | GATE takeaway
+Place restricted items first, then permute what is left.
+
+=== 2019 | EC | 1 | GA | 5
+status: verified
+derived: D
+@@ concept | Concept: word choice in context
+"Pictured" means imagined, which fits an unverified fear.
+@@ understanding | Understanding the question
+Pick the verb that means she imagined the scene and also fits the structure "verb + him lying".
+@@ solution | Step-by-step solution
+She did not actually see him; his absence made her imagine the worst. The verb meaning "to form a mental image" is "picture", and it takes the pattern "picture someone doing something". So the sentence reads "she pictured him lying dead on the roadside somewhere".
+@@ final | Final answer
+**Option D - pictured.**
+@@ option A | incorrect
+"Concluded" needs a clause such as "concluded that he was dead", not "him lying dead".
+@@ option B | incorrect
+"Looked" is intransitive here and would need "looked at", which implies she actually saw him.
+@@ option C | incorrect
+"Notice" is in the wrong tense and would mean she actually observed him lying there.
+@@ option D | correct
+"Pictured" expresses imagining the scene, which matches the situation exactly.
+@@ takeaways | GATE takeaway
+Check both meaning and the grammatical pattern the verb allows.
+
+=== 2019 | EC | 1 | GA | 6
+status: verified
+derived: D
+@@ concept | Concept: linear arrangement with constraints
+People facing you have their right hand on your left.
+@@ understanding | Understanding the question
+Arrange four people in a row so that all five clues hold, then read off the engineer.
+@@ solution | Step-by-step solution
+Number the places 1 to 4 from your left. Clue 2 (two people between Lohit and the engineer) puts Lohit and the engineer at the two ends. Because the line faces you, Seema's right is your left, so the doctor is immediately to the left of Seema (clue 5).
+
+**Case 1: Lohit at 1, engineer at 4.** Places 1 to 3 hold the doctor, teacher and dancer, and the last two must be adjacent, so the doctor is at 1 or 3. If the doctor is at 3, Seema is at 4, and Mathew would have to be at 2, leaving Rahul as the doctor at 3, which clue 3 forbids. If the doctor is at 1 (Lohit), Seema is at 2. Mathew cannot be next to Seema, so Mathew is at 4 and Rahul at 3. All clues hold, and the engineer at 4 is Mathew.
+
+**Case 2: engineer at 1, Lohit at 4.** The doctor must be at 2 or 4. At 4, Seema would have no place. At 2, Seema is at 3, Mathew must then be at 1 and Rahul at 2 as doctor, which is forbidden.
+
+So the arrangement is unique and Mathew is the engineer.
+@@ final | Final answer
+**Option D - Mathew.**
+@@ option A | incorrect
+Seema stands next to the doctor and never ends up at the engineer's end in any consistent case.
+@@ option B | incorrect
+Lohit is separated from the engineer by two people, so Lohit cannot also be the engineer.
+@@ option C | incorrect
+Rahul occupies a middle position in the only valid arrangement, as teacher or dancer.
+@@ option D | correct
+In the only arrangement satisfying all clues, Mathew stands at the far end as the engineer.
+@@ takeaways | GATE takeaway
+Translate "their right" into your left when people face you, and start with the most restrictive clue.
+
+=== 2019 | EC | 1 | GA | 7
+status: verified
+derived: A
+@@ concept | Concept: combining percentages from two charts
+Literates = population share of each gender times (1 minus its illiteracy rate).
+@@ understanding | Understanding the question
+Combine the gender split with the illiteracy rates to count literates in each year.
+@@ solution | Step-by-step solution
+Let the total population be $N$ in both years.
+
+**2001:** males are 60% and females 40%. Female illiteracy is 60%, so literate females are $0.40N\times0.40=0.16N$. Male illiteracy is 50%, so literate males are $0.60N\times0.50=0.30N$. Total literates $=0.46N$.
+
+**2011:** males and females are 50% each. Illiteracy is 40% for both, so literates are $0.50N\times0.60+0.50N\times0.60=0.60N$.
+
+The percentage increase is $\dfrac{0.60-0.46}{0.46}\times100=30.43\%$.
+@@ final | Final answer
+**Option A - 30.43.**
+@@ option A | correct
+It equals $14/46\times100$, the increase in literates relative to the 2001 figure.
+@@ option B | incorrect
+33.43 does not follow from the data; it would require 2001 literates of about 45% of the population.
+@@ option C | incorrect
+34.43 would need a smaller 2001 literate count than the chart data give.
+@@ option D | incorrect
+35.43 is not obtained from $0.46N$ and $0.60N$ and reflects a mistake in the gender weights.
+@@ takeaways | GATE takeaway
+Always weight a within-group percentage by the size of that group.
+
+=== 2019 | EC | 1 | GA | 8
+status: verified
+derived: C
+@@ concept | Concept: inference from a passage
+Match each part of the option against the exact qualifiers in the text.
+@@ understanding | Understanding the question
+Identify which option restates the passage without strengthening or reversing any claim.
+@@ solution | Step-by-step solution
+The passage states two things about the British histories: they were "extremely well documented and researched", and they were "not always impartial". "Not always impartial" means sometimes biased, not always biased. The only option that preserves both claims is that the histories were well documented and researched but sometimes biased.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+It says the work was not researched, contradicting the passage, and upgrades the bias to "always".
+@@ option B | incorrect
+It denies the good documentation and research that the passage explicitly affirms.
+@@ option C | correct
+It keeps both the praise for documentation and the limited claim of bias.
+@@ option D | incorrect
+It gets the bias right but wrongly denies that the work was well documented and researched.
+@@ takeaways | GATE takeaway
+"Not always X" is weaker than "never X" and means "sometimes not X".
+
+=== 2019 | EC | 1 | GA | 9
+status: verified
+derived: B
+@@ concept | Concept: clock angle to time
+The hour hand moves 30 degrees per hour.
+@@ understanding | Understanding the question
+Convert the hour-hand angles to working hours, subtract unpaid breaks and price the result.
+@@ solution | Step-by-step solution
+The hour hand covers $360^\circ$ in 12 hours, that is $30^\circ$ per hour.
+
+P: $210^\circ$ is 7 hours. Two breaks of 15 minutes remove 0.5 hour, leaving 6.5 paid hours.
+
+Q: $240^\circ$ is 8 hours. One 20 minute break leaves 7 hours 40 minutes, that is $23/3$ hours.
+
+Total paid time $=6.5+7.667=14.167$ hours, costing $14.167\times200=2833.33$ USD. The remainder is $3000-2833.33=166.67$ USD.
+@@ final | Final answer
+**Option B - USD 166.67.**
+@@ option A | incorrect
+Nothing remaining would require 15 paid hours, but the unpaid breaks and shift lengths give only about 14.17.
+@@ option B | correct
+It is exactly 3000 minus the payment of 2833.33 for the paid hours.
+@@ option C | incorrect
+300 would correspond to 13.5 paid hours, which subtracts more break time than was taken.
+@@ option D | incorrect
+433.33 understates the paid hours by deducting breaks that did not happen.
+@@ takeaways | GATE takeaway
+Convert angle to time first: 30 degrees of the hour hand equal one hour.
+
+=== 2019 | EC | 1 | GA | 10
+status: verified
+derived: C
+@@ concept | Concept: matching facts to a layout
+Check every stated fact against each candidate picture.
+@@ understanding | Understanding the question
+Find the plan that shows the present situation, before anyone moves.
+@@ solution | Step-by-step solution
+The present situation is described by three facts.
+
+1. P and Q currently share an office.
+2. T has not yet been promoted, so T is **not** yet in the big (manager's) office next to the garden.
+3. R currently shares an office with T and wants to move to the office **adjacent** to it, where S sits.
+
+So the current plan must show P and Q together, R and T together, and S alone in the office next to that of R and T. Plan (C) shows P, Q in O1, R and T in O3, and S in O4.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+T is shown in the manager's room, which happens only after the promotion.
+@@ option B | incorrect
+R is shown already sharing with S, but that is where R wants to move, not where R is now.
+@@ option C | correct
+P and Q share O1, R and T share O3, and S sits next door in O4, matching all facts.
+@@ option D | incorrect
+P and Q are shown in separate offices, contradicting the statement that they currently share.
+@@ takeaways | GATE takeaway
+Separate what is true now from what is only wished for or expected later.
+
+=== 2019 | EC | 1 | EC | 11
+status: verified
+derived: D
+@@ concept | Concept: entire functions
+An entire function is analytic at every finite point of the complex plane.
+@@ understanding | Understanding the question
+Find the function with no singularity, branch point or branch cut anywhere in the plane.
+@@ solution | Step-by-step solution
+Check each function for points where it fails to be analytic. $\ln z$ has a branch point at $z=0$ and a branch cut. $e^{1/z}$ has an essential singularity at $z=0$. $1/(1-z)$ has a simple pole at $z=1$. $\cos z=(e^{jz}+e^{-jz})/2$ is a combination of exponentials, each analytic everywhere, and its power series $\sum (-1)^n z^{2n}/(2n)!$ converges for all $z$. So $\cos z$ is entire.
+@@ final | Final answer
+**Option D - cos(z).**
+@@ option A | incorrect
+The logarithm is undefined at the origin and is discontinuous across its branch cut.
+@@ option B | incorrect
+$e^{1/z}$ has an essential singularity at the origin, so it is not analytic there.
+@@ option C | incorrect
+It has a simple pole at $z=1$, where the denominator vanishes.
+@@ option D | correct
+Its power series converges everywhere, so it is analytic on the whole plane.
+@@ takeaways | GATE takeaway
+Polynomials, $e^z$, $\sin z$ and $\cos z$ are the standard entire functions.
+
+=== 2019 | EC | 1 | EC | 12
+status: verified
+derived: C
+@@ concept | Concept: separable differential equations
+Separate variables and identify the conic from the integrated equation.
+@@ understanding | Understanding the question
+Solve the equation for both values of n and name the resulting curves.
+@@ solution | Step-by-step solution
+For $n=-1$: $\dfrac{dy}{dx}=-\dfrac{y}{x}$, so $\dfrac{dy}{y}=-\dfrac{dx}{x}$. Integrating, $\ln y+\ln x=c$, so $xy=C$. These are rectangular hyperbolas.
+
+For $n=+1$: $\dfrac{dy}{dx}=-\dfrac{x}{y}$, so $y\,dy=-x\,dx$. Integrating, $x^2+y^2=C$. These are circles centred at the origin.
+@@ final | Final answer
+**Option C - Hyperbolas and Circles.**
+@@ option A | incorrect
+Parabolas would need one variable to appear squared and the other linearly, which does not happen.
+@@ option B | incorrect
+This reverses the order: circles come from $n=+1$ and hyperbolas from $n=-1$.
+@@ option C | correct
+$xy=C$ for $n=-1$ and $x^2+y^2=C$ for $n=+1$ are hyperbolas and circles.
+@@ option D | incorrect
+The second family is $x^2+y^2=C$, which is a circle and not a parabola.
+@@ takeaways | GATE takeaway
+Keep the order of the cases as asked in the question.
+
+=== 2019 | EC | 1 | EC | 13
+status: verified
+derived: D
+@@ concept | Concept: conjugate and reciprocal zero symmetry
+Real h[n] gives conjugate pairs; H(z)H(1/z) gives reciprocal pairs.
+@@ understanding | Understanding the question
+Use the two symmetries of P(z) to generate all four zeros from the given one.
+@@ solution | Step-by-step solution
+Because $h[n]$ is real, the zeros of $P(z)$ occur in conjugate pairs. Because $P(z)=P(1/z)$, every zero $z_0$ is accompanied by $1/z_0$.
+
+With $z_0=0.5+0.5j$:
+- the conjugate is $z_0^*=0.5-0.5j$;
+- the reciprocal is $\dfrac{1}{z_0}=\dfrac{1}{0.5+0.5j}=\dfrac{0.5-0.5j}{0.5}=1-j$;
+- the conjugate reciprocal is $1+j$.
+
+So the four zeros are $0.5\pm0.5j$ inside the unit circle and $1\pm j$ outside it, which is plot (D).
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+It places the outer zeros near $2\pm2j$, but the reciprocal of $0.5+0.5j$ has magnitude $\sqrt2$, not $2\sqrt2$.
+@@ option B | incorrect
+Its zeros are mirrored about the imaginary axis, which is not a symmetry of $P(z)$ here.
+@@ option C | incorrect
+All four zeros lie inside the unit circle, so reciprocal partners are missing.
+@@ option D | correct
+It shows $0.5\pm0.5j$ together with their reciprocals $1\mp j$, as both symmetries require.
+@@ takeaways | GATE takeaway
+The reciprocal of $re^{j\theta}$ is $(1/r)e^{-j\theta}$.
+
+=== 2019 | EC | 1 | EC | 14
+status: verified
+derived: B
+@@ concept | Concept: reciprocity theorem
+In a linear reciprocal network, swapping the source and the ammeter leaves the reading unchanged.
+@@ understanding | Understanding the question
+Find the short-circuit current after the source and the short circuit exchange places.
+@@ solution | Step-by-step solution
+The network contains only linear resistors, so it is reciprocal. Circuit (a) applies 5 V at port 1 and reads the current in the shorted port 2; circuit (b) applies the same 5 V at port 2 and reads the current in the shorted port 1. By reciprocity the current is again 1 A.
+
+Check by calculation: in (a), $I_2=\dfrac{5R}{1\cdot(2+R)+2R}=\dfrac{5R}{2+3R}=1$, so $R=1\ \Omega$. In (b) the total resistance seen by the source is $2+(1\parallel1)=2.5\ \Omega$, giving 2 A from the source, which splits equally, so 1 A flows in port 1.
+@@ final | Final answer
+**Option B - 1 A.**
+@@ option A | incorrect
+0.5 A would mean the transfer ratio halves on reversal, which reciprocity forbids.
+@@ option B | correct
+Reciprocity gives the same transfer current, and direct calculation with R = 1 ohm confirms it.
+@@ option C | incorrect
+2 A is the total current delivered by the source in circuit (b), not the current in port 1.
+@@ option D | incorrect
+2.5 is the resistance in ohms seen from port 2, not the short-circuit current.
+@@ takeaways | GATE takeaway
+Reciprocity applies to the transfer quantity, not to the input current.
+
+=== 2019 | EC | 1 | EC | 15
+status: verified
+derived: D
+@@ concept | Concept: forced and natural response
+The forced response comes from the poles of the input; the natural response from the poles of the system.
+@@ understanding | Understanding the question
+Separate the part of the step response that is caused by the input pole.
+@@ solution | Step-by-step solution
+Expand $Y(s)=\dfrac{3-s}{s(s+1)(s+3)}$ in partial fractions. At $s=0$ the residue is $3/3=1$; at $s=-1$ it is $4/((-1)(2))=-2$; at $s=-3$ it is $6/((-3)(-2))=1$. So
+$$y(t)=(1-2e^{-t}+e^{-3t})\,u(t).$$
+The terms $-2e^{-t}$ and $e^{-3t}$ come from the system poles and form the natural response. The term $u(t)$ comes from the pole of the step input at $s=0$ and is the forced response.
+
+The official key also accepts option (A), which is the complete response, because some texts use "forced response" for the zero-state response. Under the usual particular-solution meaning the answer is (D).
+@@ final | Final answer
+**Option D - u(t)** (the official key also accepts option A).
+@@ option A | incorrect
+This is the complete zero-state response; GATE accepted it too, since some books call the zero-state response "forced".
+@@ option B | incorrect
+The constant term is wrong: the final value $G(0)$ equals 1, not 2.
+@@ option C | incorrect
+The steady value of the step response is $G(0)=1$, so $2u(t)$ doubles the forced part.
+@@ option D | correct
+It is the term produced by the input pole at the origin, the particular part of the response.
+@@ takeaways | GATE takeaway
+Forced response of a stable system to a unit step is $G(0)\,u(t)$.
+
+=== 2019 | EC | 1 | EC | 16
+status: verified
+derived: B
+@@ concept | Concept: reading poles and zeros from Bode slopes
+Every change of -20 dB/decade is one pole; every change of +20 dB/decade is one zero.
+@@ understanding | Understanding the question
+Count the changes of slope at each corner frequency.
+@@ solution | Step-by-step solution
+Follow the slope from left to right.
+
+| Corner (Hz) | Slope change (dB/dec) | Contribution |
+|---|---|---|
+| $10^1$ | $0\to-20$ | 1 pole |
+| $10^2$ | $-20\to-60$ | 2 poles |
+| $10^3$ | $-60\to-40$ | 1 zero |
+| $10^4$ | $-40\to0$ | 2 zeros |
+| $10^5$ | $0\to-40$ | 2 poles |
+| $10^6$ | $-40\to-60$ | 1 pole |
+
+Poles: $1+2+2+1=6$. Zeros: $1+2=3$.
+@@ final | Final answer
+**Option B - Np = 6, Nz = 3.**
+@@ option A | incorrect
+Five poles and two zeros miss one pole and one zero among the slope changes.
+@@ option B | correct
+The downward changes total six units of 20 dB/decade and the upward changes total three.
+@@ option C | incorrect
+Seven poles and four zeros overcount: the slope changes add up to only six down and three up.
+@@ option D | incorrect
+Four poles and two zeros treat some 40 dB/decade changes as a single pole or zero.
+@@ takeaways | GATE takeaway
+Divide each slope change by 20 dB/decade to get the multiplicity.
+
+=== 2019 | EC | 1 | EC | 17
+status: verified
+derived: B
+@@ concept | Concept: linearity of block codes
+The codeword of a modulo-2 sum of messages is the modulo-2 sum of their codewords.
+@@ understanding | Understanding the question
+Express 0010 in terms of the two known messages and use linearity.
+@@ solution | Step-by-step solution
+Modulo 2, $0010 = 0011\oplus0001$. Since the encoder is linear, $c(0010)=c(0011)\oplus c(0001)$:
+
+$$1100110\oplus0000111=1100001.$$
+
+The result differs from the all-zero word in three places, consistent with the minimum distance 3 of a Hamming code.
+@@ final | Final answer
+**Option B - 1100001.**
+@@ option A | incorrect
+0010011 is not the XOR of the two given codewords, so it breaks linearity.
+@@ option B | correct
+It is the bitwise XOR of 1100110 and 0000111. Check: 1100110 and 0000111 differ in the first, second and seventh bits.
+@@ option C | incorrect
+1111000 cannot be obtained by adding the two known codewords modulo 2.
+@@ option D | incorrect
+The all-ones word is not the sum of the given codewords; it differs from the sum in four bits.
+@@ takeaways | GATE takeaway
+For linear codes, work with XOR of codewords; no generator matrix is needed.
+
+=== 2019 | EC | 1 | EC | 18
+status: verified
+derived: A
+@@ concept | Concept: equilibrium band diagrams
+The Fermi level is flat in equilibrium; the bands move to set its position in each region.
+@@ understanding | Understanding the question
+Choose the diagram with a flat Fermi level and the correct doping-dependent band positions.
+@@ solution | Step-by-step solution
+At equilibrium the Fermi level must be constant across the whole structure, which rules out any diagram with a bent $E_F$. Relative to this flat level:
+
+- **p region:** $E_F$ lies below midgap, so the bands are high.
+- **n region:** $E_F$ lies above midgap, so the bands are lower.
+- **n+ region:** $E_F$ is very close to $E_C$, so the bands are lower still.
+- **p++ region:** degenerately doped, so $E_F$ is at or slightly below $E_V$, the highest bands of all.
+
+Diagram (A) shows exactly this sequence: high, lower, lowest, then highest, with a horizontal $E_F$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The Fermi level is flat and the band edges step down from p to n to n+ and then jump up for p++.
+@@ option B | incorrect
+It keeps the band edges flat and bends the Fermi level, which is not an equilibrium condition.
+@@ option C | incorrect
+The Fermi level varies with position, implying current flow, so it is not in equilibrium.
+@@ option D | incorrect
+The n+ bands are drawn higher than the n bands, although heavier n doping must bring $E_C$ closer to $E_F$.
+@@ takeaways | GATE takeaway
+Draw the flat Fermi level first, then place each region's bands around it.
+
+=== 2019 | EC | 1 | EC | 19
+status: verified
+derived: A
+@@ concept | Concept: Schottky-clamped transistor
+A metal contact on lightly doped n-type silicon forms a Schottky diode with the metal as anode.
+@@ understanding | Understanding the question
+Identify the transistor type and any extra junction created by the contacts.
+@@ solution | Step-by-step solution
+The layers are an $n^{++}$ emitter inside a $p^{+}$ base inside an $n$ collector, so the device is an **npn** transistor. The collector is brought to the surface through the $n^{++}$ sinker.
+
+The base contact metal is wider than the $p^{+}$ diffusion: it touches the $p^{+}$ base (ohmic contact) and also the lightly doped $n$ collector. Metal on lightly doped n silicon is a Schottky diode, with the metal as anode and the n region as cathode. So a diode is connected from base (anode) to collector (cathode). This is the Schottky-clamped transistor, shown in circuit (A).
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+An npn transistor with a Schottky diode conducting from base to collector matches the structure.
+@@ option B | incorrect
+The diode is reversed, conducting from collector to base, which would need the metal to be the cathode.
+@@ option C | incorrect
+It uses a pnp transistor symbol, but the emitter is n++ and the base is p+, so the device is npn.
+@@ option D | incorrect
+Both the transistor polarity and the diode direction do not correspond to the cross-section.
+@@ takeaways | GATE takeaway
+A base-collector Schottky clamp keeps the BJT out of deep saturation and speeds up switching.
+
+=== 2019 | EC | 1 | EC | 20
+status: verified
+derived: B
+@@ concept | Concept: high-frequency MOS C-V curve
+Capacitance equals the oxide value in accumulation and falls to a minimum in inversion.
+@@ understanding | Understanding the question
+Assign each marked point to a region of operation.
+@@ solution | Step-by-step solution
+The capacitance is large at negative $V_G$ and small at positive $V_G$, so the substrate is p-type.
+
+- At **P** (negative gate voltage) holes pile up at the surface: **accumulation**, $C\approx C_{ox}$.
+- At **Q** ($V_G=0$): with $\Phi_{ms}=0$ and no oxide charge, the flat-band voltage is zero, so this is **flat band**.
+- At **R** (large positive $V_G$) the surface is **inverted**; at high frequency the minority carriers cannot follow, so $C$ stays at its minimum.
+
+In the order flat band, inversion, accumulation the points are Q, R, P.
+@@ final | Final answer
+**Option B - Q, R, P.**
+@@ option A | incorrect
+It would make P, at negative bias, the flat-band point although $V_{FB}=0$ is at Q.
+@@ option B | correct
+Flat band is Q at zero bias, inversion is R and accumulation is P.
+@@ option C | incorrect
+R is at minimum capacitance in inversion, so it cannot be the flat-band point.
+@@ option D | incorrect
+It swaps inversion and accumulation: P has the maximum capacitance and is accumulation.
+@@ takeaways | GATE takeaway
+With no work-function difference or oxide charge, $V_{FB}=0$.
+
+=== 2019 | EC | 1 | EC | 21
+status: verified
+derived: B
+@@ concept | Concept: Gauss's law with symmetry
+The flux through a full closed cylinder equals the enclosed charge divided by the permittivity.
+@@ understanding | Understanding the question
+Find the flux through one quarter of the cylinder surface around a line charge.
+@@ solution | Step-by-step solution
+For a full cylinder of height $H$ around the line charge, the enclosed charge is $QH$, so the flux is $QH/\varepsilon_0$. The field is purely radial, so none of it crosses the top and bottom caps or the two flat radial faces. By symmetry the curved surface carries the flux uniformly over all angles, so a quarter of the angle receives a quarter of the flux:
+$$\Phi=\frac{HQ}{4\varepsilon_0}.$$
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+This is the flux through the complete cylinder, not through one quarter of it.
+@@ option B | correct
+One quarter of the total flux $HQ/\varepsilon_0$ passes through the quarter cylinder.
+@@ option C | incorrect
+It has the charge in the denominator, so the flux would fall as the charge grows.
+@@ option D | incorrect
+It is dimensionally wrong, because flux must be proportional to charge and inversely to permittivity.
+@@ takeaways | GATE takeaway
+Use symmetry to take the appropriate fraction of the Gauss's law flux.
+
+=== 2019 | EC | 1 | EC | 22
+status: verified
+derived: B
+@@ concept | Concept: Maxwell's equations in differential form
+Two divergence laws and two curl laws relate fields to charges, currents and time variation.
+@@ understanding | Understanding the question
+Recall the right-hand side of each of the four equations.
+@@ solution | Step-by-step solution
+The four equations are:
+
+- Gauss's law: $\nabla\cdot D=\rho$, so 1-Q.
+- Faraday's law: $\nabla\times E=-\partial B/\partial t$, so 2-R.
+- No magnetic monopoles: $\nabla\cdot B=0$, so 3-P.
+- Ampere-Maxwell law: $\nabla\times H=J+\partial D/\partial t$, so 4-S.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+It swaps the two divergence laws, giving zero divergence to D and charge density to B.
+@@ option B | correct
+All four pairs agree with the standard differential form of Maxwell's equations.
+@@ option C | incorrect
+It exchanges the two curl equations, assigning the current term to the curl of E.
+@@ option D | incorrect
+Every pair is mismatched, for example a curl of E equal to a scalar charge density.
+@@ takeaways | GATE takeaway
+A divergence is a scalar and a curl is a vector, which eliminates wrong pairings quickly.
+
+=== 2019 | EC | 1 | EC | 23
+status: verified
+derived: A
+@@ concept | Concept: CMOS switching threshold
+Strengthening the pMOS moves the voltage transfer curve towards higher input voltage.
+@@ understanding | Understanding the question
+Decide how a wider pMOS shifts the transfer curve and hence both noise margins.
+@@ solution | Step-by-step solution
+Widening the pMOS raises $\beta_p$ above $\beta_n$. The switching threshold
+$$V_M=\frac{V_{tn}+\sqrt{\beta_p/\beta_n}\,(V_{DD}-|V_{tp}|)}{1+\sqrt{\beta_p/\beta_n}}$$
+then increases. The whole transfer curve shifts to the right, so $V_{IL}$ and $V_{IH}$ both increase. Since $NM_L=V_{IL}-V_{OL}$, the low noise margin increases; since $NM_H=V_{OH}-V_{IH}$, the high noise margin decreases.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Both input threshold voltages move up, enlarging the low margin and shrinking the high margin.
+@@ option B | incorrect
+This is the effect of strengthening the nMOS, which shifts the curve to the left.
+@@ option C | incorrect
+The two margins share a roughly fixed supply span, so a shift of the curve cannot enlarge both.
+@@ option D | incorrect
+The margins depend on the ratio of the transistor strengths, which changes with the pMOS width.
+@@ takeaways | GATE takeaway
+Stronger pMOS pulls the switching point towards $V_{DD}$; stronger nMOS pulls it towards ground.
+
+=== 2019 | EC | 1 | EC | 24
+status: verified
+derived: B
+@@ concept | Concept: tri-state buffer
+When both output transistors are off the output is high impedance.
+@@ understanding | Understanding the question
+Evaluate the two gate outputs for each value of EN and see which transistor conducts.
+@@ solution | Step-by-step solution
+The pMOS gate is $\overline{EN\cdot D}$ and the nMOS gate is $\overline{\overline{EN}+D}$.
+
+**EN = 0:** the NAND output is 1, so the pMOS is off. The NOR output is $\overline{1+D}=0$, so the nMOS is off. F floats: **Hi-Z**.
+
+**EN = 1:** the NAND output is $\overline D$ and the NOR output is $\overline{D}$.
+- D = 1: both gate signals are 0, so the pMOS conducts and F = 1.
+- D = 0: both gate signals are 1, so the nMOS conducts and F = 0.
+
+So F = D. The circuit is a tri-state buffer.
+@@ final | Final answer
+**Option B - Hi-Z and D.**
+@@ option A | incorrect
+With EN = 0 neither transistor conducts, so the output is not actively pulled to 0.
+@@ option B | correct
+Both transistors are off when disabled, and the output follows D when enabled.
+@@ option C | incorrect
+The output is neither forced low when disabled nor fixed high when enabled.
+@@ option D | incorrect
+The two stages invert twice (gate logic then output transistor), so F is D and not its complement.
+@@ takeaways | GATE takeaway
+NAND to pMOS and NOR to nMOS is the standard CMOS tri-state output.
+
+=== 2019 | EC | 1 | EC | 25
+status: verified
+derived: B
+@@ concept | Concept: pass-transistor XNOR
+Trace the output for all four input combinations.
+@@ understanding | Understanding the question
+Determine which transistors conduct for each input pair.
+@@ solution | Step-by-step solution
+The two series pMOS transistors are driven by A and B, so they pull F to $V_{dd}$ only when A = B = 0. Each nMOS connects F to one input while its gate is driven by the other input.
+
+| A | B | conducting path | F |
+|---|---|---|---|
+| 0 | 0 | pMOS pair | 1 |
+| 0 | 1 | nMOS passes A | 0 |
+| 1 | 0 | nMOS passes B | 0 |
+| 1 | 1 | both nMOS pass a 1 | 1 |
+
+F is 1 when the inputs are equal, which is XNOR.
+@@ final | Final answer
+**Option B - XNOR.**
+@@ option A | incorrect
+A latch needs a feedback loop that holds a state; here the output depends only on the present inputs.
+@@ option B | correct
+The truth table is high for equal inputs, which defines XNOR.
+@@ option C | incorrect
+An SRAM cell has cross-coupled inverters with access transistors and a word line, absent here.
+@@ option D | incorrect
+XOR would give 1 for unequal inputs, the opposite of the table obtained.
+@@ takeaways | GATE takeaway
+For pass-transistor logic, tabulate which node drives the output in each input case.
+
+=== 2019 | EC | 1 | EC | 26
+status: verified
+derived: -0.0001
+@@ concept | Concept: residue theorem
+The normalised contour integral equals the coefficient of 1/z in the Laurent expansion.
+@@ understanding | Understanding the question
+Expand the integrand and look for the coefficient of 1/z.
+@@ solution | Step-by-step solution
+Expanding, $\left(z+\dfrac1z\right)^2=z^2+2+\dfrac{1}{z^2}$. The only singularity inside $|z|=1$ is at the origin. The expansion has terms in $z^2$, $z^0$ and $z^{-2}$ but **no** $z^{-1}$ term, so the residue is zero. Therefore
+$$\frac{1}{2\pi j}\oint\left(z+\frac1z\right)^2dz=0.$$
+@@ final | Final answer
+**Answer: 0.**
+@@ takeaways | GATE takeaway
+A $1/z^2$ term integrates to zero around a closed contour; only $1/z$ contributes.
+
+=== 2019 | EC | 1 | EC | 27
+status: verified
+derived: 3
+@@ concept | Concept: eigenvalues of a triangular matrix
+The eigenvalues of a triangular matrix are its diagonal entries.
+@@ understanding | Understanding the question
+Read the eigenvalues of an upper triangular matrix and count the different values.
+@@ solution | Step-by-step solution
+The matrix is upper triangular, so $\det(A-\lambda I)$ is the product of the diagonal terms $(2-\lambda)(1-\lambda)(3-\lambda)(2-\lambda)$. The eigenvalues are $2, 1, 3, 2$. The value 2 is repeated, so the distinct eigenvalues are 1, 2 and 3, that is three of them.
+@@ final | Final answer
+**Answer: 3.**
+@@ takeaways | GATE takeaway
+Count distinct values, not algebraic multiplicities, when the question says "distinct".
+
+=== 2019 | EC | 1 | EC | 28
+status: verified
+derived: 11
+@@ concept | Concept: linearity of expectation
+Expectation is linear, whether or not the variables are independent.
+@@ understanding | Understanding the question
+Use linearity to turn the two statements into equations in the two means.
+@@ solution | Step-by-step solution
+By linearity, $2E[X]+E[Y]=0$ and $E[X]+2E[Y]=33$. Adding the two equations gives $3(E[X]+E[Y])=33$, so $E[X]+E[Y]=11$. Solving fully gives $E[X]=-11$ and $E[Y]=22$, which confirms the sum.
+@@ final | Final answer
+**Answer: 11.**
+@@ takeaways | GATE takeaway
+Add the equations directly when only the sum is asked for.
+
+=== 2019 | EC | 1 | EC | 29
+status: verified
+derived: 1.99
+@@ concept | Concept: changing the order of integration
+Reverse the order when the inner integral has no elementary antiderivative.
+@@ understanding | Understanding the question
+Evaluate a double integral whose inner integral cannot be done directly.
+@@ solution | Step-by-step solution
+The region is $0\le y\le\pi$, $y\le x\le\pi$, the triangle $0\le y\le x\le\pi$. Reversing the order, $x$ runs from 0 to $\pi$ and $y$ from 0 to $x$:
+$$\int_0^{\pi}\frac{\sin x}{x}\left(\int_0^{x}dy\right)dx=\int_0^{\pi}\sin x\,dx=[-\cos x]_0^{\pi}=2.$$
+@@ final | Final answer
+**Answer: 2.**
+@@ takeaways | GATE takeaway
+$\sin x/x$ is a standard signal to swap the order of integration.
+
+=== 2019 | EC | 1 | EC | 30
+status: verified
+derived: 0.36
+@@ concept | Concept: memoryless property
+For an exponential variable, P(Z > s + t | Z > s) = P(Z > t).
+@@ understanding | Understanding the question
+Compute a conditional tail probability of an exponential variable.
+@@ solution | Step-by-step solution
+The tail probability is $P(Z>x)=e^{-x}$. Since $\{Z>2\}$ is contained in $\{Z>1\}$,
+$$P(Z>2\mid Z>1)=\frac{P(Z>2)}{P(Z>1)}=\frac{e^{-2}}{e^{-1}}=e^{-1}=0.3679.$$
+This equals $P(Z>1)$, the memoryless property.
+@@ final | Final answer
+**Answer: 0.37.**
+@@ takeaways | GATE takeaway
+The exponential distribution is the only continuous memoryless distribution.
+
+=== 2019 | EC | 1 | EC | 31
+status: verified
+derived: 11.99
+@@ concept | Concept: period of a sum of sinusoids
+The fundamental period is the least common multiple of the individual periods.
+@@ understanding | Understanding the question
+Find the smallest time after which all sinusoidal terms repeat together.
+@@ solution | Step-by-step solution
+The individual periods are $T=2\pi/\omega$: for $\cos\pi t$, $T_1=2$ s; for $\sin(2\pi t/3)$, $T_2=3$ s; for $\cos(\pi t/2+\pi/4)$, $T_3=4$ s. The constant term does not restrict the period, and phase shifts do not change it. The least common multiple of 2, 3 and 4 is 12, so the fundamental period is 12 s.
+@@ final | Final answer
+**Answer: 12 seconds.**
+@@ takeaways | GATE takeaway
+Equivalently, divide $2\pi$ by the greatest common divisor of the angular frequencies, $\pi/6$.
+
+=== 2019 | EC | 1 | EC | 32
+status: verified
+derived: 0.74
+@@ concept | Concept: instantaneous frequency of PM
+In phase modulation the frequency deviation follows the slope of the message.
+@@ understanding | Understanding the question
+Find the largest and smallest slopes of the message and convert them to frequency.
+@@ solution | Step-by-step solution
+The instantaneous frequency is
+$$f_i=f_c+\frac{k}{2\pi}\frac{dm}{dt}=f_c+5\,\frac{dm}{dt}.$$
+From the figure, $m(t)$ rises from $-1$ to $1$ in 1 ms (slope $+2000$ per second) and falls from $1$ to $-1$ in 2 ms (slope $-1000$ per second).
+
+- $f_{max}=50\,000+5\times2000=60$ kHz.
+- $f_{min}=50\,000-5\times1000=45$ kHz.
+
+The ratio is $45/60=0.75$.
+@@ final | Final answer
+**Answer: 0.75.**
+@@ takeaways | GATE takeaway
+PM deviation depends on $dm/dt$; FM deviation depends on $m(t)$ itself.
+
+=== 2019 | EC | 1 | EC | 33
+status: verified
+derived: 1.98
+@@ concept | Concept: radiation resistance of a short dipole
+Radiation resistance is proportional to the square of length over wavelength.
+@@ understanding | Understanding the question
+Find how a 1 percent change of length changes a quantity proportional to length squared.
+@@ solution | Step-by-step solution
+For a short current element $R_r=80\pi^2\left(\dfrac{l}{\lambda}\right)^2$. At a fixed frequency $R_r\propto l^2$. If $l$ becomes $1.01\,l$, then $R_r$ becomes $1.01^2R_r=1.0201R_r$, a change of 2.01 percent. (A 1 percent decrease gives a 1.99 percent decrease, within the accepted range.) The values 3 ohms and 3 GHz are not needed.
+@@ final | Final answer
+**Answer: 2.01%.**
+@@ takeaways | GATE takeaway
+For small changes, the percentage change of $x^n$ is about $n$ times that of $x$.
+
+=== 2019 | EC | 1 | EC | 34
+status: verified
+derived: -3.1
+@@ concept | Concept: diode clipping with a resistive divider
+An ideal diode either shorts R1 or leaves the divider in place.
+@@ understanding | Understanding the question
+Find the load voltage in each half cycle and average the two values.
+@@ solution | Step-by-step solution
+The diode across $R_1$ has its anode on the load side and its cathode on the source side, so it conducts when the load node is higher than the source node.
+
+**Positive half ($V_s=8$ V):** the diode is reverse biased, so $R_1$ and $R_2$ divide the voltage: $V_L=8\times\dfrac{50}{100}=4$ V.
+
+**Negative half ($V_s=-10$ V):** the diode is forward biased and shorts $R_1$, so $V_L=-10$ V.
+
+The average over equal halves is $\dfrac{4+(-10)}{2}=-3$ V.
+@@ final | Final answer
+**Answer: -3.0 V.**
+@@ takeaways | GATE takeaway
+Test the diode state separately in each half cycle before averaging.
+
+=== 2019 | EC | 1 | EC | 35
+status: verified
+derived: 4
+@@ concept | Concept: modulo counter analysis
+The output frequency is the clock frequency divided by the length of the state cycle.
+@@ understanding | Understanding the question
+Write the next-state equations and find the cycle of states.
+@@ solution | Step-by-step solution
+From the circuit, $D_1=\overline{Q_1}\cdot\overline{Q_2}$ and $D_2=Q_1$. Starting from $(Q_1,Q_2)=(0,0)$:
+
+| present | $D_1 D_2$ | next |
+|---|---|---|
+| 00 | 1 0 | 10 |
+| 10 | 0 1 | 01 |
+| 01 | 0 0 | 00 |
+
+The cycle has 3 states, and $Q_2$ is high once per cycle. So the frequency at $Q_2$ is $12/3=4$ kHz. The unused state 11 goes to 01 and joins the cycle.
+@@ final | Final answer
+**Answer: 4 kHz.**
+@@ takeaways | GATE takeaway
+This is a self-starting mod-3 counter with a 1/3 duty cycle.
