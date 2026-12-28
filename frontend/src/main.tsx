@@ -3,9 +3,12 @@ import ReactDOM from 'react-dom/client';
 import 'katex/dist/katex.min.css';
 import './styles/globals.css';
 import App from './App';
+import { startClickDiagnostics } from './lib/clickDiagnostics';
 import { setAuthToken, setUnauthorizedHandler } from './lib/api';
 import { useAuthStore } from './store/authStore';
 import { applyTheme, useThemeStore } from './store/themeStore';
+
+startClickDiagnostics(); // off unless ?diag=1
 
 // Hydrate runtime singletons before first render.
 setAuthToken(useAuthStore.getState().token);

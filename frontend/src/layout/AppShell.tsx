@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useIsPresent } from 'framer-motion';
 import {
   BarChart3,
   ChevronRight,
@@ -220,6 +220,12 @@ function MobileNav({ onMenu }: { onMenu: () => void }) {
   );
 }
 
+/** Full-screen layer behind the drawer. It stops taking taps the moment it starts closing, not when the animation ends. */
+function DrawerLayer({ children }: { children: ReactNode }) {
+  const present = useIsPresent();
+  return <div className={cn('fixed inset-0 z-[60] lg:hidden', !present && 'pointer-events-none')}>{children}</div>;
+}
+
 export function AppShell() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
@@ -311,7 +317,7 @@ export function AppShell() {
 
       <AnimatePresence>
         {drawerOpen ? (
-          <div className="fixed inset-0 z-[60] lg:hidden">
+          <DrawerLayer>
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -333,9 +339,9 @@ export function AppShell() {
               >
                 <X className="h-4 w-4" />
               </button>
-              <SidebarContent onNavigate={() => setDrawerOpen(false)} indicatorId="nav-indicator-drawer" />
+              <SidebarContent onNavigate={() => setDrawerOpen(false)} />
             </motion.div>
-          </div>
+          </DrawerLayer>
         ) : null}
       </AnimatePresence>
 

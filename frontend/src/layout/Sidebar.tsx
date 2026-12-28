@@ -161,7 +161,7 @@ function NavRow({
 }: {
   item: NavItem;
   collapsed: boolean;
-  indicatorId: string;
+  indicatorId?: string;
   onNavigate?: () => void;
 }) {
   return (
@@ -175,13 +175,15 @@ function NavRow({
       >
         {({ isActive }) => (
           <>
-            {isActive ? (
+            {!isActive ? null : indicatorId ? (
               <motion.span
                 layoutId={indicatorId}
                 className="nav-indicator"
                 transition={{ type: 'spring', stiffness: 420, damping: 34 }}
               />
-            ) : null}
+            ) : (
+              <span className="nav-indicator" />
+            )}
             <item.icon
               className={cn(
                 'relative h-[18px] w-[18px] shrink-0 transition-transform duration-200 group-hover:scale-110',
@@ -200,12 +202,17 @@ export function SidebarContent({
   collapsed = false,
   onToggle,
   onNavigate,
-  indicatorId = 'nav-indicator'
+  indicatorId
 }: {
   collapsed?: boolean;
   /** Omitted in the mobile drawer, which has its own close button. */
   onToggle?: () => void;
   onNavigate?: () => void;
+  /**
+   * Makes the active-page highlight slide between items. Leave it out inside anything that AnimatePresence
+   * closes (the drawer): a highlight that mounts while its parent is exiting never reports that it is done,
+   * so the parent is never removed.
+   */
   indicatorId?: string;
 }) {
   const user = useAuthStore((s) => s.user);
