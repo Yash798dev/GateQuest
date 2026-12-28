@@ -1,16 +1,13 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Bug, Copy, Heart, HelpCircle, Lightbulb, Mail, MessageSquareHeart, Send, Star } from 'lucide-react';
+import { Bug, Heart, HelpCircle, Lightbulb, MessageSquareHeart, Send, Star } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { Card, CardBody } from '../components/ui/Card';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Field, Textarea } from '../components/ui/Input';
-import { departmentLabel } from '../lib/departments';
-import { useAuthStore } from '../store/authStore';
+import { api, getErrorMessage } from '../lib/api';
 import { toast } from '../store/toastStore';
 import { cn } from '../utils/cn';
-
-const FEEDBACK_EMAIL = 'codeconqueror798@gmail.com';
 
 const KINDS = [
   { id: 'Idea', icon: Lightbulb, hint: 'What would make GATE QUEST better for you?' },
@@ -19,49 +16,33 @@ const KINDS = [
   { id: 'Praise', icon: Heart, hint: 'What is working well for you?' }
 ] as const;
 
-/** Mail links are cut off by some browsers and mail apps beyond this. */
+/** Matches the server's limit. */
 const MESSAGE_LIMIT = 1500;
 
 export default function Feedback() {
-  const department = useAuthStore((s) => s.user?.targetDepartment);
   const [kind, setKind] = useState<(typeof KINDS)[number]['id']>('Idea');
   const [rating, setRating] = useState(0);
   const [message, setMessage] = useState('');
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
 
-  const subject = `GATE QUEST feedback: ${kind}`;
-  const body = [
-    message.trim(),
-    '',
-    '---',
-    rating ? `Rating: ${rating}/5` : null,
-    `Department: ${departmentLabel(department)}`
-  ]
-    .filter((line) => line !== null)
-    .join('\n');
-
-  const ready = () => {
-    if (message.trim()) return true;
-    toast.info('Write your feedback first', 'A sentence or two is enough.');
-    return false;
-  };
-
-  const openGmail = () => {
-    if (!ready()) return;
-    const url = `https://mail.google.com/mail/?view=cm&fs=1&to=${FEEDBACK_EMAIL}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
-  };
-
-  const openMailApp = () => {
-    if (!ready()) return;
-    window.location.href = `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  };
-
-  const copy = async (text: string, what: string) => {
+  const send = async () => {
+    if (!message.trim()) {
+      toast.info('Write your feedback first', 'A sentence or two is enough.');
+      return;
+    }
+    setSending(true);
     try {
-      await navigator.clipboard.writeText(text);
-      toast.success(`${what} copied`);
-    } catch {
-      toast.error('Could not copy', 'Select the text and copy it manually.');
+      await api.post('/feedback', { kind, rating: rating || null, message });
+      setMessage('');
+      setRating(0);
+      setSent(true);
+      toast.success('Feedback sent', 'Thank you. The team can read it now.');
+    } catch (err) {
+      // the message stays in the box, so nothing has to be typed again
+      toast.error('Could not send your feedback', getErrorMessage(err));
+    } finally {
+      setSending(false);
     }
   };
 
@@ -71,7 +52,7 @@ export default function Feedback() {
         eyebrow="We are listening"
         icon={<MessageSquareHeart className="h-3.5 w-3.5" />}
         title="Feedback"
-        description="Tell us what to fix or build next. Your message opens as an email, ready to send."
+        description="Tell us what to fix or build next. Your message goes straight to our team."
       />
 
       <Card>
@@ -123,7 +104,10 @@ export default function Feedback() {
           <Field label="Your message" required>
             <Textarea
               value={message}
-              onChange={(e) => setMessage(e.target.value)}
+              onChange={(e) => {
+                setMessage(e.target.value);
+                setSent(false);
+              }}
               placeholder={KINDS.find((item) => item.id === kind)?.hint}
               className="min-h-[160px]"
               maxLength={MESSAGE_LIMIT}
@@ -132,26 +116,16 @@ export default function Feedback() {
           </Field>
           <p className="!mt-1 text-right text-2xs tabular-nums text-muted-foreground">{message.length} / {MESSAGE_LIMIT}</p>
 
-          <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
-            <Button size="lg" onClick={openGmail} leftIcon={<Send className="h-4 w-4" />} data-testid="feedback-gmail">
-              Send with Gmail
-            </Button>
-            <Button size="lg" variant="outline" onClick={openMailApp} leftIcon={<Mail className="h-4 w-4" />}>
-              Use my email app
-            </Button>
-            <Button size="lg" variant="ghost" onClick={() => ready() && void copy(body, 'Message')} leftIcon={<Copy className="h-4 w-4" />}>
-              Copy message
-            </Button>
-          </div>
+          <Button size="lg" onClick={() => void send()} loading={sending} leftIcon={<Send className="h-4 w-4" />} data-testid="feedback-send">
+            Send feedback
+          </Button>
+          {sent ? (
+            <p role="status" className="text-sm font-medium text-success">
+              Your feedback was sent. Thank you.
+            </p>
+          ) : null}
         </CardBody>
       </Card>
-
-      <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
-        Or write to us directly at
-        <button type="button" onClick={() => void copy(FEEDBACK_EMAIL, 'Email address')} className="inline-flex items-center gap-1.5 font-semibold text-foreground underline-offset-4 hover:underline">
-          {FEEDBACK_EMAIL} <Copy className="h-3.5 w-3.5" />
-        </button>
-      </p>
     </div>
   );
 }

@@ -278,6 +278,7 @@ model User {
   studyTasks       StudyTask[]
   mistakes         UserMistake[]
   passwordResets   PasswordResetToken[]
+  feedback         Feedback[]
   subscription     UserSubscription?
   trialGrant       TrialGrant?
   payments         Payment[]
@@ -615,6 +616,22 @@ enum SecurityEventStatus {
   REVIEWED
   DISMISSED
   ACTIONED
+}
+
+/// A message a signed-in user sent to the administrators from inside the app.
+model Feedback {
+  id         String    @id @default(uuid())
+  userId     String    @map("user_id")
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind       String
+  rating     Int?
+  message    String
+  createdAt  DateTime  @default(now()) @map("created_at")
+  resolvedAt DateTime? @map("resolved_at")
+
+  @@index([resolvedAt, createdAt])
+  @@index([userId, createdAt])
+  @@map("feedback")
 }
 
 enum NotificationAudience {

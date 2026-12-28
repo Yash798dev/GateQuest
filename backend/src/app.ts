@@ -12,6 +12,7 @@ import {
   aiHourlyLimiter,
   authIpLimiter,
   challengeLimiter,
+  feedbackLimiter,
   loginAccountLimiter,
   orderLimiter,
   paymentVerifyLimiter,
@@ -80,6 +81,7 @@ import { getQuestionExplanation } from './api/explanations';
 import { getBookmarks, addBookmark, updateBookmark, removeBookmark } from './api/bookmarks';
 import { getMistakes, reviseMistake, addMistake, removeMistake } from './api/mistakes';
 import { getNotes, createNote, updateNote, deleteNote } from './api/notes';
+import { listFeedback, submitFeedback, updateFeedback } from './api/feedback';
 import {
   getPlanner,
   savePlanSettings,
@@ -193,6 +195,8 @@ app.post('/api/notes', authenticate, createNote);
 app.put('/api/notes/:id', authenticate, updateNote);
 app.delete('/api/notes/:id', authenticate, deleteNote);
 
+app.post('/api/feedback', authenticate, feedbackLimiter, submitFeedback);
+
 // ---------------- Study Planner ----------------
 app.get('/api/planner', authenticate, getPlanner);
 app.put('/api/planner/plan', authenticate, savePlanSettings);
@@ -267,6 +271,8 @@ admin.get('/department-requests', listDepartmentRequests);
 admin.post('/department-requests/:id/approve', approveDepartmentRequest);
 admin.post('/department-requests/:id/reject', rejectDepartmentRequest);
 admin.get('/audit', listAuditLogs);
+admin.get('/feedback', listFeedback);
+admin.patch('/feedback/:id', updateFeedback);
 // Subscriptions, payments, plan, trial and feature configuration
 admin.get('/billing/overview', getBillingOverview);
 admin.get('/billing/subscriptions', listSubscriptions);

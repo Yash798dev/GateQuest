@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   GraduationCap,
+  MessageSquareHeart,
   Activity,
   AlertTriangle,
   BarChart3,
@@ -52,8 +53,9 @@ import { cn } from '../utils/cn';
 import { SecurityPanel } from './admin/SecurityPanel';
 import { BillingPanel } from './admin/BillingPanel';
 import { DepartmentPanel } from './admin/DepartmentPanel';
+import { FeedbackPanel } from './admin/FeedbackPanel';
 
-type AdminTab = 'overview' | 'users' | 'departments' | 'security' | 'billing' | 'quality' | 'dataset' | 'system';
+type AdminTab = 'overview' | 'users' | 'departments' | 'feedback' | 'security' | 'billing' | 'quality' | 'dataset' | 'system';
 
 const QUALITY_FLAGS = [
   { value: 'all_flagged', label: 'All flagged' },
@@ -90,6 +92,16 @@ export default function Admin() {
   useEffect(() => {
     loadDepartmentPending();
   }, [loadDepartmentPending]);
+  const [newFeedback, setNewFeedback] = useState(0);
+  const loadNewFeedback = useCallback(() => {
+    api
+      .get<{ unresolved: number }>('/admin/feedback?status=new')
+      .then((data) => setNewFeedback(data.unresolved))
+      .catch(() => undefined);
+  }, []);
+  useEffect(() => {
+    loadNewFeedback();
+  }, [loadNewFeedback]);
   const [dashboard, setDashboard] = useState<AdminDashboardResponse | null>(null);
   const [health, setHealth] = useState<AdminHealth | null>(null);
   const [importStatus, setImportStatus] = useState<AdminImportStatus | null>(null);
@@ -332,6 +344,7 @@ export default function Admin() {
           { value: 'overview', label: 'Overview', icon: <Gauge className="h-3.5 w-3.5" /> },
           { value: 'users', label: 'Users', count: usersTotal, icon: <Users className="h-3.5 w-3.5" /> },
           { value: 'departments', label: 'Department requests', count: departmentPending, icon: <GraduationCap className="h-3.5 w-3.5" /> },
+          { value: 'feedback', label: 'Feedback', count: newFeedback, icon: <MessageSquareHeart className="h-3.5 w-3.5" /> },
           { value: 'security', label: 'Security alerts', icon: <ShieldAlert className="h-3.5 w-3.5" /> },
           { value: 'billing', label: 'Subscriptions & payments', icon: <Zap className="h-3.5 w-3.5" /> },
           { value: 'quality', label: 'Content quality', count: dashboard.contentQuality.flaggedQuestions, icon: <ShieldAlert className="h-3.5 w-3.5" /> },
@@ -523,6 +536,7 @@ export default function Admin() {
         </Card>
       ) : null}
 
+      {tab === 'feedback' ? <FeedbackPanel onChanged={loadNewFeedback} /> : null}
       {tab === 'security' ? <SecurityPanel /> : null}
       {tab === 'billing' ? <BillingPanel /> : null}
       {tab === 'departments' ? <DepartmentPanel onChanged={loadDepartmentPending} /> : null}
