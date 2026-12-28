@@ -296,7 +296,12 @@
       "D": "A 180° rotation of P does not yield Q."
     },
     "difficulty": "Easy",
-    "diagram": "Three 2D figures P, Q, and R connected by Operation 1 (P to Q) and Operation 2 (Q to R).",
+    "diagram": {
+      "description": "Three 2D figures P, Q, and R connected by Operation 1 (P to Q) and Operation 2 (Q to R).",
+      "source_page": 7,
+      "file_path": "/diagrams/cs/2023/ga_q10.png",
+      "file_type": "image/png"
+    },
     "source_page": 7,
     "verification": "official_key_matched"
   },
@@ -416,7 +421,12 @@
       "D": "Does not accept '10' because the loop must start with '11'."
     },
     "difficulty": "Easy",
-    "diagram": "DFA with states s (start), p (accept), q, r (dead): s->p on 1, s->r on 0; p->p on 0, p->q on 1; q->p on 1, q->r on 0; r->r on 0,1.",
+    "diagram": {
+      "description": "DFA with states s (start), p (accept), q, r (dead): s->p on 1, s->r on 0; p->p on 0, p->q on 1; q->p on 1, q->r on 0; r->r on 0,1.",
+      "source_page": 11,
+      "file_path": "/diagrams/cs/2023/cs_q14.png",
+      "file_type": "image/png"
+    },
     "source_page": 11,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -566,7 +576,12 @@
       "D": "Incorrectly structures the ε-transitions for the loop/bypass."
     },
     "difficulty": "Easy",
-    "diagram": "Four ε-NFA state transition diagrams labeled (A), (B), (C), and (D) with transitions labeled letter, digit, and ε.",
+    "diagram": {
+      "description": "Four ε-NFA state transition diagrams labeled (A), (B), (C), and (D) with transitions labeled letter, digit, and ε.",
+      "source_page": 16,
+      "file_path": "/diagrams/cs/2023/cs_q19.png",
+      "file_type": "image/png"
+    },
     "source_page": 16,
     "verification": "official_key_matched"
   },
@@ -626,7 +641,12 @@
       "D": "A demultiplexer routes one input to multiple outputs without memory."
     },
     "difficulty": "Easy",
-    "diagram": "A 2-to-1 multiplexer with input 0 connected to output Q, input 1 connected to D, and select line S.",
+    "diagram": {
+      "description": "A 2-to-1 multiplexer with input 0 connected to output Q, input 1 connected to D, and select line S.",
+      "source_page": 19,
+      "file_path": "/diagrams/cs/2023/cs_q21.png",
+      "file_type": "image/png"
+    },
     "source_page": 19,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -880,7 +900,12 @@
     "topic": "Linear Algebra",
     "explanation": "The sum of the eigenvalues of any square matrix equals its trace (sum of diagonal entries). The given undirected graph has 2 self-loops. Depending on whether a self-loop is represented by 1 or 2 on the diagonal of the adjacency matrix, the trace is 2 or 4; the official GATE 2023 key accepted both 2 and 4.",
     "difficulty": "Easy",
-    "diagram": "Undirected graph on 5 vertices {1, 2, 3, 4, 5} with 2 self-loops.",
+    "diagram": {
+      "description": "Undirected graph on 5 vertices {1, 2, 3, 4, 5} with 2 self-loops.",
+      "source_page": 28,
+      "file_path": "/diagrams/cs/2023/cs_q30.png",
+      "file_type": "image/png"
+    },
     "source_page": 28,
     "verification": "official_range_matched_with_alternate"
   },
@@ -1020,7 +1045,12 @@
       "D": "Contains duplicate/incorrect child calls under main."
     },
     "difficulty": "Easy",
-    "diagram": "Four candidate activation trees labeled (A), (B), (C), and (D) rooted at main.",
+    "diagram": {
+      "description": "Four candidate activation trees labeled (A), (B), (C), and (D) rooted at main.",
+      "source_page": 35,
+      "file_path": "/diagrams/cs/2023/cs_q36.png",
+      "file_type": "image/png"
+    },
     "source_page": 35,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1050,7 +1080,12 @@
       "C": "Incorrectly includes 'i' in OUT[B2] and OUT[B3] where B4 redefines 'i' before use."
     },
     "difficulty": "Medium",
-    "diagram": "Control flow graph with basic blocks B1, B2, B3, B4 and loop edges between them.",
+    "diagram": {
+      "description": "Control flow graph with basic blocks B1, B2, B3, B4 and loop edges between them.",
+      "source_page": 37,
+      "file_path": "/diagrams/cs/2023/cs_q37.png",
+      "file_type": "image/png"
+    },
     "source_page": 37,
     "verification": "official_key_matched"
   },
@@ -1140,7 +1175,12 @@
       "D": "Accepts strings containing both a's and b's (like 'aab'), not just unary strings."
     },
     "difficulty": "Medium",
-    "diagram": "PDA with states s (start), p, q and transitions: s->s on a/⊥/A⊥ and a/A/AA; s->p on b/A/ε; p->p on b/A/ε; s->q and p->q on ε/A/ε; q->q on ε/A/ε and ε/⊥/ε.",
+    "diagram": {
+      "description": "PDA with states s (start), p, q and transitions: s->s on a/⊥/A⊥ and a/A/AA; s->p on b/A/ε; p->p on b/A/ε; s->q and p->q on ε/A/ε; q->q on ε/A/ε and ε/⊥/ε.",
+      "source_page": 41,
+      "file_path": "/diagrams/cs/2023/cs_q40.png",
+      "file_type": "image/png"
+    },
     "source_page": 41,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1200,7 +1240,12 @@
       "D": "All four blocks cannot share the same address 0."
     },
     "difficulty": "Medium",
-    "diagram": "Four 1 KB memory chips X1-X4 with 10-bit Addr ports and active-high CS lines driven by a 2:4 decoder taking inputs IA4 and IA3.",
+    "diagram": {
+      "description": "Four 1 KB memory chips X1-X4 with 10-bit Addr ports and active-high CS lines driven by a 2:4 decoder taking inputs IA4 and IA3.",
+      "source_page": 43,
+      "file_path": "/diagrams/cs/2023/cs_q42.png",
+      "file_type": "image/png"
+    },
     "source_page": 43,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1230,7 +1275,12 @@
       "D": "(1, 1, 1) is a reachable state in the cycle."
     },
     "difficulty": "Medium",
-    "diagram": "Sequential circuit with a T flip-flop (Q1), a D flip-flop (Q2), and a T flip-flop (Q3) clocked by CLKIN.",
+    "diagram": {
+      "description": "Sequential circuit with a T flip-flop (Q1), a D flip-flop (Q2), and a T flip-flop (Q3) clocked by CLKIN.",
+      "source_page": 45,
+      "file_path": "/diagrams/cs/2023/cs_q43.png",
+      "file_type": "image/png"
+    },
     "source_page": 45,
     "verification": "official_key_matched"
   },
@@ -1260,7 +1310,12 @@
       "D": "Produces 0 when A = 0, failing the A' term."
     },
     "difficulty": "Medium",
-    "diagram": "Two 4:1 multiplexers M1 (inputs X0-X3) and M2 (inputs X4-X7) with select lines (S1=A, S0=C) feeding a 2:1 multiplexer M3 with select line B.",
+    "diagram": {
+      "description": "Two 4:1 multiplexers M1 (inputs X0-X3) and M2 (inputs X4-X7) with select lines (S1=A, S0=C) feeding a 2:1 multiplexer M3 with select line B.",
+      "source_page": 46,
+      "file_path": "/diagrams/cs/2023/cs_q44.png",
+      "file_type": "image/png"
+    },
     "source_page": 46,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1350,7 +1405,12 @@
       "D": "Prints subtree sums in inorder rather than postorder."
     },
     "difficulty": "Easy",
-    "diagram": "Binary tree with root 10, left child 5 (children 3 and 8), and right child 11 (child 13).",
+    "diagram": {
+      "description": "Binary tree with root 10, left child 5 (children 3 and 8), and right child 11 (child 13).",
+      "source_page": 50,
+      "file_path": "/diagrams/cs/2023/cs_q47.png",
+      "file_type": "image/png"
+    },
     "source_page": 50,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1713,7 +1773,12 @@
     "topic": "SQL",
     "explanation": "Filtering rows with gender = 'F' gives rollNum 2 (marks 70), 3 (marks 80), and 5 (marks 65). Applying the strict inequality marks > 65 excludes rollNum 5 (65), leaving 2 rows (rollNum 2 and 3).",
     "difficulty": "Easy",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 64,
+      "file_path": "/diagrams/cs/2023/cs_q61.png",
+      "file_type": "image/png"
+    },
     "source_page": 64,
     "verification": "official_range_matched_independently_calculated"
   },
@@ -1735,7 +1800,12 @@
     "topic": "File Organization and Indexing",
     "explanation": "Data records per block = floor(1024 / 100) = 10, so number of data blocks = 25,000 / 10 = 2,500. A primary index stores 1 anchor entry per data block (2,500 entries), each of size 15 + 5 = 20 bytes. Index entries per block = floor(1024 / 20) = 51, so number of index blocks b = ceil(2500 / 51) = 50. Binary search on the index file to identify the data block takes ceil(log_2(50)) = 6 block accesses.",
     "difficulty": "Medium",
-    "diagram": "Diagram showing Index File (Block Anchor Primary Key + Block Pointer) pointing to blocks of Data File (15-byte Primary Key + 85-byte Other Fields).",
+    "diagram": {
+      "description": "Diagram showing Index File (Block Anchor Primary Key + Block Pointer) pointing to blocks of Data File (15-byte Primary Key + 85-byte Other Fields).",
+      "source_page": 65,
+      "file_path": "/diagrams/cs/2023/cs_q62.png",
+      "file_type": "image/png"
+    },
     "source_page": 65,
     "verification": "official_range_matched_independently_calculated"
   },
@@ -1801,7 +1871,12 @@
     "topic": "IPv4, Fragmentation, CIDR and NAT",
     "explanation": "Bitwise ANDing 200.150.68.118 with each subnet mask: /16 gives 200.150.0.0 (match, ID 1); /19 gives 200.150.64.0 (match, ID 2); /24 gives 200.150.68.0 (match, ID 3); /27 gives 200.150.68.96 ≠ 200.150.68.64 (no match). By longest prefix matching (/24), the packet is forwarded to interface ID 3.",
     "difficulty": "Easy",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 69,
+      "file_path": "/diagrams/cs/2023/cs_q65.png",
+      "file_type": "image/png"
+    },
     "source_page": 69,
     "verification": "official_range_matched_independently_calculated"
   }

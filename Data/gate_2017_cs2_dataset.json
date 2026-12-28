@@ -59,7 +59,12 @@
       "D": "Swaps the matches for P and S."
     },
     "difficulty": "Easy",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 2,
+      "file_path": "/diagrams/cs/2017_2/cs-2_q2.png",
+      "file_type": "image/png"
+    },
     "source_page": 2,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -155,7 +160,12 @@
       "D": "Maps Syntax tree to Code generator and Token stream to Semantic analyzer."
     },
     "difficulty": "Easy",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 3,
+      "file_path": "/diagrams/cs/2017_2/cs-2_q5.png",
+      "file_type": "image/png"
+    },
     "source_page": 3,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -475,7 +485,12 @@
       "C": "Starting at Q, all neighbors {M, N, O, P} must be visited before R (distance 2)."
     },
     "difficulty": "Easy",
-    "diagram": "Undirected graph with 6 nodes M, N, O, P, Q, R and edges (M,R), (M,N), (M,Q), (N,Q), (N,O), (O,Q), (O,P), (Q,P)",
+    "diagram": {
+      "description": "Undirected graph with 6 nodes M, N, O, P, Q, R and edges (M,R), (M,N), (M,Q), (N,Q), (N,O), (O,Q), (O,P), (Q,P)",
+      "source_page": 6,
+      "file_path": "/diagrams/cs/2017_2/cs-2_q15.png",
+      "file_type": "image/png"
+    },
     "source_page": 6,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -593,7 +608,12 @@
     "topic": "Integrity Constraints",
     "explanation": "Deleting (3, 8) from T1 removes P = 3. In T2, tuple (8, 3) has S = 3 referencing T1.P; because T2.S has ON DELETE SET NULL, (8, 3) is updated to (8, NULL) rather than deleted. Since no tuple in T2 is deleted and R is unchanged, no cascading deletions occur in T1. Thus 0 additional records are deleted from T1.",
     "difficulty": "Easy",
-    "diagram": "Tables T1(P, Q) and T2(R, S) (source page 8)",
+    "diagram": {
+      "description": "Tables T1(P, Q) and T2(R, S) (source page 8)",
+      "source_page": 8,
+      "file_path": "/diagrams/cs/2017_2/cs-2_q19.png",
+      "file_type": "image/png"
+    },
     "source_page": 8,
     "verification": "official_range_matched_independently_calculated"
   },
@@ -637,7 +657,12 @@
     "topic": "Discrete Mathematics",
     "explanation": "Every pair of elements in X already has a unique least upper bound (join) and greatest lower bound (meet) - in fact, this poset is the classic non-modular pentagon lattice N5 (e.g., LUB(b,d)=e, GLB(b,d)=a; LUB(c,d)=e, GLB(c,d)=a). Since (X, R) is already a lattice, 0 ordered pairs need to be added.",
     "difficulty": "Easy",
-    "diagram": "Hasse diagram of N5 with bottom a, left chain a -> b -> c -> e, and right chain a -> d -> e",
+    "diagram": {
+      "description": "Hasse diagram of N5 with bottom a, left chain a -> b -> c -> e, and right chain a -> d -> e",
+      "source_page": 9,
+      "file_path": "/diagrams/cs/2017_2/cs-2_q21.png",
+      "file_type": "image/png"
+    },
     "source_page": 9,
     "verification": "official_range_matched_independently_calculated"
   },
@@ -981,7 +1006,12 @@
       "D": "The state is safe, not unsafe."
     },
     "difficulty": "Easy",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 13,
+      "file_path": "/diagrams/cs/2017_2/cs-2_q33.png",
+      "file_type": "image/png"
+    },
     "source_page": 13,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1173,7 +1203,12 @@
       "D": "This is delta_hat(q2, ab), not delta_hat(q2, aba)."
     },
     "difficulty": "Medium",
-    "diagram": "Transition table of 4-state epsilon-NFA over {eps, a, b} (source page 15)",
+    "diagram": {
+      "description": "Transition table of 4-state epsilon-NFA over {eps, a, b} (source page 15)",
+      "source_page": 15,
+      "file_path": "/diagrams/cs/2017_2/cs-2_q39.png",
+      "file_type": "image/png"
+    },
     "source_page": 15,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1269,7 +1304,12 @@
       "D": "T0 = Q1 + Q0 fails to toggle Q0 in state 00 and wrongly toggles in state 11."
     },
     "difficulty": "Easy",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 16,
+      "file_path": "/diagrams/cs/2017_2/cs-2_q42.png",
+      "file_type": "image/png"
+    },
     "source_page": 16,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1335,7 +1375,12 @@
     "topic": "Cache Memory",
     "explanation": "L2 miss penalty to main memory = 90 ns, so AMAT_L2 = 8 + (1 - 0.9) * 90 = 8 + 9 = 17 ns. For I-cache (60% of reads): AMAT_I = 2 + (1 - 0.8) * 17 = 2 + 3.4 = 5.4 ns. For D-cache (40% of reads): AMAT_D = 2 + (1 - 0.9) * 17 = 2 + 1.7 = 3.7 ns. Overall average read access time = 0.60 * 5.4 + 0.40 * 3.7 = 3.24 + 1.48 = 4.72 ns.",
     "difficulty": "Medium",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 18,
+      "file_path": "/diagrams/cs/2017_2/cs-2_q45.png",
+      "file_type": "image/png"
+    },
     "source_page": 18,
     "verification": "official_range_matched_independently_calculated"
   },
@@ -1357,7 +1402,12 @@
     "topic": "SQL",
     "explanation": "The first subquery (country = 'Spain') returns an empty set; in SQL, 'x > ALL (empty set)' evaluates to TRUE for all rows. The second subquery (country = 'Germany') returns {16, 14, 11, 10, 10}, so 'ta.goals > ANY (...)' means ta.goals > min({16, 14, 11, 10}) = 10. Counting rows with goals > 10: Klose(16), Ronaldo(15), G Muller(14), Fontaine(13), Pele(12), Klinsmann(11), Kocsis(11) = 7 tuples.",
     "difficulty": "Medium",
-    "diagram": "Table top_scorer(player, country, goals) with 13 rows (source page 19)",
+    "diagram": {
+      "description": "Table top_scorer(player, country, goals) with 13 rows (source page 19)",
+      "source_page": 19,
+      "file_path": "/diagrams/cs/2017_2/cs-2_q46.png",
+      "file_type": "image/png"
+    },
     "source_page": 19,
     "verification": "official_range_matched_independently_calculated"
   },
@@ -1445,7 +1495,12 @@
     "topic": "Greedy Algorithms",
     "explanation": "Building the Huffman tree: combine T(0.08) + R(0.17) = 0.25; combine S(0.19) + P(0.22) = 0.41; combine (T+R)(0.25) + Q(0.34) = 0.59; combine 0.41 + 0.59 = 1.00. Codeword lengths: P=2, S=2, Q=2, R=3, T=3. Average bits per character = (0.22 + 0.19 + 0.34)*2 + (0.17 + 0.08)*3 = 0.75*2 + 0.25*3 = 1.50 + 0.75 = 2.25. For 100 characters, expected length = 225 bits.",
     "difficulty": "Easy",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 20,
+      "file_path": "/diagrams/cs/2017_2/cs-2_q50.png",
+      "file_type": "image/png"
+    },
     "source_page": 20,
     "verification": "official_range_matched_independently_calculated"
   },
@@ -1467,7 +1522,12 @@
     "topic": "CPU and I/O Scheduling",
     "explanation": "Gantt chart: P1(0-2, rem=9) -> P4(2-5, rem=7) -> P2(5-33, completes at 33) -> P4(33-40, completes at 40) -> P1(40-49, completes at 49) -> P3(49-51, completes at 51) -> P5(51-67, completes at 67). Waiting times (CT - AT - BT): P1 = 49 - 0 - 11 = 38; P2 = 33 - 5 - 28 = 0; P3 = 51 - 12 - 2 = 37; P4 = 40 - 2 - 10 = 28; P5 = 67 - 9 - 16 = 42. Average WT = (38 + 0 + 37 + 28 + 42) / 5 = 145 / 5 = 29 ms.",
     "difficulty": "Medium",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 21,
+      "file_path": "/diagrams/cs/2017_2/cs-2_q51.png",
+      "file_type": "image/png"
+    },
     "source_page": 21,
     "verification": "official_range_matched_independently_calculated"
   },
@@ -1875,7 +1935,12 @@
       "D": "Region S has fewer contour lines crossing it than R."
     },
     "difficulty": "Easy",
-    "diagram": "Air pressure contour plot at 0.05 bar intervals with four marked circular regions P, Q, R, and S and a 0-2 km scale bar (source page 25)",
+    "diagram": {
+      "description": "Air pressure contour plot at 0.05 bar intervals with four marked circular regions P, Q, R, and S and a 0-2 km scale bar (source page 25)",
+      "source_page": 25,
+      "file_path": "/diagrams/cs/2017_2/ga_q65.png",
+      "file_type": "image/png"
+    },
     "source_page": 25,
     "verification": "official_key_matched_independently_calculated"
   }

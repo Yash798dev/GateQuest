@@ -36,23 +36,26 @@ export function DiagramCard({ question }: { question: Question }) {
   const { description, filePath, sourcePage } = question.diagram;
   if (!description && !filePath) return null;
 
+  // With the real figure on screen the text description is only noise, so it
+  // becomes the alt text. It is shown only when there is no image.
   return (
     <div className="rounded-xl border border-info/25 bg-info/6 px-3.5 py-3">
       <div className="mb-1.5 flex items-center gap-1.5 text-2xs font-semibold uppercase tracking-wider text-info">
         <FileImage className="h-3.5 w-3.5" />
-        Diagram description from source
+        {filePath ? 'Figure from the question paper' : 'Diagram description from source'}
       </div>
       {filePath ? (
         <img
           src={filePath}
-          alt="Question diagram from the official paper"
-          className="mb-2 max-h-80 rounded-lg border border-border bg-white object-contain"
+          alt={description || 'Question diagram from the official paper'}
+          className="h-auto max-h-[36rem] w-auto max-w-full rounded-lg border border-border bg-white object-contain"
         />
-      ) : null}
-      {description ? (
-        <p className="whitespace-pre-wrap text-sm leading-6 text-muted-foreground">{description}</p>
-      ) : null}
-      {sourcePage ? <p className="mt-1.5 text-2xs text-muted-foreground">Source page {sourcePage}</p> : null}
+      ) : (
+        <>
+          <p className="whitespace-pre-wrap text-sm leading-6 text-muted-foreground">{description}</p>
+          {sourcePage ? <p className="mt-1.5 text-2xs text-muted-foreground">Source page {sourcePage}</p> : null}
+        </>
+      )}
     </div>
   );
 }

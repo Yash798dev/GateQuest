@@ -145,7 +145,12 @@
       "D": "Does not yield matching paired letters for a valid five-letter palindrome."
     },
     "difficulty": "Easy",
-    "diagram": "Two initial letter plates (A, D) and four sets of three additional rotated letter plates labeled (A) through (D).",
+    "diagram": {
+      "description": "Two initial letter plates (A, D) and four sets of three additional rotated letter plates labeled (A) through (D).",
+      "source_page": 5,
+      "file_path": "/diagrams/cs/2022/ga_q5.png",
+      "file_type": "image/png"
+    },
     "source_page": 5,
     "verification": "official_key_matched"
   },
@@ -295,7 +300,12 @@
       "C": "5 ropes is unnecessary."
     },
     "difficulty": "Medium",
-    "diagram": "Grid of equally spaced poles forming an L-shaped plot with two existing ropes R1 and R2.",
+    "diagram": {
+      "description": "Grid of equally spaced poles forming an L-shaped plot with two existing ropes R1 and R2.",
+      "source_page": 10,
+      "file_path": "/diagrams/cs/2022/ga_q10.png",
+      "file_type": "image/png"
+    },
     "source_page": 10,
     "verification": "official_key_matched"
   },
@@ -355,7 +365,12 @@
       "C": "Accepts the empty string ε, which is not accepted by the automaton."
     },
     "difficulty": "Medium",
-    "diagram": "3-state DFA over {a, b} with non-accepting start state and two accepting states reached on 'a' and 'b' respectively.",
+    "diagram": {
+      "description": "3-state DFA over {a, b} with non-accepting start state and two accepting states reached on 'a' and 'b' respectively.",
+      "source_page": 11,
+      "file_path": "/diagrams/cs/2022/cs_q12.png",
+      "file_type": "image/png"
+    },
     "source_page": 11,
     "verification": "official_key_matched"
   },
@@ -445,7 +460,12 @@
       "D": "Iterative pointer reversal requires only constant extra space."
     },
     "difficulty": "Easy",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 13,
+      "file_path": "/diagrams/cs/2022/cs_q15.png",
+      "file_type": "image/png"
+    },
     "source_page": 13,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -565,7 +585,12 @@
       "D": "T2 cannot start first when S1 = 0, and two other threads can interleave."
     },
     "difficulty": "Easy",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 15,
+      "file_path": "/diagrams/cs/2022/cs_q19.png",
+      "file_type": "image/png"
+    },
     "source_page": 15,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -655,7 +680,12 @@
       "D": "8 overcounts the number of interior subnets."
     },
     "difficulty": "Easy",
-    "diagram": "Enterprise network topology with 1 firewall, 3 routers, 1 web server, and 2 Ethernet segments.",
+    "diagram": {
+      "description": "Enterprise network topology with 1 firewall, 3 routers, 1 web server, and 2 Ethernet segments.",
+      "source_page": 18,
+      "file_path": "/diagrams/cs/2022/cs_q22.png",
+      "file_type": "image/png"
+    },
     "source_page": 18,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1123,7 +1153,12 @@
       "D": "1:10 and 1:5 demultiplexers do not address 1024 and 32 words."
     },
     "difficulty": "Easy",
-    "diagram": "Block diagram showing a 16-bit code word (S-address, R-address, M) feeding P (to S), Q (to R), and T (selecting between S and R into X).",
+    "diagram": {
+      "description": "Block diagram showing a 16-bit code word (S-address, R-address, M) feeding P (to S), Q (to R), and T (selecting between S and R into X).",
+      "source_page": 26,
+      "file_path": "/diagrams/cs/2022/cs_q40.png",
+      "file_type": "image/png"
+    },
     "source_page": 26,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1243,7 +1278,12 @@
       "D": "Does not reflect the bitwise computations."
     },
     "difficulty": "Easy",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 29,
+      "file_path": "/diagrams/cs/2022/cs_q44.png",
+      "file_type": "image/png"
+    },
     "source_page": 29,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1413,7 +1453,12 @@
       "D": "The independence number of the Petersen graph is 4, not 3."
     },
     "difficulty": "Medium",
-    "diagram": "Standard star-in-pentagon drawing of the Petersen graph, and an alternative 10-vertex 3-regular drawing in option (C).",
+    "diagram": {
+      "description": "Standard star-in-pentagon drawing of the Petersen graph, and an alternative 10-vertex 3-regular drawing in option (C).",
+      "source_page": 33,
+      "file_path": "/diagrams/cs/2022/cs_q50.png",
+      "file_type": "image/png"
+    },
     "source_page": 33,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1556,7 +1601,12 @@
       "C": "164 is not divisible by 8, so 12.20.164.0/21 is not a valid /21 CIDR prefix."
     },
     "difficulty": "Medium",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 37,
+      "file_path": "/diagrams/cs/2022/cs_q55.png",
+      "file_type": "image/png"
+    },
     "source_page": 37,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1578,7 +1628,12 @@
     "topic": "SQL",
     "explanation": "The query returns all students registered for every course offered by department D01 ({C11, C12}). Checking the Register table: S01 has {C11, C12} and S04 has {C11, C12}, while S02, S03, and S05 miss at least one of them. Thus 2 rows are returned.",
     "difficulty": "Easy",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 38,
+      "file_path": "/diagrams/cs/2022/cs_q56.png",
+      "file_type": "image/png"
+    },
     "source_page": 38,
     "verification": "official_range_matched_independently_calculated"
   },
@@ -1600,7 +1655,12 @@
     "topic": "Routing (Distance Vector and Link State)",
     "explanation": "After Q-R fails, Q sets its distance to R to infinity while P still believes its distance to R is 2 (via Q). A routing loop forms if and only if P sends its stale update to Q before Q sends its infinity update to P. Since both send updates at the same average rate independently, by symmetry this happens with probability 0.5.",
     "difficulty": "Medium",
-    "diagram": "Linear 3-router topology P—Q—R with unit link costs.",
+    "diagram": {
+      "description": "Linear 3-router topology P—Q—R with unit link costs.",
+      "source_page": 38,
+      "file_path": "/diagrams/cs/2022/cs_q57.png",
+      "file_type": "image/png"
+    },
     "source_page": 38,
     "verification": "official_range_matched_independently_calculated"
   },
@@ -1710,7 +1770,12 @@
     "topic": "Queues",
     "explanation": "Each time an element x is dequeued from Q1 and enqueued at the rear of Q2, all previously inserted elements in Q2 can be rotated behind x by dequeuing from Q2 and enqueuing back into Q2 (0 rotations for 1, 1 for 2, 2 for 3, 3 for 4). This reverses Q1 into Q2 using 0 Enqueue operations on Q1.",
     "difficulty": "Medium",
-    "diagram": "Initial state: Q1=[1,2,3,4], Q2=[]; Final state: Q1=[], Q2=[4,3,2,1].",
+    "diagram": {
+      "description": "Initial state: Q1=[1,2,3,4], Q2=[]; Final state: Q1=[], Q2=[4,3,2,1].",
+      "source_page": 40,
+      "file_path": "/diagrams/cs/2022/cs_q62.png",
+      "file_type": "image/png"
+    },
     "source_page": 40,
     "verification": "official_range_matched_independently_calculated"
   },

@@ -283,7 +283,12 @@
       "D": "Does not equal angle BCD - angle BAD."
     },
     "difficulty": "Medium",
-    "diagram": "Quadrilateral ABCD with sides AD and BC extended to meet at E, and sides AB and DC extended to meet at F (source page 2)",
+    "diagram": {
+      "description": "Quadrilateral ABCD with sides AD and BC extended to meet at E, and sides AB and DC extended to meet at F (source page 2)",
+      "source_page": 2,
+      "file_path": "/diagrams/cs/2018/ga_q9.png",
+      "file_type": "image/png"
+    },
     "source_page": 2,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -411,7 +416,12 @@
       "D": "Head insertion only takes Theta(1), not Theta(n)."
     },
     "difficulty": "Easy",
-    "diagram": "Non-circular singly linked list with head pointing to first node and tail pointing to last node",
+    "diagram": {
+      "description": "Non-circular singly linked list with head pointing to first node and tail pointing to last node",
+      "source_page": 4,
+      "file_path": "/diagrams/cs/2018/cs_q3.png",
+      "file_type": "image/png"
+    },
     "source_page": 4,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -851,7 +861,12 @@
     "topic": "Discrete Mathematics",
     "explanation": "The graph contains triangles such as (a, b, c) and (b, c, d), so the chromatic number is at least 3. A valid 3-coloring is: color 1 = {a, d}, color 2 = {b, e}, color 3 = {c, f} (no two vertices in the same color class share an edge). Thus the chromatic number is 3.",
     "difficulty": "Easy",
-    "diagram": "Undirected graph on 6 vertices a, b, c, d, e, f with 10 edges (source page 8)",
+    "diagram": {
+      "description": "Undirected graph on 6 vertices a, b, c, d, e, f with 10 edges (source page 8)",
+      "source_page": 8,
+      "file_path": "/diagrams/cs/2018/cs_q18.png",
+      "file_type": "image/png"
+    },
     "source_page": 8,
     "verification": "official_range_matched_independently_calculated"
   },
@@ -939,7 +954,12 @@
     "topic": "Sequential Circuits",
     "explanation": "The state is (Q1, Q2) and the next state is (in, Q1). A self-loop requires (in, Q1) = (Q1, Q2), which implies Q1 = Q2 and in = Q1. This holds for exactly 2 states: (0, 0) on in = 0, and (1, 1) on in = 1.",
     "difficulty": "Easy",
-    "diagram": "Two positive edge-triggered D flip-flops in series: input 'in' feeds D of FF1, Q of FF1 feeds D of FF2, Q of FF2 is 'out', shared clock",
+    "diagram": {
+      "description": "Two positive edge-triggered D flip-flops in series: input 'in' feeds D of FF1, Q of FF1 feeds D of FF2, Q of FF2 is 'out', shared clock",
+      "source_page": 9,
+      "file_path": "/diagrams/cs/2018/cs_q22.png",
+      "file_type": "image/png"
+    },
     "source_page": 9,
     "verification": "official_range_matched_independently_calculated"
   },
@@ -1421,7 +1441,12 @@
       "D": "$ is deeper than #, so $ has higher precedence, not #."
     },
     "difficulty": "Easy",
-    "diagram": "Parse tree for a # b $ c $ d # e # f showing parenthesization a # (((b $ c) $ d) # (e # f))",
+    "diagram": {
+      "description": "Parse tree for a # b $ c $ d # e # f showing parenthesization a # (((b $ c) $ d) # (e # f))",
+      "source_page": 15,
+      "file_path": "/diagrams/cs/2018/cs_q38.png",
+      "file_type": "image/png"
+    },
     "source_page": 15,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1453,7 +1478,12 @@
       "D": "The system is already in a safe state without extra instances of G."
     },
     "difficulty": "Easy",
-    "diagram": "Allocation and Max matrices for processes P0-P3 and resources E, F, G (source page 16)",
+    "diagram": {
+      "description": "Allocation and Max matrices for processes P0-P3 and resources E, F, G (source page 16)",
+      "source_page": 16,
+      "file_path": "/diagrams/cs/2018/cs_q39.png",
+      "file_type": "image/png"
+    },
     "source_page": 16,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1593,7 +1623,12 @@
     "topic": "Probability and Statistics",
     "explanation": "By the law of total probability, P(H_D) = P(H_D|H_G)P(H_G) + P(H_D|M_G)P(M_G) + P(H_D|L_G)P(L_G) = (0.40)(0.2) + (0.10)(0.5) + (0.01)(0.3) = 0.08 + 0.05 + 0.003 = 0.133. By Bayes' theorem, P(H_G|H_D) = 0.08 / 0.133 ≈ 0.6015 -> 0.60.",
     "difficulty": "Easy",
-    "diagram": "3x3 conditional probability table for Delhi's temperature given Guwahati's temperature (source page 19)",
+    "diagram": {
+      "description": "3x3 conditional probability table for Delhi's temperature given Guwahati's temperature (source page 19)",
+      "source_page": 19,
+      "file_path": "/diagrams/cs/2018/cs_q44.png",
+      "file_type": "image/png"
+    },
     "source_page": 19,
     "verification": "official_range_matched_independently_calculated"
   },
@@ -1659,7 +1694,12 @@
     "topic": "Minimum Spanning Trees",
     "explanation": "Edges of weight 1 (top-bottomLeft) and 3 (top-bottomRight) are always included in every MWST, connecting {top, bottomLeft, bottomRight}. To connect the left vertex, there are 2 edges of minimum weight 4 (top-left and left-bottomLeft), giving 2 choices. To connect the right vertex, we have edges of weight x and 5; choosing x = 5 gives 2 equal-weight choices. Thus the maximum number of MWSTs is 2 * 2 = 4.",
     "difficulty": "Medium",
-    "diagram": "5-vertex weighted undirected graph with edge weights 4, 4, 1, 4, 3, x, 5 (source page 20)",
+    "diagram": {
+      "description": "5-vertex weighted undirected graph with edge weights 4, 4, 1, 4, 3, x, 5 (source page 20)",
+      "source_page": 20,
+      "file_path": "/diagrams/cs/2018/cs_q47.png",
+      "file_type": "image/png"
+    },
     "source_page": 20,
     "verification": "official_range_matched_independently_calculated"
   },
@@ -1681,7 +1721,12 @@
     "topic": "Dynamic Programming",
     "explanation": "Value/weight ratios: Item 4 = 12, Item 1 = 6, Item 3 = 5, Item 2 = 4. Greedy picks Item 4 (w=2, v=24, rem=9), skips Item 1 (w=10>9), picks Item 3 (w=4, v=20, rem=5), skips Item 2 (w=7>5) => V_greedy = 44. Optimal subset is {Item 1} (w=10, v=60) => V_opt = 60. Thus V_opt - V_greedy = 60 - 44 = 16.",
     "difficulty": "Easy",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 20,
+      "file_path": "/diagrams/cs/2018/cs_q48.png",
+      "file_type": "image/png"
+    },
     "source_page": 20,
     "verification": "official_range_matched_independently_calculated"
   },
@@ -1769,7 +1814,12 @@
     "topic": "Regular and Context-Free Languages",
     "explanation": "From the 3-state cyclic automaton, L1 = {0^n | n mod 3 in {0, 2}} = {epsilon, 00, 000, 00000, 000000, ...}. Computing powers: L1^1 omits lengths 1, 4, 7, ...; L1^2 includes 00 . 00 = 0^4 (and all lengths >= 2, plus epsilon), so L1^2 = {0^n | n != 1}. Multiplying by L1 again cannot produce 0^1, so L1^3 = {0^n | n != 1} = L1^2. Hence the smallest k with L1^k = L1^{k+1} is k = 2.",
     "difficulty": "Medium",
-    "diagram": "3-state cyclic DFA over alphabet {0} with start state (accepting) -> non-accepting state -> accepting state -> start state (source page 21)",
+    "diagram": {
+      "description": "3-state cyclic DFA over alphabet {0} with start state (accepting) -> non-accepting state -> accepting state -> start state (source page 21)",
+      "source_page": 21,
+      "file_path": "/diagrams/cs/2018/cs_q52.png",
+      "file_type": "image/png"
+    },
     "source_page": 21,
     "verification": "official_range_matched_independently_calculated"
   },

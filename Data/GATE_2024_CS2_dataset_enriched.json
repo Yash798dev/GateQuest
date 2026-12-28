@@ -235,7 +235,12 @@
       "C": "77.5% does not follow from the pie chart values."
     },
     "difficulty": "Easy",
-    "diagram": "Two pie charts showing electricity generation shares by source (Coal, Gas, Wind, Hydro, Solar) for 2007 and 2023.",
+    "diagram": {
+      "description": "Two pie charts showing electricity generation shares by source (Coal, Gas, Wind, Hydro, Solar) for 2007 and 2023.",
+      "source_page": 6,
+      "file_path": "/diagrams/cs/2024_2/ga_q8.png",
+      "file_type": "image/png"
+    },
     "source_page": 6,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -295,7 +300,12 @@
       "D": "9 undercounts the non-X neighbors by 2."
     },
     "difficulty": "Easy",
-    "diagram": "A 4x4 grid with rows [1, X, 4, 3], [X, 5, 5, 4], [3, X, 6, X], and an empty fourth row.",
+    "diagram": {
+      "description": "A 4x4 grid with rows [1, X, 4, 3], [X, 5, 5, 4], [3, X, 6, X], and an empty fourth row.",
+      "source_page": 8,
+      "file_path": "/diagrams/cs/2024_2/ga_q10.png",
+      "file_type": "image/png"
+    },
     "source_page": 8,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -415,7 +425,12 @@
       "D": "Represents exactly 1.0."
     },
     "difficulty": "Easy",
-    "diagram": "Four 32-bit IEEE 754 bit-field diagrams showing Sign, Exponent, and Mantissa bits.",
+    "diagram": {
+      "description": "Four 32-bit IEEE 754 bit-field diagrams showing Sign, Exponent, and Mantissa bits.",
+      "source_page": 11,
+      "file_path": "/diagrams/cs/2024_2/cs-2_q14.png",
+      "file_type": "image/png"
+    },
     "source_page": 11,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -655,7 +670,12 @@
       "D": "Requires every accepted string to start with '0', missing '1'."
     },
     "difficulty": "Easy",
-    "diagram": "Two-state DFA over {0, 1}: start state loops on 0 and transitions to accepting state on 1; accepting state loops on 0 and transitions back to start state on 1.",
+    "diagram": {
+      "description": "Two-state DFA over {0, 1}: start state loops on 0 and transitions to accepting state on 1; accepting state loops on 0 and transitions back to start state on 1.",
+      "source_page": 16,
+      "file_path": "/diagrams/cs/2024_2/cs-2_q22.png",
+      "file_type": "image/png"
+    },
     "source_page": 16,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1167,7 +1187,12 @@
       "D": "Swaps (1) and (2) and omits the ε-productions in (3) and (4)."
     },
     "difficulty": "Medium",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 27,
+      "file_path": "/diagrams/cs/2024_2/cs-2_q40.png",
+      "file_type": "image/png"
+    },
     "source_page": 27,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1197,7 +1222,12 @@
       "D": "Misses ε (accepted at state 2) and strings like '00011'."
     },
     "difficulty": "Medium",
-    "diagram": "5-state ε-NFA: start state 1 has ε-transitions to 2 (accept) and 4; 2 <-> 3 on 0; 3 -> 5 (accept) on ε; 4 <-> 5 on 1.",
+    "diagram": {
+      "description": "5-state ε-NFA: start state 1 has ε-transitions to 2 (accept) and 4; 2 <-> 3 on 0; 3 -> 5 (accept) on ε; 4 <-> 5 on 1.",
+      "source_page": 28,
+      "file_path": "/diagrams/cs/2024_2/cs-2_q41.png",
+      "file_type": "image/png"
+    },
     "source_page": 28,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1257,7 +1287,12 @@
       "D": "Swaps the array-read ('=[]') and array-write ('[]=') operators."
     },
     "difficulty": "Medium",
-    "diagram": "Table of 8 three-address code triples numbered (0) through (7) with rows (1), (3), and (6) left blank.",
+    "diagram": {
+      "description": "Table of 8 three-address code triples numbered (0) through (7) with rows (1), (3), and (6) left blank.",
+      "source_page": 30,
+      "file_path": "/diagrams/cs/2024_2/cs-2_q43.png",
+      "file_type": "image/png"
+    },
     "source_page": 30,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1403,7 +1438,12 @@
       "A": "Outputting 100 first requires moving 400, 300, and 200 to S2 simultaneously, which exceeds S2's capacity of 2."
     },
     "difficulty": "Medium",
-    "diagram": "Diagram of Stack S1 containing [100, 200, 300, 400 (Top)] and empty Stack S2.",
+    "diagram": {
+      "description": "Diagram of Stack S1 containing [100, 200, 300, 400 (Top)] and empty Stack S2.",
+      "source_page": 33,
+      "file_path": "/diagrams/cs/2024_2/cs-2_q48.png",
+      "file_type": "image/png"
+    },
     "source_page": 33,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1460,7 +1500,12 @@
       "B": "Complement of option A, which does not match Y."
     },
     "difficulty": "Easy",
-    "diagram": "Combinational circuit with AND(f1, f2) and OR(f3, f4) feeding into an XOR gate producing output Y.",
+    "diagram": {
+      "description": "Combinational circuit with AND(f1, f2) and OR(f3, f4) feeding into an XOR gate producing output Y.",
+      "source_page": 35,
+      "file_path": "/diagrams/cs/2024_2/cs-2_q50.png",
+      "file_type": "image/png"
+    },
     "source_page": 35,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1673,7 +1718,12 @@
     "topic": "Minimum Spanning Trees",
     "explanation": "All four weight-1 edges (a,b), (a,f), (c,d), and (d,e) are acyclic and must be included in every MST, forming three components: {a,b,f}, {c,d,e}, and {g}. To connect {a,b,f} to {g}, we can choose any 1 of the 3 weight-2 edges {(a,g), (b,g), (f,g)}; to connect {c,d,e} to {g}, we can choose any 1 of the 3 weight-2 edges {(c,g), (d,g), (e,g)}. Total distinct MSTs = 3 × 3 = 9.",
     "difficulty": "Easy",
-    "diagram": "Weighted undirected graph on 7 vertices {a,b,c,d,e,f,g} with edges: (a,b)=1, (a,f)=1, (c,d)=1, (d,e)=1, (a,g)=2, (b,g)=2, (f,g)=2, (c,g)=2, (d,g)=2, (e,g)=2, (b,c)=3, (f,e)=3.",
+    "diagram": {
+      "description": "Weighted undirected graph on 7 vertices {a,b,c,d,e,f,g} with edges: (a,b)=1, (a,f)=1, (c,d)=1, (d,e)=1, (a,g)=2, (b,g)=2, (f,g)=2, (c,g)=2, (d,g)=2, (e,g)=2, (b,c)=3, (f,e)=3.",
+      "source_page": 38,
+      "file_path": "/diagrams/cs/2024_2/cs-2_q59.png",
+      "file_type": "image/png"
+    },
     "source_page": 38,
     "verification": "official_range_matched_independently_calculated"
   },
@@ -1695,7 +1745,12 @@
     "topic": "Discrete Mathematics",
     "explanation": "Coloring the 8 vertices along the outer octagon alternately with two colors (say Red and Blue) shows that every edge—including all internal chords—connects a Red vertex to a Blue vertex. Thus the graph is bipartite (with at least one edge), so its chromatic number is 2.",
     "difficulty": "Easy",
-    "diagram": "An 8-vertex bipartite 4-regular graph drawn as an octagon with internal chords connecting opposite-parity vertices.",
+    "diagram": {
+      "description": "An 8-vertex bipartite 4-regular graph drawn as an octagon with internal chords connecting opposite-parity vertices.",
+      "source_page": 38,
+      "file_path": "/diagrams/cs/2024_2/cs-2_q60.png",
+      "file_type": "image/png"
+    },
     "source_page": 38,
     "verification": "official_range_matched_independently_calculated"
   },
@@ -1717,7 +1772,12 @@
     "topic": "Instruction Set and Addressing Modes",
     "explanation": "Each type has 150 / 2 = 75 operations, requiring ceil(log_2(75)) = 7 bits, plus 1 bit to distinguish R-type vs I-type => Y = 8 bits. 50 registers require ceil(log_2(50)) = 6 bits per register field. In R-type: X = 32 - 8 - 3(6) = 6 bits. In I-type: Z = 32 - 8 - 2(6) = 12 bits. Therefore, X + 2Y + Z = 6 + 2(8) + 12 = 34.",
     "difficulty": "Medium",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 39,
+      "file_path": "/diagrams/cs/2024_2/cs-2_q61.png",
+      "file_type": "image/png"
+    },
     "source_page": 39,
     "verification": "official_range_matched_independently_calculated"
   },

@@ -55,7 +55,12 @@
       "D": "Shape (iv) has a shifted central stem and base that do not match the cavity."
     },
     "difficulty": "Easy",
-    "diagram": "Panel I shows a black square PQRS with an irregular white cutout; Panel II shows four candidate complementary black shapes labeled (i), (ii), (iii), and (iv).",
+    "diagram": {
+      "description": "Panel I shows a black square PQRS with an irregular white cutout; Panel II shows four candidate complementary black shapes labeled (i), (ii), (iii), and (iv).",
+      "source_page": 2,
+      "file_path": "/diagrams/cs/2026_2/ga_q2.png",
+      "file_type": "image/png"
+    },
     "source_page": 2,
     "verification": "official_key_matched"
   },
@@ -205,7 +210,12 @@
       "D": "Option (iv) violates the dot placement pattern established in Panel I."
     },
     "difficulty": "Medium",
-    "diagram": "Panel I shows a 3x3 array of tiles (each containing a 3x3 grid of black and white circles) with the two lower-right tiles missing; Panel II shows four candidate vertical pairs labeled (i) through (iv).",
+    "diagram": {
+      "description": "Panel I shows a 3x3 array of tiles (each containing a 3x3 grid of black and white circles) with the two lower-right tiles missing; Panel II shows four candidate vertical pairs labeled (i) through (iv).",
+      "source_page": 6,
+      "file_path": "/diagrams/cs/2026_2/ga_q7.png",
+      "file_type": "image/png"
+    },
     "source_page": 6,
     "verification": "official_key_matched"
   },
@@ -235,7 +245,12 @@
       "D": "A Hamiltonian cycle clearly exists in the 4x4 grid (figure i)."
     },
     "difficulty": "Medium",
-    "diagram": "Two graphs: (i) a 4x4 grid graph with 16 vertices, and (ii) a 5-vertex graph isomorphic to K_{2,3}.",
+    "diagram": {
+      "description": "Two graphs: (i) a 4x4 grid graph with 16 vertices, and (ii) a 5-vertex graph isomorphic to K_{2,3}.",
+      "source_page": 7,
+      "file_path": "/diagrams/cs/2026_2/ga_q8.png",
+      "file_type": "image/png"
+    },
     "source_page": 7,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -265,7 +280,12 @@
       "D": "Grid (iv) has 1 shaded cell in row 3 and 3 in row 4 instead of 2 and 2."
     },
     "difficulty": "Easy",
-    "diagram": "Panel I shows an empty 4x4 grid with column counts [2,2,2,2] and row counts [3,1,2,2]; Panel II shows four shaded 4x4 grids labeled (i) through (iv).",
+    "diagram": {
+      "description": "Panel I shows an empty 4x4 grid with column counts [2,2,2,2] and row counts [3,1,2,2]; Panel II shows four shaded 4x4 grids labeled (i) through (iv).",
+      "source_page": 8,
+      "file_path": "/diagrams/cs/2026_2/ga_q9.png",
+      "file_type": "image/png"
+    },
     "source_page": 8,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -355,7 +375,12 @@
       "D": "Swaps Preorder and Postorder definitions."
     },
     "difficulty": "Easy",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 11,
+      "file_path": "/diagrams/cs/2026_2/cs-2_q12.png",
+      "file_type": "image/png"
+    },
     "source_page": 11,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -445,7 +470,12 @@
       "D": "Swaps physical schema and external schema."
     },
     "difficulty": "Easy",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 13,
+      "file_path": "/diagrams/cs/2026_2/cs-2_q15.png",
+      "file_type": "image/png"
+    },
     "source_page": 13,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -565,7 +595,12 @@
       "D": "P2 and P3 both produce compilation errors."
     },
     "difficulty": "Easy",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 16,
+      "file_path": "/diagrams/cs/2026_2/cs-2_q19.png",
+      "file_type": "image/png"
+    },
     "source_page": 16,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1291,7 +1326,12 @@
       "D": "Incorrectly sets OUT[B1] to empty and includes f in OUT[B2]."
     },
     "difficulty": "Medium",
-    "diagram": "Control flow graph with basic blocks B1 (a = b + c), B2 (d = a + e), B3 (e = a + f), B4 (g = d + e) and edges ENTRY->B1, B1->B2, B1->B3, B3->B1, B2->B4, B4->EXIT.",
+    "diagram": {
+      "description": "Control flow graph with basic blocks B1 (a = b + c), B2 (d = a + e), B3 (e = a + f), B4 (g = d + e) and edges ENTRY->B1, B1->B2, B1->B3, B3->B1, B2->B4, B4->EXIT.",
+      "source_page": 31,
+      "file_path": "/diagrams/cs/2026_2/cs-2_q45.png",
+      "file_type": "image/png"
+    },
     "source_page": 31,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1350,7 +1390,12 @@
       "B": "L(D1) contains strings not accepted by D2, so it is not a subset of L(D2)."
     },
     "difficulty": "Medium",
-    "diagram": "State transition diagrams of two finite automata D1 and D2 over alphabet {0, 1}.",
+    "diagram": {
+      "description": "State transition diagrams of two finite automata D1 and D2 over alphabet {0, 1}.",
+      "source_page": 33,
+      "file_path": "/diagrams/cs/2026_2/cs-2_q47.png",
+      "file_type": "image/png"
+    },
     "source_page": 33,
     "verification": "official_key_matched"
   },
@@ -1647,7 +1692,12 @@
     "topic": "Combinational Circuits",
     "explanation": "Evaluating the output Y of the 4-to-1 multiplexer M driven by the active-high 2:4 decoder Q across all 16 combinations of [A B S1 S0] yields exactly 6 input combinations for which Y = 1.",
     "difficulty": "Medium",
-    "diagram": "Combinational circuit connecting an active-high 2:4 decoder Q (inputs A, B; outputs D0-D3) to a 4-to-1 multiplexer M (select lines S1, S0; output Y).",
+    "diagram": {
+      "description": "Combinational circuit connecting an active-high 2:4 decoder Q (inputs A, B; outputs D0-D3) to a 4-to-1 multiplexer M (select lines S1, S0; output Y).",
+      "source_page": 40,
+      "file_path": "/diagrams/cs/2026_2/cs-2_q59.png",
+      "file_type": "image/png"
+    },
     "source_page": 40,
     "verification": "official_key_matched"
   },

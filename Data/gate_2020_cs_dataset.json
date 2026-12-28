@@ -155,7 +155,12 @@
       "D": "1-f-e-2 costs edges (100 + 100 + 200) + tolls f(100) + e(200) = Rs. 700."
     },
     "difficulty": "Easy",
-    "diagram": "Directed weighted graph from node 1 to node 2 with edges: 1->a(200), 1->b(300), 1->f(100), a->c(100), a->2(200), c->2(100), b->2(200), b->d(0), f->b(0), f->e(100), d->e(100), e->2(200)",
+    "diagram": {
+      "description": "Directed weighted graph from node 1 to node 2 with edges: 1->a(200), 1->b(300), 1->f(100), a->c(100), a->2(200), c->2(100), b->2(200), b->d(0), f->b(0), f->e(100), d->e(100), e->2(200)",
+      "source_page": 2,
+      "file_path": "/diagrams/cs/2020/ga_q5.png",
+      "file_type": "image/png"
+    },
     "source_page": 2,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -251,7 +256,12 @@
       "D": "Both uses diameter instead of radius and adds instead of subtracting."
     },
     "difficulty": "Easy",
-    "diagram": "Annular ring with inner radius a and outer radius b filled with n identical blue circles touching both circles",
+    "diagram": {
+      "description": "Annular ring with inner radius a and outer radius b filled with n identical blue circles touching both circles",
+      "source_page": 2,
+      "file_path": "/diagrams/cs/2020/ga_q8.png",
+      "file_type": "image/png"
+    },
     "source_page": 2,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -315,7 +325,12 @@
       "D": "Total revenue (3000) is greater than expenditure (2500), so it is a profit, not a loss."
     },
     "difficulty": "Easy",
-    "diagram": "Bar graph showing Revenue (in million rupees) vs Year: 2014=500, 2015=700, 2016=800, 2017=600, 2018=400",
+    "diagram": {
+      "description": "Bar graph showing Revenue (in million rupees) vs Year: 2014=500, 2015=700, 2016=800, 2017=600, 2018=400",
+      "source_page": 3,
+      "file_path": "/diagrams/cs/2020/ga_q10.png",
+      "file_type": "image/png"
+    },
     "source_page": 3,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -443,7 +458,12 @@
       "D": "Reads TEMP1 in step 1 before R1 is written to TEMP1 in step 2."
     },
     "difficulty": "Easy",
-    "diagram": "Single-bus CPU datapath showing MAR, MDR, IR, PC, registers R0-R7, TEMP1 (input to ALU), ALU, and TEMP2 (output of ALU back to bus)",
+    "diagram": {
+      "description": "Single-bus CPU datapath showing MAR, MDR, IR, PC, registers R0-R7, TEMP1 (input to ALU), ALU, and TEMP2 (output of ALU back to bus)",
+      "source_page": 4,
+      "file_path": "/diagrams/cs/2020/cs_q4.png",
+      "file_type": "image/png"
+    },
     "source_page": 4,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -732,7 +752,12 @@
       "D": "2 would only be returned if SELECT DISTINCT were used."
     },
     "difficulty": "Easy",
-    "diagram": "Three relational tables: Catalogue (9 rows), Suppliers (3 rows), and Parts (5 rows)",
+    "diagram": {
+      "description": "Three relational tables: Catalogue (9 rows), Suppliers (3 rows), and Parts (5 rows)",
+      "source_page": 7,
+      "file_path": "/diagrams/cs/2020/cs_q13.png",
+      "file_type": "image/png"
+    },
     "source_page": 7,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1122,7 +1147,12 @@
       "D": "Does not match the output of the circuit for a = 1."
     },
     "difficulty": "Easy",
-    "diagram": "Combinational logic circuit with inputs a, b, c and output z (source page 10)",
+    "diagram": {
+      "description": "Combinational logic circuit with inputs a, b, c and output z (source page 10)",
+      "source_page": 10,
+      "file_path": "/diagrams/cs/2020/cs_q28.png",
+      "file_type": "image/png"
+    },
     "source_page": 10,
     "verification": "official_key_matched"
   },
@@ -1410,7 +1440,12 @@
       "D": "Reverses the conflict on C by executing T2:WC before T1:RC."
     },
     "difficulty": "Medium",
-    "diagram": "Transaction schedule tables for the given schedule and options A, B, C, D (source page 12)",
+    "diagram": {
+      "description": "Transaction schedule tables for the given schedule and options A, B, C, D (source page 12)",
+      "source_page": 12,
+      "file_path": "/diagrams/cs/2020/cs_q37.png",
+      "file_type": "image/png"
+    },
     "source_page": 12,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1736,7 +1771,12 @@
     "topic": "CPU and I/O Scheduling",
     "explanation": "All arrive at t = 0, so Turnaround Time = Completion Time. For SJF (order P3, P4, P2, P1): completion times are 2, 6, 13, 21 -> avg TAT = (2 + 6 + 13 + 21) / 4 = 10.5 ms. For RR (quantum 4): P1(0-4), P2(4-8), P3(8-10), P4(10-14), P1(14-18), P2(18-21) -> completion times are P1=18, P2=21, P3=10, P4=14 -> avg TAT = (18 + 21 + 10 + 14) / 4 = 15.75 ms. Absolute difference = |15.75 - 10.5| = 5.25 ms.",
     "difficulty": "Easy",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 15,
+      "file_path": "/diagrams/cs/2020/cs_q50.png",
+      "file_type": "image/png"
+    },
     "source_page": 15,
     "verification": "official_range_matched_independently_calculated"
   },

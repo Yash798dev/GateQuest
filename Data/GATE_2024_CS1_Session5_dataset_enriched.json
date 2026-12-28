@@ -251,7 +251,12 @@
       "D": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: 3,600 Carbohydrates 35% Proteins 20% Unsaturated fat 20% Saturated fat 20% Trans fat 5% Macronutrient energy contribution Computer Science and Information Technology Set 1 (CS1)"
     },
     "difficulty": "Easy",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 6,
+      "file_path": "/diagrams/cs/2024_1/ga_q8.png",
+      "file_type": "image/png"
+    },
     "source_page": 6,
     "verification": "official_key_matched"
   },
@@ -317,7 +322,9 @@
     "difficulty": "Medium",
     "diagram": {
       "description": "Unit-square arrangement reflected about horizontal line AB; original paper page 7.",
-      "original_pdf_page": 7
+      "original_pdf_page": 7,
+      "file_path": "/diagrams/cs/2024_1/ga_q10.png",
+      "file_type": "image/png"
     },
     "source_page": 7,
     "verification": "official_key_matched"
@@ -639,8 +646,10 @@
     },
     "difficulty": "Medium",
     "diagram": {
-      "description": "Four alternative ER diagrams (i)-(iv); correct diagram is (iv); original paper page 14.",
-      "original_pdf_page": 14
+      "description": "Four alternative ER diagrams (i)-(iv); original paper page 14.",
+      "original_pdf_page": 14,
+      "file_path": "/diagrams/cs/2024_1/cs-1_q20.png",
+      "file_type": "image/png"
     },
     "source_page": 14,
     "verification": "official_key_matched"
@@ -899,7 +908,9 @@
     "difficulty": "Hard",
     "diagram": {
       "description": "Direct X and inverted X feed an AND gate; original paper page 18.",
-      "original_pdf_page": 18
+      "original_pdf_page": 18,
+      "file_path": "/diagrams/cs/2024_1/cs-1_q28.png",
+      "file_type": "image/png"
     },
     "source_page": 18,
     "verification": "official_key_matched"
@@ -1040,7 +1051,12 @@
     "explanation": "Apply the nonstandard precedence and associativity table exactly; the official accepted result is 6.",
     "why_others_are_wrong": null,
     "difficulty": "Medium",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 20,
+      "file_path": "/diagrams/cs/2024_1/cs-1_q33.png",
+      "file_type": "image/png"
+    },
     "source_page": 20,
     "verification": "official_range_matched",
     "accepted_min": 6,
@@ -1086,7 +1102,12 @@
     "explanation": "Join on A, then apply B<C. Two joined tuples satisfy the predicate.",
     "why_others_are_wrong": null,
     "difficulty": "Medium",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 21,
+      "file_path": "/diagrams/cs/2024_1/cs-1_q35.png",
+      "file_type": "image/png"
+    },
     "source_page": 21,
     "verification": "official_range_matched",
     "accepted_min": 2,
@@ -1152,7 +1173,12 @@
       "D": "Incorrect: this alternative does not satisfy the stated condition. The governing concept and correct result are explained above. Option text: 65 Computer Science and Information Technology Set 1 (CS1)"
     },
     "difficulty": "Medium",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 23,
+      "file_path": "/diagrams/cs/2024_1/cs-1_q37.png",
+      "file_type": "image/png"
+    },
     "source_page": 23,
     "verification": "official_key_matched"
   },
@@ -1568,7 +1594,9 @@
     "difficulty": "Hard",
     "diagram": {
       "description": "Five-state DFA transition diagram with accepting-state markings; original paper page 31.",
-      "original_pdf_page": 31
+      "original_pdf_page": 31,
+      "file_path": "/diagrams/cs/2024_1/cs-1_q50.png",
+      "file_type": "image/png"
     },
     "source_page": 31,
     "verification": "official_key_matched"
@@ -1778,7 +1806,12 @@
     "explanation": "Hosts .132 and .191 use the /25 entry via R2; 2 hosts×20 packets=40.",
     "why_others_are_wrong": null,
     "difficulty": "Medium",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 34,
+      "file_path": "/diagrams/cs/2024_1/cs-1_q58.png",
+      "file_type": "image/png"
+    },
     "source_page": 34,
     "verification": "official_range_matched",
     "accepted_min": 40,
@@ -1918,7 +1951,9 @@
     "difficulty": "Easy",
     "diagram": {
       "description": "Three cascaded 2-to-1 multiplexers M1, M2 and M3; original paper page 36.",
-      "original_pdf_page": 36
+      "original_pdf_page": 36,
+      "file_path": "/diagrams/cs/2024_1/cs-1_q64.png",
+      "file_type": "image/png"
     },
     "source_page": 36,
     "verification": "official_range_matched",

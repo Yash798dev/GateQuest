@@ -55,7 +55,12 @@
       "D": "All interior angles of polygon (D) are less than 180°, so it is convex."
     },
     "difficulty": "Easy",
-    "diagram": "Four polygons labeled (A), (B), (C), and (D), where (A) is concave and (B), (C), (D) are convex.",
+    "diagram": {
+      "description": "Four polygons labeled (A), (B), (C), and (D), where (A) is concave and (B), (C), (D) are convex.",
+      "source_page": 3,
+      "file_path": "/diagrams/cs/2021/ga_q2.png",
+      "file_type": "image/png"
+    },
     "source_page": 2,
     "verification": "official_key_matched"
   },
@@ -115,7 +120,12 @@
       "D": "Misplaces the reflected cutouts relative to the fold lines."
     },
     "difficulty": "Easy",
-    "diagram": "Sequence of folds and a punch on a circular sheet of paper, with four candidate unfolded patterns labeled (A) through (D).",
+    "diagram": {
+      "description": "Sequence of folds and a punch on a circular sheet of paper, with four candidate unfolded patterns labeled (A) through (D).",
+      "source_page": 5,
+      "file_path": "/diagrams/cs/2021/ga_q4.png",
+      "file_type": "image/png"
+    },
     "source_page": 4,
     "verification": "official_key_matched"
   },
@@ -205,7 +215,12 @@
       "D": "5% underestimates the discount by half."
     },
     "difficulty": "Easy",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 8,
+      "file_path": "/diagrams/cs/2021/ga_q7.png",
+      "file_type": "image/png"
+    },
     "source_page": 7,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -786,7 +801,12 @@
     "topic": "Minimum Spanning Trees",
     "explanation": "Selecting all weight-0.1 edges forms two acyclic connected components (the top 3 vertices and the bottom 6 vertices). Connecting these two components requires exactly one of the three vertical weight-0.9 edges, yielding 3 distinct MSTs.",
     "difficulty": "Easy",
-    "diagram": "A 3x3 grid graph with edge weights of 0.1 and 0.9: top row edges (0.1, 0.1), upper vertical edges (0.9, 0.9, 0.9), middle row edges (0.1, 0.9), lower vertical edges (0.1, 0.1, 0.1), bottom row edges (0.9, 0.1).",
+    "diagram": {
+      "description": "A 3x3 grid graph with edge weights of 0.1 and 0.9: top row edges (0.1, 0.1), upper vertical edges (0.9, 0.9, 0.9), middle row edges (0.1, 0.9), lower vertical edges (0.1, 0.1, 0.1), bottom row edges (0.9, 0.1).",
+      "source_page": 20,
+      "file_path": "/diagrams/cs/2021/cs-1_q17.png",
+      "file_type": "image/png"
+    },
     "source_page": 19,
     "verification": "official_range_matched_independently_calculated"
   },
@@ -1054,7 +1074,12 @@
       "D": "Incorrectly transitions from 000 to 001 instead of 011."
     },
     "difficulty": "Medium",
-    "diagram": "3-bit synchronous counter using three T flip-flops P, Q, R driven by combinational feedback from Q, R, and complemented outputs.",
+    "diagram": {
+      "description": "3-bit synchronous counter using three T flip-flops P, Q, R driven by combinational feedback from Q, R, and complemented outputs.",
+      "source_page": 25,
+      "file_path": "/diagrams/cs/2021/cs-1_q28.png",
+      "file_type": "image/png"
+    },
     "source_page": 24,
     "verification": "official_key_matched"
   },
@@ -1084,7 +1109,12 @@
       "D": "Both x = 1 and y = 1 violate even parity."
     },
     "difficulty": "Easy",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 25,
+      "file_path": "/diagrams/cs/2021/cs-1_q29.png",
+      "file_type": "image/png"
+    },
     "source_page": 24,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1144,7 +1174,12 @@
       "D": "Omits valid entries in cells (1), (3), and (4)."
     },
     "difficulty": "Medium",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 27,
+      "file_path": "/diagrams/cs/2021/cs-1_q31.png",
+      "file_type": "image/png"
+    },
     "source_page": 26,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1354,7 +1389,12 @@
       "C": "Fails to transition properly on repeated 0s or 1s."
     },
     "difficulty": "Easy",
-    "diagram": "Four 4-state DFA diagrams labeled (A), (B), (C), and (D) over alphabet {0, 1}.",
+    "diagram": {
+      "description": "Four 4-state DFA diagrams labeled (A), (B), (C), and (D) over alphabet {0, 1}.",
+      "source_page": 32,
+      "file_path": "/diagrams/cs/2021/cs-1_q38.png",
+      "file_type": "image/png"
+    },
     "source_page": 31,
     "verification": "official_key_matched"
   },
@@ -1616,7 +1656,12 @@
       "D": "Contains 14 (1110) instead of 7 (0111), leaving bucket 11 empty and adding a third key to bucket 10."
     },
     "difficulty": "Medium",
-    "diagram": "Dynamic hash table with 4 buckets (00, 01, 10, 11) and collision-resolution binary trees under buckets 01 and 10.",
+    "diagram": {
+      "description": "Dynamic hash table with 4 buckets (00, 01, 10, 11) and collision-resolution binary trees under buckets 01 and 10.",
+      "source_page": 38,
+      "file_path": "/diagrams/cs/2021/cs-1_q47.png",
+      "file_type": "image/png"
+    },
     "source_page": 37,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1704,7 +1749,12 @@
     "topic": "Context-Free Grammars and Push-Down Automata",
     "explanation": "The PDA accepts strings of the form a^m b^n where m > n >= 0 (since at least one A must remain on the stack to take the transition ε, A → A into q3). For length m + n = 100 with m > n, valid values of m are 51, 52, ..., 100, giving 50 strings.",
     "difficulty": "Medium",
-    "diagram": "4-state PDA (q0 start, q1, q2, q3 accept) recognizing {a^m b^n | m > n >= 0}.",
+    "diagram": {
+      "description": "4-state PDA (q0 start, q1, q2, q3 accept) recognizing {a^m b^n | m > n >= 0}.",
+      "source_page": 40,
+      "file_path": "/diagrams/cs/2021/cs-1_q51.png",
+      "file_type": "image/png"
+    },
     "source_page": 39,
     "verification": "official_range_matched_independently_calculated"
   },
@@ -1770,7 +1820,12 @@
     "topic": "Probability and Statistics",
     "explanation": "By Bayes' theorem, P(S=H | R=H) = (0.1 * 0.3) / (0.1 * 0.3 + 0.9 * 0.8) = 0.03 / (0.03 + 0.72) = 0.03 / 0.75 = 0.04.",
     "difficulty": "Easy",
-    "diagram": "Bipartite channel transition probability graph between sender S ({H, L}) and receiver R ({H, L}).",
+    "diagram": {
+      "description": "Bipartite channel transition probability graph between sender S ({H, L}) and receiver R ({H, L}).",
+      "source_page": 41,
+      "file_path": "/diagrams/cs/2021/cs-1_q54.png",
+      "file_type": "image/png"
+    },
     "source_page": 40,
     "verification": "official_range_matched_independently_calculated"
   },
@@ -1792,7 +1847,12 @@
     "topic": "Instruction Set and Addressing Modes",
     "explanation": "MOV R1,(5000) loads R1 = 10 (occupying bytes 1000–1003). The loop begins at 1004 and iterates 10 times (for R1 = 10 down to 1), incrementing R3 from 3000 to 3010 and modifying only MEMORY[3000] through MEMORY[3009]. When R1 reaches 0, BNZ 1004 is not taken and HALT executes, leaving MEMORY[3010] untouched at 50.",
     "difficulty": "Medium",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 41,
+      "file_path": "/diagrams/cs/2021/cs-1_q55.png",
+      "file_type": "image/png"
+    },
     "source_page": 40,
     "verification": "official_range_matched_independently_calculated"
   }

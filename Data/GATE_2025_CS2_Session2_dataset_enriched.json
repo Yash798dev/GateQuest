@@ -120,7 +120,9 @@
     "difficulty": "Easy",
     "diagram": {
       "description": "Refer to the original question-paper figure on this page; the visual is part of the question and must be retained with the source PDF.",
-      "source_page": 4
+      "source_page": 4,
+      "file_path": "/diagrams/cs/2025_2/ga_q4.png",
+      "file_type": "image/png"
     },
     "source_page": 4,
     "verification": "official_key_matched_explanation_requires_visual_or_specialist_review",
@@ -249,7 +251,12 @@
     "topic": "Numerical Reasoning - Recurrence Relations",
     "explanation": "The X column is cumulative addition of the current input: 20, 20−4=16, 16+10=26, 26+15=41. The Y column is cumulative multiplication: 20, 20(−4)=−80, −80(10)=−800, −800(15)=−12000.",
     "difficulty": "Medium",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 8,
+      "file_path": "/diagrams/cs/2025_2/ga_q8.png",
+      "file_type": "image/png"
+    },
     "source_page": 8,
     "verification": "official_key_matched_independently_explained",
     "why_others_are_wrong": {
@@ -283,7 +290,9 @@
     "difficulty": "Medium",
     "diagram": {
       "description": "Refer to the original question-paper figure on this page; the visual is part of the question and must be retained with the source PDF.",
-      "source_page": 9
+      "source_page": 9,
+      "file_path": "/diagrams/cs/2025_2/ga_q9.png",
+      "file_type": "image/png"
     },
     "source_page": 9,
     "verification": "official_key_matched_explanation_requires_visual_or_specialist_review",
@@ -318,7 +327,9 @@
     "difficulty": "Medium",
     "diagram": {
       "description": "Refer to the original question-paper figure on this page; the visual is part of the question and must be retained with the source PDF.",
-      "source_page": 10
+      "source_page": 10,
+      "file_path": "/diagrams/cs/2025_2/ga_q10.png",
+      "file_type": "image/png"
     },
     "source_page": 10,
     "verification": "official_key_matched_explanation_requires_visual_or_specialist_review",
@@ -543,7 +554,12 @@
     "topic": "Routing (Distance Vector and Link State)",
     "explanation": "Distance-vector routing is based on Bellman-Ford relaxation; link-state routing computes shortest paths using Dijkstra’s algorithm.",
     "difficulty": "Easy",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 15,
+      "file_path": "/diagrams/cs/2025_2/cs-2_q17.png",
+      "file_type": "image/png"
+    },
     "source_page": 15,
     "verification": "official_key_matched_independently_explained",
     "why_others_are_wrong": {
@@ -960,7 +976,12 @@
     "topic": "Regular and Context-Free Languages",
     "explanation": "The correct pairings are: CFLs are closed under union (a) but not complement (b); recursive languages are closed under intersection (c); regular languages are closed under union (a) and intersection (c). The official key accepts B and C under the listed matching interpretation.",
     "difficulty": "Easy",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 24,
+      "file_path": "/diagrams/cs/2025_2/cs-2_q30.png",
+      "file_type": "image/png"
+    },
     "source_page": 24,
     "verification": "official_key_matched_independently_explained",
     "why_others_are_wrong": {
@@ -995,7 +1016,9 @@
     "difficulty": "Easy",
     "diagram": {
       "description": "Refer to the original question-paper figure on this page; the visual is part of the question and must be retained with the source PDF.",
-      "source_page": null
+      "source_page": null,
+      "file_path": "/diagrams/cs/2025_2/cs-2_q31.png",
+      "file_type": "image/png"
     },
     "source_page": null,
     "verification": "official_key_matched_explanation_requires_visual_or_specialist_review",
@@ -1341,7 +1364,9 @@
     "difficulty": "Medium",
     "diagram": {
       "description": "Refer to the original question-paper figure on this page; the visual is part of the question and must be retained with the source PDF.",
-      "source_page": 32
+      "source_page": 32,
+      "file_path": "/diagrams/cs/2025_2/cs-2_q43.png",
+      "file_type": "image/png"
     },
     "source_page": 32,
     "verification": "official_key_matched_explanation_requires_visual_or_specialist_review",
@@ -1469,7 +1494,12 @@
     "topic": "Memory Management and Virtual Memory",
     "explanation": "Simulating the supplied frame sequence and the marked replacement points eliminates LRU, LFU and MFU; the sequence is consistent with the Optimal policy, which evicts the page whose next use is farthest in the future (or is never used again).",
     "difficulty": "Medium",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 36,
+      "file_path": "/diagrams/cs/2025_2/cs-2_q47.png",
+      "file_type": "image/png"
+    },
     "source_page": 36,
     "verification": "official_key_matched_explanation_requires_visual_or_specialist_review",
     "why_others_are_wrong": {
@@ -1661,7 +1691,12 @@
     "topic": "Transactions and Concurrency Control",
     "explanation": "Construct the precedence graph by adding an edge for each conflicting pair on the same item in different transactions. Only schedule B yields an acyclic precedence graph, so it is conflict-serializable.",
     "difficulty": "Medium",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 41,
+      "file_path": "/diagrams/cs/2025_2/cs-2_q53.png",
+      "file_type": "image/png"
+    },
     "source_page": 41,
     "verification": "official_key_matched_independently_explained",
     "why_others_are_wrong": {
@@ -1810,7 +1845,9 @@
     "difficulty": "Medium",
     "diagram": {
       "description": "Refer to the original question-paper figure on this page; the visual is part of the question and must be retained with the source PDF.",
-      "source_page": 44
+      "source_page": 44,
+      "file_path": "/diagrams/cs/2025_2/cs-2_q59.png",
+      "file_type": "image/png"
     },
     "source_page": 44,
     "verification": "official_key_matched_independently_explained"
@@ -1855,7 +1892,12 @@
     "topic": "Design of Control Unit",
     "explanation": "Total clock cycles are Σ(CPI×instruction count) = 2(2.25)+5(1.20)+4(1.65)+3(1.30), in units of 10⁸, giving 21×10⁸ cycles. Dividing by 6.3 s gives 3.333…×10⁸ cycles/s, hence cycle time 3.0 ns.",
     "difficulty": "Medium",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 45,
+      "file_path": "/diagrams/cs/2025_2/cs-2_q61.png",
+      "file_type": "image/png"
+    },
     "source_page": 45,
     "verification": "official_key_matched_independently_explained"
   },

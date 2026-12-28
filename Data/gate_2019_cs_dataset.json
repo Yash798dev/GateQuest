@@ -219,7 +219,12 @@
       "D": "31.25% is below 46%."
     },
     "difficulty": "Easy",
-    "diagram": "Venn-style diagram with Triangle (Teachers: 70, overlap with Rectangle: 10), Rectangle (Administrators: 10, 20, 20), and Circle (Researchers: 40, overlap with Rectangle: 20)",
+    "diagram": {
+      "description": "Venn-style diagram with Triangle (Teachers: 70, overlap with Rectangle: 10), Rectangle (Administrators: 10, 20, 20), and Circle (Researchers: 40, overlap with Rectangle: 20)",
+      "source_page": 2,
+      "file_path": "/diagrams/cs/2019/ga_q7.png",
+      "file_type": "image/png"
+    },
     "source_page": 2,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -315,7 +320,12 @@
       "C": "Places Z in the North-east wing instead of the South-west wing."
     },
     "difficulty": "Medium",
-    "diagram": "Four hostel floor plans (A, B, C, D) showing occupied rooms (shaded), vacant rooms, washrooms (WR), Entrance, Garden, and a rotated compass rose (source page 3)",
+    "diagram": {
+      "description": "Four hostel floor plans (A, B, C, D) showing occupied rooms (shaded), vacant rooms, washrooms (WR), Entrance, Garden, and a rotated compass rose (source page 3)",
+      "source_page": 3,
+      "file_path": "/diagrams/cs/2019/ga_q10.png",
+      "file_type": "image/png"
+    },
     "source_page": 3,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -379,7 +389,12 @@
       "D": "Corresponds to A15..A12 = 1101 (0xD) instead of 1100 (0xC)."
     },
     "difficulty": "Easy",
-    "diagram": "5-input AND gate outputting CS with inputs A15, A14, inverted A13, inverted A12, and A11",
+    "diagram": {
+      "description": "5-input AND gate outputting CS with inputs A15, A14, inverted A13, inverted A12, and A11",
+      "source_page": 4,
+      "file_path": "/diagrams/cs/2019/cs_q2.png",
+      "file_type": "image/png"
+    },
     "source_page": 4,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -893,7 +908,12 @@
     "topic": "Parsing",
     "explanation": "From A -> BD, FIRST(D) - {epsilon} = {d} is in FOLLOW(B). Since D =>* epsilon, FOLLOW(A) is also in FOLLOW(B). From S -> Aa, FOLLOW(A) = {a}. Thus FOLLOW(B) = {a, d}. Their indices are a = 3 and d = 1; in descending order, the answer is 31.",
     "difficulty": "Easy",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 7,
+      "file_path": "/diagrams/cs/2019/cs_q19.png",
+      "file_type": "image/png"
+    },
     "source_page": 7,
     "verification": "official_range_matched_independently_calculated"
   },
@@ -981,7 +1001,12 @@
     "topic": "Concurrency and Synchronization",
     "explanation": "Without synchronization, each update is a read-modify-write sequence. Minimum value X = 50: P2 reads D = 100, then P1 and P3 complete, and finally P2 writes 100 - 50 = 50. Maximum value Y = 130: P1 reads D = 100, P2 completes, P1 writes 100 + 20 = 120, and then P3 reads 120 and writes 120 + 10 = 130. Therefore Y - X = 130 - 50 = 80.",
     "difficulty": "Medium",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 8,
+      "file_path": "/diagrams/cs/2019/cs_q23.png",
+      "file_type": "image/png"
+    },
     "source_page": 8,
     "verification": "official_range_matched_independently_calculated"
   },
@@ -1185,7 +1210,12 @@
       "D": "Computes the union of all three functions."
     },
     "difficulty": "Easy",
-    "diagram": "Combinational circuit: f1 and f2 enter an AND gate, whose output and f3 enter an XOR gate producing f",
+    "diagram": {
+      "description": "Combinational circuit: f1 and f2 enter an AND gate, whose output and f3 enter an XOR gate producing f",
+      "source_page": 10,
+      "file_path": "/diagrams/cs/2019/cs_q30.png",
+      "file_type": "image/png"
+    },
     "source_page": 10,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1377,7 +1407,12 @@
       "D": "Reverses the direction of attribute flow and references T outside its production."
     },
     "difficulty": "Easy",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 12,
+      "file_path": "/diagrams/cs/2019/cs_q36.png",
+      "file_type": "image/png"
+    },
     "source_page": 12,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1527,7 +1562,12 @@
     "topic": "CPU and I/O Scheduling",
     "explanation": "t=0..1: P1 runs (remaining 2). t=1..2: P2 arrives (BT=1 < 2), runs and completes at t=2 (WT_P2 = 0). t=2..4: P1 resumes and completes at t=4 (WT_P1 = 4 - 0 - 3 = 1). At t=4, P3 (AT=3, rem=3) and P4 (AT=4, rem=Z) are ready. If Z >= 3, P3 runs t=4..7 (WT_P3 = 1) and P4 runs t=7..7+Z (WT_P4 = 3), giving avg WT = 5/4 = 1.25 != 1. If Z < 3, P4 runs t=4..4+Z (WT_P4 = 0) and P3 runs t=4+Z..7+Z (WT_P3 = (7+Z) - 3 - 3 = 1 + Z). Total WT = 1 + 0 + (1 + Z) + 0 = 2 + Z. Setting (2 + Z)/4 = 1 gives Z = 2.",
     "difficulty": "Medium",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 13,
+      "file_path": "/diagrams/cs/2019/cs_q41.png",
+      "file_type": "image/png"
+    },
     "source_page": 13,
     "verification": "official_range_matched_independently_calculated"
   },
@@ -1747,7 +1787,12 @@
     "topic": "SQL",
     "explanation": "Because there is no join predicate (S.Roll_no = P.Roll_no), the FROM clause takes the Cartesian product of all 5 students with the 5 rows of Performance where Marks > 84 (25 rows total). Grouping by S.Student_name produces 1 row per distinct student name in Student, returning 5 rows.",
     "difficulty": "Easy",
-    "diagram": "Two relational tables: Student (5 rows) and Performance (6 rows)",
+    "diagram": {
+      "description": "Two relational tables: Student (5 rows) and Performance (6 rows)",
+      "source_page": 15,
+      "file_path": "/diagrams/cs/2019/cs_q51.png",
+      "file_type": "image/png"
+    },
     "source_page": 15,
     "verification": "official_range_matched_independently_calculated"
   },
@@ -1835,7 +1880,12 @@
     "topic": "Relational Algebra",
     "explanation": "Left operand: R tuples with V = V2 are (Y3, V2) and (Y2, V2). Joining with P on Y matches (X2, Y2, Z2), so Pi_X yields {X2}. Right operand: Q tuples with T > 2 are (X1, Y2, 5) and (X1, Y1, 6); both Y2 and Y1 match tuples in R, so Pi_X yields {X1}. Set difference {X2} - {X1} = {X2}, which contains 1 tuple.",
     "difficulty": "Easy",
-    "diagram": "Three relational tables P(X,Y,Z), Q(X,Y,T), and R(Y,V) with 4 rows each",
+    "diagram": {
+      "description": "Three relational tables P(X,Y,Z), Q(X,Y,T), and R(Y,V) with 4 rows each",
+      "source_page": 16,
+      "file_path": "/diagrams/cs/2019/cs_q55.png",
+      "file_type": "image/png"
+    },
     "source_page": 16,
     "verification": "official_range_matched_independently_calculated"
   }

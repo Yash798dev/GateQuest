@@ -155,7 +155,12 @@
       "D": "Swaps Kruskal and Quicksort."
     },
     "difficulty": "Easy",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 4,
+      "file_path": "/diagrams/cs/2017_1/cs-1_q5.png",
+      "file_type": "image/png"
+    },
     "source_page": 4,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -637,7 +642,12 @@
     "topic": "Boolean Algebra and Minimization",
     "explanation": "In the K-map, the 1's and the don't-care at (dc=01, ba=10) form a 2x2 quad covering {dc in {01, 11} (i.e., c = 1), ba in {00, 10} (i.e., a = 0)}. This simplifies to f = a' . c = (a + c')' = NOR(a, c'). Since complements are available, only 1 two-input NOR gate is required.",
     "difficulty": "Easy",
-    "diagram": "4x4 Karnaugh map with rows dc and columns ba showing 1's and don't-cares X (source page 11)",
+    "diagram": {
+      "description": "4x4 Karnaugh map with rows dc and columns ba showing 1's and don't-cares X (source page 11)",
+      "source_page": 11,
+      "file_path": "/diagrams/cs/2017_1/cs-1_q21.png",
+      "file_type": "image/png"
+    },
     "source_page": 11,
     "verification": "official_range_matched_independently_calculated"
   },
@@ -681,7 +691,12 @@
     "marks": 1,
     "explanation": "The inner query groups the 13 employees by DeptName into 5 department counts: (AA, 4), (AB, 3), (AC, 3), (AD, 2), (AE, 1). The outer query averages these 5 counts: AVG = (4 + 3 + 3 + 2 + 1) / 5 = 13 / 5 = 2.6.",
     "difficulty": "Easy",
-    "diagram": "Table EMP(EmpId, EmpName, DeptName) with 13 rows (source page 12)",
+    "diagram": {
+      "description": "Table EMP(EmpId, EmpName, DeptName) with 13 rows (source page 12)",
+      "source_page": 12,
+      "file_path": "/diagrams/cs/2017_1/cs-1_q23.png",
+      "file_type": "image/png"
+    },
     "source_page": 12,
     "verification": "official_range_matched_independently_calculated"
   },
@@ -703,7 +718,12 @@
     "topic": "CPU and I/O Scheduling",
     "explanation": "Gantt chart: P1(0-3, rem=4) -> P2(3-6, completes at 6) -> P4(6-8, completes at 8) -> P1(8-12, completes at 12) -> P3(12-17, completes at 17). Waiting times (CT - AT - BT): P1 = 12 - 0 - 7 = 5; P2 = 6 - 3 - 3 = 0; P3 = 17 - 5 - 5 = 7; P4 = 8 - 6 - 2 = 0. Average WT = (5 + 0 + 7 + 0) / 4 = 12 / 4 = 3.0 ms.",
     "difficulty": "Easy",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 12,
+      "file_path": "/diagrams/cs/2017_1/cs-1_q24.png",
+      "file_type": "image/png"
+    },
     "source_page": 12,
     "verification": "official_range_matched_independently_calculated"
   },
@@ -981,7 +1001,12 @@
       "D": "State 11 occurs after cycle 3, not 01."
     },
     "difficulty": "Easy",
-    "diagram": "Synchronous sequential circuit with T flip-flop (output Q1) and D flip-flop (output Q0) cross-connected: Q0 -> T, Q1 -> D (source page 15)",
+    "diagram": {
+      "description": "Synchronous sequential circuit with T flip-flop (output Q1) and D flip-flop (output Q0) cross-connected: Q0 -> T, Q1 -> D (source page 15)",
+      "source_page": 15,
+      "file_path": "/diagrams/cs/2017_1/cs-1_q33.png",
+      "file_type": "image/png"
+    },
     "source_page": 15,
     "verification": "official_key_matched_independently_calculated"
   },
@@ -1357,7 +1382,12 @@
     "topic": "Relational Algebra",
     "explanation": "T1 contains all courses taken by SA: {CA, CB, CC}. The relational division CR / T1 returns all students who have taken every course in {CA, CB, CC}. These students are SA, SC, SD, and SF (SB lacks CA; SE lacks CC). Thus T2 has 4 rows.",
     "difficulty": "Easy",
-    "diagram": "Table CR(StudentName, CourseName) with 18 rows (source page 21)",
+    "diagram": {
+      "description": "Table CR(StudentName, CourseName) with 18 rows (source page 21)",
+      "source_page": 21,
+      "file_path": "/diagrams/cs/2017_1/cs-1_q46.png",
+      "file_type": "image/png"
+    },
     "source_page": 21,
     "verification": "official_range_matched_independently_calculated"
   },
@@ -1875,7 +1905,12 @@
       "D": "Q is above 525 m (between 525 m and 550 m) while T is below 525 m."
     },
     "difficulty": "Easy",
-    "diagram": "Topographical contour plot at 25 m intervals (425 m to 575 m+) marking villages P, Q, R, S, and T (source page 27)",
+    "diagram": {
+      "description": "Topographical contour plot at 25 m intervals (425 m to 575 m+) marking villages P, Q, R, S, and T (source page 27)",
+      "source_page": 27,
+      "file_path": "/diagrams/cs/2017_1/ga_q65.png",
+      "file_type": "image/png"
+    },
     "source_page": 27,
     "verification": "official_key_matched_independently_calculated"
   }

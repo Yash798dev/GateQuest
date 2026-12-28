@@ -58,7 +58,9 @@
       "required": true,
       "source_page": 2,
       "source": "Original question paper figure",
-      "description": "2x2 square tile and 1x4 straight tile"
+      "description": "2x2 square tile and 1x4 straight tile",
+      "file_path": "/diagrams/cs/2026_1/ga_q2.png",
+      "file_type": "image/png"
     },
     "verification": "official_key_matched_explanation_requires_independent_review"
   },
@@ -207,7 +209,9 @@
     "diagram": {
       "required": true,
       "source_page": 6,
-      "source": "Original question paper figure"
+      "source": "Original question paper figure",
+      "file_path": "/diagrams/cs/2026_1/ga_q7.png",
+      "file_type": "image/png"
     },
     "verification": "official_key_matched_visual_explanation_requires_review"
   },
@@ -240,7 +244,9 @@
     "diagram": {
       "required": true,
       "source_page": 7,
-      "source": "Original question paper graph"
+      "source": "Original question paper graph",
+      "file_path": "/diagrams/cs/2026_1/ga_q8.png",
+      "file_type": "image/png"
     },
     "verification": "official_key_matched"
   },
@@ -417,7 +423,12 @@
       "D": "Incorrectly maps immediate addressing to a pointer and displacement to a constant."
     },
     "difficulty": "Easy",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 11,
+      "file_path": "/diagrams/cs/2026_1/cs-1_q14.png",
+      "file_type": "image/png"
+    },
     "verification": "official_key_matched"
   },
   {
@@ -1067,7 +1078,9 @@
     "diagram": {
       "required": true,
       "source_page": 26,
-      "description": "Original 2-bit counter next-state table and Boolean expressions"
+      "description": "Original 2-bit counter next-state table and Boolean expressions",
+      "file_path": "/diagrams/cs/2026_1/cs-1_q37.png",
+      "file_type": "image/png"
     },
     "verification": "official_key_matched_exact_option_rendering_requires_review"
   },
@@ -1220,7 +1233,9 @@
     "diagram": {
       "required": true,
       "source_page": 31,
-      "description": "Original control flow graph with basic blocks B1 to B5"
+      "description": "Original control flow graph with basic blocks B1 to B5",
+      "file_path": "/diagrams/cs/2026_1/cs-1_q42.png",
+      "file_type": "image/png"
     },
     "verification": "official_key_matched_graph_visual_recheck_required"
   },
@@ -1455,7 +1470,12 @@
       "C": "This is possible when v has already finished before u is discovered."
     },
     "difficulty": "Hard",
-    "diagram": null,
+    "diagram": {
+      "description": null,
+      "source_page": 38,
+      "file_path": "/diagrams/cs/2026_1/cs-1_q50.png",
+      "file_type": "image/png"
+    },
     "source_page": 38,
     "verification": "official_key_matched"
   },
@@ -1547,7 +1567,9 @@
     "diagram": {
       "required": true,
       "source_page": 41,
-      "description": "Original comparison table of SDD1 and SDD2"
+      "description": "Original comparison table of SDD1 and SDD2",
+      "file_path": "/diagrams/cs/2026_1/cs-1_q53.png",
+      "file_type": "image/png"
     },
     "verification": "official_key_matched"
   },
@@ -1724,7 +1746,9 @@
     "diagram": {
       "required": true,
       "source_page": 44,
-      "description": "Original EX-stage instruction timing table"
+      "description": "Original EX-stage instruction timing table",
+      "file_path": "/diagrams/cs/2026_1/cs-1_q60.png",
+      "file_type": "image/png"
     },
     "verification": "official_range_matched_independently_calculated"
   },
