@@ -69,7 +69,7 @@ export function Campaigns({ selectedUsers, onClearSelected }: { selectedUsers: s
   const [draft, setDraft] = useState<Draft | null>(null);
   const [preview, setPreview] = useState<{ campaign: Campaign; content: Preview } | null>(null);
   const [width, setWidth] = useState<'desktop' | 'mobile'>('desktop');
-  const [confirm, setConfirm] = useState<{ campaign: Campaign; total: number; push: number; email: number } | null>(null);
+  const [confirm, setConfirm] = useState<{ campaign: Campaign; total: number; reaching: number; push: number; email: number } | null>(null);
   const [busy, setBusy] = useState(false);
   const [people, setPeople] = useState<Campaign | null>(null);
 
@@ -107,10 +107,12 @@ export function Campaigns({ selectedUsers, onClearSelected }: { selectedUsers: s
   const openPreview = (campaign: Campaign) =>
     run(async () => setPreview({ campaign, content: await api.get<Preview>(`/admin/engagement/campaigns/${campaign.id}/preview`) }));
   const openSend = (campaign: Campaign) =>
-    run(async () => setConfirm({ campaign, ...(await api.get<{ total: number; push: number; email: number }>(`/admin/engagement/campaigns/${campaign.id}/recipients`)) }));
+    run(async () => setConfirm({ campaign, ...(await api.get<{ total: number; reaching: number; push: number; email: number }>(`/admin/engagement/campaigns/${campaign.id}/recipients?mode=send`)) }));
 
   if (error) return <Card><ErrorState message={error} onRetry={() => void load()} /></Card>;
   if (!data) return <PageSkeleton />;
+  // an automated campaign counts only those it can reach; your own campaign counts its whole audience
+  const count = confirm ? (confirm.campaign.automated ? confirm.reaching : confirm.total) : 0;
 
   const card = (c: Campaign) => (
     <Card key={c.id}>
@@ -133,6 +135,9 @@ export function Campaigns({ selectedUsers, onClearSelected }: { selectedUsers: s
           <Button size="sm" variant="outline" leftIcon={<Users className="h-3.5 w-3.5" />} onClick={() => setPeople(c)}>{c.status === 'sent' ? 'Sent to' : 'Recipients'}</Button>
           {c.status !== 'sent' ? (
             <Button size="sm" variant="outline" leftIcon={<Pencil className="h-3.5 w-3.5" />} onClick={() => setDraft({ ...blank([]), ...c, emailBody: c.emailBody ?? '' })}>Edit</Button>
+          ) : null}
+          {c.automated && c.status === 'active' ? (
+            <Button size="sm" leftIcon={<Send className="h-3.5 w-3.5" />} onClick={() => void openSend(c)}>Send now</Button>
           ) : null}
           {c.automated ? (
             <Button size="sm" variant="outline" loading={busy} leftIcon={c.status === 'active' ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
@@ -264,17 +269,18 @@ export function Campaigns({ selectedUsers, onClearSelected }: { selectedUsers: s
         {people ? <Recipients campaignId={people.id} history sentOnly={people.status === 'sent'} /> : null}
       </Modal>
 
-      <Modal open={Boolean(confirm)} onClose={() => setConfirm(null)} size="lg" title="Send to everyone in this audience?"
+      <Modal open={Boolean(confirm)} onClose={() => setConfirm(null)} size="lg" title="Send this campaign now?"
         footer={<div className="flex justify-end gap-2"><Button variant="ghost" onClick={() => setConfirm(null)}>Cancel</Button>
-          <Button loading={busy} disabled={!confirm?.total} onClick={() => void run(() => api.post(`/admin/engagement/campaigns/${confirm!.campaign.id}/send`, { confirmRecipients: confirm!.total }), 'Campaign sent').then(() => setConfirm(null))}>
-            Send to {confirm?.total} users
+          <Button loading={busy} disabled={!count} onClick={() => void run(() => api.post(`/admin/engagement/campaigns/${confirm!.campaign.id}/send`, { confirmRecipients: count }), 'Campaign sent').then(() => setConfirm(null))}>
+            Send to {count} users
           </Button></div>}>
         {confirm ? (
           <div className="space-y-3">
             <p className="text-sm text-muted-foreground">
               “{confirm.campaign.title}” goes by {confirm.campaign.channels.join(', ')}. Of {confirm.total} users, {confirm.push} will get push and {confirm.email} will get email. This cannot be undone.
+              {confirm.campaign.automated ? ' Sending now ignores the send time and per-user daily limits. Opt-outs still apply, and nobody gets this campaign twice today.' : ''}
             </p>
-            <Recipients campaignId={confirm.campaign.id} />
+            <Recipients campaignId={confirm.campaign.id} forSend />
           </div>
         ) : null}
       </Modal>

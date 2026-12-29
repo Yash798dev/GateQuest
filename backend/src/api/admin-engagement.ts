@@ -10,7 +10,7 @@ import { addDaysToKey, istDayKey } from '../utils/dates';
 import { extractKeys, sanitizeQuestion, questionListInclude } from '../services/questionService';
 import { dailySeries, funnel, overview, performance, readRange } from '../services/engagement/analytics';
 import { AUDIENCES, FactsFilter, SEGMENT_LABELS, countFacts, inactiveDays, queryFacts } from '../services/engagement/audience';
-import { CATEGORIES, CHANNELS, audienceFor, compose, ensureCampaigns, previewRecipients, processQueue, queueCustom } from '../services/engagement/campaigns';
+import { CATEGORIES, CHANNELS, audienceFor, compose, ensureCampaigns, previewRecipients, processQueue, queueAdminSend, queueCustom } from '../services/engagement/campaigns';
 import { challengeStats, ensureChallenge, verifiedQuestionWhere } from '../services/engagement/challenge';
 import { emailConfigured, sendEmail } from '../services/engagement/email';
 import { cronSecret, frontendUrl, publicApiUrl, emailWebhookSecret, emailConfig } from '../services/engagement/env';
@@ -278,7 +278,7 @@ router.post('/campaigns/:id/test', handle(async (req, res) => {
 
 router.get('/campaigns/:id/recipients', handle(async (req, res) => {
   const campaign = await campaignOr404(req.params.id);
-  const plan = await previewRecipients(campaign);
+  const plan = await previewRecipients(campaign, req.query.mode === 'send');
   const reaching = (channel: string) => plan.filter(p => p.channels[channel] === null).length;
   const search = typeof req.query.search === 'string' ? req.query.search.trim().toLowerCase() : '';
   const matching = search ? plan.filter(p => `${p.user.fullName} ${p.user.email}`.toLowerCase().includes(search)) : plan;
@@ -286,6 +286,8 @@ router.get('/campaigns/:id/recipients', handle(async (req, res) => {
   res.json({
     // total is everyone in the audience; the send confirmation repeats it
     total: plan.length,
+    // people who would get at least one message
+    reaching: plan.filter(p => Object.values(p.channels).includes(null)).length,
     push: reaching('push'),
     email: reaching('email'),
     inapp: reaching('inapp'),
@@ -297,8 +299,17 @@ router.get('/campaigns/:id/recipients', handle(async (req, res) => {
 /** Bulk send. The caller must repeat the recipient count it showed the administrator. */
 router.post('/campaigns/:id/send', handle(async (req, res) => {
   const campaign = await campaignOr404(req.params.id);
-  if (campaign.type !== 'custom') throw new Invalid('Automated campaigns send themselves', 409);
   const expected = z.number().int().min(0).parse(req.body?.confirmRecipients);
+  if (campaign.type !== 'custom') {
+    if (campaign.status !== 'active') throw new Invalid('Resume this campaign before sending it', 409);
+    const reaching = (await previewRecipients(campaign, true)).filter(p => Object.values(p.channels).includes(null)).length;
+    if (!reaching) throw new Invalid('Nobody can receive this right now', 409);
+    if (expected !== reaching) throw new Invalid(`This would now reach ${reaching} users. Review and confirm again.`, 409);
+    const queued = await queueAdminSend(campaign);
+    await audit(req, 'CAMPAIGN_SENT', 'campaign', campaign.id, { recipients: reaching, queued, manual: true });
+    res.json({ queued, dispatched: await processQueue(100) });
+    return undefined;
+  }
   const audience = await audienceFor(campaign);
   if (!audience.length) throw new Invalid('Nobody matches this audience', 409);
   if (expected !== audience.length) throw new Invalid(`The audience is now ${audience.length} users. Review and confirm again.`, 409);

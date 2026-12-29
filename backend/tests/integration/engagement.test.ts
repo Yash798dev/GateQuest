@@ -116,6 +116,22 @@ describeDb('engagement', () => {
     expect((await sentBy('inactive_3')).length).toBeGreaterThan(0);
   });
 
+  it('lets an administrator send an automated campaign at once, without doubling up', async () => {
+    const { device: admin } = await makeAdmin();
+    await newStudent('now@test.local');
+    await registeredAt('now@test.local', new Date(now().getTime() - 4 * DAY));
+    // 23:00 India time and automation off: neither stops a send made by hand.
+    at(0, 23);
+    const list = await admin.get('/api/admin/engagement/campaigns');
+    const id = list.body.campaigns.find((c: { type: string }) => c.type === 'daily_challenge').id;
+    const who = await admin.get(`/api/admin/engagement/campaigns/${id}/recipients?mode=send`);
+    expect(who.body).toMatchObject({ reaching: 1, email: 1 });
+    expect((await admin.post(`/api/admin/engagement/campaigns/${id}/send`, { confirmRecipients: 1 })).status).toBe(200);
+    expect(emails).toHaveLength(1);
+    expect((await admin.post(`/api/admin/engagement/campaigns/${id}/send`, { confirmRecipients: 1 })).status).toBe(409);
+    expect(emails).toHaveLength(1);
+  });
+
   it('honours daily caps, quiet hours and unsubscribes', async () => {
     const { device: admin } = await makeAdmin();
     const { device } = await newStudent('caps@test.local');
