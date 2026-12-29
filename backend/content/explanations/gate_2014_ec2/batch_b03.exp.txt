@@ -1,0 +1,583 @@
+# GATE 2014 EC-2 - b03
+
+=== 2014 | EC-2 | 2 | EC | 45
+status: verified
+derived: 30
+@@ concept | Concept: field in an abrupt junction
+The field rises linearly through the uncovered charge and peaks at the metallurgical junction.
+@@ formulas | Key formulas
+$E_{max}=\dfrac{qN_DX_n}{\varepsilon_{si}}$
+@@ understanding | Understanding the question
+Integrate the donor charge across the n-side depletion width.
+@@ solution | Step-by-step solution
+**Given:** $N_D=10^{16}$ cm⁻³, $X_n=0.2$ µm $=2\times10^{-5}$ cm.
+
+**Step 1 - Gauss's law** on the n-side gives $E_{max}=qN_DX_n/\varepsilon$.
+
+**Step 2 - numerator.**
+$$1.6\times10^{-19}\times10^{16}\times2\times10^{-5}=3.2\times10^{-8}\text{ C/cm}^2$$
+
+**Step 3 - divide.**
+$$E=\frac{3.2\times10^{-8}}{1.044\times10^{-12}}=3.07\times10^4\text{ V/cm}=30.7\text{ kV/cm}$$
+@@ final | Final answer
+**30.7 kV/cm**
+@@ mistakes | Common mistakes
+Forgetting to convert µm to cm.
+@@ takeaways | GATE takeaway
+In a P+N junction almost the whole depletion region is on the lightly doped N side.
+
+=== 2014 | EC-2 | 2 | EC | 46
+status: verified
+derived: B
+@@ concept | Concept: charge neutrality
+The exposed charge on both sides of a junction is equal.
+@@ formulas | Key formulas
+$N_Ax_p=N_Dx_n$, $\qquad E_{max}=\dfrac{qN_Ax_p}{\varepsilon}$
+@@ understanding | Understanding the question
+Split the width in inverse proportion to doping, then find the peak field.
+@@ solution | Step-by-step solution
+**Step 1 - split the width.**
+$$\frac{x_p}{x_n}=\frac{N_D}{N_A}=\frac19,\qquad x_p+x_n=3$$
+$$x_p=0.3\ \mu\text m,\quad x_n=2.7\ \mu\text m$$
+
+**Step 2 - peak field.**
+$$E=\frac{1.6\times10^{-19}\times9\times10^{16}\times0.3\times10^{-4}}{1.04\times10^{-12}}$$
+
+**Step 3.** $E=4.15\times10^5$ V/cm
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+2.7 µm is the n-side width, since the lighter doped side is wider.
+@@ option B | correct
+The heavily doped p-side takes one tenth of the width and the field matches.
+@@ option C | incorrect
+The width is right but the field is ten times too small.
+@@ option D | incorrect
+2.1 µm does not satisfy the charge balance for these dopings.
+@@ takeaways | GATE takeaway
+Depletion goes mostly into the lightly doped side.
+
+=== 2014 | EC-2 | 2 | EC | 47
+status: verified
+derived: C
+@@ concept | Concept: clipper with resistance
+When the diode conducts, the output is not clamped flat because R2 is in series.
+@@ understanding | Understanding the question
+Find when the diode conducts and the output in both states.
+@@ solution | Step-by-step solution
+**Turn-on level:** the diode conducts when $V_i>2+0.7=2.7$ V.
+
+**Diode OFF** ($V_i<2.7$): no current, so $V_o=V_i$. Minimum $=-5$ V.
+
+**Diode ON** ($V_i>2.7$):
+$$V_o=2.7+(V_i-2.7)\frac{R_2}{R_1+R_2}$$
+
+At the peak $V_i=5$:
+$$V_o=2.7+\frac{2.3}{2}=3.85\text{ V}$$
+@@ final | Final answer
+**Option C - −5 and 3.85.**
+@@ option A | incorrect
+A maximum of 2.7 V would need R2 to be zero, giving a hard clamp.
+@@ option B | incorrect
+The negative half passes through unchanged, so the minimum cannot be 2.7 V.
+@@ option C | correct
+The negative peak passes fully and the positive peak is divided above 2.7 V.
+@@ option D | incorrect
+The output follows the input down to -5 V and never reaches 5 V.
+@@ takeaways | GATE takeaway
+A resistor in the diode branch gives soft clipping: slope R2/(R1+R2).
+
+=== 2014 | EC-2 | 2 | EC | 48
+status: verified
+derived: C
+@@ concept | Concept: diode-connected MOSFET
+With gate tied to drain, $V_{DS}=V_{GS}$, so the transistor is always in saturation.
+@@ formulas | Key formulas
+$I_D=K(V_{GS}-V_T)^2$
+@@ understanding | Understanding the question
+Use the square law at both operating points and take the ratio.
+@@ solution | Step-by-step solution
+**Step 1.** $V_{GS}=V_D$, and $V_{DS}>V_{GS}-V_T$, so saturation.
+
+**Step 2 - ratio.**
+$$\frac{I_{D2}}{I_{D1}}=\left(\frac{2-0.8}{1.6-0.8}\right)^2=\left(\frac{1.2}{0.8}\right)^2=2.25$$
+
+**Step 3.** $I_{D2}=0.5\times2.25=1.125$ mA
+@@ final | Final answer
+**Option C - 1.125 mA.**
+@@ option A | incorrect
+0.625 assumes the current is proportional to the drain voltage.
+@@ option B | incorrect
+0.75 assumes a linear dependence on the overdrive voltage.
+@@ option C | correct
+The current follows the square of the overdrive, which rises by 1.5 times.
+@@ option D | incorrect
+1.5 is only the overdrive ratio, not multiplied correctly by the old current.
+@@ takeaways | GATE takeaway
+Ratios cancel K, so you never need to compute it.
+
+=== 2014 | EC-2 | 2 | EC | 49
+status: verified
+derived: 0.88
+@@ concept | Concept: series MOSFETs
+Both carry the same current; the one able to supply less stays in saturation and sets it.
+@@ formulas | Key formulas
+$I_D=K(V_{GS}-V_t)^2$ (saturation)
+@@ understanding | Understanding the question
+Find each gate drive and decide which transistor limits the current.
+@@ solution | Step-by-step solution
+**Step 1 - gate voltages.** The divider between 12 V and ground gives 6 V at the upper gate. The lower gate is at 0 V.
+
+**Step 2 - drives.**
+
+| Device | $\lvert V_{GS}\rvert$ | Saturation current |
+|---|---|---|
+| PMOS (source 12 V) | $12-6=6$ V | $0.1(4)^2=1.6$ mA |
+| NMOS (source −5 V) | $0-(-5)=5$ V | $0.1(3)^2=0.9$ mA |
+
+**Step 3.** Only one current can flow. The NMOS cannot exceed 0.9 mA, so it is in **saturation** and the PMOS drops into the **linear region**.
+$$I_D=0.9\text{ mA}$$
+@@ final | Final answer
+**0.9 mA**
+@@ mistakes | Common mistakes
+Choosing 1.6 mA, which the NMOS cannot carry.
+@@ takeaways | GATE takeaway
+Series current sources: the smaller one wins.
+
+=== 2014 | EC-2 | 2 | EC | 50
+status: verified
+derived: C
+@@ concept | Concept: edge-triggered flip-flops
+A negative-edge D flip-flop copies D only at each falling clock edge.
+@@ formulas | Key formulas
+$Q_{next}=D$ at the active edge, $\quad y=Q_1Q_2$
+@@ understanding | Understanding the question
+Sample X1 and X2 at every falling edge and AND the results.
+@@ solution | Step-by-step solution
+**Step 1 - note the bubble** on the clock inputs: they respond to **falling** edges.
+
+**Step 2 - sample the inputs.**
+
+| Falling edge | $X_1$ | $X_2$ | $y=Q_1Q_2$ |
+|---|---|---|---|
+| 1st | 0 | 0 | 0 |
+| 2nd | 1 | 0 | 0 |
+| 3rd | 1 | 0 | 0 |
+| 4th | 1 | 1 | **1** |
+
+**Step 3.** $y$ stays low until the fourth falling edge and then goes high. That is **W3**. The narrow glitches between edges are ignored.
+@@ final | Final answer
+**Option C - W3.**
+@@ option A | incorrect
+W1 goes high for one period earlier, when X2 is still 0 at the sampling edge.
+@@ option B | incorrect
+W2 follows changes between edges, which an edge-triggered flip-flop ignores.
+@@ option C | correct
+It rises only after the edge where both sampled inputs are 1.
+@@ option D | incorrect
+W4 corresponds to following the clock level instead of sampled data.
+@@ takeaways | GATE takeaway
+Mark the active edges first; everything between them is irrelevant.
+
+=== 2014 | EC-2 | 2 | EC | 51
+status: verified
+derived: D
+@@ concept | Concept: JK counter analysis
+Write the J and K inputs from the wiring, then step the state clock by clock.
+@@ formulas | Key formulas
+JK: 10 sets, 01 resets, 11 toggles, 00 holds
+@@ understanding | Understanding the question
+Trace the state sequence starting from 00.
+@@ solution | Step-by-step solution
+**Step 1 - wiring.** $J_1=\overline{Q_2}$, $K_1=Q_2$, $J_2=Q_1$, $K_2=\overline{Q_1}$.
+
+So each flip-flop simply loads: $Q_1^+=\overline{Q_2}$ and $Q_2^+=Q_1$.
+
+**Step 2 - step through.**
+
+| Clock | $Q_1$ | $Q_2$ |
+|---|---|---|
+| 0 | 0 | 0 |
+| 1 | 1 | 0 |
+| 2 | 1 | 1 |
+| 3 | 0 | 1 |
+| 4 | 0 | 0 |
+
+**Step 3.** $Q_1$: **0 1 1 0 0 …** (a Johnson counter).
+@@ final | Final answer
+**Option D - 01100…**
+@@ option A | incorrect
+Q1 returns to 0 after two consecutive ones, so it cannot show three ones in a row.
+@@ option B | incorrect
+An alternating sequence would need Q1 to toggle on every clock.
+@@ option C | incorrect
+Q1 becomes 1 on the very first clock, so the second bit cannot be 0.
+@@ option D | correct
+It matches the 2-bit Johnson counter sequence of the state table.
+@@ takeaways | GATE takeaway
+J = D and K = D' turns a JK into a D flip-flop.
+
+=== 2014 | EC-2 | 2 | EC | 52
+status: verified
+derived: D
+@@ concept | Concept: memory-mapped I/O
+The IO/M̄ line tells whether the address is for memory or an I/O port.
+@@ understanding | Understanding the question
+Find the address and cycle type that enable both select inputs.
+@@ solution | Step-by-step solution
+**Step 1 - cycle type.** $IO/\overline M$ goes to the active-low enable $\overline{G}_{2A}$, so the decoder works only when $IO/\overline M=0$: a **memory** cycle. $\overline{RD}$ must also be low: a read.
+
+**Step 2 - low address byte.** $G_1$ needs $A_7..A_3=11111$, and output 0 needs $A_2A_1A_0=000$: low byte $=$ F8H.
+
+**Step 3 - high byte.** $DS_2$ needs $A_{15}..A_{11}=11111$ and $A_{10}A_9A_8=000$: high byte $=$ F8H.
+
+**Step 4.** A memory read from F8F8H: **LDA F8F8H**.
+@@ final | Final answer
+**Option D - LDA F8F8H.**
+@@ option A | incorrect
+MVI loads a constant from the instruction itself and reads no external device.
+@@ option B | incorrect
+The IN instruction makes IO/M high, which disables the decoder.
+@@ option C | incorrect
+OUT writes data to a device and also makes IO/M high, so nothing is read in.
+@@ option D | correct
+It performs a memory read with exactly the address the logic decodes.
+@@ takeaways | GATE takeaway
+IO/M low in the enable path means memory-mapped I/O.
+
+=== 2014 | EC-2 | 2 | EC | 53
+status: verified
+derived: 9.9
+@@ concept | Concept: discrete convolution
+Sum the products of pairs whose indices add up to n.
+@@ formulas | Key formulas
+$y[n]=\displaystyle\sum_kx[k]\,x[n-k]$
+@@ understanding | Understanding the question
+Add the products for index pairs summing to 4.
+@@ solution | Step-by-step solution
+**Pairs** $(k,4-k)$ with both indices in range:
+
+| $k$ | $x[k]$ | $x[4-k]$ | product |
+|---|---|---|---|
+| 0 | 0 | 4 | 0 |
+| 1 | 1 | 3 | 3 |
+| 2 | 2 | 2 | 4 |
+| 3 | 3 | 1 | 3 |
+| 4 | 4 | 0 | 0 |
+
+$$y[4]=0+3+4+3+0=10$$
+@@ final | Final answer
+**10**
+@@ takeaways | GATE takeaway
+For a single output sample, do not convolve the whole sequence.
+
+=== 2014 | EC-2 | 2 | EC | 54
+status: verified
+derived: A
+@@ concept | Concept: DC gain of a first-order system
+The sum of the impulse response equals $H(z)$ at $z=1$.
+@@ formulas | Key formulas
+$H(z)=\dfrac{\beta}{1-\alpha z^{-1}}$, $\qquad\sum h[n]=H(1)$
+@@ understanding | Understanding the question
+Relate the sum of h[n] to the coefficients.
+@@ solution | Step-by-step solution
+**Step 1 - impulse response.** $h[n]=\beta\alpha^nu[n]$, with $|\alpha|<1$ for stability.
+
+**Step 2 - sum the geometric series.**
+$$\sum h[n]=\frac{\beta}{1-\alpha}=2$$
+
+**Step 3 - rearrange.**
+$$\alpha=1-\frac\beta2$$
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It follows directly from the geometric series result β/(1 − α) = 2.
+@@ option B | incorrect
+The sign is wrong; this relation would give an impulse response sum of -2.
+@@ option C | incorrect
+This relation does not make the geometric series equal 2 for all values.
+@@ option D | incorrect
+Negative proportionality likewise does not satisfy the sum condition.
+@@ takeaways | GATE takeaway
+The sum of all samples of h[n] is the DC gain, which is simply H(z) evaluated at z = 1.
+
+=== 2014 | EC-2 | 2 | EC | 55
+status: verified
+derived: 0.19
+@@ concept | Concept: Parseval's theorem
+Energy computed in time equals energy computed in frequency.
+@@ formulas | Key formulas
+$\operatorname{sinc}(at)\leftrightarrow\dfrac1a\operatorname{rect}\left(\dfrac fa\right)$, $\quad\int|x|^2dt=\int|X|^2df$
+@@ understanding | Understanding the question
+Evaluate the energy of the sinc pulse in the frequency domain.
+@@ solution | Step-by-step solution
+Here $\operatorname{sinc}(x)=\dfrac{\sin\pi x}{\pi x}$.
+
+**Step 1 - transform.** $\operatorname{sinc}(5t)$ becomes a rectangle of height $\tfrac15$ and width 5.
+
+**Step 2 - Parseval.**
+$$\int\operatorname{sinc}^2(5t)\,dt=\left(\frac15\right)^2\times5=\frac15=0.2$$
+@@ final | Final answer
+**0.2**
+@@ takeaways | GATE takeaway
+Useful result to memorise: the integral of sinc²(at) over all time equals 1/a.
+
+=== 2014 | EC-2 | 2 | EC | 56
+status: verified
+derived: C
+@@ concept | Concept: decoupled state equations
+A diagonal state matrix gives independent first-order equations.
+@@ formulas | Key formulas
+$\dot x=ax\Rightarrow x(t)=x(0)e^{at}$
+@@ understanding | Understanding the question
+Solve each state separately and apply the initial values.
+@@ solution | Step-by-step solution
+**State 1:** $\dot x_1=-x_1\Rightarrow x_1=x_1(0)e^{-t}=e^{-t}$
+
+**State 2:** $\dot x_2=-2x_2\Rightarrow x_2=x_2(0)e^{-2t}=-e^{-2t}$
+
+**Check** at $t=0$: $(1,-1)$ ✓
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+Constant states do not satisfy the differential equations.
+@@ option B | incorrect
+The initial values would be -1 and 2, and the second decay rate is wrong.
+@@ option C | correct
+Both the initial values and the two decay rates are correct.
+@@ option D | incorrect
+This starts at -1 and -2, contradicting the given initial conditions.
+@@ takeaways | GATE takeaway
+Check t = 0 first: it eliminates three options here.
+
+=== 2014 | EC-2 | 2 | EC | 57
+status: verified
+derived: 0.49
+@@ concept | Concept: velocity error constant
+A starting slope of −20 dB/decade shows one integrator; its gain is read from the low-frequency line.
+@@ formulas | Key formulas
+$e_{ss}=\dfrac1{K_v}$, low-frequency asymptote $=20\log\dfrac{K_v}{\omega}$
+@@ understanding | Understanding the question
+Read the velocity error constant from the low-frequency line of the plot and invert it.
+@@ solution | Step-by-step solution
+**Step 1 - system type.** The initial slope is −20 dB/decade, so there is one pole at the origin.
+
+**Step 2 - read a point** on the first line: 26.02 dB at $\omega=0.1$.
+$$20\log\frac{K_v}{0.1}=26.02\Rightarrow\frac{K_v}{0.1}=20$$
+
+**Step 3.** $K_v=2$
+
+**Step 4.** $e_{ss}=\dfrac1{K_v}=0.5$
+@@ final | Final answer
+**0.5**
+@@ mistakes | Common mistakes
+Reading 26.02 dB as the gain constant itself (that would give $K=20$).
+@@ takeaways | GATE takeaway
+For type 1, extend the first line: it crosses 0 dB at ω = Kv.
+
+=== 2014 | EC-2 | 2 | EC | 58
+status: verified
+derived: A
+@@ concept | Concept: controllable canonical form
+When the input drives a chain of integrators with feedback to the first summer, the system is controllable for any coefficients.
+@@ formulas | Key formulas
+$A=\begin{bmatrix}0&1&0\\0&0&1\\a_1&a_2&a_3\end{bmatrix}$, $\ B=\begin{bmatrix}0\\0\\1\end{bmatrix}$
+@@ understanding | Understanding the question
+Write the state model and see which property holds for all coefficient values.
+@@ solution | Step-by-step solution
+**Step 1 - read the graph.** $\dot x_1=x_2$, $\dot x_2=x_3$, $\dot x_3=a_1x_1+a_2x_2+a_3x_3+u$.
+
+**Step 2 - controllability matrix.**
+$$[B\ AB\ A^2B]=\begin{bmatrix}0&0&1\\0&1&a_3\\1&a_3&a_2+a_3^2\end{bmatrix}$$
+Its determinant is $-1$, never zero.
+
+**Step 3 - others.** Observability depends on $c_1,c_2,c_3$ (all could be zero). Stability depends on the signs of $a_1,a_2,a_3$.
+@@ final | Final answer
+**Option A - always controllable.**
+@@ option A | correct
+The controllability determinant is -1 whatever the coefficient values are.
+@@ option B | incorrect
+With all output gains zero, for example, nothing can be observed.
+@@ option C | incorrect
+Positive feedback coefficients would give an unstable system.
+@@ option D | incorrect
+Suitable negative coefficients make all the poles stable.
+@@ takeaways | GATE takeaway
+Controllable canonical form = controllable by construction.
+
+=== 2014 | EC-2 | 2 | EC | 59
+status: verified
+derived: 0.34
+@@ concept | Concept: median of an exponential
+Equal output probabilities mean the threshold is the median of the input.
+@@ formulas | Key formulas
+$F_X(x)=1-e^{-2x}$
+@@ understanding | Understanding the question
+Find the point that splits the probability into two halves.
+@@ solution | Step-by-step solution
+**Step 1 - condition.** $P(X<T)=0.5$
+
+**Step 2 - use the CDF.**
+$$1-e^{-2T}=0.5\Rightarrow e^{-2T}=0.5$$
+
+**Step 3.** $T=\dfrac{\ln2}{2}=0.347$
+@@ final | Final answer
+**0.347**
+@@ mistakes | Common mistakes
+Using the mean $1/2$. For a skewed distribution the mean is not the median.
+@@ takeaways | GATE takeaway
+Exponential median = ln 2 / λ.
+
+=== 2014 | EC-2 | 2 | EC | 60
+status: verified
+derived: C
+@@ concept | Concept: coherent orthogonal BFSK
+Orthogonal signalling has half the squared distance of antipodal signalling.
+@@ formulas | Key formulas
+$P_e=Q\left(\sqrt{E_b/N_0}\right)$, $\qquad E_b=\dfrac{\alpha^2T_b}{2}$
+@@ understanding | Understanding the question
+Compute the bit energy and apply the BFSK error formula.
+@@ solution | Step-by-step solution
+**Step 1 - bit duration.** $T_b=1/500000=2$ µs.
+
+**Step 2 - bit energy.**
+$$E_b=\frac{(4\times10^{-3})^2\times2\times10^{-6}}{2}=16\times10^{-12}\text{ J}$$
+
+**Step 3 - noise.** $N_0=2\times0.5\times10^{-12}=10^{-12}$
+
+**Step 4.**
+$$P_e=Q\left(\sqrt{16}\right)=Q(4)$$
+@@ final | Final answer
+**Option C - Q(4).**
+@@ option A | incorrect
+Q(2) would require a bit energy four times smaller than the one computed.
+@@ option B | incorrect
+It comes from using Eb over 2 N0 instead of Eb over N0.
+@@ option C | correct
+Here Eb/N0 equals 16, and its square root gives the argument 4.
+@@ option D | incorrect
+It is the antipodal formula with 2 Eb/N0, which applies to BPSK.
+@@ takeaways | GATE takeaway
+BPSK: Q(√(2Eb/N0)). Orthogonal BFSK: Q(√(Eb/N0)).
+
+=== 2014 | EC-2 | 2 | EC | 61
+status: verified
+derived: 3.9
+@@ concept | Concept: Wiener-Khinchin theorem
+The autocorrelation is the inverse Fourier transform of the power spectral density.
+@@ formulas | Key formulas
+$R_X(\tau)=\displaystyle\int S_X(f)e^{j2\pi f\tau}df$
+@@ understanding | Understanding the question
+Find the autocorrelation at the given lag and multiply by π.
+@@ solution | Step-by-step solution
+**Step 1 - autocorrelation.**
+$$R_X(\tau)=\frac1W\int_{-W}^{W}\cos2\pi f\tau\,df=\frac{\sin2\pi W\tau}{\pi W\tau}$$
+
+**Step 2 - put $\tau=1/(4W)$.** $2\pi W\tau=\pi/2$ and $\pi W\tau=\pi/4$:
+$$R_X=\frac{1}{\pi/4}=\frac4\pi$$
+
+**Step 3.** $\pi R_X=4$
+@@ final | Final answer
+**4**
+@@ takeaways | GATE takeaway
+Rectangular PSD ↔ sinc autocorrelation.
+
+=== 2014 | EC-2 | 2 | EC | 62
+status: verified
+derived: 59.9
+@@ concept | Concept: two-stage frequency translation
+Track where the spectrum sits after each multiplication and filter.
+@@ formulas | Key formulas
+Multiplying by $\cos2\pi f_0t$ shifts the spectrum by $\pm f_0$
+@@ understanding | Understanding the question
+Follow the positive-frequency band through the chain.
+@@ solution | Step-by-step solution
+**Step 1 - first multiplier.** The band $[B,A]$ moves to $f_c\pm[B,A]$: a DSB signal.
+
+**Step 2 - high-pass at $f_c$.** Only the upper sideband survives: $[f_c+40,\ f_c+100]$.
+
+**Step 3 - second multiplier** at $f_c+100$. Differences: $0$ to $60$ Hz. Sums: near $2f_c$.
+
+**Step 4 - low-pass at $f_c$.** Keeps $0$ to $60$ Hz.
+
+**Bandwidth** $=A-B=60$ Hz.
+@@ final | Final answer
+**60 Hz**
+@@ mistakes | Common mistakes
+Answering 100 Hz. The second carrier is offset by $A$, so the band is inverted and starts at zero.
+@@ takeaways | GATE takeaway
+Draw the positive-frequency band after every block.
+
+=== 2014 | EC-2 | 2 | EC | 63
+status: verified
+derived: A
+@@ concept | Concept: polarization
+Compare the amplitudes and the phase difference of the two transverse components.
+@@ formulas | Key formulas
+Wave along $+z$: $E_y$ leading $E_x$ (by $0$ to $180^\circ$) is left-handed
+@@ understanding | Understanding the question
+Write both components as cosines and compare them.
+@@ solution | Step-by-step solution
+**Step 1 - convert the y component.**
+$$-4\sin(\theta+45^\circ)=4\cos(\theta+135^\circ)$$
+
+**Step 2 - phase difference.** $\delta=135^\circ-30^\circ=105^\circ$
+
+**Step 3 - shape.** Amplitudes 3 and 4 are unequal and $\delta\ne0,180^\circ$: **elliptical**.
+
+**Step 4 - hand.** $E_y$ leads $E_x$ for a wave going in $+z$: **left**-handed (IEEE convention).
+@@ final | Final answer
+**Option A - left elliptical.**
+@@ option A | correct
+Unequal amplitudes with the y component leading give left elliptical polarization.
+@@ option B | incorrect
+Circular polarization needs equal amplitudes and exactly 90 degrees of phase.
+@@ option C | incorrect
+Right-handed rotation would need the y component to lag.
+@@ option D | incorrect
+The amplitudes differ, so the wave cannot be circular.
+@@ takeaways | GATE takeaway
+Circular needs both equal amplitude and 90° phase.
+
+=== 2014 | EC-2 | 2 | EC | 64
+status: verified
+derived: 32.99
+@@ concept | Concept: half-wave line
+A half-wavelength section repeats its load impedance at the input.
+@@ formulas | Key formulas
+$Z_{in}(\lambda/2)=Z_L$
+@@ understanding | Understanding the question
+Combine the line's input impedance with the shunt resistor.
+@@ solution | Step-by-step solution
+**Step 1 - line input.** $L=0.5\lambda$, so the line presents $Z_L=50\ \Omega$. (It is also a matched load.)
+
+**Step 2 - parallel combination** at node A:
+$$Z_{in}=\frac{100\times50}{150}=33.33\ \Omega$$
+@@ final | Final answer
+**33.33 Ω**
+@@ takeaways | GATE takeaway
+λ/2 repeats the load; λ/4 inverts it.
+
+=== 2014 | EC-2 | 2 | EC | 65
+status: verified
+derived: 1.9
+@@ concept | Concept: waveguide cut-off frequencies
+Each mode's cut-off depends on the number of half-waves across each side.
+@@ formulas | Key formulas
+$f_c=\dfrac c2\sqrt{\left(\dfrac ma\right)^2+\left(\dfrac nb\right)^2}$
+@@ understanding | Understanding the question
+Set up the mean condition and solve for b.
+@@ solution | Step-by-step solution
+**Step 1.** $f_{10}=\dfrac{c}{2a}$, $\ f_{20}=\dfrac{2c}{2a}$, mean $=\dfrac{c}{2}\cdot\dfrac{1.5}{a}$.
+
+**Step 2 - TE₁₁.**
+$$\sqrt{\frac1{a^2}+\frac1{b^2}}=\frac{1.5}{a}$$
+
+**Step 3 - square.**
+$$\frac1{b^2}=\frac{1.25}{a^2}=\frac{1.25}{5}=\frac14$$
+
+**Step 4.** $b=2$ cm
+@@ final | Final answer
+**2 cm**
+@@ takeaways | GATE takeaway
+Cancel c/2 from every term before solving.

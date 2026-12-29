@@ -1,0 +1,642 @@
+# GATE 2012 EC - b03
+
+=== 2012 | EC | 1 | EC | 45
+status: verified
+derived: A
+@@ concept | Concept: divergence in spherical coordinates
+Only the radial term is present for a purely radial field.
+@@ formulas | Key formulas
+$\nabla\cdot\mathbf A=\dfrac1{r^2}\dfrac{d}{dr}\left(r^2A_r\right)$
+@@ understanding | Understanding the question
+Apply the spherical divergence formula and set it to zero.
+@@ solution | Step-by-step solution
+**Step 1:** $r^2A_r=kr^{n+2}$
+
+**Step 2:**
+$$\nabla\cdot\mathbf A=k(n+2)r^{n-1}$$
+
+**Step 3:** zero for all $r$ requires $n=-2$, the inverse-square field.
+@@ final | Final answer
+**Option A - −2.**
+@@ option A | correct
+An inverse-square radial field has zero divergence away from the origin.
+@@ option B | incorrect
+With n = 2 the divergence is 4kr, which is not zero.
+@@ option C | incorrect
+With n = 1 the divergence is the constant 3k, the position vector case.
+@@ option D | incorrect
+With n = 0 the divergence is 2k/r, which is not zero.
+@@ takeaways | GATE takeaway
+Inverse-square fields are divergence-free, like a point charge.
+
+=== 2012 | EC | 1 | EC | 46
+status: verified
+derived: C
+@@ concept | Concept: geometric series
+Add the probabilities of success on the first, third, fifth and later odd tosses.
+@@ formulas | Key formulas
+$\displaystyle\sum_{k=0}^\infty ar^k=\dfrac{a}{1-r}$
+@@ understanding | Understanding the question
+Sum the probabilities for an odd number of tosses.
+@@ solution | Step-by-step solution
+**Step 1:** $P(1)+P(3)+P(5)+\ldots=\tfrac12+\tfrac18+\tfrac1{32}+\ldots$
+
+**Step 2:** first term $\tfrac12$, ratio $\tfrac14$.
+
+**Step 3:**
+$$\frac{1/2}{1-1/4}=\frac23$$
+@@ final | Final answer
+**Option C - 2/3.**
+@@ option A | incorrect
+1/3 is the probability that the number of tosses is even.
+@@ option B | incorrect
+Odd and even counts are not equally likely, since the first toss comes first.
+@@ option C | correct
+The infinite series of odd-toss probabilities adds to two thirds.
+@@ option D | incorrect
+3/4 is the chance of finishing within two tosses, a different event.
+@@ takeaways | GATE takeaway
+The player who starts first wins with probability 2/3.
+
+=== 2012 | EC | 1 | EC | 47
+status: verified
+derived: A
+@@ concept | Concept: inverter operating regions
+With matched devices the switching point is at half the supply.
+@@ formulas | Key formulas
+PMOS linear when $V_{out}>V_{in}+|V_{tp}|$
+@@ understanding | Understanding the question
+Find the input range for which the PMOS stays in the linear region.
+@@ solution | Step-by-step solution
+**Step 1:** matched devices give a switching point $V_M=2.5$ V.
+
+**Step 2:** M1 is linear when $V_{out}>V_{in}+1$. At that boundary, equating currents
+$$(V_{in}-1)^2=(4-V_{in})^2\Rightarrow V_{in}=2.5\text{ V}$$
+
+**Step 3:** so M1 is linear for any $V_{in}<2.5$ V.
+
+**Step 4:** the only option lying completely inside this range is $V_{in}<1.875$ V.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Every input below 1.875 V lies well within the region where M1 is linear.
+@@ option B | incorrect
+This range extends beyond 2.5 V, where M1 is saturated or nearly off.
+@@ option C | incorrect
+For high inputs the PMOS is saturated or cut off, not linear.
+@@ option D | incorrect
+M1 cannot be linear over the whole range, since it cuts off above 4 V.
+@@ takeaways | GATE takeaway
+PMOS of an inverter is linear when the input is low.
+
+=== 2012 | EC | 1 | EC | 48
+status: verified
+derived: D
+@@ concept | Concept: MAP receiver
+For each received value, choose the input with the larger joint probability.
+@@ understanding | Understanding the question
+Compare the joint probabilities for both possible channel outputs.
+@@ solution | Step-by-step solution
+**Step 1 - output 0:** $P(0,0)=\tfrac{63}{80}$, $P(1,0)=\tfrac1{80}$ → decide 0.
+
+**Step 2 - output 1:** $P(0,1)=\tfrac9{80}$, $P(1,1)=\tfrac7{80}$ → still decide **0**.
+
+**Step 3:** the receiver always says 0, so it errs only when 1 is sent:
+$$P_e=\frac1{10}$$
+@@ final | Final answer
+**Option D - 1/10.**
+@@ option A | incorrect
+7/80 is one joint probability and not the total error of the best receiver.
+@@ option B | incorrect
+63/80 is the probability of sending and receiving a zero, a correct event.
+@@ option C | incorrect
+9/10 is the probability of being correct with the always-zero decision.
+@@ option D | correct
+Deciding 0 every time is wrong only for the one tenth of ones sent.
+@@ mistakes | Common mistakes
+Assuming the receiver simply outputs what it receives, which gives an error of 1/8.
+@@ takeaways | GATE takeaway
+A very strong prior can override the channel output.
+
+=== 2012 | EC | 1 | EC | 49
+status: verified
+derived: B
+@@ concept | Concept: phase deviation
+PM deviation follows m(t), while FM deviation follows its integral.
+@@ formulas | Key formulas
+$\Delta\phi_{PM}=k_p\max|m|$, $\quad\Delta\phi_{FM}=2\pi k_f\max\left|\displaystyle\int_0^tm\,d\tau\right|$
+@@ understanding | Understanding the question
+Compute both deviations and equate them.
+@@ solution | Step-by-step solution
+**Step 1:** $\Delta\phi_{PM}=2k_p$
+
+**Step 2:** integrating the square wave gives a triangle that rises to $2\times2=4$. So $\Delta\phi_{FM}=8\pi k_f$.
+
+**Step 3:**
+$$2k_p=8\pi k_f\Rightarrow\frac{k_p}{k_f}=4\pi$$
+@@ final | Final answer
+**Option B - 4π.**
+@@ option A | incorrect
+This ignores the amplitude factor of 2 on the phase modulation side.
+@@ option B | correct
+Setting the PM deviation 2kp equal to the FM deviation 8π kf gives a ratio of four pi.
+@@ option C | incorrect
+This would follow from an integral peak of 2 instead of 4.
+@@ option D | incorrect
+This needs the integral peak to be only 1, which underestimates the area.
+@@ takeaways | GATE takeaway
+The integral of a square wave is a triangle: peak = amplitude × half period.
+
+=== 2012 | EC | 1 | EC | 50
+status: review
+derived: MTA
+note: Official key: Marks to All; the given mode is below cut-off.
+@@ concept | Concept: waveguide cut-off
+A mode propagates only when the operating frequency exceeds its cut-off frequency.
+@@ formulas | Key formulas
+$f_c=\dfrac c2\sqrt{\left(\dfrac ma\right)^2+\left(\dfrac nb\right)^2}$
+@@ understanding | Understanding the question
+Identify the mode and compare the operating frequency with its cut-off.
+@@ solution | Step-by-step solution
+**Step 1:** $\dfrac{m\pi}{a}=209.4\Rightarrow m=2$; $\dfrac{n\pi}{b}=261.8\Rightarrow n=1$. Mode TE₂₁.
+
+**Step 2:** $f=\dfrac{6.283\times10^{10}}{2\pi}=10$ GHz
+
+**Step 3:**
+$$f_c=1.5\times10^8\sqrt{66.7^2+83.3^2}=16\text{ GHz}$$
+
+**Step 4:** $f<f_c$, so the mode is **evanescent**: β is imaginary and there is no travelling wave. The options assume propagation, and **marks were awarded to all**.
+@@ final | Final answer
+**Marks to All** - the TE₂₁ mode is below cut-off at 10 GHz.
+@@ option A | incorrect
+This holds only for a propagating mode, above its cut-off frequency.
+@@ option B | incorrect
+Phase velocity equals c only for a TEM wave, which a hollow guide lacks.
+@@ option C | incorrect
+A hollow metal waveguide never has a phase velocity below c.
+@@ option D | incorrect
+A decaying field is not properly described by a zero phase velocity.
+@@ takeaways | GATE takeaway
+Always check cut-off before using waveguide velocity formulas.
+
+=== 2012 | EC | 1 | EC | 51
+status: verified
+derived: B
+@@ concept | Concept: active high-pass filter
+A series capacitor at the input blocks DC and passes high frequencies.
+@@ formulas | Key formulas
+$H(s)=-\dfrac{R_2}{R_1+1/sC}$
+@@ understanding | Understanding the question
+Write the inverting amplifier gain using the series input impedance.
+@@ solution | Step-by-step solution
+**Step 1:**
+$$H(s)=-\frac{sR_2C}{1+sR_1C}$$
+
+**Step 2:** $H(0)=0$ and $H(\infty)=-R_2/R_1$: **high pass**.
+
+**Step 3:** corner at $\omega=\dfrac1{R_1C}$. R2 does not set it, because the inverting input is a virtual ground.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The gain is zero at DC, so the circuit cannot be a low-pass filter.
+@@ option B | correct
+The input branch alone fixes the corner of this high-pass response.
+@@ option C | incorrect
+A series capacitor at the input gives high-pass and not low-pass behaviour.
+@@ option D | incorrect
+R2 sits beyond the virtual ground and does not affect the corner frequency.
+@@ takeaways | GATE takeaway
+Corner of an inverting filter comes from the branch containing the capacitor.
+
+=== 2012 | EC | 1 | EC | 52
+status: verified
+derived: A
+@@ concept | Concept: causal convolution
+For causal sequences each output sample uses only a few terms.
+@@ formulas | Key formulas
+$y[n]=\displaystyle\sum_{k=0}^nh[k]g[n-k]$
+@@ understanding | Understanding the question
+Write the first two output samples and solve for g[1].
+@@ solution | Step-by-step solution
+**Step 1:** $y[0]=h[0]g[0]=g[0]=1$
+
+**Step 2:**
+$$y[1]=h[0]g[1]+h[1]g[0]=g[1]+\tfrac12$$
+
+**Step 3:** $g[1]+\tfrac12=\tfrac12\Rightarrow g[1]=0$
+@@ final | Final answer
+**Option A - 0.**
+@@ option A | correct
+The term h[1]g[0] already supplies all of y[1], so g[1] is zero.
+@@ option B | incorrect
+1/2 is the value of y[1], which includes the contribution of g[0].
+@@ option C | incorrect
+1 is the value of g[0], not of the second sample g[1].
+@@ option D | incorrect
+3/2 results from adding h[1] instead of subtracting it from y[1].
+@@ takeaways | GATE takeaway
+Deconvolve sample by sample starting from n = 0.
+
+=== 2012 | EC | 1 | EC | 53
+status: verified
+derived: D
+@@ concept | Concept: multiplexer in feedback
+The next state equals the multiplexer output selected by A.
+@@ formulas | Key formulas
+$Q^+=D=AQ+\overline A\,\overline Q$
+@@ understanding | Understanding the question
+Find the next state for each value of the select input.
+@@ solution | Step-by-step solution
+**Step 1:** $D=A\,Q+\overline A\,\overline Q$
+
+**Step 2:**
+
+| A | next state | behaviour |
+|---|---|---|
+| 1 | Q | holds (self-loop) |
+| 0 | Q̄ | toggles |
+
+**Step 3:** self-loops are labelled A = 1 and transitions A = 0.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+The hold behaviour here depends on the state, but the circuit treats both alike.
+@@ option B | incorrect
+This has the roles of the two select values interchanged.
+@@ option C | incorrect
+This describes an ordinary D input following A, not this circuit.
+@@ option D | correct
+Selecting X1 = Q holds the state and selecting X0 toggles it, as drawn.
+@@ takeaways | GATE takeaway
+Note which data input a select value of 1 picks.
+
+=== 2012 | EC | 1 | EC | 54
+status: verified
+derived: D
+@@ concept | Concept: shunt feedback amplifier
+The overall gain is limited to about the ratio of feedback to source resistance.
+@@ formulas | Key formulas
+$r_\pi=\dfrac{\beta V_T}{I_C}$, Miller input resistance $\approx\dfrac{R_F}{1+|A_{b}|}$
+@@ understanding | Understanding the question
+Find the bias current, the base-to-collector gain and then the input divider.
+@@ solution | Step-by-step solution
+**Step 1 - bias:**
+$$13.7=12\text k(101I_B)+100\text kI_B+0.7\Rightarrow I_C\approx0.99\text{ mA}$$
+
+**Step 2:** $r_\pi\approx2.5$ kΩ, $g_m\approx40$ mA/V.
+
+**Step 3 - gain from base:** $-g_m(12\text k\parallel100\text k)\approx-428$.
+
+**Step 4 - input resistance:** $2.5\text k\parallel\dfrac{100\text k}{429}\approx213\ \Omega$.
+
+**Step 5:**
+$$|A_v|=\frac{213}{10213}\times428\approx8.9\approx10$$
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+This is far above the limit of about 10 set by the two resistors.
+@@ option B | incorrect
+Such a gain would need the 10 kΩ input resistor to be almost absent.
+@@ option C | incorrect
+Twice the ideal resistor ratio cannot be reached by a feedback amplifier.
+@@ option D | correct
+The ratio of 100 kΩ to 10 kΩ limits the gain to just under ten.
+@@ mistakes | Common mistakes
+Quoting the base-to-collector gain and ignoring the 10 kΩ input resistor.
+@@ takeaways | GATE takeaway
+Feedback gain ≤ RF/Rs, here 10.
+
+=== 2012 | EC | 1 | EC | 55
+status: verified
+derived: A
+@@ concept | Concept: supernode KCL
+Two parts joined by only two branches must carry equal and opposite currents in them.
+@@ understanding | Understanding the question
+Find the current in the 2 Ω link and apply KCL to the whole left network.
+@@ solution | Step-by-step solution
+**Step 1:** current from A to B $=6/2=3$ A.
+
+**Step 2:** the left network connects to the right only through AB and CD, so 3 A must return into node C.
+
+**Step 3:** that 3 A equals the resistor current from D to C minus the 2 A source current (C to D):
+$$i_{1\Omega}=3+2=5\text{ A}$$
+
+**Step 4:** $V_C-V_D=-5\times1=-5$ V
+@@ final | Final answer
+**Option A - −5 V.**
+@@ option A | correct
+A 5 A current flows from D to C through 1 Ω, so C is 5 V below D.
+@@ option B | incorrect
+2 V would correspond to only the source current in the 1 Ω resistor.
+@@ option C | incorrect
+3 V is the link current times 1 Ω with the wrong sign and no source.
+@@ option D | incorrect
+6 V simply copies the voltage given across the upper branch.
+@@ takeaways | GATE takeaway
+Unknown resistors R are irrelevant once you use a cut-set.
+
+=== 2012 | EC | 1 | EC | 56
+status: verified
+derived: C
+@@ concept | Concept: extrema on a closed interval
+Compare the function at critical points and at both end points.
+@@ understanding | Understanding the question
+Find the stationary points and evaluate f at them and at the ends.
+@@ solution | Step-by-step solution
+**Step 1:** $f'(x)=3x^2-18x+24=3(x-2)(x-4)$
+
+**Step 2:**
+
+| x | 1 | 2 | 4 | 6 |
+|---|---|---|---|---|
+| f | 21 | 25 | 21 | 41 |
+
+**Step 3:** the largest value is 41, at the end point $x=6$.
+@@ final | Final answer
+**Option C - 41.**
+@@ option A | incorrect
+21 is the value at x = 1 and x = 4, which is the smallest here.
+@@ option B | incorrect
+25 is only a local maximum at x = 2 and is exceeded at the end point.
+@@ option C | correct
+The right end point gives the highest value in the whole interval.
+@@ option D | incorrect
+46 exceeds every value the function takes between 1 and 6.
+@@ mistakes | Common mistakes
+Reporting the local maximum 25 and forgetting the end points.
+@@ takeaways | GATE takeaway
+On a closed interval, always test the end points.
+
+=== 2012 | EC | 1 | EC | 57
+status: verified
+derived: B
+@@ concept | Concept: Cayley-Hamilton theorem
+A matrix satisfies its own characteristic equation.
+@@ understanding | Understanding the question
+Use the characteristic equation to reduce higher powers of A.
+@@ solution | Step-by-step solution
+**Step 1:** $\det(A-\lambda I)=\lambda^2+5\lambda+6=0$
+
+**Step 2:** so $A^2=-5A-6I$.
+
+**Step 3:**
+$$A^3=-5A^2-6A=-5(-5A-6I)-6A$$
+
+**Step 4:**
+$$A^3=19A+30I$$
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The coefficients do not follow from the characteristic equation of A.
+@@ option B | correct
+Reducing A cubed twice with Cayley-Hamilton gives exactly this result.
+@@ option C | incorrect
+This fails to satisfy the recurrence A squared = −5A − 6I.
+@@ option D | incorrect
+The identity coefficient must be a multiple of 30 here, not 21.
+@@ takeaways | GATE takeaway
+Check with eigenvalue −2: λ³ = −8 = 19(−2) + 30.
+
+=== 2012 | EC | 1 | EC | 58
+status: verified
+derived: C
+@@ concept | Concept: Thevenin equivalent
+Seen from port B, the whole network is one source and one resistance.
+@@ formulas | Key formulas
+$I=\dfrac{V_{th}}{R_{th}+R_L}$
+@@ understanding | Understanding the question
+Use the two observations to find the Thevenin parameters.
+@@ solution | Step-by-step solution
+**Step 1:**
+$$V_{th}=3(R_{th}+1)=2(R_{th}+2.5)$$
+
+**Step 2:** $R_{th}=2$ Ω, $V_{th}=9$ V.
+
+**Step 3:**
+$$I=\frac{9}{2+7}=1\text{ A}$$
+@@ final | Final answer
+**Option C - 1 A.**
+@@ option A | incorrect
+This does not follow from the Thevenin values found from the two tests.
+@@ option B | incorrect
+It assumes a different internal resistance from the measured 2 Ω.
+@@ option C | correct
+The 9 V source across a total of 9 Ω drives exactly one ampere.
+@@ option D | incorrect
+9/7 A would ignore the internal resistance of the network.
+@@ takeaways | GATE takeaway
+Two load readings are enough to find Vth and Rth.
+
+=== 2012 | EC | 1 | EC | 59
+status: verified
+derived: C
+@@ concept | Concept: linearity
+The open-circuit voltage is a linear function of the applied voltage plus a constant from internal sources.
+@@ formulas | Key formulas
+$V_{th}=\alpha V_A+\beta$
+@@ understanding | Understanding the question
+Find the Thevenin voltage for two input values and interpolate linearly.
+@@ solution | Step-by-step solution
+**Step 1:** from the common data $R_{th}=2$ Ω, and at $V_A=10$ V, $V_{th}=9$ V.
+
+**Step 2:** at $V_A=6$ V: $V_{th}=\tfrac73(2+1)=7$ V.
+
+**Step 3:** $9=10\alpha+\beta$, $7=6\alpha+\beta$ give $\alpha=0.5$, $\beta=4$.
+
+**Step 4:** at 8 V: $V_{th}=0.5(8)+4=8$ V
+@@ final | Final answer
+**Option C - 8 V.**
+@@ option A | incorrect
+This does not lie on the straight line through the two measured points.
+@@ option B | incorrect
+7 V is the open-circuit voltage obtained with a 6 V input.
+@@ option C | correct
+Halfway between the two inputs gives halfway between 7 V and 9 V.
+@@ option D | incorrect
+9 V is the open-circuit voltage obtained with a 10 V input.
+@@ mistakes | Common mistakes
+Assuming Vth is proportional to VA and ignoring internal sources.
+@@ takeaways | GATE takeaway
+Linear is not the same as proportional.
+
+=== 2012 | EC | 1 | EC | 60
+status: verified
+derived: A
+@@ concept | Concept: overlap capacitance
+It is a parallel plate capacitor across the oxide, over the overlap area.
+@@ formulas | Key formulas
+$C_{ov}=\dfrac{\varepsilon_{ox}W\delta}{t_{ox}}$
+@@ understanding | Understanding the question
+Use the oxide permittivity, the overlap area and the oxide thickness.
+@@ solution | Step-by-step solution
+**Given:** $W=1$ µm, $\delta=20$ nm, $t_{ox}=1$ nm.
+
+**Step 1:**
+$$C=\frac{3.9\times8.9\times10^{-12}\times10^{-6}\times20\times10^{-9}}{10^{-9}}$$
+
+**Step 2:**
+$$C=6.9\times10^{-16}\text F\approx0.7\text{ fF}$$
+@@ final | Final answer
+**Option A - 0.7 fF.**
+@@ option A | correct
+The oxide capacitance over a 1 µm by 20 nm strip is 0.69 fF.
+@@ option B | incorrect
+This is a thousand times too large, a unit slip between fF and pF.
+@@ option C | incorrect
+This is half of the result, as if the overlap were only 10 nm.
+@@ option D | incorrect
+A capacitance in picofarads is impossible for such a tiny area.
+@@ takeaways | GATE takeaway
+Use the oxide permittivity for gate capacitances.
+
+=== 2012 | EC | 1 | EC | 61
+status: verified
+derived: B
+@@ concept | Concept: junction capacitance
+Every face of the source region touching the substrate forms a capacitor across the depletion width.
+@@ formulas | Key formulas
+$C_j=\dfrac{\varepsilon_{si}A}{W_d}$
+@@ understanding | Understanding the question
+Add the areas of all source faces that touch the p substrate.
+@@ solution | Step-by-step solution
+**Step 1 - areas** (source box 0.2 × 0.2 × 1 µm, top face excluded):
+
+| Face | Area (µm²) |
+|---|---|
+| bottom | 0.20 |
+| two long side walls | 0.40 |
+| two end walls | 0.08 |
+| total | 0.68 |
+
+**Step 2:**
+$$C=\frac{11.7\times8.9\times10^{-12}\times0.68\times10^{-12}}{10^{-8}}$$
+
+**Step 3:** $C\approx7\times10^{-15}$ F
+@@ final | Final answer
+**Option B - 7 fF.**
+@@ option A | incorrect
+This counts only the bottom face and omits all of the side walls.
+@@ option B | correct
+Summing all five faces gives 0.68 square micrometres and 7 fF.
+@@ option C | incorrect
+This has both the area error and a factor of a thousand in units.
+@@ option D | incorrect
+The number is right but the unit should be femtofarad.
+@@ mistakes | Common mistakes
+Using only the bottom area, which gives about 2 fF.
+@@ takeaways | GATE takeaway
+Junction capacitance includes the side walls.
+
+=== 2012 | EC | 1 | EC | 62
+status: verified
+derived: C
+@@ concept | Concept: Ampere's law
+The field times the circumference equals the current enclosed.
+@@ formulas | Key formulas
+$H\cdot2\pi r=I_{enc}$
+@@ understanding | Understanding the question
+Apply Ampere's law inside and outside the wire.
+@@ solution | Step-by-step solution
+**Inside** ($r<a$): $I_{enc}=J\pi r^2$, so
+$$H=\frac{Jr}{2}\ \propto r$$
+
+**Outside** ($r>a$): $I_{enc}=J\pi a^2$, so
+$$H=\frac{Ja^2}{2r}\ \propto\frac1r$$
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+Outside a long wire the field falls as 1/r and not as 1/r squared.
+@@ option B | incorrect
+The field inside a solid wire is not zero, since current is enclosed.
+@@ option C | correct
+It grows linearly inside and decays inversely outside the wire.
+@@ option D | incorrect
+A zero interior field belongs to a hollow tube, not a solid wire.
+@@ takeaways | GATE takeaway
+Solid wire: ramp up to the surface, then 1/r.
+
+=== 2012 | EC | 1 | EC | 63
+status: verified
+derived: A
+@@ concept | Concept: superposition
+A hole equals the full wire plus a smaller wire carrying the opposite current density.
+@@ formulas | Key formulas
+$\vec H=\tfrac12\vec J\times\vec r$
+@@ understanding | Understanding the question
+Add the fields of the two solid cylinders at a point inside the hole.
+@@ solution | Step-by-step solution
+**Step 1:** full wire: $\vec H_1=\tfrac12\vec J\times\vec r_1$.
+
+**Step 2:** "negative" wire at the hole centre: $\vec H_2=-\tfrac12\vec J\times\vec r_2$.
+
+**Step 3:**
+$$\vec H=\tfrac12\vec J\times(\vec r_1-\vec r_2)=\tfrac12\vec J\times\vec d$$
+
+This is constant throughout the hole and depends only on $d$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The position of the point cancels out, leaving only the centre offset d.
+@@ option B | incorrect
+The radius of the hole does not appear in the final field expression.
+@@ option C | incorrect
+The field needs d alone, and b only limits where it applies.
+@@ option D | incorrect
+The two position-dependent parts cancel, so the field is uniform.
+@@ takeaways | GATE takeaway
+Off-centre cavity: field = J d / 2, uniform.
+
+=== 2012 | EC | 1 | EC | 64
+status: verified
+derived: A
+@@ concept | Concept: lead compensator
+Its zero lies closer to the origin than its pole, both in the left half plane.
+@@ understanding | Understanding the question
+Compare the positions of the zero and the pole.
+@@ solution | Step-by-step solution
+**Step 1:** phase $=\tan^{-1}\dfrac\omega a-\tan^{-1}\dfrac\omega b$.
+
+**Step 2:** for positive (leading) phase we need $a<b$, with both positive.
+
+**Step 3:** only $a=1$, $b=2$ satisfies this.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The zero at −1 is nearer the origin than the pole at −2, giving lead.
+@@ option B | incorrect
+Here the pole is nearer the origin, which makes it a lag compensator.
+@@ option C | incorrect
+The zero and pole are in the right half plane, not a proper compensator.
+@@ option D | incorrect
+The pole at −1 dominates, so the phase is negative and it is a lag.
+@@ takeaways | GATE takeaway
+Lead: zero first. Lag: pole first.
+
+=== 2012 | EC | 1 | EC | 65
+status: verified
+derived: A
+@@ concept | Concept: maximum phase frequency
+It is the geometric mean of the zero and pole frequencies.
+@@ formulas | Key formulas
+$\omega_m=\sqrt{ab}$
+@@ understanding | Understanding the question
+Use the geometric mean of the two corner frequencies.
+@@ solution | Step-by-step solution
+**Step 1:** the zero corner is $a=1$, the pole corner $b=2$.
+
+**Step 2:**
+$$\omega_m=\sqrt{ab}=\sqrt{1\times2}=\sqrt2\text{ rad/s}$$
+
+**Why:** setting the derivative of $\tan^{-1}\omega-\tan^{-1}(\omega/2)$ to zero gives $\omega^2=2$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It is the geometric mean of the corner frequencies 1 and 2.
+@@ option B | incorrect
+This would be the answer for corner frequencies 1 and 3.
+@@ option C | incorrect
+This would need corner frequencies whose product is six.
+@@ option D | incorrect
+This is below both corner frequencies, where the phase is still rising.
+@@ takeaways | GATE takeaway
+ωm lies midway between the corners on a log scale.

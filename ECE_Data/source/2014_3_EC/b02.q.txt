@@ -1,0 +1,114 @@
+#Q 23 | Analog Circuits | Diode Circuits | Medium | 50
+The figure shows a half-wave rectifier. The diode D is ideal. The average steady-state current (in Amperes) through the diode is approximately ____________.
+#FIG 50 0.35 0.702 0.70 0.796 | Half-wave rectifier with 10 sin ωt at 50 Hz, 100 Ω load and 4 mF capacitor
+#Q 24 | Digital Circuits | Data Converters | Easy | 50
+An analog voltage in the range 0 to 8 V is divided in 16 equal intervals for conversion to 4-bit digital output. The maximum quantization error (in V) is _________
+#Q 25 | Digital Circuits | Sequential Circuits | Easy | 51
+The circuit shown in the figure is a
+(A) Toggle Flip Flop
+(B) JK Flip Flop
+(C) SR Latch
+(D) Master-Slave D Flip Flop
+#FIG 51 0.155 0.107 0.775 0.221 | Two D latches in cascade with the second enable driven by the inverted clock
+#Q 26 | Digital Circuits | Combinational Circuits | Medium | 51
+Consider the multiplexer based logic circuit shown in the figure.
+
+Which one of the following Boolean functions is realized by the circuit?
+(A) $F=W\overline{S_1}\,\overline{S_2}$
+(B) $F=WS_1+WS_2+S_1S_2$
+(C) $F=\overline{W}+S_1+S_2$
+(D) $F=W\oplus S_1\oplus S_2$
+#FIG 51 0.315 0.346 0.715 0.458 | Two cascaded 2:1 multiplexers with select lines S1 and S2
+#Q 27 | Networks, Signals and Systems | Discrete-time Signals | Medium | 51
+Let $x(t)=\cos(10\pi t)+\cos(30\pi t)$ be sampled at 20 Hz and reconstructed using an ideal low-pass filter with cut-off frequency of 20 Hz. The frequency/frequencies present in the reconstructed signal is/are
+(A) 5 Hz and 15 Hz only
+(B) 10 Hz and 15 Hz only
+(C) 5 Hz, 10 Hz and 15 Hz only
+(D) 5 Hz only
+#Q 28 | Networks, Signals and Systems | LTI Systems | Medium | 51
+For an all-pass system $H(z)=\dfrac{(z^{-1}-b)}{(1-az^{-1})}$, where $\left|H(e^{-j\omega})\right|=1$, for all ω. If $\mathrm{Re}(a)\ne0$, $\mathrm{Im}(a)\ne0$, then b equals
+(A) $a$
+(B) $a^*$
+(C) $1/a^*$
+(D) $1/a$
+#Q 29 | Networks, Signals and Systems | Discrete-time Signals | Medium | 52
+A modulated signal is $y(t)=m(t)\cos(40000\pi t)$, where the baseband signal $m(t)$ has frequency components less than 5 kHz only. The minimum required rate (in kHz) at which $y(t)$ should be sampled to recover $m(t)$ is _______.
+#Q 30 | Control Systems | Transfer Function, Block Diagram and Signal Flow Graph | Easy | 52
+Consider the following block diagram in the figure.
+
+The transfer function $\dfrac{C(s)}{R(s)}$ is
+(A) $\dfrac{G_1G_2}{1+G_1G_2}$
+(B) $G_1G_2+G_1+1$
+(C) $G_1G_2+G_2+1$
+(D) $\dfrac{G_1}{1+G_1G_2}$
+#FIG 52 0.15 0.198 0.795 0.304 | Block diagram with G1, G2 and feed-forward paths from R into both summers
+#Q 31 | Control Systems | Transient and Steady-state Analysis | Medium | 52
+The input $-3e^{2t}u(t)$, where $u(t)$ is the unit step function, is applied to a system with transfer function $\dfrac{s-2}{s+3}$. If the initial value of the output is −2, then the value of the output at steady state is _______.
+#Q 32 | Communications | Analog Communications | Medium | 52
+The phase response of a passband waveform at the receiver is given by
+$$\varphi(f)=-2\pi\alpha(f-f_c)-2\pi\beta f_c$$
+where $f_c$ is the centre frequency, and α and β are positive constants. The actual signal propagation delay from the transmitter to receiver is
+(A) $\dfrac{\alpha-\beta}{\alpha+\beta}$
+(B) $\dfrac{\alpha\beta}{\alpha+\beta}$
+(C) $\alpha$
+(D) $\beta$
+#Q 33 | Communications | Analog Communications | Easy | 52
+Consider an FM signal $f(t)=\cos[2\pi f_ct+\beta_1\sin2\pi f_1t+\beta_2\sin2\pi f_2t]$. The maximum deviation of the instantaneous frequency from the carrier frequency $f_c$ is
+(A) $\beta_1f_1+\beta_2f_2$
+(B) $\beta_1f_2+\beta_2f_1$
+(C) $\beta_1+\beta_2$
+(D) $f_1+f_2$
+#Q 34 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 52
+Consider an air filled rectangular waveguide with a cross-section of 5 cm × 3 cm. For this waveguide, the cut-off frequency (in MHz) of $TE_{21}$ mode is _________.
+#Q 35 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 53
+In the following figure, the transmitter Tx sends a wideband modulated RF signal via a coaxial cable to the receiver Rx. The output impedance $Z_T$ of Tx, the characteristic impedance $Z_0$ of the cable and the input impedance $Z_R$ of Rx are all real.
+
+Which one of the following statements is **TRUE** about the distortion of the received signal due to impedance mismatch?
+(A) The signal gets distorted if $Z_R\ne Z_0$, irrespective of the value of $Z_T$
+(B) The signal gets distorted if $Z_T\ne Z_0$, irrespective of the value of $Z_R$
+(C) Signal distortion implies impedance mismatch at both ends: $Z_T\ne Z_0$ and $Z_R\ne Z_0$
+(D) Impedance mismatches do NOT result in signal distortion but reduce power transfer efficiency
+#FIG 53 0.288 0.135 0.775 0.216 | Transmitter and receiver connected by a coaxial cable of characteristic impedance Z0
+#Q 36 | Engineering Mathematics | Calculus | Easy | 53
+The maximum value of $f(x)=2x^3-9x^2+12x-3$ in the interval $0\le x\le3$ is _______.
+#Q 37 | Engineering Mathematics | Linear Algebra | Medium | 53
+Which one of the following statements is NOT true for a square matrix A?
+(A) If A is upper triangular, the eigenvalues of A are the diagonal elements of it
+(B) If A is real symmetric, the eigenvalues of A are always real and positive
+(C) If A is real, the eigenvalues of A and $A^T$ are always the same
+(D) If all the principal minors of A are positive, all the eigenvalues of A are also positive
+#Q 38 | Engineering Mathematics | Probability and Statistics | Medium | 53
+A fair coin is tossed repeatedly till both head and tail appear at least once. The average number of tosses required is ______ .
+#Q 39 | Engineering Mathematics | Probability and Statistics | Medium | 53
+Let $X_1$, $X_2$, and $X_3$ be independent and identically distributed random variables with the uniform distribution on [0, 1]. The probability $P\{X_1+X_2\le X_3\}$ is ________.
+#Q 40 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 54
+Consider the building block called 'Network N' shown in the figure. Let C = 100 µF and R = 10 kΩ.
+
+Two such blocks are connected in cascade, as shown in the figure.
+
+The transfer function $\dfrac{V_3(s)}{V_1(s)}$ of the cascaded network is
+(A) $\dfrac{s}{1+s}$
+(B) $\dfrac{s^2}{1+3s+s^2}$
+(C) $\left(\dfrac{s}{1+s}\right)^2$
+(D) $\dfrac{s}{2+s}$
+#FIG 54 0.37 0.104 0.70 0.214 | Network N: series capacitor C and shunt resistor R
+#FIG 54 0.37 0.261 0.70 0.359 | Two Network N blocks in cascade
+#Q 41 | Networks, Signals and Systems | Circuit Analysis | Medium | 54
+In the circuit shown in the figure, the value of node voltage $V_2$ is
+(A) 22 + j 2 V
+(B) 2 + j 22 V
+(C) 22 − j 2 V
+(D) 2 − j 22 V
+#FIG 54 0.295 0.475 0.76 0.655 | Supernode circuit with a 10 V source between V1 and V2, 4 A current source, capacitor, resistors and inductor
+#Q 42 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 54
+In the circuit shown in the figure, the angular frequency ω (in rad/s), at which the Norton equivalent impedance as seen from terminals b-b′ is purely resistive, is _________.
+#FIG 54 0.34 0.766 0.73 0.866 | 10 cos ωt source with 1 Ω, shunt 0.5 H inductor and series 1 F capacitor to terminals b and b′
+#Q 43 | Networks, Signals and Systems | Circuit Analysis | Easy | 55
+For the Y-network shown in the figure, the value of $R_1$ (in Ω) in the equivalent Δ-network is ____.
+#FIG 55 0.345 0.096 0.715 0.327 | Star of 5 Ω, 3 Ω and 7.5 Ω with the equivalent delta shown dotted
+#Q 44 | Electronic Devices | P-N Junction and Zener Diode | Medium | 55
+The donor and acceptor impurities in an abrupt junction silicon diode are $1\times10^{16}$ cm⁻³ and $5\times10^{18}$ cm⁻³, respectively. Assume that the intrinsic carrier concentration in silicon $n_i=1.5\times10^{10}$ cm⁻³ at 300 K, $\dfrac{kT}{q}=26$ mV and the permittivity of silicon $\epsilon_{si}=1.04\times10^{-12}$ F/cm. The built-in potential and the depletion width of the diode under thermal equilibrium conditions, respectively, are
+(A) 0.7 V and $1\times10^{-4}$ cm
+(B) 0.86 V and $1\times10^{-4}$ cm
+(C) 0.7 V and $3.3\times10^{-5}$ cm
+(D) 0.86 V and $3.3\times10^{-5}$ cm

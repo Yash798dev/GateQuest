@@ -1,0 +1,110 @@
+#Q 45 | Electronic Devices | BJT | Medium | 76
+Consider two BJTs biased at the same collector current with area $A_1=0.2$ µm × 0.2 µm and $A_2=300$ µm × 300 µm. Assuming that all other device parameters are identical, $kT/q=26$ mV, the intrinsic carrier concentration is $1\times10^{10}$ cm⁻³, and $q=1.6\times10^{-19}$ C, the difference between the base-emitter voltages (in mV) of the two BJTs (i.e., $V_{BE1}-V_{BE2}$) is _____.
+#Q 46 | Electronic Devices | Carrier Transport | Medium | 77
+An N-type semiconductor having uniform doping is biased as shown in the figure.
+
+If $E_C$ is the lowest energy level of the conduction band, $E_V$ is the highest energy level of the valance band and $E_F$ is the Fermi level, which one of the following represents the energy band diagram for the biased N-type semiconductor?
+(A) Flat bands with a flat Fermi level
+(B) Flat bands with a tilted Fermi level
+(C) Bands and Fermi level rising from left to right
+(D) Bands and Fermi level falling from left to right
+#FIG 77 0.155 0.092 0.85 0.175 | N-type bar connected across a battery V
+#FIG 77 0.155 0.252 0.85 0.458 | Four candidate band diagrams A to D
+#Q 47 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 77
+Consider the common-collector amplifier in the figure (bias circuitry ensures that the transistor operates in forward active region, but has been omitted for simplicity). Let $I_C$ be the collector current, $V_{BE}$ be the base-emitter voltage and $V_T$ be the thermal voltage. Also, $g_m$ and $r_o$ are the small-signal transconductance and output resistance of the transistor, respectively. Which one of the following conditions ensures a nearly constant small signal voltage gain for a wide range of values of $R_E$?
+(A) $g_mR_E\ll1$
+(B) $I_CR_E\gg V_T$
+(C) $g_mr_o\gg1$
+(D) $V_{BE}\gg V_T$
+#FIG 77 0.46 0.59 0.61 0.719 | Emitter follower with resistor RE
+#Q 48 | Analog Circuits | BJT and MOSFET Amplifiers | Easy | 77
+A BJT in a common-base configuration is used to amplify a signal received by a 50 Ω antenna. Assume $kT/q=25$ mV. The value of the collector bias current (in mA) required to match the input impedance of the amplifier to the impedance of the antenna is________.
+#Q 49 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 78
+For the common collector amplifier shown in the figure, the BJT has high β, negligible $V_{CE(sat)}$, and $V_{BE}=0.7$ V. The maximum undistorted peak-to-peak output voltage $v_o$ (in Volts) is _______.
+#FIG 78 0.41 0.113 0.66 0.282 | Emitter follower with R1 = 5 kΩ, R2 = 10 kΩ, RE = 1 kΩ and 12 V supply
+#Q 50 | Digital Circuits | Combinational Circuits | Medium | 78
+An 8-to-1 multiplexer is used to implement a logical function Y as shown in the figure. The output Y is given by
+(A) $Y=A\overline BC+A\overline CD$
+(B) $Y=\overline ABC+A\overline BD$
+(C) $Y=AB\overline C+\overline ACD$
+(D) $Y=\overline A\,\overline BD+A\overline BC$
+#FIG 78 0.155 0.366 0.44 0.569 | 8:1 multiplexer with data inputs 0, D, 0, D, 0, 0, 1, 0 and selects A, B, C
+#Q 51 | Digital Circuits | Combinational Circuits | Easy | 78
+A 16-bit ripple carry adder is realized using 16 identical full adders (FA) as shown in the figure. The carry-propagation delay of each FA is 12 ns and the sum-propagation delay of each FA is 15 ns. The worst case delay (in ns) of this 16-bit adder will be __________.
+#FIG 78 0.266 0.684 0.812 0.809 | Sixteen full adders connected as a ripple carry adder
+#Q 52 | Digital Circuits | Computer Organization | Medium | 78
+An 8085 microprocessor executes "STA 1234H" with starting address location 1FFEH (STA copies the contents of the Accumulator to the 16-bit address location). While the instruction is fetched and executed, the sequence of values written at the address pins $A_{15}-A_8$ is
+(A) 1FH, 1FH, 20H, 12H
+(B) 1FH, FEH, 1FH, FFH, 12H
+(C) 1FH, 1FH, 12H, 12H
+(D) 1FH, 1FH, 12H, 20H, 12H
+#Q 53 | Networks, Signals and Systems | LTI Systems | Medium | 79
+A stable linear time invariant (LTI) system has a transfer function $H(s)=\dfrac1{s^2+s-6}$. To make this system causal it needs to be cascaded with another LTI system having a transfer function $H_1(s)$. A correct choice for $H_1(s)$ among the following options is
+(A) $s+3$
+(B) $s-2$
+(C) $s-6$
+(D) $s+1$
+#Q 54 | Networks, Signals and Systems | LTI Systems | Medium | 79
+A causal LTI system has zero initial conditions and impulse response $h(t)$. Its input $x(t)$ and output $y(t)$ are related through the linear constant-coefficient differential equation
+$$\frac{d^2y(t)}{dt^2}+\alpha\frac{dy(t)}{dt}+\alpha^2y(t)=x(t)$$
+Let another signal $g(t)$ be defined as
+$$g(t)=\alpha^2\int_0^th(\tau)d\tau+\frac{dh(t)}{dt}+\alpha h(t)$$
+If $G(s)$ is the Laplace transform of $g(t)$, then the number of poles of $G(s)$ is _____.
+#Q 55 | Networks, Signals and Systems | Discrete-time Signals | Medium | 79
+The N-point DFT X of a sequence $x[n]$, $0\le n\le N-1$ is given by
+$$X[k]=\frac1{\sqrt N}\sum_{n=0}^{N-1}x[n]e^{-j\frac{2\pi}{N}nk},\quad0\le k\le N-1$$
+Denote this relation as $X=DFT(x)$. For $N=4$, which one of the following sequences satisfies $DFT(DFT(x))=x$?
+(A) $x=[1\ 2\ 3\ 4]$
+(B) $x=[1\ 2\ 3\ 2]$
+(C) $x=[1\ 3\ 2\ 2]$
+(D) $x=[1\ 2\ 2\ 3]$
+#Q 56 | Control Systems | State Variable Analysis | Easy | 79
+The state transition matrix $\phi(t)$ of a system $\begin{bmatrix}\dot x_1\\\dot x_2\end{bmatrix}=\begin{bmatrix}0&1\\0&0\end{bmatrix}\begin{bmatrix}x_1\\x_2\end{bmatrix}$ is
+(A) $\begin{bmatrix}t&1\\1&0\end{bmatrix}$
+(B) $\begin{bmatrix}1&0\\t&1\end{bmatrix}$
+(C) $\begin{bmatrix}0&1\\1&t\end{bmatrix}$
+(D) $\begin{bmatrix}1&t\\0&1\end{bmatrix}$
+#Q 57 | Control Systems | Routh-Hurwitz Stability and Root Locus | Easy | 79
+Consider a transfer function $G_p(s)=\dfrac{ps^2+3ps-2}{s^2+(3+p)s+(2-p)}$ with p a positive real parameter. The maximum value of p until which $G_p$ remains stable is ________.
+#Q 58 | Control Systems | Routh-Hurwitz Stability and Root Locus | Medium | 80
+The characteristic equation of a unity negative feedback system is $1+KG(s)=0$. The open loop transfer function $G(s)$ has one pole at 0 and two poles at −1. The root locus of the system for varying K is shown in the figure.
+
+The constant damping ratio line, for ξ=0.5, intersects the root locus at point A. The distance from the origin to point A is given as 0.5. The value of K at point A is ________ .
+#FIG 80 0.276 0.128 0.745 0.466 | Root locus with poles at 0 and −1, damping line ξ = 0.5 and point A
+#Q 59 | Communications | Digital Communications | Medium | 80
+Consider a communication scheme where the binary valued signal X satisfies $P\{X=+1\}=0.75$ and $P\{X=-1\}=0.25$. The received signal Y = X + Z, where Z is a Gaussian random variable with zero mean and variance $\sigma^2$. The received signal Y is fed to the threshold detector. The output of the threshold detector $\hat X$ is:
+$$\hat X=\begin{cases}+1,&Y>\tau\\-1,&Y\le\tau\end{cases}$$
+To achieve a minimum probability of error $P\{\hat X\ne X\}$, the threshold τ should be
+(A) strictly positive
+(B) zero
+(C) strictly negative
+(D) strictly positive, zero, or strictly negative depending on the nonzero value of $\sigma^2$
+#Q 60 | Communications | Information Theory | Easy | 81
+Consider the Z-channel given in the figure. The input is 0 or 1 with equal probability.
+
+If the output is 0, the probability that the input is also 0 equals ______________
+#FIG 81 0.308 0.098 0.57 0.195 | Z-channel: 0 goes to 0 with probability 1; 1 goes to 0 with 0.25 and to 1 with 0.75
+#Q 61 | Communications | Digital Communications | Medium | 81
+An M-level PSK modulation scheme is used to transmit independent binary digits over a band-pass channel with bandwidth 100 kHz. The bit rate is 200 kbps and the system characteristic is a raised-cosine spectrum with 100% excess bandwidth. The minimum value of M is ________.
+#Q 62 | Communications | Digital Communications | Hard | 81
+Consider a discrete-time channel $Y=X+Z$, where the additive noise Z is signal-dependent. In particular, given the transmitted symbol $X\in\{-a,+a\}$ at any instant, the noise sample Z is chosen independently from a Gaussian distribution with mean βX and unit variance. Assume a threshold detector with zero threshold at the receiver.
+
+When β = 0, the BER was found to be $Q(a)=1\times10^{-8}$.
+($Q(v)=\dfrac1{\sqrt{2\pi}}\int_v^\infty e^{-u^2/2}du$, and for $v>1$, use $Q(v)\approx e^{-v^2/2}$)
+
+When β = −0.3, the BER is closest to
+(A) $10^{-7}$
+(B) $10^{-6}$
+(C) $10^{-4}$
+(D) $10^{-2}$
+#Q 63 | Electromagnetics | Maxwell's Equations | Easy | 81
+The electric field (assumed to be one-dimensional) between two points A and B is shown. Let $\psi_A$ and $\psi_B$ be the electrostatic potentials at A and B, respectively. The value of $\psi_B-\psi_A$ in Volts is ________.
+#FIG 81 0.37 0.629 0.715 0.792 | Field rising linearly from 20 kV/cm to 40 kV/cm over 5 µm between A and B
+#Q 64 | Engineering Mathematics | Vector Analysis | Medium | 81
+Given $\vec F=z\hat a_x+x\hat a_y+y\hat a_z$. If S represents the portion of the sphere $x^2+y^2+z^2=1$ for $z\ge0$, then $\displaystyle\int_S\nabla\times\vec F\cdot\vec{ds}$ is______________.
+#Q 65 | Electromagnetics | Maxwell's Equations | Medium | 82
+If $\vec E=-(2y^3-3yz^2)\hat x-(6xy^2-3xz^2)\hat y+(6xyz)\hat z$ is the electric field in a source free region, a valid expression for the electrostatic potential is
+(A) $xy^3-yz^2$
+(B) $2xy^3-xyz^2$
+(C) $y^3+xyz^2$
+(D) $2xy^3-3xyz^2$

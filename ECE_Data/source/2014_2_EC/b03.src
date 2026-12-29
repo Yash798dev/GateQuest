@@ -1,0 +1,438 @@
+@Q 45 | Electronic Devices | P-N Junction and Zener Diode | Medium | 32
+Consider an abrupt PN junction (at T = 300 K) shown in the figure. The depletion region width $X_n$ on the N-side of the junction is 0.2 µm and the permittivity of silicon ($\varepsilon_{si}$) is $1.044\times10^{-12}$ F/cm. At the junction, the approximate value of the peak electric field (in kV/cm) is _________.
+#FIG 32 0.163 0.765 0.887 0.895 | P+ N junction with depletion width Xn on the N side and ND = 10^16 per cm³
+%C field in an abrupt junction :: The field rises linearly through the uncovered charge and peaks at the metallurgical junction.
+%M $E_{max}=\dfrac{qN_DX_n}{\varepsilon_{si}}$
+%U Integrate the donor charge across the n-side depletion width.
+%S **Given:** $N_D=10^{16}$ cm⁻³, $X_n=0.2$ µm $=2\times10^{-5}$ cm.
+
+**Step 1 - Gauss's law** on the n-side gives $E_{max}=qN_DX_n/\varepsilon$.
+
+**Step 2 - numerator.**
+$$1.6\times10^{-19}\times10^{16}\times2\times10^{-5}=3.2\times10^{-8}\text{ C/cm}^2$$
+
+**Step 3 - divide.**
+$$E=\frac{3.2\times10^{-8}}{1.044\times10^{-12}}=3.07\times10^4\text{ V/cm}=30.7\text{ kV/cm}$$
+%F **30.7 kV/cm**
+%X Forgetting to convert µm to cm.
+%T In a P+N junction almost the whole depletion region is on the lightly doped N side.
+@Q 46 | Electronic Devices | P-N Junction and Zener Diode | Medium | 33
+When a silicon diode having a doping concentration of $N_A=9\times10^{16}$ cm⁻³ on p-side and $N_D=1\times10^{16}$ cm⁻³ on n-side is reverse biased, the total depletion width is found to be 3 µm. Given that the permittivity of silicon is $1.04\times10^{-12}$ F/cm, the depletion width on the p-side and the maximum electric field in the depletion region, respectively, are
+(A) 2.7 µm and $2.3\times10^5$ V/cm
+(B) 0.3 µm and $4.15\times10^5$ V/cm
+(C) 0.3 µm and $0.42\times10^5$ V/cm
+(D) 2.1 µm and $0.42\times10^5$ V/cm
+%C charge neutrality :: The exposed charge on both sides of a junction is equal.
+%M $N_Ax_p=N_Dx_n$, $\qquad E_{max}=\dfrac{qN_Ax_p}{\varepsilon}$
+%U Split the width in inverse proportion to doping, then find the peak field.
+%S **Step 1 - split the width.**
+$$\frac{x_p}{x_n}=\frac{N_D}{N_A}=\frac19,\qquad x_p+x_n=3$$
+$$x_p=0.3\ \mu\text m,\quad x_n=2.7\ \mu\text m$$
+
+**Step 2 - peak field.**
+$$E=\frac{1.6\times10^{-19}\times9\times10^{16}\times0.3\times10^{-4}}{1.04\times10^{-12}}$$
+
+**Step 3.** $E=4.15\times10^5$ V/cm
+%F **Option B.**
+%oA 2.7 µm is the n-side width, since the lighter doped side is wider.
+%oB The heavily doped p-side takes one tenth of the width and the field matches.
+%oC The width is right but the field is ten times too small.
+%oD 2.1 µm does not satisfy the charge balance for these dopings.
+%T Depletion goes mostly into the lightly doped side.
+@Q 47 | Analog Circuits | Diode Circuits | Medium | 33
+The diode in the circuit shown has $V_{on}=0.7$ Volts but is ideal otherwise. If $V_i=5\sin(\omega t)$ Volts, the minimum and maximum values of $V_o$ (in Volts) are, respectively,
+(A) −5 and 2.7
+(B) 2.7 and 5
+(C) −5 and 3.85
+(D) 1.3 and 5
+#FIG 33 0.445 0.284 0.61 0.418 | Series R1 = 1 kΩ from Vi to Vo, then R2 = 1 kΩ, diode and 2 V source to ground
+%C clipper with resistance :: When the diode conducts, the output is not clamped flat because R2 is in series.
+%U Find when the diode conducts and the output in both states.
+%S **Turn-on level:** the diode conducts when $V_i>2+0.7=2.7$ V.
+
+**Diode OFF** ($V_i<2.7$): no current, so $V_o=V_i$. Minimum $=-5$ V.
+
+**Diode ON** ($V_i>2.7$):
+$$V_o=2.7+(V_i-2.7)\frac{R_2}{R_1+R_2}$$
+
+At the peak $V_i=5$:
+$$V_o=2.7+\frac{2.3}{2}=3.85\text{ V}$$
+%F **Option C - −5 and 3.85.**
+%oA A maximum of 2.7 V would need R2 to be zero, giving a hard clamp.
+%oB The negative half passes through unchanged, so the minimum cannot be 2.7 V.
+%oC The negative peak passes fully and the positive peak is divided above 2.7 V.
+%oD The output follows the input down to -5 V and never reaches 5 V.
+%T A resistor in the diode branch gives soft clipping: slope R2/(R1+R2).
+@Q 48 | Electronic Devices | MOS Capacitor and MOSFET | Medium | 33
+For the n-channel MOS transistor shown in the figure, the threshold voltage $V_{Th}$ is 0.8 V. Neglect channel length modulation effects. When the drain voltage $V_D=1.6$ V, the drain current $I_D$ was found to be 0.5 mA. If $V_D$ is adjusted to be 2 V by changing the values of R and $V_{DD}$, the new value of $I_D$ (in mA) is
+(A) 0.625
+(B) 0.75
+(C) 1.125
+(D) 1.5
+#FIG 33 0.475 0.543 0.59 0.646 | Diode-connected NMOS transistor with resistor R to VDD
+%C diode-connected MOSFET :: With gate tied to drain, $V_{DS}=V_{GS}$, so the transistor is always in saturation.
+%M $I_D=K(V_{GS}-V_T)^2$
+%U Use the square law at both operating points and take the ratio.
+%S **Step 1.** $V_{GS}=V_D$, and $V_{DS}>V_{GS}-V_T$, so saturation.
+
+**Step 2 - ratio.**
+$$\frac{I_{D2}}{I_{D1}}=\left(\frac{2-0.8}{1.6-0.8}\right)^2=\left(\frac{1.2}{0.8}\right)^2=2.25$$
+
+**Step 3.** $I_{D2}=0.5\times2.25=1.125$ mA
+%F **Option C - 1.125 mA.**
+%oA 0.625 assumes the current is proportional to the drain voltage.
+%oB 0.75 assumes a linear dependence on the overdrive voltage.
+%oC The current follows the square of the overdrive, which rises by 1.5 times.
+%oD 1.5 is only the overdrive ratio, not multiplied correctly by the old current.
+%T Ratios cancel K, so you never need to compute it.
+@Q 49 | Analog Circuits | BJT and MOSFET Amplifiers | Hard | 34
+For the MOSFETs shown in the figure, the threshold voltage $|V_t|=2$ V and $K=\dfrac12\mu C_{ox}\left(\dfrac WL\right)=0.1$ mA/V². The value of $I_D$ (in mA) is _______.
+#FIG 34 0.445 0.149 0.61 0.338 | PMOS and NMOS in series between +12 V and −5 V with gates biased by two 10 kΩ resistors
+%C series MOSFETs :: Both carry the same current; the one able to supply less stays in saturation and sets it.
+%M $I_D=K(V_{GS}-V_t)^2$ (saturation)
+%U Find each gate drive and decide which transistor limits the current.
+%S **Step 1 - gate voltages.** The divider between 12 V and ground gives 6 V at the upper gate. The lower gate is at 0 V.
+
+**Step 2 - drives.**
+
+| Device | $\lvert V_{GS}\rvert$ | Saturation current |
+|---|---|---|
+| PMOS (source 12 V) | $12-6=6$ V | $0.1(4)^2=1.6$ mA |
+| NMOS (source −5 V) | $0-(-5)=5$ V | $0.1(3)^2=0.9$ mA |
+
+**Step 3.** Only one current can flow. The NMOS cannot exceed 0.9 mA, so it is in **saturation** and the PMOS drops into the **linear region**.
+$$I_D=0.9\text{ mA}$$
+%F **0.9 mA**
+%X Choosing 1.6 mA, which the NMOS cannot carry.
+%T Series current sources: the smaller one wins.
+@Q 50 | Digital Circuits | Sequential Circuits | Medium | 34
+In the circuit shown, choose the correct timing diagram of the output (y) from the given waveforms W1, W2, W3 and W4.
+(A) W1
+(B) W2
+(C) W3
+(D) W4
+#FIG 34 0.31 0.392 0.755 0.902 | Two negative-edge D flip-flops feeding an AND gate, with waveforms CLK, X1, X2 and W1 to W4
+%C edge-triggered flip-flops :: A negative-edge D flip-flop copies D only at each falling clock edge.
+%M $Q_{next}=D$ at the active edge, $\quad y=Q_1Q_2$
+%U Sample X1 and X2 at every falling edge and AND the results.
+%S **Step 1 - note the bubble** on the clock inputs: they respond to **falling** edges.
+
+**Step 2 - sample the inputs.**
+
+| Falling edge | $X_1$ | $X_2$ | $y=Q_1Q_2$ |
+|---|---|---|---|
+| 1st | 0 | 0 | 0 |
+| 2nd | 1 | 0 | 0 |
+| 3rd | 1 | 0 | 0 |
+| 4th | 1 | 1 | **1** |
+
+**Step 3.** $y$ stays low until the fourth falling edge and then goes high. That is **W3**. The narrow glitches between edges are ignored.
+%F **Option C - W3.**
+%oA W1 goes high for one period earlier, when X2 is still 0 at the sampling edge.
+%oB W2 follows changes between edges, which an edge-triggered flip-flop ignores.
+%oC It rises only after the edge where both sampled inputs are 1.
+%oD W4 corresponds to following the clock level instead of sampled data.
+%T Mark the active edges first; everything between them is irrelevant.
+@Q 51 | Digital Circuits | Sequential Circuits | Medium | 35
+The outputs of the two flip-flops Q1, Q2 in the figure shown are initialized to 0, 0. The sequence generated at Q1 upon application of clock signal is
+(A) 01110…
+(B) 01010…
+(C) 00110…
+(D) 01100…
+#FIG 35 0.153 0.136 0.555 0.272 | Two JK flip-flops cross-coupled with a common clock
+%C JK counter analysis :: Write the J and K inputs from the wiring, then step the state clock by clock.
+%M JK: 10 sets, 01 resets, 11 toggles, 00 holds
+%U Trace the state sequence starting from 00.
+%S **Step 1 - wiring.** $J_1=\overline{Q_2}$, $K_1=Q_2$, $J_2=Q_1$, $K_2=\overline{Q_1}$.
+
+So each flip-flop simply loads: $Q_1^+=\overline{Q_2}$ and $Q_2^+=Q_1$.
+
+**Step 2 - step through.**
+
+| Clock | $Q_1$ | $Q_2$ |
+|---|---|---|
+| 0 | 0 | 0 |
+| 1 | 1 | 0 |
+| 2 | 1 | 1 |
+| 3 | 0 | 1 |
+| 4 | 0 | 0 |
+
+**Step 3.** $Q_1$: **0 1 1 0 0 …** (a Johnson counter).
+%F **Option D - 01100…**
+%oA Q1 returns to 0 after two consecutive ones, so it cannot show three ones in a row.
+%oB An alternating sequence would need Q1 to toggle on every clock.
+%oC Q1 becomes 1 on the very first clock, so the second bit cannot be 0.
+%oD It matches the 2-bit Johnson counter sequence of the state table.
+%T J = D and K = D' turns a JK into a D flip-flop.
+@Q 52 | Digital Circuits | Computer Organization | Medium | 35
+For the 8085 microprocessor, the interfacing circuit to input 8-bit digital data ($DI_0$ – $DI_7$) from an external device is shown in the figure. The instruction for correct data transfer is
+(A) MVI A, F8H
+(B) IN F8H
+(C) OUT F8H
+(D) LDA F8F8H
+#FIG 35 0.168 0.43 0.675 0.665 | 3-to-8 decoder and address gates selecting an input device for the 8085
+%C memory-mapped I/O :: The IO/M̄ line tells whether the address is for memory or an I/O port.
+%U Find the address and cycle type that enable both select inputs.
+%S **Step 1 - cycle type.** $IO/\overline M$ goes to the active-low enable $\overline{G}_{2A}$, so the decoder works only when $IO/\overline M=0$: a **memory** cycle. $\overline{RD}$ must also be low: a read.
+
+**Step 2 - low address byte.** $G_1$ needs $A_7..A_3=11111$, and output 0 needs $A_2A_1A_0=000$: low byte $=$ F8H.
+
+**Step 3 - high byte.** $DS_2$ needs $A_{15}..A_{11}=11111$ and $A_{10}A_9A_8=000$: high byte $=$ F8H.
+
+**Step 4.** A memory read from F8F8H: **LDA F8F8H**.
+%F **Option D - LDA F8F8H.**
+%oA MVI loads a constant from the instruction itself and reads no external device.
+%oB The IN instruction makes IO/M high, which disables the decoder.
+%oC OUT writes data to a device and also makes IO/M high, so nothing is read in.
+%oD It performs a memory read with exactly the address the logic decodes.
+%T IO/M low in the enable path means memory-mapped I/O.
+@Q 53 | Networks, Signals and Systems | Discrete-time Signals | Medium | 35
+Consider a discrete-time signal
+$$x[n]=\begin{cases}n&\text{for }0\le n\le10\\0&\text{otherwise}\end{cases}$$
+If $y[n]$ is the convolution of $x[n]$ with itself, the value of $y[4]$ is _________.
+%C discrete convolution :: Sum the products of pairs whose indices add up to n.
+%M $y[n]=\displaystyle\sum_kx[k]\,x[n-k]$
+%U Add the products for index pairs summing to 4.
+%S **Pairs** $(k,4-k)$ with both indices in range:
+
+| $k$ | $x[k]$ | $x[4-k]$ | product |
+|---|---|---|---|
+| 0 | 0 | 4 | 0 |
+| 1 | 1 | 3 | 3 |
+| 2 | 2 | 2 | 4 |
+| 3 | 3 | 1 | 3 |
+| 4 | 4 | 0 | 0 |
+
+$$y[4]=0+3+4+3+0=10$$
+%F **10**
+%T For a single output sample, do not convolve the whole sequence.
+@Q 54 | Networks, Signals and Systems | LTI Systems | Medium | 35
+The input-output relationship of a causal stable LTI system is given as
+$$y[n]=\alpha\,y[n-1]+\beta\,x[n]$$
+If the impulse response $h[n]$ of this system satisfies the condition $\sum_{n=0}^{\infty}h[n]=2$, the relationship between α and β is
+(A) $\alpha=1-\beta/2$
+(B) $\alpha=1+\beta/2$
+(C) $\alpha=2\beta$
+(D) $\alpha=-2\beta$
+%C DC gain of a first-order system :: The sum of the impulse response equals $H(z)$ at $z=1$.
+%M $H(z)=\dfrac{\beta}{1-\alpha z^{-1}}$, $\qquad\sum h[n]=H(1)$
+%U Relate the sum of h[n] to the coefficients.
+%S **Step 1 - impulse response.** $h[n]=\beta\alpha^nu[n]$, with $|\alpha|<1$ for stability.
+
+**Step 2 - sum the geometric series.**
+$$\sum h[n]=\frac{\beta}{1-\alpha}=2$$
+
+**Step 3 - rearrange.**
+$$\alpha=1-\frac\beta2$$
+%F **Option A.**
+%oA It follows directly from the geometric series result β/(1 − α) = 2.
+%oB The sign is wrong; this relation would give an impulse response sum of -2.
+%oC This relation does not make the geometric series equal 2 for all values.
+%oD Negative proportionality likewise does not satisfy the sum condition.
+%T The sum of all samples of h[n] is the DC gain, which is simply H(z) evaluated at z = 1.
+@Q 55 | Networks, Signals and Systems | Continuous-time Signals | Medium | 36
+The value of the integral $\displaystyle\int_{-\infty}^{\infty}\operatorname{sinc}^2(5t)\,dt$ is ________.
+%C Parseval's theorem :: Energy computed in time equals energy computed in frequency.
+%M $\operatorname{sinc}(at)\leftrightarrow\dfrac1a\operatorname{rect}\left(\dfrac fa\right)$, $\quad\int|x|^2dt=\int|X|^2df$
+%U Evaluate the energy of the sinc pulse in the frequency domain.
+%S Here $\operatorname{sinc}(x)=\dfrac{\sin\pi x}{\pi x}$.
+
+**Step 1 - transform.** $\operatorname{sinc}(5t)$ becomes a rectangle of height $\tfrac15$ and width 5.
+
+**Step 2 - Parseval.**
+$$\int\operatorname{sinc}^2(5t)\,dt=\left(\frac15\right)^2\times5=\frac15=0.2$$
+%F **0.2**
+%T Useful result to memorise: the integral of sinc²(at) over all time equals 1/a.
+@Q 56 | Control Systems | State Variable Analysis | Easy | 36
+An unforced linear time invariant (LTI) system is represented by
+$$\begin{bmatrix}\dot x_1\\\dot x_2\end{bmatrix}=\begin{bmatrix}-1&0\\0&-2\end{bmatrix}\begin{bmatrix}x_1\\x_2\end{bmatrix}$$
+If the initial conditions are $x_1(0)=1$ and $x_2(0)=-1$, the solution of the state equation is
+(A) $x_1(t)=-1,\ x_2(t)=2$
+(B) $x_1(t)=-e^{-t},\ x_2(t)=2e^{-t}$
+(C) $x_1(t)=e^{-t},\ x_2(t)=-e^{-2t}$
+(D) $x_1(t)=-e^{-t},\ x_2(t)=-2e^{-t}$
+%C decoupled state equations :: A diagonal state matrix gives independent first-order equations.
+%M $\dot x=ax\Rightarrow x(t)=x(0)e^{at}$
+%U Solve each state separately and apply the initial values.
+%S **State 1:** $\dot x_1=-x_1\Rightarrow x_1=x_1(0)e^{-t}=e^{-t}$
+
+**State 2:** $\dot x_2=-2x_2\Rightarrow x_2=x_2(0)e^{-2t}=-e^{-2t}$
+
+**Check** at $t=0$: $(1,-1)$ ✓
+%F **Option C.**
+%oA Constant states do not satisfy the differential equations.
+%oB The initial values would be -1 and 2, and the second decay rate is wrong.
+%oC Both the initial values and the two decay rates are correct.
+%oD This starts at -1 and -2, contradicting the given initial conditions.
+%T Check t = 0 first: it eliminates three options here.
+@Q 57 | Control Systems | Transient and Steady-state Analysis | Medium | 36
+The Bode asymptotic magnitude plot of a minimum phase system is shown in the figure.
+
+If the system is connected in a unity negative feedback configuration, the steady state error of the closed loop system, to a unit ramp input, is_________.
+#FIG 36 0.325 0.346 0.73 0.507 | Asymptotic Bode magnitude plot with slope −20 dB/decade up to 2 rad/s, flat to 10 rad/s, then −20 dB/decade
+%C velocity error constant :: A starting slope of −20 dB/decade shows one integrator; its gain is read from the low-frequency line.
+%M $e_{ss}=\dfrac1{K_v}$, low-frequency asymptote $=20\log\dfrac{K_v}{\omega}$
+%U Read the velocity error constant from the low-frequency line of the plot and invert it.
+%S **Step 1 - system type.** The initial slope is −20 dB/decade, so there is one pole at the origin.
+
+**Step 2 - read a point** on the first line: 26.02 dB at $\omega=0.1$.
+$$20\log\frac{K_v}{0.1}=26.02\Rightarrow\frac{K_v}{0.1}=20$$
+
+**Step 3.** $K_v=2$
+
+**Step 4.** $e_{ss}=\dfrac1{K_v}=0.5$
+%F **0.5**
+%X Reading 26.02 dB as the gain constant itself (that would give $K=20$).
+%T For type 1, extend the first line: it crosses 0 dB at ω = Kv.
+@Q 58 | Control Systems | State Variable Analysis | Medium | 36
+Consider the state space system expressed by the signal flow diagram shown in the figure.
+
+The corresponding system is
+(A) always controllable
+(B) always observable
+(C) always stable
+(D) always unstable
+#FIG 36 0.31 0.612 0.745 0.742 | Signal flow graph in controllable canonical form with feedback gains a1, a2, a3 and output gains c1, c2, c3
+%C controllable canonical form :: When the input drives a chain of integrators with feedback to the first summer, the system is controllable for any coefficients.
+%M $A=\begin{bmatrix}0&1&0\\0&0&1\\a_1&a_2&a_3\end{bmatrix}$, $\ B=\begin{bmatrix}0\\0\\1\end{bmatrix}$
+%U Write the state model and see which property holds for all coefficient values.
+%S **Step 1 - read the graph.** $\dot x_1=x_2$, $\dot x_2=x_3$, $\dot x_3=a_1x_1+a_2x_2+a_3x_3+u$.
+
+**Step 2 - controllability matrix.**
+$$[B\ AB\ A^2B]=\begin{bmatrix}0&0&1\\0&1&a_3\\1&a_3&a_2+a_3^2\end{bmatrix}$$
+Its determinant is $-1$, never zero.
+
+**Step 3 - others.** Observability depends on $c_1,c_2,c_3$ (all could be zero). Stability depends on the signs of $a_1,a_2,a_3$.
+%F **Option A - always controllable.**
+%oA The controllability determinant is -1 whatever the coefficient values are.
+%oB With all output gains zero, for example, nothing can be observed.
+%oC Positive feedback coefficients would give an unstable system.
+%oD Suitable negative coefficients make all the poles stable.
+%T Controllable canonical form = controllable by construction.
+@Q 59 | Communications | Information Theory | Easy | 37
+The input to a 1-bit quantizer is a random variable X with pdf $f_X(x)=2e^{-2x}$ for $x\ge0$ and $f_X(x)=0$ for $x<0$. For outputs to be of equal probability, the quantizer threshold should be _____.
+%C median of an exponential :: Equal output probabilities mean the threshold is the median of the input.
+%M $F_X(x)=1-e^{-2x}$
+%U Find the point that splits the probability into two halves.
+%S **Step 1 - condition.** $P(X<T)=0.5$
+
+**Step 2 - use the CDF.**
+$$1-e^{-2T}=0.5\Rightarrow e^{-2T}=0.5$$
+
+**Step 3.** $T=\dfrac{\ln2}{2}=0.347$
+%F **0.347**
+%X Using the mean $1/2$. For a skewed distribution the mean is not the median.
+%T Exponential median = ln 2 / λ.
+@Q 60 | Communications | Digital Communications | Hard | 37
+Coherent orthogonal binary FSK modulation is used to transmit two equiprobable symbol waveforms $s_1(t)=\alpha\cos2\pi f_1t$ and $s_2(t)=\alpha\cos2\pi f_2t$, where α = 4 mV. Assume an AWGN channel with two-sided noise power spectral density $\dfrac{N_0}{2}=0.5\times10^{-12}$ W/Hz. Using an optimal receiver and the relation $Q(v)=\dfrac1{\sqrt{2\pi}}\int_v^\infty e^{-u^2/2}du$, the bit error probability for a data rate of 500 kbps is
+(A) Q(2)
+(B) $Q(2\sqrt2)$
+(C) Q(4)
+(D) $Q(4\sqrt2)$
+%C coherent orthogonal BFSK :: Orthogonal signalling has half the squared distance of antipodal signalling.
+%M $P_e=Q\left(\sqrt{E_b/N_0}\right)$, $\qquad E_b=\dfrac{\alpha^2T_b}{2}$
+%U Compute the bit energy and apply the BFSK error formula.
+%S **Step 1 - bit duration.** $T_b=1/500000=2$ µs.
+
+**Step 2 - bit energy.**
+$$E_b=\frac{(4\times10^{-3})^2\times2\times10^{-6}}{2}=16\times10^{-12}\text{ J}$$
+
+**Step 3 - noise.** $N_0=2\times0.5\times10^{-12}=10^{-12}$
+
+**Step 4.**
+$$P_e=Q\left(\sqrt{16}\right)=Q(4)$$
+%F **Option C - Q(4).**
+%oA Q(2) would require a bit energy four times smaller than the one computed.
+%oB It comes from using Eb over 2 N0 instead of Eb over N0.
+%oC Here Eb/N0 equals 16, and its square root gives the argument 4.
+%oD It is the antipodal formula with 2 Eb/N0, which applies to BPSK.
+%T BPSK: Q(√(2Eb/N0)). Orthogonal BFSK: Q(√(Eb/N0)).
+@Q 61 | Communications | Random Processes | Medium | 37
+The power spectral density of a real stationary random process $X(t)$ is given by
+$$S_X(f)=\begin{cases}\dfrac1W,&|f|\le W\\0,&|f|>W\end{cases}$$
+The value of the expectation $E\left[\pi X(t)X\left(t-\dfrac1{4W}\right)\right]$ is ________.
+%C Wiener-Khinchin theorem :: The autocorrelation is the inverse Fourier transform of the power spectral density.
+%M $R_X(\tau)=\displaystyle\int S_X(f)e^{j2\pi f\tau}df$
+%U Find the autocorrelation at the given lag and multiply by π.
+%S **Step 1 - autocorrelation.**
+$$R_X(\tau)=\frac1W\int_{-W}^{W}\cos2\pi f\tau\,df=\frac{\sin2\pi W\tau}{\pi W\tau}$$
+
+**Step 2 - put $\tau=1/(4W)$.** $2\pi W\tau=\pi/2$ and $\pi W\tau=\pi/4$:
+$$R_X=\frac{1}{\pi/4}=\frac4\pi$$
+
+**Step 3.** $\pi R_X=4$
+%F **4**
+%T Rectangular PSD ↔ sinc autocorrelation.
+@Q 62 | Communications | Analog Communications | Medium | 37
+In the figure, $M(f)$ is the Fourier transform of the message signal $m(t)$ where A = 100 Hz and B = 40 Hz. Given $v(t)=\cos(2\pi f_ct)$ and $w(t)=\cos(2\pi(f_c+A)t)$, where $f_c>A$. The cutoff frequencies of both the filters are $f_c$.
+
+The bandwidth of the signal at the output of the modulator (in Hz) is _____.
+#FIG 37 0.27 0.49 0.785 0.655 | Message spectrum and the chain multiplier, high-pass filter, multiplier, low-pass filter
+%C two-stage frequency translation :: Track where the spectrum sits after each multiplication and filter.
+%M Multiplying by $\cos2\pi f_0t$ shifts the spectrum by $\pm f_0$
+%U Follow the positive-frequency band through the chain.
+%S **Step 1 - first multiplier.** The band $[B,A]$ moves to $f_c\pm[B,A]$: a DSB signal.
+
+**Step 2 - high-pass at $f_c$.** Only the upper sideband survives: $[f_c+40,\ f_c+100]$.
+
+**Step 3 - second multiplier** at $f_c+100$. Differences: $0$ to $60$ Hz. Sums: near $2f_c$.
+
+**Step 4 - low-pass at $f_c$.** Keeps $0$ to $60$ Hz.
+
+**Bandwidth** $=A-B=60$ Hz.
+%F **60 Hz**
+%X Answering 100 Hz. The second carrier is offset by $A$, so the band is inverted and starts at zero.
+%T Draw the positive-frequency band after every block.
+@Q 63 | Electromagnetics | Plane Waves and Properties | Medium | 37
+If the electric field of a plane wave is
+$$\vec E(z,t)=\hat x\,3\cos(\omega t-kz+30^\circ)-\hat y\,4\sin(\omega t-kz+45^\circ)\ \text{(mV/m)}$$
+the polarization state of the plane wave is
+(A) left elliptical
+(B) left circular
+(C) right elliptical
+(D) right circular
+%C polarization :: Compare the amplitudes and the phase difference of the two transverse components.
+%M Wave along $+z$: $E_y$ leading $E_x$ (by $0$ to $180^\circ$) is left-handed
+%U Write both components as cosines and compare them.
+%S **Step 1 - convert the y component.**
+$$-4\sin(\theta+45^\circ)=4\cos(\theta+135^\circ)$$
+
+**Step 2 - phase difference.** $\delta=135^\circ-30^\circ=105^\circ$
+
+**Step 3 - shape.** Amplitudes 3 and 4 are unequal and $\delta\ne0,180^\circ$: **elliptical**.
+
+**Step 4 - hand.** $E_y$ leads $E_x$ for a wave going in $+z$: **left**-handed (IEEE convention).
+%F **Option A - left elliptical.**
+%oA Unequal amplitudes with the y component leading give left elliptical polarization.
+%oB Circular polarization needs equal amplitudes and exactly 90 degrees of phase.
+%oC Right-handed rotation would need the y component to lag.
+%oD The amplitudes differ, so the wave cannot be circular.
+%T Circular needs both equal amplitude and 90° phase.
+@Q 64 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 38
+In the transmission line shown, the impedance $Z_{in}$ (in ohms) between node A and the ground is _________.
+#FIG 38 0.34 0.108 0.72 0.192 | 100 Ω resistor at node A in parallel with a half-wavelength 50 Ω line terminated in 50 Ω
+%C half-wave line :: A half-wavelength section repeats its load impedance at the input.
+%M $Z_{in}(\lambda/2)=Z_L$
+%U Combine the line's input impedance with the shunt resistor.
+%S **Step 1 - line input.** $L=0.5\lambda$, so the line presents $Z_L=50\ \Omega$. (It is also a matched load.)
+
+**Step 2 - parallel combination** at node A:
+$$Z_{in}=\frac{100\times50}{150}=33.33\ \Omega$$
+%F **33.33 Ω**
+%T λ/2 repeats the load; λ/4 inverts it.
+@Q 65 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 38
+For a rectangular waveguide of internal dimensions $a\times b$ ($a>b$), the cut-off frequency for the $TE_{11}$ mode is the arithmetic mean of the cut-off frequencies for $TE_{10}$ mode and $TE_{20}$ mode. If $a=\sqrt5$ cm, the value of b (in cm) is _____.
+%C waveguide cut-off frequencies :: Each mode's cut-off depends on the number of half-waves across each side.
+%M $f_c=\dfrac c2\sqrt{\left(\dfrac ma\right)^2+\left(\dfrac nb\right)^2}$
+%U Set up the mean condition and solve for b.
+%S **Step 1.** $f_{10}=\dfrac{c}{2a}$, $\ f_{20}=\dfrac{2c}{2a}$, mean $=\dfrac{c}{2}\cdot\dfrac{1.5}{a}$.
+
+**Step 2 - TE₁₁.**
+$$\sqrt{\frac1{a^2}+\frac1{b^2}}=\frac{1.5}{a}$$
+
+**Step 3 - square.**
+$$\frac1{b^2}=\frac{1.25}{a^2}=\frac{1.25}{5}=\frac14$$
+
+**Step 4.** $b=2$ cm
+%F **2 cm**
+%T Cancel c/2 from every term before solving.

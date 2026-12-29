@@ -1,0 +1,411 @@
+@Q 1 | General Aptitude | Verbal Aptitude - Vocabulary | Easy | 68
+Which of the following options is the closest in meaning to the word underlined in the sentence below?
+
+In a democracy, everybody has the freedom to <u>disagree</u> with the government.
+(A) dissent
+(B) descent
+(C) decent
+(D) decadent
+%C synonyms :: "To dissent" means to hold or express an opinion different from the official one.
+%U Pick the word that carries the same meaning as "disagree".
+%S **Step 1 - meaning:** to disagree is to hold a different opinion.
+
+**Step 2 - match:** **dissent** means exactly this, especially towards authority.
+
+**Step 3 - reject look-alikes:** the other words sound similar but mean different things.
+%F **Option A - dissent.**
+%oA Dissent means to express disagreement, especially with an official view.
+%oB Descent means moving downwards or one's ancestry, not disagreement.
+%oC Decent means respectable or acceptable and is unrelated to opinions.
+%oD Decadent describes moral decline and has nothing to do with disagreeing.
+%T Watch for sound-alike words: dissent, descent, decent.
+@Q 2 | General Aptitude | Verbal Aptitude - Vocabulary | Easy | 68
+After the discussion, Tom said to me, 'Please revert!'. He expects me to _________.
+(A) retract
+(B) get back to him
+(C) move in reverse
+(D) retreat
+%C usage :: In Indian and business English, "please revert" is used to mean "please reply".
+%U Decide what Tom is asking for after a discussion.
+%S **Step 1 - context:** the request comes **after a discussion**.
+
+**Step 2 - usage:** "Please revert" here means "please respond to me".
+
+**Step 3 - choose:** get back to him.
+%F **Option B - get back to him.**
+%oA Retract means to withdraw a statement, which Tom is not asking for.
+%oB It means replying to Tom, which is the intended sense in this context.
+%oC Physical reverse movement makes no sense after a discussion.
+%oD Retreat means to withdraw or go back, not to send a reply.
+%T Read phrases in their context; GATE accepts common office usage here.
+@Q 3 | General Aptitude | Verbal Aptitude - Vocabulary | Easy | 68
+While receiving the award, the scientist said, "I feel vindicated". Which of the following is closest in meaning to the word 'vindicated'?
+(A) punished
+(B) substantiated
+(C) appreciated
+(D) chastened
+%C vocabulary :: To be vindicated is to be proved right after doubt or blame.
+%U Choose the word meaning "proved correct".
+%S **Step 1 - meaning:** vindicated = shown to be right or justified.
+
+**Step 2 - match:** **substantiated** means supported with proof.
+
+**Step 3:** appreciation is praise, which is not the same as being proved right.
+%F **Option B - substantiated.**
+%oA Punished is almost the opposite, implying that the person was at fault.
+%oB Substantiated means confirmed by evidence, closest to being proved right.
+%oC Appreciated means valued or praised, without any sense of proof.
+%oD Chastened means subdued after a rebuke, which is a negative feeling.
+%T Vindicate = clear of blame or prove correct.
+@Q 4 | General Aptitude | Quantitative Aptitude - Algebra | Easy | 68
+Let $f(x,y)=x^ny^m=P$. If x is doubled and y is halved, the new value of f is
+(A) $2^{n-m}P$
+(B) $2^{m-n}P$
+(C) $2(n-m)P$
+(D) $2(m-n)P$
+%C laws of exponents :: A factor applied to a variable is raised to the same power as the variable.
+%U Substitute 2x for x and y/2 for y, then express the result in terms of P.
+%S The powers of 2 can be pulled out and whatever remains is the original function. **Step 1:**
+$$f(2x,y/2)=(2x)^n\left(\frac y2\right)^m$$
+
+**Step 2:**
+$$=2^n2^{-m}x^ny^m=2^{n-m}P$$
+%F **Option A.**
+%oA Doubling x gives 2 to the n and halving y gives 2 to the minus m.
+%oB The exponents are reversed, as if x were halved and y doubled.
+%oC Factors from powers multiply as exponents, not as a linear term 2n.
+%oD This is also linear in the exponents and has the wrong sign order.
+%T Test with n = 1, m = 0: the value must simply double.
+@Q 5 | General Aptitude | Quantitative Aptitude - Arithmetic | Easy | 68
+In a sequence of 12 consecutive odd numbers, the sum of the first 5 numbers is 425. What is the sum of the last 5 numbers in the sequence?
+%C consecutive odd numbers :: The average of an odd count of equally spaced numbers is the middle one.
+%U Locate the first number, then add the last five.
+%S **Step 1:** the third number is $425/5=85$, so the first five are 81, 83, 85, 87, 89.
+
+**Step 2:** the 12 numbers run from 81 to 103.
+
+**Step 3:** last five are 95, 97, 99, 101, 103, with middle 99:
+$$5\times99=495$$
+
+**Shortcut:** each of the last five is 14 larger: $425+5\times14=495$.
+%F **495**
+%T The k-th odd number after the first is first + 2(k − 1).
+@Q 6 | General Aptitude | Analytical Aptitude - Coding | Easy | 68
+Find the next term in the sequence: 13M, 17Q, 19S, ___
+(A) 21W
+(B) 21V
+(C) 23W
+(D) 23V
+%C number-letter pattern :: The numbers are primes and each letter sits at that alphabet position.
+%U Spot the pattern linking each number to its letter, then find the next term.
+%S **Step 1:** M, Q and S are the 13th, 17th and 19th letters.
+
+**Step 2:** 13, 17, 19 are consecutive primes; next is **23**.
+
+**Step 3:** the 23rd letter is **W**.
+%F **Option C - 23W.**
+%oA 21 is not a prime number, so it cannot follow 19 in this series.
+%oB 21 is composite and V is the 22nd letter, so both parts are wrong.
+%oC 23 is the next prime and W is the 23rd letter of the alphabet.
+%oD The number is right but V is the 22nd letter, not the 23rd.
+%T Anchor letters: M = 13, T = 20, W = 23.
+@Q 7 | General Aptitude | Analytical Aptitude - Coding | Medium | 68
+If 'KCLFTSB' stands for 'best of luck' and 'SHSWDG' stands for 'good wishes', which of the following indicates 'ace the exam'?
+(A) MCHTX
+(B) MXHTC
+(C) XMHCT
+(D) XMHTC
+%C letter codes :: Reverse the phrase and drop the vowels.
+%U Deduce the coding rule from the two examples.
+%S **Step 1 - reverse the first phrase:** "best of luck" → *k c u l f o t s e b*.
+
+**Step 2 - remove vowels:** K C L F T S B ✓
+
+**Step 3 - check the second:** "good wishes" reversed is *s e h s i w d o o g*; without vowels S H S W D G ✓
+
+**Step 4 - apply:** "ace the exam" reversed is *m a x e e h t e c a*; without vowels: **M X H T C**.
+%F **Option B - MXHTC.**
+%oA The second and fourth letters do not match the reversed consonant order.
+%oB It is exactly the consonants of the phrase read backwards.
+%oC The order starts with X, but reading backwards begins with m.
+%oD This also swaps the first two letters of the correct code.
+%T In word codes, check reversal and vowel removal first.
+@Q 8 | General Aptitude | Quantitative Aptitude - Percentages | Medium | 68
+Industrial consumption of power doubled from 2000-2001 to 2010-2011. Find the annual rate of increase in percent assuming it to be uniform over the years.
+(A) 5.6
+(B) 7.2
+(C) 10.0
+(D) 12.2
+%C compound growth :: A uniform rate compounds every year.
+%M $(1+r)^{n}=2$
+%U Solve for the yearly rate that doubles the value in ten years.
+%S **Step 1:** $(1+r)^{10}=2$
+
+**Step 2:**
+$$1+r=2^{0.1}=1.0718$$
+
+**Step 3:** $r\approx7.2\%$
+
+**Rule of 72:** doubling time ≈ $72/r$, so $r\approx72/10=7.2$.
+%F **Option B - 7.2.**
+%oA At 5.6 percent the consumption would grow only about 1.72 times.
+%oB Ten years of 7.2 percent growth give a factor very close to 2.
+%oC At 10 percent the factor would be about 2.6, not 2.
+%oD At 12.2 percent consumption would more than triple.
+%T Rule of 72: rate × doubling time ≈ 72.
+@Q 9 | General Aptitude | Quantitative Aptitude - Data Interpretation | Easy | 69
+A firm producing air purifiers sold 200 units in 2012. The following pie chart presents the share of raw material, labour, energy, plant & machinery, and transportation costs in the total manufacturing cost of the firm in 2012. The expenditure on labour in 2012 is Rs. 4,50,000. In 2013, the raw material expenses increased by 30% and all other expenses increased by 20%. What is the percentage increase in total cost for the company in 2013?
+#FIG 69 0.32 0.163 0.74 0.437 | Pie chart of manufacturing cost shares in 2012
+%C weighted percentage change :: The overall change is the share-weighted average of the individual changes.
+%U Weight each increase by its share of the 2012 cost.
+%S **Step 1 - shares:** raw material 20%, all others 80%.
+
+**Step 2 - weighted increase:**
+$$0.20\times30\%+0.80\times20\%=6\%+16\%=22\%$$
+
+The rupee values are not needed.
+%F **22 %**
+%T For a percentage answer, work with shares only.
+@Q 10 | General Aptitude | Quantitative Aptitude - Permutations and Combinations | Medium | 69
+A five digit number is formed using the digits 1,3,5,7 and 9 without repeating any of them. What is the sum of all such possible five digit numbers?
+(A) 6666660
+(B) 6666600
+(C) 6666666
+(D) 6666606
+%C sum of permutations :: Each digit appears equally often in every place.
+%M $\text{Sum}=(n-1)!\times(\text{sum of digits})\times11111$
+%U Add the contribution of each place over all 120 numbers.
+%S **Step 1:** there are $5!=120$ numbers. In each place, each digit appears $4!=24$ times.
+
+**Step 2:** digit sum $=25$.
+
+**Step 3:**
+$$24\times25\times11111=600\times11111=6666600$$
+%F **Option B - 6666600.**
+%oA The last two digits must be 00 because the total is a multiple of 600.
+%oB It equals 600 times 11111, the exact sum of all permutations.
+%oC This number is not divisible by 100, so it cannot be the sum.
+%oD This value also fails the divisibility by 600 test.
+%T The sum must be divisible by (n−1)! × digit sum; use it to eliminate options.
+@Q 11 | Engineering Mathematics | Calculus | Easy | 70
+The series $\sum_{n=0}^{\infty}\dfrac1{n!}$ converges to
+(A) $2\ln2$
+(B) $\sqrt2$
+(C) 2
+(D) $e$
+%C exponential series :: The series of e^x evaluated at x = 1 gives e.
+%M $e^x=\displaystyle\sum_{n=0}^\infty\frac{x^n}{n!}$
+%U Recognise which standard function has this series expansion.
+%S **Step 1:** the exponential series $e^x=1+x+x^2/2!+x^3/3!+\ldots$ matches this sum when we put $x=1$.
+
+**Step 2:**
+$$1+1+\tfrac12+\tfrac16+\tfrac1{24}+\ldots=e\approx2.718$$
+%F **Option D - e.**
+%oA 2 ln 2 is about 1.39, smaller than the first two terms added.
+%oB The square root of 2 is less than the second partial sum of 2.
+%oC After only three terms the partial sum is already 2.5, so the limit must be larger than 2.
+%oD The series is the Maclaurin expansion of the exponential at x = 1.
+%T Sum of 1/n! = e; alternating version = 1/e.
+@Q 12 | Engineering Mathematics | Vector Analysis | Easy | 70
+The magnitude of the gradient for the function $f(x,y,z)=x^2+3y^2+z^3$ at the point (1,1,1) is _________.
+%C gradient :: The gradient is the vector of partial derivatives.
+%M $\nabla f=(f_x,f_y,f_z)$
+%U Differentiate, substitute the point and find the length.
+%S The gradient collects the three partial derivatives. **Step 1:** differentiate, $\nabla f=(2x,\ 6y,\ 3z^2)$
+
+**Step 2:** at (1,1,1): $(2,6,3)$
+
+**Step 3:**
+$$|\nabla f|=\sqrt{4+36+9}=7$$
+%F **7**
+%T (2, 3, 6) is a handy Pythagorean quadruple with length 7.
+@Q 13 | Engineering Mathematics | Probability and Statistics | Medium | 70
+Let X be a zero mean unit variance Gaussian random variable. $E[|X|]$ is equal to _____
+%C folded normal :: The mean of the magnitude integrates the positive half twice.
+%M $E|X|=\sigma\sqrt{2/\pi}$
+%U Integrate |x| against the standard normal density.
+%S **Step 1:** by symmetry,
+$$E|X|=2\int_0^\infty x\frac{e^{-x^2/2}}{\sqrt{2\pi}}dx$$
+
+**Step 2:** $\int_0^\infty xe^{-x^2/2}dx=1$
+
+**Step 3:**
+$$E|X|=\sqrt{\frac2\pi}=0.798$$
+%F **0.798**
+%T E|X| ≈ 0.8σ for a zero-mean Gaussian.
+@Q 14 | Engineering Mathematics | Differential Equations | Easy | 70
+If a and b are constants, the most general solution of the differential equation
+$$\frac{d^2x}{dt^2}+2\frac{dx}{dt}+x=0$$
+is
+(A) $ae^{-t}$
+(B) $ae^{-t}+bte^{-t}$
+(C) $ae^{t}+bte^{-t}$
+(D) $ae^{-2t}$
+%C repeated roots :: A double root m gives solutions e^(mt) and t·e^(mt).
+%U Solve the characteristic equation and write the general solution.
+%S **Step 1:** $m^2+2m+1=(m+1)^2=0$
+
+**Step 2:** $m=-1$ twice.
+
+**Step 3:** a second-order equation needs two independent solutions:
+$$x=ae^{-t}+bte^{-t}$$
+%F **Option B.**
+%oA One constant cannot describe the general solution of a second-order equation.
+%oB It contains both independent solutions of the repeated root.
+%oC The function e^t does not satisfy the equation, since +1 is not a root.
+%oD A root of -2 would give e^(-2t), but -2 does not satisfy the characteristic equation.
+%T Repeated root: multiply the second solution by t.
+@Q 15 | Engineering Mathematics | Vector Analysis | Medium | 70
+The directional derivative of $f(x,y)=\dfrac{xy}{\sqrt2}(x+y)$ at (1, 1) in the direction of the unit vector at an angle of $\dfrac\pi4$ with y-axis, is given by ______ .
+%C directional derivative :: It is the dot product of the gradient with the unit direction vector.
+%M $D_{\hat u}f=\nabla f\cdot\hat u$
+%U Find the gradient at the point and project it onto the direction.
+%S **Step 1:** $f=\dfrac{x^2y+xy^2}{\sqrt2}$
+
+**Step 2:**
+$$\nabla f=\frac{(2xy+y^2,\ x^2+2xy)}{\sqrt2}=\frac{(3,3)}{\sqrt2}$$
+
+**Step 3:** $\hat u=\left(\dfrac1{\sqrt2},\dfrac1{\sqrt2}\right)$
+
+**Step 4:** $D=\dfrac32+\dfrac32=3$
+%F **3**
+%T Always make the direction vector a unit vector before the dot product.
+@Q 16 | Networks, Signals and Systems | Circuit Analysis | Easy | 70
+The circuit shown in the figure represents a
+(A) voltage controlled voltage source
+(B) voltage controlled current source
+(C) current controlled current source
+(D) current controlled voltage source
+#FIG 70 0.205 0.483 0.612 0.616 | Input short carrying current Ii and dependent current source AI Ii in parallel with R
+%C dependent sources :: The controlling quantity names the first half, and the source symbol names the second.
+%U Identify what controls the source and what kind of source it is.
+%S **Step 1 - control:** the value is $A_II_i$, set by the input **current**.
+
+**Step 2 - source:** the diamond has an arrow, so it is a **current** source.
+
+**Step 3:** a current controlled current source (CCCS).
+%F **Option C.**
+%oA Neither the controlling variable nor the output is a voltage here.
+%oB The controlling quantity is the current Ii and not a voltage.
+%oC A current in the input branch sets the current of the output source.
+%oD The output element is a current source, shown by the arrow.
+%T Arrow in a diamond = dependent current source; ± = dependent voltage source.
+@Q 17 | Networks, Signals and Systems | Circuit Analysis | Medium | 70
+The magnitude of current (in mA) through the resistor $R_2$ in the figure shown is_______.
+#FIG 70 0.325 0.725 0.73 0.847 | 10 mA source with R1 = 2 kΩ, R2 = 1 kΩ, R3 = 4 kΩ, R4 = 3 kΩ and 2 mA source
+%C source transformation :: A current source with a parallel resistor becomes a voltage source with a series resistor.
+%M $V=IR$ in series with $R$
+%U Convert both current sources and solve a single loop.
+%S **Left:** 10 mA ∥ 2 kΩ → **20 V** in series with 2 kΩ.
+
+**Right:** 2 mA ∥ 4 kΩ → **8 V** in series with 4 kΩ, aiding the loop current because the source pulls current downward.
+
+**Single loop:**
+$$I=\frac{20+8}{2+1+4+3}\text{ mA}=\frac{28}{10}=2.8\text{ mA}$$
+%F **2.8 mA**
+%X Subtracting the two voltages. The 2 mA source draws current in the same loop direction, so they add.
+%T Transform both sources and the network becomes one loop.
+@Q 18 | Electronic Devices | Optoelectronic Devices | Easy | 71
+At T = 300 K, the band gap and the intrinsic carrier concentration of GaAs are 1.42 eV and $10^6$ cm⁻³, respectively. In order to generate electron hole pairs in GaAs, which one of the wavelength ($\lambda_C$) ranges of incident radiation, is most suitable? (Given that: Planck's constant is $6.62\times10^{-34}$ J-s, velocity of light is $3\times10^{10}$ cm/s and charge of electron is $1.6\times10^{-19}$ C)
+(A) 0.42 µm < $\lambda_C$ < 0.87 µm
+(B) 0.87 µm < $\lambda_C$ < 1.42 µm
+(C) 1.42 µm < $\lambda_C$ < 1.62 µm
+(D) 1.62 µm < $\lambda_C$ < 6.62 µm
+%C photon absorption :: Only photons with energy of at least the band gap can create electron-hole pairs.
+%M $\lambda_{max}=\dfrac{hc}{E_g}\approx\dfrac{1.24}{E_g(\text{eV})}\ \mu$m
+%U Find the longest wavelength that can be absorbed.
+%S **Step 1:** $E_{photon}\ge E_g$ means $\lambda\le hc/E_g$.
+
+**Step 2:**
+$$\lambda_{max}=\frac{1.24}{1.42}=0.87\ \mu\text m$$
+
+**Step 3:** the suitable range lies **below** 0.87 µm.
+%F **Option A.**
+%oA Every wavelength here is shorter than 0.87 µm, so photons have enough energy.
+%oB These photons have less energy than the band gap and pass through.
+%oC Their energy is below 0.9 eV, far less than 1.42 eV.
+%oD These long infrared wavelengths cannot excite electrons across the gap.
+%T Handy shortcut: cut-off wavelength in µm equals 1.24 divided by the band gap in eV.
+@Q 19 | Electronic Devices | Energy Bands and Semiconductors | Medium | 71
+In the figure, ln($\rho_i$) is plotted as a function of 1/T, where $\rho_i$ is the intrinsic resistivity of silicon, T is the temperature, and the plot is almost linear.
+
+The slope of the line can be used to estimate
+(A) band gap energy of silicon ($E_g$)
+(B) sum of electron and hole mobility in silicon ($\mu_n+\mu_p$)
+(C) reciprocal of the sum of electron and hole mobility in silicon $(\mu_n+\mu_p)^{-1}$
+(D) intrinsic carrier concentration of silicon ($n_i$)
+#FIG 71 0.40 0.229 0.645 0.356 | Graph of ln resistivity against 1/T
+%C temperature dependence of intrinsic resistivity :: The exponential term in n_i dominates, so ln ρ varies linearly with 1/T.
+%M $\rho_i=\dfrac{1}{qn_i(\mu_n+\mu_p)}$, $\qquad n_i\propto e^{-E_g/2kT}$
+%U Find what physical quantity sets the slope.
+%S **Step 1:**
+$$\rho_i\propto\frac1{n_i}\propto e^{E_g/2kT}$$
+(ignoring the weaker power-law terms).
+
+**Step 2:**
+$$\ln\rho_i=\text{constant}+\frac{E_g}{2k}\cdot\frac1T$$
+
+**Step 3:** slope $=E_g/2k$, so it gives $E_g$.
+%F **Option A.**
+%oA The slope equals Eg divided by 2k, so the band gap follows directly.
+%oB Mobilities affect the intercept and weak terms, not the dominant slope.
+%oC The reciprocal mobility sum likewise does not set the exponential slope.
+%oD ni itself changes with temperature; it is not a single value given by a slope.
+%T Arrhenius plot slope gives an activation energy.
+@Q 20 | Electronic Devices | Optoelectronic Devices | Easy | 71
+The cut-off wavelength (in µm) of light that can be used for intrinsic excitation of a semiconductor material of bandgap $E_g=1.1$ eV is ________
+%C cut-off wavelength :: The photon energy at cut-off equals the band gap.
+%M $\lambda_c=\dfrac{hc}{E_g}$
+%U Convert the band gap energy into the longest wavelength that can be absorbed.
+%S **Given:** $E_g=1.1$ eV.
+
+**Step 1:**
+$$\lambda_c=\frac{1.24}{1.1}=1.127\ \mu\text m$$
+
+**Meaning:** longer wavelengths are not absorbed by band-to-band excitation.
+%F **1.13 µm**
+%T Silicon stops absorbing just beyond about 1.1 µm.
+@Q 21 | Analog Circuits | BJT and MOSFET Amplifiers | Easy | 71
+If the emitter resistance in a common-emitter voltage amplifier is not bypassed, it will
+(A) reduce both the voltage gain and the input impedance
+(B) reduce the voltage gain and increase the input impedance
+(C) increase the voltage gain and reduce the input impedance
+(D) increase both the voltage gain and the input impedance
+%C emitter degeneration :: An unbypassed emitter resistor gives series negative feedback.
+%M $A_v\approx-\dfrac{R_C}{r_e+R_E}$, $\qquad R_{in}=(\beta+1)(r_e+R_E)$
+%U State how gain and input resistance change.
+%S **Gain:** $R_E$ appears in the denominator, so the gain **falls**.
+
+**Input resistance:** looking into the base, $R_E$ is multiplied by $(\beta+1)$, so it **rises**.
+
+In return the amplifier becomes more linear and stable.
+%F **Option B.**
+%oA The input impedance rises because of the reflected emitter resistance.
+%oB Gain is traded for a higher input impedance through negative feedback.
+%oC Negative feedback cannot increase the voltage gain.
+%oD Only the input impedance increases; the gain decreases.
+%T Unbypassed RE: less gain, more input resistance, more stability.
+@Q 22 | Analog Circuits | Diode Circuits | Medium | 71
+Two silicon diodes, with a forward voltage drop of 0.7 V, are used in the circuit shown in the figure. The range of input voltage $V_i$ for which the output voltage $V_o=V_i$, is
+(A) $-0.3\ V<V_i<1.3\ V$
+(B) $-0.3\ V<V_i<2\ V$
+(C) $-1.0\ V<V_i<2.0\ V$
+(D) $-1.7\ V<V_i<2.7\ V$
+#FIG 71 0.32 0.663 0.70 0.82 | Clipper with series R and two diode branches referenced to −1 V and 2 V
+%C double clipper :: The output follows the input only while both diodes are off.
+%U Find the input level at which each diode turns on.
+%S **While both diodes are off** no current flows in $R$, so $V_o=V_i$.
+
+**D1** (anode at $-1$ V, cathode at output) conducts when
+$$V_o<-1-0.7=-1.7\text{ V}$$
+
+**D2** (anode at output, cathode at $+2$ V) conducts when
+$$V_o>2+0.7=2.7\text{ V}$$
+
+So $V_o=V_i$ for $-1.7<V_i<2.7$ V.
+%F **Option D.**
+%oA These limits subtract the diode drop on the wrong side of each source.
+%oB The upper limit ignores the 0.7 V drop of the second diode.
+%oC This ignores both diode drops and uses only the source voltages.
+%oD Each clipping level is the source voltage extended by one diode drop.
+%T Diode in series with a source clips at source ± 0.7 V.

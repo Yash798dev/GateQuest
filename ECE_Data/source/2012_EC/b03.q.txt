@@ -1,0 +1,149 @@
+#Q 45 | Engineering Mathematics | Vector Analysis | Easy | 7
+The direction of vector **A** is radially outward from the origin, with $|\mathbf A|=kr^n$ where $r^2=x^2+y^2+z^2$ and k is a constant. The value of n for which $\nabla\cdot\mathbf A=0$ is
+(A) −2
+(B) 2
+(C) 1
+(D) 0
+#Q 46 | Engineering Mathematics | Probability and Statistics | Easy | 7
+A fair coin is tossed till a head appears for the first time. The probability that the number of required tosses is odd, is
+(A) 1/3
+(B) 1/2
+(C) 2/3
+(D) 3/4
+#Q 47 | Electronic Devices | MOS Capacitor and MOSFET | Hard | 8
+In the CMOS circuit shown, electron and hole mobilities are equal, and M1 and M2 are equally sized. The device M1 is in the linear region if
+(A) $V_{in}<1.875$ V
+(B) $1.875\text{ V}<V_{in}<3.125$ V
+(C) $V_{in}>3.125$ V
+(D) $0<V_{in}<5$ V
+#FIG 8 0.41 0.144 0.64 0.298 | CMOS inverter with 5 V supply and thresholds of 1 V
+#Q 48 | Communications | Digital Communications | Medium | 8
+A binary symmetric channel (BSC) has a transition probability of 1/8. If the binary transmit symbol X is such that P(X=0) = 9/10, then the probability of error for an optimum receiver will be
+(A) 7/80
+(B) 63/80
+(C) 9/10
+(D) 1/10
+#Q 49 | Communications | Analog Communications | Medium | 8
+The signal m(t) as shown is applied both to a phase modulator (with $k_p$ as the phase constant) and a frequency modulator (with $k_f$ as the frequency constant) having the same carrier frequency. The ratio $k_p/k_f$ (in rad/Hz) for the same maximum phase deviation is
+(A) 8π
+(B) 4π
+(C) 2π
+(D) π
+#FIG 8 0.31 0.489 0.73 0.628 | Square wave of amplitude 2 and period 4 s
+#Q 50 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Hard | 8
+The magnetic field along the propagation direction inside a rectangular waveguide with the cross-section shown in the figure is
+$$H_z=3\cos(2.094\times10^2x)\cos(2.618\times10^2y)\cos(6.283\times10^{10}t-\beta z)$$
+The phase velocity $v_p$ of the wave inside the waveguide satisfies
+(A) $v_p>c$
+(B) $v_p=c$
+(C) $0<v_p<c$
+(D) $v_p=0$
+#FIG 8 0.41 0.748 0.64 0.85 | Rectangular waveguide of 3 cm by 1.2 cm
+#Q 51 | Analog Circuits | Op-amp Circuits | Easy | 9
+The circuit shown is a
+(A) low pass filter with $f_{3dB}=\dfrac1{(R_1+R_2)C}$ rad/s
+(B) high pass filter with $f_{3dB}=\dfrac1{R_1C}$ rad/s
+(C) low pass filter with $f_{3dB}=\dfrac1{R_1C}$ rad/s
+(D) high pass filter with $f_{3dB}=\dfrac1{(R_1+R_2)C}$ rad/s
+#FIG 9 0.35 0.142 0.71 0.253 | Inverting op-amp with series C and R1 at the input and feedback R2
+#Q 52 | Networks, Signals and Systems | Discrete-time Signals | Easy | 9
+Let y[n] denote the convolution of h[n] and g[n], where $h[n]=(1/2)^nu[n]$ and g[n] is a causal sequence. If y[0] = 1 and y[1] = 1/2, then g[1] equals
+(A) 0
+(B) 1/2
+(C) 1
+(D) 3/2
+#Q 53 | Digital Circuits | Sequential Circuits | Medium | 9
+The state transition diagram for the logic circuit shown (a D flip-flop whose input is driven by a 2-1 multiplexer with X1 = Q, X0 = Q̄ and select A) is shown by which option?
+(A) Stays in Q=0 on A=1 and in Q=1 on A=0; goes 0→1 on A=0 and 1→0 on A=1
+(B) Self-loops on A=0; changes state on A=1
+(C) Stays in Q=0 on A=0 and in Q=1 on A=1; goes 0→1 on A=1 and 1→0 on A=0
+(D) Self-loops on A=1; changes state on A=0
+#FIG 9 0.37 0.535 0.665 0.657 | D flip-flop with a 2 to 1 multiplexer in the feedback path
+#FIG 9 0.15 0.662 0.76 0.838 | Four candidate state diagrams A to D
+#Q 54 | Analog Circuits | BJT and MOSFET Amplifiers | Hard | 10
+The voltage gain $A_v$ of the circuit shown below is
+(A) $|A_v|\approx200$
+(B) $|A_v|\approx100$
+(C) $|A_v|\approx20$
+(D) $|A_v|\approx10$
+#FIG 10 0.39 0.131 0.68 0.295 | Common emitter stage with 12 kΩ collector resistor, 100 kΩ feedback and 10 kΩ input resistor
+#Q 55 | Networks, Signals and Systems | Circuit Analysis | Medium | 10
+If $V_A-V_B=6$ V, then $V_C-V_D$ is
+(A) −5 V
+(B) 2 V
+(C) 3 V
+(D) 6 V
+#FIG 10 0.31 0.358 0.74 0.494 | Two resistor networks linked by a 2 Ω resistor and a 1 Ω resistor in parallel with a 2 A source
+#Q 56 | Engineering Mathematics | Calculus | Easy | 10
+The maximum value of $f(x)=x^3-9x^2+24x+5$ in the interval [1, 6] is
+(A) 21
+(B) 25
+(C) 41
+(D) 46
+#Q 57 | Engineering Mathematics | Linear Algebra | Medium | 10
+Given that $A=\begin{bmatrix}-5&-3\\2&0\end{bmatrix}$ and $I=\begin{bmatrix}1&0\\0&1\end{bmatrix}$, the value of $A^3$ is
+(A) 15A + 12I
+(B) 19A + 30I
+(C) 17A + 15I
+(D) 17A + 21I
+#Q 58 | Networks, Signals and Systems | Circuit Analysis | Medium | 11
+With 10 V dc connected at port A in the linear nonreciprocal two-port network shown, the following were observed: (i) 1 Ω connected at port B draws a current of 3 A, (ii) 2.5 Ω connected at port B draws a current of 2 A.
+
+With 10 V dc connected at port A, the current drawn by 7 Ω connected at port B is
+(A) 3/7 A
+(B) 5/7 A
+(C) 1 A
+(D) 9/7 A
+#FIG 11 0.32 0.26 0.655 0.337 | Two-port network block with ports A and B
+#Q 59 | Networks, Signals and Systems | Circuit Analysis | Medium | 11
+With 10 V dc connected at port A in the linear nonreciprocal two-port network shown, 1 Ω at port B draws 3 A and 2.5 Ω draws 2 A. For the same network, with 6 V dc connected at port A, 1 Ω connected at port B draws 7/3 A. If 8 V dc is connected to port A, the open circuit voltage at port B is
+(A) 6 V
+(B) 7 V
+(C) 8 V
+(D) 9 V
+#FIG 11 0.32 0.26 0.655 0.337 | Two-port network block with ports A and B
+#Q 60 | Electronic Devices | MOS Capacitor and MOSFET | Medium | 11
+In the three dimensional view of a silicon n-channel MOS transistor shown, δ = 20 nm. The transistor is of width 1 µm. The depletion width formed at every p-n junction is 10 nm. The relative permittivities of Si and SiO₂, respectively, are 11.7 and 3.9, and $\varepsilon_0=8.9\times10^{-12}$ F/m.
+
+The gate-source overlap capacitance is approximately
+(A) 0.7 fF
+(B) 0.7 pF
+(C) 0.35 fF
+(D) 0.24 pF
+#FIG 11 0.21 0.60 0.80 0.783 | 3D view of MOS transistor with 1 nm oxide, 0.2 µm source and drain and overlap δ
+#Q 61 | Electronic Devices | MOS Capacitor and MOSFET | Hard | 11
+In the three dimensional view of a silicon n-channel MOS transistor shown, δ = 20 nm. The transistor is of width 1 µm. The depletion width formed at every p-n junction is 10 nm. The relative permittivities of Si and SiO₂, respectively, are 11.7 and 3.9, and $\varepsilon_0=8.9\times10^{-12}$ F/m.
+
+The source-body junction capacitance is approximately
+(A) 2 fF
+(B) 7 fF
+(C) 2 pF
+(D) 7 pF
+#FIG 11 0.21 0.60 0.80 0.783 | 3D view of MOS transistor with 0.2 µm long and 0.2 µm deep source of width 1 µm
+#Q 62 | Electromagnetics | Maxwell's Equations | Easy | 12
+An infinitely long uniform solid wire of radius a carries a uniform dc current of density $\vec j$. The magnetic field at a distance r from the center of the wire is proportional to
+(A) r for r < a and $1/r^2$ for r > a
+(B) 0 for r < a and 1/r for r > a
+(C) r for r < a and 1/r for r > a
+(D) 0 for r < a and $1/r^2$ for r > a
+#Q 63 | Electromagnetics | Maxwell's Equations | Medium | 12
+An infinitely long uniform solid wire of radius a carries a uniform dc current of density $\vec j$. A hole of radius b (b < a) is now drilled along the length of the wire at a distance d from the center of the wire as shown below. The magnetic field inside the hole is
+(A) uniform and depends only on d
+(B) uniform and depends only on b
+(C) uniform and depends on both b and d
+(D) non uniform
+#FIG 12 0.42 0.362 0.63 0.503 | Wire cross-section with an off-centre hole
+#Q 64 | Control Systems | Compensators and PID Controllers | Easy | 12
+The transfer function of a compensator is given as
+$$G_c(s)=\frac{s+a}{s+b}$$
+$G_c(s)$ is a lead compensator if
+(A) a = 1, b = 2
+(B) a = 3, b = 2
+(C) a = −3, b = −1
+(D) a = 3, b = 1
+#Q 65 | Control Systems | Compensators and PID Controllers | Medium | 12
+The transfer function of a compensator is $G_c(s)=\dfrac{s+a}{s+b}$. The phase of the above lead compensator (with a = 1, b = 2) is maximum at
+(A) $\sqrt2$ rad/s
+(B) $\sqrt3$ rad/s
+(C) $\sqrt6$ rad/s
+(D) $1/\sqrt3$ rad/s

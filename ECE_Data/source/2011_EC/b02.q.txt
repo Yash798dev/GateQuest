@@ -1,0 +1,161 @@
+#Q 33 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 7
+The circuit shown below is driven by a sinusoidal input $v_i=V_p\cos(t/RC)$. The steady state output $v_o$ is
+(A) $(V_p/3)\cos(t/RC)$
+(B) $(V_p/3)\sin(t/RC)$
+(C) $(V_p/2)\cos(t/RC)$
+(D) $(V_p/2)\sin(t/RC)$
+#FIG 7 0.28 0.378 0.62 0.498 | Series RC feeding a parallel RC network
+#Q 34 | Engineering Mathematics | Vector Analysis | Easy | 7
+Consider a closed surface S surrounding a volume V. If $\vec r$ is the position vector of a point inside S, with $\hat n$ the unit normal on S, the value of the integral $\oiint_S5\vec r\cdot\hat n\,dS$ is
+(A) 3V
+(B) 5V
+(C) 10V
+(D) 15V
+#Q 35 | Engineering Mathematics | Differential Equations | Easy | 7
+The solution of the differential equation $\dfrac{dy}{dx}=ky$, $y(0)=c$ is
+(A) $x=ce^{-ky}$
+(B) $x=ke^{cy}$
+(C) $y=ce^{kx}$
+(D) $y=ce^{-kx}$
+#Q 36 | Electromagnetics | Plane Waves and Properties | Medium | 8
+The electric and magnetic fields for a TEM wave of frequency 14 GHz in a homogeneous medium of relative permittivity $\varepsilon_r$ and relative permeability $\mu_r=1$ are given by
+$$\vec E=E_pe^{j(\omega t-280\pi y)}\hat u_z\ \text{V/m},\qquad\vec H=3e^{j(\omega t-280\pi y)}\hat u_x\ \text{A/m}$$
+Assuming the speed of light in free space to be $3\times10^8$ m/s, the intrinsic impedance of free space to be 120π, the relative permittivity $\varepsilon_r$ of the medium and the electric field amplitude $E_p$ are
+(A) $\varepsilon_r=3$, $E_p=120\pi$
+(B) $\varepsilon_r=3$, $E_p=360\pi$
+(C) $\varepsilon_r=9$, $E_p=360\pi$
+(D) $\varepsilon_r=9$, $E_p=120\pi$
+#Q 37 | Communications | Analog Communications | Medium | 8
+A message signal $m(t)=\cos2000\pi t+4\cos4000\pi t$ modulates the carrier $c(t)=\cos2\pi f_ct$ where $f_c=1$ MHz to produce an AM signal. For demodulating the generated AM signal using an envelope detector, the time constant RC of the detector circuit should satisfy
+(A) 0.5 ms < RC < 1 ms
+(B) 1 µs << RC < 0.5 ms
+(C) RC << 1 µs
+(D) RC >> 0.5 ms
+#Q 38 | Control Systems | State Variable Analysis | Easy | 8
+The block diagram of a system with one input u and two outputs $y_1$ and $y_2$ is given below. A state space model of the above system in terms of the state vector $\underline x$ and the output vector $\underline y=[y_1\ y_2]^T$ is
+(A) $\dot x=[2]x+[1]u$; $y=[1\ \ 2]x$
+(B) $\dot x=[-2]x+[1]u$; $y=\begin{bmatrix}1\\2\end{bmatrix}x$
+(C) $\dot x=\begin{bmatrix}-2&0\\0&-2\end{bmatrix}x+\begin{bmatrix}1\\1\end{bmatrix}u$; $y=[1\ \ 2]x$
+(D) $\dot x=\begin{bmatrix}2&0\\0&2\end{bmatrix}x+\begin{bmatrix}1\\1\end{bmatrix}u$; $y=\begin{bmatrix}1\\2\end{bmatrix}x$
+#FIG 8 0.32 0.415 0.66 0.553 | Input u feeding 1/(s+2) and 2/(s+2)
+#Q 39 | Networks, Signals and Systems | Discrete-time Signals | Easy | 8
+Two systems $H_1(z)$ and $H_2(z)$ are connected in cascade as shown below. The overall output y(n) is the same as the input x(n) with a one unit delay. The transfer function of the second system $H_2(z)$ is
+(A) $\dfrac{(1-0.6z^{-1})}{z^{-1}(1-0.4z^{-1})}$
+(B) $\dfrac{z^{-1}(1-0.6z^{-1})}{(1-0.4z^{-1})}$
+(C) $\dfrac{z^{-1}(1-0.4z^{-1})}{(1-0.6z^{-1})}$
+(D) $\dfrac{(1-0.4z^{-1})}{z^{-1}(1-0.6z^{-1})}$
+#FIG 8 0.25 0.80 0.79 0.893 | Cascade of H1(z) and H2(z)
+#Q 40 | Digital Circuits | Computer Organization | Medium | 9
+An 8085 assembly language program is given below. Assume that the carry flag is initially unset. The content of the accumulator after the execution of the program is
+
+```
+MVI A, 07H
+RLC
+MOV B,A
+RLC
+RLC
+ADD B
+RRC
+```
+(A) 8CH
+(B) 64H
+(C) 23H
+(D) 15H
+#Q 41 | Networks, Signals and Systems | Discrete-time Signals | Easy | 9
+The first six points of the 8-point DFT of a real valued sequence are 5, 1−j3, 0, 3−j4, 0 and 3+j4. The last two points of the DFT are respectively
+(A) 0, 1−j3
+(B) 0, 1+j3
+(C) 1+j3, 5
+(D) 1−j3, 5
+#Q 42 | Analog Circuits | BJT and MOSFET Amplifiers | Hard | 9
+For the BJT $Q_1$ in the circuit shown below, β = ∞, $V_{BEon}=0.7$ V, $V_{CEsat}=0.7$ V. The switch is initially closed. At time t = 0, the switch is opened. The time t at which $Q_1$ leaves the active region is
+(A) 10 ms
+(B) 25 ms
+(C) 50 ms
+(D) 100 ms
+#FIG 9 0.35 0.415 0.62 0.63 | BJT with 0.5 mA source, switch and 5 µF capacitor at the collector and 4.3 kΩ emitter resistor
+#Q 43 | Networks, Signals and Systems | Circuit Analysis | Medium | 9
+In the circuit shown below, the network N is described by the Y matrix $Y=\begin{bmatrix}0.1\,S&-0.01\,S\\0.01\,S&0.1\,S\end{bmatrix}$. The voltage gain $\dfrac{V_2}{V_1}$ is
+(A) 1/90
+(B) −1/90
+(C) −1/99
+(D) −1/11
+#FIG 9 0.21 0.728 0.76 0.896 | Two-port network with 100 V source, 25 Ω and 100 Ω load
+#Q 44 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 10
+In the circuit shown below, the initial charge on the capacitor is 2.5 mC, with the voltage polarity as indicated. The switch is closed at time t = 0. The current i(t) at a time t after the switch is closed is
+(A) $i(t)=15\exp(-2\times10^3t)$ A
+(B) $i(t)=5\exp(-2\times10^3t)$ A
+(C) $i(t)=10\exp(-2\times10^3t)$ A
+(D) $i(t)=-5\exp(-2\times10^3t)$ A
+#FIG 10 0.27 0.113 0.70 0.31 | 100 V source, switch, 10 Ω and a precharged 50 µF capacitor
+#Q 45 | Engineering Mathematics | Linear Algebra | Easy | 10
+The system of equations x + y + z = 6, x + 4y + 6z = 20, x + 4y + λz = µ has NO solution for values of λ and µ given by
+(A) λ = 6, µ = 20
+(B) λ = 6, µ ≠ 20
+(C) λ ≠ 6, µ = 20
+(D) λ ≠ 6, µ ≠ 20
+#Q 46 | Engineering Mathematics | Probability and Statistics | Easy | 10
+A fair dice is tossed two times. The probability that the second toss results in a value that is higher than the first toss is
+(A) 2/36
+(B) 2/6
+(C) 5/12
+(D) 1/2
+#Q 47 | Electromagnetics | Maxwell's Equations | Hard | 10
+A current sheet $\vec J=10\hat u_y$ A/m lies on the dielectric interface x = 0 between two dielectric media with $\varepsilon_{r1}=5$, $\mu_{r1}=1$ in Region-1 (x < 0) and $\varepsilon_{r2}=2$, $\mu_{r2}=2$ in Region-2 (x > 0). If the magnetic field in Region-1 at $x=0^-$ is $\vec H_1=3\hat u_x+30\hat u_y$ A/m, the magnetic field in Region-2 at $x=0^+$ is
+(A) $\vec H_2=1.5\hat u_x+30\hat u_y-10\hat u_z$ A/m
+(B) $\vec H_2=3\hat u_x+30\hat u_y-10\hat u_z$ A/m
+(C) $\vec H_2=1.5\hat u_x+40\hat u_y$ A/m
+(D) $\vec H_2=3\hat u_x+30\hat u_y+10\hat u_z$ A/m
+#FIG 10 0.24 0.70 0.78 0.80 | Interface at x = 0 carrying a y-directed surface current
+#Q 48 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 11
+A transmission line of characteristic impedance 50 Ω is terminated in a load impedance $Z_L$. The VSWR of the line is measured as 5 and the first of the voltage maxima in the line is observed at a distance of λ/4 from the load. The value of $Z_L$ is
+(A) 10 Ω
+(B) 250 Ω
+(C) (19.23 + j46.15) Ω
+(D) (19.23 − j46.15) Ω
+#Q 49 | Communications | Random Processes | Medium | 11
+X(t) is a stationary random process with autocorrelation function $R_X(\tau)=\exp(-\pi\tau^2)$. This process is passed through the system shown below, where one branch has $H(f)=j2\pi f$ and the other branch is subtracted directly. The power spectral density of the output process Y(t) is
+(A) $(4\pi^2f^2+1)\exp(-\pi f^2)$
+(B) $(4\pi^2f^2-1)\exp(-\pi f^2)$
+(C) $(4\pi^2f^2+1)\exp(-\pi f)$
+(D) $(4\pi^2f^2-1)\exp(-\pi f)$
+#FIG 11 0.23 0.252 0.66 0.342 | Differentiator branch minus direct branch
+#Q 50 | Digital Circuits | Data Converters | Medium | 11
+The output of a 3-stage Johnson (twisted-ring) counter is fed to a digital-to-analog (D/A) converter as shown in the figure below. Assume all states of the counter to be unset initially. The waveform which represents the D/A converter output $V_o$ is
+(A) levels 0, 4, 6, 7, 3, 1 repeating
+(B) levels 0, 4, 5, 7, 3, 2 repeating
+(C) levels 0, 2, 6, 7, 5, 1 repeating
+(D) a rising staircase 0 to 7 repeating
+#FIG 11 0.30 0.47 0.65 0.636 | 3-bit Johnson counter driving a D/A converter with D2 as MSB
+#FIG 11 0.12 0.645 0.83 0.872 | Four candidate output waveforms A to D
+#Q 51 | Digital Circuits | Sequential Circuits | Medium | 12
+Two D flip-flops are connected as a synchronous counter that goes through the following $Q_BQ_A$ sequence 00 → 11 → 01 → 10 → 00 → … The connections to the inputs $D_A$ and $D_B$ are
+(A) $D_A=Q_B$, $D_B=Q_A$
+(B) $D_A=\overline{Q_A}$, $D_B=\overline{Q_B}$
+(C) $D_A=(Q_A\overline{Q_B}+\overline{Q_A}Q_B)$, $D_B=Q_A$
+(D) $D_A=(Q_AQ_B+\overline{Q_A}\,\overline{Q_B})$, $D_B=\overline{Q_B}$
+#Q 52 | Electronic Devices | MOS Capacitor and MOSFET | Medium | 12
+In the circuit shown below, for the MOS transistors, $\mu_nC_{ox}=100$ µA/V² and the threshold voltage $V_T=1$ V. The voltage $V_x$ at the source of the upper transistor is
+(A) 1 V
+(B) 2 V
+(C) 3 V
+(D) 3.67 V
+#FIG 12 0.38 0.292 0.58 0.476 | Two series NMOS transistors with W/L of 4 and 1
+#Q 53 | Networks, Signals and Systems | LTI Systems | Easy | 12
+An input x(t) = exp(−2t)u(t) + δ(t−6) is applied to an LTI system with impulse response h(t) = u(t). The output is
+(A) $[1-e^{-2t}]u(t)+u(t+6)$
+(B) $[1-e^{-2t}]u(t)+u(t-6)$
+(C) $0.5[1-e^{-2t}]u(t)+u(t+6)$
+(D) $0.5[1-e^{-2t}]u(t)+u(t-6)$
+#Q 54 | Electronic Devices | BJT | Medium | 12
+For a BJT, the common-base current gain α = 0.98 and the collector base junction reverse bias saturation current $I_{CO}=0.6$ µA. This BJT is connected in the common emitter mode and operated in the active region with a base drive current $I_B=20$ µA. The collector current $I_C$ for this mode of operation is
+(A) 0.98 mA
+(B) 0.99 mA
+(C) 1.0 mA
+(D) 1.01 mA
+#Q 55 | Networks, Signals and Systems | Continuous-time Signals | Easy | 12
+If $F(s)=L[f(t)]=\dfrac{2(s+1)}{s^2+4s+7}$ then the initial and final values of f(t) are respectively
+(A) 0, 2
+(B) 2, 0
+(C) 0, 2/7
+(D) 2/7, 0

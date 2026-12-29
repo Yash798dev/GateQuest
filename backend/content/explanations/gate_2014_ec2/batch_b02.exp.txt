@@ -1,0 +1,589 @@
+# GATE 2014 EC-2 - b02
+
+=== 2014 | EC-2 | 2 | EC | 23
+status: verified
+derived: 34.0
+@@ concept | Concept: loading in cascades
+Each stage's output resistance forms a voltage divider with the resistance it drives.
+@@ formulas | Key formulas
+$A=A_{v1}\dfrac{R_{in2}}{R_{in2}+R_{o1}}\cdot A_{v2}\dfrac{R_L}{R_L+R_{o2}}$
+@@ understanding | Understanding the question
+Multiply the two open-circuit gains and the two loading factors.
+@@ solution | Step-by-step solution
+**Given:** $R_L=1$ kΩ.
+
+**Step 1 - A1 loaded by the input of A2.**
+$$10\times\frac{5}{5+1}=8.333$$
+
+**Step 2 - A2 loaded by $R_L$.**
+$$5\times\frac{1000}{1000+200}=4.167$$
+
+**Step 3 - cascade.**
+$$\frac{v_{out}}{v_{in}}=8.333\times4.167=34.72$$
+@@ final | Final answer
+**34.7**
+@@ mistakes | Common mistakes
+Multiplying 10 by 5 to get 50 and ignoring loading.
+@@ takeaways | GATE takeaway
+Gain between stages = Rin(next) / (Rin(next) + Ro).
+
+=== 2014 | EC-2 | 2 | EC | 24
+status: verified
+derived: D
+@@ concept | Concept: prime implicants
+The hardest function to simplify is the parity (checkerboard) function, where no two 1-cells are adjacent.
+@@ understanding | Understanding the question
+Find the largest possible number of prime implicants.
+@@ solution | Step-by-step solution
+**Step 1 - worst case.** On a K-map, fill the 1s in a **checkerboard** pattern (this is the XOR of all variables).
+
+**Step 2 - no grouping.** No two 1s are adjacent, so every 1 is its own prime implicant.
+
+**Step 3 - count.** A checkerboard fills half the $2^n$ cells:
+$$\frac{2^n}{2}=2^{n-1}$$
+
+**Check:** $n=2$: XOR has 2 prime implicants ✓
+@@ final | Final answer
+**Option D - $2^{(n-1)}$.**
+@@ option A | incorrect
+For n = 4 this gives 6, but the parity function needs 8 terms.
+@@ option B | incorrect
+n/2 is far too small; even XOR of two variables has two prime implicants.
+@@ option C | incorrect
+All 2^n cells being 1 gives a single constant term, not 2^n.
+@@ option D | correct
+It equals the number of 1s in the parity function, none of which combine.
+@@ takeaways | GATE takeaway
+XOR/XNOR chains are the worst case for K-map minimisation. (This is the textbook minterm bound intended by GATE.)
+
+=== 2014 | EC-2 | 2 | EC | 25
+status: verified
+derived: 3.9
+@@ concept | Concept: packed BCD
+Each decimal digit uses 4 bits, so one byte holds two digits.
+@@ understanding | Understanding the question
+Count the digits and convert to bytes, rounding up.
+@@ solution | Step-by-step solution
+**Step 1 - digits.** 1856357 has **7** digits.
+
+**Step 2 - bits.** $7\times4=28$ bits.
+
+**Step 3 - bytes.** $28/8=3.5$, and a byte cannot be split, so **4** bytes.
+@@ final | Final answer
+**4**
+@@ mistakes | Common mistakes
+Converting the number to pure binary. BCD encodes each digit separately.
+@@ takeaways | GATE takeaway
+Packed BCD bytes = ceil(digits / 2).
+
+=== 2014 | EC-2 | 2 | EC | 26
+status: verified
+derived: C
+@@ concept | Concept: half subtractor
+A borrow is needed only when a 1 is subtracted from a 0.
+@@ understanding | Understanding the question
+Derive borrow and difference from the truth table.
+@@ solution | Step-by-step solution
+| X | Y | X − Y | Difference | Borrow |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 |
+| 0 | 1 | −1 | 1 | **1** |
+| 1 | 0 | 1 | 1 | 0 |
+| 1 | 1 | 0 | 0 | 0 |
+
+**Difference** is 1 when the inputs differ: $X\oplus Y$.
+
+**Borrow** is 1 only for $X=0,Y=1$: $\overline XY$.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+The two outputs are swapped and the borrow expression is wrong.
+@@ option B | incorrect
+XY is the carry of a half adder, not the borrow of a subtractor.
+@@ option C | correct
+Both expressions agree with every row of the truth table.
+@@ option D | incorrect
+X Y' is the borrow for Y - X, and the difference must not be inverted.
+@@ takeaways | GATE takeaway
+Half adder carry = XY; half subtractor borrow = X'Y.
+
+=== 2014 | EC-2 | 2 | EC | 27
+status: verified
+derived: C
+@@ concept | Concept: phase classification
+Minimum phase has all zeros inside the unit circle, maximum phase all outside, mixed phase some of each.
+@@ understanding | Understanding the question
+Locate the zeros relative to the unit circle.
+@@ solution | Step-by-step solution
+**Step 1 - factor.**
+$$H(z)=(1+3z^{-1})\left(1+\tfrac12z^{-1}\right)$$
+
+**Step 2 - zeros.** $z=-3$ and $z=-0.5$.
+
+**Step 3 - classify.** One zero is **outside** the unit circle and one is **inside**: mixed phase.
+
+**Zero phase check:** that needs $h[n]=h[-n]$, which is not true here.
+@@ final | Final answer
+**Option C - mixed phase.**
+@@ option A | incorrect
+Maximum phase would need both zeros outside the unit circle.
+@@ option B | incorrect
+Minimum phase would need both zeros inside, but one is at -3.
+@@ option C | correct
+The zeros lie on opposite sides of the unit circle.
+@@ option D | incorrect
+A causal filter with unequal coefficients cannot have zero phase.
+@@ takeaways | GATE takeaway
+Factor into (1 − a z⁻¹) terms and compare each |a| with 1.
+
+=== 2014 | EC-2 | 2 | EC | 28
+status: verified
+derived: B
+@@ concept | Concept: time-reversal property
+An even sequence satisfies $X(z)=X(z^{-1})$, so zeros come in reciprocal pairs.
+@@ formulas | Key formulas
+$x[-n]\leftrightarrow X(1/z)$
+@@ understanding | Understanding the question
+Use the even symmetry to find the partner zero.
+@@ solution | Step-by-step solution
+**Step 1 - apply time reversal.** Since $x[n]=x[-n]$,
+$$X(z)=X\!\left(\frac1z\right)$$
+
+**Step 2 - use the zero.** If $X(z_0)=0$, then $X(1/z_0)=X(z_0)=0$.
+
+**Step 3.** The partner zero is $1/(0.5+j0.25)$.
+
+**Why not the conjugate?** Conjugate zeros are guaranteed only if $x[n]$ is **real**, which is not stated.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+Conjugate pairs require a real sequence, which the question does not say.
+@@ option B | correct
+Even symmetry makes the reciprocal of every zero another zero.
+@@ option C | incorrect
+The conjugate reciprocal also needs the sequence to be real.
+@@ option D | incorrect
+The reciprocal of 0.5 + j0.25 is 1.6 - j0.8, not 2 + j4.
+@@ takeaways | GATE takeaway
+Even sequence → reciprocal zeros; real sequence → conjugate zeros.
+
+=== 2014 | EC-2 | 2 | EC | 29
+status: verified
+derived: 0.50
+@@ concept | Concept: harmonics of a square wave
+A symmetric square wave has only odd harmonics, with amplitude proportional to $1/n$.
+@@ formulas | Key formulas
+$x(t)=\dfrac4\pi\displaystyle\sum_{n\ odd}\frac{\sin n\omega_0t}{n}$
+@@ understanding | Understanding the question
+Compare the powers of the 7th and 5th harmonics.
+@@ solution | Step-by-step solution
+**Step 1 - amplitude** of the $n$th harmonic: $\dfrac{4}{n\pi}$.
+
+**Step 2 - power** is half the amplitude squared, so $P_n\propto\dfrac1{n^2}$.
+
+**Step 3 - ratio.**
+$$\frac{P_7}{P_5}=\left(\frac57\right)^2=\frac{25}{49}=0.51$$
+@@ final | Final answer
+**0.51**
+@@ mistakes | Common mistakes
+Taking the amplitude ratio 5/7 = 0.71 instead of the power ratio.
+@@ takeaways | GATE takeaway
+Power ratio = square of amplitude ratio.
+
+=== 2014 | EC-2 | 2 | EC | 30
+status: verified
+derived: 38.13
+@@ concept | Concept: damped frequency
+Damping lowers the oscillation frequency by the factor $\sqrt{1-\zeta^2}$.
+@@ formulas | Key formulas
+$\omega_d=\omega_n\sqrt{1-\zeta^2}$
+@@ understanding | Understanding the question
+Use the natural frequency and damping ratio to get the damped oscillation frequency.
+@@ solution | Step-by-step solution
+**Given:** $\omega_n=40$ rad/s, $\zeta=0.3$.
+
+**Step 1.** $1-\zeta^2=1-0.09=0.91$
+
+**Step 2.** $\sqrt{0.91}=0.9539$
+
+**Step 3.** $\omega_d=40\times0.9539=38.16$ rad/s
+@@ final | Final answer
+**38.16 rad/s**
+@@ takeaways | GATE takeaway
+Underdamped poles: −ζωn ± jωd.
+
+=== 2014 | EC-2 | 2 | EC | 31
+status: verified
+derived: D
+@@ concept | Concept: superposition in block diagrams
+Set other inputs to zero and identify the forward and feedback paths seen from the chosen input.
+@@ formulas | Key formulas
+$T=\dfrac{G_{fwd}}{1+G_{fwd}H}$
+@@ understanding | Understanding the question
+Redraw the loop as seen by X2 and reduce it.
+@@ solution | Step-by-step solution
+**Step 1 - set $X_1=0$.** The first summer now only inverts $Y$.
+
+**Step 2 - identify paths from $X_2$.** Forward: $G=\dfrac1s$. Feedback: $H=\dfrac{s}{s+1}$ (with negative sign).
+
+**Step 3 - closed loop.**
+$$\frac{Y}{X_2}=\frac{1/s}{1+\dfrac1s\cdot\dfrac{s}{s+1}}=\frac{1/s}{\dfrac{s+2}{s+1}}$$
+
+**Step 4.**
+$$\frac{Y}{X_2}=\frac{s+1}{s(s+2)}$$
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+This omits the feedback correction in the denominator.
+@@ option B | incorrect
+This would be the answer only if the forward block were different.
+@@ option C | incorrect
+The numerator and denominator factors are exchanged here.
+@@ option D | correct
+It follows from forward gain 1/s with feedback s/(s+1).
+@@ takeaways | GATE takeaway
+The same block can be "forward" for one input and "feedback" for another.
+
+=== 2014 | EC-2 | 2 | EC | 32
+status: verified
+derived: A
+@@ concept | Concept: infinite-bandwidth capacity
+Capacity does not grow without limit; noise power grows with bandwidth too.
+@@ formulas | Key formulas
+$\displaystyle\lim_{W\to\infty}C=\frac{P}{\sigma^2}\log_2e=1.44\,\frac{P}{\sigma^2}$
+@@ understanding | Understanding the question
+Take the limit of the Shannon formula for very large bandwidth.
+@@ solution | Step-by-step solution
+**Step 1 - substitute** $x=\dfrac{P}{\sigma^2W}$, which tends to 0:
+$$C=\frac{P}{\sigma^2}\cdot\frac{\log_2(1+x)}{x}$$
+
+**Step 2 - limit.** $\dfrac{\ln(1+x)}{x}\to1$, so
+$$C_\infty=\frac{P}{\sigma^2\ln2}$$
+
+**Step 3 - numbers.**
+$$C_\infty=\frac{1000}{0.693}=1443\text{ bps}\approx1.44\text{ kbps}$$
+@@ final | Final answer
+**Option A - 1.44 kbps.**
+@@ option A | correct
+It equals 1.44 times P over sigma squared, the Shannon limit.
+@@ option B | incorrect
+1.08 is three quarters of the limit and has no basis in the formula.
+@@ option C | incorrect
+0.72 is half of the correct value, as if the noise density were doubled.
+@@ option D | incorrect
+0.36 is a quarter of the limit and does not follow from the formula.
+@@ takeaways | GATE takeaway
+Remember the infinite-bandwidth limit C∞ = 1.44 P/N0; bandwidth alone cannot raise capacity forever.
+
+=== 2014 | EC-2 | 2 | EC | 33
+status: verified
+derived: 0.45
+@@ concept | Concept: modulation index from the envelope
+The envelope swings between $A_c(1+\mu)$ and $A_c(1-\mu)$.
+@@ formulas | Key formulas
+$\mu=\dfrac{A_{max}-A_{min}}{A_{max}+A_{min}}$
+@@ understanding | Understanding the question
+Use the maximum and minimum envelope values.
+@@ solution | Step-by-step solution
+**Step 1.** $A_c(1+\mu)=3$ and $A_c(1-\mu)=1$
+
+**Step 2 - add and subtract.** $2A_c=4$ and $2A_c\mu=2$
+
+**Step 3.** $\mu=\dfrac{3-1}{3+1}=0.5$
+@@ final | Final answer
+**0.5**
+@@ takeaways | GATE takeaway
+Measure the envelope peak and trough on a scope and apply (max − min)/(max + min).
+
+=== 2014 | EC-2 | 2 | EC | 34
+status: verified
+derived: 70
+@@ concept | Concept: quarter-wave transformer
+A λ/4 section inverts impedance about its own characteristic impedance.
+@@ formulas | Key formulas
+$Z_T=\sqrt{Z_{in}Z_L}$
+@@ understanding | Understanding the question
+Find the transformer impedance that presents 50 Ω at the input.
+@@ solution | Step-by-step solution
+**Given:** $Z_{in}=50\ \Omega$, $Z_L=100\ \Omega$.
+
+**Step 1 - quarter-wave relation.** $Z_{in}=\dfrac{Z_T^2}{Z_L}$
+
+**Step 2 - solve.** $Z_T=\sqrt{50\times100}=70.7\ \Omega$
+@@ final | Final answer
+**70.7 Ω**
+@@ mistakes | Common mistakes
+Averaging the two impedances to get 75 Ω. It is the geometric mean.
+@@ takeaways | GATE takeaway
+λ/4 match: geometric mean of the two impedances.
+
+=== 2014 | EC-2 | 2 | EC | 35
+status: verified
+derived: B
+@@ concept | Concept: Poynting direction
+A plane wave travels along $\mathbf E\times\mathbf H$.
+@@ formulas | Key formulas
+$\hat y\times\hat z=\hat x$
+@@ understanding | Understanding the question
+Find the pair whose cross product points along +x.
+@@ solution | Step-by-step solution
+| Option | $\mathbf E\times\mathbf H$ direction |
+|---|---|
+| A | $(+\hat y)\times(-\hat z)=-\hat x$ |
+| B | $(-\hat y)\times(-\hat z)=+\hat x$ |
+| C | $(+\hat z)\times(+\hat y)=-\hat x$ |
+| D | $(-\hat y)\times(+\hat z)=-\hat x$ |
+
+Only **B** points in the $+x$ direction.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The single negative sign makes E × H point along -x, so this wave travels backwards.
+@@ option B | correct
+The two negative signs cancel, giving power flow along +x.
+@@ option C | incorrect
+z cross y equals -x, so this wave travels backwards.
+@@ option D | incorrect
+Here E × H again points along -x, so this wave also travels in the wrong direction.
+@@ takeaways | GATE takeaway
+The direction of travel of a plane wave is always the direction of E × H.
+
+=== 2014 | EC-2 | 2 | EC | 36
+status: verified
+derived: B
+@@ concept | Concept: consistency and rank
+If the determinant is zero, compare the rank of the matrix with that of the augmented matrix.
+@@ understanding | Understanding the question
+Decide how many solutions the 3×3 system has.
+@@ solution | Step-by-step solution
+**Step 1 - determinant.**
+$$\Delta=2(0-2)-1(15-1)+3(6-0)=-4-14+18=0$$
+So there is **no unique** solution.
+
+**Step 2 - find the dependency.** $R_3=2R_1-R_2$:
+$$2(2,1,3)-(3,0,1)=(1,2,5)\ \checkmark$$
+
+**Step 3 - test the right side.** $2(5)-(-4)=14$ ✓ It matches.
+
+So rank of $A$ = rank of $[A|b]$ = 2 < 3: **infinitely many** solutions.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+A unique solution needs a non-zero determinant, but it is zero.
+@@ option B | correct
+The third equation is a combination of the first two, leaving one free variable.
+@@ option C | incorrect
+That would require the right-hand sides to break the same combination.
+@@ option D | incorrect
+A linear system can never have exactly two solutions.
+@@ takeaways | GATE takeaway
+Linear systems have 0, 1 or infinitely many solutions.
+
+=== 2014 | EC-2 | 2 | EC | 37
+status: verified
+derived: B
+@@ concept | Concept: Cauchy-Riemann equations
+The real and imaginary parts of an analytic function are linked by their partial derivatives.
+@@ formulas | Key formulas
+$u_x=v_y$, $\qquad u_y=-v_x$
+@@ understanding | Understanding the question
+Find v from u using the Cauchy-Riemann equations.
+@@ solution | Step-by-step solution
+**Given:** $u=e^{-y}\cos x$.
+
+**Step 1.** $v_y=u_x=-e^{-y}\sin x$
+
+**Step 2 - integrate over $y$.**
+$$v=e^{-y}\sin x+g(x)$$
+
+**Step 3 - second equation.** $v_x=-u_y=e^{-y}\cos x$, and from Step 2, $v_x=e^{-y}\cos x+g'(x)$. So $g'=0$.
+
+**Shortcut:** $e^{jz}=e^{-y}(\cos x+j\sin x)$.
+@@ final | Final answer
+**Option B - $e^{-y}\sin x$.**
+@@ option A | incorrect
+It does not satisfy v_y = u_x for the given real part.
+@@ option B | correct
+It satisfies both Cauchy-Riemann equations; f(z) = e^(jz).
+@@ option C | incorrect
+The exponent has the wrong sign, so the equations fail.
+@@ option D | incorrect
+The sign is reversed, which violates the Cauchy-Riemann equation v_y = u_x.
+@@ takeaways | GATE takeaway
+Recognise e^(jz), sin z, z² to skip the integration.
+
+=== 2014 | EC-2 | 2 | EC | 38
+status: verified
+derived: 48.9
+@@ concept | Concept: optimising a determinant
+With a fixed trace, the determinant is largest when the diagonal entries are equal and the off-diagonal is zero.
+@@ understanding | Understanding the question
+Express the determinant with the trace constraint and maximise it.
+@@ solution | Step-by-step solution
+**Step 1 - general matrix.**
+$$\begin{bmatrix}a&b\\b&14-a\end{bmatrix}$$
+
+**Step 2 - determinant.** $D=a(14-a)-b^2$
+
+**Step 3 - maximise.** $b^2\ge0$, so take $b=0$. Then $a(14-a)$ peaks at $a=7$:
+$$D_{max}=7\times7=49$$
+@@ final | Final answer
+**49**
+@@ takeaways | GATE takeaway
+Fixed sum, maximum product: split equally.
+
+=== 2014 | EC-2 | 2 | EC | 39
+status: verified
+derived: 2.9
+@@ concept | Concept: gradient and divergence in spherical symmetry
+The gradient of a function of r points radially with magnitude equal to its derivative.
+@@ formulas | Key formulas
+$\nabla f(r)=f'(r)\hat r$, $\qquad\nabla\cdot\vec r=3$
+@@ understanding | Understanding the question
+Simplify the vector inside the divergence first.
+@@ solution | Step-by-step solution
+**Step 1 - gradient.**
+$$\nabla(\ln r)=\frac1r\hat r=\frac{\vec r}{r^2}$$
+
+**Step 2 - multiply by $r^2$.**
+$$r^2\nabla(\ln r)=\vec r$$
+
+**Step 3 - divergence.**
+$$\nabla\cdot\vec r=1+1+1=3$$
+@@ final | Final answer
+**3**
+@@ takeaways | GATE takeaway
+Simplify before differentiating; the divergence of the position vector is 3.
+
+=== 2014 | EC-2 | 2 | EC | 40
+status: verified
+derived: 0.45
+@@ concept | Concept: series resonance
+Below resonance the capacitor dominates and current leads; half current means the impedance is doubled.
+@@ formulas | Key formulas
+$|Z|=\sqrt{R^2+\left(\omega L-\dfrac1{\omega C}\right)^2}$
+@@ understanding | Understanding the question
+Find the frequency below resonance where the impedance is twice R.
+@@ solution | Step-by-step solution
+**Step 1 - translate the conditions.** Current is half, so $|Z|=2R=2$. Current leads, so the circuit is capacitive: $\omega<\omega_0=1$.
+
+**Step 2 - reactance.**
+$$1+X^2=4\Rightarrow X=-\sqrt3$$
+
+**Step 3 - solve.**
+$$\omega-\frac1\omega=-\sqrt3\Rightarrow\omega^2+\sqrt3\,\omega-1=0$$
+$$\omega=\frac{-\sqrt3+\sqrt7}{2}=0.457\text{ rad/s}$$
+@@ final | Final answer
+**0.457 rad/s**
+@@ mistakes | Common mistakes
+Choosing the root above resonance (2.19 rad/s), where the current **lags**.
+@@ takeaways | GATE takeaway
+Leading current = capacitive = below resonance in a series circuit.
+
+=== 2014 | EC-2 | 2 | EC | 41
+status: verified
+derived: 1.24
+@@ concept | Concept: parallel-connected two-ports
+When two networks share both ports in parallel, their y-parameters add.
+@@ formulas | Key formulas
+$h_{22}=\dfrac{I_2}{V_2}\Big|_{I_1=0}=y_{22}-\dfrac{y_{12}y_{21}}{y_{11}}$
+@@ understanding | Understanding the question
+Add the y-parameters of the two π networks and convert to h22.
+@@ solution | Step-by-step solution
+**Step 1 - the connection.** The crossed wires join the two networks in **parallel** at port 1 and at port 2.
+
+**Step 2 - y-parameters of a π network** with all resistors $R$: $y_{11}=y_{22}=\dfrac2R$, $y_{12}=y_{21}=-\dfrac1R$.
+
+**Step 3 - add.**
+
+| | 3 Ω | 2 Ω | Total |
+|---|---|---|---|
+| $y_{11},y_{22}$ | 2/3 | 1 | 5/3 |
+| $y_{12},y_{21}$ | −1/3 | −1/2 | −5/6 |
+
+**Step 4 - convert.**
+$$h_{22}=\frac53-\frac{(5/6)^2}{5/3}=\frac53-\frac5{12}=1.25\text{ S}$$
+@@ final | Final answer
+**1.25 S**
+@@ mistakes | Common mistakes
+Using $h_{22}=y_{22}$. That is for port 1 **shorted**; $h_{22}$ needs port 1 **open**.
+@@ takeaways | GATE takeaway
+Parallel: add y. Series: add z.
+
+=== 2014 | EC-2 | 2 | EC | 42
+status: verified
+derived: A
+@@ concept | Concept: first-order RC step response
+Find the final value with the capacitor open and the time constant with the source shorted.
+@@ formulas | Key formulas
+$\tau=R_{th}C$
+@@ understanding | Understanding the question
+Find the final current in R2 and the circuit time constant.
+@@ solution | Step-by-step solution
+**Step 1 - initial value.** The capacitor is uncharged, so $v_C(0)=0$ and $I(0)=0$.
+
+**Step 2 - final value** (capacitor open):
+$$I(\infty)=\frac{5}{1+2}\text{ mA}=\frac53\text{ mA}$$
+
+**Step 3 - time constant.** Short the source: $R_{th}=1\parallel2=\dfrac23$ kΩ.
+$$\tau=\frac23\times10^3\times10^{-6}=\frac23\text{ ms}$$
+
+**Step 4.** $I(t)=\dfrac53\left(1-e^{-t/\tau}\right)$
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It has the correct divider current and Thevenin time constant.
+@@ option B | incorrect
+5/2 mA would be the current if both resistors were equal or R1 were absent.
+@@ option C | incorrect
+Using R1 + R2 = 3 kΩ for the time constant is wrong; the resistors are in parallel.
+@@ option D | incorrect
+Both the final value and the time constant are incorrect here.
+@@ takeaways | GATE takeaway
+For τ, look into the circuit from the capacitor with sources killed.
+
+=== 2014 | EC-2 | 2 | EC | 43
+status: verified
+derived: 2.49
+@@ concept | Concept: coefficient of coupling
+The fraction of flux linking the other coil is the coupling coefficient k.
+@@ formulas | Key formulas
+$M=k\sqrt{L_1L_2}$
+@@ understanding | Understanding the question
+Use the coupling coefficient and the two self-inductances.
+@@ solution | Step-by-step solution
+**Given:** $k=0.56$, $L_1=4$ H, $L_2=5$ H.
+
+**Step 1.** $\sqrt{L_1L_2}=\sqrt{20}=4.472$
+
+**Step 2.** $M=0.56\times4.472=2.50$ H
+
+The source, resistor and capacitor are not needed.
+@@ final | Final answer
+**2.50 H**
+@@ takeaways | GATE takeaway
+k = M/√(L1 L2), with 0 ≤ k ≤ 1.
+
+=== 2014 | EC-2 | 2 | EC | 44
+status: verified
+derived: 3990
+@@ concept | Concept: diffusion current and Einstein relation
+Carriers diffuse down a concentration gradient; the diffusion constant follows from mobility.
+@@ formulas | Key formulas
+$D_n=\mu_n\dfrac{kT}{q}$, $\qquad J_n=qD_n\dfrac{dn}{dx}$
+@@ understanding | Understanding the question
+Find the diffusion constant and multiply by q and the gradient.
+@@ solution | Step-by-step solution
+**Step 1 - Einstein relation.**
+$$D_n=1000\times0.025=25\text{ cm}^2/\text s$$
+
+**Step 2 - diffusion current.**
+$$J_n=1.6\times10^{-19}\times25\times10^{21}$$
+
+**Step 3.** $J_n=4000$ A/cm²
+@@ final | Final answer
+**4000 A/cm²**
+@@ mistakes | Common mistakes
+Using $\mu_n$ directly in place of $D_n$, which gives an answer 40 times too large.
+@@ takeaways | GATE takeaway
+Use the Einstein relation D = μ·VT before applying the diffusion current formula.

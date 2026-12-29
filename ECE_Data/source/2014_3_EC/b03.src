@@ -1,0 +1,407 @@
+@Q 45 | Electronic Devices | MOS Capacitor and MOSFET | Medium | 55
+The slope of the $I_D$ vs. $V_{GS}$ curve of an n-channel MOSFET in linear regime is $10^{-3}\ \Omega^{-1}$ at $V_{DS}=0.1$ V. For the same device, neglecting channel length modulation, the slope of the $\sqrt{I_D}$ vs. $V_{GS}$ curve (in $\sqrt{\text A}$/V) under saturation regime is approximately _________.
+%C extracting k from measurements :: The linear-region slope gives the device constant, which then sets the saturation slope.
+%M Linear: $\dfrac{dI_D}{dV_{GS}}=kV_{DS}$; saturation: $\sqrt{I_D}=\sqrt{\dfrac k2}(V_{GS}-V_T)$
+%U Find the device constant from the linear slope and use it in saturation.
+%S **Step 1 - linear region:** $I_D\approx k(V_{GS}-V_T)V_{DS}$, so
+$$k=\frac{10^{-3}}{0.1}=10^{-2}\text{ A/V}^2$$
+
+**Step 2 - saturation:** $I_D=\dfrac k2(V_{GS}-V_T)^2$
+
+**Step 3 - slope of the square root:**
+$$\sqrt{\frac k2}=\sqrt{5\times10^{-3}}=0.0707$$
+%F **0.07** √A/V
+%X Dropping the factor ½ and getting 0.1.
+%T Plot √ID against VGS: a straight line with slope √(k/2).
+@Q 46 | Electronic Devices | MOS Capacitor and MOSFET | Hard | 55
+An ideal MOS capacitor has boron doping-concentration of $10^{15}$ cm⁻³ in the substrate. When a gate voltage is applied, a depletion region of width 0.5 µm is formed with a surface (channel) potential of 0.2 V. Given that $\varepsilon_0=8.854\times10^{-14}$ F/cm and the relative permittivities of silicon and silicon dioxide are 12 and 4, respectively, the peak electric field (in V/µm) in the oxide region is ______________.
+%C field continuity at the interface :: The displacement is continuous, so the oxide field is the silicon surface field times the permittivity ratio.
+%M $E_s=\dfrac{2\psi_s}{W}$, $\qquad\epsilon_{ox}E_{ox}=\epsilon_{si}E_s$
+%U Find the silicon surface field and scale it into the oxide.
+%S **Step 1 - silicon surface field.** In the depletion approximation the field falls linearly over $W$, so the potential is the triangle area $\psi_s=\tfrac12E_sW$:
+$$E_s=\frac{2\times0.2}{0.5\ \mu\text m}=0.8\text{ V}/\mu\text m$$
+
+**Step 2 - boundary condition:**
+$$E_{ox}=\frac{12}{4}E_s=2.4\text{ V}/\mu\text m$$
+
+**Cross-check with charge:** $qN_AW/\epsilon_{ox}=2.26$ V/µm. The small difference is because the given 0.2 V is rounded.
+%F **2.4 V/µm**
+%X Forgetting that the oxide field is three times the silicon field.
+%T Oxide field ≈ 3 × silicon surface field.
+@Q 47 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 56
+In the circuit shown, the silicon BJT has β = 50. Assume $V_{BE}=0.7$ V and $V_{CE(sat)}=0.2$ V. Which one of the following statements is correct?
+(A) For $R_C=1$ kΩ, the BJT operates in the saturation region
+(B) For $R_C=3$ kΩ, the BJT operates in the saturation region
+(C) For $R_C=20$ kΩ, the BJT operates in the cut-off region
+(D) For $R_C=20$ kΩ, the BJT operates in the linear region
+#FIG 56 0.43 0.107 0.63 0.224 | NPN transistor with 50 kΩ base resistor from 5 V and collector resistor to 10 V
+%C saturation test :: The transistor saturates when the collector circuit cannot carry β times the base current.
+%M $I_B=\dfrac{V_{BB}-V_{BE}}{R_B}$, saturation if $\beta I_B>\dfrac{V_{CC}-V_{CE(sat)}}{R_C}$
+%U Find the value of RC beyond which the transistor saturates.
+%S **Step 1:** $I_B=\dfrac{5-0.7}{50\text{ k}}=86\ \mu$A
+
+**Step 2:** active-region current $\beta I_B=4.3$ mA.
+
+**Step 3 - boundary:**
+$$R_C=\frac{10-0.2}{4.3\text{ mA}}=2.28\text{ k}\Omega$$
+
+So the BJT is **active** for $R_C<2.28$ kΩ and **saturated** above it.
+%F **Option B.**
+%oA With 1 kΩ the collector sits at 5.7 V, so the transistor is in the active region.
+%oB 3 kΩ exceeds the 2.28 kΩ limit, so the transistor is saturated.
+%oC Base current flows, so the transistor cannot be cut off for any collector resistor.
+%oD With 20 kΩ the collector resistor is far above the limit, giving saturation.
+%T Compare β·IB with the maximum current the collector circuit allows.
+@Q 48 | Analog Circuits | Op-amp Circuits | Medium | 56
+Assuming that the Op-amp in the circuit shown is ideal, $V_o$ is given by
+(A) $\dfrac52V_1-3V_2$
+(B) $2V_1-\dfrac52V_2$
+(C) $-\dfrac32V_1+\dfrac72V_2$
+(D) $-3V_1+\dfrac{11}{2}V_2$
+#FIG 56 0.40 0.364 0.66 0.469 | Op-amp with R from V1, 2R to ground and 3R feedback at the inverting input, V2 at the non-inverting input
+%C ideal op-amp node analysis :: Both inputs are at the same voltage and draw no current.
+%U Apply KCL at the inverting node with its voltage equal to V2.
+%S **Step 1:** $V_-=V_+=V_2$.
+
+**Step 2 - KCL at the inverting node:**
+$$\frac{V_1-V_2}{R}=\frac{V_2}{2R}+\frac{V_2-V_o}{3R}$$
+
+**Step 3 - multiply by $3R$:**
+$$3V_1-3V_2=1.5V_2+V_2-V_o$$
+
+**Step 4:**
+$$V_o=-3V_1+\frac{11}{2}V_2$$
+
+The load resistor at the output does not affect $V_o$.
+%F **Option D.**
+%oA The sign of the inverting input term must be negative.
+%oB V1 enters at the inverting side, so it cannot have a positive gain.
+%oC The V1 gain is the inverting gain -3R/R = -3, so a value of -3/2 is wrong.
+%oD The V2 gain is 1 + 3R/(R parallel 2R) = 11/2, and the V1 gain is -3.
+%T Gain from V+ is 1 + Rf / (all resistors at the inverting node in parallel).
+@Q 49 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 56
+For the MOSFET $M_1$ shown in the figure, assume W/L = 2, $V_{DD}=2.0$ V, $\mu_nC_{ox}=100$ µA/V² and $V_{TH}=0.5$ V. The transistor $M_1$ switches from saturation region to linear region when $V_{in}$ (in Volts) is__________.
+#FIG 56 0.325 0.603 0.61 0.83 | NMOS common-source stage with 10 kΩ drain resistor
+%C edge of saturation :: The boundary is where the drain voltage equals the gate overdrive.
+%M $V_{DS}=V_{GS}-V_{TH}$, $\qquad I_D=\tfrac12\mu_nC_{ox}\dfrac WL(V_{GS}-V_{TH})^2$
+%U Impose the boundary condition on the output equation.
+%S **Step 1:** let $x=V_{in}-0.5$. At the boundary $V_{out}=x$.
+
+**Step 2 - current:** $I_D=\tfrac12\times200\,\mu\times x^2=10^{-4}x^2$
+
+**Step 3 - KVL:**
+$$x=2-10^4\times10^{-4}x^2=2-x^2$$
+
+**Step 4:** $x^2+x-2=0\Rightarrow x=1$ (the positive root)
+
+$$V_{in}=0.5+1=1.5\text{ V}$$
+%F **1.5 V**
+%T At the edge of saturation, replace VDS by the overdrive voltage.
+@Q 50 | Digital Circuits | Semiconductor Memories | Easy | 57
+If WL is the Word Line and BL the Bit Line, an SRAM cell is shown in
+(A) Circuit A: two inverters without cross-coupling, with NMOS access transistors
+(B) Circuit B: two cross-coupled CMOS inverters with NMOS access transistors
+(C) Circuit C: cross-coupled structure built with PMOS devices and PMOS access transistors
+(D) Circuit D: cross-coupled structure built with NMOS devices and NMOS access transistors
+#FIG 57 0.155 0.101 0.885 0.481 | Four candidate memory cell circuits labelled A to D
+%C 6T SRAM cell :: Two cross-coupled CMOS inverters store a bit, and two NMOS pass transistors connect them to the bit lines.
+%U Pick the circuit that has all six transistors correctly arranged.
+%S A standard SRAM cell needs:
+
+1. Two **CMOS** inverters (PMOS on top, NMOS below).
+2. **Cross-coupling**: each output drives the other inverter's input.
+3. Two **NMOS** access transistors gated by WL.
+
+Only circuit **B** has all three.
+%F **Option B.**
+%oA Without cross-coupling there is no positive feedback, so no bit can be stored.
+%oB It is the standard six-transistor cell with all connections correct.
+%oC A latch of only PMOS devices cannot pull its nodes properly low.
+%oD A latch of only NMOS devices cannot pull its nodes fully high.
+%T 6T SRAM = 2 cross-coupled inverters + 2 access NMOS.
+@Q 51 | Digital Circuits | Combinational Circuits | Medium | 57
+In the circuit shown, W and Y are MSBs of the control inputs. The output F is given by
+(A) $F=W\overline X+\overline WX+\overline Y\,\overline Z$
+(B) $F=W\overline X+\overline WX+\overline YZ$
+(C) $F=W\overline X\,\overline Y+\overline WX\overline Y$
+(D) $F=(\overline W+\overline X)\overline Y\,\overline Z$
+#FIG 57 0.325 0.539 0.72 0.727 | Two 4:1 multiplexers in cascade with select inputs W, X and Y, Z
+%C cascaded multiplexers :: Evaluate the first multiplexer and use its output as data for the second.
+%U Trace the first multiplexer and then the second to obtain the output F.
+%S **First MUX:** $I_0=0$, $I_1=I_2=1$, $I_3=0$ with selects $WX$:
+$$Q_1=\overline WX+W\overline X$$
+
+**Second MUX:** $I_0=I_1=Q_1$, $I_2=I_3=0$ with selects $YZ$. It passes $Q_1$ whenever $Y=0$, for either value of $Z$:
+$$F=Q_1\overline Y$$
+
+$$F=W\overline X\,\overline Y+\overline WX\overline Y$$
+%F **Option C.**
+%oA The terms are multiplied by Y', not added to a separate product of Y' and Z'.
+%oB No separate Y'Z term exists; Z disappears from the result.
+%oC It is the XOR of W and X gated by the complement of Y.
+%oD This is 1 for W = X = 0, but the first multiplexer gives 0 there.
+%T If two data inputs are equal, that select variable drops out.
+@Q 52 | Digital Circuits | Combinational Circuits | Medium | 58
+If **X** and **Y** are inputs and the Difference (**D = X − Y**) and the Borrow (**B**) are the outputs, which one of the following diagrams implements a half-subtractor?
+(A) Circuit A: select X; D from inputs Y and Y′; B from inputs Y and 0
+(B) Circuit B: select Y; D from inputs X and X′; B from inputs X and 0
+(C) Circuit C: select X; B from inputs Y and Y′; D from inputs Y and 0
+(D) Circuit D: select Y; B from inputs X and X′; D from inputs X and 0
+#FIG 58 0.15 0.13 0.795 0.42 | Four pairs of 2:1 multiplexers labelled A to D
+%C half subtractor with MUXes :: D = X XOR Y and B = X′Y.
+%M 2:1 MUX: $\text{out}=\overline SI_0+SI_1$
+%U Evaluate each pair of multiplexers and compare with D and B.
+%S **Required:** $D=X\oplus Y$, $B=\overline XY$.
+
+**Circuit A** (select $=X$):
+$$D=\overline XY+X\overline Y=X\oplus Y\ \checkmark$$
+$$B=\overline X\,Y+X\cdot0=\overline XY\ \checkmark$$
+
+**Circuit B** (select $=Y$) gives $B=X\overline Y$, which is the borrow for $Y-X$.
+%F **Option A.**
+%oA Both the difference and the borrow expressions match the half subtractor.
+%oB Its borrow output is XY', which is wrong for X minus Y.
+%oC The two outputs are exchanged, so B would be the XOR function.
+%oD Here also the difference and borrow appear on the wrong outputs.
+%T Borrow of X − Y is X′Y: needed only for 0 − 1.
+@Q 53 | Networks, Signals and Systems | Discrete-time Signals | Medium | 58
+Let $H_1(z)=(1-pz^{-1})^{-1}$, $H_2(z)=(1-qz^{-1})^{-1}$, $H(z)=H_1(z)+r\,H_2(z)$. The quantities p, q, r are real numbers. Consider $p=\dfrac12$, $q=-\dfrac14$, $|r|<1$. If the zero of $H(z)$ lies on the unit circle, then r = ________
+%C zeros of a parallel connection :: Combine over a common denominator and set the numerator to zero.
+%U Find r so that the zero has magnitude one.
+%S **Step 1 - combine:**
+$$H(z)=\frac{(1+r)-(q+rp)z^{-1}}{(1-pz^{-1})(1-qz^{-1})}$$
+
+**Step 2 - zero:**
+$$z_0=\frac{q+rp}{1+r}=\frac{-\frac14+\frac r2}{1+r}$$
+
+**Step 3 - $|z_0|=1$:**
+- $z_0=+1$ gives $r=-2.5$, rejected since $|r|<1$.
+- $z_0=-1$ gives $-\tfrac14+\tfrac r2=-1-r$, so $r=-0.5$.
+%F **−0.5**
+%T A real zero on the unit circle can only be +1 or −1.
+@Q 54 | Networks, Signals and Systems | LTI Systems | Medium | 58
+Let $h(t)$ denote the impulse response of a causal system with transfer function $\dfrac{1}{s+1}$. Consider the following three statements.
+
+S1: The system is stable.
+S2: $\dfrac{h(t+1)}{h(t)}$ is independent of t for $t>0$.
+S3: A non-causal system with the same transfer function is stable.
+
+For the above system,
+(A) only S1 and S2 are true
+(B) only S2 and S3 are true
+(C) only S1 and S3 are true
+(D) S1, S2 and S3 are true
+%C causality, ROC and stability :: The same algebraic transfer function describes different systems depending on the region of convergence.
+%U Test each of the three statements separately.
+%S **S1:** causal $h(t)=e^{-t}u(t)$ decays, so it is stable. ✓
+
+**S2:**
+$$\frac{h(t+1)}{h(t)}=\frac{e^{-(t+1)}}{e^{-t}}=e^{-1}$$
+a constant. ✓
+
+**S3:** the non-causal choice is $h(t)=-e^{-t}u(-t)$, which grows without bound as $t\to-\infty$. Its ROC $\sigma<-1$ excludes the $j\omega$ axis. ✗
+%F **Option A.**
+%oA The causal exponential is stable and has a constant ratio, while the other ROC is unstable.
+%oB It marks S1 false, but a pole at -1 makes the causal system stable.
+%oC It marks S2 false although the ratio of an exponential is constant.
+%oD S3 is false because the anti-causal impulse response is unbounded.
+%T Stable means the ROC contains the jω axis.
+@Q 55 | Networks, Signals and Systems | Discrete-time Signals | Medium | 58
+The z-transform of the sequence $x[n]$ is given by $X(z)=\dfrac{1}{(1-2z^{-1})^2}$, with the region of convergence $|z|>2$. Then, $x[2]$ is ________.
+%C double pole :: A repeated pole gives a sequence multiplied by n + 1.
+%M $\dfrac{1}{(1-az^{-1})^2}\leftrightarrow(n+1)a^nu[n]$
+%U Invert the transform and evaluate the third sample.
+%S **Step 1:** $x[n]=(n+1)2^nu[n]$.
+
+**Step 2:** $x[2]=3\times4=12$.
+
+**Check by series expansion:** $(1-u)^{-2}=1+2u+3u^2+\ldots$ with $u=2z^{-1}$ gives the $z^{-2}$ coefficient $3\times4=12$ ✓
+%F **12**
+%T Memorise the expansion (1 − u)⁻² = Σ (n + 1) uⁿ for repeated poles.
+@Q 56 | Control Systems | Transient and Steady-state Analysis | Medium | 59
+The steady state error of the system shown in the figure for a unit step input is _______.
+#FIG 59 0.18 0.107 0.86 0.218 | Loop with gain K = 4, plant 1/(s+2) and feedback 2/(s+4)
+%C non-unity feedback error :: The actuating error E is the input minus the feedback signal.
+%M $\dfrac{E(s)}{R(s)}=\dfrac{1}{1+G(s)H(s)}$
+%U Evaluate the error transfer function at s = 0.
+%S **Step 1:** $G=\dfrac{4}{s+2}$, $H=\dfrac{2}{s+4}$.
+
+**Step 2 - DC loop gain:**
+$$G(0)H(0)=2\times0.5=1$$
+
+**Step 3 - final value theorem:**
+$$e_{ss}=\frac{1}{1+1}=0.5$$
+%F **0.5**
+%T The error at the summing junction uses the loop gain GH.
+@Q 57 | Control Systems | State Variable Analysis | Medium | 59
+The state equation of a second-order linear system is given by
+$$\dot{\mathbf x}(t)=A\mathbf x(t),\quad\mathbf x(0)=\mathbf x_0$$
+For $\mathbf x_0=\begin{bmatrix}1\\-1\end{bmatrix}$, $\mathbf x(t)=\begin{bmatrix}e^{-t}\\-e^{-t}\end{bmatrix}$ and for $\mathbf x_0=\begin{bmatrix}0\\1\end{bmatrix}$, $\mathbf x(t)=\begin{bmatrix}e^{-t}-e^{-2t}\\-e^{-t}+2e^{-2t}\end{bmatrix}$.
+
+When $\mathbf x_0=\begin{bmatrix}3\\5\end{bmatrix}$, $\mathbf x(t)$ is
+(A) $\begin{bmatrix}-8e^{-t}+11e^{-2t}\\8e^{-t}-22e^{-2t}\end{bmatrix}$
+(B) $\begin{bmatrix}11e^{-t}-8e^{-2t}\\-11e^{-t}+16e^{-2t}\end{bmatrix}$
+(C) $\begin{bmatrix}3e^{-t}-5e^{-2t}\\-3e^{-t}+10e^{-2t}\end{bmatrix}$
+(D) $\begin{bmatrix}5e^{-t}-3e^{-2t}\\-5e^{-t}+6e^{-2t}\end{bmatrix}$
+%C linearity of the zero-input response :: The response to a combination of initial states is the same combination of the responses.
+%U Express the new initial state in terms of the two known ones.
+%S **Step 1:**
+$$\begin{bmatrix}3\\5\end{bmatrix}=3\begin{bmatrix}1\\-1\end{bmatrix}+8\begin{bmatrix}0\\1\end{bmatrix}$$
+
+**Step 2 - superpose:**
+$$x_1=3e^{-t}+8(e^{-t}-e^{-2t})=11e^{-t}-8e^{-2t}$$
+$$x_2=-3e^{-t}+8(-e^{-t}+2e^{-2t})=-11e^{-t}+16e^{-2t}$$
+
+**Check:** $\mathbf x(0)=(3,5)$ ✓
+%F **Option B.**
+%oA At t = 0 it gives 3 and -14, which contradicts the initial state.
+%oB It equals 3 times the first response plus 8 times the second.
+%oC At t = 0 this gives -2 and 7 instead of the required initial state 3 and 5.
+%oD At t = 0 this gives 2 and 1 instead of the required initial state 3 and 5.
+%T No need to find A: use superposition of initial states.
+@Q 58 | Control Systems | Routh-Hurwitz Stability and Root Locus | Medium | 59
+In the root locus plot shown in the figure, the pole/zero marks and the arrows have been removed. Which one of the following transfer functions has this root locus?
+(A) $\dfrac{s+1}{(s+2)(s+4)(s+7)}$
+(B) $\dfrac{s+4}{(s+1)(s+2)(s+7)}$
+(C) $\dfrac{s+7}{(s+1)(s+2)(s+4)}$
+(D) $\dfrac{(s+1)(s+2)}{(s+7)(s+4)}$
+#FIG 59 0.325 0.522 0.535 0.672 | Root locus with four points on the negative real axis and two branches going to infinity vertically
+%C root locus rules :: A real-axis point is on the locus if an odd number of poles and zeros lie to its right; branches end on zeros or at infinity.
+%U Match the real-axis segments and asymptotes to a transfer function.
+%S **Step 1 - read the plot.** Four points, roughly at −7, −4, −2 and −1. Two branches leave the real axis **between −2 and −1** and go to infinity.
+
+**Step 2 - breakaway** between −2 and −1 means both are **poles**.
+
+**Step 3 - segment from −7 to −4** joins a pole to a zero. With asymptotes at ±90° there are 3 poles and 1 zero.
+
+So poles $-1,-2,-7$ and zero $-4$.
+%F **Option B.**
+%oA With poles at -2, -4 and -7 the breakaway would not lie between -2 and -1.
+%oB Its poles, zero and two vertical asymptotes agree with the plot.
+%oC With the zero at -7 the real-axis segments and branches would differ.
+%oD Two poles and two zeros give no branches going to infinity.
+%T Number of asymptotes = poles − zeros.
+@Q 59 | Communications | Random Processes | Medium | 59
+Let $X(t)$ be a wide sense stationary (WSS) random process with power spectral density $S_X(f)$. If $Y(t)$ is the process defined as $Y(t)=X(2t-1)$, the power spectral density $S_Y(f)$ is
+(A) $S_Y(f)=\tfrac12S_X\!\left(\dfrac f2\right)e^{-j\pi f}$
+(B) $S_Y(f)=\tfrac12S_X\!\left(\dfrac f2\right)e^{-j\pi f/2}$
+(C) $S_Y(f)=\tfrac12S_X\!\left(\dfrac f2\right)$
+(D) $S_Y(f)=\tfrac12S_X\!\left(\dfrac f2\right)e^{-j2\pi f}$
+%C time scaling of a random process :: A time shift does not change the autocorrelation of a WSS process; scaling compresses it.
+%M $R_Y(\tau)=R_X(2\tau)$
+%U Find the autocorrelation of Y and transform it.
+%S **Step 1:**
+$$R_Y(\tau)=E[X(2t-1)X(2t-2\tau-1)]=R_X(2\tau)$$
+The shift of −1 disappears because only the time difference matters.
+
+**Step 2 - scaling property:**
+$$S_Y(f)=\frac12S_X\!\left(\frac f2\right)$$
+%F **Option C.**
+%oA A power spectral density is real, so it cannot carry a phase factor.
+%oB The exponential factor would make the spectrum complex, which is impossible.
+%oC The delay has no effect and the scaling gives the factor one half.
+%oD Delay phase factors apply to Fourier transforms of signals, not to power spectra.
+%T PSD is always real and non-negative.
+@Q 60 | Communications | Random Processes | Hard | 60
+A real band-limited random process $X(t)$ has two-sided power spectral density
+$$S_X(f)=\begin{cases}10^{-6}(3000-|f|)\ \text{Watts/Hz}&\text{for }|f|\le3\text{ kHz}\\0&\text{otherwise}\end{cases}$$
+where f is the frequency expressed in Hz. The signal $X(t)$ modulates a carrier $\cos16000\pi t$ and the resultant signal is passed through an ideal band-pass filter of unity gain with centre frequency of 8 kHz and band-width of 2 kHz. The output power (in Watts) is _______.
+%C PSD after modulation :: Multiplying by a cosine shifts the PSD both ways with weight one quarter.
+%M $S_Y(f)=\tfrac14\left[S_X(f-f_c)+S_X(f+f_c)\right]$
+%U Integrate the shifted spectrum over the filter passband.
+%S **Step 1:** $f_c=8$ kHz. The filter passes $7$ to $9$ kHz, that is $|f-f_c|\le1$ kHz, on both sides.
+
+**Step 2 - area of $S_X$ within ±1 kHz:**
+$$2\times10^{-6}\int_0^{1000}(3000-f)\,df=2\times10^{-6}\times2.5\times10^6=5$$
+
+**Step 3:** each side contributes $\tfrac14\times5=1.25$ W.
+
+**Step 4:** positive and negative frequencies together give $2.5$ W.
+%F **2.5 W**
+%X Forgetting the negative-frequency half and answering 1.25.
+%T Modulation by cos: PSD copies are scaled by 1/4, not 1/2.
+@Q 61 | Communications | Digital Communications | Easy | 60
+In a PCM system, the signal $m(t)=\{\sin(100\pi t)+\cos(100\pi t)\}$ V is sampled at the Nyquist rate. The samples are processed by a uniform quantizer with step size 0.75 V. The minimum data rate of the PCM system in bits per second is _____.
+%C PCM data rate :: The bit rate is the sampling rate times the bits per sample.
+%M $L\ge\dfrac{V_{pp}}{\Delta}$, $\quad n=\lceil\log_2L\rceil$, $\quad R_b=nf_s$
+%U Find the number of levels, bits per sample and sampling rate.
+%S **Step 1 - amplitude:** $\sin+\cos=\sqrt2\sin(100\pi t+45^\circ)$, peak-to-peak $2\sqrt2=2.83$ V.
+
+**Step 2 - levels:** $2.83/0.75=3.77$, so 4 levels, $n=2$ bits.
+
+**Step 3 - Nyquist rate:** $f=50$ Hz, $f_s=100$ Hz.
+
+**Step 4:** $R_b=2\times100=200$ bps
+%F **200 bps**
+%X Adding the two amplitudes to get a peak of 2 V.
+%T Two sinusoids in quadrature add as √(A² + B²).
+@Q 62 | Communications | Information Theory | Easy | 60
+A binary random variable X takes the value of 1 with probability 1/3. X is input to a cascade of 2 independent identical binary symmetric channels (BSCs) each with crossover probability 1/2. The output of BSCs are the random variables $Y_1$ and $Y_2$ as shown in the figure.
+
+The value of $H(Y_1)+H(Y_2)$ in bits is _____.
+#FIG 60 0.327 0.359 0.727 0.411 | Two binary symmetric channels in cascade
+%C useless channel :: A BSC with crossover one half makes its output uniform whatever the input.
+%M $P(Y=1)=p_x(1-p)+(1-p_x)p$
+%U Find the output probabilities and their entropies.
+%S **Step 1:** with $p=\tfrac12$,
+$$P(Y_1=1)=\tfrac13\cdot\tfrac12+\tfrac23\cdot\tfrac12=\tfrac12$$
+
+**Step 2:** $H(Y_1)=1$ bit.
+
+**Step 3:** the second channel again gives a uniform output, so $H(Y_2)=1$ bit.
+
+**Sum** $=2$ bits
+%F **2**
+%T Crossover 0.5 destroys all information and gives maximum output entropy.
+@Q 63 | Engineering Mathematics | Vector Analysis | Easy | 60
+Given the vector $\mathbf A=(\cos x)(\sin y)\hat a_x+(\sin x)(\cos y)\hat a_y$, where $\hat a_x$, $\hat a_y$ denote unit vectors along x, y directions, respectively. The magnitude of curl of A is ________
+%C curl in two dimensions :: Only the z component survives for a field in the x-y plane that does not depend on z.
+%M $(\nabla\times\mathbf A)_z=\dfrac{\partial A_y}{\partial x}-\dfrac{\partial A_x}{\partial y}$
+%U Compute the two partial derivatives and subtract.
+%S **Step 1:** $\dfrac{\partial A_y}{\partial x}=\cos x\cos y$
+
+**Step 2:** $\dfrac{\partial A_x}{\partial y}=\cos x\cos y$
+
+**Step 3:** difference $=0$.
+
+The field is the gradient of $\sin x\sin y$, and the curl of a gradient is always zero.
+%F **0**
+%T If A = ∇φ, its curl is identically zero.
+@Q 64 | Electromagnetics | Maxwell's Equations | Easy | 60
+A region shown below contains a perfect conducting half-space and air. The surface current $\vec K_s$ on the surface of the perfect conductor is $\vec K_s=\hat x\,2$ amperes per meter. The tangential $\vec H$ field in the air just above the perfect conductor is
+(A) $(\hat x+\hat z)2$ amperes per meter
+(B) $\hat x\,2$ amperes per meter
+(C) $-\hat z\,2$ amperes per meter
+(D) $\hat z\,2$ amperes per meter
+#FIG 60 0.155 0.599 0.705 0.82 | Perfect conductor below the x axis with surface current along x and air above
+%C magnetic boundary condition :: At a perfect conductor the tangential H equals the surface current, turned by 90 degrees.
+%M $\hat n\times\vec H=\vec K_s$, with $\hat n$ pointing out of the conductor
+%U Find the direction of H that satisfies the boundary condition.
+%S **Step 1:** the normal out of the conductor is $\hat n=\hat y$.
+
+**Step 2:** $\hat y\times\vec H=2\hat x$.
+
+**Step 3:** try $\vec H=2\hat z$: $\hat y\times\hat z=\hat x$ ✓
+%F **Option D.**
+%oA An x component of H is parallel to the current and is not produced by it.
+%oB H must be perpendicular to the surface current, not along it.
+%oC This gives a surface current in the -x direction, the opposite sense.
+%oD It satisfies n cross H equal to K with the normal along +y.
+%T H is perpendicular to K with magnitude equal to K.
+@Q 65 | Electromagnetics | Plane Waves and Properties | Medium | 61
+Assume that a plane wave in air with an electric field $\vec E=10\cos\left(\omega t-3x-\sqrt3z\right)\hat a_y$ V/m is incident on a non-magnetic dielectric slab of relative permittivity 3 which covers the region $z>0$. The angle of transmission in the dielectric slab is ________ degrees.
+%C Snell's law :: The wave vector gives the incidence angle; Snell's law gives the refracted angle.
+%M $\tan\theta_i=\dfrac{k_x}{k_z}$, $\qquad\sin\theta_i=\sqrt{\epsilon_r}\sin\theta_t$
+%U Find the incidence angle from the phase term and apply Snell's law.
+%S **Step 1 - wave vector:** $\mathbf k=3\hat x+\sqrt3\hat z$. The interface normal is $z$.
+
+**Step 2:**
+$$\tan\theta_i=\frac{3}{\sqrt3}=\sqrt3\Rightarrow\theta_i=60^\circ$$
+
+**Step 3 - Snell:**
+$$\sin\theta_t=\frac{\sin60^\circ}{\sqrt3}=\frac12$$
+
+**Step 4:** $\theta_t=30^\circ$
+%F **30°**
+%X Measuring the angle from the surface instead of from the normal.
+%T Angles in Snell's law are measured from the normal.

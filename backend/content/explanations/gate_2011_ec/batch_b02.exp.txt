@@ -1,0 +1,684 @@
+# GATE 2011 EC - b02
+
+=== 2011 | EC | 1 | EC | 33
+status: review
+derived: A
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: Wien network
+At ω = 1/RC the transfer function is real and equal to one third.
+@@ formulas | Key formulas
+$\dfrac{V_o}{V_i}=\dfrac{Z_p}{Z_s+Z_p}$
+@@ understanding | Understanding the question
+Evaluate the series and parallel impedances at ω = 1/RC.
+@@ solution | Step-by-step solution
+**Step 1:** at $\omega=1/RC$, $1/(j\omega C)=-jR$.
+
+**Step 2:** $Z_s=R(1-j)$, $\quad Z_p=\dfrac{R(-jR)}{R-jR}=\dfrac{R(1-j)}{2}$
+
+**Step 3:**
+$$\frac{V_o}{V_i}=\frac{1/2}{1+1/2}=\frac13$$
+
+The ratio is real, so there is no phase shift.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The gain is one third with zero phase shift at this frequency.
+@@ option B | incorrect
+The output is in phase with the input, so it remains a cosine.
+@@ option C | incorrect
+One half would arise if the two impedances were equal.
+@@ option D | incorrect
+Both the magnitude and the phase are wrong for this network.
+@@ takeaways | GATE takeaway
+Wien bridge frequency: gain 1/3, phase 0.
+
+=== 2011 | EC | 1 | EC | 34
+status: review
+derived: D
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: divergence theorem
+A surface flux equals the volume integral of the divergence.
+@@ formulas | Key formulas
+$\oiint\vec F\cdot\hat n\,dS=\displaystyle\iiint\nabla\cdot\vec F\,dV$, $\quad\nabla\cdot\vec r=3$
+@@ understanding | Understanding the question
+Convert the surface integral into a volume integral.
+@@ solution | Step-by-step solution
+The integrand is a flux, so the divergence theorem turns it into a volume integral. **Step 1:** $\nabla\cdot(5\vec r)=5\times3=15$.
+
+**Step 2:**
+$$\oiint5\vec r\cdot\hat n\,dS=\iiint15\,dV=15V$$
+@@ final | Final answer
+**Option D - 15V.**
+@@ option A | incorrect
+3V is the flux of the position vector itself, without the factor 5.
+@@ option B | incorrect
+5V forgets that the divergence of the position vector is three.
+@@ option C | incorrect
+10V would correspond to a two-dimensional divergence of two.
+@@ option D | correct
+Five times a divergence of three, integrated over V, gives 15V.
+@@ takeaways | GATE takeaway
+div r = 3 in three dimensions.
+
+=== 2011 | EC | 1 | EC | 35
+status: review
+derived: C
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: separable equations
+Separate the variables, integrate and apply the initial condition.
+@@ understanding | Understanding the question
+Separate the variables, integrate dy/y = k dx and then apply y(0) = c.
+@@ solution | Step-by-step solution
+**Step 1:** $\dfrac{dy}{y}=k\,dx$
+
+**Step 2:** $\ln y=kx+A$, so $y=Be^{kx}$.
+
+**Step 3:** $y(0)=c$ gives $B=c$:
+$$y=ce^{kx}$$
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+This expresses x in terms of y and does not satisfy the equation.
+@@ option B | incorrect
+The variables and constants are interchanged in this expression.
+@@ option C | correct
+It satisfies both the differential equation and the initial value.
+@@ option D | incorrect
+This solves dy/dx = −ky, which has the opposite sign.
+@@ takeaways | GATE takeaway
+Check by differentiating: y' must equal ky.
+
+=== 2011 | EC | 1 | EC | 36
+status: review
+derived: D
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: wave in a dielectric
+The phase constant gives the velocity, and hence permittivity and impedance.
+@@ formulas | Key formulas
+$v=\dfrac{\omega}{\beta}=\dfrac c{\sqrt{\varepsilon_r}}$, $\quad\eta=\dfrac{120\pi}{\sqrt{\varepsilon_r}}$
+@@ understanding | Understanding the question
+Find the velocity from ω and β, then use the impedance.
+@@ solution | Step-by-step solution
+**Step 1:**
+$$v=\frac{2\pi\times14\times10^9}{280\pi}=10^8\text{ m/s}$$
+
+**Step 2:** $\sqrt{\varepsilon_r}=3\Rightarrow\varepsilon_r=9$
+
+**Step 3:** $\eta=40\pi$, so $E_p=\eta H=40\pi\times3=120\pi$ V/m.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+The velocity ratio is 3, so the permittivity is its square, 9.
+@@ option B | incorrect
+Both the permittivity and the field amplitude are incorrect here.
+@@ option C | incorrect
+360π uses the free-space impedance instead of that of the medium.
+@@ option D | correct
+A velocity of one third of c and impedance 40π give these values.
+@@ takeaways | GATE takeaway
+ηmedium = 120π/√εr when μr = 1.
+
+=== 2011 | EC | 1 | EC | 37
+status: review
+derived: B
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: envelope detector design
+RC must be long compared with a carrier period and short compared with the fastest message period.
+@@ formulas | Key formulas
+$\dfrac1{f_c}\ll RC<\dfrac1{f_m}$
+@@ understanding | Understanding the question
+Find the carrier period and the period of the highest message frequency.
+@@ solution | Step-by-step solution
+**Step 1:** carrier period $=1/f_c=1$ µs.
+
+**Step 2:** highest message frequency $=4000\pi/2\pi=2$ kHz, period $0.5$ ms.
+
+**Step 3:**
+$$1\ \mu\text s\ll RC<0.5\text{ ms}$$
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+This range is slower than the highest message component can follow.
+@@ option B | correct
+The capacitor holds between carrier peaks yet tracks the envelope.
+@@ option C | incorrect
+Such a short time constant would follow the carrier itself.
+@@ option D | incorrect
+The capacitor could not discharge fast enough to follow the message.
+@@ takeaways | GATE takeaway
+Use the highest message frequency for the upper limit.
+
+=== 2011 | EC | 1 | EC | 38
+status: review
+derived: B
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: minimal state model
+Blocks sharing the same pole and input need only one state.
+@@ understanding | Understanding the question
+Write both outputs in terms of one common state.
+@@ solution | Step-by-step solution
+**Step 1:** define $X(s)=\dfrac{U(s)}{s+2}$, so $\dot x=-2x+u$.
+
+**Step 2:** $y_1=x$ and $y_2=2x$.
+
+**Step 3:**
+$$\underline y=\begin{bmatrix}1\\2\end{bmatrix}x$$
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The pole is at −2, so the state coefficient cannot be positive.
+@@ option B | correct
+One state with output gains 1 and 2 reproduces both transfer functions.
+@@ option C | incorrect
+The output row gives a single output, but two outputs are required.
+@@ option D | incorrect
+The positive diagonal entries place the poles in the right half plane.
+@@ takeaways | GATE takeaway
+Two outputs need a 2-row C matrix.
+
+=== 2011 | EC | 1 | EC | 39
+status: review
+derived: B
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: cascade and inverse systems
+The product of the transfer functions must equal a pure delay.
+@@ formulas | Key formulas
+$H_1(z)H_2(z)=z^{-1}$
+@@ understanding | Understanding the question
+Solve for H2 from the required overall response.
+@@ solution | Step-by-step solution
+The two blocks multiply, and together they must behave as a one-sample delay. **Step 1:** overall response $=z^{-1}$.
+
+**Step 2:**
+$$H_2=\frac{z^{-1}}{H_1}=\frac{z^{-1}(1-0.6z^{-1})}{1-0.4z^{-1}}$$
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The delay appears in the denominator, which gives an advance instead.
+@@ option B | correct
+It cancels H1 completely and leaves exactly the required single unit delay.
+@@ option C | incorrect
+This repeats the response of H1 instead of inverting it, so H1 is not cancelled.
+@@ option D | incorrect
+This is both non-inverting and non-causal in its delay factor.
+@@ takeaways | GATE takeaway
+Delay equaliser: z^(−1) divided by the first system.
+
+=== 2011 | EC | 1 | EC | 40
+status: review
+derived: C
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: rotate instructions
+RLC and RRC rotate the accumulator circularly by one bit.
+@@ understanding | Understanding the question
+Trace the accumulator in binary after each instruction.
+@@ solution | Step-by-step solution
+| Instruction | A | B |
+|---|---|---|
+| MVI A,07H | 0000 0111 | |
+| RLC | 0000 1110 (0EH) | |
+| MOV B,A | 0EH | 0EH |
+| RLC | 1CH | 0EH |
+| RLC | 38H | 0EH |
+| ADD B | 46H | 0EH |
+| RRC | 0100 0110 → 0010 0011 (23H) | |
+@@ final | Final answer
+**Option C - 23H.**
+@@ option A | incorrect
+8CH would result from rotating left at the last step instead of right.
+@@ option B | incorrect
+The value 64H does not appear in the accumulator at any stage of this program.
+@@ option C | correct
+The accumulator holds 46H after the addition, and rotating it right gives 23H.
+@@ option D | incorrect
+15H does not follow from the addition and rotations performed.
+@@ takeaways | GATE takeaway
+With top bit 0, RLC doubles and RRC halves an even number.
+
+=== 2011 | EC | 1 | EC | 41
+status: review
+derived: B
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: conjugate symmetry
+For a real sequence X[k] is the conjugate of X[N−k].
+@@ formulas | Key formulas
+$X[k]=X^*[8-k]$
+@@ understanding | Understanding the question
+Obtain X[6] and X[7] from X[2] and X[1].
+@@ solution | Step-by-step solution
+A real sequence has a DFT that mirrors itself with complex conjugation. **Step 1:** $X[6]=X^*[2]=0$.
+
+**Step 2:** $X[7]=X^*[1]=(1-j3)^*=1+j3$.
+
+**Check:** $X[5]=X^*[3]=3+j4$ ✓
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The last value must be the conjugate of X[1], not a copy of it.
+@@ option B | correct
+Conjugate symmetry gives X[6] = 0 followed by X[7] = 1 + j3, as listed here.
+@@ option C | incorrect
+The point X[6] is paired with X[2], which is zero, so it cannot be 1 + j3.
+@@ option D | incorrect
+X[0] is not repeated at the end of an 8-point DFT.
+@@ takeaways | GATE takeaway
+Real signal: the DFT is mirrored with conjugation.
+
+=== 2011 | EC | 1 | EC | 42
+status: review
+derived: C
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: capacitor discharge by a constant current
+With constant currents the capacitor voltage changes linearly.
+@@ formulas | Key formulas
+$\dfrac{dV}{dt}=\dfrac{I}{C}$
+@@ understanding | Understanding the question
+Find the emitter current, then how fast the collector voltage falls to saturation.
+@@ solution | Step-by-step solution
+**Step 1:** $V_E=-5-0.7=-5.7$ V, so $I_E=\dfrac{-5.7+10}{4.3\text k}=1$ mA $=I_C$.
+
+**Step 2:** the source supplies 0.5 mA, so the capacitor supplies 0.5 mA and $V_C$ falls from 0 at
+$$\frac{0.5\text{ mA}}{5\,\mu\text F}=100\text{ V/s}$$
+
+**Step 3:** saturation when $V_C=V_E+0.7=-5$ V: $t=50$ ms.
+@@ final | Final answer
+**Option C - 50 ms.**
+@@ option A | incorrect
+In 10 ms the collector falls only to −1 V, still active.
+@@ option B | incorrect
+In 25 ms the collector reaches −2.5 V, above the saturation level.
+@@ option C | correct
+The collector falls 5 V in 50 ms and the transistor saturates.
+@@ option D | incorrect
+By 100 ms the transistor would have saturated long before.
+@@ takeaways | GATE takeaway
+Constant current into C gives a straight-line ramp.
+
+=== 2011 | EC | 1 | EC | 43
+status: review
+derived: D
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: y-parameters with a load
+Combine the port-2 equation with the load relation.
+@@ formulas | Key formulas
+$I_2=y_{21}V_1+y_{22}V_2$, $\qquad I_2=-\dfrac{V_2}{R_L}$
+@@ understanding | Understanding the question
+Write I2 from the Y matrix and from the load, then equate the two expressions.
+@@ solution | Step-by-step solution
+**Step 1:** $I_2=0.01V_1+0.1V_2$
+
+**Step 2:** load: $I_2=-0.01V_2$
+
+**Step 3:** $0.01V_1=-0.11V_2$
+
+**Step 4:** $\dfrac{V_2}{V_1}=-\dfrac1{11}$
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+The sign is negative and the magnitude uses a wrong load admittance.
+@@ option B | incorrect
+This does not include the output admittance of 0.1 S correctly.
+@@ option C | incorrect
+99 does not arise from the sum 0.1 + 0.01 of the admittances.
+@@ option D | correct
+Total output admittance 0.11 S with y21 of 0.01 S gives −1/11.
+@@ takeaways | GATE takeaway
+Voltage gain = −y21 / (y22 + YL).
+
+=== 2011 | EC | 1 | EC | 44
+status: review
+derived: A
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: charged capacitor in series RC
+The initial capacitor voltage adds to or opposes the source.
+@@ formulas | Key formulas
+$i(t)=\dfrac{V_s-v_C(0)}{R}e^{-t/RC}$
+@@ understanding | Understanding the question
+Find the initial capacitor voltage with its sign and the time constant.
+@@ solution | Step-by-step solution
+**Step 1:** $v_C=Q/C=\dfrac{2.5\text{ mC}}{50\,\mu\text F}=50$ V.
+
+**Step 2:** the + plate is at the bottom, so the capacitor **aids** the source:
+$$i(0)=\frac{100+50}{10}=15\text{ A}$$
+
+**Step 3:** $RC=0.5$ ms, so $1/RC=2000$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The source and capacitor voltages add to drive 15 A at the start.
+@@ option B | incorrect
+This would apply if the capacitor polarity opposed the source.
+@@ option C | incorrect
+This would be the current if the capacitor had no initial charge on it at all.
+@@ option D | incorrect
+The current flows in the direction of the arrow, so it is positive.
+@@ mistakes | Common mistakes
+Subtracting the capacitor voltage, which gives 5 A.
+@@ takeaways | GATE takeaway
+Always check which plate of the capacitor is positive.
+
+=== 2011 | EC | 1 | EC | 45
+status: review
+derived: B
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: consistency of linear equations
+No solution occurs when the coefficient rows coincide but the constants differ.
+@@ understanding | Understanding the question
+The second and third equations have nearly equal left sides, so compare them.
+@@ solution | Step-by-step solution
+**Step 1:** subtract equation 2 from equation 3:
+$$(\lambda-6)z=\mu-20$$
+
+**Step 2:** this has no solution only if $\lambda-6=0$ while $\mu-20\ne0$.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The last two equations become identical, giving infinitely many solutions.
+@@ option B | correct
+The left sides match but the right sides differ, a contradiction.
+@@ option C | incorrect
+With λ different from 6 there is a unique solution.
+@@ option D | incorrect
+Here z can still be solved for, so the system is consistent.
+@@ takeaways | GATE takeaway
+Reduce to one equation in z and read off the cases.
+
+=== 2011 | EC | 1 | EC | 46
+status: review
+derived: C
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: symmetry in two rolls
+Excluding ties, higher and lower outcomes are equally likely.
+@@ understanding | Understanding the question
+Count the ties and split the remaining outcomes equally.
+@@ solution | Step-by-step solution
+**Step 1:** 36 equally likely pairs, of which 6 are ties.
+
+**Step 2:** the other 30 split equally: 15 have the second higher.
+
+**Step 3:**
+$$P=\frac{15}{36}=\frac5{12}$$
+@@ final | Final answer
+**Option C - 5/12.**
+@@ option A | incorrect
+Only two favourable outcomes is a severe undercount.
+@@ option B | incorrect
+One third corresponds to 12 outcomes, but there are 15.
+@@ option C | correct
+Fifteen of the thirty-six pairs have a larger second value.
+@@ option D | incorrect
+One half ignores the possibility that both tosses are equal.
+@@ takeaways | GATE takeaway
+Remove ties first, then halve.
+
+=== 2011 | EC | 1 | EC | 47
+status: review
+derived: A
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: magnetic boundary conditions
+Normal B is continuous and tangential H jumps by the surface current.
+@@ formulas | Key formulas
+$\mu_1H_{1n}=\mu_2H_{2n}$, $\qquad\hat n\times(\vec H_2-\vec H_1)=\vec J$
+@@ understanding | Understanding the question
+Treat the normal and tangential components separately.
+@@ solution | Step-by-step solution
+**Normal (x):** $1\times3=2H_{2x}\Rightarrow H_{2x}=1.5$.
+
+**Tangential:** with $\hat n=\hat u_x$,
+$$\hat u_x\times(\Delta H_y\hat u_y+\Delta H_z\hat u_z)=\Delta H_y\hat u_z-\Delta H_z\hat u_y=10\hat u_y$$
+so $\Delta H_y=0$ and $\Delta H_z=-10$.
+
+$$\vec H_2=1.5\hat u_x+30\hat u_y-10\hat u_z$$
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It satisfies both the normal and the tangential boundary conditions.
+@@ option B | incorrect
+The normal component must be halved because the permeability doubles.
+@@ option C | incorrect
+The current in y changes the z component of H, not the y component.
+@@ option D | incorrect
+The normal component is wrong and the sign of the jump is reversed.
+@@ takeaways | GATE takeaway
+The jump in H is perpendicular to the current direction.
+
+=== 2011 | EC | 1 | EC | 48
+status: review
+derived: A
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: standing wave pattern
+A maximum λ/4 from the load means there is a minimum at the load.
+@@ formulas | Key formulas
+At a voltage minimum, $Z=\dfrac{Z_0}{S}$
+@@ understanding | Understanding the question
+Decide whether the load sits at a voltage maximum or minimum.
+@@ solution | Step-by-step solution
+**Step 1:** maxima and minima are $\lambda/4$ apart, so the load is at a **voltage minimum**.
+
+**Step 2:** there the impedance is real and smallest:
+$$Z_L=\frac{Z_0}{S}=\frac{50}{5}=10\ \Omega$$
+@@ final | Final answer
+**Option A - 10 Ω.**
+@@ option A | correct
+A voltage minimum at the load gives Z0 divided by the VSWR.
+@@ option B | incorrect
+250 Ω would place a voltage maximum at the load itself.
+@@ option C | incorrect
+A complex load would not put a minimum exactly at the load.
+@@ option D | incorrect
+This load also shifts the extrema away from multiples of λ/4.
+@@ takeaways | GATE takeaway
+Max at load: Z0·S. Min at load: Z0/S.
+
+=== 2011 | EC | 1 | EC | 49
+status: review
+derived: A
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: PSD through an LTI system
+The output PSD is the input PSD times the squared magnitude of the response.
+@@ formulas | Key formulas
+$S_Y(f)=|H_{eq}(f)|^2S_X(f)$
+@@ understanding | Understanding the question
+Find the equivalent response and the input PSD.
+@@ solution | Step-by-step solution
+**Step 1:** $H_{eq}=j2\pi f-1$, so $|H_{eq}|^2=1+4\pi^2f^2$.
+
+**Step 2:** $S_X(f)=\mathcal F\{e^{-\pi\tau^2}\}=e^{-\pi f^2}$.
+
+**Step 3:**
+$$S_Y=(4\pi^2f^2+1)e^{-\pi f^2}$$
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It multiplies the Gaussian PSD by the squared magnitude of the response.
+@@ option B | incorrect
+The squared magnitude of a complex number is a sum, not a difference.
+@@ option C | incorrect
+The Gaussian transforms to a Gaussian, so f must be squared.
+@@ option D | incorrect
+Both the gain term and the exponent are incorrect here.
+@@ takeaways | GATE takeaway
+The squared magnitude of jx − 1 is x² + 1, since real and imaginary parts add in squares.
+
+=== 2011 | EC | 1 | EC | 50
+status: review
+derived: A
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: Johnson counter sequence
+The inverted last output is fed back to the first stage, giving 2n states.
+@@ understanding | Understanding the question
+List the six states and convert each to its decimal value.
+@@ solution | Step-by-step solution
+**Step 1:** starting from 000, ones fill from $Q_2$ and then zeros follow:
+
+| $Q_2Q_1Q_0$ | 000 | 100 | 110 | 111 | 011 | 001 |
+|---|---|---|---|---|---|---|
+| level | 0 | 4 | 6 | 7 | 3 | 1 |
+
+**Step 2:** the pattern then repeats. This is waveform A.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The six Johnson states convert to exactly these analog levels.
+@@ option B | incorrect
+Levels 5 and 2 are codes 101 and 010, which a Johnson counter skips.
+@@ option C | incorrect
+This order does not correspond to a simple shift of the bits.
+@@ option D | incorrect
+A staircase of eight levels is produced by a binary counter.
+@@ takeaways | GATE takeaway
+An n-stage Johnson counter has 2n states.
+
+=== 2011 | EC | 1 | EC | 51
+status: review
+derived: D
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: D flip-flop excitation
+For a D flip-flop the input equals the desired next state.
+@@ understanding | Understanding the question
+Tabulate the next state and read off each D input.
+@@ solution | Step-by-step solution
+| present $Q_BQ_A$ | next $D_BD_A$ |
+|---|---|
+| 00 | 11 |
+| 11 | 01 |
+| 01 | 10 |
+| 10 | 00 |
+
+$D_A=1$ for states 00 and 11: **XNOR**.
+$D_B=1$ when $Q_B=0$: $D_B=\overline{Q_B}$.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+From state 00 this gives 00, so the counter would never move.
+@@ option B | incorrect
+From 11 this gives 00, but the sequence requires 01.
+@@ option C | incorrect
+Starting from state 00 this connection gives 00, not the required next state 11.
+@@ option D | correct
+It reproduces all four transitions of the required sequence.
+@@ takeaways | GATE takeaway
+Test options on the first transition, 00 → 11.
+
+=== 2011 | EC | 1 | EC | 52
+status: review
+derived: C
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: saturation current matching
+Series transistors carry the same current.
+@@ formulas | Key formulas
+$I_D=\tfrac12\mu_nC_{ox}\dfrac WL(V_{GS}-V_T)^2$
+@@ understanding | Understanding the question
+Show both are in saturation and equate their currents.
+@@ solution | Step-by-step solution
+**Step 1:** upper: $V_{GS}=5-V_x$, $V_{DS}=6-V_x$, so saturated. Lower is diode-connected, so saturated.
+
+**Step 2:**
+$$4(5-V_x-1)^2=1\cdot(V_x-1)^2$$
+
+**Step 3:** $2(4-V_x)=V_x-1\Rightarrow V_x=3$ V
+@@ final | Final answer
+**Option C - 3 V.**
+@@ option A | incorrect
+At 1 V the lower device carries no current while the upper conducts strongly.
+@@ option B | incorrect
+At 2 V the upper current is far larger than the lower one.
+@@ option C | correct
+With Vx = 3 V the two transistors both carry 200 µA, so the currents match.
+@@ option D | incorrect
+At this value the lower current exceeds the upper current.
+@@ takeaways | GATE takeaway
+Take the positive square root: both overdrives are positive.
+
+=== 2011 | EC | 1 | EC | 53
+status: review
+derived: D
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: integrator system
+Convolution with a unit step integrates the input.
+@@ formulas | Key formulas
+$y(t)=\displaystyle\int_{-\infty}^tx(\tau)\,d\tau$
+@@ understanding | Understanding the question
+Integrate each part of the input separately.
+@@ solution | Step-by-step solution
+**Step 1:**
+$$\int_0^te^{-2\tau}d\tau=\tfrac12(1-e^{-2t})$$
+
+**Step 2:** the impulse at 6 integrates to $u(t-6)$.
+
+**Step 3:**
+$$y=0.5(1-e^{-2t})u(t)+u(t-6)$$
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+The factor one half is missing and the step is advanced.
+@@ option B | incorrect
+The integral of e to the −2t carries a factor of one half.
+@@ option C | incorrect
+A delayed impulse produces a delayed step, not an advanced one.
+@@ option D | correct
+Both terms are the running integrals of the two input parts.
+@@ takeaways | GATE takeaway
+A system with impulse response u(t) is an ideal integrator of its input.
+
+=== 2011 | EC | 1 | EC | 54
+status: review
+derived: D
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: collector current with leakage
+In common emitter the leakage is amplified by β + 1.
+@@ formulas | Key formulas
+$I_C=\beta I_B+(\beta+1)I_{CO}$, $\quad\beta=\dfrac\alpha{1-\alpha}$
+@@ understanding | Understanding the question
+Find β and include the amplified leakage current.
+@@ solution | Step-by-step solution
+**Step 1:** $\beta=\dfrac{0.98}{0.02}=49$.
+
+**Step 2:**
+$$I_C=49\times20+50\times0.6\ \mu\text A$$
+
+**Step 3:**
+$$I_C=980+30=1010\ \mu\text A=1.01\text{ mA}$$
+@@ final | Final answer
+**Option D - 1.01 mA.**
+@@ option A | incorrect
+This value keeps only the β times base current term and drops all the leakage.
+@@ option B | incorrect
+This adds the leakage without multiplying it by β + 1 fully.
+@@ option C | incorrect
+Rounding to 1 mA loses part of the amplified leakage term.
+@@ option D | correct
+Adding (β + 1) times the leakage, about 30 µA, gives the total of 1.01 mA.
+@@ mistakes | Common mistakes
+Ignoring the leakage term, which gives 0.98 mA.
+@@ takeaways | GATE takeaway
+CE leakage ICEO = (β + 1) ICO.
+
+=== 2011 | EC | 1 | EC | 55
+status: review
+derived: B
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: initial and final value theorems
+Use s F(s) at infinity and at zero.
+@@ formulas | Key formulas
+$f(0^+)=\lim_{s\to\infty}sF(s)$, $\quad f(\infty)=\lim_{s\to0}sF(s)$
+@@ understanding | Understanding the question
+Evaluate the limit of sF(s) as s tends to infinity and as s tends to zero.
+@@ solution | Step-by-step solution
+**Step 1:**
+$$f(0^+)=\lim_{s\to\infty}\frac{2s^2+2s}{s^2+4s+7}=2$$
+
+**Step 2:** poles $-2\pm j\sqrt3$ are in the left half plane, so
+$$f(\infty)=\lim_{s\to0}sF(s)=0$$
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The initial and final values have been interchanged with each other in this option.
+@@ option B | correct
+The function starts at the value 2 and eventually decays away to zero.
+@@ option C | incorrect
+The value 2/7 is F(s) at zero, not the limit of s times F(s) at zero.
+@@ option D | incorrect
+Neither of these values matches the two limits of s times F(s).
+@@ takeaways | GATE takeaway
+Multiply by s before taking either limit.

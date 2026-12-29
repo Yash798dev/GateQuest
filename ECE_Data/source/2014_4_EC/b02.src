@@ -1,0 +1,424 @@
+@Q 23 | Analog Circuits | Op-amp Circuits | Medium | 72
+The circuit shown represents
+(A) a bandpass filter
+(B) a voltage controlled oscillator
+(C) an amplitude modulator
+(D) a monostable multivibrator
+#FIG 72 0.16 0.096 0.56 0.206 | Op-amp with C2 and R2 to −2 V at the inverting input and C1, R1 positive feedback
+%C multivibrators :: Positive feedback through a capacitor with one DC-stable state gives a single pulse for each trigger.
+%U Recognise the circuit from its feedback and bias arrangement.
+%S **Positive feedback:** the output feeds the non-inverting input through $C_1$, so the op-amp acts regeneratively, not as a linear filter.
+
+**Bias:** the inverting input is held at $-2$ V, while the non-inverting input rests at 0 V. So there is exactly **one stable state**: output high (+12 V).
+
+**Trigger:** a pulse through $C_2$ flips the output; after a time set by $R_1C_1$ it returns by itself.
+
+This is a **monostable** multivibrator.
+%F **Option D.**
+%oA A band-pass filter uses negative feedback and works in the linear region.
+%oB There is no control voltage changing an oscillation frequency.
+%oC There is no carrier and message multiplication in this circuit.
+%oD One stable state with capacitive positive feedback defines a monostable.
+%T Stable states: monostable has one, bistable two, astable none.
+@Q 24 | Analog Circuits | Op-amp Circuits | Easy | 72
+For a given sample-and-hold circuit, if the value of the hold capacitor is increased, then
+(A) droop rate decreases and acquisition time decreases
+(B) droop rate decreases and acquisition time increases
+(C) droop rate increases and acquisition time decreases
+(D) droop rate increases and acquisition time increases
+%C sample and hold trade-off :: A larger capacitor holds charge better but takes longer to charge.
+%M Droop $\dfrac{dV}{dt}=\dfrac{I_{leak}}{C}$, charging time $\propto RC$
+%U Decide the effect of the capacitor on both performance measures.
+%S **Droop (during hold):** leakage current discharges the capacitor at $I/C$. Larger $C$ → **smaller droop**.
+
+**Acquisition (during sample):** charging through the switch resistance has time constant $RC$. Larger $C$ → **longer acquisition**.
+%F **Option B.**
+%oA A bigger capacitor cannot charge faster through the same resistance.
+%oB Droop falls as 1/C while the charging time constant grows with C.
+%oC Both trends are reversed compared with the actual behaviour.
+%oD Droop rate falls, rather than rises, when capacitance is increased.
+%T Hold capacitor size trades speed for accuracy.
+@Q 25 | Digital Circuits | Combinational Circuits | Medium | 72
+In the circuit shown in the figure, if $C=0$, the expression for Y is
+(A) $Y=A\overline B+\overline AB$
+(B) $Y=A+B$
+(C) $Y=\overline A+\overline B$
+(D) $Y=AB$
+#FIG 72 0.155 0.415 0.575 0.538 | Gate network with NOT, NOR, OR, AND and NAND gates
+%C gate reduction :: Substitute the known input first, then simplify gate by gate.
+%U Set C = 0 and trace the signals to the output.
+%S **Step 1:** the inverter output is $\overline C=1$.
+
+**Step 2:** NOR gives $\overline{A+B}$; OR with $C=0$ leaves it unchanged.
+
+**Step 3:** OR with $AB$: $\overline A\,\overline B+AB$ (XNOR).
+
+**Step 4:** NAND with 1 inverts it:
+$$Y=\overline{AB+\overline A\,\overline B}=A\overline B+\overline AB$$
+%F **Option A - XOR.**
+%oA The final NAND inverts an XNOR, which gives the XOR of A and B.
+%oB A + B is 1 when both inputs are 1, but the circuit gives 0 then.
+%oC This is 1 for A = B = 0, where the circuit output is 0.
+%oD AB is 1 only when both are 1, the case where Y is actually 0.
+%T A NAND with one input at 1 is just an inverter.
+@Q 26 | Digital Circuits | Combinational Circuits | Easy | 73
+The output (Y) of the circuit shown in the figure is
+(A) $\overline A+\overline B+C$
+(B) $A+\overline B\cdot\overline C+A\cdot\overline C$
+(C) $\overline A+B+\overline C$
+(D) $A\cdot B\cdot\overline C$
+#FIG 73 0.155 0.096 0.612 0.438 | CMOS gate with parallel PMOS and series NMOS driven by A, B and C-bar
+%C CMOS NAND :: Parallel PMOS with series NMOS implements a NAND of the gate signals.
+%U Identify the gate type and apply De Morgan's theorem.
+%S **Step 1:** three PMOS in parallel and three NMOS in series form a **3-input NAND**.
+
+**Step 2:** the gate signals are $A$, $B$, $\overline C$:
+$$Y=\overline{A\cdot B\cdot\overline C}$$
+
+**Step 3 - De Morgan:**
+$$Y=\overline A+\overline B+C$$
+%F **Option A.**
+%oA It is the complement of the product A·B·C', as a NAND gate gives.
+%oB This expression does not equal the NAND of the three signals.
+%oC The complements on B and C are not as De Morgan requires.
+%oD This is the pull-down condition, the complement of the actual output.
+%T Series NMOS = AND, and CMOS always inverts.
+@Q 27 | Networks, Signals and Systems | Discrete-time Signals | Medium | 73
+A Fourier transform pair is given by
+$$\left(\frac23\right)^nu[n+3]\ \overset{FT}{\Longleftrightarrow}\ \frac{A\,e^{-j6\pi f}}{1-\left(\frac23\right)e^{-j2\pi f}}$$
+where $u[n]$ denotes the unit step sequence. The values of A is _________.
+%C DTFT of a shifted exponential :: Start the geometric series at its first non-zero index.
+%M $\displaystyle\sum_{n=n_0}^\infty r^n=\frac{r^{n_0}}{1-r}$
+%U Sum the series from n = −3 and read off the constant.
+%S **Step 1:** the sequence starts at $n=-3$:
+$$X(f)=\sum_{n=-3}^\infty\left(\tfrac23e^{-j2\pi f}\right)^n$$
+
+**Step 2:**
+$$X(f)=\frac{(2/3)^{-3}e^{+j6\pi f}}{1-\frac23e^{-j2\pi f}}$$
+
+**Step 3:** $A=(3/2)^3=\dfrac{27}{8}=3.375$
+
+**Note:** the exponent in the numerator should be $+j6\pi f$; the minus sign printed in the question is a misprint and does not change $A$.
+%F **3.375**
+%T Take the first term of the series as the numerator.
+@Q 28 | Networks, Signals and Systems | LTI Systems | Easy | 73
+A real-valued signal $x(t)$ limited to the frequency band $|f|\le\dfrac W2$ is passed through a linear time invariant system whose frequency response is
+$$H(f)=\begin{cases}e^{-j4\pi f},&|f|\le\dfrac W2\\0,&|f|>\dfrac W2\end{cases}$$
+The output of the system is
+(A) $x(t+4)$
+(B) $x(t-4)$
+(C) $x(t+2)$
+(D) $x(t-2)$
+%C time-shift property :: A linear phase e^(−j2πf·t0) delays the signal by t0.
+%M $x(t-t_0)\leftrightarrow X(f)e^{-j2\pi ft_0}$
+%U Match the phase of H(f) to the delay formula.
+%S **Step 1:** the whole signal lies inside the passband, so the magnitude is unchanged.
+
+**Step 2:**
+$$2\pi t_0=4\pi\Rightarrow t_0=2$$
+
+**Step 3:** output $=x(t-2)$.
+%F **Option D.**
+%oA A positive shift would need a positive exponent and also the value 4.
+%oB The delay is 4π divided by 2π, which is 2 and not 4.
+%oC The negative exponent indicates a delay, not an advance.
+%oD The linear phase corresponds to a delay of exactly 2 units.
+%T Divide the phase slope by −2πf to get the delay.
+@Q 29 | Networks, Signals and Systems | Discrete-time Signals | Medium | 74
+The sequence $x[n]=0.5^nu[n]$, where $u[n]$ is the unit step sequence, is convolved with itself to obtain $y[n]$. Then $\sum_{n=-\infty}^{+\infty}y[n]$ is _______.
+%C sum of a convolution :: The sum of y equals the product of the sums of the two sequences.
+%M $\sum y=Y(1)=X(1)^2$
+%U Use the value of the transform at z = 1.
+%S There is no need to evaluate the convolution itself; only the two individual sums are needed. **Step 1:**
+$$\sum x[n]=\frac{1}{1-0.5}=2$$
+
+**Step 2:** convolution multiplies transforms, so
+$$\sum y[n]=2\times2=4$$
+%F **4**
+%T No need to compute y[n]: multiply the DC gains.
+@Q 30 | Control Systems | Frequency Response, Bode and Nyquist Plots | Easy | 74
+In a Bode magnitude plot, which one of the following slopes would be exhibited at high frequencies by a 4th order all-pole system?
+(A) −80 dB/decade
+(B) −40 dB/decade
+(C) +40 dB/decade
+(D) +80 dB/decade
+%C Bode slopes :: Every pole contributes −20 dB per decade beyond its corner.
+%U Multiply the number of poles by the slope of one pole.
+%S At high frequency every pole contributes fully to the slope. **Step 1:** the system has four poles and no zeros.
+
+**Step 2:**
+$$4\times(-20)=-80\text{ dB/decade}$$
+%F **Option A.**
+%oA Four poles each add -20 dB per decade, giving -80 in total.
+%oB A slope of -40 dB per decade belongs to a system with only two more poles than zeros.
+%oC Poles make the magnitude fall, so the slope cannot be positive.
+%oD A rising slope would need four zeros instead of four poles.
+%T High-frequency slope = −20 × (poles − zeros) dB/decade.
+@Q 31 | Control Systems | Transient and Steady-state Analysis | Easy | 74
+For the second order closed-loop system shown in the figure, the natural frequency (in rad/s) is
+(A) 16
+(B) 4
+(C) 2
+(D) 1
+#FIG 74 0.215 0.265 0.71 0.395 | Unity negative feedback around 4/(s(s+4))
+%C standard second-order form :: The constant term of the characteristic polynomial is ωn squared.
+%M $\dfrac{\omega_n^2}{s^2+2\zeta\omega_ns+\omega_n^2}$
+%U Form the closed-loop transfer function and compare.
+%S **Step 1:**
+$$T(s)=\frac{4}{s^2+4s+4}$$
+
+**Step 2:** $\omega_n^2=4\Rightarrow\omega_n=2$ rad/s
+
+**Also:** $2\zeta\omega_n=4$ gives $\zeta=1$, critically damped.
+%F **Option C - 2.**
+%oA 16 is not the constant term of the characteristic equation.
+%oB 4 equals the natural frequency squared, not the frequency itself.
+%oC The constant term of s squared + 4s + 4 is 4, and its square root gives 2 rad/s.
+%oD A natural frequency of 1 would need a constant term of 1.
+%T ωn = square root of the constant term.
+@Q 32 | Communications | Random Processes | Easy | 74
+If calls arrive at a telephone exchange such that the time of arrival of any call is independent of the time of arrival of earlier or future calls, the probability distribution function of the total number of calls in a fixed time interval will be
+(A) Poisson
+(B) Gaussian
+(C) Exponential
+(D) Gamma
+%C Poisson process :: Independent random arrivals produce a Poisson-distributed count in any fixed interval.
+%M $P(N=k)=\dfrac{(\lambda T)^ke^{-\lambda T}}{k!}$
+%U Name the distribution of the number of independent arrivals.
+%S **Step 1:** we are counting arrivals, a **discrete** number.
+
+**Step 2:** independent arrivals at a steady average rate form a Poisson process.
+
+**Related:** the **time between** arrivals is exponential.
+%F **Option A - Poisson.**
+%oA The count of independent random arrivals in a window is Poisson.
+%oB Gaussian is continuous and only approximates the count for large rates.
+%oC Exponential describes the waiting time between calls, not their number.
+%oD Gamma describes the waiting time until the k-th call.
+%T Count → Poisson; gap → exponential; k-th arrival → Gamma.
+@Q 33 | Communications | Analog Communications | Easy | 74
+In a double side-band (DSB) full carrier AM transmission system, if the modulation index is doubled, then the ratio of total sideband power to the carrier power increases by a factor of ______.
+%C AM power :: Sideband power is proportional to the square of the modulation index.
+%M $\dfrac{P_{SB}}{P_c}=\dfrac{\mu^2}{2}$
+%U Compare the ratio before and after doubling the index.
+%S Carrier power is unaffected by modulation depth, while sideband power grows with it. **Step 1:** ratio $=\mu^2/2$.
+
+**Step 2:** with $2\mu$: $(2\mu)^2/2=4\times\mu^2/2$.
+
+**Factor** $=4$
+%F **4**
+%T Power goes with the square of the modulation index.
+@Q 34 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 74
+For an antenna radiating in free space, the electric field at a distance of 1 km is found to be 12 mV/m. Given that intrinsic impedance of the free space is $120\pi\ \Omega$, the magnitude of average power density due to this antenna at a distance of 2 km from the antenna (in nW/m²) is ____.
+%C far-field decay :: The field falls as 1/r and the power density as 1/r squared.
+%M $S_{av}=\dfrac{E^2}{2\eta}$
+%U Find the field at 2 km and then the power density.
+%S **Step 1:** $E\propto1/r$, so at 2 km $E=6$ mV/m (peak).
+
+**Step 2:**
+$$S=\frac{(6\times10^{-3})^2}{2\times120\pi}$$
+
+**Step 3:**
+$$S=4.77\times10^{-8}\text{ W/m}^2=47.7\text{ nW/m}^2$$
+%F **47.7 nW/m²**
+%X Omitting the ½, which treats the peak value as rms.
+%T Doubling the distance quarters the power density.
+@Q 35 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 74
+Match column A with column B.
+
+| Column A | Column B |
+|---|---|
+| 1. Point electromagnetic source | P. Highly directional |
+| 2. Dish antenna | Q. End fire |
+| 3. Yagi-Uda antenna | R. Isotropic |
+(A) 1 → P, 2 → Q, 3 → R
+(B) 1 → R, 2 → P, 3 → Q
+(C) 1 → Q, 2 → P, 3 → R
+(D) 1 → R, 2 → Q, 3 → P
+%C antenna radiation patterns :: Each antenna type has a characteristic directivity.
+%U Pair each source with its radiation pattern.
+%S | Source | Pattern | Reason |
+|---|---|---|
+| Point source | isotropic (R) | radiates equally in all directions |
+| Dish | highly directional (P) | the reflector forms a narrow beam |
+| Yagi-Uda | end fire (Q) | radiates along the axis of its elements |
+%F **Option B.**
+%oA A point source cannot be highly directional, as it has no preferred direction.
+%oB All three pairs agree with the physical behaviour of each antenna.
+%oC A point source is not an end-fire array, having no axis.
+%oD A dish is not end fire and a Yagi is not isotropic in this pairing.
+%T Point source = isotropic is the certain match to start with.
+@Q 36 | Engineering Mathematics | Differential Equations | Medium | 75
+With initial values $y(0)=y'(0)=1$, the solution of the differential equation
+$$\frac{d^2y}{dx^2}+4\frac{dy}{dx}+4y=0$$
+at $x=1$ is _____.
+%C repeated roots with initial values :: Write the general solution and fit the two constants.
+%U Solve the equation and evaluate it at x = 1.
+%S **Step 1:** $(m+2)^2=0$, so $y=(c_1+c_2x)e^{-2x}$.
+
+**Step 2:** $y(0)=1\Rightarrow c_1=1$.
+
+**Step 3:** $y'(0)=c_2-2c_1=1\Rightarrow c_2=3$.
+
+**Step 4:**
+$$y(1)=4e^{-2}=0.541$$
+%F **0.541**
+%X Forgetting the product rule when differentiating (c₁ + c₂x)e^(−2x).
+%T y'(0) = c₂ + m c₁ for a repeated root m.
+@Q 37 | Engineering Mathematics | Probability and Statistics | Medium | 75
+Parcels from sender S to receiver R pass sequentially through two post-offices. Each post-office has a probability $\dfrac15$ of losing an incoming parcel, independently of all other parcels. Given that a parcel is lost, the probability that it was lost by the second post-office is_________.
+%C conditional probability :: Restrict attention to lost parcels and find the share lost at the second stage.
+%M $P(B_2\mid\text{lost})=\dfrac{P(B_2)}{P(\text{lost})}$
+%U Compute the chance of each way of losing a parcel.
+%S **Step 1:** lost at first: $0.2$.
+
+**Step 2:** lost at second (it must survive the first): $0.8\times0.2=0.16$.
+
+**Step 3:** total lost $=0.36$.
+
+**Step 4:**
+$$\frac{0.16}{0.36}=\frac49=0.444$$
+%F **0.444**
+%X Using 0.2 for the second office without requiring the parcel to reach it.
+%T Sequential stages: multiply by the survival probability of earlier stages.
+@Q 38 | Networks, Signals and Systems | Continuous-time Signals | Easy | 75
+The unilateral Laplace transform of $f(t)$ is $\dfrac1{s^2+s+1}$. Which one of the following is the unilateral Laplace transform of $g(t)=t\cdot f(t)$?
+(A) $\dfrac{-s}{(s^2+s+1)^2}$
+(B) $\dfrac{-(2s+1)}{(s^2+s+1)^2}$
+(C) $\dfrac{s}{(s^2+s+1)^2}$
+(D) $\dfrac{2s+1}{(s^2+s+1)^2}$
+%C differentiation in s :: Multiplying by t in time means taking minus the derivative in s.
+%M $\mathcal L\{tf(t)\}=-\dfrac{dF}{ds}$
+%U Differentiate F(s) with respect to s and then change the sign.
+%S The property links multiplication by t to differentiation in the s-domain. **Step 1:**
+$$\frac{dF}{ds}=\frac{-(2s+1)}{(s^2+s+1)^2}$$
+
+**Step 2:**
+$$G(s)=-\frac{dF}{ds}=\frac{2s+1}{(s^2+s+1)^2}$$
+%F **Option D.**
+%oA The numerator must be the derivative of the denominator, 2s + 1.
+%oB This is dF/ds itself, missing the required minus sign.
+%oC The constant term of the derivative has been dropped.
+%oD It is minus the derivative of F(s), as the property requires.
+%T Do not forget the minus sign in the multiply-by-t property.
+@Q 39 | Engineering Mathematics | Calculus | Medium | 75
+For a right angled triangle, if the sum of the lengths of the hypotenuse and a side is kept constant, in order to have maximum area of the triangle, the angle between the hypotenuse and the side is
+(A) 12°
+(B) 36°
+(C) 60°
+(D) 45°
+%C optimisation :: Express the area in one variable and set its derivative to zero.
+%U Maximise the area subject to hypotenuse plus side equal to a constant.
+%S **Step 1:** side $a$, hypotenuse $h=k-a$. Other side $b=\sqrt{h^2-a^2}=\sqrt{k^2-2ka}$.
+
+**Step 2:** maximise $\text{Area}^2\propto a^2(k^2-2ka)$.
+
+**Step 3:**
+$$\frac{d}{da}(k^2a^2-2ka^3)=0\Rightarrow a=\frac k3$$
+
+**Step 4:** $h=\dfrac{2k}{3}$, so $\cos\theta=a/h=\tfrac12$, $\theta=60^\circ$.
+%F **Option C - 60°.**
+%oA At 12 degrees the triangle is very thin and its area is small.
+%oB 36 degrees does not satisfy the zero-derivative condition.
+%oC The optimum has the hypotenuse twice the side, an angle of 60 degrees.
+%oD 45 degrees maximises area only when the hypotenuse alone is fixed.
+%T Maximising Area² avoids the square root.
+@Q 40 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 75
+The steady state output of the circuit shown in the figure is given by $y(t)=A(\omega)\sin(\omega t+\phi(\omega))$. If the amplitude $|A(\omega)|=0.25$, then the frequency ω is
+(A) $\dfrac1{\sqrt3RC}$
+(B) $\dfrac2{\sqrt3RC}$
+(C) $\dfrac1{RC}$
+(D) $\dfrac2{RC}$
+#FIG 75 0.285 0.547 0.70 0.676 | Source sin ωt with R, a capacitor C and two series capacitors, output across the upper one
+%C capacitive divider :: Combine the capacitors, find the node voltage, then divide it.
+%M $C_{eq}=C+\dfrac C2=1.5C$
+%U Find the amplitude at the output as a function of frequency.
+%S **Step 1:** the two series capacitors give $C/2$, in parallel with $C$: $1.5C$.
+
+**Step 2 - node voltage:**
+$$V=\frac{1}{1+j\omega R(1.5C)}$$
+
+**Step 3:** equal series capacitors split it, so $y=V/2$:
+$$|A|=\frac{0.5}{\sqrt{1+(1.5\omega RC)^2}}=0.25$$
+
+**Step 4:** $1.5\,\omega RC=\sqrt3\Rightarrow\omega=\dfrac{2}{\sqrt3RC}$
+%F **Option B.**
+%oA This gives 1.5ωRC = 0.87 and an amplitude of about 0.38.
+%oB It makes the denominator equal to 2, so the amplitude is 0.25.
+%oC At this frequency the amplitude is about 0.28, not 0.25.
+%oD At this frequency the amplitude has already dropped to about 0.16.
+%T Output is half of the node voltage: find where the node is at 0.5.
+@Q 41 | Networks, Signals and Systems | Circuit Analysis | Medium | 75
+In the circuit shown in the figure, the value of $v_0(t)$ (in Volts) for $t\to\infty$ is ______.
+#FIG 75 0.155 0.774 0.52 0.907 | 10u(t) A source with dependent source 2ix in series with 5 Ω, 2 H inductor and 5 Ω load
+%C DC steady state :: After a long time an inductor behaves as a short circuit.
+%U Short the inductor and solve the resulting resistive circuit.
+%S **Step 1:** as $t\to\infty$ the inductor is a short. Load current is $i_x$.
+
+**Step 2:** the other branch carries $10-i_x$.
+
+**Step 3 - equal voltage across both branches:**
+$$5i_x=2i_x+5(10-i_x)$$
+
+**Step 4:** $8i_x=50\Rightarrow i_x=6.25$ A
+
+$$v_0=5\times6.25=31.25\text{ V}$$
+%F **31.25 V**
+%X Ignoring the dependent source and splitting the 10 A equally.
+%T Never remove a dependent source; keep its controlling variable in the equations.
+@Q 42 | Networks, Signals and Systems | Circuit Analysis | Medium | 76
+The equivalent resistance in the infinite ladder network shown in the figure, is $R_e$.
+
+The value of $R_e/R$ is ________
+#FIG 76 0.20 0.101 0.86 0.221 | Infinite ladder with first series resistor 2R followed by identical R-R sections
+%C infinite ladders :: Removing one section of an infinite ladder leaves the same ladder.
+%M $X=R\parallel(R+X)$
+%U Solve for the resistance of the repeating part, then add the first 2R.
+%S **Step 1:** let $X$ be the resistance seen after the $2R$.
+$$X=\frac{R(R+X)}{2R+X}$$
+
+**Step 2:**
+$$X^2+RX-R^2=0\Rightarrow X=\frac{\sqrt5-1}{2}R=0.618R$$
+
+**Step 3:**
+$$R_e=2R+0.618R=2.618R$$
+%F **2.618**
+%X Including the unequal first resistor 2R inside the repeating section.
+%T Infinite ladders often give the golden ratio.
+@Q 43 | Networks, Signals and Systems | Circuit Analysis | Easy | 76
+For the two-port network shown in the figure, the impedance (Z) matrix (in Ω) is
+(A) $\begin{bmatrix}6&24\\42&9\end{bmatrix}$
+(B) $\begin{bmatrix}9&8\\8&24\end{bmatrix}$
+(C) $\begin{bmatrix}9&6\\6&24\end{bmatrix}$
+(D) $\begin{bmatrix}42&6\\6&60\end{bmatrix}$
+#FIG 76 0.37 0.29 0.675 0.387 | π network with 10 Ω, 30 Ω and 60 Ω
+%C z-parameters :: Each parameter is found with the other port open.
+%M $z_{11}=\dfrac{V_1}{I_1}\Big|_{I_2=0}$, $\qquad z_{12}=\dfrac{V_1}{I_2}\Big|_{I_1=0}$
+%U Open one port at a time and compute the impedances.
+%S **Port 2 open:**
+$$z_{11}=10\parallel(30+60)=\frac{10\times90}{100}=9$$
+
+**Port 1 open:**
+$$z_{22}=60\parallel(30+10)=\frac{60\times40}{100}=24$$
+
+**Transfer:**
+$$z_{12}=z_{21}=\frac{10\times60}{10+30+60}=6$$
+%F **Option C.**
+%oA A passive resistive network must have equal off-diagonal terms.
+%oB The transfer impedance is 6 and not 8 for these resistor values.
+%oC All four terms follow from the open-circuit definitions.
+%oD These are sums of resistors rather than parallel combinations.
+%T For a π network, z12 = (R1·R2)/(sum of all three).
+@Q 44 | Electronic Devices | Energy Bands and Semiconductors | Medium | 76
+Consider a silicon sample doped with $N_D=1\times10^{15}$/cm³ donor atoms. Assume that the intrinsic carrier concentration $n_i=1.5\times10^{10}$/cm³. If the sample is additionally doped with $N_A=1\times10^{18}$/cm³ acceptor atoms, the approximate number of electrons/cm³ in the sample, at T=300 K, will be ______.
+%C compensation :: The net doping decides the majority type; the minority follows from mass action.
+%M $p\approx N_A-N_D$, $\qquad n=\dfrac{n_i^2}{p}$
+%U Find the net acceptor doping and then the electron concentration.
+%S **Step 1:** $N_A\gg N_D$, so the sample is **p-type** with
+$$p=10^{18}-10^{15}\approx9.99\times10^{17}$$
+
+**Step 2:**
+$$n=\frac{2.25\times10^{20}}{9.99\times10^{17}}=225\text{ cm}^{-3}$$
+%F **225**
+%X Answering with the donor concentration; after compensation the electrons are minority carriers.
+%T Heavier doping wins: compute net doping first.

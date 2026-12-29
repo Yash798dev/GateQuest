@@ -1,0 +1,550 @@
+# GATE 2014 EC-3 - b03
+
+=== 2014 | EC-3 | 3 | EC | 45
+status: verified
+derived: 0.06
+@@ concept | Concept: extracting k from measurements
+The linear-region slope gives the device constant, which then sets the saturation slope.
+@@ formulas | Key formulas
+Linear: $\dfrac{dI_D}{dV_{GS}}=kV_{DS}$; saturation: $\sqrt{I_D}=\sqrt{\dfrac k2}(V_{GS}-V_T)$
+@@ understanding | Understanding the question
+Find the device constant from the linear slope and use it in saturation.
+@@ solution | Step-by-step solution
+**Step 1 - linear region:** $I_D\approx k(V_{GS}-V_T)V_{DS}$, so
+$$k=\frac{10^{-3}}{0.1}=10^{-2}\text{ A/V}^2$$
+
+**Step 2 - saturation:** $I_D=\dfrac k2(V_{GS}-V_T)^2$
+
+**Step 3 - slope of the square root:**
+$$\sqrt{\frac k2}=\sqrt{5\times10^{-3}}=0.0707$$
+@@ final | Final answer
+**0.07** √A/V
+@@ mistakes | Common mistakes
+Dropping the factor ½ and getting 0.1.
+@@ takeaways | GATE takeaway
+Plot √ID against VGS: a straight line with slope √(k/2).
+
+=== 2014 | EC-3 | 3 | EC | 46
+status: verified
+derived: 2.3
+@@ concept | Concept: field continuity at the interface
+The displacement is continuous, so the oxide field is the silicon surface field times the permittivity ratio.
+@@ formulas | Key formulas
+$E_s=\dfrac{2\psi_s}{W}$, $\qquad\epsilon_{ox}E_{ox}=\epsilon_{si}E_s$
+@@ understanding | Understanding the question
+Find the silicon surface field and scale it into the oxide.
+@@ solution | Step-by-step solution
+**Step 1 - silicon surface field.** In the depletion approximation the field falls linearly over $W$, so the potential is the triangle area $\psi_s=\tfrac12E_sW$:
+$$E_s=\frac{2\times0.2}{0.5\ \mu\text m}=0.8\text{ V}/\mu\text m$$
+
+**Step 2 - boundary condition:**
+$$E_{ox}=\frac{12}{4}E_s=2.4\text{ V}/\mu\text m$$
+
+**Cross-check with charge:** $qN_AW/\epsilon_{ox}=2.26$ V/µm. The small difference is because the given 0.2 V is rounded.
+@@ final | Final answer
+**2.4 V/µm**
+@@ mistakes | Common mistakes
+Forgetting that the oxide field is three times the silicon field.
+@@ takeaways | GATE takeaway
+Oxide field ≈ 3 × silicon surface field.
+
+=== 2014 | EC-3 | 3 | EC | 47
+status: verified
+derived: B
+@@ concept | Concept: saturation test
+The transistor saturates when the collector circuit cannot carry β times the base current.
+@@ formulas | Key formulas
+$I_B=\dfrac{V_{BB}-V_{BE}}{R_B}$, saturation if $\beta I_B>\dfrac{V_{CC}-V_{CE(sat)}}{R_C}$
+@@ understanding | Understanding the question
+Find the value of RC beyond which the transistor saturates.
+@@ solution | Step-by-step solution
+**Step 1:** $I_B=\dfrac{5-0.7}{50\text{ k}}=86\ \mu$A
+
+**Step 2:** active-region current $\beta I_B=4.3$ mA.
+
+**Step 3 - boundary:**
+$$R_C=\frac{10-0.2}{4.3\text{ mA}}=2.28\text{ k}\Omega$$
+
+So the BJT is **active** for $R_C<2.28$ kΩ and **saturated** above it.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+With 1 kΩ the collector sits at 5.7 V, so the transistor is in the active region.
+@@ option B | correct
+3 kΩ exceeds the 2.28 kΩ limit, so the transistor is saturated.
+@@ option C | incorrect
+Base current flows, so the transistor cannot be cut off for any collector resistor.
+@@ option D | incorrect
+With 20 kΩ the collector resistor is far above the limit, giving saturation.
+@@ takeaways | GATE takeaway
+Compare β·IB with the maximum current the collector circuit allows.
+
+=== 2014 | EC-3 | 3 | EC | 48
+status: verified
+derived: D
+@@ concept | Concept: ideal op-amp node analysis
+Both inputs are at the same voltage and draw no current.
+@@ understanding | Understanding the question
+Apply KCL at the inverting node with its voltage equal to V2.
+@@ solution | Step-by-step solution
+**Step 1:** $V_-=V_+=V_2$.
+
+**Step 2 - KCL at the inverting node:**
+$$\frac{V_1-V_2}{R}=\frac{V_2}{2R}+\frac{V_2-V_o}{3R}$$
+
+**Step 3 - multiply by $3R$:**
+$$3V_1-3V_2=1.5V_2+V_2-V_o$$
+
+**Step 4:**
+$$V_o=-3V_1+\frac{11}{2}V_2$$
+
+The load resistor at the output does not affect $V_o$.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+The sign of the inverting input term must be negative.
+@@ option B | incorrect
+V1 enters at the inverting side, so it cannot have a positive gain.
+@@ option C | incorrect
+The V1 gain is the inverting gain -3R/R = -3, so a value of -3/2 is wrong.
+@@ option D | correct
+The V2 gain is 1 + 3R/(R parallel 2R) = 11/2, and the V1 gain is -3.
+@@ takeaways | GATE takeaway
+Gain from V+ is 1 + Rf / (all resistors at the inverting node in parallel).
+
+=== 2014 | EC-3 | 3 | EC | 49
+status: verified
+derived: 1.4
+@@ concept | Concept: edge of saturation
+The boundary is where the drain voltage equals the gate overdrive.
+@@ formulas | Key formulas
+$V_{DS}=V_{GS}-V_{TH}$, $\qquad I_D=\tfrac12\mu_nC_{ox}\dfrac WL(V_{GS}-V_{TH})^2$
+@@ understanding | Understanding the question
+Impose the boundary condition on the output equation.
+@@ solution | Step-by-step solution
+**Step 1:** let $x=V_{in}-0.5$. At the boundary $V_{out}=x$.
+
+**Step 2 - current:** $I_D=\tfrac12\times200\,\mu\times x^2=10^{-4}x^2$
+
+**Step 3 - KVL:**
+$$x=2-10^4\times10^{-4}x^2=2-x^2$$
+
+**Step 4:** $x^2+x-2=0\Rightarrow x=1$ (the positive root)
+
+$$V_{in}=0.5+1=1.5\text{ V}$$
+@@ final | Final answer
+**1.5 V**
+@@ takeaways | GATE takeaway
+At the edge of saturation, replace VDS by the overdrive voltage.
+
+=== 2014 | EC-3 | 3 | EC | 50
+status: verified
+derived: B
+@@ concept | Concept: 6T SRAM cell
+Two cross-coupled CMOS inverters store a bit, and two NMOS pass transistors connect them to the bit lines.
+@@ understanding | Understanding the question
+Pick the circuit that has all six transistors correctly arranged.
+@@ solution | Step-by-step solution
+A standard SRAM cell needs:
+
+1. Two **CMOS** inverters (PMOS on top, NMOS below).
+2. **Cross-coupling**: each output drives the other inverter's input.
+3. Two **NMOS** access transistors gated by WL.
+
+Only circuit **B** has all three.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+Without cross-coupling there is no positive feedback, so no bit can be stored.
+@@ option B | correct
+It is the standard six-transistor cell with all connections correct.
+@@ option C | incorrect
+A latch of only PMOS devices cannot pull its nodes properly low.
+@@ option D | incorrect
+A latch of only NMOS devices cannot pull its nodes fully high.
+@@ takeaways | GATE takeaway
+6T SRAM = 2 cross-coupled inverters + 2 access NMOS.
+
+=== 2014 | EC-3 | 3 | EC | 51
+status: verified
+derived: C
+@@ concept | Concept: cascaded multiplexers
+Evaluate the first multiplexer and use its output as data for the second.
+@@ understanding | Understanding the question
+Trace the first multiplexer and then the second to obtain the output F.
+@@ solution | Step-by-step solution
+**First MUX:** $I_0=0$, $I_1=I_2=1$, $I_3=0$ with selects $WX$:
+$$Q_1=\overline WX+W\overline X$$
+
+**Second MUX:** $I_0=I_1=Q_1$, $I_2=I_3=0$ with selects $YZ$. It passes $Q_1$ whenever $Y=0$, for either value of $Z$:
+$$F=Q_1\overline Y$$
+
+$$F=W\overline X\,\overline Y+\overline WX\overline Y$$
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+The terms are multiplied by Y', not added to a separate product of Y' and Z'.
+@@ option B | incorrect
+No separate Y'Z term exists; Z disappears from the result.
+@@ option C | correct
+It is the XOR of W and X gated by the complement of Y.
+@@ option D | incorrect
+This is 1 for W = X = 0, but the first multiplexer gives 0 there.
+@@ takeaways | GATE takeaway
+If two data inputs are equal, that select variable drops out.
+
+=== 2014 | EC-3 | 3 | EC | 52
+status: verified
+derived: A
+@@ concept | Concept: half subtractor with MUXes
+D = X XOR Y and B = X′Y.
+@@ formulas | Key formulas
+2:1 MUX: $\text{out}=\overline SI_0+SI_1$
+@@ understanding | Understanding the question
+Evaluate each pair of multiplexers and compare with D and B.
+@@ solution | Step-by-step solution
+**Required:** $D=X\oplus Y$, $B=\overline XY$.
+
+**Circuit A** (select $=X$):
+$$D=\overline XY+X\overline Y=X\oplus Y\ \checkmark$$
+$$B=\overline X\,Y+X\cdot0=\overline XY\ \checkmark$$
+
+**Circuit B** (select $=Y$) gives $B=X\overline Y$, which is the borrow for $Y-X$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Both the difference and the borrow expressions match the half subtractor.
+@@ option B | incorrect
+Its borrow output is XY', which is wrong for X minus Y.
+@@ option C | incorrect
+The two outputs are exchanged, so B would be the XOR function.
+@@ option D | incorrect
+Here also the difference and borrow appear on the wrong outputs.
+@@ takeaways | GATE takeaway
+Borrow of X − Y is X′Y: needed only for 0 − 1.
+
+=== 2014 | EC-3 | 3 | EC | 53
+status: verified
+derived: -0.6
+@@ concept | Concept: zeros of a parallel connection
+Combine over a common denominator and set the numerator to zero.
+@@ understanding | Understanding the question
+Find r so that the zero has magnitude one.
+@@ solution | Step-by-step solution
+**Step 1 - combine:**
+$$H(z)=\frac{(1+r)-(q+rp)z^{-1}}{(1-pz^{-1})(1-qz^{-1})}$$
+
+**Step 2 - zero:**
+$$z_0=\frac{q+rp}{1+r}=\frac{-\frac14+\frac r2}{1+r}$$
+
+**Step 3 - $|z_0|=1$:**
+- $z_0=+1$ gives $r=-2.5$, rejected since $|r|<1$.
+- $z_0=-1$ gives $-\tfrac14+\tfrac r2=-1-r$, so $r=-0.5$.
+@@ final | Final answer
+**−0.5**
+@@ takeaways | GATE takeaway
+A real zero on the unit circle can only be +1 or −1.
+
+=== 2014 | EC-3 | 3 | EC | 54
+status: verified
+derived: A
+@@ concept | Concept: causality, ROC and stability
+The same algebraic transfer function describes different systems depending on the region of convergence.
+@@ understanding | Understanding the question
+Test each of the three statements separately.
+@@ solution | Step-by-step solution
+**S1:** causal $h(t)=e^{-t}u(t)$ decays, so it is stable. ✓
+
+**S2:**
+$$\frac{h(t+1)}{h(t)}=\frac{e^{-(t+1)}}{e^{-t}}=e^{-1}$$
+a constant. ✓
+
+**S3:** the non-causal choice is $h(t)=-e^{-t}u(-t)$, which grows without bound as $t\to-\infty$. Its ROC $\sigma<-1$ excludes the $j\omega$ axis. ✗
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The causal exponential is stable and has a constant ratio, while the other ROC is unstable.
+@@ option B | incorrect
+It marks S1 false, but a pole at -1 makes the causal system stable.
+@@ option C | incorrect
+It marks S2 false although the ratio of an exponential is constant.
+@@ option D | incorrect
+S3 is false because the anti-causal impulse response is unbounded.
+@@ takeaways | GATE takeaway
+Stable means the ROC contains the jω axis.
+
+=== 2014 | EC-3 | 3 | EC | 55
+status: verified
+derived: 11.9
+@@ concept | Concept: double pole
+A repeated pole gives a sequence multiplied by n + 1.
+@@ formulas | Key formulas
+$\dfrac{1}{(1-az^{-1})^2}\leftrightarrow(n+1)a^nu[n]$
+@@ understanding | Understanding the question
+Invert the transform and evaluate the third sample.
+@@ solution | Step-by-step solution
+**Step 1:** $x[n]=(n+1)2^nu[n]$.
+
+**Step 2:** $x[2]=3\times4=12$.
+
+**Check by series expansion:** $(1-u)^{-2}=1+2u+3u^2+\ldots$ with $u=2z^{-1}$ gives the $z^{-2}$ coefficient $3\times4=12$ ✓
+@@ final | Final answer
+**12**
+@@ takeaways | GATE takeaway
+Memorise the expansion (1 − u)⁻² = Σ (n + 1) uⁿ for repeated poles.
+
+=== 2014 | EC-3 | 3 | EC | 56
+status: verified
+derived: 0.49
+@@ concept | Concept: non-unity feedback error
+The actuating error E is the input minus the feedback signal.
+@@ formulas | Key formulas
+$\dfrac{E(s)}{R(s)}=\dfrac{1}{1+G(s)H(s)}$
+@@ understanding | Understanding the question
+Evaluate the error transfer function at s = 0.
+@@ solution | Step-by-step solution
+**Step 1:** $G=\dfrac{4}{s+2}$, $H=\dfrac{2}{s+4}$.
+
+**Step 2 - DC loop gain:**
+$$G(0)H(0)=2\times0.5=1$$
+
+**Step 3 - final value theorem:**
+$$e_{ss}=\frac{1}{1+1}=0.5$$
+@@ final | Final answer
+**0.5**
+@@ takeaways | GATE takeaway
+The error at the summing junction uses the loop gain GH.
+
+=== 2014 | EC-3 | 3 | EC | 57
+status: verified
+derived: B
+@@ concept | Concept: linearity of the zero-input response
+The response to a combination of initial states is the same combination of the responses.
+@@ understanding | Understanding the question
+Express the new initial state in terms of the two known ones.
+@@ solution | Step-by-step solution
+**Step 1:**
+$$\begin{bmatrix}3\\5\end{bmatrix}=3\begin{bmatrix}1\\-1\end{bmatrix}+8\begin{bmatrix}0\\1\end{bmatrix}$$
+
+**Step 2 - superpose:**
+$$x_1=3e^{-t}+8(e^{-t}-e^{-2t})=11e^{-t}-8e^{-2t}$$
+$$x_2=-3e^{-t}+8(-e^{-t}+2e^{-2t})=-11e^{-t}+16e^{-2t}$$
+
+**Check:** $\mathbf x(0)=(3,5)$ ✓
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+At t = 0 it gives 3 and -14, which contradicts the initial state.
+@@ option B | correct
+It equals 3 times the first response plus 8 times the second.
+@@ option C | incorrect
+At t = 0 this gives -2 and 7 instead of the required initial state 3 and 5.
+@@ option D | incorrect
+At t = 0 this gives 2 and 1 instead of the required initial state 3 and 5.
+@@ takeaways | GATE takeaway
+No need to find A: use superposition of initial states.
+
+=== 2014 | EC-3 | 3 | EC | 58
+status: verified
+derived: B
+@@ concept | Concept: root locus rules
+A real-axis point is on the locus if an odd number of poles and zeros lie to its right; branches end on zeros or at infinity.
+@@ understanding | Understanding the question
+Match the real-axis segments and asymptotes to a transfer function.
+@@ solution | Step-by-step solution
+**Step 1 - read the plot.** Four points, roughly at −7, −4, −2 and −1. Two branches leave the real axis **between −2 and −1** and go to infinity.
+
+**Step 2 - breakaway** between −2 and −1 means both are **poles**.
+
+**Step 3 - segment from −7 to −4** joins a pole to a zero. With asymptotes at ±90° there are 3 poles and 1 zero.
+
+So poles $-1,-2,-7$ and zero $-4$.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+With poles at -2, -4 and -7 the breakaway would not lie between -2 and -1.
+@@ option B | correct
+Its poles, zero and two vertical asymptotes agree with the plot.
+@@ option C | incorrect
+With the zero at -7 the real-axis segments and branches would differ.
+@@ option D | incorrect
+Two poles and two zeros give no branches going to infinity.
+@@ takeaways | GATE takeaway
+Number of asymptotes = poles − zeros.
+
+=== 2014 | EC-3 | 3 | EC | 59
+status: verified
+derived: C
+@@ concept | Concept: time scaling of a random process
+A time shift does not change the autocorrelation of a WSS process; scaling compresses it.
+@@ formulas | Key formulas
+$R_Y(\tau)=R_X(2\tau)$
+@@ understanding | Understanding the question
+Find the autocorrelation of Y and transform it.
+@@ solution | Step-by-step solution
+**Step 1:**
+$$R_Y(\tau)=E[X(2t-1)X(2t-2\tau-1)]=R_X(2\tau)$$
+The shift of −1 disappears because only the time difference matters.
+
+**Step 2 - scaling property:**
+$$S_Y(f)=\frac12S_X\!\left(\frac f2\right)$$
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+A power spectral density is real, so it cannot carry a phase factor.
+@@ option B | incorrect
+The exponential factor would make the spectrum complex, which is impossible.
+@@ option C | correct
+The delay has no effect and the scaling gives the factor one half.
+@@ option D | incorrect
+Delay phase factors apply to Fourier transforms of signals, not to power spectra.
+@@ takeaways | GATE takeaway
+PSD is always real and non-negative.
+
+=== 2014 | EC-3 | 3 | EC | 60
+status: verified
+derived: 2.4
+@@ concept | Concept: PSD after modulation
+Multiplying by a cosine shifts the PSD both ways with weight one quarter.
+@@ formulas | Key formulas
+$S_Y(f)=\tfrac14\left[S_X(f-f_c)+S_X(f+f_c)\right]$
+@@ understanding | Understanding the question
+Integrate the shifted spectrum over the filter passband.
+@@ solution | Step-by-step solution
+**Step 1:** $f_c=8$ kHz. The filter passes $7$ to $9$ kHz, that is $|f-f_c|\le1$ kHz, on both sides.
+
+**Step 2 - area of $S_X$ within ±1 kHz:**
+$$2\times10^{-6}\int_0^{1000}(3000-f)\,df=2\times10^{-6}\times2.5\times10^6=5$$
+
+**Step 3:** each side contributes $\tfrac14\times5=1.25$ W.
+
+**Step 4:** positive and negative frequencies together give $2.5$ W.
+@@ final | Final answer
+**2.5 W**
+@@ mistakes | Common mistakes
+Forgetting the negative-frequency half and answering 1.25.
+@@ takeaways | GATE takeaway
+Modulation by cos: PSD copies are scaled by 1/4, not 1/2.
+
+=== 2014 | EC-3 | 3 | EC | 61
+status: verified
+derived: 199
+@@ concept | Concept: PCM data rate
+The bit rate is the sampling rate times the bits per sample.
+@@ formulas | Key formulas
+$L\ge\dfrac{V_{pp}}{\Delta}$, $\quad n=\lceil\log_2L\rceil$, $\quad R_b=nf_s$
+@@ understanding | Understanding the question
+Find the number of levels, bits per sample and sampling rate.
+@@ solution | Step-by-step solution
+**Step 1 - amplitude:** $\sin+\cos=\sqrt2\sin(100\pi t+45^\circ)$, peak-to-peak $2\sqrt2=2.83$ V.
+
+**Step 2 - levels:** $2.83/0.75=3.77$, so 4 levels, $n=2$ bits.
+
+**Step 3 - Nyquist rate:** $f=50$ Hz, $f_s=100$ Hz.
+
+**Step 4:** $R_b=2\times100=200$ bps
+@@ final | Final answer
+**200 bps**
+@@ mistakes | Common mistakes
+Adding the two amplitudes to get a peak of 2 V.
+@@ takeaways | GATE takeaway
+Two sinusoids in quadrature add as √(A² + B²).
+
+=== 2014 | EC-3 | 3 | EC | 62
+status: verified
+derived: 1.9
+@@ concept | Concept: useless channel
+A BSC with crossover one half makes its output uniform whatever the input.
+@@ formulas | Key formulas
+$P(Y=1)=p_x(1-p)+(1-p_x)p$
+@@ understanding | Understanding the question
+Find the output probabilities and their entropies.
+@@ solution | Step-by-step solution
+**Step 1:** with $p=\tfrac12$,
+$$P(Y_1=1)=\tfrac13\cdot\tfrac12+\tfrac23\cdot\tfrac12=\tfrac12$$
+
+**Step 2:** $H(Y_1)=1$ bit.
+
+**Step 3:** the second channel again gives a uniform output, so $H(Y_2)=1$ bit.
+
+**Sum** $=2$ bits
+@@ final | Final answer
+**2**
+@@ takeaways | GATE takeaway
+Crossover 0.5 destroys all information and gives maximum output entropy.
+
+=== 2014 | EC-3 | 3 | EC | 63
+status: verified
+derived: -0.01
+@@ concept | Concept: curl in two dimensions
+Only the z component survives for a field in the x-y plane that does not depend on z.
+@@ formulas | Key formulas
+$(\nabla\times\mathbf A)_z=\dfrac{\partial A_y}{\partial x}-\dfrac{\partial A_x}{\partial y}$
+@@ understanding | Understanding the question
+Compute the two partial derivatives and subtract.
+@@ solution | Step-by-step solution
+**Step 1:** $\dfrac{\partial A_y}{\partial x}=\cos x\cos y$
+
+**Step 2:** $\dfrac{\partial A_x}{\partial y}=\cos x\cos y$
+
+**Step 3:** difference $=0$.
+
+The field is the gradient of $\sin x\sin y$, and the curl of a gradient is always zero.
+@@ final | Final answer
+**0**
+@@ takeaways | GATE takeaway
+If A = ∇φ, its curl is identically zero.
+
+=== 2014 | EC-3 | 3 | EC | 64
+status: verified
+derived: D
+@@ concept | Concept: magnetic boundary condition
+At a perfect conductor the tangential H equals the surface current, turned by 90 degrees.
+@@ formulas | Key formulas
+$\hat n\times\vec H=\vec K_s$, with $\hat n$ pointing out of the conductor
+@@ understanding | Understanding the question
+Find the direction of H that satisfies the boundary condition.
+@@ solution | Step-by-step solution
+**Step 1:** the normal out of the conductor is $\hat n=\hat y$.
+
+**Step 2:** $\hat y\times\vec H=2\hat x$.
+
+**Step 3:** try $\vec H=2\hat z$: $\hat y\times\hat z=\hat x$ ✓
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+An x component of H is parallel to the current and is not produced by it.
+@@ option B | incorrect
+H must be perpendicular to the surface current, not along it.
+@@ option C | incorrect
+This gives a surface current in the -x direction, the opposite sense.
+@@ option D | correct
+It satisfies n cross H equal to K with the normal along +y.
+@@ takeaways | GATE takeaway
+H is perpendicular to K with magnitude equal to K.
+
+=== 2014 | EC-3 | 3 | EC | 65
+status: verified
+derived: 29
+@@ concept | Concept: Snell's law
+The wave vector gives the incidence angle; Snell's law gives the refracted angle.
+@@ formulas | Key formulas
+$\tan\theta_i=\dfrac{k_x}{k_z}$, $\qquad\sin\theta_i=\sqrt{\epsilon_r}\sin\theta_t$
+@@ understanding | Understanding the question
+Find the incidence angle from the phase term and apply Snell's law.
+@@ solution | Step-by-step solution
+**Step 1 - wave vector:** $\mathbf k=3\hat x+\sqrt3\hat z$. The interface normal is $z$.
+
+**Step 2:**
+$$\tan\theta_i=\frac{3}{\sqrt3}=\sqrt3\Rightarrow\theta_i=60^\circ$$
+
+**Step 3 - Snell:**
+$$\sin\theta_t=\frac{\sin60^\circ}{\sqrt3}=\frac12$$
+
+**Step 4:** $\theta_t=30^\circ$
+@@ final | Final answer
+**30°**
+@@ mistakes | Common mistakes
+Measuring the angle from the surface instead of from the normal.
+@@ takeaways | GATE takeaway
+Angles in Snell's law are measured from the normal.

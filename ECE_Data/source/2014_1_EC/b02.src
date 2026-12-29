@@ -1,0 +1,262 @@
+@Q 23 | Analog Circuits | Op-amp Circuits | Easy | 10
+In the low-pass filter shown in the figure, for a cut-off frequency of 5 kHz, the value of $R_2$ (in kΩ) is _____________.
+#FIG 10 0.38 0.09 0.68 0.23 | Inverting op-amp low-pass filter with R1 = 1 kΩ, R2 in parallel with C = 10 nF
+%C first-order active low-pass filter :: The cut-off is set only by the feedback elements $R_2$ and $C$.
+%M $\dfrac{V_o}{V_i}=-\dfrac{R_2/R_1}{1+j\omega R_2C}$, $\qquad f_c=\dfrac{1}{2\pi R_2C}$
+%U Find the feedback resistor that puts the 3 dB point at 5 kHz.
+%S **Given:** $f_c=5$ kHz, $C=10$ nF, $R_1=1$ kΩ.
+
+**Step 1 - transfer function.** Feedback impedance is $R_2\parallel C=\dfrac{R_2}{1+j\omega R_2C}$, so
+$$\frac{V_o}{V_i}=-\frac{R_2}{R_1}\cdot\frac{1}{1+j\omega R_2C}$$
+
+**Step 2 - cut-off condition.** The magnitude falls to $1/\sqrt2$ when $\omega R_2C=1$.
+
+**Step 3 - solve.**
+$$R_2=\frac{1}{2\pi f_cC}=\frac{1}{2\pi\times5000\times10\times10^{-9}}=3183\ \Omega$$
+
+So $R_2\approx3.18$ kΩ.
+%F **3.18 kΩ**
+%X Using $R_1$ in the cut-off formula. $R_1$ only changes the gain.
+%T In the inverting low-pass filter, R1 sets gain and R2C sets bandwidth.
+@Q 24 | Digital Circuits | Combinational Circuits | Medium | 10
+In the following circuit employing pass transistor logic, all NMOS transistors are identical with a threshold voltage of 1 V. Ignoring the body-effect, the output voltages at P, Q and R are,
+(A) 4 V, 3 V, 2 V
+(B) 5 V, 5 V, 5 V
+(C) 4 V, 4 V, 4 V
+(D) 5 V, 4 V, 3 V
+#FIG 10 0.355 0.292 0.69 0.396 | Three series NMOS pass transistors with all gates at 5 V, input 5 V, nodes P, Q and R
+%C NMOS threshold drop :: An NMOS pass transistor conducts only while $V_{GS}>V_T$, so it can pass at most $V_G-V_T$.
+%M $V_{out}=\min(V_{in},\,V_G-V_T)$
+%U Track the highest voltage each transistor can pass.
+%S **Stage 1 (node P).** Gate 5 V, input 5 V. The source rises until $V_{GS}=V_T$:
+$$V_P=\min(5,\,5-1)=4\text{ V}$$
+
+**Stage 2 (node Q).** Gate 5 V again, input 4 V:
+$$V_Q=\min(4,\,5-1)=4\text{ V}$$
+
+**Stage 3 (node R).**
+$$V_R=\min(4,\,5-1)=4\text{ V}$$
+
+**Key point:** the limit comes from the **gate** voltage, which is 5 V for every transistor, so the drop happens only once.
+%F **Option C - 4 V, 4 V, 4 V.**
+%X Subtracting 1 V at every stage. That happens only when each output drives the **gate** of the next transistor.
+%oA The drop does not accumulate because every gate is independently held at 5 V.
+%oB An NMOS cannot pass a full 5 V when its gate is also at 5 V.
+%oC Each node is limited to 5 minus 1 volts, and a 4 V input passes unchanged.
+%oD Node P cannot reach 5 V, since the first transistor already loses one threshold.
+%T Series pass transistors with common gate voltage lose only one threshold in total.
+@Q 25 | Digital Circuits | Combinational Circuits | Medium | 10
+The Boolean expression $(X+Y)(X+\overline{Y}) + \overline{(X\overline{Y}) + \overline{X}}$ simplifies to
+(A) $X$
+(B) $Y$
+(C) $XY$
+(D) $X+Y$
+%C Boolean simplification :: Simplify each part separately, using De Morgan for the complemented bracket.
+%M $(X+Y)(X+\overline Y)=X$; $\quad\overline{A+B}=\overline A\,\overline B$; $\quad X+XY=X$
+%U Reduce the two terms and then combine them.
+%S **Step 1 - first term.** Expanding,
+$$(X+Y)(X+\overline Y)=X+X\overline Y+XY+Y\overline Y=X$$
+
+**Step 2 - second term, De Morgan.**
+$$\overline{X\overline Y+\overline X}=\overline{X\overline Y}\cdot X$$
+$$=(\overline X+Y)\cdot X=XY$$
+
+**Step 3 - add.** $X+XY=X(1+Y)=X$
+
+**Quick check:** with $X=0$ both terms are 0; with $X=1$ the first term is 1. So the result is $X$.
+%F **Option A - $X$.**
+%oA Both truth-table tests and the algebra give the single variable X.
+%oB The result does not follow Y; for X = 1, Y = 0 the value is 1.
+%oC XY is only the second term; the first term X still has to be added.
+%oD For X = 0, Y = 1 the expression is 0, but X + Y would be 1.
+%T Test X = 0 and X = 1 to verify a simplification in seconds.
+@Q 26 | Digital Circuits | Sequential Circuits | Medium | 10
+Five JK flip-flops are cascaded to form the circuit shown in Figure. Clock pulses at a frequency of 1 MHz are applied as shown. The frequency (in kHz) of the waveform at **Q3** is __________.
+#FIG 10 0.245 0.592 0.805 0.724 | Five JK flip-flops with J = K = 1 connected as a ripple counter, clock applied to the first
+%C ripple counter :: A JK flip-flop with $J=K=1$ toggles on each clock edge and so divides the frequency by 2.
+%M $f_{Q_n}=\dfrac{f_{clk}}{2^{\,n+1}}$
+%U Count how many divide-by-2 stages lie between the clock and Q3.
+%S **Step 1 - mode of each flip-flop.** $J=K=1$, so every one toggles.
+
+**Step 2 - clock chain.** The 1 MHz clock drives flip-flop 0; its output $Q_0$ clocks flip-flop 1; $Q_1$ clocks flip-flop 2, and so on.
+
+**Step 3 - divide repeatedly.**
+
+| Output | Frequency |
+|---|---|
+| $Q_0$ | 500 kHz |
+| $Q_1$ | 250 kHz |
+| $Q_2$ | 125 kHz |
+| $Q_3$ | **62.5 kHz** |
+%F **62.5 kHz**
+%X Dividing by $2^3$. Numbering starts at $Q_0$, so $Q_3$ is the **fourth** stage.
+%T Output Qn of a binary ripple counter runs at f/2^(n+1).
+@Q 27 | Networks, Signals and Systems | Discrete-time Signals | Medium | 10
+A discrete-time signal $x[n] = \sin(\pi^2 n)$, $n$ being an integer, is
+(A) periodic with period $\pi$.
+(B) periodic with period $\pi^2$.
+(C) periodic with period $\pi/2$.
+(D) not periodic.
+%C periodicity of discrete sinusoids :: $\sin(\omega_0 n)$ is periodic only if $\omega_0/2\pi$ is a rational number.
+%M $N=\dfrac{2\pi k}{\omega_0}$ must be a positive integer
+%U Check whether some integer number of samples repeats the signal.
+%S **Step 1 - identify the frequency.** $\omega_0=\pi^2$ rad/sample.
+
+**Step 2 - periodicity test.**
+$$\frac{\omega_0}{2\pi}=\frac{\pi^2}{2\pi}=\frac{\pi}{2}$$
+
+**Step 3 - conclude.** $\pi/2$ is irrational, so no integers $N$ and $k$ satisfy $\pi^2N=2\pi k$. The sequence never repeats exactly.
+%F **Option D - not periodic.**
+%X Treating it like a continuous sinusoid, which is always periodic. A discrete period must be a whole number of samples.
+%oA A period must be an integer number of samples, and pi is not an integer.
+%oB Pi squared is also not an integer, so it cannot be a discrete period.
+%oC Pi over 2 is the frequency ratio, not a period, and it is irrational.
+%oD The ratio of the frequency to 2 pi is irrational, so the samples never repeat.
+%T Discrete sinusoid periodic ⇔ frequency is a rational multiple of 2π.
+@Q 28 | Networks, Signals and Systems | Continuous-time Signals | Medium | 10
+Consider two real valued signals, $x(t)$ band-limited to [−500 Hz, 500 Hz] and $y(t)$ band-limited to [−1 kHz, 1 kHz]. For $z(t) = x(t)\cdot y(t)$, the Nyquist sampling frequency (in kHz) is ______.
+%C product of signals :: Multiplying in time convolves the spectra, so the bandwidths add.
+%M $B_z=B_x+B_y$, $\qquad f_{Nyq}=2B_z$
+%U Find the highest frequency in the product, then double it.
+%S **Step 1 - spectrum of a product.** $Z(f)=X(f)*Y(f)$.
+
+**Step 2 - support of a convolution.** The widths add:
+$$B_z=500+1000=1500\text{ Hz}$$
+
+**Step 3 - Nyquist rate.**
+$$f_s=2\times1500=3000\text{ Hz}=3\text{ kHz}$$
+%F **3 kHz**
+%X Taking the larger bandwidth only (2 kHz). That rule is for a **sum** of signals, not a product.
+%T Sum: take the maximum bandwidth. Product: add the bandwidths.
+@Q 29 | Networks, Signals and Systems | LTI Systems | Easy | 11
+A continuous, linear time-invariant filter has an impulse response $h(t)$ described by
+$$h(t)=\begin{cases}3 & \text{for } 0\le t\le 3\\ 0 & \text{otherwise}\end{cases}$$
+When a constant input of value 5 is applied to this filter, the steady state output is _____.
+%C DC gain :: A constant input is multiplied by the area under the impulse response.
+%M $y_{ss}=A\displaystyle\int_{-\infty}^{\infty}h(t)\,dt = A\,H(0)$
+%U Find the DC gain of the filter and multiply by the input level.
+%S **Step 1 - convolution with a constant.**
+$$y(t)=\int h(\tau)\,x(t-\tau)\,d\tau=5\int h(\tau)\,d\tau$$
+
+**Step 2 - area of $h(t)$.** It is a rectangle of height 3 and width 3:
+$$\int h=3\times3=9$$
+
+**Step 3 - output.** $y_{ss}=5\times9=45$
+%F **45**
+%T DC gain = H(0) = total area of h(t).
+@Q 30 | Control Systems | Routh-Hurwitz Stability and Root Locus | Medium | 11
+The forward path transfer function of a unity negative feedback system is given by
+$$G(s)=\frac{K}{(s+2)(s-1)}$$
+The value of $K$ which will place both the poles of the closed-loop system at the same location, is ______.
+%C repeated roots :: A quadratic has two equal roots when its discriminant is zero.
+%M Closed loop: $1+G(s)=0$; equal roots when $b^2-4ac=0$
+%U Form the characteristic equation and force a double root.
+%S **Step 1 - characteristic equation.**
+$$(s+2)(s-1)+K=0$$
+$$s^2+s+(K-2)=0$$
+
+**Step 2 - zero discriminant.**
+$$1^2-4(K-2)=0$$
+$$K=\frac94=2.25$$
+
+**Step 3 - check.** $s^2+s+0.25=(s+0.5)^2$, so both poles are at $s=-0.5$.
+
+**Root-locus view:** this is the breakaway point, midway between the open-loop poles $-2$ and $1$.
+%F **2.25**
+%T Equal closed-loop poles = breakaway point of the root locus.
+@Q 31 | Control Systems | Frequency Response, Bode and Nyquist Plots | Medium | 11
+Consider the feedback system shown in the figure. The Nyquist plot of $G(s)$ is also shown. Which one of the following conclusions is correct?
+(A) $G(s)$ is an all-pass filter
+(B) $G(s)$ is a strictly proper transfer function
+(C) $G(s)$ is a stable and minimum-phase transfer function
+(D) The closed-loop system is unstable for sufficiently large and positive $k$
+#FIG 11 0.19 0.343 0.83 0.428 | Unity feedback loop with gain k and G(s), with the Nyquist plot of G(jω), a circle that contains +1 but not −1
+%C Nyquist criterion :: Increasing the gain scales the Nyquist plot; instability appears when it starts to encircle $-1$.
+%M $Z=N+P$, where $N$ = clockwise encirclements of $-1$
+%U Read what the circular plot says about G(s) and about the closed loop.
+%S **Step 1 - read the plot.** It is a circle whose centre is to the right of the origin. The origin lies inside it, and it is traversed **clockwise**. For small gain the point $-1$ is outside.
+
+**Step 2 - increase the gain.** The plot of $kG(j\omega)$ is the same circle scaled by $k$. Its leftmost point is a negative real number, so for large $k$ it moves to the left of $-1$.
+
+**Step 3 - apply Nyquist.** The circle then encircles $-1$ clockwise, $N\ge1$, so $Z=N+P\ge1$: the closed loop has a right-half-plane pole and is **unstable**.
+%F **Option D - unstable for sufficiently large positive $k$.**
+%oA An all-pass plot is a circle centred at the origin; this one is shifted to the right.
+%oB A strictly proper function tends to zero at high frequency, but this plot does not end at the origin.
+%oC The plot circles the origin clockwise, which signals a right-half-plane zero (or worse), not minimum phase.
+%oD Scaling the circle makes it enclose -1 clockwise, which creates an unstable closed-loop pole.
+%T Gain k stretches the Nyquist plot about the origin; watch the negative real-axis crossing.
+@Q 32 | Communications | Digital Communications | Easy | 11
+In a code-division multiple access (CDMA) system with $N = 8$ chips, the maximum number of users who can be assigned mutually orthogonal signature sequences is ________
+%C orthogonal codes :: Signature sequences of length $N$ are vectors in an $N$-dimensional space.
+%U Find the largest number of mutually orthogonal sequences of length 8.
+%S **Idea:** each signature of 8 chips is a vector with 8 components.
+
+**Fact from linear algebra:** non-zero mutually orthogonal vectors are linearly independent, and an 8-dimensional space holds at most **8** independent vectors.
+
+**Can we reach 8?** Yes. The 8 rows of the $8\times8$ Hadamard (Walsh) matrix are mutually orthogonal.
+%F **8**
+%T Number of orthogonal users can never exceed the number of chips.
+@Q 33 | Communications | Information Theory | Easy | 11
+The capacity of a Binary Symmetric Channel (BSC) with cross-over probability 0.5 is ________
+%C BSC capacity :: Capacity is the information that survives the noise: 1 minus the binary entropy of the error probability.
+%M $C=1-H(p)$, $\quad H(p)=-p\log_2p-(1-p)\log_2(1-p)$
+%U Evaluate the capacity formula at p = 0.5.
+%S **Step 1 - entropy of the noise.**
+$$H(0.5)=-0.5\log_2 0.5-0.5\log_2 0.5=1\text{ bit}$$
+
+**Step 2 - capacity.**
+$$C=1-1=0\text{ bits per channel use}$$
+
+**Meaning:** with $p=0.5$ the output is a fair coin toss whatever was sent, so it carries **no information**.
+%F **0**
+%T A BSC is useless at p = 0.5 and perfect at p = 0 (or p = 1, just invert the bits).
+@Q 34 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 11
+A two-port network has scattering parameters given by $[S]=\begin{bmatrix}s_{11}&s_{12}\\s_{21}&s_{22}\end{bmatrix}$. If the port-2 of the two-port is short circuited, the $s_{11}$ parameter for the resultant one-port network is
+(A) $\dfrac{s_{11}-s_{11}s_{22}+s_{12}s_{21}}{1+s_{22}}$
+(B) $\dfrac{s_{11}+s_{11}s_{22}-s_{12}s_{21}}{1+s_{22}}$
+(C) $\dfrac{s_{11}+s_{11}s_{22}+s_{12}s_{21}}{1-s_{22}}$
+(D) $\dfrac{s_{11}-s_{11}s_{22}+s_{12}s_{21}}{1-s_{22}}$
+%C S-parameters with a load :: Terminating port 2 fixes the ratio of the wave returning into it to the wave leaving it.
+%M $\Gamma_{in}=s_{11}+\dfrac{s_{12}s_{21}\Gamma_L}{1-s_{22}\Gamma_L}$
+%U Find the input reflection when port 2 is shorted.
+%S **Step 1 - the two-port equations.**
+$$b_1=s_{11}a_1+s_{12}a_2,\qquad b_2=s_{21}a_1+s_{22}a_2$$
+
+**Step 2 - the short circuit.** A short reflects with $\Gamma_L=-1$, so $a_2=-b_2$.
+
+**Step 3 - solve for $b_2$.**
+$$b_2=s_{21}a_1-s_{22}b_2\Rightarrow b_2=\frac{s_{21}a_1}{1+s_{22}}$$
+
+**Step 4 - substitute.**
+$$\frac{b_1}{a_1}=s_{11}-\frac{s_{12}s_{21}}{1+s_{22}}=\frac{s_{11}+s_{11}s_{22}-s_{12}s_{21}}{1+s_{22}}$$
+%F **Option B.**
+%X Using $\Gamma_L=+1$, which is an open circuit.
+%oA The signs of the last two terms are reversed compared with the derivation.
+%oB It follows directly from substituting a2 = -b2 into the two-port equations.
+%oC A denominator of 1 - s22 corresponds to an open circuit, not a short.
+%oD This again uses the open-circuit denominator and wrong numerator signs.
+%T Short: Γ = −1. Open: Γ = +1. Matched: Γ = 0.
+@Q 35 | Electromagnetics | Maxwell's Equations | Easy | 11
+The force on a point charge $+q$ kept at a distance $d$ from the surface of an infinite grounded metal plate in a medium of permittivity $\epsilon$ is
+(A) 0
+(B) $\dfrac{q^2}{16\pi\epsilon d^2}$ away from the plate
+(C) $\dfrac{q^2}{16\pi\epsilon d^2}$ towards the plate
+(D) $\dfrac{q^2}{4\pi\epsilon d^2}$ towards the plate
+%C method of images :: A grounded plane can be replaced by an equal and opposite charge at the mirror position.
+%M $F=\dfrac{|q_1q_2|}{4\pi\epsilon r^2}$
+%U Find the attraction between the charge and the induced charge on the plate.
+%S **Step 1 - image charge.** Replace the plate by a charge $-q$ at distance $d$ **behind** the surface. This keeps the surface at zero potential.
+
+**Step 2 - separation.** The two charges are $r=2d$ apart.
+
+**Step 3 - Coulomb's law.**
+$$F=\frac{q^2}{4\pi\epsilon(2d)^2}=\frac{q^2}{16\pi\epsilon d^2}$$
+
+**Direction:** opposite charges attract, so the force points **towards the plate**.
+%F **Option C - $\dfrac{q^2}{16\pi\epsilon d^2}$ towards the plate.**
+%X Using $r=d$ instead of $2d$ (option D).
+%oA The plate carries induced negative charge, so the force cannot be zero.
+%oB The magnitude is right but the induced charge is negative, so the force is attractive.
+%oC The image charge sits 2d away and has the opposite sign, giving exactly this force.
+%oD This uses the distance d to the plate instead of the distance 2d to the image.
+%T The image is as far behind the plane as the charge is in front of it.

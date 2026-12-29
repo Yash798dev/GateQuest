@@ -1,0 +1,215 @@
+@Q 56 | Networks, Signals and Systems | Circuit Analysis | Medium | 13
+In the circuit shown below, the current I is equal to
+(A) 1.4∠0° A
+(B) 2.0∠0° A
+(C) 2.8∠0° A
+(D) 3.2∠0° A
+#FIG 13 0.26 0.102 0.64 0.285 | Bridge of j4, −j4 and three 6 Ω resistors across a 14 V source
+%C nodal analysis of a bridge :: Solve for the sum of the two middle node voltages.
+%M $I=\dfrac{V_M+V_N}{6}$
+%U Write KCL at the two middle nodes and combine the equations.
+%S **Step 1:** with node voltages $M$ (below $j4$) and $N$ (below $-j4$):
+$$\frac{14-M}{j4}=\frac{M}6+\frac{M-N}6,\qquad\frac{14-N}{-j4}=\frac N6+\frac{N-M}6$$
+
+**Step 2:** adding and subtracting with $S=M+N$, $D=M-N$ gives $D=-j8$ and $S=12$.
+
+**Step 3:**
+$$I=\frac S6=2\angle0°\text{ A}$$
+%F **Option B.**
+%oA This would mean the middle nodes sum to only 8.4 V.
+%oB The two bottom resistors together carry 12/6 = 2 A.
+%oC This would correspond to a sum of node voltages of 16.8 V.
+%oD This does not satisfy the two node equations of the bridge.
+%T Symmetric bridges: solve for sum and difference.
+@Q 57 | Engineering Mathematics | Calculus | Easy | 13
+A numerical solution of the equation $f(x)=x+\sqrt x-3=0$ can be obtained using Newton-Raphson method. If the starting value is x = 2 for the iteration, the value of x that is to be used in the next step is
+(A) 0.306
+(B) 0.739
+(C) 1.694
+(D) 2.306
+%C Newton-Raphson method :: Follow the tangent line to its zero.
+%M $x_{1}=x_0-\dfrac{f(x_0)}{f'(x_0)}$
+%U Evaluate the function and its derivative at 2.
+%S **Step 1:** $f(2)=2+1.414-3=0.414$
+
+**Step 2:** $f'(x)=1+\dfrac1{2\sqrt x}$, so $f'(2)=1.354$
+
+**Step 3:**
+$$x_1=2-\frac{0.414}{1.354}=1.694$$
+%F **Option C - 1.694.**
+%oA 0.306 is the size of the correction, not the new estimate.
+%oB This does not result from a single Newton step from 2.
+%oC Subtracting the correction 0.306 from 2 gives 1.694.
+%oD Adding the correction instead of subtracting it moves the estimate away from the root.
+%T Positive f and positive slope: the next estimate is smaller.
+@Q 58 | Electronic Devices | MOS Capacitor and MOSFET | Easy | 14
+The channel resistance of an N-channel JFET shown in the figure is 600 Ω when the full channel thickness ($t_{ch}$) of 10 µm is available for conduction. The built-in voltage of the gate P⁺N junction ($V_{bi}$) is −1 V. When the gate to source voltage ($V_{GS}$) is 0 V, the channel is depleted by 1 µm on each side due to the built-in voltage and hence the thickness available for conduction is only 8 µm.
+
+The channel resistance when $V_{GS}=0$ V is
+(A) 480 Ω
+(B) 600 Ω
+(C) 750 Ω
+(D) 1000 Ω
+#FIG 14 0.30 0.20 0.72 0.372 | N-channel JFET with two P+ gates
+%C channel resistance :: Resistance is inversely proportional to the conducting thickness.
+%M $R\propto\dfrac1{t}$
+%U Scale the full-channel resistance by the ratio of thicknesses.
+%S The channel behaves as a resistor whose cross-section is set by its thickness. **Step 1:** $R=\rho L/(tW)$, so $R\propto1/t$.
+
+**Step 2:**
+$$R=600\times\frac{10}{8}=750\ \Omega$$
+%F **Option C - 750 Ω.**
+%oA This multiplies by 8/10, but a thinner channel has more resistance.
+%oB The value of 600 Ω applies only when the full 10 µm channel is conducting.
+%oC A channel reduced to 8 µm has resistance raised by 10/8.
+%oD 1000 Ω corresponds to a conducting thickness of 6 µm.
+%T Thinner channel, larger resistance.
+@Q 59 | Electronic Devices | MOS Capacitor and MOSFET | Medium | 14
+For the N-channel JFET with full channel resistance 600 Ω at 10 µm thickness, built-in voltage magnitude 1 V and 1 µm depletion on each side at $V_{GS}=0$, the channel resistance when $V_{GS}=-3$ V is
+(A) 360 Ω
+(B) 917 Ω
+(C) 1000 Ω
+(D) 3000 Ω
+#FIG 14 0.30 0.20 0.72 0.372 | N-channel JFET with two P+ gates
+%C depletion width under reverse bias :: The depletion width grows with the square root of the total junction voltage.
+%M $W\propto\sqrt{V_{bi}-V_{GS}}$
+%U Find the new depletion width and the remaining channel thickness.
+%S **Step 1:** junction voltage rises from 1 V to $1+3=4$ V.
+
+**Step 2:** $W=1\times\sqrt4=2$ µm on each side, so $t=10-4=6$ µm.
+
+**Step 3:**
+$$R=600\times\frac{10}6=1000\ \Omega$$
+%F **Option C - 1000 Ω.**
+%oA A reverse gate bias narrows the channel and cannot lower the resistance.
+%oB This follows from using an incorrect depletion law.
+%oC A 6 µm channel gives ten sixths of the original resistance.
+%oD This resistance would need the conducting channel to be only 2 µm thick.
+%T For an abrupt junction the depletion width varies as the square root of the voltage.
+@Q 60 | Control Systems | Transfer Function, Block Diagram and Signal Flow Graph | Medium | 14
+The input-output transfer function of a plant is $H(s)=\dfrac{100}{s(s+10)^2}$. The signal flow graph that DOES NOT model the plant transfer function H(s) is
+(A) a cascade of 1/s stages with self-loops of −10 on the first and third stage, output gain 100
+(B) three 1/s stages with feedback −20 around the first two and an outer feedback −100, output gain 100
+(C) three 1/s stages with feedback −20 around the last part and an outer feedback −100, output gain 100
+(D) three 1/s stages with only the feedback −100, output gain 100
+#FIG 14 0.23 0.55 0.74 0.668 | Unity feedback loop around the plant
+#FIG 14 0.15 0.69 0.82 0.886 | Four candidate signal flow graphs A to D
+%C Mason's gain formula :: The denominator of the plant must contain s³ + 20s² + 100s.
+%M $\Delta=1-\sum L_i$
+%U Compute the determinant of each graph and compare.
+%S **Step 1:** $s(s+10)^2=s^3+20s^2+100s$, so we need $\Delta=1+\dfrac{20}s+\dfrac{100}{s^2}$.
+
+**Step 2:** A is a cascade of $\dfrac1{s+10}\cdot\dfrac1s\cdot\dfrac1{s+10}$ ✓. B and C contain both loops −20/s and −100/s² ✓.
+
+**Step 3:** D has no −20 loop: it gives $\dfrac{100}{s(s^2+100)}$.
+%F **Option D.**
+%oA This cascade produces exactly the required two poles at −10 and one at 0.
+%oB Its two loops give the correct characteristic polynomial.
+%oC Its loops also give the correct determinant, in a different position.
+%oD The missing −20 loop removes the 20s² term from the denominator.
+%T Count the loop gains: they must give every coefficient.
+@Q 61 | Control Systems | Frequency Response, Bode and Nyquist Plots | Medium | 14
+The input-output transfer function of a plant is $H(s)=\dfrac{100}{s(s+10)^2}$, placed in a unity negative feedback configuration. The gain margin of the system under closed loop unity negative feedback is
+(A) 0 dB
+(B) 20 dB
+(C) 26 dB
+(D) 46 dB
+#FIG 14 0.23 0.55 0.74 0.668 | Unity feedback loop around the plant
+%C gain margin :: It is the reciprocal of the loop gain at the phase crossover frequency.
+%M $GM=-20\log|H(j\omega_{pc})|$
+%U Find where the phase reaches −180° and evaluate the magnitude there.
+%S **Step 1:** $-90°-2\tan^{-1}(\omega/10)=-180°\Rightarrow\omega=10$.
+
+**Step 2:**
+$$|H(j10)|=\frac{100}{10(100+100)}=0.05$$
+
+**Step 3:** $GM=20\log20=26$ dB
+%F **Option C - 26 dB.**
+%oA A 0 dB margin would mean the system is on the verge of instability.
+%oB A margin of 20 dB would correspond to a loop gain of 0.1 at phase crossover.
+%oC The loop gain can be raised twenty times before instability, which is 26 dB.
+%oD A margin of 46 dB would need a crossover gain of only about 0.005.
+%T Each pole contributes −45° at its corner frequency.
+@Q 62 | Communications | Digital Communications | Easy | 15
+A four-phase and an eight-phase signal constellation are shown in the figure. For the constraint that the minimum distance between pairs of signal points be d for both constellations, the radii $r_1$ and $r_2$ of the circles are
+(A) $r_1=0.707d$, $r_2=2.782d$
+(B) $r_1=0.707d$, $r_2=1.932d$
+(C) $r_1=0.707d$, $r_2=1.545d$
+(D) $r_1=0.707d$, $r_2=1.307d$
+#FIG 15 0.16 0.158 0.71 0.352 | 4-PSK and 8-PSK constellations
+%C M-ary PSK distance :: Adjacent points are separated by a chord of the circle.
+%M $d=2r\sin\dfrac{\pi}{M}$
+%U Solve the chord formula for M = 4 and M = 8.
+%S **Step 1:** $M=4$: $r_1=\dfrac d{2\sin45°}=0.707d$.
+
+**Step 2:** $M=8$:
+$$r_2=\frac d{2\sin22.5°}=\frac d{0.765}=1.307d$$
+%F **Option D.**
+%oA This radius is more than twice what the chord formula requires.
+%oB This would correspond to a larger number of phases than eight.
+%oC This does not satisfy the chord relation for 22.5 degrees.
+%oD Both radii follow directly from the chord length formula.
+%T More points on a circle need a bigger radius.
+@Q 63 | Communications | Digital Communications | Medium | 15
+Assuming high SNR and that all signals are equally probable, the additional average transmitted signal energy required by the 8-PSK signal to achieve the same error probability as the 4-PSK signal (both with minimum distance d, $r_1=0.707d$, $r_2=1.307d$) is
+(A) 11.90 dB
+(B) 8.73 dB
+(C) 6.79 dB
+(D) 5.33 dB
+#FIG 15 0.16 0.158 0.71 0.352 | 4-PSK and 8-PSK constellations
+%C signal energy :: For PSK the energy of each symbol is the square of the radius.
+%M $\Delta E=10\log\dfrac{r_2^2}{r_1^2}$
+%U Equal minimum distance gives equal error probability; compare energies.
+%S **Step 1:**
+$$\frac{r_2^2}{r_1^2}=\left(\frac{1.307}{0.707}\right)^2=3.414$$
+
+**Step 2:**
+$$10\log3.414=5.33\text{ dB}$$
+%F **Option D - 5.33 dB.**
+%oA This is far larger than the ratio of the squared radii implies.
+%oB A figure of 8.73 dB would need a symbol energy ratio of about 7.5.
+%oC A figure of 6.79 dB corresponds to an energy ratio of nearly 4.8 instead.
+%oD The ratio of the squared radii is 3.41, which equals 5.33 decibels.
+%T Energy goes as radius squared: use 10 log for energy.
+@Q 64 | Analog Circuits | Diode Circuits | Easy | 15
+In the circuit shown below, assume that the voltage drop across a forward biased diode is 0.7 V. The thermal voltage $V_t=kT/q=25$ mV. The small signal input $v_i=V_p\cos(\omega t)$ where $V_p=100$ mV. The bias current $I_{DC}$ through the diodes is
+(A) 1 mA
+(B) 1.28 mA
+(C) 1.5 mA
+(D) 2 mA
+#FIG 15 0.23 0.617 0.58 0.80 | 12.7 V source with 9900 Ω and four series diodes
+%C DC analysis :: Set the small signal to zero and use the constant diode drop.
+%M $I_{DC}=\dfrac{V_{DC}-4V_D}{R}$
+%U Subtract the four diode drops from the supply.
+%S Under DC conditions the signal source is zero, leaving a single series loop. **Step 1:** four diodes drop $4\times0.7=2.8$ V.
+
+**Step 2:**
+$$I_{DC}=\frac{12.7-2.8}{9900}=1\text{ mA}$$
+%F **Option A - 1 mA.**
+%oA The remaining 9.9 V across 9900 Ω gives exactly 1 mA.
+%oB A current of 1.28 mA results from ignoring the four diode drops altogether.
+%oC This does not satisfy the loop equation of the circuit.
+%oD This is twice the current that the resistor allows.
+%T Do DC first; it sets the small-signal resistance.
+@Q 65 | Analog Circuits | Diode Circuits | Medium | 15
+In the circuit with four series diodes, a 9900 Ω resistor, a 12.7 V bias and $v_i=100\cos(\omega t)$ mV ($V_t=25$ mV, $I_{DC}=1$ mA), the ac output voltage $v_{ac}$ is
+(A) $0.25\cos(\omega t)$ mV
+(B) $1\cos(\omega t)$ mV
+(C) $2\cos(\omega t)$ mV
+(D) $22\cos(\omega t)$ mV
+#FIG 15 0.23 0.617 0.58 0.80 | 12.7 V source with 9900 Ω and four series diodes
+%C diode small-signal resistance :: Each conducting diode looks like V_T divided by its current.
+%M $r_d=\dfrac{V_t}{I_{DC}}$
+%U Replace the diodes by their resistances and use a voltage divider.
+%S **Step 1:** $r_d=25$ Ω per diode, total $100$ Ω.
+
+**Step 2:**
+$$v_{ac}=100\text{ mV}\times\frac{100}{9900+100}$$
+
+**Step 3:** $v_{ac}=1\cos\omega t$ mV
+%F **Option B.**
+%oA This is the drop across only a quarter of one diode's worth of resistance.
+%oB A 100 Ω resistance in 10 kΩ passes one hundredth of the input.
+%oC This would need the diode resistance to be twice as large.
+%oD This treats the diodes as much larger resistances than they are.
+%T Series diodes: add their small-signal resistances.

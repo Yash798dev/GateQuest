@@ -1,0 +1,571 @@
+# GATE 2014 EC-3 - b01
+
+=== 2014 | EC-3 | 3 | GA | 1
+status: verified
+derived: C
+@@ concept | Concept: supporting evidence
+Good evidence speaks directly about the quality claimed, here cultural variety.
+@@ understanding | Understanding the question
+Choose the fact that most directly demonstrates heritage and cultural diversity.
+@@ solution | Step-by-step solution
+**Step 1 - identify the claim:** India has rich heritage and **cultural diversity**.
+
+**Step 2 - test each fact:** does it say something about culture?
+
+Administrative divisions, population size and cricket selection are not measures of culture. **Languages and dialects** are a core part of culture, and their large number shows diversity.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+The number of states is an administrative fact and says little about cultural variety.
+@@ option B | incorrect
+A large population does not by itself show that people differ culturally.
+@@ option C | correct
+Many languages and dialects are direct evidence of cultural diversity.
+@@ option D | incorrect
+The spread of cricket players is about sport, not about heritage or culture.
+@@ takeaways | GATE takeaway
+Match the evidence to the exact words of the claim.
+
+=== 2014 | EC-3 | 3 | GA | 2
+status: verified
+derived: B
+@@ concept | Concept: currency terms
+A currency depreciates when more of it is needed to buy one unit of another currency.
+@@ understanding | Understanding the question
+Decide the economic term for a rupee that now buys fewer dollars.
+@@ solution | Step-by-step solution
+**Step 1 - compare:** last year ₹60 bought one dollar; today it takes ₹65.
+
+**Step 2 - interpret:** each rupee is now worth **less**.
+
+**Step 3 - term:** a fall in a currency's value is **depreciation**.
+@@ final | Final answer
+**Option B - depreciated.**
+@@ option A | incorrect
+"Depressed" describes a mood or a weak economy, not an exchange-rate change.
+@@ option B | correct
+The rupee lost value against the dollar, which is exactly depreciation.
+@@ option C | incorrect
+Appreciation would mean fewer rupees are needed for one dollar.
+@@ option D | incorrect
+A rate that moved from 60 to 65 has not stayed stable.
+@@ takeaways | GATE takeaway
+More rupees per dollar means the rupee has depreciated.
+
+=== 2014 | EC-3 | 3 | GA | 3
+status: verified
+derived: B
+@@ concept | Concept: noun and verb pairs
+"Advice" (with c) is the noun; "advise" (with s) is the verb.
+@@ understanding | Understanding the question
+Identify the part of speech of the word spelt with a c.
+@@ solution | Step-by-step solution
+**Step 1 - note the spelling:** ad**vice**.
+
+**Step 2 - use it:** "She gave me good advice." Here it names a thing, so it is a noun.
+
+**Step 3 - contrast:** the verb is "advise", as in "I advise you to study".
+@@ final | Final answer
+**Option B - a noun.**
+@@ option A | incorrect
+The verb form is spelt "advise", with an s instead of a c.
+@@ option B | correct
+"Advice" names the suggestion given and is used only as a noun.
+@@ option C | incorrect
+It does not describe another noun, so it is not an adjective.
+@@ option D | incorrect
+Only "advise" is a verb; "advice" cannot be used as one.
+@@ takeaways | GATE takeaway
+advice/advise, practice/practise: the c form is the noun.
+
+=== 2014 | EC-3 | 3 | GA | 4
+status: verified
+derived: 16
+@@ concept | Concept: geometric progression
+Each term is the previous one multiplied by a fixed ratio.
+@@ understanding | Understanding the question
+Find the common ratio of the series and apply it once more.
+@@ solution | Step-by-step solution
+**Step 1 - ratios:** $\dfrac{54}{81}=\dfrac23$, $\dfrac{36}{54}=\dfrac23$, $\dfrac{24}{36}=\dfrac23$.
+
+**Step 2 - apply:**
+$$24\times\frac23=16$$
+@@ final | Final answer
+**16**
+@@ takeaways | GATE takeaway
+If differences shrink steadily, check for a constant ratio.
+
+=== 2014 | EC-3 | 3 | GA | 5
+status: verified
+derived: D
+@@ concept | Concept: chaining inequalities
+A relation is certain only if an unbroken chain in one direction links the two letters.
+@@ understanding | Understanding the question
+Find the option with a one-way chain from P up to M.
+@@ solution | Step-by-step solution
+Look for a chain from P to M in which all signs point the same way.
+
+| Option | Link between P and M |
+|---|---|
+| A | both are below R: no conclusion |
+| B | both are above S: no conclusion |
+| C | $M<F=P$, so $M<P$ |
+| D | $P=A<R<M$, so $P<M$ ✓ |
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+M and P are both smaller than R, so their order cannot be decided.
+@@ option B | incorrect
+M and P are both larger than S, which does not compare them.
+@@ option C | incorrect
+This chain shows the opposite, namely that M is less than P.
+@@ option D | correct
+Equality and two "less than" steps give P less than M with certainty.
+@@ takeaways | GATE takeaway
+A chain breaks whenever the direction of the sign reverses.
+
+=== 2014 | EC-3 | 3 | GA | 6
+status: verified
+derived: B
+@@ concept | Concept: number-letter pattern
+The number is the alphabet position of the letter, and the numbers follow a pattern of their own.
+@@ understanding | Understanding the question
+Work out the rule for both the number and the letter.
+@@ solution | Step-by-step solution
+**Step 1 - link:** G is letter 7, K is 11, M is 13. The number is the letter's position.
+
+**Step 2 - numbers:** 7, 11, 13 are consecutive **primes**. The next prime is 17.
+
+**Step 3 - letter:** the 17th letter is Q.
+@@ final | Final answer
+**Option B - 17Q.**
+@@ option A | incorrect
+15 is not a prime, and the 15th letter is O rather than Q.
+@@ option B | correct
+17 is the next prime and Q is the 17th letter of the alphabet.
+@@ option C | incorrect
+15 is not prime, although P is near the right region of the alphabet.
+@@ option D | incorrect
+The number is right but the 17th letter is Q and not P.
+@@ takeaways | GATE takeaway
+Test whether letters are just positions of the numbers beside them.
+
+=== 2014 | EC-3 | 3 | GA | 7
+status: verified
+derived: D
+@@ concept | Concept: reading hierarchical charts
+The outer ring subdivides the inner sector it sits next to; area shows number, not size of the animal.
+@@ understanding | Understanding the question
+Check each of the four conclusions against the chart.
+@@ solution | Step-by-step solution
+**(i)** The "Butterfly" slice lies outside the **Bird** sector, so within this chart it is classed under birds. ✓ (Biologically wrong, but the question asks what the chart shows.)
+
+**(ii)** The tiger slice is visibly wider than the red-ant slice. ✓
+
+**(iii)** The Reptile sector is split only into snake and crocodile. ✓
+
+**(iv)** A wide elephant slice means **many** elephants, not **big** ones. The chart says nothing about body size. ✗
+@@ final | Final answer
+**Option D - (i), (ii) and (iii) only.**
+@@ option A | incorrect
+It leaves out (iii), which the reptile sector clearly supports.
+@@ option B | incorrect
+It includes (iv), but the chart shows counts and not body sizes.
+@@ option C | incorrect
+It includes (iv) and leaves out (ii), both of which are mistakes.
+@@ option D | correct
+These three statements can all be read directly from the two rings.
+@@ mistakes | Common mistakes
+Reading a large slice as a large animal.
+@@ takeaways | GATE takeaway
+In a pie chart, slice size means share of the count only.
+
+=== 2014 | EC-3 | 3 | GA | 8
+status: verified
+derived: 4
+@@ concept | Concept: boats and streams
+The stream adds to the speed downstream and subtracts from it upstream.
+@@ formulas | Key formulas
+$t=\dfrac{d}{v}$, downstream $8+s$, upstream $8-s$
+@@ understanding | Understanding the question
+Use the time ratio to find the speed of the stream.
+@@ solution | Step-by-step solution
+**Step 1:** let the stream speed be $s$.
+
+**Step 2:** for equal distance, time is inversely proportional to speed. Three times the time upstream means one third of the speed:
+$$8+s=3(8-s)$$
+
+**Step 3:** $8+s=24-3s\Rightarrow4s=16\Rightarrow s=4$
+@@ final | Final answer
+**4 km/h**
+@@ takeaways | GATE takeaway
+Time ratio 3:1 means speed ratio 1:3 for the same distance.
+
+=== 2014 | EC-3 | 3 | GA | 9
+status: verified
+derived: 20000
+@@ concept | Concept: cost, profit and price
+Revenue equals total cost plus profit.
+@@ formulas | Key formulas
+$\text{price}=\dfrac{\text{cost}+\text{profit}}{\text{units}}$
+@@ understanding | Understanding the question
+Find the 2012 total cost from the labour share, then the selling price.
+@@ solution | Step-by-step solution
+Only **2012** data are needed.
+
+**Step 1 - total cost:** labour is 15%:
+$$0.15\,C=4{,}50{,}000\Rightarrow C=30{,}00{,}000$$
+
+**Step 2 - revenue:**
+$$R=30\text{ lakh}+10\text{ lakh}=40\text{ lakh}$$
+
+**Step 3 - price per unit:**
+$$\frac{40{,}00{,}000}{200}=20{,}000$$
+@@ final | Final answer
+**Rs. 20000**
+@@ mistakes | Common mistakes
+Using the 2013 percentage increases, which are extra information.
+@@ takeaways | GATE takeaway
+Check which year the question asks about before calculating.
+
+=== 2014 | EC-3 | 3 | GA | 10
+status: verified
+derived: 0.80
+@@ concept | Concept: sampling without replacement
+Acceptance requires all chosen bulbs to come from the good ones.
+@@ formulas | Key formulas
+$P=\dfrac{\binom{95}{4}}{\binom{100}{4}}$
+@@ understanding | Understanding the question
+Find the chance that all four tested bulbs are good.
+@@ solution | Step-by-step solution
+**Step 1:** 95 good bulbs out of 100.
+
+**Step 2:** draw one at a time without replacement:
+$$P=\frac{95}{100}\cdot\frac{94}{99}\cdot\frac{93}{98}\cdot\frac{92}{97}$$
+
+**Step 3:** $P=0.812$
+@@ final | Final answer
+**0.812**
+@@ mistakes | Common mistakes
+Using $(0.95)^4=0.8145$, which assumes replacement.
+@@ takeaways | GATE takeaway
+Without replacement, both numerator and denominator drop by one each draw.
+
+=== 2014 | EC-3 | 3 | EC | 11
+status: verified
+derived: -0.01
+@@ concept | Concept: maxima
+Set the first derivative to zero and check the sign of the second derivative.
+@@ understanding | Understanding the question
+Find the value of x where the function is largest.
+@@ solution | Step-by-step solution
+**Step 1:**
+$$f'(x)=\frac{1}{1+x}-1$$
+
+**Step 2:** $f'(x)=0\Rightarrow 1+x=1\Rightarrow x=0$
+
+**Step 3:** $f''(x)=-\dfrac1{(1+x)^2}<0$, so it is a maximum. The maximum value is $f(0)=0$.
+@@ final | Final answer
+**x = 0**
+@@ takeaways | GATE takeaway
+ln(1 + x) ≤ x for all x > −1, with equality only at zero.
+
+=== 2014 | EC-3 | 3 | EC | 12
+status: verified
+derived: A
+@@ concept | Concept: classifying differential equations
+Linear means y and its derivatives appear only to the first power and not inside functions; non-homogeneous means there is a forcing term in x.
+@@ understanding | Understanding the question
+Find the equation that is linear in y and has a non-zero right side in x.
+@@ solution | Step-by-step solution
+| Option | Linear in $y$? | Forcing term in $x$? |
+|---|---|---|
+| A | yes | yes, $e^{-x}$ |
+| B | yes | no (homogeneous) |
+| C | no, contains $e^{-y}$ | — |
+| D | no, contains $e^{-y}$ | — |
+
+Only **A** satisfies both.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It is first order, linear in y and driven by the function e^(-x).
+@@ option B | incorrect
+The right side is zero, so this equation is linear but homogeneous.
+@@ option C | incorrect
+The term e^(-y) is a non-linear function of the dependent variable.
+@@ option D | incorrect
+Again y appears inside an exponential, which makes it non-linear.
+@@ takeaways | GATE takeaway
+Look only at how y appears; functions of x may be as complicated as you like.
+
+=== 2014 | EC-3 | 3 | EC | 13
+status: verified
+derived: B
+@@ concept | Concept: numerical methods
+Each classical method is designed for one kind of problem.
+@@ understanding | Understanding the question
+Pair every task with the method built to solve it.
+@@ solution | Step-by-step solution
+| Task | Method |
+|---|---|
+| Area under a curve | **Simpson's rule** (M3) |
+| Root of $f(x)=0$ | **Newton-Raphson** (M1) |
+| $Ax=b$ | **Gauss elimination** (M4) |
+| $y'=f(x,y)$ | **Runge-Kutta** (M2) |
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+It gives Runge-Kutta for root finding and Newton-Raphson for differential equations.
+@@ option B | correct
+All four pairs match the purpose for which each method was designed.
+@@ option C | incorrect
+Gauss elimination is not an integration rule and Simpson does not solve linear systems.
+@@ option D | incorrect
+Runge-Kutta solves differential equations and not integrals in this pairing.
+@@ takeaways | GATE takeaway
+Fix one certain pair (Simpson = integration) and eliminate options.
+
+=== 2014 | EC-3 | 3 | EC | 14
+status: verified
+derived: C
+@@ concept | Concept: negative binomial
+The r-th success at trial n needs r − 1 successes in the first n − 1 trials, then a success.
+@@ formulas | Key formulas
+$P=\dbinom{n-1}{r-1}p^r(1-p)^{n-r}$
+@@ understanding | Understanding the question
+Count the arrangements with three heads in nine tosses followed by a head.
+@@ solution | Step-by-step solution
+**Step 1 - first nine tosses:** exactly 3 heads.
+$$\binom93\left(\tfrac12\right)^9=\frac{84}{512}$$
+
+**Step 2 - tenth toss:** must be a head, probability ½.
+
+**Step 3:**
+$$P=\frac{84}{1024}=0.082$$
+@@ final | Final answer
+**Option C - 0.082.**
+@@ option A | incorrect
+0.067 does not correspond to any correct count of the sequences.
+@@ option B | incorrect
+0.073 is not obtained from choosing 3 heads out of 9 tosses.
+@@ option C | correct
+It equals 84/1024, the exact value of the negative binomial formula.
+@@ option D | incorrect
+0.091 overcounts the favourable arrangements and is incorrect.
+@@ mistakes | Common mistakes
+Using $\binom{10}{4}$, which also counts sequences where the fourth head came earlier.
+@@ takeaways | GATE takeaway
+"k-th success on the n-th trial": fix the last trial and choose the rest.
+
+=== 2014 | EC-3 | 3 | EC | 15
+status: verified
+derived: C
+@@ concept | Concept: symmetry in partial derivatives
+A function of the product xy gives equal values of x·z_x and y·z_y.
+@@ understanding | Understanding the question
+Differentiate with respect to x and y and compare.
+@@ solution | Step-by-step solution
+**Step 1:**
+$$\frac{\partial z}{\partial x}=y\ln(xy)+y$$
+
+**Step 2:**
+$$\frac{\partial z}{\partial y}=x\ln(xy)+x$$
+
+**Step 3:** multiply by $x$ and $y$ respectively:
+$$x z_x=xy(\ln xy+1)=y z_y$$
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+The two terms are equal and positive in general, so their sum is not zero.
+@@ option B | incorrect
+This pairs the wrong multipliers and holds only when x equals y.
+@@ option C | correct
+Both sides reduce to the same expression xy(ln xy + 1).
+@@ option D | incorrect
+The sum is not identically zero for positive x and y.
+@@ takeaways | GATE takeaway
+Any z = f(xy) satisfies x z_x = y z_y.
+
+=== 2014 | EC-3 | 3 | EC | 16
+status: verified
+derived: A
+@@ concept | Concept: RC charging current
+The charging current is largest at the start and decays exponentially as the capacitor fills.
+@@ formulas | Key formulas
+$i(t)=\dfrac{V_s}{R}e^{-t/RC}$
+@@ understanding | Understanding the question
+Solve the circuit equation for i(t) and pick the matching curve.
+@@ solution | Step-by-step solution
+**Step 1 - at $t=0$:** the integral is zero, so $i(0)=V_s/R$, the maximum.
+
+**Step 2 - differentiate the equation:**
+$$0=R\frac{di}{dt}+\frac{i}{C}$$
+
+**Step 3 - solve:**
+$$i(t)=\frac{V_s}{R}e^{-t/RC}$$
+
+This is a decaying exponential: curve **A**.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It begins at Vs/R and decays exponentially, exactly as derived.
+@@ option B | incorrect
+A rise from zero is the shape of the capacitor voltage during charging.
+@@ option C | incorrect
+A growing current is impossible because the capacitor opposes it more over time.
+@@ option D | incorrect
+The exponential decays quickly at first and then slowly, the reverse of curve D.
+@@ mistakes | Common mistakes
+Picking curve B, which is the capacitor **voltage**, not the current.
+@@ takeaways | GATE takeaway
+Capacitor: current jumps then decays, voltage rises smoothly.
+
+=== 2014 | EC-3 | 3 | EC | 17
+status: verified
+derived: 0.49
+@@ concept | Concept: superposition
+The current due to several sources is the sum of the currents each produces alone.
+@@ formulas | Key formulas
+Kill a voltage source by shorting it, a current source by opening it
+@@ understanding | Understanding the question
+Find the current through the 10 Ω branch from both sources.
+@@ solution | Step-by-step solution
+**5 V source alone** (current source open):
+$$I_1=\frac{5}{5+5+10}=0.25\text{ A}$$
+
+**1 A source alone** (voltage source shorted): the current divides between $5\,\Omega$ (left) and $5+10=15\,\Omega$ (right):
+$$I_2=1\times\frac{5}{5+15}=0.25\text{ A}$$
+
+**Total:** $I=0.25+0.25=0.5$ A
+@@ final | Final answer
+**0.5 A**
+@@ takeaways | GATE takeaway
+In a current divider, the branch gets the fraction given by the other resistance.
+
+=== 2014 | EC-3 | 3 | EC | 18
+status: verified
+derived: C
+@@ concept | Concept: self-aligned gate process
+The patterned poly-silicon gate masks the source and drain implants, so its width sets the channel length.
+@@ understanding | Understanding the question
+Identify the fabrication step that fixes the source to drain spacing.
+@@ solution | Step-by-step solution
+**Self-aligned process:**
+
+1. Grow the thin gate oxide.
+2. Deposit poly-silicon and **pattern** it.
+3. Implant source and drain, using the gate as a mask.
+
+The channel is exactly the region under the gate, so its length is decided in the **gate patterning** step.
+@@ final | Final answer
+**Option C - poly-silicon gate patterning.**
+@@ option A | incorrect
+Isolation oxide separates neighbouring devices and does not set the channel length.
+@@ option B | incorrect
+Channel stop implants prevent parasitic channels between transistors.
+@@ option C | correct
+The gate line width directly becomes the distance between source and drain.
+@@ option D | incorrect
+Contact pads are formed much later, after the transistor already exists.
+@@ takeaways | GATE takeaway
+"Critical dimension" of a MOS process = poly gate width.
+
+=== 2014 | EC-3 | 3 | EC | 19
+status: verified
+derived: D
+@@ concept | Concept: low-level injection
+The net recombination rate equals the excess minority concentration divided by its lifetime.
+@@ formulas | Key formulas
+$R=\dfrac{\delta n}{\tau_n}$
+@@ understanding | Understanding the question
+Recall what the net recombination rate depends on linearly.
+@@ solution | Step-by-step solution
+In p-type silicon the minority carriers are electrons. Under low-level injection
+$$R=\frac{\delta n}{\tau_n}$$
+
+The rate is **directly** proportional to the excess minority concentration $\delta n$ and **inversely** proportional to the lifetime.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+Mobility governs drift and diffusion, not how fast carriers recombine.
+@@ option B | incorrect
+The rate is inversely proportional to the lifetime, not directly.
+@@ option C | incorrect
+The majority concentration is fixed by doping and hides inside the lifetime.
+@@ option D | correct
+Doubling the excess minority carriers doubles the net recombination rate.
+@@ takeaways | GATE takeaway
+R = excess minority carriers divided by their lifetime.
+
+=== 2014 | EC-3 | 3 | EC | 20
+status: verified
+derived: 12.9
+@@ concept | Concept: Einstein relation
+Diffusion constant and mobility are linked through the thermal voltage.
+@@ formulas | Key formulas
+$D_p=\mu_p\dfrac{kT}{q}$
+@@ understanding | Understanding the question
+Apply the Einstein relation to find the diffusion constant.
+@@ solution | Step-by-step solution
+**Given:** $\mu_p=500$ cm²/V-s, $V_T=0.026$ V.
+
+**Step 1:**
+$$D_p=500\times0.026=13\text{ cm}^2/\text s$$
+
+**Unit check:** cm²/(V·s) × V = cm²/s ✓
+@@ final | Final answer
+**13 cm²/s**
+@@ takeaways | GATE takeaway
+At room temperature D is roughly one fortieth of the mobility.
+
+=== 2014 | EC-3 | 3 | EC | 21
+status: verified
+derived: A
+@@ concept | Concept: amplifier types
+A transconductance amplifier takes a voltage in and gives a current out.
+@@ understanding | Understanding the question
+Choose the input and output resistance suited to voltage input and current output.
+@@ solution | Step-by-step solution
+**Input is a voltage:** to sense it without loading the source, $R_{in}$ must be **high**.
+
+**Output is a current:** to deliver it fully to the load, it should act like a current source, so $R_{out}$ must be **high**.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It senses voltage without loading and delivers current like a current source.
+@@ option B | incorrect
+A low output resistance suits a voltage output, as in a voltage amplifier.
+@@ option C | incorrect
+A low input resistance suits a current input, as in a current amplifier.
+@@ option D | incorrect
+This pair describes a transresistance amplifier with current in and voltage out.
+@@ takeaways | GATE takeaway
+Voltage quantity at a port wants high R in, low R out; current wants the opposite.
+
+=== 2014 | EC-3 | 3 | EC | 22
+status: verified
+derived: 1.04
+@@ concept | Concept: fixed bias of a PNP
+The base current flows out of the base through RB to ground.
+@@ formulas | Key formulas
+$I_B=\dfrac{V_{EE}-|V_{BE}|}{R_B}$, $\qquad V_0=\beta I_BR_C$
+@@ understanding | Understanding the question
+Find the collector current, then the resistor that drops 5 V.
+@@ solution | Step-by-step solution
+**Step 1 - base voltage:** emitter is at 10 V, so $V_B=10-0.7=9.3$ V.
+
+**Step 2 - base current:**
+$$I_B=\frac{9.3}{100\text{ k}\Omega}=93\ \mu\text A$$
+
+**Step 3 - collector current:**
+$$I_C=50\times93\ \mu\text A=4.65\text{ mA}$$
+
+**Step 4:**
+$$R_C=\frac{5}{4.65\text{ mA}}=1.075\text{ k}\Omega$$
+
+**Check:** $V_{EC}=10-5=5$ V, so the transistor is in the active region.
+@@ final | Final answer
+**1.075 kΩ**
+@@ takeaways | GATE takeaway
+For a PNP, draw currents leaving the base and collector.

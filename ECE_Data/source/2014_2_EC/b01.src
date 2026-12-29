@@ -1,0 +1,468 @@
+@Q 1 | General Aptitude | Verbal Aptitude - Grammar | Easy | 25
+Choose the most appropriate word from the options given below to complete the following sentence.
+
+Communication and interpersonal skills are ________ important in their own ways.
+(A) each
+(B) both
+(C) all
+(D) either
+%C determiners :: "Both" refers to exactly two things taken together and takes a plural verb.
+%U Pick the word that correctly refers to the two skills mentioned in the sentence.
+%S **Step 1 - count the subjects.** There are two: communication skills and interpersonal skills.
+
+**Step 2 - check the verb.** The verb is "are" (plural).
+
+**Step 3 - choose.** For two items with a plural verb, the word is **both**.
+%F **Option B - both.**
+%oA "Each" is used with a singular verb and treats the items one at a time.
+%oB "Both" refers to two items together and agrees with the plural verb "are".
+%oC "All" is used for three or more items, not for exactly two.
+%oD "Either" means one of the two, which contradicts saying they are important in their own ways.
+%T Two items: both. Three or more: all.
+@Q 2 | General Aptitude | Verbal Aptitude - Grammar | Easy | 25
+Which of the options given below best completes the following sentence?
+
+She will feel much better if she ________________.
+(A) will get some rest
+(B) gets some rest
+(C) will be getting some rest
+(D) is getting some rest
+%C first conditional :: In a real future condition, the "if" clause takes the simple present and the main clause takes "will".
+%U Choose the correct tense for the "if" clause.
+%S **Step 1 - identify the structure.** "She **will** feel better **if** she ___" is a first conditional sentence.
+
+**Step 2 - apply the rule.** *If* + simple present, *will* + verb.
+
+**Step 3 - fill in.** "...if she **gets** some rest."
+%F **Option B - gets some rest.**
+%oA "Will" is not normally used inside the "if" clause of a condition.
+%oB The simple present in the "if" clause pairs correctly with "will feel".
+%oC The future continuous also puts "will" inside the condition, which is wrong.
+%oD The present continuous describes an ongoing action, not the condition needed.
+%T Never put "will" straight after "if" in a simple condition.
+@Q 3 | General Aptitude | Verbal Aptitude - Vocabulary | Easy | 25
+Choose the most appropriate pair of words from the options given below to complete the following sentence.
+
+She could not _____ the thought of _________ the election to her bitter rival.
+(A) bear, loosing
+(B) bare, loosing
+(C) bear, losing
+(D) bare, losing
+%C commonly confused words :: "Bear" means tolerate, "bare" means uncovered; "lose" means be defeated, "loose" means not tight.
+%U Select the correctly spelt pair that fits the meaning.
+%S **First blank:** she could not *tolerate* the thought, so the word is **bear**.
+
+**Second blank:** to be defeated in an election is to **lose** it, so the form is **losing**.
+%F **Option C - bear, losing.**
+%oA "Loosing" means setting free or making loose, so it cannot mean being defeated.
+%oB Both words are wrong: "bare" means uncovered and "loosing" is the wrong verb.
+%oC "Bear" means tolerate and "losing" means being defeated, which fits perfectly.
+%oD "Bare" means to uncover and does not mean to tolerate a thought.
+%T lose (one o) = not win; loose (two o) = not tight.
+@Q 4 | General Aptitude | Quantitative Aptitude - Probability | Easy | 25
+A regular die has six sides with numbers 1 to 6 marked on its sides. If a very large number of throws show the following frequencies of occurrence: 1 → 0.167; 2 → 0.167; 3 → 0.152; 4 → 0.166; 5 → 0.168; 6 → 0.180. We call this die
+(A) irregular
+(B) biased
+(C) Gaussian
+(D) insufficient
+%C fair and biased dice :: A fair die shows each face with relative frequency close to 1/6 over very many throws.
+%U Name a die whose long-run frequencies are not all equal.
+%S **Step 1 - expected value.** A fair die gives $1/6\approx0.167$ for every face.
+
+**Step 2 - compare.** Faces 3 (0.152) and 6 (0.180) differ clearly from 0.167.
+
+**Step 3 - why it is not chance.** The number of throws is very large, so random fluctuation would be tiny. The die favours some faces: it is **biased**.
+%F **Option B - biased.**
+%oA "Irregular" describes a shape, not the statistical behaviour of outcomes.
+%oB Unequal long-run frequencies are exactly what a biased die produces.
+%oC A Gaussian is a continuous bell-shaped distribution, unrelated to a die.
+%oD "Insufficient" has no meaning here; the data come from very many throws.
+%T Fair means equal long-run frequency for every face.
+@Q 5 | General Aptitude | Quantitative Aptitude - Number Series | Easy | 25
+Fill in the missing number in the series.
+
+2  3  6  15  ___  157.5  630
+%C ratio pattern :: When differences look irregular, check the ratio of consecutive terms.
+%U Find the multiplying rule and use it for the missing term.
+%S **Step 1 - ratios of the known terms.**
+
+| Pair | Ratio |
+|---|---|
+| 3 / 2 | 1.5 |
+| 6 / 3 | 2 |
+| 15 / 6 | 2.5 |
+
+**Step 2 - pattern.** The multiplier rises by 0.5 each time, so next is 3.
+
+$$15\times3=45$$
+
+**Step 3 - check forward.** $45\times3.5=157.5$ and $157.5\times4=630$ ✓
+%F **45**
+%T Always verify the guess against the terms after the blank.
+@Q 6 | General Aptitude | Analytical Aptitude - Coding | Medium | 25
+Find the odd one in the following group
+
+Q,W,Z,B  B,H,K,M  W,C,G,J  M,S,V,X
+(A) Q,W,Z,B
+(B) B,H,K,M
+(C) W,C,G,J
+(D) M,S,V,X
+%C letter gaps :: Convert letters to positions and compare the jumps, wrapping after Z.
+%U Find the group whose jumps differ from the other three.
+%S | Group | Positions | Jumps |
+|---|---|---|
+| Q,W,Z,B | 17, 23, 26, 28 | **6, 3, 2** |
+| B,H,K,M | 2, 8, 11, 13 | **6, 3, 2** |
+| W,C,G,J | 23, 29, 33, 36 | **6, 4, 3** |
+| M,S,V,X | 13, 19, 22, 24 | **6, 3, 2** |
+
+(For letters after wrapping round, 26 has been added.)
+
+Only **W,C,G,J** breaks the 6, 3, 2 pattern.
+%F **Option C - W,C,G,J.**
+%oA Its jumps are 6, 3 and 2 after wrapping from Z to B, matching the common pattern.
+%oB Its jumps are 6, 3 and 2, so it belongs with the majority.
+%oC Its jumps are 6, 4 and 3, different from the other three groups.
+%oD Its jumps are 6, 3 and 2, the same as the regular groups.
+%T Add 26 after the alphabet wraps, then subtract neighbours.
+@Q 7 | General Aptitude | Analytical Aptitude - Logical Reasoning | Medium | 25
+Lights of four colors (red, blue, green, yellow) are hung on a ladder. On every step of the ladder there are two lights. If one of the lights is red, the other light on that step will always be blue. If one of the lights on a step is green, the other light on that step will always be yellow. Which of the following statements is not necessarily correct?
+(A) The number of red lights is equal to the number of blue lights
+(B) The number of green lights is equal to the number of yellow lights
+(C) The sum of the red and green lights is equal to the sum of the yellow and blue lights
+(D) The sum of the red and blue lights is equal to the sum of the green and yellow lights
+%C pairing logic :: If colours always come in fixed pairs, counts within a pair match but the two pair types are independent.
+%U Work out which of the four statements about the light counts need not be true.
+%S **Intended reading:** each step is either a **red-blue** step or a **green-yellow** step.
+
+Suppose there are $m$ red-blue steps and $n$ green-yellow steps. Then
+
+| Colour | Count |
+|---|---|
+| Red, Blue | $m$ each |
+| Green, Yellow | $n$ each |
+
+- (A) $m=m$ ✓
+- (B) $n=n$ ✓
+- (C) $m+n=n+m$ ✓
+- (D) $2m=2n$, true only if $m=n$ ✗
+
+Nothing forces the two kinds of step to be equal in number.
+%F **Option D.**
+%oA Every red light has a blue partner on its step, so these counts match in the intended pairing.
+%oB Every green light has a yellow partner on its step, so these counts match.
+%oC This adds the two matching pairs crosswise and is therefore true.
+%oD It needs equally many red-blue and green-yellow steps, which is never stated.
+%T Introduce variables m and n for the two pair types and test each statement.
+@Q 8 | General Aptitude | Quantitative Aptitude - Arithmetic | Medium | 25
+The sum of eight consecutive odd numbers is 656. The average of four consecutive even numbers is 87. What is the sum of the smallest odd number and second largest even number?
+%C consecutive numbers :: For equally spaced numbers, the average is the middle of the list.
+%M $\text{average}=\dfrac{\text{sum}}{\text{count}}$
+%U Use the two averages to write down both lists, then add the two required numbers.
+%S **Odd numbers**
+
+**Step 1.** Average $=656/8=82$.
+
+**Step 2.** Eight consecutive odd numbers centred on 82: 75, 77, 79, 81, 83, 85, 87, 89. Smallest $=75$.
+
+**Even numbers**
+
+**Step 3.** Four consecutive even numbers centred on 87: 84, 86, 88, 90. Second largest $=88$.
+
+**Step 4.** $75+88=163$
+%F **163**
+%X Picking the second smallest even number (86) instead of the second largest.
+%T Average first; list the numbers symmetrically around it.
+@Q 9 | General Aptitude | Quantitative Aptitude - Data Interpretation | Medium | 26
+The total exports and revenues from the exports of a country are given in the two charts shown below. The pie chart for exports shows the quantity of each item exported as a percentage of the total quantity of exports. The pie chart for the revenues shows the percentage of the total revenue generated through export of each item. The total quantity of exports of all the items is 500 thousand tonnes and the total revenues are 250 crore rupees. Which item among the following has generated the maximum revenue per kg?
+(A) Item 2
+(B) Item 3
+(C) Item 6
+(D) Item 5
+#FIG 26 0.205 0.183 0.855 0.378 | Two pie charts showing export quantity and revenue share of six items
+%C ratio of shares :: Revenue per kg is proportional to revenue share divided by quantity share.
+%U Compare the revenue-to-quantity ratio of the four items.
+%S The totals (250 crore and 500 thousand tonnes) are common to all items, so only the ratio of percentages matters.
+
+| Item | Revenue % | Quantity % | Ratio |
+|---|---|---|---|
+| 2 | 20 | 20 | 1.00 |
+| 3 | 23 | 19 | 1.21 |
+| 6 | 19 | 16 | 1.19 |
+| 5 | 20 | 12 | **1.67** |
+
+Item 5 earns the most per kilogram.
+%F **Option D - Item 5.**
+%oA Item 2 has equal shares of revenue and quantity, giving a ratio of only 1.
+%oB Item 3 has the biggest revenue share but its ratio is only about 1.21.
+%oC Item 6 has a ratio of about 1.19, below that of item 5.
+%oD Item 5 earns 20 percent of revenue from just 12 percent of the quantity.
+%T Skip the totals; compare percentage ratios.
+@Q 10 | General Aptitude | Quantitative Aptitude - Time and Work | Medium | 26
+It takes 30 minutes to empty a half-full tank by draining it at a constant rate. It is decided to simultaneously pump water into the half-full tank while draining it. What is the rate at which water has to be pumped in so that it gets fully filled in 10 minutes?
+(A) 4 times the draining rate
+(B) 3 times the draining rate
+(C) 2.5 times the draining rate
+(D) 2 times the draining rate
+%C net flow rate :: With filling and draining together, the tank changes at the difference of the two rates.
+%M $\text{volume}=(\text{fill rate}-\text{drain rate})\times t$
+%U Find the pumping rate needed to add half a tank in 10 minutes while draining.
+%S **Let the full tank be $V$.**
+
+**Step 1 - drain rate.** Half a tank empties in 30 min:
+$$d=\frac{V/2}{30}=\frac{V}{60}$$
+
+**Step 2 - required net rate.** The other half must be added in 10 min:
+$$f-d=\frac{V/2}{10}=\frac{V}{20}$$
+
+**Step 3 - pumping rate.**
+$$f=\frac{V}{20}+\frac{V}{60}=\frac{V}{15}$$
+
+**Step 4 - compare.** $\dfrac fd=\dfrac{60}{15}=4$
+%F **Option A - 4 times the draining rate.**
+%oA The net rate is 3 times the drain rate, so the pump must supply 4 times.
+%oB Three times is the net rate and forgets that the drain stays open.
+%oC A 2.5 times pump would give a net of only 1.5 times the drain rate.
+%oD A 2 times pump would need 30 minutes to fill the other half.
+%T Pump rate = required net rate + drain rate.
+@Q 11 | Engineering Mathematics | Linear Algebra | Easy | 27
+The determinant of matrix A is 5 and the determinant of matrix B is 40. The determinant of matrix AB is ________.
+%C determinant of a product :: The determinant of a product equals the product of determinants.
+%M $\det(AB)=\det(A)\det(B)$
+%U Find det(AB) from det(A) and det(B) using the product rule for determinants.
+%S **Given:** $\det A=5$, $\det B=40$.
+
+**Step 1 - rule** (for square matrices of equal size): $\det(AB)=\det A\cdot\det B$.
+
+**Step 2 - substitute.** $\det(AB)=5\times40=200$
+%F **200**
+%X Adding the determinants; there is no such rule for sums or products.
+%T det(AB) = det A · det B, but det(A + B) has no simple formula.
+@Q 12 | Engineering Mathematics | Probability and Statistics | Easy | 27
+Let X be a random variable which is uniformly chosen from the set of positive odd numbers less than 100. The expectation, $E[X]$, is __________.
+%C mean of a discrete uniform set :: For equally likely, equally spaced values, the mean is the average of the first and last.
+%M $E[X]=\dfrac{\text{first}+\text{last}}{2}$
+%U Find the average of the odd numbers from 1 to 99.
+%S **Step 1 - list.** $1,3,5,\ldots,99$: there are 50 numbers.
+
+**Step 2 - sum.** The first $n$ odd numbers add to $n^2=2500$.
+
+**Step 3 - mean.**
+$$E[X]=\frac{2500}{50}=50$$
+
+**Shortcut:** $(1+99)/2=50$.
+%F **50**
+%T Symmetric set: the mean is the midpoint.
+@Q 13 | Engineering Mathematics | Calculus | Easy | 27
+For $0\le t<\infty$, the maximum value of the function $f(t)=e^{-t}-2e^{-2t}$ occurs at
+(A) $t=\log_e4$
+(B) $t=\log_e2$
+(C) $t=0$
+(D) $t=\log_e8$
+%C maxima of a function :: At an interior maximum the derivative is zero and changes from positive to negative.
+%U Differentiate, solve for the stationary point and confirm it is a maximum.
+%S **Step 1 - derivative.**
+$$f'(t)=-e^{-t}+4e^{-2t}$$
+
+**Step 2 - set to zero.**
+$$4e^{-2t}=e^{-t}\Rightarrow e^{-t}=\frac14\Rightarrow t=\ln4$$
+
+**Step 3 - confirm.** $f'(0)=3>0$, and for large $t$ the derivative is negative, so it is a maximum.
+
+**Value:** $f(\ln4)=\tfrac14-\tfrac18=\tfrac18$, larger than $f(0)=-1$.
+%F **Option A - $t=\log_e4$.**
+%oA The derivative vanishes there and changes sign from positive to negative.
+%oB At ln 2 the derivative equals one half, so the function is still rising.
+%oC At t = 0 the function equals -1, which is its minimum on this range.
+%oD At ln 8 the derivative is negative, so the peak has already passed.
+%T Substitute x = e^(−t) to turn exponential equations into polynomials.
+@Q 14 | Engineering Mathematics | Calculus | Easy | 27
+The value of $\displaystyle\lim_{x\to\infty}\left(1+\frac1x\right)^x$ is
+(A) $\ln 2$
+(B) 1.0
+(C) $e$
+(D) $\infty$
+%C definition of e :: This limit is the classic definition of Euler's number.
+%M $\displaystyle\lim_{x\to\infty}\left(1+\frac kx\right)^x=e^k$
+%U Evaluate the standard 1-to-the-infinity limit.
+%S This is the indeterminate form $1^\infty$.
+
+**Step 1 - take logs.** $\ln L=\lim x\ln\left(1+\dfrac1x\right)$
+
+**Step 2 - use** $\ln(1+u)\approx u$ for small $u=1/x$:
+$$\ln L=\lim x\cdot\frac1x=1$$
+
+**Step 3.** $L=e^1\approx2.718$
+%F **Option C - $e$.**
+%oA ln 2 is about 0.69, but the expression is always greater than 1.
+%oB The base tends to 1 but the growing exponent keeps the limit above 1.
+%oC This is the standard definition of Euler's number e, approximately 2.718.
+%oD The base approaches 1 fast enough that the value stays finite.
+%T Learn the standard limit (1 + k/x)^x → e^k; GATE reuses it with different values of k.
+@Q 15 | Engineering Mathematics | Differential Equations | Easy | 27
+If the characteristic equation of the differential equation
+$$\frac{d^2y}{dx^2}+2\alpha\frac{dy}{dx}+y=0$$
+has two equal roots, then the values of α are
+(A) ±1
+(B) 0, 0
+(C) ±j
+(D) ±1/2
+%C repeated roots :: A quadratic has equal roots when its discriminant is zero.
+%M $am^2+bm+c=0$ has equal roots when $b^2=4ac$
+%U Write the characteristic equation and apply the equal-root condition.
+%S **Step 1 - characteristic equation.** $m^2+2\alpha m+1=0$
+
+**Step 2 - discriminant.** $(2\alpha)^2-4(1)(1)=0$
+
+**Step 3 - solve.** $\alpha^2=1\Rightarrow\alpha=\pm1$
+%F **Option A - ±1.**
+%oA Both values make the discriminant zero, giving a double root at -α.
+%oB With α = 0 the roots are +j and -j, which are different.
+%oC α = ±j makes the discriminant -8, so the roots are distinct.
+%oD α = ±1/2 gives a negative discriminant and a complex conjugate pair.
+%T Equal roots ⇔ critical damping ⇔ discriminant zero.
+@Q 16 | Networks, Signals and Systems | Circuit Analysis | Easy | 27
+Norton's theorem states that a complex network connected to a load can be replaced with an equivalent impedance
+(A) in series with a current source
+(B) in parallel with a voltage source
+(C) in series with a voltage source
+(D) in parallel with a current source
+%C Norton equivalent :: Any linear two-terminal network behaves like a current source with an impedance across it.
+%U Recall the form of the Norton equivalent.
+%S **Thevenin:** voltage source $V_{th}$ in **series** with $Z_{th}$.
+
+**Norton:** current source $I_N$ in **parallel** with the same impedance.
+
+They are linked by
+$$I_N=\frac{V_{th}}{Z_{th}}$$
+%F **Option D - in parallel with a current source.**
+%oA A series impedance does not change the current of an ideal source, so this is useless as a model.
+%oB An impedance across an ideal voltage source has no effect on the terminals.
+%oC This is the Thevenin form (voltage source in series), not the Norton form.
+%oD It is the definition of the Norton equivalent circuit.
+%T Thevenin = V in series; Norton = I in parallel.
+@Q 17 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 27
+In the figure shown, the ideal switch has been open for a long time. If it is closed at $t=0$, then the magnitude of the current (in mA) through the 4 kΩ resistor at $t=0^+$ is _______.
+#FIG 27 0.31 0.688 0.76 0.792 | 10 V source, 5 kΩ, 10 µF capacitor, 4 kΩ, switch, 1 kΩ and 1 mH inductor
+%C initial conditions :: Capacitor voltage cannot jump, so its value just before switching also applies just after.
+%M $v_C(0^+)=v_C(0^-)$, $\qquad i_L(0^+)=i_L(0^-)$
+%U Find the capacitor voltage before switching and use it just after.
+%S **Before closing** (steady DC: capacitor open, inductor short)
+
+**Step 1 - loop current.**
+$$I=\frac{10}{5+4+1}\text{ mA}=1\text{ mA}$$
+
+**Step 2 - capacitor voltage** (node after the 5 kΩ):
+$$v_C=10-1\times5=5\text{ V}$$
+
+**Just after closing**
+
+**Step 3.** The capacitor still holds 5 V. The switch connects the right end of the 4 kΩ to ground.
+
+**Step 4.**
+$$i=\frac{5-0}{4\text{ k}\Omega}=1.25\text{ mA}$$
+%F **1.25 mA**
+%X Using the old loop current of 1 mA. The resistor current **can** jump; only $v_C$ and $i_L$ cannot.
+%T At t = 0+, replace C by a voltage source and L by a current source.
+@Q 18 | Electronic Devices | Carrier Transport | Easy | 27
+A silicon bar is doped with donor impurities $N_D=2.25\times10^{15}$ atoms/cm³. Given the intrinsic carrier concentration of silicon at T = 300 K is $n_i=1.5\times10^{10}$ cm⁻³. Assuming complete impurity ionization, the equilibrium electron and hole concentrations are
+(A) $n_0=1.5\times10^{16}$ cm⁻³, $p_0=1.5\times10^{5}$ cm⁻³
+(B) $n_0=1.5\times10^{10}$ cm⁻³, $p_0=1.5\times10^{15}$ cm⁻³
+(C) $n_0=2.25\times10^{15}$ cm⁻³, $p_0=1.5\times10^{10}$ cm⁻³
+(D) $n_0=2.25\times10^{15}$ cm⁻³, $p_0=1\times10^{5}$ cm⁻³
+%C mass action law :: In equilibrium the product of electron and hole concentrations equals $n_i^2$.
+%M $n_0\approx N_D$, $\qquad p_0=\dfrac{n_i^2}{n_0}$
+%U Find majority and minority carrier concentrations of n-type silicon.
+%S **Step 1 - majority carriers.** $N_D\gg n_i$, so $n_0\approx N_D=2.25\times10^{15}$ cm⁻³.
+
+**Step 2 - minority carriers.**
+$$p_0=\frac{(1.5\times10^{10})^2}{2.25\times10^{15}}=\frac{2.25\times10^{20}}{2.25\times10^{15}}=10^5\text{ cm}^{-3}$$
+
+**Sanity check:** donors raise electrons far above $n_i$ and suppress holes far below it.
+%F **Option D.**
+%oA The electron concentration must equal the donor density, not ten times a different figure.
+%oB This describes a nearly p-type sample, although the doping is with donors.
+%oC The hole concentration cannot stay at the intrinsic value once donors are added.
+%oD It satisfies both n0 = ND and the mass action law n0 p0 = ni squared.
+%T Always verify your pair against the mass action law n0·p0 = ni².
+@Q 19 | Electronic Devices | BJT | Medium | 28
+An increase in the base recombination of a BJT will increase
+(A) the common emitter dc current gain β
+(B) the breakdown voltage $BV_{CEO}$
+(C) the unity-gain cut-off frequency $f_T$
+(D) the transconductance $g_m$
+%C effect of base recombination :: More recombination means more base current for the same collector current, so β falls.
+%M $BV_{CEO}=\dfrac{BV_{CBO}}{\beta^{1/n}}$
+%U Trace how a lower current gain affects the listed quantities.
+%S **Step 1 - effect on β.** Recombination in the base uses up injected carriers and needs extra base current. So $\beta=I_C/I_B$ **decreases**.
+
+**Step 2 - effect on breakdown.** In common-emitter operation, avalanche current is amplified by β. A smaller β amplifies less, so it takes a higher voltage to run away:
+$$BV_{CEO}=\frac{BV_{CBO}}{\beta^{1/n}}\ \uparrow$$
+%F **Option B - $BV_{CEO}$ increases.**
+%oA More recombination lowers beta, since base current rises for the same collector current.
+%oB A smaller beta gives less internal current multiplication, so breakdown occurs later.
+%oC Recombination does not speed up transit; it cannot raise the cut-off frequency.
+%oD Transconductance is set by the collector current and temperature, gm = IC/VT.
+%T β and BVCEO move in opposite directions.
+@Q 20 | Electronic Devices | MOS Capacitor and MOSFET | Easy | 28
+In CMOS technology, shallow P-well or N-well regions can be formed using
+(A) low pressure chemical vapour deposition
+(B) low energy sputtering
+(C) low temperature dry oxidation
+(D) low energy ion-implantation
+%C doping techniques :: Ion implantation places dopants at a depth controlled by the ion energy.
+%U Identify the process that introduces dopants to a shallow depth.
+%S **What a well needs:** dopant atoms placed **inside** the silicon.
+
+**Ion implantation** shoots dopant ions into the wafer. Depth depends on energy, so **low energy gives a shallow** well, and the dose sets the concentration.
+
+The other processes add or grow layers **on** the surface.
+%F **Option D - low energy ion-implantation.**
+%oA LPCVD deposits films such as polysilicon or nitride and does not dope a well.
+%oB Sputtering deposits metal or removes material, not dopants into silicon.
+%oC Dry oxidation grows silicon dioxide on the surface.
+%oD It drives dopant ions to a small, well-controlled depth.
+%T Energy controls depth, dose controls concentration.
+@Q 21 | Analog Circuits | BJT and MOSFET Amplifiers | Easy | 28
+The feedback topology in the amplifier circuit (the base bias circuit is not shown for simplicity) in the figure is
+(A) Voltage shunt feedback
+(B) Current series feedback
+(C) Current shunt feedback
+(D) Voltage series feedback
+#FIG 28 0.38 0.322 0.68 0.572 | Common-emitter stage with unbypassed emitter resistor RE, source resistance RS and collector resistor RC
+%C emitter degeneration :: $R_E$ senses the output current and returns a voltage in series with the input.
+%U Identify what is sensed and how it is mixed at the input.
+%S **Step 1 - sensing.** The voltage across $R_E$ is $I_eR_E\approx I_oR_E$. It depends on the **output current**, not on $v_o$. Shorting $v_o$ does not remove it: **current sensing**.
+
+**Step 2 - mixing.** That voltage is in the input loop:
+$$v_{be}=v_b-I_oR_E$$
+A voltage is subtracted in the loop: **series mixing**.
+%F **Option B - current series feedback.**
+%oA Voltage shunt feedback needs a resistor from the output node back to the base.
+%oB The output current is sampled and a proportional voltage is subtracted in the input loop.
+%oC Shunt mixing would require the feedback to join the base node.
+%oD Voltage series would sense the output voltage, but RE senses the current.
+%T Unbypassed RE = current-series; collector-to-base resistor = voltage-shunt.
+@Q 22 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 29
+In the differential amplifier shown in the figure, the magnitudes of the common-mode and differential-mode gains are $A_{cm}$ and $A_d$, respectively. If the resistance $R_E$ is increased, then
+(A) $A_{cm}$ increases
+(B) common-mode rejection ratio increases
+(C) $A_d$ increases
+(D) common-mode rejection ratio decreases
+#FIG 29 0.41 0.106 0.645 0.292 | BJT differential pair with tail current source in parallel with resistor RE
+%C common-mode rejection :: The tail resistance affects only the common-mode half circuit.
+%M $A_{cm}\approx\dfrac{R_C}{2R_E}$, $\quad A_d=g_mR_C$, $\quad CMRR=\dfrac{A_d}{A_{cm}}$
+%U Predict how a larger tail resistance changes the gains.
+%S **Differential mode:** the emitter node is a virtual ground, so no signal current flows in $R_E$. $A_d=g_mR_C$ is **unchanged**.
+
+**Common mode:** each half sees $2R_E$ in its emitter:
+$$A_{cm}\approx\frac{R_C}{2R_E}$$
+A larger $R_E$ **reduces** $A_{cm}$.
+
+**Result:** $CMRR=A_d/A_{cm}$ **increases**.
+%F **Option B - CMRR increases.**
+%oA The common-mode gain is inversely related to RE, so it falls.
+%oB Constant differential gain over a smaller common-mode gain gives a higher CMRR.
+%oC The bias current is fixed by the current source, so gm and Ad do not rise.
+%oD The ratio moves upward because the denominator shrinks.
+%T Bigger tail resistance = better differential amplifier.

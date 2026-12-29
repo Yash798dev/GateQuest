@@ -1,0 +1,147 @@
+#Q 36 | Engineering Mathematics | Calculus | Easy | 12
+The Taylor series expansion of $3\sin x + 2\cos x$ is
+(A) $2+3x-x^2-\dfrac{x^3}{2}+\ldots$
+(B) $2-3x+x^2-\dfrac{x^3}{2}+\ldots$
+(C) $2+3x+x^2+\dfrac{x^3}{2}+\ldots$
+(D) $2-3x-x^2+\dfrac{x^3}{2}+\ldots$
+#Q 37 | Networks, Signals and Systems | Continuous-time Signals | Hard | 12
+For a function $g(t)$, it is given that $\displaystyle\int_{-\infty}^{+\infty} g(t)e^{-j\omega t}\,dt=\omega e^{-2\omega^2}$ for any real value $\omega$. If $y(t)=\displaystyle\int_{-\infty}^{t} g(\tau)\,d\tau$, then $\displaystyle\int_{-\infty}^{+\infty} y(t)\,dt$ is
+(A) 0
+(B) $-j$
+(C) $-\dfrac{j}{2}$
+(D) $\dfrac{j}{2}$
+#Q 38 | Engineering Mathematics | Calculus | Easy | 12
+The volume under the surface $z(x,y)=x+y$ and above the triangle in the x-y plane defined by $\{0\le y\le x \text{ and } 0\le x\le 12\}$ is _________.
+#Q 39 | Engineering Mathematics | Linear Algebra | Medium | 12
+Consider the matrix
+$$J_6=\begin{bmatrix}0&0&0&0&0&1\\0&0&0&0&1&0\\0&0&0&1&0&0\\0&0&1&0&0&0\\0&1&0&0&0&0\\1&0&0&0&0&0\end{bmatrix}$$
+which is obtained by reversing the order of the columns of the identity matrix $I_6$. Let $P=I_6+\alpha J_6$, where $\alpha$ is a non-negative real number. The value of $\alpha$ for which $\det(P)=0$ is ________.
+#Q 40 | Networks, Signals and Systems | Circuit Analysis | Easy | 12
+A Y-network has resistances of 10 Ω each in two of its arms, while the third arm has a resistance of 11 Ω. In the equivalent Δ-network, the lowest value (in Ω) among the three resistances is ________.
+#Q 41 | Networks, Signals and Systems | Circuit Analysis | Medium | 12
+A 230 V rms source supplies power to two loads connected in parallel. The first load draws 10 kW at 0.8 leading power factor and the second one draws 10 kVA at 0.8 lagging power factor. The complex power delivered by the source is
+(A) (18 + j 1.5) kVA
+(B) (18 − j 1.5) kVA
+(C) (20 + j 1.5) kVA
+(D) (20 − j 1.5) kVA
+#Q 42 | Networks, Signals and Systems | Continuous-time Signals | Easy | 13
+A periodic variable x is shown in the figure as a function of time. The root-mean-square (rms) value of x is _________.
+#FIG 13 0.35 0.103 0.71 0.208 | Periodic waveform rising linearly from 0 to 1 during T/2, then zero for T/2
+#Q 43 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 13
+In the circuit shown in the figure, the value of capacitor C (in mF) needed to have critically damped response $i(t)$ is________.
+#FIG 13 0.325 0.27 0.735 0.366 | Series RLC loop with 40 Ω, 4 H and capacitor C
+#Q 44 | Electronic Devices | BJT | Medium | 13
+A BJT is biased in forward active mode. Assume $V_{BE}=0.7$ V, $kT/q=25$ mV and reverse saturation current $I_S=10^{-13}$ A. The transconductance of the BJT (in mA/V) is __________.
+#Q 45 | Electronic Devices | P-N Junction and Zener Diode | Medium | 13
+The doping concentrations on the p-side and n-side of a silicon diode are $1\times10^{16}$ cm⁻³ and $1\times10^{17}$ cm⁻³, respectively. A forward bias of 0.3 V is applied to the diode. At T = 300 K, the intrinsic carrier concentration of silicon $n_i=1.5\times10^{10}$ cm⁻³ and $\dfrac{kT}{q}=26$ mV. The electron concentration at the edge of the depletion region on the p-side is
+(A) $2.3\times10^{9}$ cm⁻³
+(B) $1\times10^{16}$ cm⁻³
+(C) $1\times10^{17}$ cm⁻³
+(D) $2.25\times10^{6}$ cm⁻³
+#Q 46 | Electronic Devices | MOS Capacitor and MOSFET | Medium | 13
+A depletion type N-channel MOSFET is biased in its linear region for use as a voltage controlled resistor. Assume threshold voltage $V_{TH}=-0.5$ V, $V_{GS}=2.0$ V, $V_{DS}=5$ V, $W/L=100$, $C_{ox}=10^{-8}$ F/cm² and $\mu_n=800$ cm²/V-s. The value of the resistance of the voltage controlled resistor (in Ω) is __________.
+#Q 47 | Analog Circuits | Op-amp Circuits | Medium | 14
+In the voltage regulator circuit shown in the figure, the op-amp is ideal. The BJT has $V_{BE}=0.7$ V and $\beta=100$, and the zener voltage is 4.7 V. For a regulated output of 9 V, the value of R (in Ω) is _______.
+#FIG 14 0.155 0.142 0.515 0.298 | Series voltage regulator with op-amp, pass transistor, zener reference and feedback divider 1 kΩ and R
+#Q 48 | Analog Circuits | Op-amp Circuits | Medium | 14
+In the circuit shown, the op-amp has finite input impedance, infinite voltage gain and zero input offset voltage. The output voltage $V_{out}$ is
+(A) $-I_2(R_1+R_2)$
+(B) $I_2R_2$
+(C) $I_1R_2$
+(D) $-I_1(R_1+R_2)$
+#FIG 14 0.235 0.358 0.725 0.598 | Op-amp with R1 to ground and R2 feedback, currents I1 into the inverting and I2 into the non-inverting input
+#Q 49 | Analog Circuits | BJT and MOSFET Amplifiers | Hard | 15
+For the amplifier shown in the figure, the BJT parameters are $V_{BE}=0.7$ V, $\beta=200$, and thermal voltage $V_T=25$ mV. The voltage gain ($v_o/v_i$) of the amplifier is _______.
+#FIG 15 0.39 0.112 0.69 0.348 | Common-emitter amplifier with divider bias R1 = 33 kΩ, R2 = 11 kΩ, RC = 5 kΩ, RS = 10 Ω and bypassed RE = 1 kΩ
+#Q 50 | Digital Circuits | Combinational Circuits | Medium | 15
+The output F in the digital logic circuit shown in the figure is
+(A) $F=\overline{X}YZ+X\overline{Y}Z$
+(B) $F=\overline{X}Y\overline{Z}+X\overline{Y}\,\overline{Z}$
+(C) $F=\overline{X}\,\overline{Y}Z+XYZ$
+(D) $F=\overline{X}\,\overline{Y}\,\overline{Z}+XYZ$
+#FIG 15 0.385 0.428 0.665 0.58 | XOR of X and Y feeding both an XNOR with Z and an AND gate
+#Q 51 | Digital Circuits | Combinational Circuits | Medium | 15
+Consider the Boolean function, $F(w,x,y,z)=wy+xy+\overline{w}xyz+\overline{w}\,\overline{x}y+xz+\overline{x}\,\overline{y}\,\overline{z}$. Which one of the following is the complete set of essential prime implicants?
+(A) $w,\ y,\ xz,\ \overline{x}\,\overline{z}$
+(B) $w,\ y,\ xz$
+(C) $y,\ \overline{x}\,\overline{y}\,\overline{z}$
+(D) $y,\ xz,\ \overline{x}\,\overline{z}$
+#Q 52 | Digital Circuits | Sequential Circuits | Medium | 16
+The digital logic shown in the figure satisfies the given state diagram when Q1 is connected to input A of the XOR gate.
+
+Suppose the XOR gate is replaced by an XNOR gate. Which one of the following options preserves the state diagram?
+(A) Input A is connected to $\overline{Q2}$
+(B) Input A is connected to $Q2$
+(C) Input A is connected to $\overline{Q1}$ and S is complemented
+(D) Input A is connected to $\overline{Q1}$
+#FIG 16 0.153 0.105 0.70 0.252 | Two D flip-flops with an XOR gate, and the four-state transition diagram controlled by S
+#Q 53 | Networks, Signals and Systems | Discrete-time Signals | Medium | 16
+Let $x[n]=\left(-\dfrac19\right)^n u(n)-\left(-\dfrac13\right)^n u(-n-1)$. The Region of Convergence (ROC) of the z-transform of $x[n]$
+(A) is $|z|>\dfrac19$.
+(B) is $|z|<\dfrac13$.
+(C) is $\dfrac13>|z|>\dfrac19$.
+(D) does not exist.
+#Q 54 | Networks, Signals and Systems | Discrete-time Signals | Medium | 16
+Consider a discrete time periodic signal $x[n]=\sin\left(\dfrac{\pi n}{5}\right)$. Let $a_k$ be the complex Fourier series coefficients of $x[n]$. The coefficients $\{a_k\}$ are non-zero when $k=Bm\pm1$, where $m$ is any integer. The value of B is______.
+#Q 55 | Control Systems | Transient and Steady-state Analysis | Easy | 16
+A system is described by the following differential equation, where $u(t)$ is the input to the system and $y(t)$ is the output of the system.
+$$\dot y(t)+5y(t)=u(t)$$
+When $y(0)=1$ and $u(t)$ is a unit step function, $y(t)$ is
+(A) $0.2+0.8e^{-5t}$
+(B) $0.2-0.2e^{-5t}$
+(C) $0.8+0.2e^{-5t}$
+(D) $0.8-0.8e^{-5t}$
+#Q 56 | Control Systems | State Variable Analysis | Medium | 16
+Consider the state space model of a system, as given below
+$$\begin{bmatrix}\dot x_1\\\dot x_2\\\dot x_3\end{bmatrix}=\begin{bmatrix}-1&1&0\\0&-1&0\\0&0&-2\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}+\begin{bmatrix}0\\4\\0\end{bmatrix}u;\quad y=\begin{bmatrix}1&1&1\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}$$
+The system is
+(A) controllable and observable
+(B) uncontrollable and observable
+(C) uncontrollable and unobservable
+(D) controllable and unobservable
+#Q 57 | Control Systems | Frequency Response, Bode and Nyquist Plots | Medium | 17
+The phase margin in degrees of $G(s)=\dfrac{10}{(s+0.1)(s+1)(s+10)}$ calculated using the asymptotic Bode plot is ________.
+#Q 58 | Control Systems | Compensators and PID Controllers | Hard | 17
+For the following feedback system $G(s)=\dfrac{1}{(s+1)(s+2)}$. The 2%-settling time of the step response is required to be less than 2 seconds.
+
+Which one of the following compensators $C(s)$ achieves this?
+(A) $3\left(\dfrac{1}{s+5}\right)$
+(B) $5\left(\dfrac{0.03}{s}+1\right)$
+(C) $2(s+4)$
+(D) $4\left(\dfrac{s+8}{s+3}\right)$
+#FIG 17 0.37 0.185 0.69 0.252 | Unity negative feedback loop with compensator C(s) and plant G(s)
+#Q 59 | Engineering Mathematics | Probability and Statistics | Easy | 17
+Let X be a real-valued random variable with $E[X]$ and $E[X^2]$ denoting the mean values of X and $X^2$, respectively. The relation which always holds true is
+(A) $(E[X])^2>E[X^2]$
+(B) $E[X^2]\ge(E[X])^2$
+(C) $E[X^2]=(E[X])^2$
+(D) $E[X^2]>(E[X])^2$
+#Q 60 | Communications | Random Processes | Medium | 17
+Consider a random process $X(t)=\sqrt2\sin(2\pi t+\varphi)$, where the random phase $\varphi$ is uniformly distributed in the interval $[0,2\pi]$. The auto-correlation $E[X(t_1)X(t_2)]$ is
+(A) $\cos(2\pi(t_1+t_2))$
+(B) $\sin(2\pi(t_1-t_2))$
+(C) $\sin(2\pi(t_1+t_2))$
+(D) $\cos(2\pi(t_1-t_2))$
+#Q 61 | Communications | Digital Communications | Hard | 18
+Let $Q(\sqrt\gamma)$ be the BER of a BPSK system over an AWGN channel with two-sided noise power spectral density $N_0/2$. The parameter $\gamma$ is a function of bit energy and noise power spectral density.
+
+A system with two independent and identical AWGN channels with noise power spectral density $N_0/2$ is shown in the figure. The BPSK demodulator receives the sum of outputs of both the channels.
+
+If the BER of this system is $Q(b\sqrt\gamma)$, then the value of b is _____.
+#FIG 18 0.178 0.18 0.878 0.31 | BPSK modulator feeding two parallel AWGN channels whose outputs are added before the demodulator
+#Q 62 | Communications | Information Theory | Medium | 18
+A fair coin is tossed repeatedly until a 'Head' appears for the first time. Let L be the number of tosses to get this first 'Head'. The entropy H(L) in bits is ________.
+#Q 63 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Hard | 18
+In spherical coordinates, let $\hat a_\theta,\hat a_\phi$ denote unit vectors along the $\theta,\phi$ directions.
+$$\mathbf E=\frac{100}{r}\sin\theta\cos(\omega t-\beta r)\,\hat a_\theta\ \text{V/m}$$
+and
+$$\mathbf H=\frac{0.265}{r}\sin\theta\cos(\omega t-\beta r)\,\hat a_\phi\ \text{A/m}$$
+represent the electric and magnetic field components of the EM wave at large distances r from a dipole antenna, in free space. The average power (W) crossing the hemispherical shell located at $r=1$ km, $0\le\theta\le\pi/2$ is ________
+#Q 64 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 18
+For a parallel plate transmission line, let v be the speed of propagation and Z be the characteristic impedance. Neglecting fringe effects, a reduction of the spacing between the plates by a factor of two results in
+(A) halving of v and no change in Z
+(B) no changes in v and halving of Z
+(C) no change in both v and Z
+(D) halving of both v and Z
+#Q 65 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 18
+The input impedance of a $\dfrac{\lambda}{8}$ section of a lossless transmission line of characteristic impedance 50 Ω is found to be real when the other end is terminated by a load $Z_L(=R+jX)$ Ω. If X is 30 Ω, the value of R (in Ω) is _______

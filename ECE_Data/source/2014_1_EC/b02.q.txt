@@ -1,0 +1,58 @@
+#Q 23 | Analog Circuits | Op-amp Circuits | Easy | 10
+In the low-pass filter shown in the figure, for a cut-off frequency of 5 kHz, the value of $R_2$ (in kΩ) is _____________.
+#FIG 10 0.38 0.09 0.68 0.23 | Inverting op-amp low-pass filter with R1 = 1 kΩ, R2 in parallel with C = 10 nF
+#Q 24 | Digital Circuits | Combinational Circuits | Medium | 10
+In the following circuit employing pass transistor logic, all NMOS transistors are identical with a threshold voltage of 1 V. Ignoring the body-effect, the output voltages at P, Q and R are,
+(A) 4 V, 3 V, 2 V
+(B) 5 V, 5 V, 5 V
+(C) 4 V, 4 V, 4 V
+(D) 5 V, 4 V, 3 V
+#FIG 10 0.355 0.292 0.69 0.396 | Three series NMOS pass transistors with all gates at 5 V, input 5 V, nodes P, Q and R
+#Q 25 | Digital Circuits | Combinational Circuits | Medium | 10
+The Boolean expression $(X+Y)(X+\overline{Y}) + \overline{(X\overline{Y}) + \overline{X}}$ simplifies to
+(A) $X$
+(B) $Y$
+(C) $XY$
+(D) $X+Y$
+#Q 26 | Digital Circuits | Sequential Circuits | Medium | 10
+Five JK flip-flops are cascaded to form the circuit shown in Figure. Clock pulses at a frequency of 1 MHz are applied as shown. The frequency (in kHz) of the waveform at **Q3** is __________.
+#FIG 10 0.245 0.592 0.805 0.724 | Five JK flip-flops with J = K = 1 connected as a ripple counter, clock applied to the first
+#Q 27 | Networks, Signals and Systems | Discrete-time Signals | Medium | 10
+A discrete-time signal $x[n] = \sin(\pi^2 n)$, $n$ being an integer, is
+(A) periodic with period $\pi$.
+(B) periodic with period $\pi^2$.
+(C) periodic with period $\pi/2$.
+(D) not periodic.
+#Q 28 | Networks, Signals and Systems | Continuous-time Signals | Medium | 10
+Consider two real valued signals, $x(t)$ band-limited to [−500 Hz, 500 Hz] and $y(t)$ band-limited to [−1 kHz, 1 kHz]. For $z(t) = x(t)\cdot y(t)$, the Nyquist sampling frequency (in kHz) is ______.
+#Q 29 | Networks, Signals and Systems | LTI Systems | Easy | 11
+A continuous, linear time-invariant filter has an impulse response $h(t)$ described by
+$$h(t)=\begin{cases}3 & \text{for } 0\le t\le 3\\ 0 & \text{otherwise}\end{cases}$$
+When a constant input of value 5 is applied to this filter, the steady state output is _____.
+#Q 30 | Control Systems | Routh-Hurwitz Stability and Root Locus | Medium | 11
+The forward path transfer function of a unity negative feedback system is given by
+$$G(s)=\frac{K}{(s+2)(s-1)}$$
+The value of $K$ which will place both the poles of the closed-loop system at the same location, is ______.
+#Q 31 | Control Systems | Frequency Response, Bode and Nyquist Plots | Medium | 11
+Consider the feedback system shown in the figure. The Nyquist plot of $G(s)$ is also shown. Which one of the following conclusions is correct?
+(A) $G(s)$ is an all-pass filter
+(B) $G(s)$ is a strictly proper transfer function
+(C) $G(s)$ is a stable and minimum-phase transfer function
+(D) The closed-loop system is unstable for sufficiently large and positive $k$
+#FIG 11 0.19 0.343 0.83 0.428 | Unity feedback loop with gain k and G(s), with the Nyquist plot of G(jω), a circle that contains +1 but not −1
+#Q 32 | Communications | Digital Communications | Easy | 11
+In a code-division multiple access (CDMA) system with $N = 8$ chips, the maximum number of users who can be assigned mutually orthogonal signature sequences is ________
+#Q 33 | Communications | Information Theory | Easy | 11
+The capacity of a Binary Symmetric Channel (BSC) with cross-over probability 0.5 is ________
+#Q 34 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 11
+A two-port network has scattering parameters given by $[S]=\begin{bmatrix}s_{11}&s_{12}\\s_{21}&s_{22}\end{bmatrix}$. If the port-2 of the two-port is short circuited, the $s_{11}$ parameter for the resultant one-port network is
+(A) $\dfrac{s_{11}-s_{11}s_{22}+s_{12}s_{21}}{1+s_{22}}$
+(B) $\dfrac{s_{11}+s_{11}s_{22}-s_{12}s_{21}}{1+s_{22}}$
+(C) $\dfrac{s_{11}+s_{11}s_{22}+s_{12}s_{21}}{1-s_{22}}$
+(D) $\dfrac{s_{11}-s_{11}s_{22}+s_{12}s_{21}}{1-s_{22}}$
+#Q 35 | Electromagnetics | Maxwell's Equations | Easy | 11
+The force on a point charge $+q$ kept at a distance $d$ from the surface of an infinite grounded metal plate in a medium of permittivity $\epsilon$ is
+(A) 0
+(B) $\dfrac{q^2}{16\pi\epsilon d^2}$ away from the plate
+(C) $\dfrac{q^2}{16\pi\epsilon d^2}$ towards the plate
+(D) $\dfrac{q^2}{4\pi\epsilon d^2}$ towards the plate

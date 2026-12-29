@@ -1,0 +1,404 @@
+@Q 45 | Electronic Devices | BJT | Medium | 76
+Consider two BJTs biased at the same collector current with area $A_1=0.2$ µm × 0.2 µm and $A_2=300$ µm × 300 µm. Assuming that all other device parameters are identical, $kT/q=26$ mV, the intrinsic carrier concentration is $1\times10^{10}$ cm⁻³, and $q=1.6\times10^{-19}$ C, the difference between the base-emitter voltages (in mV) of the two BJTs (i.e., $V_{BE1}-V_{BE2}$) is _____.
+%C saturation current and area :: I_S is proportional to emitter area, so a smaller device needs a larger V_BE.
+%M $V_{BE}=V_T\ln\dfrac{I_C}{I_S}$, $\quad I_S\propto A$
+%U Express the voltage difference through the area ratio.
+%S **Step 1:** subtract the two expressions; $I_C$ cancels:
+$$V_{BE1}-V_{BE2}=V_T\ln\frac{I_{S2}}{I_{S1}}=V_T\ln\frac{A_2}{A_1}$$
+
+**Step 2:**
+$$\frac{A_2}{A_1}=\frac{300\times300}{0.2\times0.2}=2.25\times10^6$$
+
+**Step 3:**
+$$26\times\ln(2.25\times10^6)=26\times14.63=380\text{ mV}$$
+%F **380 mV**
+%X Using the ratio of side lengths instead of areas.
+%T At equal current, ΔVBE = VT ln(area ratio).
+@Q 46 | Electronic Devices | Carrier Transport | Medium | 77
+An N-type semiconductor having uniform doping is biased as shown in the figure.
+
+If $E_C$ is the lowest energy level of the conduction band, $E_V$ is the highest energy level of the valance band and $E_F$ is the Fermi level, which one of the following represents the energy band diagram for the biased N-type semiconductor?
+(A) Flat bands with a flat Fermi level
+(B) Flat bands with a tilted Fermi level
+(C) Bands and Fermi level rising from left to right
+(D) Bands and Fermi level falling from left to right
+#FIG 77 0.155 0.092 0.85 0.175 | N-type bar connected across a battery V
+#FIG 77 0.155 0.252 0.85 0.458 | Four candidate band diagrams A to D
+%C band tilting under bias :: An applied field tilts the bands; electron energy is lower at higher electric potential.
+%M $E_C(x)=\text{const}-q\,\psi(x)$
+%U Decide how an applied voltage changes the energy bands.
+%S **Step 1:** the battery sets up an electric field along the bar, so the potential changes linearly. The bands cannot stay flat.
+
+**Step 2:** the doping is uniform, so $E_C-E_F$ stays **constant**: the Fermi level (quasi-Fermi level) tilts **together** with the bands.
+
+**Step 3:** energy is lower towards the positive terminal (on the right here), so the lines fall from left to right.
+%F **Option D.**
+%oA Flat levels describe equilibrium with no applied voltage.
+%oB The bands themselves must tilt when there is an electric field.
+%oC This corresponds to the opposite battery polarity.
+%oD Parallel falling lines match the positive terminal at the right end.
+%T Electrons roll downhill towards the positive terminal.
+@Q 47 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 77
+Consider the common-collector amplifier in the figure (bias circuitry ensures that the transistor operates in forward active region, but has been omitted for simplicity). Let $I_C$ be the collector current, $V_{BE}$ be the base-emitter voltage and $V_T$ be the thermal voltage. Also, $g_m$ and $r_o$ are the small-signal transconductance and output resistance of the transistor, respectively. Which one of the following conditions ensures a nearly constant small signal voltage gain for a wide range of values of $R_E$?
+(A) $g_mR_E\ll1$
+(B) $I_CR_E\gg V_T$
+(C) $g_mr_o\gg1$
+(D) $V_{BE}\gg V_T$
+#FIG 77 0.46 0.59 0.61 0.719 | Emitter follower with resistor RE
+%C emitter follower gain :: The gain approaches one when g_m R_E is much larger than one.
+%M $A_v\approx\dfrac{g_mR_E}{1+g_mR_E}$, $\qquad g_m=\dfrac{I_C}{V_T}$
+%U Find the condition that makes the gain independent of RE.
+%S **Step 1:**
+$$A_v\approx\frac{g_mR_E}{1+g_mR_E}$$
+
+**Step 2:** if $g_mR_E\gg1$, then $A_v\approx1$ whatever $R_E$ is.
+
+**Step 3:** since $g_m=I_C/V_T$, this means
+$$I_CR_E\gg V_T$$
+%F **Option B.**
+%oA With gm RE much below one the gain is gm RE and varies directly with RE.
+%oB It is the same as gm RE being large, which pins the gain near unity.
+%oC The intrinsic gain condition does not involve RE at all.
+%oD VBE is always much larger than VT in active mode, whatever RE is.
+%T Follower gain ≈ 1 when the DC drop across RE is many times VT.
+@Q 48 | Analog Circuits | BJT and MOSFET Amplifiers | Easy | 77
+A BJT in a common-base configuration is used to amplify a signal received by a 50 Ω antenna. Assume $kT/q=25$ mV. The value of the collector bias current (in mA) required to match the input impedance of the amplifier to the impedance of the antenna is________.
+%C common-base input resistance :: It is about V_T divided by the bias current.
+%M $R_{in}\approx r_e=\dfrac{V_T}{I_C}$
+%U Choose the current that makes the input resistance 50 Ω.
+%S Looking into the emitter of a common-base stage we see $r_e=V_T/I_C$. **Step 1:** set $R_{in}=50\ \Omega$ to match the antenna.
+
+**Step 2:**
+$$I_C=\frac{25\text{ mV}}{50\ \Omega}=0.5\text{ mA}$$
+%F **0.5 mA**
+%T For a common-base stage the input resistance is about 25 mV divided by the collector current.
+@Q 49 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 78
+For the common collector amplifier shown in the figure, the BJT has high β, negligible $V_{CE(sat)}$, and $V_{BE}=0.7$ V. The maximum undistorted peak-to-peak output voltage $v_o$ (in Volts) is _______.
+#FIG 78 0.41 0.113 0.66 0.282 | Emitter follower with R1 = 5 kΩ, R2 = 10 kΩ, RE = 1 kΩ and 12 V supply
+%C output swing :: The swing is limited by saturation on one side and cut-off on the other.
+%U Find the operating point first, then both limits of the output swing.
+%S **Step 1:** high β, so $V_B=12\times\dfrac{10}{15}=8$ V.
+
+**Step 2:** $V_E=8-0.7=7.3$ V.
+
+**Step 3 - limits:**
+- upward (saturation): $12-7.3=4.7$ V
+- downward (cut-off): $7.3$ V
+
+**Step 4:** a symmetric signal is limited by the smaller one:
+$$V_{pp}=2\times4.7=9.4\text{ V}$$
+%F **9.4 V**
+%X Adding both limits to get 12 V; the signal would clip on the upper side first.
+%T Undistorted p-p = 2 × the smaller headroom.
+@Q 50 | Digital Circuits | Combinational Circuits | Medium | 78
+An 8-to-1 multiplexer is used to implement a logical function Y as shown in the figure. The output Y is given by
+(A) $Y=A\overline BC+A\overline CD$
+(B) $Y=\overline ABC+A\overline BD$
+(C) $Y=AB\overline C+\overline ACD$
+(D) $Y=\overline A\,\overline BD+A\overline BC$
+#FIG 78 0.155 0.366 0.44 0.569 | 8:1 multiplexer with data inputs 0, D, 0, D, 0, 0, 1, 0 and selects A, B, C
+%C multiplexer implementation :: The output is the sum of each select minterm times its data input.
+%M $Y=\sum m_i(A,B,C)\,I_i$
+%U Keep the non-zero data inputs and simplify.
+%S **Step 1 - non-zero inputs:**
+
+| Input | $ABC$ | Value |
+|---|---|---|
+| $I_1$ | 001 | $D$ |
+| $I_3$ | 011 | $D$ |
+| $I_6$ | 110 | 1 |
+
+**Step 2:**
+$$Y=\overline A\,\overline BCD+\overline ABCD+AB\overline C$$
+
+**Step 3:** combine the first two:
+$$Y=\overline ACD+AB\overline C$$
+%F **Option C.**
+%oA No selected input corresponds to the combination A = 1, B = 0, C = 1.
+%oB The terms do not match the three active data inputs of the multiplexer.
+%oC It collects minterms 1 and 3 with D and minterm 6 with 1.
+%oD Inputs 4 and 5, which have A = 1 and B = 0, are tied to zero.
+%T Write select values in binary with S2 as the MSB.
+@Q 51 | Digital Circuits | Combinational Circuits | Easy | 78
+A 16-bit ripple carry adder is realized using 16 identical full adders (FA) as shown in the figure. The carry-propagation delay of each FA is 12 ns and the sum-propagation delay of each FA is 15 ns. The worst case delay (in ns) of this 16-bit adder will be __________.
+#FIG 78 0.266 0.684 0.812 0.809 | Sixteen full adders connected as a ripple carry adder
+%C ripple carry delay :: The carry must travel through every stage before the last sum is ready.
+%M $t=(n-1)t_c+\max(t_s,t_c)$
+%U Find the longest path from input to output.
+%S **Step 1:** the carry ripples through FA0 to FA14: $15\times12=180$ ns.
+
+**Step 2:** the last stage then produces the sum in 15 ns (carry in 12 ns).
+
+**Step 3:**
+$$t=180+15=195\text{ ns}$$
+%F **195 ns**
+%X Using 16 × 12 = 192 ns and forgetting that the final sum is slower than the final carry.
+%T Worst path ends at the slower output of the last stage.
+@Q 52 | Digital Circuits | Computer Organization | Medium | 78
+An 8085 microprocessor executes "STA 1234H" with starting address location 1FFEH (STA copies the contents of the Accumulator to the 16-bit address location). While the instruction is fetched and executed, the sequence of values written at the address pins $A_{15}-A_8$ is
+(A) 1FH, 1FH, 20H, 12H
+(B) 1FH, FEH, 1FH, FFH, 12H
+(C) 1FH, 1FH, 12H, 12H
+(D) 1FH, 1FH, 12H, 20H, 12H
+%C 8085 machine cycles :: STA is a three-byte instruction with four machine cycles: opcode fetch, two operand reads and one memory write.
+%U List the address used in each machine cycle and take its high byte.
+%S | Machine cycle | Address | $A_{15}$–$A_8$ |
+|---|---|---|
+| Opcode fetch | 1FFEH | **1FH** |
+| Read low byte (34H) | 1FFFH | **1FH** |
+| Read high byte (12H) | 2000H | **20H** |
+| Memory write | 1234H | **12H** |
+%F **Option A.**
+%oA It lists the high byte of each of the four addresses in order.
+%oB The low address bytes appear on AD0 to AD7, not on the upper pins.
+%oC The third byte is at 2000H, so the high byte there is 20H.
+%oD There are four machine cycles, and 20H comes before the write to 12H.
+%T Watch for the page crossing from 1FFFH to 2000H.
+@Q 53 | Networks, Signals and Systems | LTI Systems | Medium | 79
+A stable linear time invariant (LTI) system has a transfer function $H(s)=\dfrac1{s^2+s-6}$. To make this system causal it needs to be cascaded with another LTI system having a transfer function $H_1(s)$. A correct choice for $H_1(s)$ among the following options is
+(A) $s+3$
+(B) $s-2$
+(C) $s-6$
+(D) $s+1$
+%C causality and stability :: A system can be both stable and causal only if all poles are in the left half plane.
+%U Cancel the right-half-plane pole with a zero.
+%S **Step 1:**
+$$H(s)=\frac{1}{(s+3)(s-2)}$$
+
+**Step 2:** stable means ROC $-3<\sigma<2$; the pole at $+2$ gives a left-sided (non-causal) part.
+
+**Step 3:** cancel it with $H_1=s-2$:
+$$HH_1=\frac1{s+3}$$
+which is causal and stable.
+%F **Option B.**
+%oA It cancels the stable pole and leaves the troublesome pole at +2.
+%oB It removes the right-half-plane pole that prevents causality.
+%oC The factor s - 6 does not cancel any pole of the system.
+%oD The factor s + 1 also leaves both original poles in place.
+%T Cancel the right-half-plane pole, not the left one.
+@Q 54 | Networks, Signals and Systems | LTI Systems | Medium | 79
+A causal LTI system has zero initial conditions and impulse response $h(t)$. Its input $x(t)$ and output $y(t)$ are related through the linear constant-coefficient differential equation
+$$\frac{d^2y(t)}{dt^2}+\alpha\frac{dy(t)}{dt}+\alpha^2y(t)=x(t)$$
+Let another signal $g(t)$ be defined as
+$$g(t)=\alpha^2\int_0^th(\tau)d\tau+\frac{dh(t)}{dt}+\alpha h(t)$$
+If $G(s)$ is the Laplace transform of $g(t)$, then the number of poles of $G(s)$ is _____.
+%C Laplace properties :: Integration divides by s and differentiation multiplies by s.
+%U Express G(s) in terms of H(s) and simplify.
+%S **Step 1:** $H(s)=\dfrac{1}{s^2+\alpha s+\alpha^2}$
+
+**Step 2:** $h(0)=0$ for this second-order system, so
+$$G(s)=\left(\frac{\alpha^2}{s}+s+\alpha\right)H(s)$$
+
+**Step 3:**
+$$G(s)=\frac{s^2+\alpha s+\alpha^2}{s}H(s)=\frac1s$$
+
+Only **one** pole, at $s=0$.
+%F **1**
+%X Counting three poles without noticing that the two poles of H(s) cancel.
+%T Simplify fully before counting poles.
+@Q 55 | Networks, Signals and Systems | Discrete-time Signals | Medium | 79
+The N-point DFT X of a sequence $x[n]$, $0\le n\le N-1$ is given by
+$$X[k]=\frac1{\sqrt N}\sum_{n=0}^{N-1}x[n]e^{-j\frac{2\pi}{N}nk},\quad0\le k\le N-1$$
+Denote this relation as $X=DFT(x)$. For $N=4$, which one of the following sequences satisfies $DFT(DFT(x))=x$?
+(A) $x=[1\ 2\ 3\ 4]$
+(B) $x=[1\ 2\ 3\ 2]$
+(C) $x=[1\ 3\ 2\ 2]$
+(D) $x=[1\ 2\ 2\ 3]$
+%C duality of the unitary DFT :: Applying the unitary DFT twice reverses the sequence circularly.
+%M $DFT(DFT(x))[n]=x[(-n)\bmod N]$
+%U Find the sequence that is circularly symmetric.
+%S **Step 1:** DFT twice gives $x[-n]$ modulo 4.
+
+**Step 2:** we need $x[n]=x[(-n)\bmod4]$. For $N=4$ this means
+$$x[1]=x[3]$$
+
+**Step 3:** only $[1,2,3,2]$ has equal second and fourth samples.
+%F **Option B.**
+%oA Reversing it circularly gives [1 4 3 2], which differs from x.
+%oB Its second and fourth samples are equal, so it is circularly even.
+%oC Here x[1] = 3 while x[3] = 2, so the symmetry fails.
+%oD Here x[1] = 2 while x[3] = 3, so the symmetry fails.
+%T Check only x[1] = x[N−1], x[2] = x[N−2], and so on.
+@Q 56 | Control Systems | State Variable Analysis | Easy | 79
+The state transition matrix $\phi(t)$ of a system $\begin{bmatrix}\dot x_1\\\dot x_2\end{bmatrix}=\begin{bmatrix}0&1\\0&0\end{bmatrix}\begin{bmatrix}x_1\\x_2\end{bmatrix}$ is
+(A) $\begin{bmatrix}t&1\\1&0\end{bmatrix}$
+(B) $\begin{bmatrix}1&0\\t&1\end{bmatrix}$
+(C) $\begin{bmatrix}0&1\\1&t\end{bmatrix}$
+(D) $\begin{bmatrix}1&t\\0&1\end{bmatrix}$
+%C matrix exponential :: For a nilpotent matrix the exponential series stops after a few terms.
+%M $\phi(t)=e^{At}=I+At+\dfrac{A^2t^2}{2}+\ldots$
+%U Expand the matrix exponential of At and keep the non-zero terms.
+%S The state transition matrix is the exponential of At. **Step 1:** multiplying A by itself gives $A^2=0$.
+
+**Step 2:**
+$$e^{At}=I+At=\begin{bmatrix}1&t\\0&1\end{bmatrix}$$
+
+**Check:** $\phi(0)=I$ ✓
+%F **Option D.**
+%oA At t = 0 this is not the identity matrix, which is required.
+%oB The t appears in the lower corner, which corresponds to the transpose of A.
+%oC At t = 0 it swaps the states instead of leaving them unchanged.
+%oD It equals I + At and satisfies both the equation and the initial condition.
+%T First test: φ(0) must be the identity.
+@Q 57 | Control Systems | Routh-Hurwitz Stability and Root Locus | Easy | 79
+Consider a transfer function $G_p(s)=\dfrac{ps^2+3ps-2}{s^2+(3+p)s+(2-p)}$ with p a positive real parameter. The maximum value of p until which $G_p$ remains stable is ________.
+%C second-order stability :: All coefficients of the denominator must be positive.
+%U Apply the stability condition to the denominator only.
+%S **Step 1:** stability depends on the **denominator**.
+
+**Step 2:** need $3+p>0$ (true for $p>0$) and $2-p>0$.
+
+**Step 3:** $p<2$, so the limit is 2.
+%F **2**
+%X Including the numerator coefficients; zeros do not affect stability.
+%T Second order: stable iff all coefficients have the same sign.
+@Q 58 | Control Systems | Routh-Hurwitz Stability and Root Locus | Medium | 80
+The characteristic equation of a unity negative feedback system is $1+KG(s)=0$. The open loop transfer function $G(s)$ has one pole at 0 and two poles at −1. The root locus of the system for varying K is shown in the figure.
+
+The constant damping ratio line, for ξ=0.5, intersects the root locus at point A. The distance from the origin to point A is given as 0.5. The value of K at point A is ________ .
+#FIG 80 0.276 0.128 0.745 0.466 | Root locus with poles at 0 and −1, damping line ξ = 0.5 and point A
+%C magnitude condition :: On the root locus, K equals the product of the distances to the poles divided by the distances to the zeros.
+%M $K=|s|\,|s+1|^2$
+%U Find the coordinates of A and apply the magnitude condition.
+%S **Step 1:** $\xi=0.5$ means the line makes $60^\circ$ with the negative real axis. With distance 0.5:
+$$s_A=-0.25+j0.433$$
+
+**Step 2 - distance to the pole at 0:** 0.5.
+
+**Step 3 - distance to $-1$:**
+$$|s+1|=\sqrt{0.75^2+0.433^2}=0.866$$
+
+**Step 4:**
+$$K=0.5\times0.866^2=0.375$$
+%F **0.375**
+%X Using the distance to the double pole only once.
+%T Repeated poles count as many times as their order.
+@Q 59 | Communications | Digital Communications | Medium | 80
+Consider a communication scheme where the binary valued signal X satisfies $P\{X=+1\}=0.75$ and $P\{X=-1\}=0.25$. The received signal Y = X + Z, where Z is a Gaussian random variable with zero mean and variance $\sigma^2$. The received signal Y is fed to the threshold detector. The output of the threshold detector $\hat X$ is:
+$$\hat X=\begin{cases}+1,&Y>\tau\\-1,&Y\le\tau\end{cases}$$
+To achieve a minimum probability of error $P\{\hat X\ne X\}$, the threshold τ should be
+(A) strictly positive
+(B) zero
+(C) strictly negative
+(D) strictly positive, zero, or strictly negative depending on the nonzero value of $\sigma^2$
+%C MAP threshold :: With unequal priors the threshold shifts away from the more likely symbol.
+%M $\tau=\dfrac{\sigma^2}{2}\ln\dfrac{P(-1)}{P(+1)}$
+%U Determine the sign of the optimum threshold.
+%S **Step 1:**
+$$\tau=\frac{\sigma^2}{2}\ln\frac{0.25}{0.75}=-\frac{\sigma^2}{2}\ln3$$
+
+**Step 2:** $\sigma^2>0$, so $\tau<0$ for every non-zero noise variance.
+
+**Intuition:** +1 is more likely, so we give it a larger decision region.
+%F **Option C - strictly negative.**
+%oA A positive threshold would enlarge the region of the less likely symbol.
+%oB Zero is optimum only when both symbols are equally likely.
+%oC The logarithm of 1/3 is negative, so the threshold is below zero.
+%oD The variance changes the size of the shift but never its sign.
+%T Threshold moves towards the less probable symbol.
+@Q 60 | Communications | Information Theory | Easy | 81
+Consider the Z-channel given in the figure. The input is 0 or 1 with equal probability.
+
+If the output is 0, the probability that the input is also 0 equals ______________
+#FIG 81 0.308 0.098 0.57 0.195 | Z-channel: 0 goes to 0 with probability 1; 1 goes to 0 with 0.25 and to 1 with 0.75
+%C Bayes' theorem :: Compare the two ways in which the output 0 can occur.
+%M $P(X=0\mid Y=0)=\dfrac{P(0)P(0|0)}{P(Y=0)}$
+%U Find the posterior probability of input 0.
+%S Output 0 can come from input 0 (always) or from input 1 (when the channel errs). **Step 1:**
+$$P(Y=0)=0.5\times1+0.5\times0.25=0.625$$
+
+**Step 2:**
+$$P(X=0\mid Y=0)=\frac{0.5}{0.625}=0.8$$
+%F **0.8**
+%T Posterior = favourable path ÷ all paths to that output.
+@Q 61 | Communications | Digital Communications | Medium | 81
+An M-level PSK modulation scheme is used to transmit independent binary digits over a band-pass channel with bandwidth 100 kHz. The bit rate is 200 kbps and the system characteristic is a raised-cosine spectrum with 100% excess bandwidth. The minimum value of M is ________.
+%C bandwidth of raised-cosine PSK :: A passband raised-cosine signal occupies (1 + α) times the symbol rate.
+%M $B=R_s(1+\alpha)$, $\qquad R_s=\dfrac{R_b}{\log_2M}$
+%U Find the largest symbol rate and the bits per symbol needed.
+%S **Step 1:** $\alpha=1$, so $B=2R_s\le100$ kHz, giving $R_s\le50$ ksym/s.
+
+**Step 2:**
+$$\log_2M\ge\frac{200}{50}=4$$
+
+**Step 3:** $M=16$
+%F **16**
+%X Using the baseband formula B = Rs(1 + α)/2, which halves the required bits per symbol.
+%T Passband bandwidth is twice the baseband bandwidth.
+@Q 62 | Communications | Digital Communications | Hard | 81
+Consider a discrete-time channel $Y=X+Z$, where the additive noise Z is signal-dependent. In particular, given the transmitted symbol $X\in\{-a,+a\}$ at any instant, the noise sample Z is chosen independently from a Gaussian distribution with mean βX and unit variance. Assume a threshold detector with zero threshold at the receiver.
+
+When β = 0, the BER was found to be $Q(a)=1\times10^{-8}$.
+($Q(v)=\dfrac1{\sqrt{2\pi}}\int_v^\infty e^{-u^2/2}du$, and for $v>1$, use $Q(v)\approx e^{-v^2/2}$)
+
+When β = −0.3, the BER is closest to
+(A) $10^{-7}$
+(B) $10^{-6}$
+(C) $10^{-4}$
+(D) $10^{-2}$
+%C effective signal mean :: The noise mean adds to the signal, shrinking the distance to the threshold.
+%M $Y\mid X\sim\mathcal N((1+\beta)X,\,1)$
+%U Find the new argument of the Q function.
+%S **Step 1:** mean of $Y$ is $(1-0.3)X=0.7X$, so BER $=Q(0.7a)$.
+
+**Step 2:** from $e^{-a^2/2}=10^{-8}$: $\dfrac{a^2}{2}=8\ln10=18.42$.
+
+**Step 3:**
+$$Q(0.7a)\approx e^{-0.49\times18.42}=e^{-9.03}$$
+
+**Step 4:** $\approx1.2\times10^{-4}$
+%F **Option C - 10⁻⁴.**
+%oA This would correspond to a signal reduction of only a few percent.
+%oB A BER of one millionth needs a factor near 0.87, not 0.7.
+%oC The exponent scales by 0.49, taking 10 to the -8 to about 10 to the -4.
+%oD The BER would be this high only if the signal were roughly halved.
+%T With Q(v) ≈ e^(−v²/2), scaling v by k raises the BER to the power k².
+@Q 63 | Electromagnetics | Maxwell's Equations | Easy | 81
+The electric field (assumed to be one-dimensional) between two points A and B is shown. Let $\psi_A$ and $\psi_B$ be the electrostatic potentials at A and B, respectively. The value of $\psi_B-\psi_A$ in Volts is ________.
+#FIG 81 0.37 0.629 0.715 0.792 | Field rising linearly from 20 kV/cm to 40 kV/cm over 5 µm between A and B
+%C potential from field :: The potential difference is minus the area under the E versus x graph.
+%M $\psi_B-\psi_A=-\displaystyle\int_A^BE\,dx$
+%U Find the area of the trapezium and apply the minus sign.
+%S **Step 1:** area of trapezium $=\dfrac{20+40}{2}$ kV/cm $\times\,5$ µm.
+
+**Step 2:** $30\times10^3$ V/cm $\times\,5\times10^{-4}$ cm $=15$ V.
+
+**Step 3:**
+$$\psi_B-\psi_A=-15\text{ V}$$
+%F **−15 V**
+%X Dropping the negative sign. Potential falls in the direction of the field.
+%T E = −dψ/dx, so integrate with a minus sign.
+@Q 64 | Engineering Mathematics | Vector Analysis | Medium | 81
+Given $\vec F=z\hat a_x+x\hat a_y+y\hat a_z$. If S represents the portion of the sphere $x^2+y^2+z^2=1$ for $z\ge0$, then $\displaystyle\int_S\nabla\times\vec F\cdot\vec{ds}$ is______________.
+%C Stokes' theorem :: The flux of a curl through a surface equals the circulation around its boundary.
+%M $\displaystyle\int_S(\nabla\times\vec F)\cdot d\vec s=\oint_C\vec F\cdot d\vec l$
+%U Replace the hemisphere integral by a line integral on the unit circle.
+%S **Step 1:** the boundary is the circle $x^2+y^2=1$, $z=0$.
+
+**Step 2:** on it $F=0\,\hat a_x+x\,\hat a_y+y\,\hat a_z$ and $dz=0$:
+$$\oint x\,dy$$
+
+**Step 3:** this is the enclosed area:
+$$\pi(1)^2=3.14$$
+%F **3.14**
+%T ∮x dy over a closed curve = enclosed area.
+@Q 65 | Electromagnetics | Maxwell's Equations | Medium | 82
+If $\vec E=-(2y^3-3yz^2)\hat x-(6xy^2-3xz^2)\hat y+(6xyz)\hat z$ is the electric field in a source free region, a valid expression for the electrostatic potential is
+(A) $xy^3-yz^2$
+(B) $2xy^3-xyz^2$
+(C) $y^3+xyz^2$
+(D) $2xy^3-3xyz^2$
+%C electrostatic potential :: The field is the negative gradient of the potential.
+%M $\vec E=-\nabla V$
+%U Find V whose gradient is the negative of E.
+%S **Step 1:** $\dfrac{\partial V}{\partial x}=2y^3-3yz^2\Rightarrow V=2xy^3-3xyz^2+f(y,z)$
+
+**Step 2:** $\dfrac{\partial V}{\partial y}=6xy^2-3xz^2$ ✓ so $f_y=0$.
+
+**Step 3:** $\dfrac{\partial V}{\partial z}=-6xyz=-E_z$ ✓ so $f_z=0$.
+%F **Option D.**
+%oA Its x derivative is y cubed, not the required 2y cubed minus 3yz squared.
+%oB Its x derivative has the coefficient of yz squared equal to 1 instead of 3.
+%oC Its x derivative is yz squared, which does not match Ex at all.
+%oD All three partial derivatives reproduce the given field components.
+%T Differentiate the options: checking ∂V/∂x alone usually decides.

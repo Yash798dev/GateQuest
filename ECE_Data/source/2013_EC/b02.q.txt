@@ -1,0 +1,149 @@
+#Q 34 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 7
+The return loss of a device is found to be 20 dB. The voltage standing wave ratio (VSWR) and magnitude of reflection coefficient are respectively
+(A) 1.22 and 0.1
+(B) 0.81 and 0.1
+(C) −1.22 and 0.1
+(D) 2.44 and 0.2
+#Q 35 | Communications | Digital Communications | Medium | 7
+Let $g(t)=e^{-\pi t^2}$, and h(t) is a filter matched to g(t). If g(t) is applied as input to h(t), then the Fourier transform of the output is
+(A) $e^{-\pi f^2}$
+(B) $e^{-\pi f^2/2}$
+(C) $e^{-\pi|f|}$
+(D) $e^{-2\pi f^2}$
+#Q 36 | Engineering Mathematics | Probability and Statistics | Medium | 8
+Let U and V be two independent zero mean Gaussian random variables of variances $\dfrac14$ and $\dfrac19$ respectively. The probability $P(3V\ge2U)$ is
+(A) 4/9
+(B) 1/2
+(C) 2/3
+(D) 5/9
+#Q 37 | Engineering Mathematics | Linear Algebra | Medium | 8
+Let A be an m × n matrix and B an n × m matrix. It is given that $\det(I_m+AB)=\det(I_n+BA)$, where $I_k$ is the k × k identity matrix. Using the above property, the determinant of the matrix given below is
+$$\begin{bmatrix}2&1&1&1\\1&2&1&1\\1&1&2&1\\1&1&1&2\end{bmatrix}$$
+(A) 2
+(B) 5
+(C) 8
+(D) 16
+#Q 38 | Networks, Signals and Systems | Circuit Analysis | Medium | 8
+In the circuit shown below, if the source voltage $V_S=100\angle53.13°$ V then the Thevenin's equivalent voltage in Volts as seen by the load resistance $R_L$ is
+(A) 100∠90°
+(B) 800∠0°
+(C) 800∠90°
+(D) 100∠60°
+#FIG 8 0.19 0.465 0.87 0.612 | Two coupled loops with dependent sources j40I2 and 10VL1 and load RL = 10 Ω
+#Q 39 | Control Systems | Transient and Steady-state Analysis | Medium | 8
+The open-loop transfer function of a dc motor is given as $\dfrac{\omega(s)}{V_a(s)}=\dfrac{10}{1+10s}$. When connected in feedback as shown below, the approximate value of $K_a$ that will reduce the time constant of the closed loop system by one hundred times as compared to that of the open-loop system is
+(A) 1
+(B) 5
+(C) 10
+(D) 100
+#FIG 8 0.30 0.762 0.75 0.857 | Unity feedback loop with gain Ka and motor 10/(1+10s)
+#Q 40 | Analog Circuits | Diode Circuits | Medium | 9
+In the circuit shown below, the knee current of the ideal Zener diode is 10 mA. To maintain 5 V across $R_L$, the minimum value of $R_L$ in Ω and the minimum power rating of the Zener diode in mW, respectively, are
+(A) 125 and 125
+(B) 125 and 250
+(C) 250 and 125
+(D) 250 and 250
+#FIG 9 0.36 0.155 0.69 0.363 | 10 V source, 100 Ω series resistor, 5 V Zener and load RL
+#Q 41 | Networks, Signals and Systems | Circuit Analysis | Medium | 9
+The following arrangement consists of an ideal transformer and an attenuator which attenuates by a factor of 0.8. An ac voltage $V_{WX1}=100$ V is applied across WX to get an open circuit voltage $V_{YZ1}$ across YZ. Next, an ac voltage $V_{YZ2}=100$ V is applied across YZ to get an open circuit voltage $V_{WX2}$ across WX. Then, $V_{YZ1}/V_{WX1}$, $V_{WX2}/V_{YZ2}$ are respectively,
+(A) 125/100 and 80/100
+(B) 100/100 and 80/100
+(C) 100/100 and 100/100
+(D) 80/100 and 80/100
+#FIG 9 0.41 0.533 0.65 0.627 | 1:1.25 ideal transformer feeding a tapped resistor with output terminals Y and Z
+#Q 42 | Networks, Signals and Systems | Circuit Analysis | Easy | 9
+Two magnetically uncoupled inductive coils have Q factors $q_1$ and $q_2$ at the chosen operating frequency. Their respective resistances are $R_1$ and $R_2$. When connected in series, their effective Q factor at the same operating frequency is
+(A) $q_1+q_2$
+(B) $(1/q_1)+(1/q_2)$
+(C) $(q_1R_1+q_2R_2)/(R_1+R_2)$
+(D) $(q_1R_2+q_2R_1)/(R_1+R_2)$
+#Q 43 | Networks, Signals and Systems | LTI Systems | Easy | 9
+The impulse response of a continuous time system is given by $h(t)=\delta(t-1)+\delta(t-3)$. The value of the step response at t = 2 is
+(A) 0
+(B) 1
+(C) 2
+(D) 3
+#Q 44 | Electronic Devices | MOS Capacitor and MOSFET | Medium | 10
+The small-signal resistance (i.e., $dV_B/dI_D$) in kΩ offered by the n-channel MOSFET M shown in the figure below, at a bias point of $V_B=2$ V is (device data for M: $k_N=\mu_nC'_{ox}(W/L)=40$ µA/V², threshold voltage $V_{TN}=1$ V, and neglect body effect and channel length modulation effects)
+(A) 12.5
+(B) 25
+(C) 50
+(D) 100
+#FIG 10 0.45 0.185 0.60 0.342 | Diode-connected n-channel MOSFET
+#Q 45 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 10
+The ac schematic of an NMOS common-source stage is shown in the figure below, where part of the biasing circuits has been omitted for simplicity. For the n-channel MOSFET M, the transconductance $g_m=1$ mA/V, and body effect and channel length modulation effect are to be neglected. The lower cutoff frequency in Hz of the circuit is approximately at
+(A) 8
+(B) 32
+(C) 50
+(D) 200
+#FIG 10 0.40 0.458 0.65 0.692 | Common-source stage with RD = 10 kΩ, coupling capacitor 1 µF and load RL = 10 kΩ
+#Q 46 | Engineering Mathematics | Differential Equations | Medium | 11
+A system is described by the differential equation $\dfrac{d^2y}{dt^2}+5\dfrac{dy}{dt}+6y(t)=x(t)$. Let x(t) be a rectangular pulse given by
+$$x(t)=\begin{cases}1&0<t<2\\0&\text{otherwise}\end{cases}$$
+Assuming that y(0) = 0 and $\dfrac{dy}{dt}=0$ at t = 0, the Laplace transform of y(t) is
+(A) $\dfrac{e^{-2s}}{s(s+2)(s+3)}$
+(B) $\dfrac{1-e^{-2s}}{s(s+2)(s+3)}$
+(C) $\dfrac{e^{-2s}}{(s+2)(s+3)}$
+(D) $\dfrac{1-e^{-2s}}{(s+2)(s+3)}$
+#Q 47 | Networks, Signals and Systems | LTI Systems | Medium | 11
+A system described by a linear, constant coefficient, ordinary, first order differential equation has an exact solution given by y(t) for t > 0, when the forcing function is x(t) and the initial condition is y(0). If one wishes to modify the system so that the solution becomes −2y(t) for t > 0, we need to
+(A) change the initial condition to −y(0) and the forcing function to 2x(t)
+(B) change the initial condition to 2y(0) and the forcing function to −x(t)
+(C) change the initial condition to $j\sqrt2\,y(0)$ and the forcing function to $j\sqrt2\,x(t)$
+(D) change the initial condition to −2y(0) and the forcing function to −2x(t)
+#Q 48 | Engineering Mathematics | Probability and Statistics | Medium | 11
+Consider two identically distributed zero-mean random variables U and V. Let the cumulative distribution functions of U and 2V be F(x) and G(x) respectively. Then, for all values of x
+(A) $F(x)-G(x)\le0$
+(B) $F(x)-G(x)\ge0$
+(C) $(F(x)-G(x))\cdot x\le0$
+(D) $(F(x)-G(x))\cdot x\ge0$
+#Q 49 | Networks, Signals and Systems | Discrete-time Signals | Medium | 11
+The DFT of a vector [a b c d] is the vector [α β γ δ]. Consider the product
+$$[p\ q\ r\ s]=[a\ b\ c\ d]\begin{bmatrix}a&b&c&d\\d&a&b&c\\c&d&a&b\\b&c&d&a\end{bmatrix}$$
+The DFT of the vector [p q r s] is a scaled version of
+(A) $[\alpha^2\ \beta^2\ \gamma^2\ \delta^2]$
+(B) $[\sqrt\alpha\ \sqrt\beta\ \sqrt\gamma\ \sqrt\delta]$
+(C) $[\alpha+\beta\ \ \beta+\delta\ \ \delta+\gamma\ \ \gamma+\alpha]$
+(D) $[\alpha\ \beta\ \gamma\ \delta]$
+#Q 50 | Control Systems | Transfer Function, Block Diagram and Signal Flow Graph | Medium | 12
+The signal flow graph for a system is given below. The transfer function $\dfrac{Y(s)}{U(s)}$ for this system is
+(A) $\dfrac{s+1}{5s^2+6s+2}$
+(B) $\dfrac{s+1}{s^2+6s+2}$
+(C) $\dfrac{s+1}{s^2+4s+2}$
+(D) $\dfrac{1}{5s^2+6s+2}$
+#FIG 12 0.33 0.15 0.71 0.31 | Signal flow graph with two forward paths and feedback gains −2 and −4
+#Q 51 | Analog Circuits | Op-amp Circuits | Medium | 12
+In the circuit shown below the op-amps are ideal. Then $V_{out}$ in Volts is
+(A) 4
+(B) 6
+(C) 8
+(D) 10
+#FIG 12 0.29 0.425 0.76 0.635 | Two cascaded op-amp stages with inputs −2 V and +1 V
+#Q 52 | Digital Circuits | Combinational Circuits | Medium | 12
+In the circuit shown below, $Q_1$ has negligible collector-to-emitter saturation voltage and the diode drops negligible voltage across it under forward bias. If $V_{cc}$ is +5 V, X and Y are digital signals with 0 V as logic 0 and $V_{cc}$ as logic 1, then the Boolean expression for Z is
+(A) $XY$
+(B) $\overline XY$
+(C) $X\overline Y$
+(D) $\overline{XY}$
+#FIG 12 0.40 0.728 0.66 0.862 | Transistor inverter with a diode from output Z to input Y
+#Q 53 | Analog Circuits | Diode Circuits | Hard | 13
+A voltage $1000\sin\omega t$ Volts is applied across YZ. Assuming ideal diodes, the voltage measured across WX in Volts, is
+(A) $\sin\omega t$
+(B) $(\sin\omega t+|\sin\omega t|)/2$
+(C) $(\sin\omega t-|\sin\omega t|)/2$
+(D) 0 for all t
+#FIG 13 0.41 0.142 0.64 0.262 | Diode bridge with 1 kΩ in series with Y and 1 kΩ between W and X
+#Q 54 | Networks, Signals and Systems | Circuit Analysis | Medium | 13
+Three capacitors $C_1$, $C_2$ and $C_3$ whose values are 10 µF, 5 µF, and 2 µF respectively, have breakdown voltages of 10 V, 5 V, and 2 V respectively. For the interconnection shown below, the maximum safe voltage in Volts that can be applied across the combination, and the corresponding total charge in µC stored in the effective capacitance across the terminals are respectively,
+(A) 2.8 and 36
+(B) 7 and 119
+(C) 2.8 and 32
+(D) 7 and 80
+#FIG 13 0.43 0.41 0.62 0.482 | C2 and C3 in series, in parallel with C1
+#Q 55 | Digital Circuits | Semiconductor Memories | Medium | 14
+There are four chips each of 1024 bytes connected to a 16 bit address bus as shown in the figure below. RAMs 1, 2, 3 and 4 respectively are mapped to addresses
+(A) 0C00H-0FFFH, 1C00H-1FFFH, 2C00H-2FFFH, 3C00H-3FFFH
+(B) 1800H-1FFFH, 2800H-2FFFH, 3800H-3FFFH, 4800H-4FFFH
+(C) 0500H-08FFH, 1500H-18FFH, 3500H-38FFH, 5500H-58FFH
+(D) 0800H-0BFFH, 1800H-1BFFH, 2800H-2BFFH, 3800H-3BFFH
+#FIG 14 0.17 0.158 0.87 0.515 | Four 1 KB RAM chips selected by a 2 to 4 decoder driven by address lines A10 to A15

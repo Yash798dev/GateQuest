@@ -1,0 +1,668 @@
+# GATE 2013 EC - b02
+
+=== 2013 | EC | 1 | EC | 34
+status: review
+derived: A
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: return loss and VSWR
+Return loss gives the reflection coefficient magnitude, which fixes the VSWR.
+@@ formulas | Key formulas
+$RL=-20\log|\Gamma|$, $\qquad S=\dfrac{1+|\Gamma|}{1-|\Gamma|}$
+@@ understanding | Understanding the question
+Convert the return loss into Γ and then find the VSWR.
+@@ solution | Step-by-step solution
+Return loss measures how far the reflected wave is below the incident wave, in decibels. **Step 1:**
+$$20=-20\log|\Gamma|\Rightarrow|\Gamma|=0.1$$
+
+**Step 2:**
+$$S=\frac{1.1}{0.9}=1.22$$
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+A reflection coefficient of 0.1 gives a VSWR of 1.1 divided by 0.9.
+@@ option B | incorrect
+VSWR can never be less than one; this inverts the ratio.
+@@ option C | incorrect
+VSWR is a ratio of magnitudes and can never be negative.
+@@ option D | incorrect
+These values double both quantities and do not match 20 dB.
+@@ takeaways | GATE takeaway
+20 dB return loss means |Γ| = 0.1.
+
+=== 2013 | EC | 1 | EC | 35
+status: review
+derived: D
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: matched filter
+Its frequency response is the conjugate of the signal spectrum, so the output spectrum is |G(f)| squared.
+@@ formulas | Key formulas
+$H(f)=G^*(f)$, $\qquad e^{-\pi t^2}\leftrightarrow e^{-\pi f^2}$
+@@ understanding | Understanding the question
+Multiply the signal spectrum by the matched filter response.
+@@ solution | Step-by-step solution
+**Step 1:** $G(f)=e^{-\pi f^2}$, a Gaussian transforms into itself.
+
+**Step 2:** $H(f)=G^*(f)=e^{-\pi f^2}$ (ignoring the delay factor).
+
+**Step 3:**
+$$Y(f)=G(f)H(f)=e^{-2\pi f^2}$$
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+This is the spectrum of g(t) alone and omits the matched filter.
+@@ option B | incorrect
+The exponents add when spectra multiply, so they do not halve.
+@@ option C | incorrect
+A Gaussian spectrum keeps f squared in the exponent, not its magnitude.
+@@ option D | correct
+Multiplying two identical Gaussian spectra doubles the exponent.
+@@ takeaways | GATE takeaway
+Matched filter output spectrum is the energy spectral density.
+
+=== 2013 | EC | 1 | EC | 36
+status: review
+derived: B
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: symmetry of zero-mean Gaussians
+Any linear combination of independent zero-mean Gaussians is a zero-mean Gaussian.
+@@ understanding | Understanding the question
+Define W = 3V − 2U and use its symmetry about zero.
+@@ solution | Step-by-step solution
+**Step 1:** let $W=3V-2U$. It is Gaussian with mean $0$.
+
+**Step 2:** its variance is $9\cdot\tfrac19+4\cdot\tfrac14=2$, although the value is not needed.
+
+**Step 3:** a zero-mean Gaussian is symmetric, so $P(W\ge0)=\tfrac12$.
+@@ final | Final answer
+**Option B - 1/2.**
+@@ option A | incorrect
+4/9 is the ratio of the variances, which is not a probability here.
+@@ option B | correct
+The difference is symmetric about zero, giving an even chance.
+@@ option C | incorrect
+2/3 would need the combination to have a positive mean.
+@@ option D | incorrect
+5/9 has no basis, since the variances do not shift the mean.
+@@ takeaways | GATE takeaway
+Zero mean and symmetric: P(W ≥ 0) = 1/2.
+
+=== 2013 | EC | 1 | EC | 37
+status: review
+derived: B
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: Sylvester determinant identity
+A rank-one update of the identity has a scalar determinant formula.
+@@ formulas | Key formulas
+$\det(I_m+ab^T)=1+b^Ta$
+@@ understanding | Understanding the question
+Write the matrix as the identity plus an all-ones matrix.
+@@ solution | Step-by-step solution
+**Step 1:** $M=I_4+\mathbf1\mathbf1^T$, where $\mathbf1$ is a column of four ones.
+
+**Step 2:**
+$$\det M=\det(I_1+\mathbf1^T\mathbf1)$$
+
+**Step 3:**
+$$=1+4=5$$
+@@ final | Final answer
+**Option B - 5.**
+@@ option A | incorrect
+2 is the diagonal entry, not the determinant of the whole matrix.
+@@ option B | correct
+The identity reduces the problem to the single number 1 + 4.
+@@ option C | incorrect
+8 does not follow from the eigenvalues 5, 1, 1 and 1.
+@@ option D | incorrect
+16 is the product of the diagonal entries, ignoring the off-diagonals.
+@@ takeaways | GATE takeaway
+Identity plus all-ones of size n has determinant n + 1.
+
+=== 2013 | EC | 1 | EC | 38
+status: review
+derived: C
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: Thevenin voltage with dependent sources
+Open the load and solve for the controlling quantities.
+@@ understanding | Understanding the question
+With the load open, I2 is zero; find VL1 and then the dependent source voltage.
+@@ solution | Step-by-step solution
+**Step 1:** open $R_L$, so $I_2=0$ and the source $j40I_2=0$.
+
+**Step 2:**
+$$I_1=\frac{100\angle53.13°}{3+j4}=\frac{100\angle53.13°}{5\angle53.13°}=20\angle0°$$
+
+**Step 3:** $V_{L1}=j4\,I_1=80\angle90°$
+
+**Step 4:** no drop across the open right loop, so
+$$V_{th}=10V_{L1}=800\angle90°$$
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+The factor 10 of the dependent source has not been applied correctly.
+@@ option B | incorrect
+The angle of the inductor voltage leads the current by 90 degrees.
+@@ option C | correct
+Ten times the inductor voltage of 80 volts at 90 degrees gives this.
+@@ option D | incorrect
+Neither the magnitude nor the angle matches the circuit equations.
+@@ takeaways | GATE takeaway
+Open the load first; it often removes a dependent source.
+
+=== 2013 | EC | 1 | EC | 39
+status: review
+derived: C
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: time constant under feedback
+Negative feedback divides the time constant by one plus the loop gain.
+@@ formulas | Key formulas
+$\tau_{cl}=\dfrac{\tau}{1+K_aK}$
+@@ understanding | Understanding the question
+Write the closed-loop time constant and set it to one hundredth of the open-loop value.
+@@ solution | Step-by-step solution
+**Step 1:**
+$$T(s)=\frac{10K_a}{10s+1+10K_a}$$
+
+**Step 2:** $\tau_{cl}=\dfrac{10}{1+10K_a}$; required $\tau_{cl}=\dfrac{10}{100}=0.1$ s.
+
+**Step 3:** $1+10K_a=100\Rightarrow K_a=9.9\approx10$
+@@ final | Final answer
+**Option C - 10.**
+@@ option A | incorrect
+With Ka = 1 the time constant falls only about eleven times.
+@@ option B | incorrect
+With Ka = 5 the time constant falls about fifty-one times.
+@@ option C | correct
+It gives a reduction of 101 times, very close to the requirement.
+@@ option D | incorrect
+With Ka = 100 the reduction would be about a thousand times.
+@@ takeaways | GATE takeaway
+Time constant shrinks by (1 + loop gain).
+
+=== 2013 | EC | 1 | EC | 40
+status: review
+derived: B
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: Zener regulator limits
+The load may take all current except the knee current; the Zener takes everything when the load is removed.
+@@ understanding | Understanding the question
+Find the series current, then treat the two extreme load conditions.
+@@ solution | Step-by-step solution
+**Step 1:** series current $=\dfrac{10-5}{100}=50$ mA.
+
+**Step 2 - minimum $R_L$:** the Zener needs at least 10 mA, so $I_{L,max}=40$ mA:
+$$R_{L,min}=\frac{5}{40\text{ mA}}=125\ \Omega$$
+
+**Step 3 - worst-case power:** with no load the Zener carries 50 mA:
+$$P=5\times50=250\text{ mW}$$
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The rating of 125 mW would be exceeded when the load is disconnected.
+@@ option B | correct
+It satisfies both the knee current and the no-load power condition.
+@@ option C | incorrect
+A minimum load of 250 Ω is not required, and the rating is too low.
+@@ option D | incorrect
+The power is right, but the load can go down to 125 Ω.
+@@ takeaways | GATE takeaway
+Size the Zener for open load; size RL for knee current.
+
+=== 2013 | EC | 1 | EC | 41
+status: review
+derived: B
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: non-reciprocal looking behaviour of dividers
+An open port draws no current, so the attenuator works in one direction only.
+@@ understanding | Understanding the question
+Analyse the forward and reverse directions separately with open outputs.
+@@ solution | Step-by-step solution
+**Forward:** the transformer gives $125$ V across the whole resistor; the tap takes 0.8 of it:
+$$V_{YZ}=100\text{ V}$$
+
+**Reverse:** 100 V at Y-Z. With WX open the ideal winding draws **no current**, so the upper part of the resistor has no drop. The winding therefore sees 100 V:
+$$V_{WX}=\frac{100}{1.25}=80\text{ V}$$
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The forward ratio omits the attenuation of 0.8 applied by the tap.
+@@ option B | correct
+The forward gain is 1.25 × 0.8 and the reverse gain is 1/1.25.
+@@ option C | incorrect
+The reverse path does not include the attenuator, so it is not unity.
+@@ option D | incorrect
+The forward path includes the step-up of 1.25 and gives unity.
+@@ takeaways | GATE takeaway
+No current means no voltage drop: the divider does not reverse.
+
+=== 2013 | EC | 1 | EC | 42
+status: review
+derived: C
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: quality factor in series
+Reactances add and resistances add, and Q is their ratio.
+@@ formulas | Key formulas
+$q=\dfrac{\omega L}{R}$
+@@ understanding | Understanding the question
+Express each reactance through Q and R, then combine.
+@@ solution | Step-by-step solution
+**Step 1:** $\omega L_1=q_1R_1$, $\omega L_2=q_2R_2$.
+
+**Step 2:** in series,
+$$Q=\frac{\omega(L_1+L_2)}{R_1+R_2}$$
+
+**Step 3:**
+$$Q=\frac{q_1R_1+q_2R_2}{R_1+R_2}$$
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+Q factors do not add; identical coils in series keep the same Q.
+@@ option B | incorrect
+Reciprocals of Q do not add for a series connection of coils.
+@@ option C | correct
+It is the resistance-weighted average of the two quality factors.
+@@ option D | incorrect
+Each Q must be weighted by its own resistance, not the other one.
+@@ takeaways | GATE takeaway
+Series Q is a weighted average, between q1 and q2.
+
+=== 2013 | EC | 1 | EC | 43
+status: review
+derived: B
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: step response
+It is the running integral of the impulse response.
+@@ formulas | Key formulas
+$s(t)=\displaystyle\int_{-\infty}^th(\tau)\,d\tau=u(t-1)+u(t-3)$
+@@ understanding | Understanding the question
+Integrate the two impulses and evaluate at t = 2.
+@@ solution | Step-by-step solution
+**Step 1:** each shifted impulse integrates to a shifted step:
+$$s(t)=u(t-1)+u(t-3)$$
+
+**Step 2:** at $t=2$: the first step is on, the second is not.
+$$s(2)=1$$
+@@ final | Final answer
+**Option B - 1.**
+@@ option A | incorrect
+The first impulse at t = 1 has already occurred by t = 2.
+@@ option B | correct
+Only the impulse at t = 1 has been accumulated by this time.
+@@ option C | incorrect
+The step response reaches the value 2 only after the second impulse arrives at t = 3.
+@@ option D | incorrect
+The step response can never exceed 2 with two unit impulses.
+@@ takeaways | GATE takeaway
+Count the impulses that have already happened.
+
+=== 2013 | EC | 1 | EC | 44
+status: review
+derived: B
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: diode-connected MOSFET
+With gate tied to drain it is always in saturation and behaves like a resistance 1/g_m.
+@@ formulas | Key formulas
+$I_D=\dfrac{k_N}{2}(V_B-V_T)^2$, $\qquad r=\dfrac1{g_m}=\dfrac1{k_N(V_B-V_T)}$
+@@ understanding | Understanding the question
+Differentiate the saturation current with respect to the applied voltage.
+@@ solution | Step-by-step solution
+**Step 1:** $V_{GS}=V_{DS}=V_B$, so the device is saturated.
+
+**Step 2:**
+$$g_m=\frac{dI_D}{dV_B}=40\,\mu\text{A/V}^2\times(2-1)=40\ \mu\text S$$
+
+**Step 3:**
+$$r=\frac1{40\times10^{-6}}=25\text{ k}\Omega$$
+@@ final | Final answer
+**Option B - 25 kΩ.**
+@@ option A | incorrect
+This would correspond to a transconductance of 80 microsiemens.
+@@ option B | correct
+The reciprocal of a 40 microsiemens transconductance is 25 kΩ.
+@@ option C | incorrect
+This uses a transconductance of 20 microsiemens, half the correct value.
+@@ option D | incorrect
+This is the DC ratio of voltage to current, not the incremental resistance.
+@@ mistakes | Common mistakes
+Using V/I (100 kΩ), which is the DC resistance and not the small-signal one.
+@@ takeaways | GATE takeaway
+Diode-connected MOSFET: small-signal resistance 1/gm.
+
+=== 2013 | EC | 1 | EC | 45
+status: review
+derived: A
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: coupling capacitor cut-off
+The pole is set by the capacitor and the total resistance seen across its terminals.
+@@ formulas | Key formulas
+$f_L=\dfrac1{2\pi(R_D+R_L)C}$
+@@ understanding | Understanding the question
+Find the resistance seen by the capacitor with the input set to zero.
+@@ solution | Step-by-step solution
+**Step 1:** with $v_i=0$ the transistor current source is open ($r_o=\infty$).
+
+**Step 2:** the capacitor sees $R_D+R_L=20$ kΩ.
+
+**Step 3:**
+$$f_L=\frac1{2\pi\times20\times10^3\times10^{-6}}=7.96\text{ Hz}$$
+@@ final | Final answer
+**Option A - 8 Hz.**
+@@ option A | correct
+The capacitor with 20 kΩ gives a corner just under 8 Hz.
+@@ option B | incorrect
+This would need an effective resistance of only about 5 kΩ.
+@@ option C | incorrect
+This follows from 1/(RC) without the factor 2π, using 20 kΩ.
+@@ option D | incorrect
+This would need a resistance below 1 kΩ around the capacitor.
+@@ mistakes | Common mistakes
+Using only one of the 10 kΩ resistors, which gives about 16 Hz.
+@@ takeaways | GATE takeaway
+The transconductance does not set this corner; the resistances do.
+
+=== 2013 | EC | 1 | EC | 46
+status: review
+derived: B
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: Laplace transform of a pulse
+A rectangular pulse is a step minus a delayed step.
+@@ formulas | Key formulas
+$x(t)=u(t)-u(t-2)\Rightarrow X(s)=\dfrac{1-e^{-2s}}{s}$
+@@ understanding | Understanding the question
+Transform both sides with zero initial conditions.
+@@ solution | Step-by-step solution
+**Step 1:**
+$$(s^2+5s+6)Y(s)=X(s)$$
+
+**Step 2:** $X(s)=\dfrac{1-e^{-2s}}{s}$
+
+**Step 3:**
+$$Y(s)=\frac{1-e^{-2s}}{s(s+2)(s+3)}$$
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+Only the delayed step is included and the initial step is missing.
+@@ option B | correct
+It combines the pulse transform with the system transfer function.
+@@ option C | incorrect
+Both the first step and the factor 1/s of a step are missing.
+@@ option D | incorrect
+The factor 1/s from the transform of the pulse has been dropped.
+@@ takeaways | GATE takeaway
+Pulse of width T: (1 − e^(−sT))/s.
+
+=== 2013 | EC | 1 | EC | 47
+status: review
+derived: D
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: linearity
+Scaling both the input and the initial condition by a constant scales the whole response.
+@@ formulas | Key formulas
+$y=y_{zi}[y(0)]+y_{zs}[x]$
+@@ understanding | Understanding the question
+Require the zero-input and zero-state parts to scale by the same factor.
+@@ solution | Step-by-step solution
+**Step 1:** the response is the sum of a part proportional to $y(0)$ and a part proportional to $x(t)$.
+
+**Step 2:** to multiply the total by $-2$, **both** parts must be multiplied by $-2$.
+
+**Step 3:** so use $-2y(0)$ and $-2x(t)$.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+The two parts would be scaled by −1 and 2, not by a common factor.
+@@ option B | incorrect
+The two parts would be scaled by 2 and −1, which does not give −2y.
+@@ option C | incorrect
+This scales by j times root 2, which is not equal to −2.
+@@ option D | correct
+Scaling both causes by −2 scales the complete solution by −2.
+@@ takeaways | GATE takeaway
+Linear system: scale all causes to scale the effect.
+
+=== 2013 | EC | 1 | EC | 48
+status: review
+derived: D
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: CDF of a scaled variable
+Stretching a variable by 2 compresses the argument of its CDF by 2.
+@@ formulas | Key formulas
+$G(x)=P(2V\le x)=F(x/2)$
+@@ understanding | Understanding the question
+Compare F(x) with F(x/2) for positive and negative x.
+@@ solution | Step-by-step solution
+**Step 1:** $G(x)=F(x/2)$.
+
+**Step 2:** a CDF never decreases.
+- $x>0$: $x>x/2$, so $F(x)-G(x)\ge0$
+- $x<0$: $x<x/2$, so $F(x)-G(x)\le0$
+
+**Step 3:** in both cases $(F-G)\,x\ge0$.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+This fails for positive x, where F(x) is at least F(x/2).
+@@ option B | incorrect
+This fails for negative x, where F(x) is at most F(x/2).
+@@ option C | incorrect
+The sign of the product is the opposite of what monotonicity gives.
+@@ option D | correct
+Since a CDF never decreases, F(x) − F(x/2) always carries the same sign as x.
+@@ takeaways | GATE takeaway
+Sketch both CDFs: the wider variable crosses over at zero.
+
+=== 2013 | EC | 1 | EC | 49
+status: review
+derived: A
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: circular convolution
+Multiplying by a circulant matrix performs a circular convolution.
+@@ formulas | Key formulas
+$x\circledast x\ \leftrightarrow\ X[k]^2$
+@@ understanding | Understanding the question
+Recognise the matrix product as the sequence convolved with itself.
+@@ solution | Step-by-step solution
+**Step 1:** $p=a\cdot a+b\cdot d+c\cdot c+d\cdot b$, which is the circular convolution of $[a\,b\,c\,d]$ with itself at index 0.
+
+**Step 2:** the other entries follow the same pattern.
+
+**Step 3:** circular convolution in time is multiplication of DFTs, so the DFT is $[\alpha^2\,\beta^2\,\gamma^2\,\delta^2]$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Convolving a sequence with itself squares each DFT coefficient.
+@@ option B | incorrect
+A square root would correspond to undoing a convolution.
+@@ option C | incorrect
+Adding neighbouring coefficients corresponds to modulation in time.
+@@ option D | incorrect
+This would be the case only if the matrix were the identity.
+@@ takeaways | GATE takeaway
+Circulant matrix ⇔ circular convolution.
+
+=== 2013 | EC | 1 | EC | 50
+status: review
+derived: A
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: Mason's gain formula
+Sum the forward paths and divide by the determinant built from the loops.
+@@ formulas | Key formulas
+$T=\dfrac{\sum P_k\Delta_k}{\Delta}$, $\quad\Delta=1-\sum L+\ldots$
+@@ understanding | Understanding the question
+List the forward paths and all loops of the graph.
+@@ solution | Step-by-step solution
+**Forward paths:** $P_1=s^{-2}$, $P_2=s^{-1}$.
+
+**Loops** (all touch each other):
+- $-4s^{-1}$ and $-4$
+- $-2s^{-2}$ and $-2s^{-1}$
+
+**Determinant:**
+$$\Delta=1+\frac4s+4+\frac2{s^2}+\frac2s=5+\frac6s+\frac2{s^2}$$
+
+**Result:**
+$$T=\frac{s^{-1}+s^{-2}}{\Delta}=\frac{s+1}{5s^2+6s+2}$$
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It includes all four loops and both forward paths.
+@@ option B | incorrect
+The loop of gain −4 through the unity branch has been left out.
+@@ option C | incorrect
+This misses some loops and has the wrong coefficients.
+@@ option D | incorrect
+The second forward path through the unity branch is missing.
+@@ mistakes | Common mistakes
+Missing the constant loop of gain −4 through the unity branch.
+@@ takeaways | GATE takeaway
+Parallel branches create extra paths and extra loops.
+
+=== 2013 | EC | 1 | EC | 51
+status: review
+derived: C
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: cascaded op-amp stages
+Solve each stage with the virtual short and pass its output to the next.
+@@ understanding | Understanding the question
+Find the output of the first stage by superposition, then apply the gain of the second.
+@@ solution | Step-by-step solution
+**Stage 1:** $V_+=1$ V (no current into the input), so $V_-=1$ V.
+$$\frac{-2-1}{1\text k}=\frac{1-V_{o1}}{1\text k}\Rightarrow V_{o1}=4\text{ V}$$
+
+**Stage 2:** non-inverting amplifier with gain $1+\dfrac{1\text k}{1\text k}=2$:
+$$V_{out}=2\times4=8\text{ V}$$
+@@ final | Final answer
+**Option C - 8 V.**
+@@ option A | incorrect
+4 V appears at the output of the first op-amp, but the second stage still doubles it.
+@@ option B | incorrect
+This ignores the contribution of the +1 V applied at the first non-inverting input.
+@@ option C | correct
+The first stage gives 4 V and the second doubles it.
+@@ option D | incorrect
+This does not follow from the node equations of either stage.
+@@ takeaways | GATE takeaway
+Superposition: −(−2) + 2(1) = 4 for stage one.
+
+=== 2013 | EC | 1 | EC | 52
+status: review
+derived: B
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: transistor-diode logic
+The output is low if either the transistor or the diode pulls it down.
+@@ understanding | Understanding the question
+Find the logic level of Z for every combination of the inputs X and Y.
+@@ solution | Step-by-step solution
+**Step 1:** $X=1$: $Q_1$ saturates, so $Z=0$.
+
+**Step 2:** $X=0$, $Y=0$: the diode conducts to 0 V, so $Z=0$.
+
+**Step 3:** $X=0$, $Y=1$: transistor off and diode off, so $Z=1$.
+
+**Step 4:**
+$$Z=\overline X\,Y$$
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+With X = 1 the transistor pulls Z low, so X cannot appear uncomplemented.
+@@ option B | correct
+Z is high only when the transistor is off and the diode is not conducting.
+@@ option C | incorrect
+The roles of X and Y are interchanged in this expression.
+@@ option D | incorrect
+This would be high for X = 0, Y = 0, but the diode holds Z low then.
+@@ takeaways | GATE takeaway
+Wired connections of pull-downs act as AND.
+
+=== 2013 | EC | 1 | EC | 53
+status: review
+derived: D
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: diode bridge symmetry
+Conducting ideal diodes are shorts, and blocked diodes leave no current path.
+@@ understanding | Understanding the question
+Examine each half cycle and see which diodes can conduct.
+@@ solution | Step-by-step solution
+**Positive half ($Y>Z$):** current from Y would have to enter the top node, but both top diodes have their **cathodes** there. All diodes are off, no current flows, so $V_{WX}=0$.
+
+**Negative half ($Z>Y$):** both bottom diodes and both top diodes conduct symmetrically. Ideal diodes make W, X and Z the same node, so $V_{WX}=0$.
+
+Hence $V_{WX}=0$ at all times.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+No current ever flows through the resistor between W and X.
+@@ option B | incorrect
+During positive half cycles every diode is reverse biased.
+@@ option C | incorrect
+During negative half cycles W and X are shorted together by the diodes.
+@@ option D | correct
+In both half cycles the two terminals are at the same potential.
+@@ takeaways | GATE takeaway
+Check diode directions before assuming a rectifier.
+
+=== 2013 | EC | 1 | EC | 54
+status: review
+derived: C
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: breakdown in series capacitors
+Series capacitors carry the same charge, so the smallest Q = CV limit governs.
+@@ formulas | Key formulas
+$Q_{max}=CV_{br}$
+@@ understanding | Understanding the question
+Find the charge limit of the series branch and then the total charge.
+@@ solution | Step-by-step solution
+**Step 1:** charge limits: $C_2$: $25$ µC, $C_3$: $4$ µC. The series branch is limited to **4 µC**.
+
+**Step 2:**
+$$V=\frac45+\frac42=2.8\text{ V}$$
+(below the 10 V rating of $C_1$).
+
+**Step 3:** $C_{eq}=10+\dfrac{5\times2}{7}=11.43$ µF
+
+**Step 4:** $Q=11.43\times2.8=32$ µC
+@@ final | Final answer
+**Option C - 2.8 V and 32 µC.**
+@@ option A | incorrect
+The voltage is right but the total charge is 32 and not 36 microcoulombs.
+@@ option B | incorrect
+Adding the two breakdown voltages ignores how series capacitors divide voltage.
+@@ option C | correct
+The 2 µF capacitor sets the limit, giving 2.8 V and 32 µC.
+@@ option D | incorrect
+Seven volts would put far more than 2 V across the smallest capacitor.
+@@ takeaways | GATE takeaway
+In series, the capacitor with the smallest CV breaks first.
+
+=== 2013 | EC | 1 | EC | 55
+status: review
+derived: D
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: address decoding
+Lines fed to the enable logic have fixed values; select lines choose the chip.
+@@ understanding | Understanding the question
+Find the fixed address bits, then vary the two select bits.
+@@ solution | Step-by-step solution
+**Step 1:** the AND gate requires $A_{10}=0$, $A_{11}=1$, $A_{14}=0$, $A_{15}=0$.
+
+**Step 2:** select inputs $S_1=A_{13}$, $S_0=A_{12}$.
+
+**Step 3:** with $A_9$–$A_0$ free:
+
+| RAM | $A_{13}A_{12}$ | Range |
+|---|---|---|
+| 1 | 00 | 0800H-0BFFH |
+| 2 | 01 | 1800H-1BFFH |
+| 3 | 10 | 2800H-2BFFH |
+| 4 | 11 | 3800H-3BFFH |
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+These ranges would need A10 to be 1, but it passes through an inverter.
+@@ option B | incorrect
+Each range here spans 2 KB, although each chip holds only 1 KB.
+@@ option C | incorrect
+These start addresses do not fall on 1 KB boundaries.
+@@ option D | correct
+Each range is 1 KB long with A11 high and A10 low.
+@@ takeaways | GATE takeaway
+A 1 KB chip spans 400H addresses.

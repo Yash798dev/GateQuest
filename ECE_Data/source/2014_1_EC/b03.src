@@ -1,0 +1,659 @@
+@Q 36 | Engineering Mathematics | Calculus | Easy | 12
+The Taylor series expansion of $3\sin x + 2\cos x$ is
+(A) $2+3x-x^2-\dfrac{x^3}{2}+\ldots$
+(B) $2-3x+x^2-\dfrac{x^3}{2}+\ldots$
+(C) $2+3x+x^2+\dfrac{x^3}{2}+\ldots$
+(D) $2-3x-x^2+\dfrac{x^3}{2}+\ldots$
+%C Maclaurin series :: Expand sine and cosine separately and add them.
+%M $\sin x=x-\dfrac{x^3}{6}+\ldots$, $\quad\cos x=1-\dfrac{x^2}{2}+\ldots$
+%U Write the series about x = 0 up to the cubic term.
+%S **Step 1 - sine part.**
+$$3\sin x=3x-\frac{3x^3}{6}=3x-\frac{x^3}{2}$$
+
+**Step 2 - cosine part.**
+$$2\cos x=2-\frac{2x^2}{2}=2-x^2$$
+
+**Step 3 - add in order of powers.**
+$$2+3x-x^2-\frac{x^3}{2}+\ldots$$
+%F **Option A.**
+%oA It has the correct constant, linear, quadratic and cubic terms.
+%oB The linear term must be +3x because the slope of 3 sin x at zero is +3.
+%oC Both the quadratic and cubic terms of sine and cosine series are negative.
+%oD The linear term has the wrong sign and so does the cubic term.
+%T Check f(0) and f'(0) first; they often remove three options at once.
+@Q 37 | Networks, Signals and Systems | Continuous-time Signals | Hard | 12
+For a function $g(t)$, it is given that $\displaystyle\int_{-\infty}^{+\infty} g(t)e^{-j\omega t}\,dt=\omega e^{-2\omega^2}$ for any real value $\omega$. If $y(t)=\displaystyle\int_{-\infty}^{t} g(\tau)\,d\tau$, then $\displaystyle\int_{-\infty}^{+\infty} y(t)\,dt$ is
+(A) 0
+(B) $-j$
+(C) $-\dfrac{j}{2}$
+(D) $\dfrac{j}{2}$
+%C Fourier transform of an integral :: The total area of a signal equals its Fourier transform at zero frequency.
+%M $\displaystyle y(t)=\int_{-\infty}^{t}g \;\Rightarrow\; Y(\omega)=\frac{G(\omega)}{j\omega}+\pi G(0)\delta(\omega)$, $\quad\displaystyle\int y\,dt=Y(0)$
+%U Find Y(0) using the integration property.
+%S **Step 1 - what we want.** $\int y(t)\,dt=Y(0)$.
+
+**Step 2 - integration property.** Here $G(\omega)=\omega e^{-2\omega^2}$, so $G(0)=0$ and the impulse term vanishes.
+$$Y(\omega)=\frac{G(\omega)}{j\omega}$$
+
+**Step 3 - simplify.**
+$$Y(\omega)=\frac{\omega e^{-2\omega^2}}{j\omega}=-j\,e^{-2\omega^2}$$
+
+**Step 4 - set $\omega=0$.** $Y(0)=-j$
+%F **Option B - $-j$.**
+%X Putting $\omega=0$ into $G(\omega)$ and answering 0. We need the transform of $y$, not of $g$.
+%oA G(0) is zero, but the area of y depends on the slope of G at zero.
+%oB Dividing by j omega and letting omega tend to zero gives -j.
+%oC A factor of one half would appear only if the transform itself contained it.
+%oD Both the factor of one half and the sign are wrong; 1/j equals -j.
+%T Area under a signal = its transform at ω = 0.
+@Q 38 | Engineering Mathematics | Calculus | Easy | 12
+The volume under the surface $z(x,y)=x+y$ and above the triangle in the x-y plane defined by $\{0\le y\le x \text{ and } 0\le x\le 12\}$ is _________.
+%C double integrals :: Integrate over the inner variable first, using the region's limits.
+%M $V=\displaystyle\iint_R z(x,y)\,dy\,dx$
+%U Set up the double integral of z = x + y over the given triangle and evaluate it.
+%S **Step 1 - limits.** For each $x$ from 0 to 12, $y$ runs from 0 to $x$.
+
+**Step 2 - inner integral.**
+$$\int_0^x (x+y)\,dy=x^2+\frac{x^2}{2}=\frac{3x^2}{2}$$
+
+**Step 3 - outer integral.**
+$$V=\int_0^{12}\frac{3x^2}{2}\,dx=\frac{x^3}{2}\Big|_0^{12}=\frac{1728}{2}=864$$
+%F **864**
+%T For a flat surface, volume = base area × height at the centroid: 72 × (8 + 4) = 864.
+@Q 39 | Engineering Mathematics | Linear Algebra | Medium | 12
+Consider the matrix
+$$J_6=\begin{bmatrix}0&0&0&0&0&1\\0&0&0&0&1&0\\0&0&0&1&0&0\\0&0&1&0&0&0\\0&1&0&0&0&0\\1&0&0&0&0&0\end{bmatrix}$$
+which is obtained by reversing the order of the columns of the identity matrix $I_6$. Let $P=I_6+\alpha J_6$, where $\alpha$ is a non-negative real number. The value of $\alpha$ for which $\det(P)=0$ is ________.
+%C eigenvalues of a shifted matrix :: $\det(I+\alpha J)=0$ exactly when $-1/\alpha$ is an eigenvalue of $J$.
+%U Find the value of α that makes the matrix I + αJ singular.
+%S **Step 1 - a property of $J$.** Reversing twice restores the order, so $J^2=I$. Hence its eigenvalues are only $\pm1$.
+
+**Step 2 - eigenvalues of $P$.** They are $1+\alpha\lambda$, that is $1+\alpha$ and $1-\alpha$.
+
+**Step 3 - singular condition.** One of them must be zero. Since $\alpha\ge0$,
+$$1-\alpha=0\Rightarrow\alpha=1$$
+
+**Visual check:** with $\alpha=1$, the first and last rows of $P$ are identical, so the determinant is 0.
+%F **1**
+%T Do not expand a 6×6 determinant; use J² = I.
+@Q 40 | Networks, Signals and Systems | Circuit Analysis | Easy | 12
+A Y-network has resistances of 10 Ω each in two of its arms, while the third arm has a resistance of 11 Ω. In the equivalent Δ-network, the lowest value (in Ω) among the three resistances is ________.
+%C star-delta conversion :: Each delta resistance is the sum of pairwise products divided by the opposite star arm.
+%M $R_\Delta=\dfrac{R_1R_2+R_2R_3+R_3R_1}{R_{opposite}}$
+%U Convert the given star (Y) network into its delta equivalent and pick the smallest resistance.
+%S **Step 1 - sum of products.**
+$$N=(10)(10)+(10)(11)+(11)(10)=320$$
+
+**Step 2 - which divisor gives the smallest value?** The largest one, 11 Ω.
+
+**Step 3 - compute.**
+$$R_{min}=\frac{320}{11}=29.09\ \Omega$$
+
+The other two are $320/10=32\ \Omega$ each.
+%F **29.09 Ω**
+%X Using the delta-to-star formula by mistake; delta values are always **larger** than the star values.
+%T Common numerator, divide by the opposite arm.
+@Q 41 | Networks, Signals and Systems | Circuit Analysis | Medium | 12
+A 230 V rms source supplies power to two loads connected in parallel. The first load draws 10 kW at 0.8 leading power factor and the second one draws 10 kVA at 0.8 lagging power factor. The complex power delivered by the source is
+(A) (18 + j 1.5) kVA
+(B) (18 − j 1.5) kVA
+(C) (20 + j 1.5) kVA
+(D) (20 − j 1.5) kVA
+%C complex power :: Parallel loads add their real powers and their reactive powers separately.
+%M $S=P+jQ$, $\ Q=P\tan\phi$; $Q>0$ lagging, $Q<0$ leading
+%U Find the real and reactive power of each load, then add them for the source.
+%S **Load 1:** given in **kW**, so $P_1=10$ kW. With $\cos\phi=0.8$, $\tan\phi=0.75$. Leading means capacitive:
+$$S_1=10-j7.5$$
+
+**Load 2:** given in **kVA**, so $|S_2|=10$.
+$$P_2=10(0.8)=8,\qquad Q_2=10(0.6)=6$$
+Lagging means inductive: $S_2=8+j6$.
+
+**Total:**
+$$S=(10+8)+j(-7.5+6)=18-j1.5\text{ kVA}$$
+%F **Option B - (18 − j1.5) kVA.**
+%X Treating "10 kW" and "10 kVA" as the same thing, or swapping the signs of leading and lagging.
+%oA The capacitive load supplies more reactive power than the inductive load absorbs, so Q is negative.
+%oB Real powers add to 18 kW and the net reactive power is -1.5 kvar.
+%oC The real power is 18 kW, not 20 kW, because the second load's 10 is apparent power.
+%oD The reactive part is right but the real part wrongly adds 10 and 10.
+%T Read the unit: kW is P, kVA is |S|, kvar is Q.
+@Q 42 | Networks, Signals and Systems | Continuous-time Signals | Easy | 13
+A periodic variable x is shown in the figure as a function of time. The root-mean-square (rms) value of x is _________.
+#FIG 13 0.35 0.103 0.71 0.208 | Periodic waveform rising linearly from 0 to 1 during T/2, then zero for T/2
+%C rms value :: Square the waveform, average over one full period, then take the square root.
+%M $x_{rms}=\sqrt{\dfrac1T\displaystyle\int_0^Tx^2\,dt}$
+%U Compute the rms of a ramp that occupies half the period.
+%S **Step 1 - describe one period.**
+$$x(t)=\begin{cases}\dfrac{2t}{T}&0\le t<T/2\\0&T/2\le t<T\end{cases}$$
+
+**Step 2 - integrate the square.**
+$$\int_0^{T/2}\frac{4t^2}{T^2}dt=\frac{4}{3T^2}\cdot\frac{T^3}{8}=\frac{T}{6}$$
+
+**Step 3 - mean and root.**
+$$x_{rms}=\sqrt{\frac{T/6}{T}}=\frac{1}{\sqrt6}=0.408$$
+%F **0.408**
+%X Averaging over $T/2$ only. The zero interval is part of the period.
+%T A full ramp has rms = peak/√3; with 50 % duty, multiply by √0.5.
+@Q 43 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 13
+In the circuit shown in the figure, the value of capacitor C (in mF) needed to have critically damped response $i(t)$ is________.
+#FIG 13 0.325 0.27 0.735 0.366 | Series RLC loop with 40 Ω, 4 H and capacitor C
+%C damping in series RLC :: Critical damping occurs when the two natural roots coincide.
+%M $s^2+\dfrac{R}{L}s+\dfrac1{LC}=0$; critical when $R=2\sqrt{L/C}$
+%U Choose C so the characteristic equation has a double root.
+%S **Given:** $R=40\ \Omega$, $L=4$ H.
+
+**Step 1 - characteristic equation** from KVL:
+$$s^2+\frac{40}{4}s+\frac{1}{4C}=0$$
+
+**Step 2 - equal roots** need zero discriminant:
+$$10^2=\frac{4}{4C}=\frac1C$$
+
+**Step 3 - solve.** $C=0.01$ F $=10$ mF
+
+**Check:** $\zeta=\dfrac R2\sqrt{\dfrac CL}=20\sqrt{0.0025}=1$
+%F **10 mF**
+%T Series RLC: C = 4L/R² for critical damping.
+@Q 44 | Electronic Devices | BJT | Medium | 13
+A BJT is biased in forward active mode. Assume $V_{BE}=0.7$ V, $kT/q=25$ mV and reverse saturation current $I_S=10^{-13}$ A. The transconductance of the BJT (in mA/V) is __________.
+%C transconductance :: $g_m$ is the slope of the exponential $I_C$–$V_{BE}$ curve, equal to $I_C/V_T$.
+%M $I_C=I_Se^{V_{BE}/V_T}$, $\qquad g_m=\dfrac{I_C}{V_T}$
+%U Find the collector current from the exponential law and divide by the thermal voltage.
+%S **Step 1 - exponent.** $V_{BE}/V_T=700/25=28$.
+
+**Step 2 - collector current.**
+$$I_C=10^{-13}\times e^{28}=10^{-13}\times1.446\times10^{12}=0.1446\text{ A}$$
+
+**Step 3 - transconductance.**
+$$g_m=\frac{0.1446}{0.025}=5.79\text{ A/V}$$
+
+**Unit check:** this is $5.79$ **A/V**, or $5790$ mA/V. The official key accepts **5.7 to 5.9**, so the unit "mA/V" printed in the question is an error.
+%F **5.79** (the value is in A/V; the question's "mA/V" is a misprint).
+%X Rounding $e^{28}$ too early; a small change in the exponent changes the result a lot.
+%T gm = IC/VT: about 40 mA/V for every 1 mA of collector current.
+%R The key value 5.79 is in A/V. In the unit printed in the question (mA/V) the correct value is about 5790.
+@Q 45 | Electronic Devices | P-N Junction and Zener Diode | Medium | 13
+The doping concentrations on the p-side and n-side of a silicon diode are $1\times10^{16}$ cm⁻³ and $1\times10^{17}$ cm⁻³, respectively. A forward bias of 0.3 V is applied to the diode. At T = 300 K, the intrinsic carrier concentration of silicon $n_i=1.5\times10^{10}$ cm⁻³ and $\dfrac{kT}{q}=26$ mV. The electron concentration at the edge of the depletion region on the p-side is
+(A) $2.3\times10^{9}$ cm⁻³
+(B) $1\times10^{16}$ cm⁻³
+(C) $1\times10^{17}$ cm⁻³
+(D) $2.25\times10^{6}$ cm⁻³
+%C law of the junction :: Forward bias multiplies the equilibrium minority concentration at the depletion edge by $e^{V/V_T}$.
+%M $n_p(\text{edge})=\dfrac{n_i^2}{N_A}\,e^{V/V_T}$
+%U Find the injected electron concentration on the p-side.
+%S **Step 1 - equilibrium electrons on the p-side** (minority carriers):
+$$n_{p0}=\frac{n_i^2}{N_A}=\frac{(1.5\times10^{10})^2}{10^{16}}=2.25\times10^4\text{ cm}^{-3}$$
+
+**Step 2 - injection factor.**
+$$e^{0.3/0.026}=e^{11.54}\approx1.03\times10^5$$
+
+**Step 3 - multiply.**
+$$n_p=2.25\times10^4\times1.03\times10^5\approx2.3\times10^9\text{ cm}^{-3}$$
+%F **Option A - $2.3\times10^{9}$ cm⁻³.**
+%X Using the donor concentration $N_D$. Electrons on the **p-side** depend on $N_A$.
+%oA It is the equilibrium minority value multiplied by the forward-bias exponential.
+%oB This is the acceptor doping, which is the hole concentration on the p-side.
+%oC This is the electron concentration on the n-side, where they are majority carriers.
+%oD It comes from a wrong division and ignores the exponential injection at 0.3 V.
+%T Minority concentration at the edge = equilibrium value × e^(V/VT).
+@Q 46 | Electronic Devices | MOS Capacitor and MOSFET | Medium | 13
+A depletion type N-channel MOSFET is biased in its linear region for use as a voltage controlled resistor. Assume threshold voltage $V_{TH}=-0.5$ V, $V_{GS}=2.0$ V, $V_{DS}=5$ V, $W/L=100$, $C_{ox}=10^{-8}$ F/cm² and $\mu_n=800$ cm²/V-s. The value of the resistance of the voltage controlled resistor (in Ω) is __________.
+%C MOSFET as a resistor :: In the linear region with small $V_{DS}$, the channel behaves as a resistor controlled by $V_{GS}$.
+%M $r_{DS}=\dfrac{1}{\mu_nC_{ox}\dfrac WL\,(V_{GS}-V_{TH})}$
+%U Compute the channel resistance from the overdrive voltage.
+%S **Step 1 - overdrive.** $V_{GS}-V_{TH}=2.0-(-0.5)=2.5$ V
+
+**Step 2 - the constant.**
+$$\mu_nC_{ox}\frac WL=800\times10^{-8}\times100=8\times10^{-4}\text{ A/V}^2$$
+
+**Step 3 - resistance.**
+$$r_{DS}=\frac{1}{8\times10^{-4}\times2.5}=500\ \Omega$$
+
+**About $V_{DS}=5$ V:** it exceeds the overdrive of 2.5 V, so a real device would be in saturation there. The question says to treat it as a linear-region resistor, so the small-$V_{DS}$ formula is intended.
+%F **500 Ω**
+%X Forgetting the minus sign of $V_{TH}$ and using $2.0-0.5=1.5$ V.
+%T rDS(on) = 1 / [k'(W/L) × overdrive].
+@Q 47 | Analog Circuits | Op-amp Circuits | Medium | 14
+In the voltage regulator circuit shown in the figure, the op-amp is ideal. The BJT has $V_{BE}=0.7$ V and $\beta=100$, and the zener voltage is 4.7 V. For a regulated output of 9 V, the value of R (in Ω) is _______.
+#FIG 14 0.155 0.142 0.515 0.298 | Series voltage regulator with op-amp, pass transistor, zener reference and feedback divider 1 kΩ and R
+%C series voltage regulator :: Negative feedback forces the divided output to equal the zener reference.
+%M $V_O\,\dfrac{R}{1\,\text{k}\Omega+R}=V_Z$
+%U Choose R so that the feedback voltage equals 4.7 V when the output is 9 V.
+%S **Step 1 - the reference.** The zener holds the non-inverting input at $V_+=4.7$ V.
+
+**Step 2 - virtual short.** Negative feedback makes $V_-=V_+=4.7$ V.
+
+**Step 3 - divider.** The op-amp draws no current, so
+$$9\times\frac{R}{1000+R}=4.7$$
+
+**Step 4 - solve.**
+$$9R=4700+4.7R\Rightarrow R=\frac{4700}{4.3}=1093\ \Omega$$
+
+**Note:** $V_{BE}$ and $\beta$ are not needed; the feedback loop automatically drives the base to whatever voltage is required.
+%F **1093 Ω**
+%X Subtracting $V_{BE}$ from the output. It is already absorbed inside the feedback loop.
+%T In a regulator, output = reference × (1 + R_top/R_bottom).
+@Q 48 | Analog Circuits | Op-amp Circuits | Medium | 14
+In the circuit shown, the op-amp has finite input impedance, infinite voltage gain and zero input offset voltage. The output voltage $V_{out}$ is
+(A) $-I_2(R_1+R_2)$
+(B) $I_2R_2$
+(C) $I_1R_2$
+(D) $-I_1(R_1+R_2)$
+#FIG 14 0.235 0.358 0.725 0.598 | Op-amp with R1 to ground and R2 feedback, currents I1 into the inverting and I2 into the non-inverting input
+%C virtual short with input current :: Infinite gain still forces the two inputs to the same voltage, even if the inputs draw current.
+%U Express the output in terms of the current drawn by an input terminal.
+%S **Step 1 - non-inverting input.** It is tied directly to ground, so $V_+=0$.
+
+**Step 2 - infinite gain.** $V_-=V_+=0$.
+
+**Step 3 - current in $R_1$.** Both ends of $R_1$ are at 0 V, so **no current** flows in it.
+
+**Step 4 - KCL at the inverting node.** The current $I_1$ entering the op-amp must therefore come entirely through $R_2$:
+$$\frac{V_{out}-0}{R_2}=I_1$$
+$$V_{out}=I_1R_2$$
+%F **Option C - $I_1R_2$.**
+%X Assuming $I_1=0$ and concluding $V_{out}=0$. The input impedance here is finite.
+%oA No current flows in R1, so R1 cannot appear in the answer.
+%oB With finite input impedance I2 = -I1, so I2 R2 has the wrong sign.
+%oC All of I1 is supplied through R2 from the output, giving this voltage.
+%oD R1 carries no current so it cannot contribute, and the sign of the expression is also wrong.
+%T A resistor with equal voltages at both ends carries no current.
+@Q 49 | Analog Circuits | BJT and MOSFET Amplifiers | Hard | 15
+For the amplifier shown in the figure, the BJT parameters are $V_{BE}=0.7$ V, $\beta=200$, and thermal voltage $V_T=25$ mV. The voltage gain ($v_o/v_i$) of the amplifier is _______.
+#FIG 15 0.39 0.112 0.69 0.348 | Common-emitter amplifier with divider bias R1 = 33 kΩ, R2 = 11 kΩ, RC = 5 kΩ, RS = 10 Ω and bypassed RE = 1 kΩ
+%C CE amplifier with partial degeneration :: DC bias sees both emitter resistors; the signal sees only the unbypassed one.
+%M $r_e=\dfrac{V_T}{I_E}$, $\qquad A_v=-\dfrac{\alpha R_C}{r_e+R_S}$
+%U Find the bias current first, then the small-signal gain.
+%S **DC analysis (capacitors open)**
+
+**Step 1 - Thevenin of the divider.**
+$$V_{th}=12\times\frac{11}{44}=3\text{ V},\qquad R_{th}=33\parallel11=8.25\text{ k}\Omega$$
+
+**Step 2 - emitter current.** The emitter resistance is $1000+10=1010\ \Omega$.
+$$I_E=\frac{3-0.7}{1010+\dfrac{8250}{201}}=\frac{2.3}{1051}=2.19\text{ mA}$$
+
+**AC analysis ($C_E$ shorts $R_E$)**
+
+**Step 3 - intrinsic emitter resistance.** $r_e=25/2.19=11.4\ \Omega$
+
+**Step 4 - gain.** With $\alpha=200/201$,
+$$A_v=-\frac{0.995\times5000}{11.4+10}\approx-232$$
+%F **−232** (accepted range −240 to −230)
+%X Leaving out $R_S=10\ \Omega$. Small as it looks, it is as large as $r_e$ and halves the gain.
+%T Bias with all emitter resistors, amplify with only the unbypassed ones.
+@Q 50 | Digital Circuits | Combinational Circuits | Medium | 15
+The output F in the digital logic circuit shown in the figure is
+(A) $F=\overline{X}YZ+X\overline{Y}Z$
+(B) $F=\overline{X}Y\overline{Z}+X\overline{Y}\,\overline{Z}$
+(C) $F=\overline{X}\,\overline{Y}Z+XYZ$
+(D) $F=\overline{X}\,\overline{Y}\,\overline{Z}+XYZ$
+#FIG 15 0.385 0.428 0.665 0.58 | XOR of X and Y feeding both an XNOR with Z and an AND gate
+%C gate-level analysis :: Name the intermediate signal and simplify.
+%M $A\odot Z=AZ+\overline A\,\overline Z$
+%U Trace the gates from left to right and write the output F in terms of X, Y and Z.
+%S **Step 1 - name the XOR output.** $A=X\oplus Y=\overline XY+X\overline Y$
+
+**Step 2 - XNOR output.** $B=A\odot Z=AZ+\overline A\,\overline Z$
+
+**Step 3 - AND them.**
+$$F=A\cdot B=A(AZ+\overline A\,\overline Z)=AZ$$
+since $A\cdot A=A$ and $A\cdot\overline A=0$.
+
+**Step 4 - expand.**
+$$F=\overline XYZ+X\overline YZ$$
+%F **Option A.**
+%oA It is the product of (X XOR Y) and Z, which is what the circuit reduces to.
+%oB These terms have Z = 0, but the AND-XNOR path forces Z = 1.
+%oC These terms have X equal to Y, where the XOR output and hence F is zero.
+%oD Both terms have X equal to Y, so the first gate would output 0.
+%T A signal ANDed with "XNOR of itself and Z" is just signal AND Z.
+@Q 51 | Digital Circuits | Combinational Circuits | Medium | 15
+Consider the Boolean function, $F(w,x,y,z)=wy+xy+\overline{w}xyz+\overline{w}\,\overline{x}y+xz+\overline{x}\,\overline{y}\,\overline{z}$. Which one of the following is the complete set of essential prime implicants?
+(A) $w,\ y,\ xz,\ \overline{x}\,\overline{z}$
+(B) $w,\ y,\ xz$
+(C) $y,\ \overline{x}\,\overline{y}\,\overline{z}$
+(D) $y,\ xz,\ \overline{x}\,\overline{z}$
+%C essential prime implicants :: An essential prime implicant covers at least one minterm that no other prime implicant covers.
+%U Minimise F, then check which terms are indispensable.
+%S **Step 1 - collect the terms containing $y$.**
+$$wy+xy+\overline w\,\overline xy=y\,(w+x+\overline w\,\overline x)=y\cdot1=y$$
+The term $\overline wxyz$ is absorbed by $y$.
+
+**Step 2 - what remains.**
+$$F=y+xz+\overline x\,\overline y\,\overline z$$
+
+**Step 3 - enlarge the last term.** With $y$ already present, $\overline x\,\overline z\,\overline y+y\,\overline x\,\overline z=\overline x\,\overline z$. So
+$$F=y+xz+\overline x\,\overline z$$
+
+**Step 4 - essential check.** Each of the three covers minterms the others cannot (for example $\overline x\,\overline y\,\overline z$ is covered only by $\overline x\,\overline z$). All three are **essential**.
+%F **Option D - $y,\ xz,\ \overline{x}\,\overline{z}$.**
+%oA w alone is not an implicant, since F can be 0 when w = 1.
+%oB It includes the invalid term w and misses the group x'z'.
+%oC x'y'z' is not prime because it can be enlarged to x'z'.
+%oD These are the three largest groups on the K-map and each covers a unique cell.
+%T A K-map of 16 cells shows y as an octet and xz, x'z' as quads.
+@Q 52 | Digital Circuits | Sequential Circuits | Medium | 16
+The digital logic shown in the figure satisfies the given state diagram when Q1 is connected to input A of the XOR gate.
+
+Suppose the XOR gate is replaced by an XNOR gate. Which one of the following options preserves the state diagram?
+(A) Input A is connected to $\overline{Q2}$
+(B) Input A is connected to $Q2$
+(C) Input A is connected to $\overline{Q1}$ and S is complemented
+(D) Input A is connected to $\overline{Q1}$
+#FIG 16 0.153 0.105 0.70 0.252 | Two D flip-flops with an XOR gate, and the four-state transition diagram controlled by S
+%C XOR and XNOR identities :: Complementing exactly one input turns an XNOR back into an XOR.
+%M $A\odot S=\overline{A\oplus S}=\overline A\oplus S$
+%U Keep D2 unchanged after swapping the gate.
+%S **Step 1 - original next-state input.**
+$$D_2=Q_1\oplus S$$
+
+**Step 2 - new gate.** $D_2=A\odot S$. We need $A\odot S=Q_1\oplus S$.
+
+**Step 3 - use the identity.** $A\odot S=\overline A\oplus S$, so we need $\overline A=Q_1$.
+
+$$A=\overline{Q_1}$$
+
+The rest of the circuit is untouched, so the state diagram is preserved.
+%F **Option D - connect A to $\overline{Q1}$.**
+%oA Q2 is a different state variable, so the next-state function would change.
+%oB Connecting A to Q2 removes the dependence on Q1 altogether, so the transitions change.
+%oC Complementing both inputs cancels out, leaving an XNOR of Q1 and S, which is inverted.
+%oD One complemented input converts the XNOR into the original XOR function.
+%T One inversion flips XOR ↔ XNOR; two inversions cancel.
+@Q 53 | Networks, Signals and Systems | Discrete-time Signals | Medium | 16
+Let $x[n]=\left(-\dfrac19\right)^n u(n)-\left(-\dfrac13\right)^n u(-n-1)$. The Region of Convergence (ROC) of the z-transform of $x[n]$
+(A) is $|z|>\dfrac19$.
+(B) is $|z|<\dfrac13$.
+(C) is $\dfrac13>|z|>\dfrac19$.
+(D) does not exist.
+%C ROC of two-sided sequences :: Right-sided parts need $|z|$ outside their pole, left-sided parts need $|z|$ inside; the ROC is the overlap.
+%M $a^nu[n]\to |z|>|a|$, $\qquad -a^nu[-n-1]\to|z|<|a|$
+%U Find where the z-transforms of the causal part and the anti-causal part both converge.
+%S **Step 1 - right-sided part.** $(-1/9)^nu[n]$ converges for $|z|>\tfrac19$.
+
+**Step 2 - left-sided part.** $-(-1/3)^nu[-n-1]$ converges for $|z|<\tfrac13$.
+
+**Step 3 - intersect.**
+$$\frac19<|z|<\frac13$$
+
+The ring is non-empty, so the transform exists.
+%F **Option C.**
+%oA This covers only the causal part and ignores the anti-causal restriction.
+%oB This covers only the anti-causal part and ignores the causal restriction.
+%oC It is the overlap of both regions, a ring between the two pole radii.
+%oD The two regions do overlap because 1/9 is smaller than 1/3.
+%T Two-sided ROC is a ring; it is empty only if the inner radius exceeds the outer one.
+@Q 54 | Networks, Signals and Systems | Discrete-time Signals | Medium | 16
+Consider a discrete time periodic signal $x[n]=\sin\left(\dfrac{\pi n}{5}\right)$. Let $a_k$ be the complex Fourier series coefficients of $x[n]$. The coefficients $\{a_k\}$ are non-zero when $k=Bm\pm1$, where $m$ is any integer. The value of B is______.
+%C periodicity of DT Fourier coefficients :: For a period-$N$ signal, the coefficients repeat every $N$.
+%M $a_k=a_{k+N}$
+%U Find the period of the signal; the non-zero coefficients repeat with that period.
+%S **Step 1 - period.**
+$$\frac{\pi}{5}N=2\pi\Rightarrow N=10$$
+
+**Step 2 - split the sine.**
+$$x[n]=\frac{1}{2j}e^{j2\pi n/10}-\frac{1}{2j}e^{-j2\pi n/10}$$
+So $a_1=\dfrac1{2j}$ and $a_{-1}=-\dfrac1{2j}$.
+
+**Step 3 - repeat every 10.** Non-zero at $k=10m\pm1$, so $B=10$.
+%F **10**
+%T Discrete Fourier series coefficients are periodic with the signal's period.
+@Q 55 | Control Systems | Transient and Steady-state Analysis | Easy | 16
+A system is described by the following differential equation, where $u(t)$ is the input to the system and $y(t)$ is the output of the system.
+$$\dot y(t)+5y(t)=u(t)$$
+When $y(0)=1$ and $u(t)$ is a unit step function, $y(t)$ is
+(A) $0.2+0.8e^{-5t}$
+(B) $0.2-0.2e^{-5t}$
+(C) $0.8+0.2e^{-5t}$
+(D) $0.8-0.8e^{-5t}$
+%C first-order response :: A first-order response moves exponentially from its initial value to its final value.
+%M $y(t)=y(\infty)+[y(0)-y(\infty)]e^{-t/\tau}$
+%U Solve the first-order equation with the given initial condition.
+%S **Step 1 - final value.** At steady state $\dot y=0$, so $5y=1$ and $y(\infty)=0.2$.
+
+**Step 2 - time constant.** $\tau=1/5$ s.
+
+**Step 3 - substitute.**
+$$y(t)=0.2+(1-0.2)e^{-5t}=0.2+0.8e^{-5t}$$
+
+**Check:** $y(0)=1$ ✓
+%F **Option A - $0.2+0.8e^{-5t}$.**
+%X Using only the zero-state response (option B), which ignores $y(0)=1$.
+%oA It starts at 1 and settles at 0.2, satisfying both conditions.
+%oB This starts at 0, so it ignores the initial condition.
+%oC It settles at 0.8, but the equation requires a final value of 0.2.
+%oD It starts at 0 and settles at 0.8, violating both conditions.
+%T Check t = 0 and t → ∞; only one option usually survives.
+@Q 56 | Control Systems | State Variable Analysis | Medium | 16
+Consider the state space model of a system, as given below
+$$\begin{bmatrix}\dot x_1\\\dot x_2\\\dot x_3\end{bmatrix}=\begin{bmatrix}-1&1&0\\0&-1&0\\0&0&-2\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}+\begin{bmatrix}0\\4\\0\end{bmatrix}u;\quad y=\begin{bmatrix}1&1&1\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}$$
+The system is
+(A) controllable and observable
+(B) uncontrollable and observable
+(C) uncontrollable and unobservable
+(D) controllable and unobservable
+%C controllability and observability :: Check the ranks of $[B\ AB\ A^2B]$ and $[C;\ CA;\ CA^2]$.
+%M $Q_c=[B\ \ AB\ \ A^2B]$, $\qquad Q_o=\begin{bmatrix}C\\CA\\CA^2\end{bmatrix}$
+%U Test both properties of the 3rd order system.
+%S **Controllability**
+
+The third state obeys $\dot x_3=-2x_3$: the input never reaches it. So the third row of $Q_c$ is all zeros and rank $<3$. **Uncontrollable.**
+
+**Observability**
+
+**Step 1.** $C=[1\ 1\ 1]$
+
+**Step 2.** $CA=[-1\ \ 0\ \ -2]$
+
+**Step 3.** $CA^2=[1\ \ -1\ \ 4]$
+
+**Step 4 - determinant.**
+$$\det\begin{bmatrix}1&1&1\\-1&0&-2\\1&-1&4\end{bmatrix}=1(0-2)-1(-4+2)+1(1-0)=1$$
+Non-zero, so rank is 3: **observable**.
+%F **Option B - uncontrollable and observable.**
+%oA The state x3 cannot be influenced by the input, so it is not controllable.
+%oB The controllability matrix loses rank while the observability matrix has full rank.
+%oC The observability determinant equals 1, so the system is observable.
+%oD This reverses the two properties: the system is observable but it is not controllable.
+%T A state with no path from the input is uncontrollable; no matrix work needed.
+@Q 57 | Control Systems | Frequency Response, Bode and Nyquist Plots | Medium | 17
+The phase margin in degrees of $G(s)=\dfrac{10}{(s+0.1)(s+1)(s+10)}$ calculated using the asymptotic Bode plot is ________.
+%C asymptotic phase margin :: Read the gain crossover from the straight-line magnitude plot, then add the phase of each pole there.
+%M $PM=180^\circ+\angle G(j\omega_{gc})$
+%U Find the crossover frequency from the asymptotes and the phase at that point.
+%S **Step 1 - normal form.**
+$$G(s)=\frac{10}{(0.1)(1)(10)}\cdot\frac{1}{(1+s/0.1)(1+s)(1+s/10)}$$
+DC gain $=10$, that is 20 dB.
+
+**Step 2 - magnitude asymptotes.** Flat at 20 dB up to 0.1, then −20 dB/decade. One decade later, at $\omega=1$, the gain is **0 dB**. So $\omega_{gc}=1$ rad/s.
+
+**Step 3 - asymptotic phase at $\omega=1$.** Each pole's phase ramps from $0.1\omega_p$ to $10\omega_p$.
+
+| Pole | Phase at $\omega=1$ |
+|---|---|
+| 0.1 | $-90^\circ$ |
+| 1 | $-45^\circ$ |
+| 10 | $0^\circ$ |
+
+**Step 4.** $PM=180-135=45^\circ$
+%F **45°**
+%X Finding the crossover from the exact magnitude. The question asks for the asymptotic plot, so the crossover must come from the straight lines.
+%T A first-order pole's asymptotic phase is −45° exactly at its corner.
+@Q 58 | Control Systems | Compensators and PID Controllers | Hard | 17
+For the following feedback system $G(s)=\dfrac{1}{(s+1)(s+2)}$. The 2%-settling time of the step response is required to be less than 2 seconds.
+
+Which one of the following compensators $C(s)$ achieves this?
+(A) $3\left(\dfrac{1}{s+5}\right)$
+(B) $5\left(\dfrac{0.03}{s}+1\right)$
+(C) $2(s+4)$
+(D) $4\left(\dfrac{s+8}{s+3}\right)$
+#FIG 17 0.37 0.185 0.69 0.252 | Unity negative feedback loop with compensator C(s) and plant G(s)
+%C settling time and pole location :: The 2% settling time is about 4 divided by the distance of the slowest closed-loop poles from the imaginary axis.
+%M $t_s\approx\dfrac{4}{\sigma}$, so $t_s<2$ s needs $\sigma>2$
+%U Find the closed-loop poles for each compensator.
+%S **Requirement:** all dominant poles must lie to the left of $s=-2$.
+
+Characteristic equation: $1+C(s)G(s)=0$.
+
+**(C)** $(s+1)(s+2)+2(s+4)=0\Rightarrow s^2+5s+10=0$
+$$s=-2.5\pm j1.94,\qquad t_s=\frac{4}{2.5}=1.6\text{ s}\ \checkmark$$
+
+**(A)** $s^3+8s^2+17s+13=0$ has a complex pair with real part about $-1.4$, so $t_s\approx2.9$ s ✗
+
+**(B)** The integral term creates a very slow pole close to the origin, so settling takes far longer than 2 s ✗
+
+**(D)** $s^3+6s^2+15s+38=0$ has a pair with real part about $-0.7$, so $t_s\approx5$ s ✗
+%F **Option C - $2(s+4)$.**
+%oA The closed-loop pair is only about 1.4 units from the axis, so it settles in nearly 3 s.
+%oB PI action with a tiny integral gain leaves a slow pole near the origin.
+%oC The poles are at -2.5 with imaginary part 1.94, giving a settling time of 1.6 s.
+%oD The dominant pair has a small real part, so the response is oscillatory and slow.
+%T PD control (a zero) pulls the root locus left and speeds up the response.
+@Q 59 | Engineering Mathematics | Probability and Statistics | Easy | 17
+Let X be a real-valued random variable with $E[X]$ and $E[X^2]$ denoting the mean values of X and $X^2$, respectively. The relation which always holds true is
+(A) $(E[X])^2>E[X^2]$
+(B) $E[X^2]\ge(E[X])^2$
+(C) $E[X^2]=(E[X])^2$
+(D) $E[X^2]>(E[X])^2$
+%C variance :: Variance is the mean of a squared quantity and therefore can never be negative.
+%M $\operatorname{Var}(X)=E[X^2]-(E[X])^2\ge0$
+%U Find the inequality that holds for every random variable.
+%S **Step 1 - variance.**
+$$\operatorname{Var}(X)=E[(X-\mu)^2]$$
+
+**Step 2 - it cannot be negative**, because $(X-\mu)^2\ge0$.
+
+**Step 3 - expand.**
+$$E[X^2]-\mu^2\ge0\Rightarrow E[X^2]\ge(E[X])^2$$
+
+**Equality** happens when $X$ is a constant, which is why the sign must be $\ge$ and not $>$.
+%F **Option B.**
+%oA It would require a negative variance, which is impossible.
+%oB It states that the variance is non-negative, true for every random variable.
+%oC Equality holds only for a constant random variable, not always.
+%oD The strict inequality fails when X is a constant with zero variance.
+%T Mean square = variance + square of mean.
+@Q 60 | Communications | Random Processes | Medium | 17
+Consider a random process $X(t)=\sqrt2\sin(2\pi t+\varphi)$, where the random phase $\varphi$ is uniformly distributed in the interval $[0,2\pi]$. The auto-correlation $E[X(t_1)X(t_2)]$ is
+(A) $\cos(2\pi(t_1+t_2))$
+(B) $\sin(2\pi(t_1-t_2))$
+(C) $\sin(2\pi(t_1+t_2))$
+(D) $\cos(2\pi(t_1-t_2))$
+%C random-phase sinusoid :: Averaging over a uniform phase removes every term that still contains the phase.
+%M $\sin A\sin B=\tfrac12[\cos(A-B)-\cos(A+B)]$
+%U Average the product over the random phase.
+%S **Step 1 - write the product.**
+$$X(t_1)X(t_2)=2\sin(2\pi t_1+\varphi)\sin(2\pi t_2+\varphi)$$
+
+**Step 2 - product to sum.**
+$$=\cos(2\pi(t_1-t_2))-\cos(2\pi(t_1+t_2)+2\varphi)$$
+
+**Step 3 - take the expectation.** The second term averages to zero over $\varphi\in[0,2\pi]$.
+$$R_X=\cos(2\pi(t_1-t_2))$$
+
+The result depends only on $t_1-t_2$, so the process is wide-sense stationary.
+%F **Option D.**
+%oA A dependence on t1 + t2 disappears once the phase is averaged out.
+%oB An autocorrelation must be even in the time difference, but sine is odd.
+%oC It depends on t1 + t2 and is not a valid stationary autocorrelation.
+%oD It is even, depends only on the lag and equals the power 1 at zero lag.
+%T Check R(0) = average power = A²/2 = 1.
+@Q 61 | Communications | Digital Communications | Hard | 18
+Let $Q(\sqrt\gamma)$ be the BER of a BPSK system over an AWGN channel with two-sided noise power spectral density $N_0/2$. The parameter $\gamma$ is a function of bit energy and noise power spectral density.
+
+A system with two independent and identical AWGN channels with noise power spectral density $N_0/2$ is shown in the figure. The BPSK demodulator receives the sum of outputs of both the channels.
+
+If the BER of this system is $Q(b\sqrt\gamma)$, then the value of b is _____.
+#FIG 18 0.178 0.18 0.878 0.31 | BPSK modulator feeding two parallel AWGN channels whose outputs are added before the demodulator
+%C SNR when adding branches :: Identical signals add in amplitude, but independent noises add only in power.
+%M BPSK: $\text{BER}=Q\!\left(\sqrt{2E_b/N_0}\right)$
+%U Find how the SNR changes after adding the two channel outputs.
+%S **Step 1 - single channel.** $r=s+n$, giving $Q(\sqrt\gamma)$ with $\gamma=2E_b/N_0$.
+
+**Step 2 - sum of two channels.**
+$$r=(s+n_1)+(s+n_2)=2s+(n_1+n_2)$$
+
+**Step 3 - signal energy.** Amplitude doubles, so energy becomes $4E_b$.
+
+**Step 4 - noise power.** The noises are independent, so their variances add: $2\cdot\dfrac{N_0}{2}$.
+
+**Step 5 - new SNR.** $\gamma'=\dfrac{4}{2}\gamma=2\gamma$, so
+$$\text{BER}=Q(\sqrt{2\gamma})=Q(1.414\sqrt\gamma)$$
+%F **b = 1.414**
+%X Doubling the noise amplitude as well. That would wrongly give $b=1$.
+%T Combining L identical independent branches improves SNR by a factor L.
+@Q 62 | Communications | Information Theory | Medium | 18
+A fair coin is tossed repeatedly until a 'Head' appears for the first time. Let L be the number of tosses to get this first 'Head'. The entropy H(L) in bits is ________.
+%C entropy of a geometric variable :: Entropy is the average of $\log_2(1/p)$ over all outcomes.
+%M $H=\sum_k p_k\log_2\dfrac{1}{p_k}$, $\qquad\displaystyle\sum_{k=1}^\infty\frac{k}{2^k}=2$
+%U Compute the entropy of the number of tosses.
+%S **Step 1 - distribution.** $L=k$ means $k-1$ tails then a head:
+$$P(L=k)=\left(\tfrac12\right)^k$$
+
+**Step 2 - information of each outcome.** $\log_2(1/p_k)=k$ bits.
+
+**Step 3 - average.**
+$$H(L)=\sum_{k=1}^{\infty}\frac{k}{2^k}=2\text{ bits}$$
+
+**Intuition:** $H(L)$ equals the expected number of fair tosses needed, which is 2.
+%F **2 bits**
+%T For probabilities that are powers of 1/2, entropy = expected code length.
+@Q 63 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Hard | 18
+In spherical coordinates, let $\hat a_\theta,\hat a_\phi$ denote unit vectors along the $\theta,\phi$ directions.
+$$\mathbf E=\frac{100}{r}\sin\theta\cos(\omega t-\beta r)\,\hat a_\theta\ \text{V/m}$$
+and
+$$\mathbf H=\frac{0.265}{r}\sin\theta\cos(\omega t-\beta r)\,\hat a_\phi\ \text{A/m}$$
+represent the electric and magnetic field components of the EM wave at large distances r from a dipole antenna, in free space. The average power (W) crossing the hemispherical shell located at $r=1$ km, $0\le\theta\le\pi/2$ is ________
+%C Poynting vector and radiated power :: Integrate the time-average power density over the surface.
+%M $\mathbf S_{av}=\tfrac12E_0H_0\,\hat a_r$, $\qquad P=\displaystyle\iint S_{av}\,r^2\sin\theta\,d\theta\,d\phi$
+%U Integrate the average power density over the upper hemisphere.
+%S **Step 1 - average power density** (peak values, so include ½):
+$$S_{av}=\frac12\cdot\frac{100\times0.265}{r^2}\sin^2\theta=\frac{13.25}{r^2}\sin^2\theta$$
+
+**Step 2 - multiply by the area element** $r^2\sin\theta\,d\theta\,d\phi$. The $r^2$ cancels, so the distance does not matter.
+
+**Step 3 - integrate.**
+$$P=13.25\int_0^{2\pi}d\phi\int_0^{\pi/2}\sin^3\theta\,d\theta$$
+$$=13.25\times2\pi\times\frac23=55.5\text{ W}$$
+%F **55.5 W**
+%X Forgetting the factor ½ for the time average, which doubles the answer.
+%T Remember that sin³θ integrates to 2/3 from 0 to π/2; it appears in every dipole power problem.
+@Q 64 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 18
+For a parallel plate transmission line, let v be the speed of propagation and Z be the characteristic impedance. Neglecting fringe effects, a reduction of the spacing between the plates by a factor of two results in
+(A) halving of v and no change in Z
+(B) no changes in v and halving of Z
+(C) no change in both v and Z
+(D) halving of both v and Z
+%C parallel-plate line :: Speed depends only on the material; impedance depends on the geometry.
+%M $v=\dfrac{1}{\sqrt{\mu\epsilon}}$, $\qquad Z_0=\sqrt{\dfrac{\mu}{\epsilon}}\,\dfrac{d}{w}$
+%U See how spacing affects speed and impedance.
+%S **Step 1 - line constants.**
+$$C'=\frac{\epsilon w}{d},\qquad L'=\frac{\mu d}{w}$$
+
+**Step 2 - halve $d$.** $C'$ doubles and $L'$ halves.
+
+**Step 3 - speed.** $v=1/\sqrt{L'C'}$: the product is unchanged, so $v$ is the **same**.
+
+**Step 4 - impedance.** $Z_0=\sqrt{L'/C'}$: the ratio becomes one quarter, so $Z_0$ is **halved**.
+%F **Option B.**
+%oA The speed is set by the dielectric alone and cannot change with spacing.
+%oB The product L'C' is constant while the ratio L'/C' falls to a quarter.
+%oC The impedance is proportional to the plate spacing, so it must change.
+%oD Only the impedance halves; the speed stays at 1 over root mu epsilon.
+%T Geometry changes Z0, material changes v.
+@Q 65 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 18
+The input impedance of a $\dfrac{\lambda}{8}$ section of a lossless transmission line of characteristic impedance 50 Ω is found to be real when the other end is terminated by a load $Z_L(=R+jX)$ Ω. If X is 30 Ω, the value of R (in Ω) is _______
+%C λ/8 transformer :: For a $\lambda/8$ line, $\tan\beta l=1$, and the input is real exactly when $|Z_L|=Z_0$.
+%M $Z_{in}=Z_0\dfrac{Z_L+jZ_0\tan\beta l}{Z_0+jZ_L\tan\beta l}$
+%U Find R that makes the input impedance purely real.
+%S **Step 1 - electrical length.** $\beta l=\dfrac{2\pi}{\lambda}\cdot\dfrac\lambda8=45^\circ$, so $\tan\beta l=1$.
+$$Z_{in}=50\,\frac{R+j(30+50)}{(50-30)+jR}$$
+
+**Step 2 - real condition.** Numerator and denominator must have the same angle:
+$$\frac{80}{R}=\frac{R}{20}$$
+
+**Step 3 - solve.** $R^2=1600\Rightarrow R=40\ \Omega$
+
+**Shortcut:** $|Z_L|=\sqrt{40^2+30^2}=50=Z_0$ ✓
+%F **40 Ω**
+%T λ/8 line: input resistance-only when the load magnitude equals Z0.

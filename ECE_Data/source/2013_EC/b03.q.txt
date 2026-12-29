@@ -1,0 +1,69 @@
+#Q 56 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 15
+In the circuit shown below, the silicon npn transistor Q has a very high value of β. The required value of $R_2$ in kΩ to produce $I_C=1$ mA is
+(A) 20
+(B) 30
+(C) 40
+(D) 50
+#FIG 15 0.42 0.148 0.63 0.415 | Voltage divider bias with 3 V supply, R1 = 60 kΩ, R2 and RE = 500 Ω
+#Q 57 | Communications | Information Theory | Easy | 15
+Let U and V be two independent and identically distributed random variables such that $P(U=+1)=P(U=-1)=\dfrac12$. The entropy H(U + V) in bits is
+(A) 3/4
+(B) 1
+(C) 3/2
+(D) $\log_23$
+#Q 58 | Communications | Digital Communications | Medium | 15
+Bits 1 and 0 are transmitted with equal probability. At the receiver, the pdf of the respective received signals for both bits are as shown below. If the detection threshold is 1, the BER will be
+(A) 1/2
+(B) 1/4
+(C) 1/8
+(D) 1/16
+#FIG 15 0.23 0.636 0.76 0.75 | Triangular pdfs for bit 0 from −1 to 1 and bit 1 from 0 to 4
+#Q 59 | Communications | Digital Communications | Medium | 15
+Bits 1 and 0 are transmitted with equal probability. At the receiver, the pdf of the respective received signals for both bits are as shown below. The optimum threshold to achieve minimum bit error rate (BER) is
+(A) 1/2
+(B) 4/5
+(C) 1
+(D) 3/2
+#FIG 15 0.23 0.636 0.76 0.75 | Triangular pdfs for bit 0 from −1 to 1 and bit 1 from 0 to 4
+#Q 60 | Networks, Signals and Systems | Circuit Analysis | Medium | 16
+Consider the following figure. The current $I_S$ in Amps in the voltage source, and voltage $V_S$ in Volts across the current source respectively, are
+(A) 13, −20
+(B) 8, −10
+(C) −8, 20
+(D) −13, 20
+#FIG 16 0.36 0.16 0.62 0.272 | 2 A current source with 5 Ω, 10 V source in parallel with 2 Ω, and 1 Ω load
+#Q 61 | Networks, Signals and Systems | Circuit Analysis | Easy | 16
+Consider the following figure. The current in the 1 Ω resistor in Amps is
+(A) 2
+(B) 3.33
+(C) 10
+(D) 12
+#FIG 16 0.36 0.16 0.62 0.272 | 2 A current source with 5 Ω, 10 V source in parallel with 2 Ω, and 1 Ω load
+#Q 62 | Electromagnetics | Plane Waves and Properties | Hard | 16
+A monochromatic plane wave of wavelength λ = 600 µm is propagating in the direction as shown in the figure below. $\vec E_i$, $\vec E_r$, and $\vec E_t$ denote incident, reflected, and transmitted electric field vectors associated with the wave. The medium above the interface has $\varepsilon_r=1.0$ and the medium below has $\varepsilon_r=4.5$; the transmitted wave makes 19.2° with the normal. The angle of incidence $\theta_i$ and the expression for $\vec E_i$ are
+(A) 60° and $\dfrac{E_0}{\sqrt2}(\hat a_x-\hat a_z)e^{-j\pi\times10^4(x+z)/(3\sqrt2)}$ V/m
+(B) 45° and $\dfrac{E_0}{\sqrt2}(\hat a_x+\hat a_z)e^{-j\pi\times10^4z/3}$ V/m
+(C) 45° and $\dfrac{E_0}{\sqrt2}(\hat a_x-\hat a_z)e^{-j\pi\times10^4(x+z)/(3\sqrt2)}$ V/m
+(D) 60° and $\dfrac{E_0}{\sqrt2}(\hat a_x-\hat a_z)e^{-j\pi\times10^4z/3}$ V/m
+#FIG 16 0.39 0.522 0.61 0.688 | Oblique incidence with incident, reflected and transmitted waves
+#Q 63 | Electromagnetics | Plane Waves and Properties | Hard | 17
+A monochromatic plane wave of wavelength λ = 600 µm is incident from a medium with $\varepsilon_r=1.0$ on a medium with $\varepsilon_r=4.5$ at 45°, with transmission angle 19.2° and incident field $\dfrac{E_0}{\sqrt2}(\hat a_x-\hat a_z)e^{-j\pi\times10^4(x+z)/(3\sqrt2)}$. The expression for $\vec E_r$ is
+(A) $0.23\dfrac{E_0}{\sqrt2}(\hat a_x+\hat a_z)e^{-j\pi\times10^4(x-z)/(3\sqrt2)}$ V/m
+(B) $-\dfrac{E_0}{\sqrt2}(\hat a_x+\hat a_z)e^{j\pi\times10^4z/3}$ V/m
+(C) $0.44\dfrac{E_0}{\sqrt2}(\hat a_x+\hat a_z)e^{-j\pi\times10^4(x-z)/(3\sqrt2)}$ V/m
+(D) $\dfrac{E_0}{\sqrt2}(\hat a_x+\hat a_z)e^{-j\pi\times10^4(x+z)/3}$ V/m
+#FIG 16 0.39 0.522 0.61 0.688 | Oblique incidence with incident, reflected and transmitted waves
+#Q 64 | Control Systems | State Variable Analysis | Medium | 17
+The state diagram of a system is shown below. A system is described by the state-variable equations $\dot X=AX+Bu$; $y=CX+Du$. The state-variable equations of the system shown in the figure above are
+(A) $\dot X=\begin{bmatrix}-1&0\\1&-1\end{bmatrix}X+\begin{bmatrix}-1\\1\end{bmatrix}u,\ \ y=[1\ \ -1]X+u$
+(B) $\dot X=\begin{bmatrix}-1&0\\-1&-1\end{bmatrix}X+\begin{bmatrix}-1\\1\end{bmatrix}u,\ \ y=[-1\ \ -1]X+u$
+(C) $\dot X=\begin{bmatrix}-1&0\\-1&-1\end{bmatrix}X+\begin{bmatrix}-1\\1\end{bmatrix}u,\ \ y=[-1\ \ -1]X-u$
+(D) $\dot X=\begin{bmatrix}-1&-1\\0&-1\end{bmatrix}X+\begin{bmatrix}-1\\1\end{bmatrix}u,\ \ y=[1\ \ -1]X-u$
+#FIG 17 0.13 0.42 0.83 0.528 | Signal flow graph with two integrator feedback loops between u and y
+#Q 65 | Control Systems | State Variable Analysis | Medium | 17
+For the system whose state matrix is $A=\begin{bmatrix}-1&0\\1&-1\end{bmatrix}$ (obtained from the state diagram shown), the state transition matrix $e^{At}$ is
+(A) $\begin{bmatrix}e^{-t}&0\\te^{-t}&e^{-t}\end{bmatrix}$
+(B) $\begin{bmatrix}e^{-t}&0\\-te^{-t}&e^{-t}\end{bmatrix}$
+(C) $\begin{bmatrix}e^{-t}&0\\e^{-t}&e^{-t}\end{bmatrix}$
+(D) $\begin{bmatrix}e^{-t}&-te^{-t}\\0&e^{-t}\end{bmatrix}$
+#FIG 17 0.13 0.42 0.83 0.528 | Signal flow graph with two integrator feedback loops between u and y

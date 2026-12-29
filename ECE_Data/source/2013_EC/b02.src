@@ -1,0 +1,491 @@
+@Q 34 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 7
+The return loss of a device is found to be 20 dB. The voltage standing wave ratio (VSWR) and magnitude of reflection coefficient are respectively
+(A) 1.22 and 0.1
+(B) 0.81 and 0.1
+(C) −1.22 and 0.1
+(D) 2.44 and 0.2
+%C return loss and VSWR :: Return loss gives the reflection coefficient magnitude, which fixes the VSWR.
+%M $RL=-20\log|\Gamma|$, $\qquad S=\dfrac{1+|\Gamma|}{1-|\Gamma|}$
+%U Convert the return loss into Γ and then find the VSWR.
+%S Return loss measures how far the reflected wave is below the incident wave, in decibels. **Step 1:**
+$$20=-20\log|\Gamma|\Rightarrow|\Gamma|=0.1$$
+
+**Step 2:**
+$$S=\frac{1.1}{0.9}=1.22$$
+%F **Option A.**
+%oA A reflection coefficient of 0.1 gives a VSWR of 1.1 divided by 0.9.
+%oB VSWR can never be less than one; this inverts the ratio.
+%oC VSWR is a ratio of magnitudes and can never be negative.
+%oD These values double both quantities and do not match 20 dB.
+%T 20 dB return loss means |Γ| = 0.1.
+@Q 35 | Communications | Digital Communications | Medium | 7
+Let $g(t)=e^{-\pi t^2}$, and h(t) is a filter matched to g(t). If g(t) is applied as input to h(t), then the Fourier transform of the output is
+(A) $e^{-\pi f^2}$
+(B) $e^{-\pi f^2/2}$
+(C) $e^{-\pi|f|}$
+(D) $e^{-2\pi f^2}$
+%C matched filter :: Its frequency response is the conjugate of the signal spectrum, so the output spectrum is |G(f)| squared.
+%M $H(f)=G^*(f)$, $\qquad e^{-\pi t^2}\leftrightarrow e^{-\pi f^2}$
+%U Multiply the signal spectrum by the matched filter response.
+%S **Step 1:** $G(f)=e^{-\pi f^2}$, a Gaussian transforms into itself.
+
+**Step 2:** $H(f)=G^*(f)=e^{-\pi f^2}$ (ignoring the delay factor).
+
+**Step 3:**
+$$Y(f)=G(f)H(f)=e^{-2\pi f^2}$$
+%F **Option D.**
+%oA This is the spectrum of g(t) alone and omits the matched filter.
+%oB The exponents add when spectra multiply, so they do not halve.
+%oC A Gaussian spectrum keeps f squared in the exponent, not its magnitude.
+%oD Multiplying two identical Gaussian spectra doubles the exponent.
+%T Matched filter output spectrum is the energy spectral density.
+@Q 36 | Engineering Mathematics | Probability and Statistics | Medium | 8
+Let U and V be two independent zero mean Gaussian random variables of variances $\dfrac14$ and $\dfrac19$ respectively. The probability $P(3V\ge2U)$ is
+(A) 4/9
+(B) 1/2
+(C) 2/3
+(D) 5/9
+%C symmetry of zero-mean Gaussians :: Any linear combination of independent zero-mean Gaussians is a zero-mean Gaussian.
+%U Define W = 3V − 2U and use its symmetry about zero.
+%S **Step 1:** let $W=3V-2U$. It is Gaussian with mean $0$.
+
+**Step 2:** its variance is $9\cdot\tfrac19+4\cdot\tfrac14=2$, although the value is not needed.
+
+**Step 3:** a zero-mean Gaussian is symmetric, so $P(W\ge0)=\tfrac12$.
+%F **Option B - 1/2.**
+%oA 4/9 is the ratio of the variances, which is not a probability here.
+%oB The difference is symmetric about zero, giving an even chance.
+%oC 2/3 would need the combination to have a positive mean.
+%oD 5/9 has no basis, since the variances do not shift the mean.
+%T Zero mean and symmetric: P(W ≥ 0) = 1/2.
+@Q 37 | Engineering Mathematics | Linear Algebra | Medium | 8
+Let A be an m × n matrix and B an n × m matrix. It is given that $\det(I_m+AB)=\det(I_n+BA)$, where $I_k$ is the k × k identity matrix. Using the above property, the determinant of the matrix given below is
+$$\begin{bmatrix}2&1&1&1\\1&2&1&1\\1&1&2&1\\1&1&1&2\end{bmatrix}$$
+(A) 2
+(B) 5
+(C) 8
+(D) 16
+%C Sylvester determinant identity :: A rank-one update of the identity has a scalar determinant formula.
+%M $\det(I_m+ab^T)=1+b^Ta$
+%U Write the matrix as the identity plus an all-ones matrix.
+%S **Step 1:** $M=I_4+\mathbf1\mathbf1^T$, where $\mathbf1$ is a column of four ones.
+
+**Step 2:**
+$$\det M=\det(I_1+\mathbf1^T\mathbf1)$$
+
+**Step 3:**
+$$=1+4=5$$
+%F **Option B - 5.**
+%oA 2 is the diagonal entry, not the determinant of the whole matrix.
+%oB The identity reduces the problem to the single number 1 + 4.
+%oC 8 does not follow from the eigenvalues 5, 1, 1 and 1.
+%oD 16 is the product of the diagonal entries, ignoring the off-diagonals.
+%T Identity plus all-ones of size n has determinant n + 1.
+@Q 38 | Networks, Signals and Systems | Circuit Analysis | Medium | 8
+In the circuit shown below, if the source voltage $V_S=100\angle53.13°$ V then the Thevenin's equivalent voltage in Volts as seen by the load resistance $R_L$ is
+(A) 100∠90°
+(B) 800∠0°
+(C) 800∠90°
+(D) 100∠60°
+#FIG 8 0.19 0.465 0.87 0.612 | Two coupled loops with dependent sources j40I2 and 10VL1 and load RL = 10 Ω
+%C Thevenin voltage with dependent sources :: Open the load and solve for the controlling quantities.
+%U With the load open, I2 is zero; find VL1 and then the dependent source voltage.
+%S **Step 1:** open $R_L$, so $I_2=0$ and the source $j40I_2=0$.
+
+**Step 2:**
+$$I_1=\frac{100\angle53.13°}{3+j4}=\frac{100\angle53.13°}{5\angle53.13°}=20\angle0°$$
+
+**Step 3:** $V_{L1}=j4\,I_1=80\angle90°$
+
+**Step 4:** no drop across the open right loop, so
+$$V_{th}=10V_{L1}=800\angle90°$$
+%F **Option C.**
+%oA The factor 10 of the dependent source has not been applied correctly.
+%oB The angle of the inductor voltage leads the current by 90 degrees.
+%oC Ten times the inductor voltage of 80 volts at 90 degrees gives this.
+%oD Neither the magnitude nor the angle matches the circuit equations.
+%T Open the load first; it often removes a dependent source.
+@Q 39 | Control Systems | Transient and Steady-state Analysis | Medium | 8
+The open-loop transfer function of a dc motor is given as $\dfrac{\omega(s)}{V_a(s)}=\dfrac{10}{1+10s}$. When connected in feedback as shown below, the approximate value of $K_a$ that will reduce the time constant of the closed loop system by one hundred times as compared to that of the open-loop system is
+(A) 1
+(B) 5
+(C) 10
+(D) 100
+#FIG 8 0.30 0.762 0.75 0.857 | Unity feedback loop with gain Ka and motor 10/(1+10s)
+%C time constant under feedback :: Negative feedback divides the time constant by one plus the loop gain.
+%M $\tau_{cl}=\dfrac{\tau}{1+K_aK}$
+%U Write the closed-loop time constant and set it to one hundredth of the open-loop value.
+%S **Step 1:**
+$$T(s)=\frac{10K_a}{10s+1+10K_a}$$
+
+**Step 2:** $\tau_{cl}=\dfrac{10}{1+10K_a}$; required $\tau_{cl}=\dfrac{10}{100}=0.1$ s.
+
+**Step 3:** $1+10K_a=100\Rightarrow K_a=9.9\approx10$
+%F **Option C - 10.**
+%oA With Ka = 1 the time constant falls only about eleven times.
+%oB With Ka = 5 the time constant falls about fifty-one times.
+%oC It gives a reduction of 101 times, very close to the requirement.
+%oD With Ka = 100 the reduction would be about a thousand times.
+%T Time constant shrinks by (1 + loop gain).
+@Q 40 | Analog Circuits | Diode Circuits | Medium | 9
+In the circuit shown below, the knee current of the ideal Zener diode is 10 mA. To maintain 5 V across $R_L$, the minimum value of $R_L$ in Ω and the minimum power rating of the Zener diode in mW, respectively, are
+(A) 125 and 125
+(B) 125 and 250
+(C) 250 and 125
+(D) 250 and 250
+#FIG 9 0.36 0.155 0.69 0.363 | 10 V source, 100 Ω series resistor, 5 V Zener and load RL
+%C Zener regulator limits :: The load may take all current except the knee current; the Zener takes everything when the load is removed.
+%U Find the series current, then treat the two extreme load conditions.
+%S **Step 1:** series current $=\dfrac{10-5}{100}=50$ mA.
+
+**Step 2 - minimum $R_L$:** the Zener needs at least 10 mA, so $I_{L,max}=40$ mA:
+$$R_{L,min}=\frac{5}{40\text{ mA}}=125\ \Omega$$
+
+**Step 3 - worst-case power:** with no load the Zener carries 50 mA:
+$$P=5\times50=250\text{ mW}$$
+%F **Option B.**
+%oA The rating of 125 mW would be exceeded when the load is disconnected.
+%oB It satisfies both the knee current and the no-load power condition.
+%oC A minimum load of 250 Ω is not required, and the rating is too low.
+%oD The power is right, but the load can go down to 125 Ω.
+%T Size the Zener for open load; size RL for knee current.
+@Q 41 | Networks, Signals and Systems | Circuit Analysis | Medium | 9
+The following arrangement consists of an ideal transformer and an attenuator which attenuates by a factor of 0.8. An ac voltage $V_{WX1}=100$ V is applied across WX to get an open circuit voltage $V_{YZ1}$ across YZ. Next, an ac voltage $V_{YZ2}=100$ V is applied across YZ to get an open circuit voltage $V_{WX2}$ across WX. Then, $V_{YZ1}/V_{WX1}$, $V_{WX2}/V_{YZ2}$ are respectively,
+(A) 125/100 and 80/100
+(B) 100/100 and 80/100
+(C) 100/100 and 100/100
+(D) 80/100 and 80/100
+#FIG 9 0.41 0.533 0.65 0.627 | 1:1.25 ideal transformer feeding a tapped resistor with output terminals Y and Z
+%C non-reciprocal looking behaviour of dividers :: An open port draws no current, so the attenuator works in one direction only.
+%U Analyse the forward and reverse directions separately with open outputs.
+%S **Forward:** the transformer gives $125$ V across the whole resistor; the tap takes 0.8 of it:
+$$V_{YZ}=100\text{ V}$$
+
+**Reverse:** 100 V at Y-Z. With WX open the ideal winding draws **no current**, so the upper part of the resistor has no drop. The winding therefore sees 100 V:
+$$V_{WX}=\frac{100}{1.25}=80\text{ V}$$
+%F **Option B.**
+%oA The forward ratio omits the attenuation of 0.8 applied by the tap.
+%oB The forward gain is 1.25 × 0.8 and the reverse gain is 1/1.25.
+%oC The reverse path does not include the attenuator, so it is not unity.
+%oD The forward path includes the step-up of 1.25 and gives unity.
+%T No current means no voltage drop: the divider does not reverse.
+@Q 42 | Networks, Signals and Systems | Circuit Analysis | Easy | 9
+Two magnetically uncoupled inductive coils have Q factors $q_1$ and $q_2$ at the chosen operating frequency. Their respective resistances are $R_1$ and $R_2$. When connected in series, their effective Q factor at the same operating frequency is
+(A) $q_1+q_2$
+(B) $(1/q_1)+(1/q_2)$
+(C) $(q_1R_1+q_2R_2)/(R_1+R_2)$
+(D) $(q_1R_2+q_2R_1)/(R_1+R_2)$
+%C quality factor in series :: Reactances add and resistances add, and Q is their ratio.
+%M $q=\dfrac{\omega L}{R}$
+%U Express each reactance through Q and R, then combine.
+%S **Step 1:** $\omega L_1=q_1R_1$, $\omega L_2=q_2R_2$.
+
+**Step 2:** in series,
+$$Q=\frac{\omega(L_1+L_2)}{R_1+R_2}$$
+
+**Step 3:**
+$$Q=\frac{q_1R_1+q_2R_2}{R_1+R_2}$$
+%F **Option C.**
+%oA Q factors do not add; identical coils in series keep the same Q.
+%oB Reciprocals of Q do not add for a series connection of coils.
+%oC It is the resistance-weighted average of the two quality factors.
+%oD Each Q must be weighted by its own resistance, not the other one.
+%T Series Q is a weighted average, between q1 and q2.
+@Q 43 | Networks, Signals and Systems | LTI Systems | Easy | 9
+The impulse response of a continuous time system is given by $h(t)=\delta(t-1)+\delta(t-3)$. The value of the step response at t = 2 is
+(A) 0
+(B) 1
+(C) 2
+(D) 3
+%C step response :: It is the running integral of the impulse response.
+%M $s(t)=\displaystyle\int_{-\infty}^th(\tau)\,d\tau=u(t-1)+u(t-3)$
+%U Integrate the two impulses and evaluate at t = 2.
+%S **Step 1:** each shifted impulse integrates to a shifted step:
+$$s(t)=u(t-1)+u(t-3)$$
+
+**Step 2:** at $t=2$: the first step is on, the second is not.
+$$s(2)=1$$
+%F **Option B - 1.**
+%oA The first impulse at t = 1 has already occurred by t = 2.
+%oB Only the impulse at t = 1 has been accumulated by this time.
+%oC The step response reaches the value 2 only after the second impulse arrives at t = 3.
+%oD The step response can never exceed 2 with two unit impulses.
+%T Count the impulses that have already happened.
+@Q 44 | Electronic Devices | MOS Capacitor and MOSFET | Medium | 10
+The small-signal resistance (i.e., $dV_B/dI_D$) in kΩ offered by the n-channel MOSFET M shown in the figure below, at a bias point of $V_B=2$ V is (device data for M: $k_N=\mu_nC'_{ox}(W/L)=40$ µA/V², threshold voltage $V_{TN}=1$ V, and neglect body effect and channel length modulation effects)
+(A) 12.5
+(B) 25
+(C) 50
+(D) 100
+#FIG 10 0.45 0.185 0.60 0.342 | Diode-connected n-channel MOSFET
+%C diode-connected MOSFET :: With gate tied to drain it is always in saturation and behaves like a resistance 1/g_m.
+%M $I_D=\dfrac{k_N}{2}(V_B-V_T)^2$, $\qquad r=\dfrac1{g_m}=\dfrac1{k_N(V_B-V_T)}$
+%U Differentiate the saturation current with respect to the applied voltage.
+%S **Step 1:** $V_{GS}=V_{DS}=V_B$, so the device is saturated.
+
+**Step 2:**
+$$g_m=\frac{dI_D}{dV_B}=40\,\mu\text{A/V}^2\times(2-1)=40\ \mu\text S$$
+
+**Step 3:**
+$$r=\frac1{40\times10^{-6}}=25\text{ k}\Omega$$
+%F **Option B - 25 kΩ.**
+%X Using V/I (100 kΩ), which is the DC resistance and not the small-signal one.
+%oA This would correspond to a transconductance of 80 microsiemens.
+%oB The reciprocal of a 40 microsiemens transconductance is 25 kΩ.
+%oC This uses a transconductance of 20 microsiemens, half the correct value.
+%oD This is the DC ratio of voltage to current, not the incremental resistance.
+%T Diode-connected MOSFET: small-signal resistance 1/gm.
+@Q 45 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 10
+The ac schematic of an NMOS common-source stage is shown in the figure below, where part of the biasing circuits has been omitted for simplicity. For the n-channel MOSFET M, the transconductance $g_m=1$ mA/V, and body effect and channel length modulation effect are to be neglected. The lower cutoff frequency in Hz of the circuit is approximately at
+(A) 8
+(B) 32
+(C) 50
+(D) 200
+#FIG 10 0.40 0.458 0.65 0.692 | Common-source stage with RD = 10 kΩ, coupling capacitor 1 µF and load RL = 10 kΩ
+%C coupling capacitor cut-off :: The pole is set by the capacitor and the total resistance seen across its terminals.
+%M $f_L=\dfrac1{2\pi(R_D+R_L)C}$
+%U Find the resistance seen by the capacitor with the input set to zero.
+%S **Step 1:** with $v_i=0$ the transistor current source is open ($r_o=\infty$).
+
+**Step 2:** the capacitor sees $R_D+R_L=20$ kΩ.
+
+**Step 3:**
+$$f_L=\frac1{2\pi\times20\times10^3\times10^{-6}}=7.96\text{ Hz}$$
+%F **Option A - 8 Hz.**
+%X Using only one of the 10 kΩ resistors, which gives about 16 Hz.
+%oA The capacitor with 20 kΩ gives a corner just under 8 Hz.
+%oB This would need an effective resistance of only about 5 kΩ.
+%oC This follows from 1/(RC) without the factor 2π, using 20 kΩ.
+%oD This would need a resistance below 1 kΩ around the capacitor.
+%T The transconductance does not set this corner; the resistances do.
+@Q 46 | Engineering Mathematics | Differential Equations | Medium | 11
+A system is described by the differential equation $\dfrac{d^2y}{dt^2}+5\dfrac{dy}{dt}+6y(t)=x(t)$. Let x(t) be a rectangular pulse given by
+$$x(t)=\begin{cases}1&0<t<2\\0&\text{otherwise}\end{cases}$$
+Assuming that y(0) = 0 and $\dfrac{dy}{dt}=0$ at t = 0, the Laplace transform of y(t) is
+(A) $\dfrac{e^{-2s}}{s(s+2)(s+3)}$
+(B) $\dfrac{1-e^{-2s}}{s(s+2)(s+3)}$
+(C) $\dfrac{e^{-2s}}{(s+2)(s+3)}$
+(D) $\dfrac{1-e^{-2s}}{(s+2)(s+3)}$
+%C Laplace transform of a pulse :: A rectangular pulse is a step minus a delayed step.
+%M $x(t)=u(t)-u(t-2)\Rightarrow X(s)=\dfrac{1-e^{-2s}}{s}$
+%U Transform both sides with zero initial conditions.
+%S **Step 1:**
+$$(s^2+5s+6)Y(s)=X(s)$$
+
+**Step 2:** $X(s)=\dfrac{1-e^{-2s}}{s}$
+
+**Step 3:**
+$$Y(s)=\frac{1-e^{-2s}}{s(s+2)(s+3)}$$
+%F **Option B.**
+%oA Only the delayed step is included and the initial step is missing.
+%oB It combines the pulse transform with the system transfer function.
+%oC Both the first step and the factor 1/s of a step are missing.
+%oD The factor 1/s from the transform of the pulse has been dropped.
+%T Pulse of width T: (1 − e^(−sT))/s.
+@Q 47 | Networks, Signals and Systems | LTI Systems | Medium | 11
+A system described by a linear, constant coefficient, ordinary, first order differential equation has an exact solution given by y(t) for t > 0, when the forcing function is x(t) and the initial condition is y(0). If one wishes to modify the system so that the solution becomes −2y(t) for t > 0, we need to
+(A) change the initial condition to −y(0) and the forcing function to 2x(t)
+(B) change the initial condition to 2y(0) and the forcing function to −x(t)
+(C) change the initial condition to $j\sqrt2\,y(0)$ and the forcing function to $j\sqrt2\,x(t)$
+(D) change the initial condition to −2y(0) and the forcing function to −2x(t)
+%C linearity :: Scaling both the input and the initial condition by a constant scales the whole response.
+%M $y=y_{zi}[y(0)]+y_{zs}[x]$
+%U Require the zero-input and zero-state parts to scale by the same factor.
+%S **Step 1:** the response is the sum of a part proportional to $y(0)$ and a part proportional to $x(t)$.
+
+**Step 2:** to multiply the total by $-2$, **both** parts must be multiplied by $-2$.
+
+**Step 3:** so use $-2y(0)$ and $-2x(t)$.
+%F **Option D.**
+%oA The two parts would be scaled by −1 and 2, not by a common factor.
+%oB The two parts would be scaled by 2 and −1, which does not give −2y.
+%oC This scales by j times root 2, which is not equal to −2.
+%oD Scaling both causes by −2 scales the complete solution by −2.
+%T Linear system: scale all causes to scale the effect.
+@Q 48 | Engineering Mathematics | Probability and Statistics | Medium | 11
+Consider two identically distributed zero-mean random variables U and V. Let the cumulative distribution functions of U and 2V be F(x) and G(x) respectively. Then, for all values of x
+(A) $F(x)-G(x)\le0$
+(B) $F(x)-G(x)\ge0$
+(C) $(F(x)-G(x))\cdot x\le0$
+(D) $(F(x)-G(x))\cdot x\ge0$
+%C CDF of a scaled variable :: Stretching a variable by 2 compresses the argument of its CDF by 2.
+%M $G(x)=P(2V\le x)=F(x/2)$
+%U Compare F(x) with F(x/2) for positive and negative x.
+%S **Step 1:** $G(x)=F(x/2)$.
+
+**Step 2:** a CDF never decreases.
+- $x>0$: $x>x/2$, so $F(x)-G(x)\ge0$
+- $x<0$: $x<x/2$, so $F(x)-G(x)\le0$
+
+**Step 3:** in both cases $(F-G)\,x\ge0$.
+%F **Option D.**
+%oA This fails for positive x, where F(x) is at least F(x/2).
+%oB This fails for negative x, where F(x) is at most F(x/2).
+%oC The sign of the product is the opposite of what monotonicity gives.
+%oD Since a CDF never decreases, F(x) − F(x/2) always carries the same sign as x.
+%T Sketch both CDFs: the wider variable crosses over at zero.
+@Q 49 | Networks, Signals and Systems | Discrete-time Signals | Medium | 11
+The DFT of a vector [a b c d] is the vector [α β γ δ]. Consider the product
+$$[p\ q\ r\ s]=[a\ b\ c\ d]\begin{bmatrix}a&b&c&d\\d&a&b&c\\c&d&a&b\\b&c&d&a\end{bmatrix}$$
+The DFT of the vector [p q r s] is a scaled version of
+(A) $[\alpha^2\ \beta^2\ \gamma^2\ \delta^2]$
+(B) $[\sqrt\alpha\ \sqrt\beta\ \sqrt\gamma\ \sqrt\delta]$
+(C) $[\alpha+\beta\ \ \beta+\delta\ \ \delta+\gamma\ \ \gamma+\alpha]$
+(D) $[\alpha\ \beta\ \gamma\ \delta]$
+%C circular convolution :: Multiplying by a circulant matrix performs a circular convolution.
+%M $x\circledast x\ \leftrightarrow\ X[k]^2$
+%U Recognise the matrix product as the sequence convolved with itself.
+%S **Step 1:** $p=a\cdot a+b\cdot d+c\cdot c+d\cdot b$, which is the circular convolution of $[a\,b\,c\,d]$ with itself at index 0.
+
+**Step 2:** the other entries follow the same pattern.
+
+**Step 3:** circular convolution in time is multiplication of DFTs, so the DFT is $[\alpha^2\,\beta^2\,\gamma^2\,\delta^2]$.
+%F **Option A.**
+%oA Convolving a sequence with itself squares each DFT coefficient.
+%oB A square root would correspond to undoing a convolution.
+%oC Adding neighbouring coefficients corresponds to modulation in time.
+%oD This would be the case only if the matrix were the identity.
+%T Circulant matrix ⇔ circular convolution.
+@Q 50 | Control Systems | Transfer Function, Block Diagram and Signal Flow Graph | Medium | 12
+The signal flow graph for a system is given below. The transfer function $\dfrac{Y(s)}{U(s)}$ for this system is
+(A) $\dfrac{s+1}{5s^2+6s+2}$
+(B) $\dfrac{s+1}{s^2+6s+2}$
+(C) $\dfrac{s+1}{s^2+4s+2}$
+(D) $\dfrac{1}{5s^2+6s+2}$
+#FIG 12 0.33 0.15 0.71 0.31 | Signal flow graph with two forward paths and feedback gains −2 and −4
+%C Mason's gain formula :: Sum the forward paths and divide by the determinant built from the loops.
+%M $T=\dfrac{\sum P_k\Delta_k}{\Delta}$, $\quad\Delta=1-\sum L+\ldots$
+%U List the forward paths and all loops of the graph.
+%S **Forward paths:** $P_1=s^{-2}$, $P_2=s^{-1}$.
+
+**Loops** (all touch each other):
+- $-4s^{-1}$ and $-4$
+- $-2s^{-2}$ and $-2s^{-1}$
+
+**Determinant:**
+$$\Delta=1+\frac4s+4+\frac2{s^2}+\frac2s=5+\frac6s+\frac2{s^2}$$
+
+**Result:**
+$$T=\frac{s^{-1}+s^{-2}}{\Delta}=\frac{s+1}{5s^2+6s+2}$$
+%F **Option A.**
+%X Missing the constant loop of gain −4 through the unity branch.
+%oA It includes all four loops and both forward paths.
+%oB The loop of gain −4 through the unity branch has been left out.
+%oC This misses some loops and has the wrong coefficients.
+%oD The second forward path through the unity branch is missing.
+%T Parallel branches create extra paths and extra loops.
+@Q 51 | Analog Circuits | Op-amp Circuits | Medium | 12
+In the circuit shown below the op-amps are ideal. Then $V_{out}$ in Volts is
+(A) 4
+(B) 6
+(C) 8
+(D) 10
+#FIG 12 0.29 0.425 0.76 0.635 | Two cascaded op-amp stages with inputs −2 V and +1 V
+%C cascaded op-amp stages :: Solve each stage with the virtual short and pass its output to the next.
+%U Find the output of the first stage by superposition, then apply the gain of the second.
+%S **Stage 1:** $V_+=1$ V (no current into the input), so $V_-=1$ V.
+$$\frac{-2-1}{1\text k}=\frac{1-V_{o1}}{1\text k}\Rightarrow V_{o1}=4\text{ V}$$
+
+**Stage 2:** non-inverting amplifier with gain $1+\dfrac{1\text k}{1\text k}=2$:
+$$V_{out}=2\times4=8\text{ V}$$
+%F **Option C - 8 V.**
+%oA 4 V appears at the output of the first op-amp, but the second stage still doubles it.
+%oB This ignores the contribution of the +1 V applied at the first non-inverting input.
+%oC The first stage gives 4 V and the second doubles it.
+%oD This does not follow from the node equations of either stage.
+%T Superposition: −(−2) + 2(1) = 4 for stage one.
+@Q 52 | Digital Circuits | Combinational Circuits | Medium | 12
+In the circuit shown below, $Q_1$ has negligible collector-to-emitter saturation voltage and the diode drops negligible voltage across it under forward bias. If $V_{cc}$ is +5 V, X and Y are digital signals with 0 V as logic 0 and $V_{cc}$ as logic 1, then the Boolean expression for Z is
+(A) $XY$
+(B) $\overline XY$
+(C) $X\overline Y$
+(D) $\overline{XY}$
+#FIG 12 0.40 0.728 0.66 0.862 | Transistor inverter with a diode from output Z to input Y
+%C transistor-diode logic :: The output is low if either the transistor or the diode pulls it down.
+%U Find the logic level of Z for every combination of the inputs X and Y.
+%S **Step 1:** $X=1$: $Q_1$ saturates, so $Z=0$.
+
+**Step 2:** $X=0$, $Y=0$: the diode conducts to 0 V, so $Z=0$.
+
+**Step 3:** $X=0$, $Y=1$: transistor off and diode off, so $Z=1$.
+
+**Step 4:**
+$$Z=\overline X\,Y$$
+%F **Option B.**
+%oA With X = 1 the transistor pulls Z low, so X cannot appear uncomplemented.
+%oB Z is high only when the transistor is off and the diode is not conducting.
+%oC The roles of X and Y are interchanged in this expression.
+%oD This would be high for X = 0, Y = 0, but the diode holds Z low then.
+%T Wired connections of pull-downs act as AND.
+@Q 53 | Analog Circuits | Diode Circuits | Hard | 13
+A voltage $1000\sin\omega t$ Volts is applied across YZ. Assuming ideal diodes, the voltage measured across WX in Volts, is
+(A) $\sin\omega t$
+(B) $(\sin\omega t+|\sin\omega t|)/2$
+(C) $(\sin\omega t-|\sin\omega t|)/2$
+(D) 0 for all t
+#FIG 13 0.41 0.142 0.64 0.262 | Diode bridge with 1 kΩ in series with Y and 1 kΩ between W and X
+%C diode bridge symmetry :: Conducting ideal diodes are shorts, and blocked diodes leave no current path.
+%U Examine each half cycle and see which diodes can conduct.
+%S **Positive half ($Y>Z$):** current from Y would have to enter the top node, but both top diodes have their **cathodes** there. All diodes are off, no current flows, so $V_{WX}=0$.
+
+**Negative half ($Z>Y$):** both bottom diodes and both top diodes conduct symmetrically. Ideal diodes make W, X and Z the same node, so $V_{WX}=0$.
+
+Hence $V_{WX}=0$ at all times.
+%F **Option D.**
+%oA No current ever flows through the resistor between W and X.
+%oB During positive half cycles every diode is reverse biased.
+%oC During negative half cycles W and X are shorted together by the diodes.
+%oD In both half cycles the two terminals are at the same potential.
+%T Check diode directions before assuming a rectifier.
+@Q 54 | Networks, Signals and Systems | Circuit Analysis | Medium | 13
+Three capacitors $C_1$, $C_2$ and $C_3$ whose values are 10 µF, 5 µF, and 2 µF respectively, have breakdown voltages of 10 V, 5 V, and 2 V respectively. For the interconnection shown below, the maximum safe voltage in Volts that can be applied across the combination, and the corresponding total charge in µC stored in the effective capacitance across the terminals are respectively,
+(A) 2.8 and 36
+(B) 7 and 119
+(C) 2.8 and 32
+(D) 7 and 80
+#FIG 13 0.43 0.41 0.62 0.482 | C2 and C3 in series, in parallel with C1
+%C breakdown in series capacitors :: Series capacitors carry the same charge, so the smallest Q = CV limit governs.
+%M $Q_{max}=CV_{br}$
+%U Find the charge limit of the series branch and then the total charge.
+%S **Step 1:** charge limits: $C_2$: $25$ µC, $C_3$: $4$ µC. The series branch is limited to **4 µC**.
+
+**Step 2:**
+$$V=\frac45+\frac42=2.8\text{ V}$$
+(below the 10 V rating of $C_1$).
+
+**Step 3:** $C_{eq}=10+\dfrac{5\times2}{7}=11.43$ µF
+
+**Step 4:** $Q=11.43\times2.8=32$ µC
+%F **Option C - 2.8 V and 32 µC.**
+%oA The voltage is right but the total charge is 32 and not 36 microcoulombs.
+%oB Adding the two breakdown voltages ignores how series capacitors divide voltage.
+%oC The 2 µF capacitor sets the limit, giving 2.8 V and 32 µC.
+%oD Seven volts would put far more than 2 V across the smallest capacitor.
+%T In series, the capacitor with the smallest CV breaks first.
+@Q 55 | Digital Circuits | Semiconductor Memories | Medium | 14
+There are four chips each of 1024 bytes connected to a 16 bit address bus as shown in the figure below. RAMs 1, 2, 3 and 4 respectively are mapped to addresses
+(A) 0C00H-0FFFH, 1C00H-1FFFH, 2C00H-2FFFH, 3C00H-3FFFH
+(B) 1800H-1FFFH, 2800H-2FFFH, 3800H-3FFFH, 4800H-4FFFH
+(C) 0500H-08FFH, 1500H-18FFH, 3500H-38FFH, 5500H-58FFH
+(D) 0800H-0BFFH, 1800H-1BFFH, 2800H-2BFFH, 3800H-3BFFH
+#FIG 14 0.17 0.158 0.87 0.515 | Four 1 KB RAM chips selected by a 2 to 4 decoder driven by address lines A10 to A15
+%C address decoding :: Lines fed to the enable logic have fixed values; select lines choose the chip.
+%U Find the fixed address bits, then vary the two select bits.
+%S **Step 1:** the AND gate requires $A_{10}=0$, $A_{11}=1$, $A_{14}=0$, $A_{15}=0$.
+
+**Step 2:** select inputs $S_1=A_{13}$, $S_0=A_{12}$.
+
+**Step 3:** with $A_9$–$A_0$ free:
+
+| RAM | $A_{13}A_{12}$ | Range |
+|---|---|---|
+| 1 | 00 | 0800H-0BFFH |
+| 2 | 01 | 1800H-1BFFH |
+| 3 | 10 | 2800H-2BFFH |
+| 4 | 11 | 3800H-3BFFH |
+%F **Option D.**
+%oA These ranges would need A10 to be 1, but it passes through an inverter.
+%oB Each range here spans 2 KB, although each chip holds only 1 KB.
+%oC These start addresses do not fall on 1 KB boundaries.
+%oD Each range is 1 KB long with A11 high and A10 low.
+%T A 1 KB chip spans 400H addresses.

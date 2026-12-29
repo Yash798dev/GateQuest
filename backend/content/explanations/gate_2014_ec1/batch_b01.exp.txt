@@ -1,0 +1,661 @@
+# GATE 2014 EC-1 - b01
+
+=== 2014 | EC-1 | 1 | GA | 1
+status: verified
+derived: C
+@@ concept | Concept: tense agreement
+When one clause of a sentence is in the simple past, the clause linked to it normally stays in the past too.
+@@ understanding | Understanding the question
+Pick the verb phrase whose tense agrees with "was filed".
+@@ solution | Step-by-step solution
+**Step 1 - find the clue.** The second clause says "as soon as its flight plan **was filed**". That is simple past.
+
+**Step 2 - match the tense.** The take-off permission happened right after the filing, so it also belongs to the past.
+
+**Step 3 - fill the blank.** "The aircraft **was allowed to** take off as soon as its flight plan was filed."
+@@ final | Final answer
+**Option C - was allowed to.**
+@@ option A | incorrect
+"Is allowed to" is present tense and clashes with the past event "was filed".
+@@ option B | incorrect
+"Will be allowed to" points to the future, but the filing has already happened.
+@@ option C | correct
+"Was allowed to" is simple past and matches "was filed" exactly.
+@@ option D | incorrect
+"Has been allowed to" is present perfect and cannot be tied to a finished past moment like this.
+@@ takeaways | GATE takeaway
+In tense questions, locate the other verb in the sentence first; it usually fixes the answer.
+
+=== 2014 | EC-1 | 1 | GA | 2
+status: verified
+derived: D
+@@ concept | Concept: syllogisms
+A conclusion is valid only if it is true in every situation that satisfies the statements.
+@@ understanding | Understanding the question
+Decide which conclusion is forced by the two statements.
+@@ solution | Step-by-step solution
+**Step 1 - picture the sets.** "All women are entrepreneurs" puts the whole set of women **inside** the set of entrepreneurs.
+
+**Step 2 - add the second fact.** "Some women are doctors" means at least one person is both a woman and a doctor.
+
+**Step 3 - combine.** That same person is a woman, so by Step 1 they are an entrepreneur. They are also a doctor. Therefore **at least one entrepreneur is a doctor**.
+@@ final | Final answer
+**Option D - Some entrepreneurs are doctors.**
+@@ option A | incorrect
+"Some" women being doctors never tells us that all of them are.
+@@ option B | incorrect
+There may be male doctors who are not entrepreneurs, so this is not forced.
+@@ option C | incorrect
+Entrepreneurs can include people who are not women; the statement cannot be reversed.
+@@ option D | correct
+The woman who is a doctor is also an entrepreneur, so this must be true.
+@@ mistakes | Common mistakes
+Reversing "all A are B" into "all B are A" is the most common trap (option C).
+@@ takeaways | GATE takeaway
+Draw circles for the sets; accept only what is true in every possible drawing.
+
+=== 2014 | EC-1 | 1 | GA | 3
+status: verified
+derived: B
+@@ concept | Concept: word choice
+"To dispel" means to make a doubt, belief or feeling disappear.
+@@ understanding | Understanding the question
+Choose the word that means "remove a false belief".
+@@ solution | Step-by-step solution
+**Step 1 - read the signal word.** "However" tells us modern science acts **against** the old supernatural explanations.
+
+**Step 2 - find the verb used with beliefs.** We **dispel** myths, doubts, fears and notions.
+
+**Step 3 - complete the sentence.** "Modern science has largely helped **dispel** such notions."
+@@ final | Final answer
+**Option B - dispel.**
+@@ option A | incorrect
+"Impel" means to urge or force someone into action, not to remove an idea.
+@@ option B | correct
+"Dispel" means to drive away a belief or doubt, which is exactly what is needed.
+@@ option C | incorrect
+"Propel" means to push something forward, the opposite of removing a notion.
+@@ option D | incorrect
+"Repel" means to drive back an attacker or to disgust; it is not used for beliefs.
+@@ takeaways | GATE takeaway
+Learn words with their usual partners: dispel a myth, repel an attack, propel a rocket.
+
+=== 2014 | EC-1 | 1 | GA | 4
+status: review
+derived: A
+note: The official key is K (smallest standard deviation). Judged by the coefficient of variation, M is the most consistent batsman.
+@@ concept | Concept: consistency and spread
+Consistency means little variation. The official solution compares standard deviations; a fairer comparison divides the standard deviation by the average (coefficient of variation).
+@@ formulas | Key formulas
+Coefficient of variation: $CV = \dfrac{\sigma}{\text{mean}}$
+@@ understanding | Understanding the question
+Decide which batsman's scores vary the least.
+@@ solution | Step-by-step solution
+**The reading used by the official key - compare standard deviations**
+
+| Batsman | $\sigma$ |
+|---|---|
+| K | 5.21 (smallest) |
+| M | 6.22 |
+| N | 5.90 |
+| L | 6.35 |
+
+K has the smallest standard deviation, so the key answer is **K**.
+
+**The stricter statistical reading - compare $\sigma/\text{mean}$**
+
+| Batsman | $CV$ |
+|---|---|
+| K | $5.21/31.2 = 0.167$ |
+| L | $6.35/46.0 = 0.138$ |
+| M | $6.22/54.4 = 0.114$ |
+| N | $5.90/17.9 = 0.330$ |
+
+By this measure **M** is the most consistent, because M's spread is small **relative to** a much higher average.
+@@ final | Final answer
+**Official key: Option A - K** (by standard deviation).
+@@ option A | correct
+K has the lowest standard deviation, which is the basis of the official answer.
+@@ option B | incorrect
+L has the largest standard deviation of the four, so L is not selected by the key.
+@@ option C | incorrect
+M has the lowest coefficient of variation and is the statistically better answer, but the key does not accept it.
+@@ option D | incorrect
+N has a high spread compared with a very low average and is the least consistent by CV.
+@@ mistakes | Common mistakes
+Comparing raw standard deviations when the averages are very different. In an exam that expects the coefficient of variation, this gives the wrong batsman.
+@@ takeaways | GATE takeaway
+When averages differ a lot, compare the coefficient of variation, not just the standard deviation.
+
+=== 2014 | EC-1 | 1 | GA | 5
+status: verified
+derived: 725
+@@ concept | Concept: difference pattern
+When a series grows quickly, look at the differences between neighbouring terms.
+@@ understanding | Understanding the question
+Find the rule that links one term to the next and apply it once more.
+@@ solution | Step-by-step solution
+**Step 1 - take differences.**
+
+| Terms | Difference |
+|---|---|
+| $35-12$ | 23 |
+| $81-35$ | 46 |
+| $173-81$ | 92 |
+| $357-173$ | 184 |
+
+**Step 2 - spot the rule.** The differences double each time: $23, 46, 92, 184$.
+
+**Step 3 - extend.** Next difference $=2\times184=368$.
+
+$$357+368=725$$
+
+**Check with another view:** each term is $2\times$ previous $+11$: $2(357)+11=725$.
+@@ final | Final answer
+**725**
+@@ takeaways | GATE takeaway
+If differences double, the series is of the form "twice the previous term plus a constant".
+
+=== 2014 | EC-1 | 1 | GA | 6
+status: verified
+derived: D
+@@ concept | Concept: letter gaps
+Replace letters by their positions (A = 1, ..., Z = 26) and compare the gaps, wrapping around after Z.
+@@ understanding | Understanding the question
+Find the group whose spacing pattern differs from the rest.
+@@ solution | Step-by-step solution
+**Step 1 - convert to positions**, adding 26 whenever the alphabet wraps past Z.
+
+| Group | Positions | Gaps |
+|---|---|---|
+| W,E,K,O | 23, 31, 37, 41 | **8, 6, 4** |
+| I,Q,W,A | 9, 17, 23, 27 | **8, 6, 4** |
+| F,N,T,X | 6, 14, 20, 24 | **8, 6, 4** |
+| N,V,B,D | 14, 22, 28, 30 | **8, 6, 2** |
+
+**Step 2 - compare.** Three groups use gaps $8,6,4$. The last one ends with a gap of 2.
+@@ final | Final answer
+**Option D - N,V,B,D.**
+@@ option A | incorrect
+The gaps from W are 8, 6 and 4, the common pattern (the alphabet wraps after Z).
+@@ option B | incorrect
+The gaps are 8, 6 and 4, so it belongs with the majority.
+@@ option C | incorrect
+The gaps are 8, 6 and 4, the same as the other regular groups.
+@@ option D | correct
+The last gap is 2 instead of 4 (the letter should have been F), so this is the odd one.
+@@ takeaways | GATE takeaway
+Write letter positions and differences; wrap-around is just adding 26.
+
+=== 2014 | EC-1 | 1 | GA | 7
+status: verified
+derived: B
+@@ concept | Concept: rule application
+"All others" means anyone not captured by any earlier rule.
+@@ understanding | Understanding the question
+Find the person who fits none of the rules for Forms P, Q, R and S.
+@@ solution | Step-by-step solution
+**Step 1 - list the rules.**
+
+| Form | Who |
+|---|---|
+| P | resident male, income below 10 lakh |
+| Q | resident female, income below 8 lakh |
+| R | income above 10 lakh (except the S group) |
+| S | non-resident, income above 15 lakh |
+| T | everyone else |
+
+**Step 2 - test each person.**
+- Resident male, 9 lakh: below 10, so Form **P**.
+- Resident female, 9 lakh: not below 8, not above 10, so **no rule fits** and she files Form **T**.
+- Non-resident, 16 lakh (male or female): Form **S**.
+@@ final | Final answer
+**Option B - a resident female with annual income Rs 9 lakh.**
+@@ option A | incorrect
+Income 9 lakh is below the male limit of 10 lakh, so this person files Form P.
+@@ option B | correct
+This income is between 8 and 10 lakh, a gap for resident females, so Form T applies.
+@@ option C | incorrect
+A non-resident earning above 15 lakh is told to file Form S.
+@@ option D | incorrect
+Gender does not matter for Form S, so this person also files Form S.
+@@ takeaways | GATE takeaway
+Look for gaps between the limits; the "all others" answer usually hides there.
+
+=== 2014 | EC-1 | 1 | GA | 8
+status: verified
+derived: 560
+@@ concept | Concept: trains
+Passing a man covers only the train's length; crossing a platform covers the train plus the platform.
+@@ formulas | Key formulas
+$\text{speed}=\dfrac{\text{distance}}{\text{time}}$
+@@ understanding | Understanding the question
+Use the man to find the speed, then the platform crossing to find the platform length.
+@@ solution | Step-by-step solution
+**Given:** train length $=280$ m, time past the man $=20$ s, time across the platform $=60$ s.
+
+**Step 1 - speed from the man.** A man has no length, so the train travels just its own length.
+$$v=\frac{280}{20}=14 \text{ m/s}$$
+
+**Step 2 - distance while crossing the platform.**
+$$d=v\times t=14\times 60=840 \text{ m}$$
+
+**Step 3 - remove the train's length.**
+$$L_{platform}=840-280=560 \text{ m}$$
+
+**Shortcut:** the time is 3 times longer, so the distance is 3 train lengths; the platform is 2 train lengths $=560$ m.
+@@ final | Final answer
+**560 m**
+@@ mistakes | Common mistakes
+Forgetting to subtract the train's own length and answering 840.
+@@ takeaways | GATE takeaway
+Pole or man: distance = train. Platform or bridge: distance = train + structure.
+
+=== 2014 | EC-1 | 1 | GA | 9
+status: verified
+derived: D
+@@ concept | Concept: reading bar charts
+Compute the required ratio for each listed year and compare.
+@@ formulas | Key formulas
+$\text{deficit}=\text{imports}-\text{exports}$
+@@ understanding | Understanding the question
+Find the year in which (imports − exports)/exports equals 0.2.
+@@ solution | Step-by-step solution
+Read the two bars for each candidate year and compute the ratio.
+
+| Year | Exports | Imports | Deficit | Deficit / Exports |
+|---|---|---|---|---|
+| 2004 | 70 | 80 | 10 | $1/7$ |
+| 2005 | 70 | 90 | 20 | $2/7$ |
+| 2006 | 100 | 120 | 20 | $\mathbf{1/5}$ |
+| 2007 | 110 | 120 | 10 | $1/11$ |
+
+Only **2006** gives exactly one fifth.
+@@ final | Final answer
+**Option D - 2006.**
+@@ option A | incorrect
+In 2005 the deficit is 20 on exports of 70, which is 2/7 and too large.
+@@ option B | incorrect
+In 2004 the deficit is 10 on exports of 70, which is 1/7.
+@@ option C | incorrect
+In 2007 the deficit is only 10 on exports of 110, which is 1/11.
+@@ option D | correct
+In 2006 the deficit is 20 on exports of 100, exactly one fifth.
+@@ takeaways | GATE takeaway
+Test only the years in the options; it is faster than working through the whole chart.
+
+=== 2014 | EC-1 | 1 | GA | 10
+status: verified
+derived: B
+@@ concept | Concept: Bayes' theorem
+Once we have seen a head, coins that show heads more often become more likely.
+@@ formulas | Key formulas
+$P(C\mid H)=\dfrac{P(H\mid C)\,P(C)}{P(H)}$
+@@ understanding | Understanding the question
+Given that a head appeared, find the chance that the chosen coin is the normal head-tail coin.
+@@ solution | Step-by-step solution
+The "other face is tails" only for the normal coin HT.
+
+**Step 1 - chance of seeing heads with each coin.**
+
+| Coin | $P(\text{coin})$ | $P(H\mid\text{coin})$ | Product |
+|---|---|---|---|
+| HH | 1/3 | 1 | 1/3 |
+| TT | 1/3 | 0 | 0 |
+| HT | 1/3 | 1/2 | 1/6 |
+
+**Step 2 - total probability of heads.** $P(H)=\tfrac13+\tfrac16=\tfrac12$
+
+**Step 3 - Bayes.**
+$$P(HT\mid H)=\frac{1/6}{1/2}=\frac13$$
+
+**Intuition:** there are 3 equally likely head **faces** (two on HH, one on HT). Only one of them has a tail behind it.
+@@ final | Final answer
+**Option B - 1/3.**
+@@ option A | incorrect
+1/4 does not arise from any correct conditioning on the observed head.
+@@ option B | correct
+One of the three equally likely head faces has a tail on the back.
+@@ option C | incorrect
+1/2 wrongly treats HH and HT as equally likely after a head is seen.
+@@ option D | incorrect
+2/3 is the probability that the other face is also heads, the complement.
+@@ mistakes | Common mistakes
+Saying "it is HH or HT, so 1/2". HH is twice as likely to show a head as HT.
+@@ takeaways | GATE takeaway
+Count equally likely faces, not coins.
+
+=== 2014 | EC-1 | 1 | EC | 11
+status: verified
+derived: D
+@@ concept | Concept: matrix properties
+Transpose is linear and undoes itself, but matrix multiplication depends on order.
+@@ understanding | Understanding the question
+Find the statement that can fail for some choice of matrices.
+@@ solution | Step-by-step solution
+**Transpose rules** (always true): transposing twice returns the matrix, constants pass through, and the transpose of a sum is the sum of transposes.
+
+**Multiplication** is different. Take
+$$M=\begin{bmatrix}0&1\\0&0\end{bmatrix},\quad N=\begin{bmatrix}0&0\\1&0\end{bmatrix}$$
+
+Then
+$$MN=\begin{bmatrix}1&0\\0&0\end{bmatrix},\qquad NM=\begin{bmatrix}0&0\\0&1\end{bmatrix}$$
+
+So $MN\neq NM$ in general.
+@@ final | Final answer
+**Option D - $MN = NM$ does not always hold.**
+@@ option A | incorrect
+Swapping rows and columns twice restores the original matrix, so this always holds.
+@@ option B | incorrect
+A scalar multiplies every entry, so it is unaffected by transposing.
+@@ option C | incorrect
+Transpose acts entry by entry, so it distributes over addition.
+@@ option D | correct
+Matrix multiplication is not commutative, as the 2x2 counter-example shows.
+@@ takeaways | GATE takeaway
+Commutativity is special (identity, diagonal pairs, inverses); never assume it.
+
+=== 2014 | EC-1 | 1 | EC | 12
+status: verified
+derived: .65
+@@ concept | Concept: sampling by child
+Picking a random child is not the same as picking a random family; bigger families contribute more children.
+@@ understanding | Understanding the question
+Find the chance that a randomly chosen child has a sibling, counting children and not families.
+@@ solution | Step-by-step solution
+**Step 1 - choose a convenient size.** Let there be $2n$ families.
+
+**Step 2 - count children.**
+
+| Family type | Families | Children | Have a sibling? |
+|---|---|---|---|
+| one child | $n$ | $n$ | no |
+| two children | $n$ | $2n$ | yes |
+
+**Step 3 - probability.**
+$$P(\text{sibling})=\frac{2n}{n+2n}=\frac23\approx0.667$$
+@@ final | Final answer
+**0.667**
+@@ mistakes | Common mistakes
+Answering 0.5 because half the **families** have two children. The question picks a **child**.
+@@ takeaways | GATE takeaway
+Always ask "what is being picked at random?" before writing the denominator.
+
+=== 2014 | EC-1 | 1 | EC | 13
+status: verified
+derived: C
+@@ concept | Concept: Cauchy's integral formula
+A simple pole inside the contour contributes $2\pi j$ times the numerator evaluated at the pole.
+@@ formulas | Key formulas
+$\displaystyle\oint_C\frac{f(z)}{z-a}\,dz=2\pi j\,f(a)$ when $a$ is inside $C$ and $f$ is analytic
+@@ understanding | Understanding the question
+Locate the pole, check it is inside the circle, then apply Cauchy's formula.
+@@ solution | Step-by-step solution
+**Step 1 - find the pole.** $z+2j=0\Rightarrow z=-2j$. Its distance from the origin is 2, which is less than 3, so it is **inside** $C$.
+
+**Step 2 - evaluate the numerator at the pole.**
+$$f(-2j)=(-2j)^2-(-2j)+4j$$
+$$=-4+2j+4j=-4+6j$$
+
+**Step 3 - multiply by $2\pi j$.**
+$$I=2\pi j(-4+6j)=-8\pi j+12\pi j^2=-12\pi-8\pi j$$
+
+**Step 4 - factor.** $I=-4\pi(3+2j)$
+@@ final | Final answer
+**Option C - $-4\pi(3+j2)$.**
+@@ option A | incorrect
+This would need the numerator at the pole to differ from -4+6j, so it is an arithmetic slip.
+@@ option B | incorrect
+The real part must be negative after multiplying -4+6j by 2 pi j.
+@@ option C | correct
+It equals 2 pi j times f(-2j), the exact result of Cauchy's formula.
+@@ option D | incorrect
+The sign of the real part is wrong; j times 6j gives a negative real number.
+@@ mistakes | Common mistakes
+Writing $(-2j)^2=+4$. Remember $j^2=-1$, so it is $-4$.
+@@ takeaways | GATE takeaway
+Pole inside? Value = 2πj × (what is left after removing the pole factor, at the pole).
+
+=== 2014 | EC-1 | 1 | EC | 14
+status: verified
+derived: .99
+@@ concept | Concept: eigenvalues of polynomial equations
+If a matrix satisfies a polynomial equation, every eigenvalue satisfies the same equation.
+@@ understanding | Understanding the question
+Use $A^2=I$ to restrict the possible eigenvalues.
+@@ solution | Step-by-step solution
+**Step 1 - start with an eigen pair.** $A\mathbf{x}=\lambda\mathbf{x}$ with $\mathbf{x}\neq0$.
+
+**Step 2 - apply $A$ again.**
+$$A^2\mathbf{x}=\lambda A\mathbf{x}=\lambda^2\mathbf{x}$$
+
+**Step 3 - use $A^2=I$.**
+$$\lambda^2\mathbf{x}=I\mathbf{x}=\mathbf{x}\Rightarrow\lambda^2=1$$
+
+So $\lambda=\pm1$. The positive one is **1**.
+@@ final | Final answer
+**1**
+@@ takeaways | GATE takeaway
+Replace the matrix by λ in any polynomial equation it satisfies.
+
+=== 2014 | EC-1 | 1 | EC | 15
+status: verified
+derived: .32
+@@ concept | Concept: symmetry
+Identically distributed independent variables are interchangeable, so each is equally likely to be the largest.
+@@ understanding | Understanding the question
+Find the chance that the first of three similar variables is the biggest.
+@@ solution | Step-by-step solution
+**Symmetry method.** Exactly one of $X_1, X_2, X_3$ is the largest (ties have probability zero). All three have the same chance, so
+$$P(X_1 \text{ largest})=\frac13$$
+
+**Check by integration.** If $X_1=x$, both others must be below $x$, with probability $x\cdot x$:
+$$P=\int_0^1 x^2\,dx=\frac13\approx0.333$$
+@@ final | Final answer
+**0.333**
+@@ takeaways | GATE takeaway
+For i.i.d. continuous variables, any particular ordering of n of them has probability 1/n!.
+
+=== 2014 | EC-1 | 1 | EC | 16
+status: verified
+derived: C
+@@ concept | Concept: maximum power transfer
+With complex impedances, the load must be the complex conjugate of the source impedance.
+@@ formulas | Key formulas
+$Z_L=Z_s^*$, that is $R_L=R_s$ and $X_L=-X_s$
+@@ understanding | Understanding the question
+Treat section 1 as the source and section 2 as the load.
+@@ solution | Step-by-step solution
+Let $Z_1=R_1+jX_1$ and $Z_2=R_2+jX_2$. The power delivered to the second section is
+$$P=\frac{|V|^2R_2}{(R_1+R_2)^2+(X_1+X_2)^2}$$
+
+**Step 1 - choose the reactance.** $P$ is largest when the reactances cancel: $X_2=-X_1$.
+
+**Step 2 - choose the resistance.** What remains, $\dfrac{R_2}{(R_1+R_2)^2}$, peaks at $R_2=R_1$.
+
+Together: $Z_2=R_1-jX_1=Z_1^*$.
+@@ final | Final answer
+**Option C - $Z_2 = Z_1^*$.**
+@@ option A | incorrect
+Equal impedances add the two reactances instead of cancelling them.
+@@ option B | incorrect
+A negative resistance would be needed, which a passive load cannot provide.
+@@ option C | correct
+Equal resistance and opposite reactance give the maximum delivered power.
+@@ option D | incorrect
+This also demands a negative resistance and is not physically a passive match.
+@@ mistakes | Common mistakes
+Picking $Z_2=Z_1$: that is correct only when the impedances are purely resistive.
+@@ takeaways | GATE takeaway
+Conjugate match for power; equal impedance match is for avoiding reflections on a line.
+
+=== 2014 | EC-1 | 1 | EC | 17
+status: verified
+derived: A
+@@ concept | Concept: generalised KCL (supernode)
+The total current entering any closed surface is zero, whatever is inside it.
+@@ formulas | Key formulas
+KCL for a supernode: $\sum i_{entering}=0$
+@@ understanding | Understanding the question
+Find a current without solving the triangle itself.
+@@ solution | Step-by-step solution
+**Step 1 - enclose the whole triangle** in one imaginary boundary. Only three currents cross it: $i_4$, $i_5$ and $i_6$, all marked as entering.
+
+**Step 2 - apply KCL to the boundary.**
+$$i_4+i_5+i_6=0$$
+$$-1+(-4)+i_6=0\Rightarrow i_6=5\text{ A}$$
+
+**Step 3 - inner currents.** With $i_1=2$ A, the node equations at the three corners give $i_2=i_1+i_4=1$ A and $i_3=i_2+i_5=-3$ A. These also satisfy the third corner, so everything is consistent.
+@@ final | Final answer
+**Option A - $i_6 = 5$ A.**
+@@ option A | correct
+The supernode equation gives i6 = 1 + 4 = 5 A immediately.
+@@ option B | incorrect
+Solving the corner node equations gives i3 = -3 A, which is different from the -4 A stated here.
+@@ option C | incorrect
+All node equations can be satisfied at once, so the currents are possible.
+@@ option D | incorrect
+The currents are fully determined: i2 = 1 A, i3 = -3 A and i6 = 5 A.
+@@ takeaways | GATE takeaway
+Draw a boundary around a whole sub-network to skip internal unknowns.
+
+=== 2014 | EC-1 | 1 | EC | 18
+status: verified
+derived: 7.99
+@@ concept | Concept: responsivity
+Responsivity is the photocurrent produced per watt of incident light.
+@@ formulas | Key formulas
+$I_p=R\,P_{in}$
+@@ understanding | Understanding the question
+Multiply the responsivity by the optical power.
+@@ solution | Step-by-step solution
+**Given:** $P_{in}=10$ µW, $R=0.8$ A/W.
+
+**Step 1 - write the definition.** $R=\dfrac{I_p}{P_{in}}$
+
+**Step 2 - solve for the current.**
+$$I_p=0.8\ \frac{\text{A}}{\text{W}}\times 10\ \mu\text{W}=8\ \mu\text{A}$$
+
+**Unit check:** watts cancel and the micro prefix carries through.
+@@ final | Final answer
+**8 µA**
+@@ takeaways | GATE takeaway
+Responsivity in A/W times power in µW gives current in µA directly.
+
+=== 2014 | EC-1 | 1 | EC | 19
+status: verified
+derived: D
+@@ concept | Concept: parallel diodes
+Assume a state for each diode, solve, and check that the voltages agree with the assumption.
+@@ understanding | Understanding the question
+Find which diode reaches its turn-on voltage first.
+@@ solution | Step-by-step solution
+**Idea:** the Schottky diode turns on at a lower voltage (0.3 V), so test it first.
+
+**Step 1 - assume $D_2$ ON and $D_1$ OFF.**
+$$I=\frac{10-0.3}{1000+20}=9.51\text{ mA}$$
+
+**Step 2 - voltage at the middle node** (this is what $D_1$ sees).
+$$V=0.3+20\times 9.51\times10^{-3}=0.49\text{ V}$$
+
+**Step 3 - check.** $0.49\text{ V}<0.7\text{ V}$, so $D_1$ really is **OFF**. $D_2$ carries a positive current, so it really is **ON**.
+@@ final | Final answer
+**Option D - $D_1$ is OFF and $D_2$ is ON.**
+@@ option A | incorrect
+For D1 to conduct the node must reach 0.7 V, but it only reaches about 0.49 V.
+@@ option B | incorrect
+D1 cannot conduct first because D2 has the much lower turn-on voltage.
+@@ option C | incorrect
+With a 10 V source at least one diode must conduct.
+@@ option D | correct
+The assumption gives 9.5 mA through D2 and 0.49 V across D1, which is self-consistent.
+@@ mistakes | Common mistakes
+Ignoring the 20 Ω resistor. It raises the node above 0.3 V, but not high enough to turn $D_1$ on.
+@@ takeaways | GATE takeaway
+Assume, solve, verify: a diode problem is not finished until the assumption is checked.
+
+=== 2014 | EC-1 | 1 | EC | 20
+status: verified
+derived: A
+@@ concept | Concept: oxide charge and threshold voltage
+Positive charge in the oxide attracts electrons to the surface and so helps form the n-channel.
+@@ formulas | Key formulas
+$V_T=V_{FB}+2\phi_F+\dfrac{|Q_B|}{C_{ox}}$, with $V_{FB}=\phi_{ms}-\dfrac{Q_{ox}}{C_{ox}}$
+@@ understanding | Understanding the question
+Predict how trapped positive charge changes the device.
+@@ solution | Step-by-step solution
+**The physical picture.** An n-channel forms when enough electrons gather under the gate. A positive charge already sitting in the oxide pulls electrons to the surface on its own.
+
+**So the gate has less work to do**: a smaller gate voltage is enough to create the channel.
+
+**In equations:** $Q_{ox}>0$ makes the term $-Q_{ox}/C_{ox}$ negative, lowering $V_{FB}$ and therefore $V_T$.
+@@ final | Final answer
+**Option A - a decrease in the threshold voltage.**
+@@ option A | correct
+Positive oxide charge already attracts electrons, so inversion needs less gate voltage.
+@@ option B | incorrect
+Channel length modulation depends on the drain voltage changing the pinch-off point.
+@@ option C | incorrect
+Substrate leakage is set by junctions and doping, not by fixed charge in the gate oxide.
+@@ option D | incorrect
+Accumulation capacitance is the oxide capacitance, fixed by thickness and permittivity.
+@@ takeaways | GATE takeaway
+Oxide charge shifts the whole C-V curve along the voltage axis; it does not change its height.
+
+=== 2014 | EC-1 | 1 | EC | 21
+status: verified
+derived: B
+@@ concept | Concept: ideal buffers
+A current buffer must accept all of the source current and hand it to any load unchanged.
+@@ understanding | Understanding the question
+Decide what input and output impedance let current pass through undisturbed.
+@@ solution | Step-by-step solution
+**At the input:** the source current should flow **into the buffer**, not back into the source resistance. A current takes the easier path, so the input impedance must be **low**.
+
+**At the output:** the buffer should behave like a current source whose current does not leak into its own output resistance. So the output impedance must be **high**.
+
+**Example:** the common-base (or common-gate) stage has exactly these properties.
+@@ final | Final answer
+**Option B - low input impedance and high output impedance.**
+@@ option A | incorrect
+A low output impedance would shunt the output current away from the load.
+@@ option B | correct
+It takes in all the source current and delivers it like a near-ideal current source.
+@@ option C | incorrect
+This is the description of a good voltage buffer, such as an emitter follower.
+@@ option D | incorrect
+A high input impedance would stop the source current from entering the buffer.
+@@ takeaways | GATE takeaway
+Voltage buffer: high in, low out. Current buffer: low in, high out.
+
+=== 2014 | EC-1 | 1 | EC | 22
+status: verified
+derived: B
+@@ concept | Concept: feedback topology
+Name the feedback by what is sensed at the output and what is returned to the input.
+@@ understanding | Understanding the question
+Identify the sampled output quantity and the quantity mixed at the input.
+@@ solution | Step-by-step solution
+**Step 1 - output side.** $R_F$ is connected directly to the node $v_{out}$. If we short $v_{out}$ to ground, the feedback disappears. So the **output voltage** is sensed.
+
+**Step 2 - input side.** $R_F$ returns to the source of $M_1$, the same node where $i_{in}$ enters. Signals joined at one node add as **currents**.
+
+**Step 3 - size of the returned signal.** Since $R_F$ is large,
+$$i_f\approx\frac{v_{out}}{R_F}$$
+a current proportional to the output voltage.
+
+So it is **voltage-current** feedback (voltage sensing, current mixing, also called shunt-shunt).
+@@ final | Final answer
+**Option B - voltage-current feedback.**
+@@ option A | incorrect
+Voltage mixing needs the feedback in series with the input, not at the same node.
+@@ option B | correct
+The output voltage is sampled and a current is fed back into the input node.
+@@ option C | incorrect
+Current sensing would require the feedback to be taken in series with the output branch.
+@@ option D | incorrect
+The output is tapped at a voltage node, so it is not current that is sampled.
+@@ mistakes | Common mistakes
+Mixing up the order of the two words. Here the first word is the sensed quantity and the second is the returned one.
+@@ takeaways | GATE takeaway
+Same node at output = voltage sensing; same node at input = current mixing.

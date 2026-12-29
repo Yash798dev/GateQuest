@@ -1,0 +1,884 @@
+# GATE 2014 EC-1 - b03
+
+=== 2014 | EC-1 | 1 | EC | 36
+status: verified
+derived: A
+@@ concept | Concept: Maclaurin series
+Expand sine and cosine separately and add them.
+@@ formulas | Key formulas
+$\sin x=x-\dfrac{x^3}{6}+\ldots$, $\quad\cos x=1-\dfrac{x^2}{2}+\ldots$
+@@ understanding | Understanding the question
+Write the series about x = 0 up to the cubic term.
+@@ solution | Step-by-step solution
+**Step 1 - sine part.**
+$$3\sin x=3x-\frac{3x^3}{6}=3x-\frac{x^3}{2}$$
+
+**Step 2 - cosine part.**
+$$2\cos x=2-\frac{2x^2}{2}=2-x^2$$
+
+**Step 3 - add in order of powers.**
+$$2+3x-x^2-\frac{x^3}{2}+\ldots$$
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It has the correct constant, linear, quadratic and cubic terms.
+@@ option B | incorrect
+The linear term must be +3x because the slope of 3 sin x at zero is +3.
+@@ option C | incorrect
+Both the quadratic and cubic terms of sine and cosine series are negative.
+@@ option D | incorrect
+The linear term has the wrong sign and so does the cubic term.
+@@ takeaways | GATE takeaway
+Check f(0) and f'(0) first; they often remove three options at once.
+
+=== 2014 | EC-1 | 1 | EC | 37
+status: verified
+derived: B
+@@ concept | Concept: Fourier transform of an integral
+The total area of a signal equals its Fourier transform at zero frequency.
+@@ formulas | Key formulas
+$\displaystyle y(t)=\int_{-\infty}^{t}g \;\Rightarrow\; Y(\omega)=\frac{G(\omega)}{j\omega}+\pi G(0)\delta(\omega)$, $\quad\displaystyle\int y\,dt=Y(0)$
+@@ understanding | Understanding the question
+Find Y(0) using the integration property.
+@@ solution | Step-by-step solution
+**Step 1 - what we want.** $\int y(t)\,dt=Y(0)$.
+
+**Step 2 - integration property.** Here $G(\omega)=\omega e^{-2\omega^2}$, so $G(0)=0$ and the impulse term vanishes.
+$$Y(\omega)=\frac{G(\omega)}{j\omega}$$
+
+**Step 3 - simplify.**
+$$Y(\omega)=\frac{\omega e^{-2\omega^2}}{j\omega}=-j\,e^{-2\omega^2}$$
+
+**Step 4 - set $\omega=0$.** $Y(0)=-j$
+@@ final | Final answer
+**Option B - $-j$.**
+@@ option A | incorrect
+G(0) is zero, but the area of y depends on the slope of G at zero.
+@@ option B | correct
+Dividing by j omega and letting omega tend to zero gives -j.
+@@ option C | incorrect
+A factor of one half would appear only if the transform itself contained it.
+@@ option D | incorrect
+Both the factor of one half and the sign are wrong; 1/j equals -j.
+@@ mistakes | Common mistakes
+Putting $\omega=0$ into $G(\omega)$ and answering 0. We need the transform of $y$, not of $g$.
+@@ takeaways | GATE takeaway
+Area under a signal = its transform at ω = 0.
+
+=== 2014 | EC-1 | 1 | EC | 38
+status: verified
+derived: 862
+@@ concept | Concept: double integrals
+Integrate over the inner variable first, using the region's limits.
+@@ formulas | Key formulas
+$V=\displaystyle\iint_R z(x,y)\,dy\,dx$
+@@ understanding | Understanding the question
+Set up the double integral of z = x + y over the given triangle and evaluate it.
+@@ solution | Step-by-step solution
+**Step 1 - limits.** For each $x$ from 0 to 12, $y$ runs from 0 to $x$.
+
+**Step 2 - inner integral.**
+$$\int_0^x (x+y)\,dy=x^2+\frac{x^2}{2}=\frac{3x^2}{2}$$
+
+**Step 3 - outer integral.**
+$$V=\int_0^{12}\frac{3x^2}{2}\,dx=\frac{x^3}{2}\Big|_0^{12}=\frac{1728}{2}=864$$
+@@ final | Final answer
+**864**
+@@ takeaways | GATE takeaway
+For a flat surface, volume = base area × height at the centroid: 72 × (8 + 4) = 864.
+
+=== 2014 | EC-1 | 1 | EC | 39
+status: verified
+derived: 0.99
+@@ concept | Concept: eigenvalues of a shifted matrix
+$\det(I+\alpha J)=0$ exactly when $-1/\alpha$ is an eigenvalue of $J$.
+@@ understanding | Understanding the question
+Find the value of α that makes the matrix I + αJ singular.
+@@ solution | Step-by-step solution
+**Step 1 - a property of $J$.** Reversing twice restores the order, so $J^2=I$. Hence its eigenvalues are only $\pm1$.
+
+**Step 2 - eigenvalues of $P$.** They are $1+\alpha\lambda$, that is $1+\alpha$ and $1-\alpha$.
+
+**Step 3 - singular condition.** One of them must be zero. Since $\alpha\ge0$,
+$$1-\alpha=0\Rightarrow\alpha=1$$
+
+**Visual check:** with $\alpha=1$, the first and last rows of $P$ are identical, so the determinant is 0.
+@@ final | Final answer
+**1**
+@@ takeaways | GATE takeaway
+Do not expand a 6×6 determinant; use J² = I.
+
+=== 2014 | EC-1 | 1 | EC | 40
+status: verified
+derived: 29.08
+@@ concept | Concept: star-delta conversion
+Each delta resistance is the sum of pairwise products divided by the opposite star arm.
+@@ formulas | Key formulas
+$R_\Delta=\dfrac{R_1R_2+R_2R_3+R_3R_1}{R_{opposite}}$
+@@ understanding | Understanding the question
+Convert the given star (Y) network into its delta equivalent and pick the smallest resistance.
+@@ solution | Step-by-step solution
+**Step 1 - sum of products.**
+$$N=(10)(10)+(10)(11)+(11)(10)=320$$
+
+**Step 2 - which divisor gives the smallest value?** The largest one, 11 Ω.
+
+**Step 3 - compute.**
+$$R_{min}=\frac{320}{11}=29.09\ \Omega$$
+
+The other two are $320/10=32\ \Omega$ each.
+@@ final | Final answer
+**29.09 Ω**
+@@ mistakes | Common mistakes
+Using the delta-to-star formula by mistake; delta values are always **larger** than the star values.
+@@ takeaways | GATE takeaway
+Common numerator, divide by the opposite arm.
+
+=== 2014 | EC-1 | 1 | EC | 41
+status: verified
+derived: B
+@@ concept | Concept: complex power
+Parallel loads add their real powers and their reactive powers separately.
+@@ formulas | Key formulas
+$S=P+jQ$, $\ Q=P\tan\phi$; $Q>0$ lagging, $Q<0$ leading
+@@ understanding | Understanding the question
+Find the real and reactive power of each load, then add them for the source.
+@@ solution | Step-by-step solution
+**Load 1:** given in **kW**, so $P_1=10$ kW. With $\cos\phi=0.8$, $\tan\phi=0.75$. Leading means capacitive:
+$$S_1=10-j7.5$$
+
+**Load 2:** given in **kVA**, so $|S_2|=10$.
+$$P_2=10(0.8)=8,\qquad Q_2=10(0.6)=6$$
+Lagging means inductive: $S_2=8+j6$.
+
+**Total:**
+$$S=(10+8)+j(-7.5+6)=18-j1.5\text{ kVA}$$
+@@ final | Final answer
+**Option B - (18 − j1.5) kVA.**
+@@ option A | incorrect
+The capacitive load supplies more reactive power than the inductive load absorbs, so Q is negative.
+@@ option B | correct
+Real powers add to 18 kW and the net reactive power is -1.5 kvar.
+@@ option C | incorrect
+The real power is 18 kW, not 20 kW, because the second load's 10 is apparent power.
+@@ option D | incorrect
+The reactive part is right but the real part wrongly adds 10 and 10.
+@@ mistakes | Common mistakes
+Treating "10 kW" and "10 kVA" as the same thing, or swapping the signs of leading and lagging.
+@@ takeaways | GATE takeaway
+Read the unit: kW is P, kVA is |S|, kvar is Q.
+
+=== 2014 | EC-1 | 1 | EC | 42
+status: verified
+derived: 0.39
+@@ concept | Concept: rms value
+Square the waveform, average over one full period, then take the square root.
+@@ formulas | Key formulas
+$x_{rms}=\sqrt{\dfrac1T\displaystyle\int_0^Tx^2\,dt}$
+@@ understanding | Understanding the question
+Compute the rms of a ramp that occupies half the period.
+@@ solution | Step-by-step solution
+**Step 1 - describe one period.**
+$$x(t)=\begin{cases}\dfrac{2t}{T}&0\le t<T/2\\0&T/2\le t<T\end{cases}$$
+
+**Step 2 - integrate the square.**
+$$\int_0^{T/2}\frac{4t^2}{T^2}dt=\frac{4}{3T^2}\cdot\frac{T^3}{8}=\frac{T}{6}$$
+
+**Step 3 - mean and root.**
+$$x_{rms}=\sqrt{\frac{T/6}{T}}=\frac{1}{\sqrt6}=0.408$$
+@@ final | Final answer
+**0.408**
+@@ mistakes | Common mistakes
+Averaging over $T/2$ only. The zero interval is part of the period.
+@@ takeaways | GATE takeaway
+A full ramp has rms = peak/√3; with 50 % duty, multiply by √0.5.
+
+=== 2014 | EC-1 | 1 | EC | 43
+status: verified
+derived: 9.99
+@@ concept | Concept: damping in series RLC
+Critical damping occurs when the two natural roots coincide.
+@@ formulas | Key formulas
+$s^2+\dfrac{R}{L}s+\dfrac1{LC}=0$; critical when $R=2\sqrt{L/C}$
+@@ understanding | Understanding the question
+Choose C so the characteristic equation has a double root.
+@@ solution | Step-by-step solution
+**Given:** $R=40\ \Omega$, $L=4$ H.
+
+**Step 1 - characteristic equation** from KVL:
+$$s^2+\frac{40}{4}s+\frac{1}{4C}=0$$
+
+**Step 2 - equal roots** need zero discriminant:
+$$10^2=\frac{4}{4C}=\frac1C$$
+
+**Step 3 - solve.** $C=0.01$ F $=10$ mF
+
+**Check:** $\zeta=\dfrac R2\sqrt{\dfrac CL}=20\sqrt{0.0025}=1$
+@@ final | Final answer
+**10 mF**
+@@ takeaways | GATE takeaway
+Series RLC: C = 4L/R² for critical damping.
+
+=== 2014 | EC-1 | 1 | EC | 44
+status: review
+derived: 5.7
+note: The key value 5.79 is in A/V. In the unit printed in the question (mA/V) the correct value is about 5790.
+@@ concept | Concept: transconductance
+$g_m$ is the slope of the exponential $I_C$–$V_{BE}$ curve, equal to $I_C/V_T$.
+@@ formulas | Key formulas
+$I_C=I_Se^{V_{BE}/V_T}$, $\qquad g_m=\dfrac{I_C}{V_T}$
+@@ understanding | Understanding the question
+Find the collector current from the exponential law and divide by the thermal voltage.
+@@ solution | Step-by-step solution
+**Step 1 - exponent.** $V_{BE}/V_T=700/25=28$.
+
+**Step 2 - collector current.**
+$$I_C=10^{-13}\times e^{28}=10^{-13}\times1.446\times10^{12}=0.1446\text{ A}$$
+
+**Step 3 - transconductance.**
+$$g_m=\frac{0.1446}{0.025}=5.79\text{ A/V}$$
+
+**Unit check:** this is $5.79$ **A/V**, or $5790$ mA/V. The official key accepts **5.7 to 5.9**, so the unit "mA/V" printed in the question is an error.
+@@ final | Final answer
+**5.79** (the value is in A/V; the question's "mA/V" is a misprint).
+@@ mistakes | Common mistakes
+Rounding $e^{28}$ too early; a small change in the exponent changes the result a lot.
+@@ takeaways | GATE takeaway
+gm = IC/VT: about 40 mA/V for every 1 mA of collector current.
+
+=== 2014 | EC-1 | 1 | EC | 45
+status: verified
+derived: A
+@@ concept | Concept: law of the junction
+Forward bias multiplies the equilibrium minority concentration at the depletion edge by $e^{V/V_T}$.
+@@ formulas | Key formulas
+$n_p(\text{edge})=\dfrac{n_i^2}{N_A}\,e^{V/V_T}$
+@@ understanding | Understanding the question
+Find the injected electron concentration on the p-side.
+@@ solution | Step-by-step solution
+**Step 1 - equilibrium electrons on the p-side** (minority carriers):
+$$n_{p0}=\frac{n_i^2}{N_A}=\frac{(1.5\times10^{10})^2}{10^{16}}=2.25\times10^4\text{ cm}^{-3}$$
+
+**Step 2 - injection factor.**
+$$e^{0.3/0.026}=e^{11.54}\approx1.03\times10^5$$
+
+**Step 3 - multiply.**
+$$n_p=2.25\times10^4\times1.03\times10^5\approx2.3\times10^9\text{ cm}^{-3}$$
+@@ final | Final answer
+**Option A - $2.3\times10^{9}$ cm⁻³.**
+@@ option A | correct
+It is the equilibrium minority value multiplied by the forward-bias exponential.
+@@ option B | incorrect
+This is the acceptor doping, which is the hole concentration on the p-side.
+@@ option C | incorrect
+This is the electron concentration on the n-side, where they are majority carriers.
+@@ option D | incorrect
+It comes from a wrong division and ignores the exponential injection at 0.3 V.
+@@ mistakes | Common mistakes
+Using the donor concentration $N_D$. Electrons on the **p-side** depend on $N_A$.
+@@ takeaways | GATE takeaway
+Minority concentration at the edge = equilibrium value × e^(V/VT).
+
+=== 2014 | EC-1 | 1 | EC | 46
+status: verified
+derived: 499
+@@ concept | Concept: MOSFET as a resistor
+In the linear region with small $V_{DS}$, the channel behaves as a resistor controlled by $V_{GS}$.
+@@ formulas | Key formulas
+$r_{DS}=\dfrac{1}{\mu_nC_{ox}\dfrac WL\,(V_{GS}-V_{TH})}$
+@@ understanding | Understanding the question
+Compute the channel resistance from the overdrive voltage.
+@@ solution | Step-by-step solution
+**Step 1 - overdrive.** $V_{GS}-V_{TH}=2.0-(-0.5)=2.5$ V
+
+**Step 2 - the constant.**
+$$\mu_nC_{ox}\frac WL=800\times10^{-8}\times100=8\times10^{-4}\text{ A/V}^2$$
+
+**Step 3 - resistance.**
+$$r_{DS}=\frac{1}{8\times10^{-4}\times2.5}=500\ \Omega$$
+
+**About $V_{DS}=5$ V:** it exceeds the overdrive of 2.5 V, so a real device would be in saturation there. The question says to treat it as a linear-region resistor, so the small-$V_{DS}$ formula is intended.
+@@ final | Final answer
+**500 Ω**
+@@ mistakes | Common mistakes
+Forgetting the minus sign of $V_{TH}$ and using $2.0-0.5=1.5$ V.
+@@ takeaways | GATE takeaway
+rDS(on) = 1 / [k'(W/L) × overdrive].
+
+=== 2014 | EC-1 | 1 | EC | 47
+status: verified
+derived: 1092
+@@ concept | Concept: series voltage regulator
+Negative feedback forces the divided output to equal the zener reference.
+@@ formulas | Key formulas
+$V_O\,\dfrac{R}{1\,\text{k}\Omega+R}=V_Z$
+@@ understanding | Understanding the question
+Choose R so that the feedback voltage equals 4.7 V when the output is 9 V.
+@@ solution | Step-by-step solution
+**Step 1 - the reference.** The zener holds the non-inverting input at $V_+=4.7$ V.
+
+**Step 2 - virtual short.** Negative feedback makes $V_-=V_+=4.7$ V.
+
+**Step 3 - divider.** The op-amp draws no current, so
+$$9\times\frac{R}{1000+R}=4.7$$
+
+**Step 4 - solve.**
+$$9R=4700+4.7R\Rightarrow R=\frac{4700}{4.3}=1093\ \Omega$$
+
+**Note:** $V_{BE}$ and $\beta$ are not needed; the feedback loop automatically drives the base to whatever voltage is required.
+@@ final | Final answer
+**1093 Ω**
+@@ mistakes | Common mistakes
+Subtracting $V_{BE}$ from the output. It is already absorbed inside the feedback loop.
+@@ takeaways | GATE takeaway
+In a regulator, output = reference × (1 + R_top/R_bottom).
+
+=== 2014 | EC-1 | 1 | EC | 48
+status: verified
+derived: C
+@@ concept | Concept: virtual short with input current
+Infinite gain still forces the two inputs to the same voltage, even if the inputs draw current.
+@@ understanding | Understanding the question
+Express the output in terms of the current drawn by an input terminal.
+@@ solution | Step-by-step solution
+**Step 1 - non-inverting input.** It is tied directly to ground, so $V_+=0$.
+
+**Step 2 - infinite gain.** $V_-=V_+=0$.
+
+**Step 3 - current in $R_1$.** Both ends of $R_1$ are at 0 V, so **no current** flows in it.
+
+**Step 4 - KCL at the inverting node.** The current $I_1$ entering the op-amp must therefore come entirely through $R_2$:
+$$\frac{V_{out}-0}{R_2}=I_1$$
+$$V_{out}=I_1R_2$$
+@@ final | Final answer
+**Option C - $I_1R_2$.**
+@@ option A | incorrect
+No current flows in R1, so R1 cannot appear in the answer.
+@@ option B | incorrect
+With finite input impedance I2 = -I1, so I2 R2 has the wrong sign.
+@@ option C | correct
+All of I1 is supplied through R2 from the output, giving this voltage.
+@@ option D | incorrect
+R1 carries no current so it cannot contribute, and the sign of the expression is also wrong.
+@@ mistakes | Common mistakes
+Assuming $I_1=0$ and concluding $V_{out}=0$. The input impedance here is finite.
+@@ takeaways | GATE takeaway
+A resistor with equal voltages at both ends carries no current.
+
+=== 2014 | EC-1 | 1 | EC | 49
+status: verified
+derived: -240
+@@ concept | Concept: CE amplifier with partial degeneration
+DC bias sees both emitter resistors; the signal sees only the unbypassed one.
+@@ formulas | Key formulas
+$r_e=\dfrac{V_T}{I_E}$, $\qquad A_v=-\dfrac{\alpha R_C}{r_e+R_S}$
+@@ understanding | Understanding the question
+Find the bias current first, then the small-signal gain.
+@@ solution | Step-by-step solution
+**DC analysis (capacitors open)**
+
+**Step 1 - Thevenin of the divider.**
+$$V_{th}=12\times\frac{11}{44}=3\text{ V},\qquad R_{th}=33\parallel11=8.25\text{ k}\Omega$$
+
+**Step 2 - emitter current.** The emitter resistance is $1000+10=1010\ \Omega$.
+$$I_E=\frac{3-0.7}{1010+\dfrac{8250}{201}}=\frac{2.3}{1051}=2.19\text{ mA}$$
+
+**AC analysis ($C_E$ shorts $R_E$)**
+
+**Step 3 - intrinsic emitter resistance.** $r_e=25/2.19=11.4\ \Omega$
+
+**Step 4 - gain.** With $\alpha=200/201$,
+$$A_v=-\frac{0.995\times5000}{11.4+10}\approx-232$$
+@@ final | Final answer
+**−232** (accepted range −240 to −230)
+@@ mistakes | Common mistakes
+Leaving out $R_S=10\ \Omega$. Small as it looks, it is as large as $r_e$ and halves the gain.
+@@ takeaways | GATE takeaway
+Bias with all emitter resistors, amplify with only the unbypassed ones.
+
+=== 2014 | EC-1 | 1 | EC | 50
+status: verified
+derived: A
+@@ concept | Concept: gate-level analysis
+Name the intermediate signal and simplify.
+@@ formulas | Key formulas
+$A\odot Z=AZ+\overline A\,\overline Z$
+@@ understanding | Understanding the question
+Trace the gates from left to right and write the output F in terms of X, Y and Z.
+@@ solution | Step-by-step solution
+**Step 1 - name the XOR output.** $A=X\oplus Y=\overline XY+X\overline Y$
+
+**Step 2 - XNOR output.** $B=A\odot Z=AZ+\overline A\,\overline Z$
+
+**Step 3 - AND them.**
+$$F=A\cdot B=A(AZ+\overline A\,\overline Z)=AZ$$
+since $A\cdot A=A$ and $A\cdot\overline A=0$.
+
+**Step 4 - expand.**
+$$F=\overline XYZ+X\overline YZ$$
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It is the product of (X XOR Y) and Z, which is what the circuit reduces to.
+@@ option B | incorrect
+These terms have Z = 0, but the AND-XNOR path forces Z = 1.
+@@ option C | incorrect
+These terms have X equal to Y, where the XOR output and hence F is zero.
+@@ option D | incorrect
+Both terms have X equal to Y, so the first gate would output 0.
+@@ takeaways | GATE takeaway
+A signal ANDed with "XNOR of itself and Z" is just signal AND Z.
+
+=== 2014 | EC-1 | 1 | EC | 51
+status: verified
+derived: D
+@@ concept | Concept: essential prime implicants
+An essential prime implicant covers at least one minterm that no other prime implicant covers.
+@@ understanding | Understanding the question
+Minimise F, then check which terms are indispensable.
+@@ solution | Step-by-step solution
+**Step 1 - collect the terms containing $y$.**
+$$wy+xy+\overline w\,\overline xy=y\,(w+x+\overline w\,\overline x)=y\cdot1=y$$
+The term $\overline wxyz$ is absorbed by $y$.
+
+**Step 2 - what remains.**
+$$F=y+xz+\overline x\,\overline y\,\overline z$$
+
+**Step 3 - enlarge the last term.** With $y$ already present, $\overline x\,\overline z\,\overline y+y\,\overline x\,\overline z=\overline x\,\overline z$. So
+$$F=y+xz+\overline x\,\overline z$$
+
+**Step 4 - essential check.** Each of the three covers minterms the others cannot (for example $\overline x\,\overline y\,\overline z$ is covered only by $\overline x\,\overline z$). All three are **essential**.
+@@ final | Final answer
+**Option D - $y,\ xz,\ \overline{x}\,\overline{z}$.**
+@@ option A | incorrect
+w alone is not an implicant, since F can be 0 when w = 1.
+@@ option B | incorrect
+It includes the invalid term w and misses the group x'z'.
+@@ option C | incorrect
+x'y'z' is not prime because it can be enlarged to x'z'.
+@@ option D | correct
+These are the three largest groups on the K-map and each covers a unique cell.
+@@ takeaways | GATE takeaway
+A K-map of 16 cells shows y as an octet and xz, x'z' as quads.
+
+=== 2014 | EC-1 | 1 | EC | 52
+status: verified
+derived: D
+@@ concept | Concept: XOR and XNOR identities
+Complementing exactly one input turns an XNOR back into an XOR.
+@@ formulas | Key formulas
+$A\odot S=\overline{A\oplus S}=\overline A\oplus S$
+@@ understanding | Understanding the question
+Keep D2 unchanged after swapping the gate.
+@@ solution | Step-by-step solution
+**Step 1 - original next-state input.**
+$$D_2=Q_1\oplus S$$
+
+**Step 2 - new gate.** $D_2=A\odot S$. We need $A\odot S=Q_1\oplus S$.
+
+**Step 3 - use the identity.** $A\odot S=\overline A\oplus S$, so we need $\overline A=Q_1$.
+
+$$A=\overline{Q_1}$$
+
+The rest of the circuit is untouched, so the state diagram is preserved.
+@@ final | Final answer
+**Option D - connect A to $\overline{Q1}$.**
+@@ option A | incorrect
+Q2 is a different state variable, so the next-state function would change.
+@@ option B | incorrect
+Connecting A to Q2 removes the dependence on Q1 altogether, so the transitions change.
+@@ option C | incorrect
+Complementing both inputs cancels out, leaving an XNOR of Q1 and S, which is inverted.
+@@ option D | correct
+One complemented input converts the XNOR into the original XOR function.
+@@ takeaways | GATE takeaway
+One inversion flips XOR ↔ XNOR; two inversions cancel.
+
+=== 2014 | EC-1 | 1 | EC | 53
+status: verified
+derived: C
+@@ concept | Concept: ROC of two-sided sequences
+Right-sided parts need $|z|$ outside their pole, left-sided parts need $|z|$ inside; the ROC is the overlap.
+@@ formulas | Key formulas
+$a^nu[n]\to |z|>|a|$, $\qquad -a^nu[-n-1]\to|z|<|a|$
+@@ understanding | Understanding the question
+Find where the z-transforms of the causal part and the anti-causal part both converge.
+@@ solution | Step-by-step solution
+**Step 1 - right-sided part.** $(-1/9)^nu[n]$ converges for $|z|>\tfrac19$.
+
+**Step 2 - left-sided part.** $-(-1/3)^nu[-n-1]$ converges for $|z|<\tfrac13$.
+
+**Step 3 - intersect.**
+$$\frac19<|z|<\frac13$$
+
+The ring is non-empty, so the transform exists.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+This covers only the causal part and ignores the anti-causal restriction.
+@@ option B | incorrect
+This covers only the anti-causal part and ignores the causal restriction.
+@@ option C | correct
+It is the overlap of both regions, a ring between the two pole radii.
+@@ option D | incorrect
+The two regions do overlap because 1/9 is smaller than 1/3.
+@@ takeaways | GATE takeaway
+Two-sided ROC is a ring; it is empty only if the inner radius exceeds the outer one.
+
+=== 2014 | EC-1 | 1 | EC | 54
+status: verified
+derived: 9.99
+@@ concept | Concept: periodicity of DT Fourier coefficients
+For a period-$N$ signal, the coefficients repeat every $N$.
+@@ formulas | Key formulas
+$a_k=a_{k+N}$
+@@ understanding | Understanding the question
+Find the period of the signal; the non-zero coefficients repeat with that period.
+@@ solution | Step-by-step solution
+**Step 1 - period.**
+$$\frac{\pi}{5}N=2\pi\Rightarrow N=10$$
+
+**Step 2 - split the sine.**
+$$x[n]=\frac{1}{2j}e^{j2\pi n/10}-\frac{1}{2j}e^{-j2\pi n/10}$$
+So $a_1=\dfrac1{2j}$ and $a_{-1}=-\dfrac1{2j}$.
+
+**Step 3 - repeat every 10.** Non-zero at $k=10m\pm1$, so $B=10$.
+@@ final | Final answer
+**10**
+@@ takeaways | GATE takeaway
+Discrete Fourier series coefficients are periodic with the signal's period.
+
+=== 2014 | EC-1 | 1 | EC | 55
+status: verified
+derived: A
+@@ concept | Concept: first-order response
+A first-order response moves exponentially from its initial value to its final value.
+@@ formulas | Key formulas
+$y(t)=y(\infty)+[y(0)-y(\infty)]e^{-t/\tau}$
+@@ understanding | Understanding the question
+Solve the first-order equation with the given initial condition.
+@@ solution | Step-by-step solution
+**Step 1 - final value.** At steady state $\dot y=0$, so $5y=1$ and $y(\infty)=0.2$.
+
+**Step 2 - time constant.** $\tau=1/5$ s.
+
+**Step 3 - substitute.**
+$$y(t)=0.2+(1-0.2)e^{-5t}=0.2+0.8e^{-5t}$$
+
+**Check:** $y(0)=1$ ✓
+@@ final | Final answer
+**Option A - $0.2+0.8e^{-5t}$.**
+@@ option A | correct
+It starts at 1 and settles at 0.2, satisfying both conditions.
+@@ option B | incorrect
+This starts at 0, so it ignores the initial condition.
+@@ option C | incorrect
+It settles at 0.8, but the equation requires a final value of 0.2.
+@@ option D | incorrect
+It starts at 0 and settles at 0.8, violating both conditions.
+@@ mistakes | Common mistakes
+Using only the zero-state response (option B), which ignores $y(0)=1$.
+@@ takeaways | GATE takeaway
+Check t = 0 and t → ∞; only one option usually survives.
+
+=== 2014 | EC-1 | 1 | EC | 56
+status: verified
+derived: B
+@@ concept | Concept: controllability and observability
+Check the ranks of $[B\ AB\ A^2B]$ and $[C;\ CA;\ CA^2]$.
+@@ formulas | Key formulas
+$Q_c=[B\ \ AB\ \ A^2B]$, $\qquad Q_o=\begin{bmatrix}C\\CA\\CA^2\end{bmatrix}$
+@@ understanding | Understanding the question
+Test both properties of the 3rd order system.
+@@ solution | Step-by-step solution
+**Controllability**
+
+The third state obeys $\dot x_3=-2x_3$: the input never reaches it. So the third row of $Q_c$ is all zeros and rank $<3$. **Uncontrollable.**
+
+**Observability**
+
+**Step 1.** $C=[1\ 1\ 1]$
+
+**Step 2.** $CA=[-1\ \ 0\ \ -2]$
+
+**Step 3.** $CA^2=[1\ \ -1\ \ 4]$
+
+**Step 4 - determinant.**
+$$\det\begin{bmatrix}1&1&1\\-1&0&-2\\1&-1&4\end{bmatrix}=1(0-2)-1(-4+2)+1(1-0)=1$$
+Non-zero, so rank is 3: **observable**.
+@@ final | Final answer
+**Option B - uncontrollable and observable.**
+@@ option A | incorrect
+The state x3 cannot be influenced by the input, so it is not controllable.
+@@ option B | correct
+The controllability matrix loses rank while the observability matrix has full rank.
+@@ option C | incorrect
+The observability determinant equals 1, so the system is observable.
+@@ option D | incorrect
+This reverses the two properties: the system is observable but it is not controllable.
+@@ takeaways | GATE takeaway
+A state with no path from the input is uncontrollable; no matrix work needed.
+
+=== 2014 | EC-1 | 1 | EC | 57
+status: verified
+derived: 42
+@@ concept | Concept: asymptotic phase margin
+Read the gain crossover from the straight-line magnitude plot, then add the phase of each pole there.
+@@ formulas | Key formulas
+$PM=180^\circ+\angle G(j\omega_{gc})$
+@@ understanding | Understanding the question
+Find the crossover frequency from the asymptotes and the phase at that point.
+@@ solution | Step-by-step solution
+**Step 1 - normal form.**
+$$G(s)=\frac{10}{(0.1)(1)(10)}\cdot\frac{1}{(1+s/0.1)(1+s)(1+s/10)}$$
+DC gain $=10$, that is 20 dB.
+
+**Step 2 - magnitude asymptotes.** Flat at 20 dB up to 0.1, then −20 dB/decade. One decade later, at $\omega=1$, the gain is **0 dB**. So $\omega_{gc}=1$ rad/s.
+
+**Step 3 - asymptotic phase at $\omega=1$.** Each pole's phase ramps from $0.1\omega_p$ to $10\omega_p$.
+
+| Pole | Phase at $\omega=1$ |
+|---|---|
+| 0.1 | $-90^\circ$ |
+| 1 | $-45^\circ$ |
+| 10 | $0^\circ$ |
+
+**Step 4.** $PM=180-135=45^\circ$
+@@ final | Final answer
+**45°**
+@@ mistakes | Common mistakes
+Finding the crossover from the exact magnitude. The question asks for the asymptotic plot, so the crossover must come from the straight lines.
+@@ takeaways | GATE takeaway
+A first-order pole's asymptotic phase is −45° exactly at its corner.
+
+=== 2014 | EC-1 | 1 | EC | 58
+status: verified
+derived: C
+@@ concept | Concept: settling time and pole location
+The 2% settling time is about 4 divided by the distance of the slowest closed-loop poles from the imaginary axis.
+@@ formulas | Key formulas
+$t_s\approx\dfrac{4}{\sigma}$, so $t_s<2$ s needs $\sigma>2$
+@@ understanding | Understanding the question
+Find the closed-loop poles for each compensator.
+@@ solution | Step-by-step solution
+**Requirement:** all dominant poles must lie to the left of $s=-2$.
+
+Characteristic equation: $1+C(s)G(s)=0$.
+
+**(C)** $(s+1)(s+2)+2(s+4)=0\Rightarrow s^2+5s+10=0$
+$$s=-2.5\pm j1.94,\qquad t_s=\frac{4}{2.5}=1.6\text{ s}\ \checkmark$$
+
+**(A)** $s^3+8s^2+17s+13=0$ has a complex pair with real part about $-1.4$, so $t_s\approx2.9$ s ✗
+
+**(B)** The integral term creates a very slow pole close to the origin, so settling takes far longer than 2 s ✗
+
+**(D)** $s^3+6s^2+15s+38=0$ has a pair with real part about $-0.7$, so $t_s\approx5$ s ✗
+@@ final | Final answer
+**Option C - $2(s+4)$.**
+@@ option A | incorrect
+The closed-loop pair is only about 1.4 units from the axis, so it settles in nearly 3 s.
+@@ option B | incorrect
+PI action with a tiny integral gain leaves a slow pole near the origin.
+@@ option C | correct
+The poles are at -2.5 with imaginary part 1.94, giving a settling time of 1.6 s.
+@@ option D | incorrect
+The dominant pair has a small real part, so the response is oscillatory and slow.
+@@ takeaways | GATE takeaway
+PD control (a zero) pulls the root locus left and speeds up the response.
+
+=== 2014 | EC-1 | 1 | EC | 59
+status: verified
+derived: B
+@@ concept | Concept: variance
+Variance is the mean of a squared quantity and therefore can never be negative.
+@@ formulas | Key formulas
+$\operatorname{Var}(X)=E[X^2]-(E[X])^2\ge0$
+@@ understanding | Understanding the question
+Find the inequality that holds for every random variable.
+@@ solution | Step-by-step solution
+**Step 1 - variance.**
+$$\operatorname{Var}(X)=E[(X-\mu)^2]$$
+
+**Step 2 - it cannot be negative**, because $(X-\mu)^2\ge0$.
+
+**Step 3 - expand.**
+$$E[X^2]-\mu^2\ge0\Rightarrow E[X^2]\ge(E[X])^2$$
+
+**Equality** happens when $X$ is a constant, which is why the sign must be $\ge$ and not $>$.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+It would require a negative variance, which is impossible.
+@@ option B | correct
+It states that the variance is non-negative, true for every random variable.
+@@ option C | incorrect
+Equality holds only for a constant random variable, not always.
+@@ option D | incorrect
+The strict inequality fails when X is a constant with zero variance.
+@@ takeaways | GATE takeaway
+Mean square = variance + square of mean.
+
+=== 2014 | EC-1 | 1 | EC | 60
+status: verified
+derived: D
+@@ concept | Concept: random-phase sinusoid
+Averaging over a uniform phase removes every term that still contains the phase.
+@@ formulas | Key formulas
+$\sin A\sin B=\tfrac12[\cos(A-B)-\cos(A+B)]$
+@@ understanding | Understanding the question
+Average the product over the random phase.
+@@ solution | Step-by-step solution
+**Step 1 - write the product.**
+$$X(t_1)X(t_2)=2\sin(2\pi t_1+\varphi)\sin(2\pi t_2+\varphi)$$
+
+**Step 2 - product to sum.**
+$$=\cos(2\pi(t_1-t_2))-\cos(2\pi(t_1+t_2)+2\varphi)$$
+
+**Step 3 - take the expectation.** The second term averages to zero over $\varphi\in[0,2\pi]$.
+$$R_X=\cos(2\pi(t_1-t_2))$$
+
+The result depends only on $t_1-t_2$, so the process is wide-sense stationary.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+A dependence on t1 + t2 disappears once the phase is averaged out.
+@@ option B | incorrect
+An autocorrelation must be even in the time difference, but sine is odd.
+@@ option C | incorrect
+It depends on t1 + t2 and is not a valid stationary autocorrelation.
+@@ option D | correct
+It is even, depends only on the lag and equals the power 1 at zero lag.
+@@ takeaways | GATE takeaway
+Check R(0) = average power = A²/2 = 1.
+
+=== 2014 | EC-1 | 1 | EC | 61
+status: verified
+derived: 1.4
+@@ concept | Concept: SNR when adding branches
+Identical signals add in amplitude, but independent noises add only in power.
+@@ formulas | Key formulas
+BPSK: $\text{BER}=Q\!\left(\sqrt{2E_b/N_0}\right)$
+@@ understanding | Understanding the question
+Find how the SNR changes after adding the two channel outputs.
+@@ solution | Step-by-step solution
+**Step 1 - single channel.** $r=s+n$, giving $Q(\sqrt\gamma)$ with $\gamma=2E_b/N_0$.
+
+**Step 2 - sum of two channels.**
+$$r=(s+n_1)+(s+n_2)=2s+(n_1+n_2)$$
+
+**Step 3 - signal energy.** Amplitude doubles, so energy becomes $4E_b$.
+
+**Step 4 - noise power.** The noises are independent, so their variances add: $2\cdot\dfrac{N_0}{2}$.
+
+**Step 5 - new SNR.** $\gamma'=\dfrac{4}{2}\gamma=2\gamma$, so
+$$\text{BER}=Q(\sqrt{2\gamma})=Q(1.414\sqrt\gamma)$$
+@@ final | Final answer
+**b = 1.414**
+@@ mistakes | Common mistakes
+Doubling the noise amplitude as well. That would wrongly give $b=1$.
+@@ takeaways | GATE takeaway
+Combining L identical independent branches improves SNR by a factor L.
+
+=== 2014 | EC-1 | 1 | EC | 62
+status: verified
+derived: 1.99
+@@ concept | Concept: entropy of a geometric variable
+Entropy is the average of $\log_2(1/p)$ over all outcomes.
+@@ formulas | Key formulas
+$H=\sum_k p_k\log_2\dfrac{1}{p_k}$, $\qquad\displaystyle\sum_{k=1}^\infty\frac{k}{2^k}=2$
+@@ understanding | Understanding the question
+Compute the entropy of the number of tosses.
+@@ solution | Step-by-step solution
+**Step 1 - distribution.** $L=k$ means $k-1$ tails then a head:
+$$P(L=k)=\left(\tfrac12\right)^k$$
+
+**Step 2 - information of each outcome.** $\log_2(1/p_k)=k$ bits.
+
+**Step 3 - average.**
+$$H(L)=\sum_{k=1}^{\infty}\frac{k}{2^k}=2\text{ bits}$$
+
+**Intuition:** $H(L)$ equals the expected number of fair tosses needed, which is 2.
+@@ final | Final answer
+**2 bits**
+@@ takeaways | GATE takeaway
+For probabilities that are powers of 1/2, entropy = expected code length.
+
+=== 2014 | EC-1 | 1 | EC | 63
+status: verified
+derived: 55.4
+@@ concept | Concept: Poynting vector and radiated power
+Integrate the time-average power density over the surface.
+@@ formulas | Key formulas
+$\mathbf S_{av}=\tfrac12E_0H_0\,\hat a_r$, $\qquad P=\displaystyle\iint S_{av}\,r^2\sin\theta\,d\theta\,d\phi$
+@@ understanding | Understanding the question
+Integrate the average power density over the upper hemisphere.
+@@ solution | Step-by-step solution
+**Step 1 - average power density** (peak values, so include ½):
+$$S_{av}=\frac12\cdot\frac{100\times0.265}{r^2}\sin^2\theta=\frac{13.25}{r^2}\sin^2\theta$$
+
+**Step 2 - multiply by the area element** $r^2\sin\theta\,d\theta\,d\phi$. The $r^2$ cancels, so the distance does not matter.
+
+**Step 3 - integrate.**
+$$P=13.25\int_0^{2\pi}d\phi\int_0^{\pi/2}\sin^3\theta\,d\theta$$
+$$=13.25\times2\pi\times\frac23=55.5\text{ W}$$
+@@ final | Final answer
+**55.5 W**
+@@ mistakes | Common mistakes
+Forgetting the factor ½ for the time average, which doubles the answer.
+@@ takeaways | GATE takeaway
+Remember that sin³θ integrates to 2/3 from 0 to π/2; it appears in every dipole power problem.
+
+=== 2014 | EC-1 | 1 | EC | 64
+status: verified
+derived: B
+@@ concept | Concept: parallel-plate line
+Speed depends only on the material; impedance depends on the geometry.
+@@ formulas | Key formulas
+$v=\dfrac{1}{\sqrt{\mu\epsilon}}$, $\qquad Z_0=\sqrt{\dfrac{\mu}{\epsilon}}\,\dfrac{d}{w}$
+@@ understanding | Understanding the question
+See how spacing affects speed and impedance.
+@@ solution | Step-by-step solution
+**Step 1 - line constants.**
+$$C'=\frac{\epsilon w}{d},\qquad L'=\frac{\mu d}{w}$$
+
+**Step 2 - halve $d$.** $C'$ doubles and $L'$ halves.
+
+**Step 3 - speed.** $v=1/\sqrt{L'C'}$: the product is unchanged, so $v$ is the **same**.
+
+**Step 4 - impedance.** $Z_0=\sqrt{L'/C'}$: the ratio becomes one quarter, so $Z_0$ is **halved**.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The speed is set by the dielectric alone and cannot change with spacing.
+@@ option B | correct
+The product L'C' is constant while the ratio L'/C' falls to a quarter.
+@@ option C | incorrect
+The impedance is proportional to the plate spacing, so it must change.
+@@ option D | incorrect
+Only the impedance halves; the speed stays at 1 over root mu epsilon.
+@@ takeaways | GATE takeaway
+Geometry changes Z0, material changes v.
+
+=== 2014 | EC-1 | 1 | EC | 65
+status: verified
+derived: 39
+@@ concept | Concept: λ/8 transformer
+For a $\lambda/8$ line, $\tan\beta l=1$, and the input is real exactly when $|Z_L|=Z_0$.
+@@ formulas | Key formulas
+$Z_{in}=Z_0\dfrac{Z_L+jZ_0\tan\beta l}{Z_0+jZ_L\tan\beta l}$
+@@ understanding | Understanding the question
+Find R that makes the input impedance purely real.
+@@ solution | Step-by-step solution
+**Step 1 - electrical length.** $\beta l=\dfrac{2\pi}{\lambda}\cdot\dfrac\lambda8=45^\circ$, so $\tan\beta l=1$.
+$$Z_{in}=50\,\frac{R+j(30+50)}{(50-30)+jR}$$
+
+**Step 2 - real condition.** Numerator and denominator must have the same angle:
+$$\frac{80}{R}=\frac{R}{20}$$
+
+**Step 3 - solve.** $R^2=1600\Rightarrow R=40\ \Omega$
+
+**Shortcut:** $|Z_L|=\sqrt{40^2+30^2}=50=Z_0$ ✓
+@@ final | Final answer
+**40 Ω**
+@@ takeaways | GATE takeaway
+λ/8 line: input resistance-only when the load magnitude equals Z0.

@@ -1,0 +1,294 @@
+# GATE 2011 EC - b03
+
+=== 2011 | EC | 1 | EC | 56
+status: review
+derived: B
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: nodal analysis of a bridge
+Solve for the sum of the two middle node voltages.
+@@ formulas | Key formulas
+$I=\dfrac{V_M+V_N}{6}$
+@@ understanding | Understanding the question
+Write KCL at the two middle nodes and combine the equations.
+@@ solution | Step-by-step solution
+**Step 1:** with node voltages $M$ (below $j4$) and $N$ (below $-j4$):
+$$\frac{14-M}{j4}=\frac{M}6+\frac{M-N}6,\qquad\frac{14-N}{-j4}=\frac N6+\frac{N-M}6$$
+
+**Step 2:** adding and subtracting with $S=M+N$, $D=M-N$ gives $D=-j8$ and $S=12$.
+
+**Step 3:**
+$$I=\frac S6=2\angle0°\text{ A}$$
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+This would mean the middle nodes sum to only 8.4 V.
+@@ option B | correct
+The two bottom resistors together carry 12/6 = 2 A.
+@@ option C | incorrect
+This would correspond to a sum of node voltages of 16.8 V.
+@@ option D | incorrect
+This does not satisfy the two node equations of the bridge.
+@@ takeaways | GATE takeaway
+Symmetric bridges: solve for sum and difference.
+
+=== 2011 | EC | 1 | EC | 57
+status: review
+derived: C
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: Newton-Raphson method
+Follow the tangent line to its zero.
+@@ formulas | Key formulas
+$x_{1}=x_0-\dfrac{f(x_0)}{f'(x_0)}$
+@@ understanding | Understanding the question
+Evaluate the function and its derivative at 2.
+@@ solution | Step-by-step solution
+**Step 1:** $f(2)=2+1.414-3=0.414$
+
+**Step 2:** $f'(x)=1+\dfrac1{2\sqrt x}$, so $f'(2)=1.354$
+
+**Step 3:**
+$$x_1=2-\frac{0.414}{1.354}=1.694$$
+@@ final | Final answer
+**Option C - 1.694.**
+@@ option A | incorrect
+0.306 is the size of the correction, not the new estimate.
+@@ option B | incorrect
+This does not result from a single Newton step from 2.
+@@ option C | correct
+Subtracting the correction 0.306 from 2 gives 1.694.
+@@ option D | incorrect
+Adding the correction instead of subtracting it moves the estimate away from the root.
+@@ takeaways | GATE takeaway
+Positive f and positive slope: the next estimate is smaller.
+
+=== 2011 | EC | 1 | EC | 58
+status: review
+derived: C
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: channel resistance
+Resistance is inversely proportional to the conducting thickness.
+@@ formulas | Key formulas
+$R\propto\dfrac1{t}$
+@@ understanding | Understanding the question
+Scale the full-channel resistance by the ratio of thicknesses.
+@@ solution | Step-by-step solution
+The channel behaves as a resistor whose cross-section is set by its thickness. **Step 1:** $R=\rho L/(tW)$, so $R\propto1/t$.
+
+**Step 2:**
+$$R=600\times\frac{10}{8}=750\ \Omega$$
+@@ final | Final answer
+**Option C - 750 Ω.**
+@@ option A | incorrect
+This multiplies by 8/10, but a thinner channel has more resistance.
+@@ option B | incorrect
+The value of 600 Ω applies only when the full 10 µm channel is conducting.
+@@ option C | correct
+A channel reduced to 8 µm has resistance raised by 10/8.
+@@ option D | incorrect
+1000 Ω corresponds to a conducting thickness of 6 µm.
+@@ takeaways | GATE takeaway
+Thinner channel, larger resistance.
+
+=== 2011 | EC | 1 | EC | 59
+status: review
+derived: C
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: depletion width under reverse bias
+The depletion width grows with the square root of the total junction voltage.
+@@ formulas | Key formulas
+$W\propto\sqrt{V_{bi}-V_{GS}}$
+@@ understanding | Understanding the question
+Find the new depletion width and the remaining channel thickness.
+@@ solution | Step-by-step solution
+**Step 1:** junction voltage rises from 1 V to $1+3=4$ V.
+
+**Step 2:** $W=1\times\sqrt4=2$ µm on each side, so $t=10-4=6$ µm.
+
+**Step 3:**
+$$R=600\times\frac{10}6=1000\ \Omega$$
+@@ final | Final answer
+**Option C - 1000 Ω.**
+@@ option A | incorrect
+A reverse gate bias narrows the channel and cannot lower the resistance.
+@@ option B | incorrect
+This follows from using an incorrect depletion law.
+@@ option C | correct
+A 6 µm channel gives ten sixths of the original resistance.
+@@ option D | incorrect
+This resistance would need the conducting channel to be only 2 µm thick.
+@@ takeaways | GATE takeaway
+For an abrupt junction the depletion width varies as the square root of the voltage.
+
+=== 2011 | EC | 1 | EC | 60
+status: review
+derived: D
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: Mason's gain formula
+The denominator of the plant must contain s³ + 20s² + 100s.
+@@ formulas | Key formulas
+$\Delta=1-\sum L_i$
+@@ understanding | Understanding the question
+Compute the determinant of each graph and compare.
+@@ solution | Step-by-step solution
+**Step 1:** $s(s+10)^2=s^3+20s^2+100s$, so we need $\Delta=1+\dfrac{20}s+\dfrac{100}{s^2}$.
+
+**Step 2:** A is a cascade of $\dfrac1{s+10}\cdot\dfrac1s\cdot\dfrac1{s+10}$ ✓. B and C contain both loops −20/s and −100/s² ✓.
+
+**Step 3:** D has no −20 loop: it gives $\dfrac{100}{s(s^2+100)}$.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+This cascade produces exactly the required two poles at −10 and one at 0.
+@@ option B | incorrect
+Its two loops give the correct characteristic polynomial.
+@@ option C | incorrect
+Its loops also give the correct determinant, in a different position.
+@@ option D | correct
+The missing −20 loop removes the 20s² term from the denominator.
+@@ takeaways | GATE takeaway
+Count the loop gains: they must give every coefficient.
+
+=== 2011 | EC | 1 | EC | 61
+status: review
+derived: C
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: gain margin
+It is the reciprocal of the loop gain at the phase crossover frequency.
+@@ formulas | Key formulas
+$GM=-20\log|H(j\omega_{pc})|$
+@@ understanding | Understanding the question
+Find where the phase reaches −180° and evaluate the magnitude there.
+@@ solution | Step-by-step solution
+**Step 1:** $-90°-2\tan^{-1}(\omega/10)=-180°\Rightarrow\omega=10$.
+
+**Step 2:**
+$$|H(j10)|=\frac{100}{10(100+100)}=0.05$$
+
+**Step 3:** $GM=20\log20=26$ dB
+@@ final | Final answer
+**Option C - 26 dB.**
+@@ option A | incorrect
+A 0 dB margin would mean the system is on the verge of instability.
+@@ option B | incorrect
+A margin of 20 dB would correspond to a loop gain of 0.1 at phase crossover.
+@@ option C | correct
+The loop gain can be raised twenty times before instability, which is 26 dB.
+@@ option D | incorrect
+A margin of 46 dB would need a crossover gain of only about 0.005.
+@@ takeaways | GATE takeaway
+Each pole contributes −45° at its corner frequency.
+
+=== 2011 | EC | 1 | EC | 62
+status: review
+derived: D
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: M-ary PSK distance
+Adjacent points are separated by a chord of the circle.
+@@ formulas | Key formulas
+$d=2r\sin\dfrac{\pi}{M}$
+@@ understanding | Understanding the question
+Solve the chord formula for M = 4 and M = 8.
+@@ solution | Step-by-step solution
+**Step 1:** $M=4$: $r_1=\dfrac d{2\sin45°}=0.707d$.
+
+**Step 2:** $M=8$:
+$$r_2=\frac d{2\sin22.5°}=\frac d{0.765}=1.307d$$
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+This radius is more than twice what the chord formula requires.
+@@ option B | incorrect
+This would correspond to a larger number of phases than eight.
+@@ option C | incorrect
+This does not satisfy the chord relation for 22.5 degrees.
+@@ option D | correct
+Both radii follow directly from the chord length formula.
+@@ takeaways | GATE takeaway
+More points on a circle need a bigger radius.
+
+=== 2011 | EC | 1 | EC | 63
+status: review
+derived: D
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: signal energy
+For PSK the energy of each symbol is the square of the radius.
+@@ formulas | Key formulas
+$\Delta E=10\log\dfrac{r_2^2}{r_1^2}$
+@@ understanding | Understanding the question
+Equal minimum distance gives equal error probability; compare energies.
+@@ solution | Step-by-step solution
+**Step 1:**
+$$\frac{r_2^2}{r_1^2}=\left(\frac{1.307}{0.707}\right)^2=3.414$$
+
+**Step 2:**
+$$10\log3.414=5.33\text{ dB}$$
+@@ final | Final answer
+**Option D - 5.33 dB.**
+@@ option A | incorrect
+This is far larger than the ratio of the squared radii implies.
+@@ option B | incorrect
+A figure of 8.73 dB would need a symbol energy ratio of about 7.5.
+@@ option C | incorrect
+A figure of 6.79 dB corresponds to an energy ratio of nearly 4.8 instead.
+@@ option D | correct
+The ratio of the squared radii is 3.41, which equals 5.33 decibels.
+@@ takeaways | GATE takeaway
+Energy goes as radius squared: use 10 log for energy.
+
+=== 2011 | EC | 1 | EC | 64
+status: review
+derived: A
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: DC analysis
+Set the small signal to zero and use the constant diode drop.
+@@ formulas | Key formulas
+$I_{DC}=\dfrac{V_{DC}-4V_D}{R}$
+@@ understanding | Understanding the question
+Subtract the four diode drops from the supply.
+@@ solution | Step-by-step solution
+Under DC conditions the signal source is zero, leaving a single series loop. **Step 1:** four diodes drop $4\times0.7=2.8$ V.
+
+**Step 2:**
+$$I_{DC}=\frac{12.7-2.8}{9900}=1\text{ mA}$$
+@@ final | Final answer
+**Option A - 1 mA.**
+@@ option A | correct
+The remaining 9.9 V across 9900 Ω gives exactly 1 mA.
+@@ option B | incorrect
+A current of 1.28 mA results from ignoring the four diode drops altogether.
+@@ option C | incorrect
+This does not satisfy the loop equation of the circuit.
+@@ option D | incorrect
+This is twice the current that the resistor allows.
+@@ takeaways | GATE takeaway
+Do DC first; it sets the small-signal resistance.
+
+=== 2011 | EC | 1 | EC | 65
+status: review
+derived: B
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: diode small-signal resistance
+Each conducting diode looks like V_T divided by its current.
+@@ formulas | Key formulas
+$r_d=\dfrac{V_t}{I_{DC}}$
+@@ understanding | Understanding the question
+Replace the diodes by their resistances and use a voltage divider.
+@@ solution | Step-by-step solution
+**Step 1:** $r_d=25$ Ω per diode, total $100$ Ω.
+
+**Step 2:**
+$$v_{ac}=100\text{ mV}\times\frac{100}{9900+100}$$
+
+**Step 3:** $v_{ac}=1\cos\omega t$ mV
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+This is the drop across only a quarter of one diode's worth of resistance.
+@@ option B | correct
+A 100 Ω resistance in 10 kΩ passes one hundredth of the input.
+@@ option C | incorrect
+This would need the diode resistance to be twice as large.
+@@ option D | incorrect
+This treats the diodes as much larger resistances than they are.
+@@ takeaways | GATE takeaway
+Series diodes: add their small-signal resistances.

@@ -1,0 +1,595 @@
+# GATE 2014 EC-3 - b02
+
+=== 2014 | EC-3 | 3 | EC | 23
+status: verified
+derived: 0.08
+@@ concept | Concept: rectifier with capacitor filter
+In steady state the capacitor's average current is zero, so the diode average equals the load average.
+@@ formulas | Key formulas
+$I_{D,avg}=I_{R,avg}\approx\dfrac{V_m}{R}$
+@@ understanding | Understanding the question
+Find the DC output voltage and the load current.
+@@ solution | Step-by-step solution
+**Step 1 - compare time constants:**
+$$RC=100\times4\times10^{-3}=0.4\text{ s}\gg T=20\text{ ms}$$
+So the output stays almost constant at the peak, $V_o\approx10$ V.
+
+**Step 2 - load current:** $I_R=10/100=0.1$ A.
+
+**Step 3 - charge balance:** over one period the capacitor gains and loses equal charge, so
+$$I_{D,avg}=I_R=0.1\text{ A}$$
+@@ final | Final answer
+**0.1 A**
+@@ mistakes | Common mistakes
+Using $V_m/(\pi R)$, which applies only **without** the capacitor.
+@@ takeaways | GATE takeaway
+Large capacitor: output ≈ peak, and average diode current equals load current.
+
+=== 2014 | EC-3 | 3 | EC | 24
+status: verified
+derived: 0.24
+@@ concept | Concept: quantization error
+Representing each interval by its midpoint gives an error of at most half a step.
+@@ formulas | Key formulas
+$\Delta=\dfrac{V_{range}}{2^n}$, $\qquad e_{max}=\dfrac\Delta2$
+@@ understanding | Understanding the question
+Find the step size of the 4-bit converter and then halve it to get the worst error.
+@@ solution | Step-by-step solution
+**Step 1 - step size:**
+$$\Delta=\frac{8}{16}=0.5\text{ V}$$
+
+**Step 2 - maximum error** with mid-interval representation:
+$$\frac\Delta2=0.25\text{ V}$$
+@@ final | Final answer
+**0.25 V**
+@@ mistakes | Common mistakes
+Quoting the full step 0.5 V, which applies to a truncating converter.
+@@ takeaways | GATE takeaway
+GATE convention: maximum quantization error is half the step size.
+
+=== 2014 | EC-3 | 3 | EC | 25
+status: verified
+derived: D
+@@ concept | Concept: master-slave construction
+Two latches enabled on opposite clock levels behave as an edge-triggered flip-flop.
+@@ understanding | Understanding the question
+Recognise the structure formed by two D latches with complementary enables.
+@@ solution | Step-by-step solution
+**Clock high:** the first latch (master) is transparent and follows D. The second is disabled and holds.
+
+**Clock low:** the master holds, and the second latch (slave) copies it.
+
+The output therefore changes only at the **falling edge**: a **master-slave D flip-flop**.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+A toggle flip-flop needs feedback from the output to the input, which is absent.
+@@ option B | incorrect
+There are no J and K inputs or cross feedback in this circuit.
+@@ option C | incorrect
+An SR latch has set and reset inputs and no clocked master-slave pair.
+@@ option D | correct
+Complementary enables on two cascaded D latches give exactly this flip-flop.
+@@ takeaways | GATE takeaway
+Master and slave must never be transparent at the same time.
+
+=== 2014 | EC-3 | 3 | EC | 26
+status: verified
+derived: D
+@@ concept | Concept: MUX as XOR
+A 2:1 MUX with inputs A and A' and select S gives A XOR S.
+@@ formulas | Key formulas
+$Y=\overline SI_0+SI_1$
+@@ understanding | Understanding the question
+Evaluate the output of each multiplexer in turn.
+@@ solution | Step-by-step solution
+**Step 1 - first MUX:**
+$$Y_1=\overline{S_1}W+S_1\overline W=W\oplus S_1$$
+
+**Step 2 - second MUX** has inputs $Y_1$ and $\overline{Y_1}$:
+$$F=\overline{S_2}Y_1+S_2\overline{Y_1}=Y_1\oplus S_2$$
+
+**Step 3:**
+$$F=W\oplus S_1\oplus S_2$$
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+A single AND term would be 1 for only one input combination, unlike this circuit.
+@@ option B | incorrect
+This is the majority function, but the circuit is a parity function.
+@@ option C | incorrect
+With W = 0 and both selects 0 the circuit outputs 0, not 1.
+@@ option D | correct
+Each multiplexer acts as an XOR gate, giving a three-input XOR.
+@@ takeaways | GATE takeaway
+MUX with (A, A') on its data lines = XOR with the select line.
+
+=== 2014 | EC-3 | 3 | EC | 27
+status: verified
+derived: A
+@@ concept | Concept: sampling and images
+Sampling repeats each frequency at k·fs ± f.
+@@ formulas | Key formulas
+Images of $f_0$: $kf_s\pm f_0$
+@@ understanding | Understanding the question
+List all images below the filter cut-off.
+@@ solution | Step-by-step solution
+**Step 1 - signal frequencies:** 5 Hz and 15 Hz. $f_s=20$ Hz.
+
+**Step 2 - images.**
+
+| Original | Components up to 20 Hz |
+|---|---|
+| 5 Hz | 5, $20-5=15$ |
+| 15 Hz | 15, $20-15=5$ |
+
+**Step 3:** the filter passes 5 Hz and 15 Hz. The next images are at 25 Hz and above and are removed.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Both frequencies lie below 20 Hz, one as original and one as image of the other.
+@@ option B | incorrect
+No combination of 5, 15 and 20 produces a 10 Hz component.
+@@ option C | incorrect
+There is no 10 Hz term in the sampled spectrum below the cut-off.
+@@ option D | incorrect
+The 15 Hz component is also present, since the filter extends to 20 Hz.
+@@ mistakes | Common mistakes
+Assuming aliasing removes 15 Hz. The filter cut-off (20 Hz) is above $f_s/2$, so the image at 15 Hz also passes.
+@@ takeaways | GATE takeaway
+Always compare the filter cut-off with fs/2, not just the signal with fs/2.
+
+=== 2014 | EC-3 | 3 | EC | 28
+status: verified
+derived: B
+@@ concept | Concept: all-pass structure
+The zero of an all-pass filter is the conjugate reciprocal of its pole.
+@@ formulas | Key formulas
+$H(z)=\dfrac{z^{-1}-a^*}{1-az^{-1}}$
+@@ understanding | Understanding the question
+Find b so that the magnitude is one at every frequency.
+@@ solution | Step-by-step solution
+**Step 1:** with $z=e^{j\omega}$ and $b=a^*$:
+$$|e^{-j\omega}-a^*|=|e^{j\omega}-a|$$
+
+**Step 2:** multiply by $|e^{-j\omega}|=1$:
+$$|e^{j\omega}-a|=|1-ae^{-j\omega}|$$
+
+So numerator and denominator have equal magnitude and $|H|=1$. Hence $b=a^*$.
+@@ final | Final answer
+**Option B - $a^*$.**
+@@ option A | incorrect
+For complex a, choosing b = a does not keep the magnitude constant.
+@@ option B | correct
+The conjugate makes numerator and denominator magnitudes identical at all frequencies.
+@@ option C | incorrect
+This places the zero so that numerator and denominator differ by a varying factor.
+@@ option D | incorrect
+The reciprocal without conjugation also fails for complex values of a.
+@@ takeaways | GATE takeaway
+All-pass: pole at p, zero at 1/p*.
+
+=== 2014 | EC-3 | 3 | EC | 29
+status: verified
+derived: 9.5
+@@ concept | Concept: bandpass sampling
+A carrier that is a multiple of the sampling rate folds the message straight down to baseband.
+@@ formulas | Key formulas
+Samples: $y(nT_s)=m(nT_s)\cos(2\pi f_cnT_s)$
+@@ understanding | Understanding the question
+Find the smallest sampling rate that preserves m(t).
+@@ solution | Step-by-step solution
+**Step 1:** $f_c=20$ kHz, message bandwidth 5 kHz.
+
+**Step 2:** $m(t)$ itself needs at least $2\times5=10$ kHz.
+
+**Step 3 - try $f_s=10$ kHz:**
+$$\cos\left(2\pi\cdot20000\cdot\frac{n}{10000}\right)=\cos(4\pi n)=1$$
+
+So $y(nT_s)=m(nT_s)$: the samples are exactly the samples of the message.
+@@ final | Final answer
+**10 kHz**
+@@ mistakes | Common mistakes
+Using $2f_{max}=50$ kHz, which is needed to rebuild $y(t)$ without knowing it is bandpass.
+@@ takeaways | GATE takeaway
+For bandpass signals the minimum rate depends on bandwidth, not the highest frequency.
+
+=== 2014 | EC-3 | 3 | EC | 30
+status: verified
+derived: C
+@@ concept | Concept: feed-forward paths
+With no loops, the transfer function is the sum of the gains of all forward paths.
+@@ understanding | Understanding the question
+Add the gains of every path from R to C.
+@@ solution | Step-by-step solution
+The arrows from $R$ go **into** the summers, so these are feed-forward paths and there is no loop.
+
+| Path | Gain |
+|---|---|
+| through $G_1$ and $G_2$ | $G_1G_2$ |
+| into the first summer, through $G_2$ | $G_2$ |
+| directly into the last summer | $1$ |
+
+$$\frac CR=G_1G_2+G_2+1$$
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+There is no feedback loop, so no denominator of this form can appear.
+@@ option B | incorrect
+The direct path into the first summer passes through G2 and not through G1.
+@@ option C | correct
+It is the sum of the three forward path gains in the diagram.
+@@ option D | incorrect
+This is a closed-loop form, but all the branches here feed forward.
+@@ takeaways | GATE takeaway
+Follow arrow directions before assuming a loop.
+
+=== 2014 | EC-3 | 3 | EC | 31
+status: verified
+derived: -0.01
+@@ concept | Concept: pole-zero cancellation
+The zero at s = 2 cancels the growing input mode, leaving only decaying terms.
+@@ understanding | Understanding the question
+Find the output as time goes to infinity.
+@@ solution | Step-by-step solution
+**Step 1 - input transform:** $R(s)=\dfrac{-3}{s-2}$.
+
+**Step 2 - forced response:**
+$$Y_f(s)=\frac{s-2}{s+3}\cdot\frac{-3}{s-2}=\frac{-3}{s+3}$$
+
+**Step 3 - natural response** from the initial condition has the same pole, $Ke^{-3t}$. The total is
+$$y(t)=-2e^{-3t}$$
+
+**Step 4:** $y(\infty)=0$
+@@ final | Final answer
+**0**
+@@ mistakes | Common mistakes
+Thinking the output must blow up because the input grows. The system zero blocks that mode.
+@@ takeaways | GATE takeaway
+A transfer zero at s = a completely blocks an input e^(at).
+
+=== 2014 | EC-3 | 3 | EC | 32
+status: verified
+derived: C
+@@ concept | Concept: group delay and phase delay
+The information travels with the envelope, whose delay is the group delay.
+@@ formulas | Key formulas
+$\tau_g=-\dfrac{1}{2\pi}\dfrac{d\varphi}{df}$, $\qquad\tau_p=-\dfrac{\varphi(f_c)}{2\pi f_c}$
+@@ understanding | Understanding the question
+Find the delay experienced by the signal's envelope.
+@@ solution | Step-by-step solution
+**Step 1 - group delay:**
+$$\tau_g=-\frac1{2\pi}\frac{d\varphi}{df}=\alpha$$
+
+**Step 2 - phase delay** at the carrier: $\tau_p=\beta$. This is only the delay of the carrier's phase.
+
+**Step 3:** the message is in the envelope, so the signal delay is **α**.
+@@ final | Final answer
+**Option C - α.**
+@@ option A | incorrect
+This ratio has no meaning as a delay and does not follow from the phase slope.
+@@ option B | incorrect
+This combination of the two constants is not produced by either delay formula.
+@@ option C | correct
+The slope of the phase response gives the delay of the information.
+@@ option D | incorrect
+β is the phase delay of the carrier, which carries no information.
+@@ takeaways | GATE takeaway
+Envelope → group delay (slope). Carrier → phase delay (ratio).
+
+=== 2014 | EC-3 | 3 | EC | 33
+status: verified
+derived: A
+@@ concept | Concept: instantaneous frequency
+It is the derivative of the total phase divided by 2π.
+@@ formulas | Key formulas
+$f_i=\dfrac1{2\pi}\dfrac{d\theta}{dt}$
+@@ understanding | Understanding the question
+Differentiate the phase and find the largest departure from the carrier.
+@@ solution | Step-by-step solution
+**Step 1:**
+$$f_i=f_c+\beta_1f_1\cos2\pi f_1t+\beta_2f_2\cos2\pi f_2t$$
+
+**Step 2:** the deviation is largest when both cosines equal 1 together:
+$$\Delta f_{max}=\beta_1f_1+\beta_2f_2$$
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Each tone contributes its own modulation index times its own frequency.
+@@ option B | incorrect
+The indices are paired with the wrong tone frequencies here.
+@@ option C | incorrect
+This sum has units of radians and is a phase deviation, not frequency.
+@@ option D | incorrect
+The tone frequencies alone ignore how strongly each one modulates.
+@@ takeaways | GATE takeaway
+Peak frequency deviation = β × fm for each tone.
+
+=== 2014 | EC-3 | 3 | EC | 34
+status: verified
+derived: 7750
+@@ concept | Concept: waveguide cut-off
+The mode numbers count half-wave variations across each dimension.
+@@ formulas | Key formulas
+$f_c=\dfrac c2\sqrt{\left(\dfrac ma\right)^2+\left(\dfrac nb\right)^2}$
+@@ understanding | Understanding the question
+Apply the cut-off formula with m = 2 and n = 1.
+@@ solution | Step-by-step solution
+**Given:** $a=0.05$ m, $b=0.03$ m.
+
+**Step 1:** $m/a=40$, $n/b=33.33$ per metre.
+
+**Step 2:** $\sqrt{40^2+33.33^2}=52.07$
+
+**Step 3:**
+$$f_c=1.5\times10^8\times52.07=7.81\times10^9\text{ Hz}=7810\text{ MHz}$$
+@@ final | Final answer
+**7810 MHz**
+@@ takeaways | GATE takeaway
+c/2 = 1.5 × 10⁸ m/s; keep dimensions in metres.
+
+=== 2014 | EC-3 | 3 | EC | 35
+status: verified
+derived: C
+@@ concept | Concept: multiple reflections
+Distortion comes from delayed echoes reaching the receiver, which need two reflections.
+@@ formulas | Key formulas
+$\Gamma=\dfrac{Z-Z_0}{Z+Z_0}$, echo amplitude $\propto\Gamma_R\Gamma_T$
+@@ understanding | Understanding the question
+Decide when a delayed copy of the signal reaches the receiver.
+@@ solution | Step-by-step solution
+**Step 1:** the wave reaches Rx. If $Z_R\ne Z_0$, part is reflected back.
+
+**Step 2:** the reflected wave reaches Tx. If $Z_T\ne Z_0$, part is reflected **again** towards Rx.
+
+**Step 3:** that echo arrives late and overlaps the direct signal, distorting a wideband signal.
+
+With either end matched, the echo never returns. So distortion requires mismatch at **both** ends.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+If the transmitter is matched, the reflection from the receiver is absorbed there.
+@@ option B | incorrect
+If the receiver is matched, nothing is reflected in the first place.
+@@ option C | correct
+Only two reflections can create a delayed copy at the receiver.
+@@ option D | incorrect
+Double mismatch produces echoes, which certainly distort a wideband signal.
+@@ takeaways | GATE takeaway
+One matched end is enough to stop echoes.
+
+=== 2014 | EC-3 | 3 | EC | 36
+status: verified
+derived: 5.9
+@@ concept | Concept: extrema on a closed interval
+Compare the function at stationary points and at both ends.
+@@ understanding | Understanding the question
+Evaluate the function at all candidates and take the largest.
+@@ solution | Step-by-step solution
+**Step 1:** $f'(x)=6x^2-18x+12=6(x-1)(x-2)$
+
+**Step 2 - candidates:**
+
+| $x$ | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| $f(x)$ | −3 | 2 | 1 | **6** |
+
+The largest value is at the end point $x=3$.
+@@ final | Final answer
+**6**
+@@ mistakes | Common mistakes
+Stopping at the local maximum $f(1)=2$ and forgetting the end points.
+@@ takeaways | GATE takeaway
+On a closed interval, always test the end points.
+
+=== 2014 | EC-3 | 3 | EC | 37
+status: verified
+derived: B
+@@ concept | Concept: properties of eigenvalues
+A real symmetric matrix has real eigenvalues, but they need not be positive.
+@@ understanding | Understanding the question
+Find the statement that can be shown false with a simple example.
+@@ solution | Step-by-step solution
+**Counter-example for (B):**
+$$A=\begin{bmatrix}-1&0\\0&-2\end{bmatrix}$$
+It is real symmetric, yet its eigenvalues are $-1$ and $-2$.
+
+(A) and (C) are standard facts. (D) is the positive-definiteness test intended for symmetric matrices.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The characteristic determinant of a triangular matrix is the product along the diagonal.
+@@ option B | correct
+Symmetry guarantees real eigenvalues but says nothing about their sign.
+@@ option C | incorrect
+A matrix and its transpose share the same characteristic polynomial.
+@@ option D | incorrect
+This is the principal-minor test as intended for symmetric matrices.
+@@ takeaways | GATE takeaway
+Symmetric ⇒ real. Positive definite ⇒ real and positive.
+
+=== 2014 | EC-3 | 3 | EC | 38
+status: verified
+derived: 2.9
+@@ concept | Concept: waiting time
+After the first toss, you wait for the opposite face, a geometric variable with mean 2.
+@@ formulas | Key formulas
+$E[\text{geometric}]=1/p$
+@@ understanding | Understanding the question
+Find the expected number of tosses until both faces have been seen.
+@@ solution | Step-by-step solution
+**Step 1:** the first toss shows one face. That is 1 toss.
+
+**Step 2:** now wait for the **other** face. Each toss succeeds with $p=\tfrac12$, so the expected wait is $1/p=2$.
+
+**Step 3:**
+$$E=1+2=3$$
+@@ final | Final answer
+**3**
+@@ takeaways | GATE takeaway
+Break a waiting problem into stages and add the expected times.
+
+=== 2014 | EC-3 | 3 | EC | 39
+status: verified
+derived: 0.15
+@@ concept | Concept: geometric probability
+The probability equals the volume of the region inside the unit cube.
+@@ understanding | Understanding the question
+Condition on X3 and find the area of the triangle below it.
+@@ solution | Step-by-step solution
+**Step 1:** fix $X_3=z$. We need $X_1+X_2\le z$.
+
+**Step 2:** in the unit square this region is a right triangle of area $z^2/2$.
+
+**Step 3 - average over $z$:**
+$$P=\int_0^1\frac{z^2}{2}\,dz=\frac16=0.167$$
+@@ final | Final answer
+**0.167**
+@@ takeaways | GATE takeaway
+P(sum of n uniforms ≤ 1) = 1/n!; here the volume is 1/6.
+
+=== 2014 | EC-3 | 3 | EC | 40
+status: verified
+derived: B
+@@ concept | Concept: loading between stages
+A second RC section draws current from the first, so the transfer functions cannot simply be multiplied.
+@@ formulas | Key formulas
+$sRC=s$ here, since $RC=10^4\times10^{-4}=1$ s
+@@ understanding | Understanding the question
+Analyse the two sections together with node equations.
+@@ solution | Step-by-step solution
+**Step 1 - element values:** $RC=1$ s, so in units of $R$ the capacitor impedance is $1/s$.
+
+**Step 2 - second section:** with $V_x$ at the middle node,
+$$V_3=V_x\frac{s}{1+s}$$
+
+**Step 3 - KCL at the middle node:**
+$$s(V_1-V_x)=V_x+V_x\frac{s}{1+s}$$
+
+**Step 4:**
+$$V_x=\frac{s(1+s)}{s^2+3s+1}V_1$$
+
+**Step 5:**
+$$\frac{V_3}{V_1}=\frac{s^2}{s^2+3s+1}$$
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+This is the response of a single block and not of the cascade.
+@@ option B | correct
+The middle term 3s shows the loading of the first stage by the second.
+@@ option C | incorrect
+Simple multiplication is valid only if a buffer separates the two stages.
+@@ option D | incorrect
+The order of the cascade is two, so a first-order answer is impossible.
+@@ mistakes | Common mistakes
+Squaring the single-stage result (option C), which ignores loading.
+@@ takeaways | GATE takeaway
+Without a buffer, never multiply stage transfer functions.
+
+=== 2014 | EC-3 | 3 | EC | 41
+status: verified
+derived: D
+@@ concept | Concept: supernode
+A voltage source between two non-reference nodes gives a constraint and one combined KCL equation.
+@@ formulas | Key formulas
+$V_1-V_2=10$; KCL around both nodes together
+@@ understanding | Understanding the question
+Write the supernode equation and solve for V2.
+@@ solution | Step-by-step solution
+**Step 1 - constraint:** $V_1=V_2+10$.
+
+**Step 2 - KCL for the supernode** (the 4 Ω is inside it and cancels):
+$$4=\frac{V_1}{-j3}+\frac{V_2}{6}+\frac{V_2}{j6}$$
+
+**Step 3 - substitute:**
+$$4-\frac{j10}{3}=V_2\,\frac{1+j}{6}$$
+
+**Step 4:**
+$$V_2=\frac{24-j20}{1+j}=\frac{(24-j20)(1-j)}{2}=2-j22\text{ V}$$
+@@ final | Final answer
+**Option D - 2 − j22 V.**
+@@ option A | incorrect
+The real and imaginary parts are interchanged and one sign is wrong.
+@@ option B | incorrect
+The imaginary part must be negative, from the capacitive branch.
+@@ option C | incorrect
+This swaps the real and imaginary parts of the correct value.
+@@ option D | correct
+It satisfies both the supernode KCL and the voltage source constraint.
+@@ takeaways | GATE takeaway
+Elements in parallel with the source inside a supernode do not enter the KCL.
+
+=== 2014 | EC-3 | 3 | EC | 42
+status: verified
+derived: 1.9
+@@ concept | Concept: resonance of an equivalent impedance
+The impedance is resistive when its imaginary part is zero.
+@@ formulas | Key formulas
+$Z=\dfrac{1}{j\omega C}+\left(R\parallel j\omega L\right)$
+@@ understanding | Understanding the question
+Find the equivalent impedance with the source shorted and set its reactance to zero.
+@@ solution | Step-by-step solution
+**Step 1 - short the voltage source.**
+$$Z=\frac{1}{j\omega}+\frac{j0.5\omega}{1+j0.5\omega}$$
+
+**Step 2 - rationalise:**
+$$\frac{j0.5\omega}{1+j0.5\omega}=\frac{0.25\omega^2+j0.5\omega}{1+0.25\omega^2}$$
+
+**Step 3 - imaginary part zero:**
+$$\frac{0.5\omega}{1+0.25\omega^2}=\frac1\omega$$
+
+**Step 4:** $0.25\omega^2=1\Rightarrow\omega=2$
+@@ final | Final answer
+**2 rad/s**
+@@ mistakes | Common mistakes
+Using $1/\sqrt{LC}=1.41$, which ignores the resistor.
+@@ takeaways | GATE takeaway
+With R in parallel, resonance shifts away from 1/√(LC).
+
+=== 2014 | EC-3 | 3 | EC | 43
+status: verified
+derived: 9
+@@ concept | Concept: star to delta
+Each delta arm is the sum of its two adjacent star arms plus their product over the third.
+@@ formulas | Key formulas
+$R_{12}=R_1+R_2+\dfrac{R_1R_2}{R_3}$
+@@ understanding | Understanding the question
+Find the delta resistor between the 5 Ω and 3 Ω terminals.
+@@ solution | Step-by-step solution
+$R_1$ joins the terminals of the 5 Ω and 3 Ω arms; the third arm is 7.5 Ω.
+
+$$R_1=5+3+\frac{5\times3}{7.5}=8+2=10\ \Omega$$
+@@ final | Final answer
+**10 Ω**
+@@ takeaways | GATE takeaway
+The delta arm opposite a star arm has that arm in the denominator.
+
+=== 2014 | EC-3 | 3 | EC | 44
+status: verified
+derived: D
+@@ concept | Concept: abrupt junction electrostatics
+Built-in potential comes from the doping product; width is set mainly by the lighter side.
+@@ formulas | Key formulas
+$V_{bi}=V_T\ln\dfrac{N_AN_D}{n_i^2}$, $\qquad W=\sqrt{\dfrac{2\epsilon V_{bi}}{q}\left(\dfrac1{N_A}+\dfrac1{N_D}\right)}$
+@@ understanding | Understanding the question
+Compute the built-in potential and then the depletion width.
+@@ solution | Step-by-step solution
+**Step 1:**
+$$V_{bi}=0.026\ln\frac{5\times10^{18}\times10^{16}}{2.25\times10^{20}}=0.026\times33.0=0.86\text{ V}$$
+
+**Step 2:** $N_A\gg N_D$, so $\dfrac1{N_A}+\dfrac1{N_D}\approx10^{-16}$.
+
+**Step 3:**
+$$W=\sqrt{\frac{2\times1.04\times10^{-12}\times0.86}{1.6\times10^{-19}\times10^{16}}}=3.3\times10^{-5}\text{ cm}$$
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+Both values are wrong; 0.7 V is only a typical diode drop, not the built-in value.
+@@ option B | incorrect
+The potential is right but the width is three times too large.
+@@ option C | incorrect
+The width is right but the built-in potential must be about 0.86 V.
+@@ option D | correct
+Both follow directly from the given dopings and constants.
+@@ takeaways | GATE takeaway
+For a one-sided junction, use only the lighter doping in the width formula.

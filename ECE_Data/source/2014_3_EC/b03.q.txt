@@ -1,0 +1,106 @@
+#Q 45 | Electronic Devices | MOS Capacitor and MOSFET | Medium | 55
+The slope of the $I_D$ vs. $V_{GS}$ curve of an n-channel MOSFET in linear regime is $10^{-3}\ \Omega^{-1}$ at $V_{DS}=0.1$ V. For the same device, neglecting channel length modulation, the slope of the $\sqrt{I_D}$ vs. $V_{GS}$ curve (in $\sqrt{\text A}$/V) under saturation regime is approximately _________.
+#Q 46 | Electronic Devices | MOS Capacitor and MOSFET | Hard | 55
+An ideal MOS capacitor has boron doping-concentration of $10^{15}$ cm⁻³ in the substrate. When a gate voltage is applied, a depletion region of width 0.5 µm is formed with a surface (channel) potential of 0.2 V. Given that $\varepsilon_0=8.854\times10^{-14}$ F/cm and the relative permittivities of silicon and silicon dioxide are 12 and 4, respectively, the peak electric field (in V/µm) in the oxide region is ______________.
+#Q 47 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 56
+In the circuit shown, the silicon BJT has β = 50. Assume $V_{BE}=0.7$ V and $V_{CE(sat)}=0.2$ V. Which one of the following statements is correct?
+(A) For $R_C=1$ kΩ, the BJT operates in the saturation region
+(B) For $R_C=3$ kΩ, the BJT operates in the saturation region
+(C) For $R_C=20$ kΩ, the BJT operates in the cut-off region
+(D) For $R_C=20$ kΩ, the BJT operates in the linear region
+#FIG 56 0.43 0.107 0.63 0.224 | NPN transistor with 50 kΩ base resistor from 5 V and collector resistor to 10 V
+#Q 48 | Analog Circuits | Op-amp Circuits | Medium | 56
+Assuming that the Op-amp in the circuit shown is ideal, $V_o$ is given by
+(A) $\dfrac52V_1-3V_2$
+(B) $2V_1-\dfrac52V_2$
+(C) $-\dfrac32V_1+\dfrac72V_2$
+(D) $-3V_1+\dfrac{11}{2}V_2$
+#FIG 56 0.40 0.364 0.66 0.469 | Op-amp with R from V1, 2R to ground and 3R feedback at the inverting input, V2 at the non-inverting input
+#Q 49 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 56
+For the MOSFET $M_1$ shown in the figure, assume W/L = 2, $V_{DD}=2.0$ V, $\mu_nC_{ox}=100$ µA/V² and $V_{TH}=0.5$ V. The transistor $M_1$ switches from saturation region to linear region when $V_{in}$ (in Volts) is__________.
+#FIG 56 0.325 0.603 0.61 0.83 | NMOS common-source stage with 10 kΩ drain resistor
+#Q 50 | Digital Circuits | Semiconductor Memories | Easy | 57
+If WL is the Word Line and BL the Bit Line, an SRAM cell is shown in
+(A) Circuit A: two inverters without cross-coupling, with NMOS access transistors
+(B) Circuit B: two cross-coupled CMOS inverters with NMOS access transistors
+(C) Circuit C: cross-coupled structure built with PMOS devices and PMOS access transistors
+(D) Circuit D: cross-coupled structure built with NMOS devices and NMOS access transistors
+#FIG 57 0.155 0.101 0.885 0.481 | Four candidate memory cell circuits labelled A to D
+#Q 51 | Digital Circuits | Combinational Circuits | Medium | 57
+In the circuit shown, W and Y are MSBs of the control inputs. The output F is given by
+(A) $F=W\overline X+\overline WX+\overline Y\,\overline Z$
+(B) $F=W\overline X+\overline WX+\overline YZ$
+(C) $F=W\overline X\,\overline Y+\overline WX\overline Y$
+(D) $F=(\overline W+\overline X)\overline Y\,\overline Z$
+#FIG 57 0.325 0.539 0.72 0.727 | Two 4:1 multiplexers in cascade with select inputs W, X and Y, Z
+#Q 52 | Digital Circuits | Combinational Circuits | Medium | 58
+If **X** and **Y** are inputs and the Difference (**D = X − Y**) and the Borrow (**B**) are the outputs, which one of the following diagrams implements a half-subtractor?
+(A) Circuit A: select X; D from inputs Y and Y′; B from inputs Y and 0
+(B) Circuit B: select Y; D from inputs X and X′; B from inputs X and 0
+(C) Circuit C: select X; B from inputs Y and Y′; D from inputs Y and 0
+(D) Circuit D: select Y; B from inputs X and X′; D from inputs X and 0
+#FIG 58 0.15 0.13 0.795 0.42 | Four pairs of 2:1 multiplexers labelled A to D
+#Q 53 | Networks, Signals and Systems | Discrete-time Signals | Medium | 58
+Let $H_1(z)=(1-pz^{-1})^{-1}$, $H_2(z)=(1-qz^{-1})^{-1}$, $H(z)=H_1(z)+r\,H_2(z)$. The quantities p, q, r are real numbers. Consider $p=\dfrac12$, $q=-\dfrac14$, $|r|<1$. If the zero of $H(z)$ lies on the unit circle, then r = ________
+#Q 54 | Networks, Signals and Systems | LTI Systems | Medium | 58
+Let $h(t)$ denote the impulse response of a causal system with transfer function $\dfrac{1}{s+1}$. Consider the following three statements.
+
+S1: The system is stable.
+S2: $\dfrac{h(t+1)}{h(t)}$ is independent of t for $t>0$.
+S3: A non-causal system with the same transfer function is stable.
+
+For the above system,
+(A) only S1 and S2 are true
+(B) only S2 and S3 are true
+(C) only S1 and S3 are true
+(D) S1, S2 and S3 are true
+#Q 55 | Networks, Signals and Systems | Discrete-time Signals | Medium | 58
+The z-transform of the sequence $x[n]$ is given by $X(z)=\dfrac{1}{(1-2z^{-1})^2}$, with the region of convergence $|z|>2$. Then, $x[2]$ is ________.
+#Q 56 | Control Systems | Transient and Steady-state Analysis | Medium | 59
+The steady state error of the system shown in the figure for a unit step input is _______.
+#FIG 59 0.18 0.107 0.86 0.218 | Loop with gain K = 4, plant 1/(s+2) and feedback 2/(s+4)
+#Q 57 | Control Systems | State Variable Analysis | Medium | 59
+The state equation of a second-order linear system is given by
+$$\dot{\mathbf x}(t)=A\mathbf x(t),\quad\mathbf x(0)=\mathbf x_0$$
+For $\mathbf x_0=\begin{bmatrix}1\\-1\end{bmatrix}$, $\mathbf x(t)=\begin{bmatrix}e^{-t}\\-e^{-t}\end{bmatrix}$ and for $\mathbf x_0=\begin{bmatrix}0\\1\end{bmatrix}$, $\mathbf x(t)=\begin{bmatrix}e^{-t}-e^{-2t}\\-e^{-t}+2e^{-2t}\end{bmatrix}$.
+
+When $\mathbf x_0=\begin{bmatrix}3\\5\end{bmatrix}$, $\mathbf x(t)$ is
+(A) $\begin{bmatrix}-8e^{-t}+11e^{-2t}\\8e^{-t}-22e^{-2t}\end{bmatrix}$
+(B) $\begin{bmatrix}11e^{-t}-8e^{-2t}\\-11e^{-t}+16e^{-2t}\end{bmatrix}$
+(C) $\begin{bmatrix}3e^{-t}-5e^{-2t}\\-3e^{-t}+10e^{-2t}\end{bmatrix}$
+(D) $\begin{bmatrix}5e^{-t}-3e^{-2t}\\-5e^{-t}+6e^{-2t}\end{bmatrix}$
+#Q 58 | Control Systems | Routh-Hurwitz Stability and Root Locus | Medium | 59
+In the root locus plot shown in the figure, the pole/zero marks and the arrows have been removed. Which one of the following transfer functions has this root locus?
+(A) $\dfrac{s+1}{(s+2)(s+4)(s+7)}$
+(B) $\dfrac{s+4}{(s+1)(s+2)(s+7)}$
+(C) $\dfrac{s+7}{(s+1)(s+2)(s+4)}$
+(D) $\dfrac{(s+1)(s+2)}{(s+7)(s+4)}$
+#FIG 59 0.325 0.522 0.535 0.672 | Root locus with four points on the negative real axis and two branches going to infinity vertically
+#Q 59 | Communications | Random Processes | Medium | 59
+Let $X(t)$ be a wide sense stationary (WSS) random process with power spectral density $S_X(f)$. If $Y(t)$ is the process defined as $Y(t)=X(2t-1)$, the power spectral density $S_Y(f)$ is
+(A) $S_Y(f)=\tfrac12S_X\!\left(\dfrac f2\right)e^{-j\pi f}$
+(B) $S_Y(f)=\tfrac12S_X\!\left(\dfrac f2\right)e^{-j\pi f/2}$
+(C) $S_Y(f)=\tfrac12S_X\!\left(\dfrac f2\right)$
+(D) $S_Y(f)=\tfrac12S_X\!\left(\dfrac f2\right)e^{-j2\pi f}$
+#Q 60 | Communications | Random Processes | Hard | 60
+A real band-limited random process $X(t)$ has two-sided power spectral density
+$$S_X(f)=\begin{cases}10^{-6}(3000-|f|)\ \text{Watts/Hz}&\text{for }|f|\le3\text{ kHz}\\0&\text{otherwise}\end{cases}$$
+where f is the frequency expressed in Hz. The signal $X(t)$ modulates a carrier $\cos16000\pi t$ and the resultant signal is passed through an ideal band-pass filter of unity gain with centre frequency of 8 kHz and band-width of 2 kHz. The output power (in Watts) is _______.
+#Q 61 | Communications | Digital Communications | Easy | 60
+In a PCM system, the signal $m(t)=\{\sin(100\pi t)+\cos(100\pi t)\}$ V is sampled at the Nyquist rate. The samples are processed by a uniform quantizer with step size 0.75 V. The minimum data rate of the PCM system in bits per second is _____.
+#Q 62 | Communications | Information Theory | Easy | 60
+A binary random variable X takes the value of 1 with probability 1/3. X is input to a cascade of 2 independent identical binary symmetric channels (BSCs) each with crossover probability 1/2. The output of BSCs are the random variables $Y_1$ and $Y_2$ as shown in the figure.
+
+The value of $H(Y_1)+H(Y_2)$ in bits is _____.
+#FIG 60 0.327 0.359 0.727 0.411 | Two binary symmetric channels in cascade
+#Q 63 | Engineering Mathematics | Vector Analysis | Easy | 60
+Given the vector $\mathbf A=(\cos x)(\sin y)\hat a_x+(\sin x)(\cos y)\hat a_y$, where $\hat a_x$, $\hat a_y$ denote unit vectors along x, y directions, respectively. The magnitude of curl of A is ________
+#Q 64 | Electromagnetics | Maxwell's Equations | Easy | 60
+A region shown below contains a perfect conducting half-space and air. The surface current $\vec K_s$ on the surface of the perfect conductor is $\vec K_s=\hat x\,2$ amperes per meter. The tangential $\vec H$ field in the air just above the perfect conductor is
+(A) $(\hat x+\hat z)2$ amperes per meter
+(B) $\hat x\,2$ amperes per meter
+(C) $-\hat z\,2$ amperes per meter
+(D) $\hat z\,2$ amperes per meter
+#FIG 60 0.155 0.599 0.705 0.82 | Perfect conductor below the x axis with surface current along x and air above
+#Q 65 | Electromagnetics | Plane Waves and Properties | Medium | 61
+Assume that a plane wave in air with an electric field $\vec E=10\cos\left(\omega t-3x-\sqrt3z\right)\hat a_y$ V/m is incident on a non-magnetic dielectric slab of relative permittivity 3 which covers the region $z>0$. The angle of transmission in the dielectric slab is ________ degrees.

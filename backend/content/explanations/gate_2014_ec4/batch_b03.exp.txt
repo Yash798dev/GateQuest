@@ -1,0 +1,548 @@
+# GATE 2014 EC-4 - b03
+
+=== 2014 | EC-4 | 4 | EC | 45
+status: verified
+derived: 378
+@@ concept | Concept: saturation current and area
+I_S is proportional to emitter area, so a smaller device needs a larger V_BE.
+@@ formulas | Key formulas
+$V_{BE}=V_T\ln\dfrac{I_C}{I_S}$, $\quad I_S\propto A$
+@@ understanding | Understanding the question
+Express the voltage difference through the area ratio.
+@@ solution | Step-by-step solution
+**Step 1:** subtract the two expressions; $I_C$ cancels:
+$$V_{BE1}-V_{BE2}=V_T\ln\frac{I_{S2}}{I_{S1}}=V_T\ln\frac{A_2}{A_1}$$
+
+**Step 2:**
+$$\frac{A_2}{A_1}=\frac{300\times300}{0.2\times0.2}=2.25\times10^6$$
+
+**Step 3:**
+$$26\times\ln(2.25\times10^6)=26\times14.63=380\text{ mV}$$
+@@ final | Final answer
+**380 mV**
+@@ mistakes | Common mistakes
+Using the ratio of side lengths instead of areas.
+@@ takeaways | GATE takeaway
+At equal current, ΔVBE = VT ln(area ratio).
+
+=== 2014 | EC-4 | 4 | EC | 46
+status: verified
+derived: D
+@@ concept | Concept: band tilting under bias
+An applied field tilts the bands; electron energy is lower at higher electric potential.
+@@ formulas | Key formulas
+$E_C(x)=\text{const}-q\,\psi(x)$
+@@ understanding | Understanding the question
+Decide how an applied voltage changes the energy bands.
+@@ solution | Step-by-step solution
+**Step 1:** the battery sets up an electric field along the bar, so the potential changes linearly. The bands cannot stay flat.
+
+**Step 2:** the doping is uniform, so $E_C-E_F$ stays **constant**: the Fermi level (quasi-Fermi level) tilts **together** with the bands.
+
+**Step 3:** energy is lower towards the positive terminal (on the right here), so the lines fall from left to right.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+Flat levels describe equilibrium with no applied voltage.
+@@ option B | incorrect
+The bands themselves must tilt when there is an electric field.
+@@ option C | incorrect
+This corresponds to the opposite battery polarity.
+@@ option D | correct
+Parallel falling lines match the positive terminal at the right end.
+@@ takeaways | GATE takeaway
+Electrons roll downhill towards the positive terminal.
+
+=== 2014 | EC-4 | 4 | EC | 47
+status: verified
+derived: B
+@@ concept | Concept: emitter follower gain
+The gain approaches one when g_m R_E is much larger than one.
+@@ formulas | Key formulas
+$A_v\approx\dfrac{g_mR_E}{1+g_mR_E}$, $\qquad g_m=\dfrac{I_C}{V_T}$
+@@ understanding | Understanding the question
+Find the condition that makes the gain independent of RE.
+@@ solution | Step-by-step solution
+**Step 1:**
+$$A_v\approx\frac{g_mR_E}{1+g_mR_E}$$
+
+**Step 2:** if $g_mR_E\gg1$, then $A_v\approx1$ whatever $R_E$ is.
+
+**Step 3:** since $g_m=I_C/V_T$, this means
+$$I_CR_E\gg V_T$$
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+With gm RE much below one the gain is gm RE and varies directly with RE.
+@@ option B | correct
+It is the same as gm RE being large, which pins the gain near unity.
+@@ option C | incorrect
+The intrinsic gain condition does not involve RE at all.
+@@ option D | incorrect
+VBE is always much larger than VT in active mode, whatever RE is.
+@@ takeaways | GATE takeaway
+Follower gain ≈ 1 when the DC drop across RE is many times VT.
+
+=== 2014 | EC-4 | 4 | EC | 48
+status: verified
+derived: 0.49
+@@ concept | Concept: common-base input resistance
+It is about V_T divided by the bias current.
+@@ formulas | Key formulas
+$R_{in}\approx r_e=\dfrac{V_T}{I_C}$
+@@ understanding | Understanding the question
+Choose the current that makes the input resistance 50 Ω.
+@@ solution | Step-by-step solution
+Looking into the emitter of a common-base stage we see $r_e=V_T/I_C$. **Step 1:** set $R_{in}=50\ \Omega$ to match the antenna.
+
+**Step 2:**
+$$I_C=\frac{25\text{ mV}}{50\ \Omega}=0.5\text{ mA}$$
+@@ final | Final answer
+**0.5 mA**
+@@ takeaways | GATE takeaway
+For a common-base stage the input resistance is about 25 mV divided by the collector current.
+
+=== 2014 | EC-4 | 4 | EC | 49
+status: verified
+derived: 9.39
+@@ concept | Concept: output swing
+The swing is limited by saturation on one side and cut-off on the other.
+@@ understanding | Understanding the question
+Find the operating point first, then both limits of the output swing.
+@@ solution | Step-by-step solution
+**Step 1:** high β, so $V_B=12\times\dfrac{10}{15}=8$ V.
+
+**Step 2:** $V_E=8-0.7=7.3$ V.
+
+**Step 3 - limits:**
+- upward (saturation): $12-7.3=4.7$ V
+- downward (cut-off): $7.3$ V
+
+**Step 4:** a symmetric signal is limited by the smaller one:
+$$V_{pp}=2\times4.7=9.4\text{ V}$$
+@@ final | Final answer
+**9.4 V**
+@@ mistakes | Common mistakes
+Adding both limits to get 12 V; the signal would clip on the upper side first.
+@@ takeaways | GATE takeaway
+Undistorted p-p = 2 × the smaller headroom.
+
+=== 2014 | EC-4 | 4 | EC | 50
+status: verified
+derived: C
+@@ concept | Concept: multiplexer implementation
+The output is the sum of each select minterm times its data input.
+@@ formulas | Key formulas
+$Y=\sum m_i(A,B,C)\,I_i$
+@@ understanding | Understanding the question
+Keep the non-zero data inputs and simplify.
+@@ solution | Step-by-step solution
+**Step 1 - non-zero inputs:**
+
+| Input | $ABC$ | Value |
+|---|---|---|
+| $I_1$ | 001 | $D$ |
+| $I_3$ | 011 | $D$ |
+| $I_6$ | 110 | 1 |
+
+**Step 2:**
+$$Y=\overline A\,\overline BCD+\overline ABCD+AB\overline C$$
+
+**Step 3:** combine the first two:
+$$Y=\overline ACD+AB\overline C$$
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+No selected input corresponds to the combination A = 1, B = 0, C = 1.
+@@ option B | incorrect
+The terms do not match the three active data inputs of the multiplexer.
+@@ option C | correct
+It collects minterms 1 and 3 with D and minterm 6 with 1.
+@@ option D | incorrect
+Inputs 4 and 5, which have A = 1 and B = 0, are tied to zero.
+@@ takeaways | GATE takeaway
+Write select values in binary with S2 as the MSB.
+
+=== 2014 | EC-4 | 4 | EC | 51
+status: verified
+derived: 194.9
+@@ concept | Concept: ripple carry delay
+The carry must travel through every stage before the last sum is ready.
+@@ formulas | Key formulas
+$t=(n-1)t_c+\max(t_s,t_c)$
+@@ understanding | Understanding the question
+Find the longest path from input to output.
+@@ solution | Step-by-step solution
+**Step 1:** the carry ripples through FA0 to FA14: $15\times12=180$ ns.
+
+**Step 2:** the last stage then produces the sum in 15 ns (carry in 12 ns).
+
+**Step 3:**
+$$t=180+15=195\text{ ns}$$
+@@ final | Final answer
+**195 ns**
+@@ mistakes | Common mistakes
+Using 16 × 12 = 192 ns and forgetting that the final sum is slower than the final carry.
+@@ takeaways | GATE takeaway
+Worst path ends at the slower output of the last stage.
+
+=== 2014 | EC-4 | 4 | EC | 52
+status: verified
+derived: A
+@@ concept | Concept: 8085 machine cycles
+STA is a three-byte instruction with four machine cycles: opcode fetch, two operand reads and one memory write.
+@@ understanding | Understanding the question
+List the address used in each machine cycle and take its high byte.
+@@ solution | Step-by-step solution
+| Machine cycle | Address | $A_{15}$–$A_8$ |
+|---|---|---|
+| Opcode fetch | 1FFEH | **1FH** |
+| Read low byte (34H) | 1FFFH | **1FH** |
+| Read high byte (12H) | 2000H | **20H** |
+| Memory write | 1234H | **12H** |
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It lists the high byte of each of the four addresses in order.
+@@ option B | incorrect
+The low address bytes appear on AD0 to AD7, not on the upper pins.
+@@ option C | incorrect
+The third byte is at 2000H, so the high byte there is 20H.
+@@ option D | incorrect
+There are four machine cycles, and 20H comes before the write to 12H.
+@@ takeaways | GATE takeaway
+Watch for the page crossing from 1FFFH to 2000H.
+
+=== 2014 | EC-4 | 4 | EC | 53
+status: verified
+derived: B
+@@ concept | Concept: causality and stability
+A system can be both stable and causal only if all poles are in the left half plane.
+@@ understanding | Understanding the question
+Cancel the right-half-plane pole with a zero.
+@@ solution | Step-by-step solution
+**Step 1:**
+$$H(s)=\frac{1}{(s+3)(s-2)}$$
+
+**Step 2:** stable means ROC $-3<\sigma<2$; the pole at $+2$ gives a left-sided (non-causal) part.
+
+**Step 3:** cancel it with $H_1=s-2$:
+$$HH_1=\frac1{s+3}$$
+which is causal and stable.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+It cancels the stable pole and leaves the troublesome pole at +2.
+@@ option B | correct
+It removes the right-half-plane pole that prevents causality.
+@@ option C | incorrect
+The factor s - 6 does not cancel any pole of the system.
+@@ option D | incorrect
+The factor s + 1 also leaves both original poles in place.
+@@ takeaways | GATE takeaway
+Cancel the right-half-plane pole, not the left one.
+
+=== 2014 | EC-4 | 4 | EC | 54
+status: verified
+derived: 0.99
+@@ concept | Concept: Laplace properties
+Integration divides by s and differentiation multiplies by s.
+@@ understanding | Understanding the question
+Express G(s) in terms of H(s) and simplify.
+@@ solution | Step-by-step solution
+**Step 1:** $H(s)=\dfrac{1}{s^2+\alpha s+\alpha^2}$
+
+**Step 2:** $h(0)=0$ for this second-order system, so
+$$G(s)=\left(\frac{\alpha^2}{s}+s+\alpha\right)H(s)$$
+
+**Step 3:**
+$$G(s)=\frac{s^2+\alpha s+\alpha^2}{s}H(s)=\frac1s$$
+
+Only **one** pole, at $s=0$.
+@@ final | Final answer
+**1**
+@@ mistakes | Common mistakes
+Counting three poles without noticing that the two poles of H(s) cancel.
+@@ takeaways | GATE takeaway
+Simplify fully before counting poles.
+
+=== 2014 | EC-4 | 4 | EC | 55
+status: verified
+derived: B
+@@ concept | Concept: duality of the unitary DFT
+Applying the unitary DFT twice reverses the sequence circularly.
+@@ formulas | Key formulas
+$DFT(DFT(x))[n]=x[(-n)\bmod N]$
+@@ understanding | Understanding the question
+Find the sequence that is circularly symmetric.
+@@ solution | Step-by-step solution
+**Step 1:** DFT twice gives $x[-n]$ modulo 4.
+
+**Step 2:** we need $x[n]=x[(-n)\bmod4]$. For $N=4$ this means
+$$x[1]=x[3]$$
+
+**Step 3:** only $[1,2,3,2]$ has equal second and fourth samples.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+Reversing it circularly gives [1 4 3 2], which differs from x.
+@@ option B | correct
+Its second and fourth samples are equal, so it is circularly even.
+@@ option C | incorrect
+Here x[1] = 3 while x[3] = 2, so the symmetry fails.
+@@ option D | incorrect
+Here x[1] = 2 while x[3] = 3, so the symmetry fails.
+@@ takeaways | GATE takeaway
+Check only x[1] = x[N−1], x[2] = x[N−2], and so on.
+
+=== 2014 | EC-4 | 4 | EC | 56
+status: verified
+derived: D
+@@ concept | Concept: matrix exponential
+For a nilpotent matrix the exponential series stops after a few terms.
+@@ formulas | Key formulas
+$\phi(t)=e^{At}=I+At+\dfrac{A^2t^2}{2}+\ldots$
+@@ understanding | Understanding the question
+Expand the matrix exponential of At and keep the non-zero terms.
+@@ solution | Step-by-step solution
+The state transition matrix is the exponential of At. **Step 1:** multiplying A by itself gives $A^2=0$.
+
+**Step 2:**
+$$e^{At}=I+At=\begin{bmatrix}1&t\\0&1\end{bmatrix}$$
+
+**Check:** $\phi(0)=I$ ✓
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+At t = 0 this is not the identity matrix, which is required.
+@@ option B | incorrect
+The t appears in the lower corner, which corresponds to the transpose of A.
+@@ option C | incorrect
+At t = 0 it swaps the states instead of leaving them unchanged.
+@@ option D | correct
+It equals I + At and satisfies both the equation and the initial condition.
+@@ takeaways | GATE takeaway
+First test: φ(0) must be the identity.
+
+=== 2014 | EC-4 | 4 | EC | 57
+status: verified
+derived: 1.9
+@@ concept | Concept: second-order stability
+All coefficients of the denominator must be positive.
+@@ understanding | Understanding the question
+Apply the stability condition to the denominator only.
+@@ solution | Step-by-step solution
+**Step 1:** stability depends on the **denominator**.
+
+**Step 2:** need $3+p>0$ (true for $p>0$) and $2-p>0$.
+
+**Step 3:** $p<2$, so the limit is 2.
+@@ final | Final answer
+**2**
+@@ mistakes | Common mistakes
+Including the numerator coefficients; zeros do not affect stability.
+@@ takeaways | GATE takeaway
+Second order: stable iff all coefficients have the same sign.
+
+=== 2014 | EC-4 | 4 | EC | 58
+status: verified
+derived: 0.32
+@@ concept | Concept: magnitude condition
+On the root locus, K equals the product of the distances to the poles divided by the distances to the zeros.
+@@ formulas | Key formulas
+$K=|s|\,|s+1|^2$
+@@ understanding | Understanding the question
+Find the coordinates of A and apply the magnitude condition.
+@@ solution | Step-by-step solution
+**Step 1:** $\xi=0.5$ means the line makes $60^\circ$ with the negative real axis. With distance 0.5:
+$$s_A=-0.25+j0.433$$
+
+**Step 2 - distance to the pole at 0:** 0.5.
+
+**Step 3 - distance to $-1$:**
+$$|s+1|=\sqrt{0.75^2+0.433^2}=0.866$$
+
+**Step 4:**
+$$K=0.5\times0.866^2=0.375$$
+@@ final | Final answer
+**0.375**
+@@ mistakes | Common mistakes
+Using the distance to the double pole only once.
+@@ takeaways | GATE takeaway
+Repeated poles count as many times as their order.
+
+=== 2014 | EC-4 | 4 | EC | 59
+status: verified
+derived: C
+@@ concept | Concept: MAP threshold
+With unequal priors the threshold shifts away from the more likely symbol.
+@@ formulas | Key formulas
+$\tau=\dfrac{\sigma^2}{2}\ln\dfrac{P(-1)}{P(+1)}$
+@@ understanding | Understanding the question
+Determine the sign of the optimum threshold.
+@@ solution | Step-by-step solution
+**Step 1:**
+$$\tau=\frac{\sigma^2}{2}\ln\frac{0.25}{0.75}=-\frac{\sigma^2}{2}\ln3$$
+
+**Step 2:** $\sigma^2>0$, so $\tau<0$ for every non-zero noise variance.
+
+**Intuition:** +1 is more likely, so we give it a larger decision region.
+@@ final | Final answer
+**Option C - strictly negative.**
+@@ option A | incorrect
+A positive threshold would enlarge the region of the less likely symbol.
+@@ option B | incorrect
+Zero is optimum only when both symbols are equally likely.
+@@ option C | correct
+The logarithm of 1/3 is negative, so the threshold is below zero.
+@@ option D | incorrect
+The variance changes the size of the shift but never its sign.
+@@ takeaways | GATE takeaway
+Threshold moves towards the less probable symbol.
+
+=== 2014 | EC-4 | 4 | EC | 60
+status: verified
+derived: 0.79
+@@ concept | Concept: Bayes' theorem
+Compare the two ways in which the output 0 can occur.
+@@ formulas | Key formulas
+$P(X=0\mid Y=0)=\dfrac{P(0)P(0|0)}{P(Y=0)}$
+@@ understanding | Understanding the question
+Find the posterior probability of input 0.
+@@ solution | Step-by-step solution
+Output 0 can come from input 0 (always) or from input 1 (when the channel errs). **Step 1:**
+$$P(Y=0)=0.5\times1+0.5\times0.25=0.625$$
+
+**Step 2:**
+$$P(X=0\mid Y=0)=\frac{0.5}{0.625}=0.8$$
+@@ final | Final answer
+**0.8**
+@@ takeaways | GATE takeaway
+Posterior = favourable path ÷ all paths to that output.
+
+=== 2014 | EC-4 | 4 | EC | 61
+status: verified
+derived: 15.9
+@@ concept | Concept: bandwidth of raised-cosine PSK
+A passband raised-cosine signal occupies (1 + α) times the symbol rate.
+@@ formulas | Key formulas
+$B=R_s(1+\alpha)$, $\qquad R_s=\dfrac{R_b}{\log_2M}$
+@@ understanding | Understanding the question
+Find the largest symbol rate and the bits per symbol needed.
+@@ solution | Step-by-step solution
+**Step 1:** $\alpha=1$, so $B=2R_s\le100$ kHz, giving $R_s\le50$ ksym/s.
+
+**Step 2:**
+$$\log_2M\ge\frac{200}{50}=4$$
+
+**Step 3:** $M=16$
+@@ final | Final answer
+**16**
+@@ mistakes | Common mistakes
+Using the baseband formula B = Rs(1 + α)/2, which halves the required bits per symbol.
+@@ takeaways | GATE takeaway
+Passband bandwidth is twice the baseband bandwidth.
+
+=== 2014 | EC-4 | 4 | EC | 62
+status: verified
+derived: C
+@@ concept | Concept: effective signal mean
+The noise mean adds to the signal, shrinking the distance to the threshold.
+@@ formulas | Key formulas
+$Y\mid X\sim\mathcal N((1+\beta)X,\,1)$
+@@ understanding | Understanding the question
+Find the new argument of the Q function.
+@@ solution | Step-by-step solution
+**Step 1:** mean of $Y$ is $(1-0.3)X=0.7X$, so BER $=Q(0.7a)$.
+
+**Step 2:** from $e^{-a^2/2}=10^{-8}$: $\dfrac{a^2}{2}=8\ln10=18.42$.
+
+**Step 3:**
+$$Q(0.7a)\approx e^{-0.49\times18.42}=e^{-9.03}$$
+
+**Step 4:** $\approx1.2\times10^{-4}$
+@@ final | Final answer
+**Option C - 10⁻⁴.**
+@@ option A | incorrect
+This would correspond to a signal reduction of only a few percent.
+@@ option B | incorrect
+A BER of one millionth needs a factor near 0.87, not 0.7.
+@@ option C | correct
+The exponent scales by 0.49, taking 10 to the -8 to about 10 to the -4.
+@@ option D | incorrect
+The BER would be this high only if the signal were roughly halved.
+@@ takeaways | GATE takeaway
+With Q(v) ≈ e^(−v²/2), scaling v by k raises the BER to the power k².
+
+=== 2014 | EC-4 | 4 | EC | 63
+status: verified
+derived: -15.1
+@@ concept | Concept: potential from field
+The potential difference is minus the area under the E versus x graph.
+@@ formulas | Key formulas
+$\psi_B-\psi_A=-\displaystyle\int_A^BE\,dx$
+@@ understanding | Understanding the question
+Find the area of the trapezium and apply the minus sign.
+@@ solution | Step-by-step solution
+**Step 1:** area of trapezium $=\dfrac{20+40}{2}$ kV/cm $\times\,5$ µm.
+
+**Step 2:** $30\times10^3$ V/cm $\times\,5\times10^{-4}$ cm $=15$ V.
+
+**Step 3:**
+$$\psi_B-\psi_A=-15\text{ V}$$
+@@ final | Final answer
+**−15 V**
+@@ mistakes | Common mistakes
+Dropping the negative sign. Potential falls in the direction of the field.
+@@ takeaways | GATE takeaway
+E = −dψ/dx, so integrate with a minus sign.
+
+=== 2014 | EC-4 | 4 | EC | 64
+status: verified
+derived: 3.13
+@@ concept | Concept: Stokes' theorem
+The flux of a curl through a surface equals the circulation around its boundary.
+@@ formulas | Key formulas
+$\displaystyle\int_S(\nabla\times\vec F)\cdot d\vec s=\oint_C\vec F\cdot d\vec l$
+@@ understanding | Understanding the question
+Replace the hemisphere integral by a line integral on the unit circle.
+@@ solution | Step-by-step solution
+**Step 1:** the boundary is the circle $x^2+y^2=1$, $z=0$.
+
+**Step 2:** on it $F=0\,\hat a_x+x\,\hat a_y+y\,\hat a_z$ and $dz=0$:
+$$\oint x\,dy$$
+
+**Step 3:** this is the enclosed area:
+$$\pi(1)^2=3.14$$
+@@ final | Final answer
+**3.14**
+@@ takeaways | GATE takeaway
+∮x dy over a closed curve = enclosed area.
+
+=== 2014 | EC-4 | 4 | EC | 65
+status: verified
+derived: D
+@@ concept | Concept: electrostatic potential
+The field is the negative gradient of the potential.
+@@ formulas | Key formulas
+$\vec E=-\nabla V$
+@@ understanding | Understanding the question
+Find V whose gradient is the negative of E.
+@@ solution | Step-by-step solution
+**Step 1:** $\dfrac{\partial V}{\partial x}=2y^3-3yz^2\Rightarrow V=2xy^3-3xyz^2+f(y,z)$
+
+**Step 2:** $\dfrac{\partial V}{\partial y}=6xy^2-3xz^2$ ✓ so $f_y=0$.
+
+**Step 3:** $\dfrac{\partial V}{\partial z}=-6xyz=-E_z$ ✓ so $f_z=0$.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+Its x derivative is y cubed, not the required 2y cubed minus 3yz squared.
+@@ option B | incorrect
+Its x derivative has the coefficient of yz squared equal to 1 instead of 3.
+@@ option C | incorrect
+Its x derivative is yz squared, which does not match Ex at all.
+@@ option D | correct
+All three partial derivatives reproduce the given field components.
+@@ takeaways | GATE takeaway
+Differentiate the options: checking ∂V/∂x alone usually decides.

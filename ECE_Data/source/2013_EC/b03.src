@@ -1,0 +1,231 @@
+@Q 56 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 15
+In the circuit shown below, the silicon npn transistor Q has a very high value of β. The required value of $R_2$ in kΩ to produce $I_C=1$ mA is
+(A) 20
+(B) 30
+(C) 40
+(D) 50
+#FIG 15 0.42 0.148 0.63 0.415 | Voltage divider bias with 3 V supply, R1 = 60 kΩ, R2 and RE = 500 Ω
+%C voltage divider bias :: With very high β the base current is negligible and the divider sets V_B.
+%M $V_B=V_{CC}\dfrac{R_2}{R_1+R_2}$, $\quad V_B=V_{BE}+I_ER_E$
+%U Find the required base voltage and solve the divider.
+%S **Step 1:** $I_E\approx I_C=1$ mA, so $V_E=0.5$ V.
+
+**Step 2:** $V_B=0.5+0.7=1.2$ V.
+
+**Step 3:**
+$$\frac{3R_2}{60+R_2}=1.2$$
+
+**Step 4:** $1.8R_2=72\Rightarrow R_2=40$ kΩ
+%F **Option C - 40 kΩ.**
+%oA With 20 kΩ the base is at only 0.75 V and the current is far too small.
+%oB With 30 kΩ the base is at 1.0 V, giving only about 0.6 mA.
+%oC It sets the base at 1.2 V and the emitter current at 1 mA.
+%oD With 50 kΩ the base voltage rises to about 1.36 V, so the current would exceed 1 mA.
+%T High β: ignore base current and use the divider directly.
+@Q 57 | Communications | Information Theory | Easy | 15
+Let U and V be two independent and identically distributed random variables such that $P(U=+1)=P(U=-1)=\dfrac12$. The entropy H(U + V) in bits is
+(A) 3/4
+(B) 1
+(C) 3/2
+(D) $\log_23$
+%C entropy of a sum :: First find the distribution of the sum, then apply the entropy formula.
+%M $H=-\sum p_i\log_2p_i$
+%U List the possible values of U + V with their probabilities.
+%S **Step 1:**
+
+| U + V | −2 | 0 | 2 |
+|---|---|---|---|
+| probability | 1/4 | 1/2 | 1/4 |
+
+**Step 2:**
+$$H=\tfrac14(2)+\tfrac12(1)+\tfrac14(2)=1.5\text{ bits}$$
+%F **Option C - 3/2.**
+%oA 3/4 does not arise from the three probabilities of the sum.
+%oB One bit is the entropy of U alone, not of the sum.
+%oC The three outcomes with weights 1/4, 1/2 and 1/4 give 1.5 bits.
+%oD log 3 would apply only if all three values were equally likely.
+%T Entropy is maximum, log N, only for equal probabilities.
+@Q 58 | Communications | Digital Communications | Medium | 15
+Bits 1 and 0 are transmitted with equal probability. At the receiver, the pdf of the respective received signals for both bits are as shown below. If the detection threshold is 1, the BER will be
+(A) 1/2
+(B) 1/4
+(C) 1/8
+(D) 1/16
+#FIG 15 0.23 0.636 0.76 0.75 | Triangular pdfs for bit 0 from −1 to 1 and bit 1 from 0 to 4
+%C error probability from pdfs :: Errors are the area of each pdf on the wrong side of the threshold.
+%M $P_e=\tfrac12P(Y>\tau\mid0)+\tfrac12P(Y<\tau\mid1)$
+%U Find the area of each triangle on the wrong side of 1.
+%S **Bit 0:** its pdf ends at 1, so $P(Y>1\mid0)=0$.
+
+**Bit 1:** the pdf rises from 0 to 0.5 at 2; at 1 it is 0.25. Area below 1:
+$$\tfrac12\times1\times0.25=\tfrac18$$
+
+**Total:**
+$$P_e=\tfrac12\times\tfrac18=\tfrac1{16}$$
+%F **Option D - 1/16.**
+%oA An error rate of one half would mean that the receiver does no better than guessing.
+%oB This is far larger than the small overlap area that exists below 1.
+%oC One eighth is the conditional error for bit 1, before weighting by 1/2.
+%oD Only bit 1 can be wrong, with conditional probability one eighth.
+%T Weight each conditional error by its prior.
+@Q 59 | Communications | Digital Communications | Medium | 15
+Bits 1 and 0 are transmitted with equal probability. At the receiver, the pdf of the respective received signals for both bits are as shown below. The optimum threshold to achieve minimum bit error rate (BER) is
+(A) 1/2
+(B) 4/5
+(C) 1
+(D) 3/2
+#FIG 15 0.23 0.636 0.76 0.75 | Triangular pdfs for bit 0 from −1 to 1 and bit 1 from 0 to 4
+%C optimum threshold :: With equal priors the threshold is where the two pdfs cross.
+%M $f_0(\tau)=f_1(\tau)$
+%U Write the two straight lines in the overlap region and intersect them.
+%S **Step 1:** in $0<y<1$: $f_0(y)=1-y$.
+
+**Step 2:** the rising side of bit 1: $f_1(y)=\dfrac y4$.
+
+**Step 3:**
+$$1-y=\frac y4\Rightarrow y=\frac45$$
+%F **Option B - 4/5.**
+%oA At 0.5 the pdf of bit 0 is still larger, so deciding 1 adds errors.
+%oB The two densities are equal here, which minimises the total error area.
+%oC At 1 the pdf of bit 0 is zero and bit 1 is being wrongly rejected.
+%oD Above 1 only bit 1 can occur, so this increases its errors.
+%T Equal priors: threshold at the pdf crossing.
+@Q 60 | Networks, Signals and Systems | Circuit Analysis | Medium | 16
+Consider the following figure. The current $I_S$ in Amps in the voltage source, and voltage $V_S$ in Volts across the current source respectively, are
+(A) 13, −20
+(B) 8, −10
+(C) −8, 20
+(D) −13, 20
+#FIG 16 0.36 0.16 0.62 0.272 | 2 A current source with 5 Ω, 10 V source in parallel with 2 Ω, and 1 Ω load
+%C circuits with ideal voltage sources :: The voltage source fixes the node voltage, so each branch current follows at once.
+%U Find the currents in the resistors and apply KCL at the top node.
+%S **Step 1:** the top node is at 10 V, so $I_{1\Omega}=10$ A and $I_{2\Omega}=5$ A.
+
+**Step 2 - KCL:** $2=10+5+I_S\Rightarrow I_S=-13$ A.
+
+**Step 3:** the 2 A flows up through 5 Ω, so
+$$V_S=10+2\times5=20\text{ V}$$
+%F **Option D.**
+%oA Both signs are opposite to the reference directions marked in the figure.
+%oB These values ignore the current taken by one of the resistors.
+%oC The 2 Ω current of 5 A has not been included in the node equation.
+%oD The source delivers 13 A against the arrow and the current source sees 20 V.
+%T A resistor in series with a current source changes only its voltage.
+@Q 61 | Networks, Signals and Systems | Circuit Analysis | Easy | 16
+Consider the following figure. The current in the 1 Ω resistor in Amps is
+(A) 2
+(B) 3.33
+(C) 10
+(D) 12
+#FIG 16 0.36 0.16 0.62 0.272 | 2 A current source with 5 Ω, 10 V source in parallel with 2 Ω, and 1 Ω load
+%C ideal voltage source across a load :: The resistor voltage equals the source voltage whatever else is connected.
+%M $I=\dfrac VR$
+%U Read the voltage across the 1 Ω resistor directly.
+%S **Step 1:** the 1 Ω resistor is directly across the ideal 10 V source.
+
+**Step 2:**
+$$I=\frac{10}{1}=10\text{ A}$$
+
+The current source and other resistors cannot change this voltage.
+%F **Option C - 10 A.**
+%oA 2 A is the value of the current source, which mostly does not matter here.
+%oB This results from treating the circuit as if the voltage source were removed.
+%oC The ideal source holds 10 V across the 1 Ω resistor, so ten amperes flow through it.
+%oD This wrongly adds the current source value to the resistor current.
+%T Parallel elements across an ideal voltage source are independent.
+@Q 62 | Electromagnetics | Plane Waves and Properties | Hard | 16
+A monochromatic plane wave of wavelength λ = 600 µm is propagating in the direction as shown in the figure below. $\vec E_i$, $\vec E_r$, and $\vec E_t$ denote incident, reflected, and transmitted electric field vectors associated with the wave. The medium above the interface has $\varepsilon_r=1.0$ and the medium below has $\varepsilon_r=4.5$; the transmitted wave makes 19.2° with the normal. The angle of incidence $\theta_i$ and the expression for $\vec E_i$ are
+(A) 60° and $\dfrac{E_0}{\sqrt2}(\hat a_x-\hat a_z)e^{-j\pi\times10^4(x+z)/(3\sqrt2)}$ V/m
+(B) 45° and $\dfrac{E_0}{\sqrt2}(\hat a_x+\hat a_z)e^{-j\pi\times10^4z/3}$ V/m
+(C) 45° and $\dfrac{E_0}{\sqrt2}(\hat a_x-\hat a_z)e^{-j\pi\times10^4(x+z)/(3\sqrt2)}$ V/m
+(D) 60° and $\dfrac{E_0}{\sqrt2}(\hat a_x-\hat a_z)e^{-j\pi\times10^4z/3}$ V/m
+#FIG 16 0.39 0.522 0.61 0.688 | Oblique incidence with incident, reflected and transmitted waves
+%C Snell's law and wave vectors :: The angle follows from Snell's law, and the field is perpendicular to the direction of travel.
+%M $\sin\theta_i=\sqrt{\varepsilon_{r2}}\sin\theta_t$, $\qquad k_0=\dfrac{2\pi}{\lambda}$
+%U Find the incidence angle, the wave number and a field direction normal to it.
+%S **Step 1:**
+$$\sin\theta_i=\sqrt{4.5}\sin19.2°=0.698\Rightarrow\theta_i\approx45°$$
+
+**Step 2:** $k_0=\dfrac{2\pi}{600\,\mu\text m}=\dfrac{\pi\times10^4}{3}$ rad/m
+
+**Step 3:** $\hat k_i=\dfrac{\hat a_x+\hat a_z}{\sqrt2}$, giving phase $\dfrac{\pi\times10^4(x+z)}{3\sqrt2}$.
+
+**Step 4:** the field must satisfy $\vec E\cdot\hat k=0$: $(\hat a_x-\hat a_z)/\sqrt2$.
+%F **Option C.**
+%oA An incidence angle of 60 degrees does not satisfy Snell's law here.
+%oB This wave travels only along z and its field is not as drawn.
+%oC Angle, phase and field direction all agree with the figure.
+%oD Both the angle and the direction of propagation are wrong.
+%T Check E · k = 0 for any plane wave option.
+@Q 63 | Electromagnetics | Plane Waves and Properties | Hard | 17
+A monochromatic plane wave of wavelength λ = 600 µm is incident from a medium with $\varepsilon_r=1.0$ on a medium with $\varepsilon_r=4.5$ at 45°, with transmission angle 19.2° and incident field $\dfrac{E_0}{\sqrt2}(\hat a_x-\hat a_z)e^{-j\pi\times10^4(x+z)/(3\sqrt2)}$. The expression for $\vec E_r$ is
+(A) $0.23\dfrac{E_0}{\sqrt2}(\hat a_x+\hat a_z)e^{-j\pi\times10^4(x-z)/(3\sqrt2)}$ V/m
+(B) $-\dfrac{E_0}{\sqrt2}(\hat a_x+\hat a_z)e^{j\pi\times10^4z/3}$ V/m
+(C) $0.44\dfrac{E_0}{\sqrt2}(\hat a_x+\hat a_z)e^{-j\pi\times10^4(x-z)/(3\sqrt2)}$ V/m
+(D) $\dfrac{E_0}{\sqrt2}(\hat a_x+\hat a_z)e^{-j\pi\times10^4(x+z)/3}$ V/m
+#FIG 16 0.39 0.522 0.61 0.688 | Oblique incidence with incident, reflected and transmitted waves
+%C parallel polarisation reflection :: The Fresnel coefficient depends on the impedances and on both angles.
+%M $\Gamma_\parallel=\dfrac{\eta_2\cos\theta_t-\eta_1\cos\theta_i}{\eta_2\cos\theta_t+\eta_1\cos\theta_i}$
+%U Compute the reflection coefficient and attach the reflected wave direction.
+%S **Step 1:** $\eta_2=\eta_1/\sqrt{4.5}=0.471\eta_1$.
+
+**Step 2:**
+$$\Gamma=\frac{0.471(0.944)-0.707}{0.471(0.944)+0.707}=-0.23$$
+
+**Step 3:** the reflected wave goes toward $+x$, $-z$: phase $(x-z)$.
+
+**Note:** strictly the reflected field is $-0.23\dfrac{E_0}{\sqrt2}(\hat a_x+\hat a_z)$, which is the direction drawn in the figure. Option A has the correct magnitude, direction of travel and polarisation line.
+%F **Option A.**
+%oA It has the magnitude 0.23 and the correct reflected direction of propagation.
+%oB Total reflection with propagation only along z does not fit a dielectric boundary.
+%oC The magnitude 0.44 does not follow from the Fresnel formula for this case.
+%oD The phase describes the incident direction and the magnitude is unity.
+%R No official key; option A's sign differs from the strict result, which has a negative coefficient.
+%T For parallel polarisation use cos θt with η2 and cos θi with η1.
+@Q 64 | Control Systems | State Variable Analysis | Medium | 17
+The state diagram of a system is shown below. A system is described by the state-variable equations $\dot X=AX+Bu$; $y=CX+Du$. The state-variable equations of the system shown in the figure above are
+(A) $\dot X=\begin{bmatrix}-1&0\\1&-1\end{bmatrix}X+\begin{bmatrix}-1\\1\end{bmatrix}u,\ \ y=[1\ \ -1]X+u$
+(B) $\dot X=\begin{bmatrix}-1&0\\-1&-1\end{bmatrix}X+\begin{bmatrix}-1\\1\end{bmatrix}u,\ \ y=[-1\ \ -1]X+u$
+(C) $\dot X=\begin{bmatrix}-1&0\\-1&-1\end{bmatrix}X+\begin{bmatrix}-1\\1\end{bmatrix}u,\ \ y=[-1\ \ -1]X-u$
+(D) $\dot X=\begin{bmatrix}-1&-1\\0&-1\end{bmatrix}X+\begin{bmatrix}-1\\1\end{bmatrix}u,\ \ y=[1\ \ -1]X-u$
+#FIG 17 0.13 0.42 0.83 0.528 | Signal flow graph with two integrator feedback loops between u and y
+%C state equations from a signal flow graph :: Take each integrator output as a state and write its input.
+%U Write the node signals in order and identify the integrator inputs.
+%S Let $x_1,x_2$ be the outputs of the two $1/s$ branches.
+
+**Step 1:** node 1: $u+x_1$; node 2: $-(u+x_1)$, so $\dot x_1=-x_1-u$.
+
+**Step 2:** node 3: node 2 $+\,x_2=-x_1+x_2-u$.
+
+**Step 3:** node 4 $=x_1-x_2+u$, so $\dot x_2=x_1-x_2+u$.
+
+**Step 4:** $y=$ node 4 $=x_1-x_2+u$.
+%F **Option A.**
+%oA It matches both state equations and the output equation exactly.
+%oB The coupling from x1 into the second state has the wrong sign.
+%oC Both the coupling term and the direct term have wrong signs.
+%oD The coupling appears in the wrong row and the direct term is negative.
+%T State variable = output of each integrator.
+@Q 65 | Control Systems | State Variable Analysis | Medium | 17
+For the system whose state matrix is $A=\begin{bmatrix}-1&0\\1&-1\end{bmatrix}$ (obtained from the state diagram shown), the state transition matrix $e^{At}$ is
+(A) $\begin{bmatrix}e^{-t}&0\\te^{-t}&e^{-t}\end{bmatrix}$
+(B) $\begin{bmatrix}e^{-t}&0\\-te^{-t}&e^{-t}\end{bmatrix}$
+(C) $\begin{bmatrix}e^{-t}&0\\e^{-t}&e^{-t}\end{bmatrix}$
+(D) $\begin{bmatrix}e^{-t}&-te^{-t}\\0&e^{-t}\end{bmatrix}$
+#FIG 17 0.13 0.42 0.83 0.528 | Signal flow graph with two integrator feedback loops between u and y
+%C exponential of a Jordan-type matrix :: Split A into a multiple of the identity plus a nilpotent part.
+%M $e^{(-I+N)t}=e^{-t}(I+Nt)$ when $N^2=0$
+%U Separate the diagonal part and expand the remainder.
+%S **Step 1:** $A=-I+N$ with $N=\begin{bmatrix}0&0\\1&0\end{bmatrix}$.
+
+**Step 2:** $N^2=0$, so
+$$e^{At}=e^{-t}(I+Nt)$$
+
+**Step 3:**
+$$e^{At}=\begin{bmatrix}e^{-t}&0\\te^{-t}&e^{-t}\end{bmatrix}$$
+%F **Option A.**
+%oA It equals the identity at t = 0 and has the off-diagonal term with the right sign.
+%oB The sign of the t e^(−t) term is opposite to the entry 1 in the matrix A.
+%oC At t = 0 this is not the identity matrix, so it cannot be correct.
+%oD The off-diagonal term is in the wrong corner and has the wrong sign.
+%T φ(0) = I and φ′(0) = A: a quick two-step test.

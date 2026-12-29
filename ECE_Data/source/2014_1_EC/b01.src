@@ -1,0 +1,514 @@
+@Q 1 | General Aptitude | Verbal Aptitude - Grammar | Easy | 6
+Choose the most appropriate phrase from the options given below to complete the following sentence.
+
+The aircraft ______________ take off as soon as its flight plan was filed.
+(A) is allowed to
+(B) will be allowed to
+(C) was allowed to
+(D) has been allowed to
+%C tense agreement :: When one clause of a sentence is in the simple past, the clause linked to it normally stays in the past too.
+%U Pick the verb phrase whose tense agrees with "was filed".
+%S **Step 1 - find the clue.** The second clause says "as soon as its flight plan **was filed**". That is simple past.
+
+**Step 2 - match the tense.** The take-off permission happened right after the filing, so it also belongs to the past.
+
+**Step 3 - fill the blank.** "The aircraft **was allowed to** take off as soon as its flight plan was filed."
+%F **Option C - was allowed to.**
+%oA "Is allowed to" is present tense and clashes with the past event "was filed".
+%oB "Will be allowed to" points to the future, but the filing has already happened.
+%oC "Was allowed to" is simple past and matches "was filed" exactly.
+%oD "Has been allowed to" is present perfect and cannot be tied to a finished past moment like this.
+%T In tense questions, locate the other verb in the sentence first; it usually fixes the answer.
+@Q 2 | General Aptitude | Analytical Aptitude - Logical Reasoning | Easy | 6
+Read the statements:
+
+All women are entrepreneurs.
+Some women are doctors.
+
+Which of the following conclusions can be logically inferred from the above statements?
+(A) All women are doctors
+(B) All doctors are entrepreneurs
+(C) All entrepreneurs are women
+(D) Some entrepreneurs are doctors
+%C syllogisms :: A conclusion is valid only if it is true in every situation that satisfies the statements.
+%U Decide which conclusion is forced by the two statements.
+%S **Step 1 - picture the sets.** "All women are entrepreneurs" puts the whole set of women **inside** the set of entrepreneurs.
+
+**Step 2 - add the second fact.** "Some women are doctors" means at least one person is both a woman and a doctor.
+
+**Step 3 - combine.** That same person is a woman, so by Step 1 they are an entrepreneur. They are also a doctor. Therefore **at least one entrepreneur is a doctor**.
+%F **Option D - Some entrepreneurs are doctors.**
+%X Reversing "all A are B" into "all B are A" is the most common trap (option C).
+%oA "Some" women being doctors never tells us that all of them are.
+%oB There may be male doctors who are not entrepreneurs, so this is not forced.
+%oC Entrepreneurs can include people who are not women; the statement cannot be reversed.
+%oD The woman who is a doctor is also an entrepreneur, so this must be true.
+%T Draw circles for the sets; accept only what is true in every possible drawing.
+@Q 3 | General Aptitude | Verbal Aptitude - Vocabulary | Easy | 6
+Choose the most appropriate word from the options given below to complete the following sentence.
+
+Many ancient cultures attributed disease to supernatural causes. However, modern science has largely helped _________ such notions.
+(A) impel
+(B) dispel
+(C) propel
+(D) repel
+%C word choice :: "To dispel" means to make a doubt, belief or feeling disappear.
+%U Choose the word that means "remove a false belief".
+%S **Step 1 - read the signal word.** "However" tells us modern science acts **against** the old supernatural explanations.
+
+**Step 2 - find the verb used with beliefs.** We **dispel** myths, doubts, fears and notions.
+
+**Step 3 - complete the sentence.** "Modern science has largely helped **dispel** such notions."
+%F **Option B - dispel.**
+%oA "Impel" means to urge or force someone into action, not to remove an idea.
+%oB "Dispel" means to drive away a belief or doubt, which is exactly what is needed.
+%oC "Propel" means to push something forward, the opposite of removing a notion.
+%oD "Repel" means to drive back an attacker or to disgust; it is not used for beliefs.
+%T Learn words with their usual partners: dispel a myth, repel an attack, propel a rocket.
+@Q 4 | General Aptitude | Quantitative Aptitude - Statistics | Easy | 6
+The statistics of runs scored in a series by four batsmen are provided in the following table. Who is the most <u>consistent</u> batsman of these four?
+
+| Batsman | Average | Standard deviation |
+|---|---|---|
+| K | 31.2 | 5.21 |
+| L | 46.0 | 6.35 |
+| M | 54.4 | 6.22 |
+| N | 17.9 | 5.90 |
+(A) K
+(B) L
+(C) M
+(D) N
+%C consistency and spread :: Consistency means little variation. The official solution compares standard deviations; a fairer comparison divides the standard deviation by the average (coefficient of variation).
+%M Coefficient of variation: $CV = \dfrac{\sigma}{\text{mean}}$
+%U Decide which batsman's scores vary the least.
+%S **The reading used by the official key - compare standard deviations**
+
+| Batsman | $\sigma$ |
+|---|---|
+| K | 5.21 (smallest) |
+| M | 6.22 |
+| N | 5.90 |
+| L | 6.35 |
+
+K has the smallest standard deviation, so the key answer is **K**.
+
+**The stricter statistical reading - compare $\sigma/\text{mean}$**
+
+| Batsman | $CV$ |
+|---|---|
+| K | $5.21/31.2 = 0.167$ |
+| L | $6.35/46.0 = 0.138$ |
+| M | $6.22/54.4 = 0.114$ |
+| N | $5.90/17.9 = 0.330$ |
+
+By this measure **M** is the most consistent, because M's spread is small **relative to** a much higher average.
+%F **Official key: Option A - K** (by standard deviation).
+%X Comparing raw standard deviations when the averages are very different. In an exam that expects the coefficient of variation, this gives the wrong batsman.
+%oA K has the lowest standard deviation, which is the basis of the official answer.
+%oB L has the largest standard deviation of the four, so L is not selected by the key.
+%oC M has the lowest coefficient of variation and is the statistically better answer, but the key does not accept it.
+%oD N has a high spread compared with a very low average and is the least consistent by CV.
+%T When averages differ a lot, compare the coefficient of variation, not just the standard deviation.
+%R The official key is K (smallest standard deviation). Judged by the coefficient of variation, M is the most consistent batsman.
+@Q 5 | General Aptitude | Quantitative Aptitude - Number Series | Easy | 6
+What is the next number in the series?
+
+12, 35, 81, 173, 357, ____
+%C difference pattern :: When a series grows quickly, look at the differences between neighbouring terms.
+%U Find the rule that links one term to the next and apply it once more.
+%S **Step 1 - take differences.**
+
+| Terms | Difference |
+|---|---|
+| $35-12$ | 23 |
+| $81-35$ | 46 |
+| $173-81$ | 92 |
+| $357-173$ | 184 |
+
+**Step 2 - spot the rule.** The differences double each time: $23, 46, 92, 184$.
+
+**Step 3 - extend.** Next difference $=2\times184=368$.
+
+$$357+368=725$$
+
+**Check with another view:** each term is $2\times$ previous $+11$: $2(357)+11=725$.
+%F **725**
+%T If differences double, the series is of the form "twice the previous term plus a constant".
+@Q 6 | General Aptitude | Analytical Aptitude - Coding | Medium | 6
+Find the odd one from the following group:
+
+W,E,K,O  I,Q,W,A  F,N,T,X  N,V,B,D
+(A) W,E,K,O
+(B) I,Q,W,A
+(C) F,N,T,X
+(D) N,V,B,D
+%C letter gaps :: Replace letters by their positions (A = 1, ..., Z = 26) and compare the gaps, wrapping around after Z.
+%U Find the group whose spacing pattern differs from the rest.
+%S **Step 1 - convert to positions**, adding 26 whenever the alphabet wraps past Z.
+
+| Group | Positions | Gaps |
+|---|---|---|
+| W,E,K,O | 23, 31, 37, 41 | **8, 6, 4** |
+| I,Q,W,A | 9, 17, 23, 27 | **8, 6, 4** |
+| F,N,T,X | 6, 14, 20, 24 | **8, 6, 4** |
+| N,V,B,D | 14, 22, 28, 30 | **8, 6, 2** |
+
+**Step 2 - compare.** Three groups use gaps $8,6,4$. The last one ends with a gap of 2.
+%F **Option D - N,V,B,D.**
+%oA The gaps from W are 8, 6 and 4, the common pattern (the alphabet wraps after Z).
+%oB The gaps are 8, 6 and 4, so it belongs with the majority.
+%oC The gaps are 8, 6 and 4, the same as the other regular groups.
+%oD The last gap is 2 instead of 4 (the letter should have been F), so this is the odd one.
+%T Write letter positions and differences; wrap-around is just adding 26.
+@Q 7 | General Aptitude | Analytical Aptitude - Logical Reasoning | Medium | 7
+For submitting tax returns, all resident males with annual income below Rs 10 lakh should fill up Form P and all resident females with income below Rs 8 lakh should fill up Form Q. All people with incomes above Rs 10 lakh should fill up Form R, except non residents with income above Rs 15 lakhs, who should fill up Form S. All others should fill Form T. An example of a person who should fill Form T is
+(A) a resident male with annual income Rs 9 lakh
+(B) a resident female with annual income Rs 9 lakh
+(C) a non-resident male with annual income Rs 16 lakh
+(D) a non-resident female with annual income Rs 16 lakh
+%C rule application :: "All others" means anyone not captured by any earlier rule.
+%U Find the person who fits none of the rules for Forms P, Q, R and S.
+%S **Step 1 - list the rules.**
+
+| Form | Who |
+|---|---|
+| P | resident male, income below 10 lakh |
+| Q | resident female, income below 8 lakh |
+| R | income above 10 lakh (except the S group) |
+| S | non-resident, income above 15 lakh |
+| T | everyone else |
+
+**Step 2 - test each person.**
+- Resident male, 9 lakh: below 10, so Form **P**.
+- Resident female, 9 lakh: not below 8, not above 10, so **no rule fits** and she files Form **T**.
+- Non-resident, 16 lakh (male or female): Form **S**.
+%F **Option B - a resident female with annual income Rs 9 lakh.**
+%oA Income 9 lakh is below the male limit of 10 lakh, so this person files Form P.
+%oB This income is between 8 and 10 lakh, a gap for resident females, so Form T applies.
+%oC A non-resident earning above 15 lakh is told to file Form S.
+%oD Gender does not matter for Form S, so this person also files Form S.
+%T Look for gaps between the limits; the "all others" answer usually hides there.
+@Q 8 | General Aptitude | Quantitative Aptitude - Time, Speed and Distance | Easy | 7
+A train that is 280 metres long, travelling at a uniform speed, crosses a platform in 60 seconds and passes a man standing on the platform in 20 seconds. What is the length of the platform in metres?
+%C trains :: Passing a man covers only the train's length; crossing a platform covers the train plus the platform.
+%M $\text{speed}=\dfrac{\text{distance}}{\text{time}}$
+%U Use the man to find the speed, then the platform crossing to find the platform length.
+%S **Given:** train length $=280$ m, time past the man $=20$ s, time across the platform $=60$ s.
+
+**Step 1 - speed from the man.** A man has no length, so the train travels just its own length.
+$$v=\frac{280}{20}=14 \text{ m/s}$$
+
+**Step 2 - distance while crossing the platform.**
+$$d=v\times t=14\times 60=840 \text{ m}$$
+
+**Step 3 - remove the train's length.**
+$$L_{platform}=840-280=560 \text{ m}$$
+
+**Shortcut:** the time is 3 times longer, so the distance is 3 train lengths; the platform is 2 train lengths $=560$ m.
+%F **560 m**
+%X Forgetting to subtract the train's own length and answering 840.
+%T Pole or man: distance = train. Platform or bridge: distance = train + structure.
+@Q 9 | General Aptitude | Quantitative Aptitude - Data Interpretation | Easy | 7
+The exports and imports (in crores of Rs.) of a country from 2000 to 2007 are given in the following bar chart. If the trade deficit is defined as excess of imports over exports, in which year is the trade deficit 1/5th of the exports?
+(A) 2005
+(B) 2004
+(C) 2007
+(D) 2006
+#FIG 7 0.22 0.332 0.835 0.606 | Bar chart of exports and imports from 2000 to 2007
+%C reading bar charts :: Compute the required ratio for each listed year and compare.
+%M $\text{deficit}=\text{imports}-\text{exports}$
+%U Find the year in which (imports − exports)/exports equals 0.2.
+%S Read the two bars for each candidate year and compute the ratio.
+
+| Year | Exports | Imports | Deficit | Deficit / Exports |
+|---|---|---|---|---|
+| 2004 | 70 | 80 | 10 | $1/7$ |
+| 2005 | 70 | 90 | 20 | $2/7$ |
+| 2006 | 100 | 120 | 20 | $\mathbf{1/5}$ |
+| 2007 | 110 | 120 | 10 | $1/11$ |
+
+Only **2006** gives exactly one fifth.
+%F **Option D - 2006.**
+%oA In 2005 the deficit is 20 on exports of 70, which is 2/7 and too large.
+%oB In 2004 the deficit is 10 on exports of 70, which is 1/7.
+%oC In 2007 the deficit is only 10 on exports of 110, which is 1/11.
+%oD In 2006 the deficit is 20 on exports of 100, exactly one fifth.
+%T Test only the years in the options; it is faster than working through the whole chart.
+@Q 10 | General Aptitude | Quantitative Aptitude - Probability | Medium | 7
+You are given three coins: one has heads on both faces, the second has tails on both faces, and the third has a head on one face and a tail on the other. You choose a coin at random and toss it, and it comes up heads. The probability that the other face is tails is
+(A) 1/4
+(B) 1/3
+(C) 1/2
+(D) 2/3
+%C Bayes' theorem :: Once we have seen a head, coins that show heads more often become more likely.
+%M $P(C\mid H)=\dfrac{P(H\mid C)\,P(C)}{P(H)}$
+%U Given that a head appeared, find the chance that the chosen coin is the normal head-tail coin.
+%S The "other face is tails" only for the normal coin HT.
+
+**Step 1 - chance of seeing heads with each coin.**
+
+| Coin | $P(\text{coin})$ | $P(H\mid\text{coin})$ | Product |
+|---|---|---|---|
+| HH | 1/3 | 1 | 1/3 |
+| TT | 1/3 | 0 | 0 |
+| HT | 1/3 | 1/2 | 1/6 |
+
+**Step 2 - total probability of heads.** $P(H)=\tfrac13+\tfrac16=\tfrac12$
+
+**Step 3 - Bayes.**
+$$P(HT\mid H)=\frac{1/6}{1/2}=\frac13$$
+
+**Intuition:** there are 3 equally likely head **faces** (two on HH, one on HT). Only one of them has a tail behind it.
+%F **Option B - 1/3.**
+%X Saying "it is HH or HT, so 1/2". HH is twice as likely to show a head as HT.
+%oA 1/4 does not arise from any correct conditioning on the observed head.
+%oB One of the three equally likely head faces has a tail on the back.
+%oC 1/2 wrongly treats HH and HT as equally likely after a head is seen.
+%oD 2/3 is the probability that the other face is also heads, the complement.
+%T Count equally likely faces, not coins.
+@Q 11 | Engineering Mathematics | Linear Algebra | Easy | 8
+For matrices of same dimension $M$, $N$ and scalar $c$, which one of these properties DOES NOT ALWAYS hold?
+(A) $(M^T)^T = M$
+(B) $(cM)^T = c(M)^T$
+(C) $(M+N)^T = M^T + N^T$
+(D) $MN = NM$
+%C matrix properties :: Transpose is linear and undoes itself, but matrix multiplication depends on order.
+%U Find the statement that can fail for some choice of matrices.
+%S **Transpose rules** (always true): transposing twice returns the matrix, constants pass through, and the transpose of a sum is the sum of transposes.
+
+**Multiplication** is different. Take
+$$M=\begin{bmatrix}0&1\\0&0\end{bmatrix},\quad N=\begin{bmatrix}0&0\\1&0\end{bmatrix}$$
+
+Then
+$$MN=\begin{bmatrix}1&0\\0&0\end{bmatrix},\qquad NM=\begin{bmatrix}0&0\\0&1\end{bmatrix}$$
+
+So $MN\neq NM$ in general.
+%F **Option D - $MN = NM$ does not always hold.**
+%oA Swapping rows and columns twice restores the original matrix, so this always holds.
+%oB A scalar multiplies every entry, so it is unaffected by transposing.
+%oC Transpose acts entry by entry, so it distributes over addition.
+%oD Matrix multiplication is not commutative, as the 2x2 counter-example shows.
+%T Commutativity is special (identity, diagonal pairs, inverses); never assume it.
+@Q 12 | Engineering Mathematics | Probability and Statistics | Medium | 8
+In a housing society, half of the families have a single child per family, while the remaining half have two children per family. The probability that a child picked at random, has a sibling is _____
+%C sampling by child :: Picking a random child is not the same as picking a random family; bigger families contribute more children.
+%U Find the chance that a randomly chosen child has a sibling, counting children and not families.
+%S **Step 1 - choose a convenient size.** Let there be $2n$ families.
+
+**Step 2 - count children.**
+
+| Family type | Families | Children | Have a sibling? |
+|---|---|---|---|
+| one child | $n$ | $n$ | no |
+| two children | $n$ | $2n$ | yes |
+
+**Step 3 - probability.**
+$$P(\text{sibling})=\frac{2n}{n+2n}=\frac23\approx0.667$$
+%F **0.667**
+%X Answering 0.5 because half the **families** have two children. The question picks a **child**.
+%T Always ask "what is being picked at random?" before writing the denominator.
+@Q 13 | Engineering Mathematics | Complex Analysis | Medium | 8
+$C$ is a closed path in the $z$-plane given by $|z| = 3$. The value of the integral $\displaystyle\oint_C \left(\frac{z^2 - z + 4j}{z+2j}\right) dz$ is
+(A) $-4\pi(1+j2)$
+(B) $4\pi(3-j2)$
+(C) $-4\pi(3+j2)$
+(D) $4\pi(1-j2)$
+%C Cauchy's integral formula :: A simple pole inside the contour contributes $2\pi j$ times the numerator evaluated at the pole.
+%M $\displaystyle\oint_C\frac{f(z)}{z-a}\,dz=2\pi j\,f(a)$ when $a$ is inside $C$ and $f$ is analytic
+%U Locate the pole, check it is inside the circle, then apply Cauchy's formula.
+%S **Step 1 - find the pole.** $z+2j=0\Rightarrow z=-2j$. Its distance from the origin is 2, which is less than 3, so it is **inside** $C$.
+
+**Step 2 - evaluate the numerator at the pole.**
+$$f(-2j)=(-2j)^2-(-2j)+4j$$
+$$=-4+2j+4j=-4+6j$$
+
+**Step 3 - multiply by $2\pi j$.**
+$$I=2\pi j(-4+6j)=-8\pi j+12\pi j^2=-12\pi-8\pi j$$
+
+**Step 4 - factor.** $I=-4\pi(3+2j)$
+%F **Option C - $-4\pi(3+j2)$.**
+%X Writing $(-2j)^2=+4$. Remember $j^2=-1$, so it is $-4$.
+%oA This would need the numerator at the pole to differ from -4+6j, so it is an arithmetic slip.
+%oB The real part must be negative after multiplying -4+6j by 2 pi j.
+%oC It equals 2 pi j times f(-2j), the exact result of Cauchy's formula.
+%oD The sign of the real part is wrong; j times 6j gives a negative real number.
+%T Pole inside? Value = 2πj × (what is left after removing the pole factor, at the pole).
+@Q 14 | Engineering Mathematics | Linear Algebra | Medium | 8
+A real $(4\times4)$ matrix $A$ satisfies the equation $A^2 = I$, where $I$ is the $(4\times4)$ identity matrix. The positive eigen value of $A$ is _________.
+%C eigenvalues of polynomial equations :: If a matrix satisfies a polynomial equation, every eigenvalue satisfies the same equation.
+%U Use $A^2=I$ to restrict the possible eigenvalues.
+%S **Step 1 - start with an eigen pair.** $A\mathbf{x}=\lambda\mathbf{x}$ with $\mathbf{x}\neq0$.
+
+**Step 2 - apply $A$ again.**
+$$A^2\mathbf{x}=\lambda A\mathbf{x}=\lambda^2\mathbf{x}$$
+
+**Step 3 - use $A^2=I$.**
+$$\lambda^2\mathbf{x}=I\mathbf{x}=\mathbf{x}\Rightarrow\lambda^2=1$$
+
+So $\lambda=\pm1$. The positive one is **1**.
+%F **1**
+%T Replace the matrix by λ in any polynomial equation it satisfies.
+@Q 15 | Engineering Mathematics | Probability and Statistics | Easy | 8
+Let $X_1$, $X_2$, and $X_3$ be independent and identically distributed random variables with the uniform distribution on $[0, 1]$. The probability $P\{X_1 \text{ is the largest}\}$ is ________
+%C symmetry :: Identically distributed independent variables are interchangeable, so each is equally likely to be the largest.
+%U Find the chance that the first of three similar variables is the biggest.
+%S **Symmetry method.** Exactly one of $X_1, X_2, X_3$ is the largest (ties have probability zero). All three have the same chance, so
+$$P(X_1 \text{ largest})=\frac13$$
+
+**Check by integration.** If $X_1=x$, both others must be below $x$, with probability $x\cdot x$:
+$$P=\int_0^1 x^2\,dx=\frac13\approx0.333$$
+%F **0.333**
+%T For i.i.d. continuous variables, any particular ordering of n of them has probability 1/n!.
+@Q 16 | Networks, Signals and Systems | Circuit Analysis | Easy | 8
+For maximum power transfer between two cascaded sections of an electrical network, the relationship between the output impedance $Z_1$ of the first section to the input impedance $Z_2$ of the second section is
+(A) $Z_2 = Z_1$
+(B) $Z_2 = -Z_1$
+(C) $Z_2 = Z_1^*$
+(D) $Z_2 = -Z_1^*$
+%C maximum power transfer :: With complex impedances, the load must be the complex conjugate of the source impedance.
+%M $Z_L=Z_s^*$, that is $R_L=R_s$ and $X_L=-X_s$
+%U Treat section 1 as the source and section 2 as the load.
+%S Let $Z_1=R_1+jX_1$ and $Z_2=R_2+jX_2$. The power delivered to the second section is
+$$P=\frac{|V|^2R_2}{(R_1+R_2)^2+(X_1+X_2)^2}$$
+
+**Step 1 - choose the reactance.** $P$ is largest when the reactances cancel: $X_2=-X_1$.
+
+**Step 2 - choose the resistance.** What remains, $\dfrac{R_2}{(R_1+R_2)^2}$, peaks at $R_2=R_1$.
+
+Together: $Z_2=R_1-jX_1=Z_1^*$.
+%F **Option C - $Z_2 = Z_1^*$.**
+%X Picking $Z_2=Z_1$: that is correct only when the impedances are purely resistive.
+%oA Equal impedances add the two reactances instead of cancelling them.
+%oB A negative resistance would be needed, which a passive load cannot provide.
+%oC Equal resistance and opposite reactance give the maximum delivered power.
+%oD This also demands a negative resistance and is not physically a passive match.
+%T Conjugate match for power; equal impedance match is for avoiding reflections on a line.
+@Q 17 | Networks, Signals and Systems | Circuit Analysis | Medium | 8
+Consider the configuration shown in the figure which is a portion of a larger electrical network.
+
+For $R = 1\ \Omega$ and currents $i_1 = 2$ A, $i_4 = -1$ A, $i_5 = -4$ A, which one of the following is **TRUE**?
+(A) $i_6 = 5$ A
+(B) $i_3 = -4$ A
+(C) Data is sufficient to conclude that the supposed currents are impossible
+(D) Data is insufficient to identify the currents $i_2$, $i_3$, and $i_6$
+#FIG 8 0.41 0.555 0.66 0.70 | Triangle of three resistors R with branch currents i1, i2, i3 and external currents i4, i5, i6
+%C generalised KCL (supernode) :: The total current entering any closed surface is zero, whatever is inside it.
+%M KCL for a supernode: $\sum i_{entering}=0$
+%U Find a current without solving the triangle itself.
+%S **Step 1 - enclose the whole triangle** in one imaginary boundary. Only three currents cross it: $i_4$, $i_5$ and $i_6$, all marked as entering.
+
+**Step 2 - apply KCL to the boundary.**
+$$i_4+i_5+i_6=0$$
+$$-1+(-4)+i_6=0\Rightarrow i_6=5\text{ A}$$
+
+**Step 3 - inner currents.** With $i_1=2$ A, the node equations at the three corners give $i_2=i_1+i_4=1$ A and $i_3=i_2+i_5=-3$ A. These also satisfy the third corner, so everything is consistent.
+%F **Option A - $i_6 = 5$ A.**
+%oA The supernode equation gives i6 = 1 + 4 = 5 A immediately.
+%oB Solving the corner node equations gives i3 = -3 A, which is different from the -4 A stated here.
+%oC All node equations can be satisfied at once, so the currents are possible.
+%oD The currents are fully determined: i2 = 1 A, i3 = -3 A and i6 = 5 A.
+%T Draw a boundary around a whole sub-network to skip internal unknowns.
+@Q 18 | Electronic Devices | Optoelectronic Devices | Easy | 8
+When the optical power incident on a photodiode is 10 µW and the responsivity is 0.8 A/W, the photocurrent generated (in µA) is ________.
+%C responsivity :: Responsivity is the photocurrent produced per watt of incident light.
+%M $I_p=R\,P_{in}$
+%U Multiply the responsivity by the optical power.
+%S **Given:** $P_{in}=10$ µW, $R=0.8$ A/W.
+
+**Step 1 - write the definition.** $R=\dfrac{I_p}{P_{in}}$
+
+**Step 2 - solve for the current.**
+$$I_p=0.8\ \frac{\text{A}}{\text{W}}\times 10\ \mu\text{W}=8\ \mu\text{A}$$
+
+**Unit check:** watts cancel and the micro prefix carries through.
+%F **8 µA**
+%T Responsivity in A/W times power in µW gives current in µA directly.
+@Q 19 | Analog Circuits | Diode Circuits | Medium | 9
+In the figure, assume that the forward voltage drops of the PN diode $D_1$ and Schottky diode $D_2$ are 0.7 V and 0.3 V, respectively. If ON denotes conducting state of the diode and OFF denotes non-conducting state of the diode, then in the circuit,
+(A) both $D_1$ and $D_2$ are ON
+(B) $D_1$ is ON and $D_2$ is OFF
+(C) both $D_1$ and $D_2$ are OFF
+(D) $D_1$ is OFF and $D_2$ is ON
+#FIG 9 0.355 0.108 0.70 0.20 | 10 V source with 1 kΩ resistor feeding diode D1, then 20 Ω in series with Schottky diode D2
+%C parallel diodes :: Assume a state for each diode, solve, and check that the voltages agree with the assumption.
+%U Find which diode reaches its turn-on voltage first.
+%S **Idea:** the Schottky diode turns on at a lower voltage (0.3 V), so test it first.
+
+**Step 1 - assume $D_2$ ON and $D_1$ OFF.**
+$$I=\frac{10-0.3}{1000+20}=9.51\text{ mA}$$
+
+**Step 2 - voltage at the middle node** (this is what $D_1$ sees).
+$$V=0.3+20\times 9.51\times10^{-3}=0.49\text{ V}$$
+
+**Step 3 - check.** $0.49\text{ V}<0.7\text{ V}$, so $D_1$ really is **OFF**. $D_2$ carries a positive current, so it really is **ON**.
+%F **Option D - $D_1$ is OFF and $D_2$ is ON.**
+%X Ignoring the 20 Ω resistor. It raises the node above 0.3 V, but not high enough to turn $D_1$ on.
+%oA For D1 to conduct the node must reach 0.7 V, but it only reaches about 0.49 V.
+%oB D1 cannot conduct first because D2 has the much lower turn-on voltage.
+%oC With a 10 V source at least one diode must conduct.
+%oD The assumption gives 9.5 mA through D2 and 0.49 V across D1, which is self-consistent.
+%T Assume, solve, verify: a diode problem is not finished until the assumption is checked.
+@Q 20 | Electronic Devices | MOS Capacitor and MOSFET | Easy | 9
+If fixed positive charges are present in the gate oxide of an n-channel enhancement type MOSFET, it will lead to
+(A) a decrease in the threshold voltage
+(B) channel length modulation
+(C) an increase in substrate leakage current
+(D) an increase in accumulation capacitance
+%C oxide charge and threshold voltage :: Positive charge in the oxide attracts electrons to the surface and so helps form the n-channel.
+%M $V_T=V_{FB}+2\phi_F+\dfrac{|Q_B|}{C_{ox}}$, with $V_{FB}=\phi_{ms}-\dfrac{Q_{ox}}{C_{ox}}$
+%U Predict how trapped positive charge changes the device.
+%S **The physical picture.** An n-channel forms when enough electrons gather under the gate. A positive charge already sitting in the oxide pulls electrons to the surface on its own.
+
+**So the gate has less work to do**: a smaller gate voltage is enough to create the channel.
+
+**In equations:** $Q_{ox}>0$ makes the term $-Q_{ox}/C_{ox}$ negative, lowering $V_{FB}$ and therefore $V_T$.
+%F **Option A - a decrease in the threshold voltage.**
+%oA Positive oxide charge already attracts electrons, so inversion needs less gate voltage.
+%oB Channel length modulation depends on the drain voltage changing the pinch-off point.
+%oC Substrate leakage is set by junctions and doping, not by fixed charge in the gate oxide.
+%oD Accumulation capacitance is the oxide capacitance, fixed by thickness and permittivity.
+%T Oxide charge shifts the whole C-V curve along the voltage axis; it does not change its height.
+@Q 21 | Analog Circuits | BJT and MOSFET Amplifiers | Easy | 9
+A good current buffer has
+(A) low input impedance and low output impedance
+(B) low input impedance and high output impedance
+(C) high input impedance and low output impedance
+(D) high input impedance and high output impedance
+%C ideal buffers :: A current buffer must accept all of the source current and hand it to any load unchanged.
+%U Decide what input and output impedance let current pass through undisturbed.
+%S **At the input:** the source current should flow **into the buffer**, not back into the source resistance. A current takes the easier path, so the input impedance must be **low**.
+
+**At the output:** the buffer should behave like a current source whose current does not leak into its own output resistance. So the output impedance must be **high**.
+
+**Example:** the common-base (or common-gate) stage has exactly these properties.
+%F **Option B - low input impedance and high output impedance.**
+%oA A low output impedance would shunt the output current away from the load.
+%oB It takes in all the source current and delivers it like a near-ideal current source.
+%oC This is the description of a good voltage buffer, such as an emitter follower.
+%oD A high input impedance would stop the source current from entering the buffer.
+%T Voltage buffer: high in, low out. Current buffer: low in, high out.
+@Q 22 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 9
+In the ac equivalent circuit shown in the figure, if $i_{in}$ is the input current and $R_F$ is very large, the type of feedback is
+(A) voltage-voltage feedback
+(B) voltage-current feedback
+(C) current-voltage feedback
+(D) current-current feedback
+#FIG 9 0.23 0.532 0.63 0.808 | Two-stage MOSFET circuit with feedback resistor RF from vout to the source of M1
+%C feedback topology :: Name the feedback by what is sensed at the output and what is returned to the input.
+%U Identify the sampled output quantity and the quantity mixed at the input.
+%S **Step 1 - output side.** $R_F$ is connected directly to the node $v_{out}$. If we short $v_{out}$ to ground, the feedback disappears. So the **output voltage** is sensed.
+
+**Step 2 - input side.** $R_F$ returns to the source of $M_1$, the same node where $i_{in}$ enters. Signals joined at one node add as **currents**.
+
+**Step 3 - size of the returned signal.** Since $R_F$ is large,
+$$i_f\approx\frac{v_{out}}{R_F}$$
+a current proportional to the output voltage.
+
+So it is **voltage-current** feedback (voltage sensing, current mixing, also called shunt-shunt).
+%F **Option B - voltage-current feedback.**
+%X Mixing up the order of the two words. Here the first word is the sensed quantity and the second is the returned one.
+%oA Voltage mixing needs the feedback in series with the input, not at the same node.
+%oB The output voltage is sampled and a current is fed back into the input node.
+%oC Current sensing would require the feedback to be taken in series with the output branch.
+%oD The output is tapped at a voltage node, so it is not current that is sampled.
+%T Same node at output = voltage sensing; same node at input = current mixing.

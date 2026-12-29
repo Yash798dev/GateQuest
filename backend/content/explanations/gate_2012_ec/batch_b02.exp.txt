@@ -1,0 +1,662 @@
+# GATE 2012 EC - b02
+
+=== 2012 | EC | 1 | EC | 23
+status: verified
+derived: A
+@@ concept | Concept: clamper circuit
+C1 with D1 shifts the sinusoid so that its positive peak sits at zero.
+@@ understanding | Understanding the question
+Identify the clamping action of C1 and D1 in steady state.
+@@ solution | Step-by-step solution
+**Step 1:** D1 conducts whenever $v>0$, so $v$ can never exceed 0 V.
+
+**Step 2:** during the first positive peak, $C_1$ charges to the peak value, 1 V.
+
+**Step 3:** thereafter $C_1$ keeps that 1 V, so
+$$v(t)=\cos\omega t-1$$
+
+D2 and $C_2$ then detect the negative peak of $-2$ V (voltage doubler).
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+The waveform is clamped with its maximum at 0 V, as the diode D1 requires.
+@@ option B | incorrect
+A pure sine swings positive, which the conducting diode D1 does not allow.
+@@ option C | incorrect
+This is never negative, but D1 prevents the node from rising above zero.
+@@ option D | incorrect
+This also stays positive and would keep D1 permanently conducting.
+@@ takeaways | GATE takeaway
+Clamper: the diode direction tells which peak sits at zero.
+
+=== 2012 | EC | 1 | EC | 24
+status: verified
+derived: A
+@@ concept | Concept: CMOS gate analysis
+The output is the complement of the condition that turns the pull-down network on.
+@@ understanding | Understanding the question
+Read the pull-down network and complement it.
+@@ solution | Step-by-step solution
+**Step 1:** pull-down is $C$ in series with $(A\parallel B)$: it conducts when $C(A+B)=1$.
+
+**Step 2:**
+$$Y=\overline{C(A+B)}$$
+
+**Step 3 - De Morgan:**
+$$Y=\overline C+\overline A\,\overline B$$
+
+**Check:** the pull-up (A, B in series, parallel with C) gives the same expression.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It is the complement of the pull-down condition C(A + B), as CMOS requires.
+@@ option B | incorrect
+This is the pull-down condition itself, without the inversion at the output.
+@@ option C | incorrect
+The AND and OR operations are interchanged compared with the actual network.
+@@ option D | incorrect
+A static CMOS gate is inverting, so a non-inverted form cannot be correct.
+@@ takeaways | GATE takeaway
+Series NMOS means AND, parallel means OR, then invert.
+
+=== 2012 | EC | 1 | EC | 25
+status: verified
+derived: D
+@@ concept | Concept: entropy and uniformity
+For a fixed total probability, entropy is largest when the two probabilities are equal.
+@@ formulas | Key formulas
+$H=-\sum p_i\log_2p_i$
+@@ understanding | Understanding the question
+Compare the entropy before and after making two equal probabilities unequal.
+@@ solution | Step-by-step solution
+**Step 1:** only two terms change: $p,p\to p+\varepsilon,\ p-\varepsilon$.
+
+**Step 2:** the function $-x\log x$ is **concave**, so
+$$f(p+\varepsilon)+f(p-\varepsilon)<2f(p)$$
+
+**Step 3:** the entropy therefore **decreases**, for any $N$.
+@@ final | Final answer
+**Option D - decreases.**
+@@ option A | incorrect
+Entropy rises when probabilities become more equal, and here they become less equal.
+@@ option B | incorrect
+The two terms do not compensate each other, because the function is curved.
+@@ option C | incorrect
+Concavity applies for every alphabet size, so N = 2 is not special here.
+@@ option D | correct
+Moving away from equal probabilities reduces the uncertainty of the source.
+@@ takeaways | GATE takeaway
+More uneven probabilities mean lower entropy.
+
+=== 2012 | EC | 1 | EC | 26
+status: review
+derived: MTA
+note: Official key: Marks to All; computed value 15.9 ohm is not among the options.
+@@ concept | Concept: coaxial line impedance
+It depends on the ratio of the diameters and the dielectric constant.
+@@ formulas | Key formulas
+$Z_0=\dfrac{60}{\sqrt{\varepsilon_r}}\ln\dfrac{D}{d}$
+@@ understanding | Understanding the question
+Substitute the diameters and the relative permittivity.
+@@ solution | Step-by-step solution
+**Given:** $D/d=2.4$, $\sqrt{10.89}=3.3$.
+
+**Step 1:**
+$$Z_0=\frac{60}{3.3}\ln2.4$$
+
+**Step 2:**
+$$Z_0=18.18\times0.875=15.9\ \Omega$$
+
+None of the options equals 15.9 Ω, so **marks were awarded to all**.
+@@ final | Final answer
+**Marks to All** - the correct value is about 15.9 Ω.
+@@ option A | incorrect
+This is far larger than any coaxial line with these dimensions could have.
+@@ option B | incorrect
+100 Ω would need a much larger diameter ratio than 2.4 with this dielectric.
+@@ option C | incorrect
+This is about nine times the value given by the coaxial line formula.
+@@ option D | incorrect
+43.4 Ω is closer in order but still does not follow from the given data.
+@@ takeaways | GATE takeaway
+Z0 of coax = (60/√εr) ln(D/d).
+
+=== 2012 | EC | 1 | EC | 27
+status: verified
+derived: B
+@@ concept | Concept: directivity from a field pattern
+The power pattern is the square of the field pattern.
+@@ formulas | Key formulas
+$D=\dfrac{4\pi}{\displaystyle\int\!\!\int|F|^2\,d\Omega}$
+@@ understanding | Understanding the question
+Square the field pattern, integrate over the upper hemisphere and convert to dB.
+@@ solution | Step-by-step solution
+**Step 1:** $F(\theta)$ is a **field** pattern, so power $\propto\cos^8\theta$.
+
+**Step 2:**
+$$\int d\Omega\,|F|^2=2\pi\int_0^{\pi/2}\cos^8\theta\sin\theta\,d\theta=\frac{2\pi}{9}$$
+
+**Step 3:**
+$$D=\frac{4\pi}{2\pi/9}=18$$
+
+**Step 4:** $10\log_{10}18=12.6$ dB
+@@ final | Final answer
+**Option B - 12.6 dB.**
+@@ option A | incorrect
+This results from taking the given function as the power pattern instead.
+@@ option B | correct
+A directivity of 18 expressed on a decibel scale gives 12.6 dB.
+@@ option C | incorrect
+This value does not follow from either interpretation of the pattern.
+@@ option D | incorrect
+18 is the directivity as a plain ratio, not its value in decibels.
+@@ mistakes | Common mistakes
+Treating F as the power pattern (10 dB), or writing 18 as 18 dB without conversion.
+@@ takeaways | GATE takeaway
+Field pattern: square it before integrating.
+
+=== 2012 | EC | 1 | EC | 28
+status: verified
+derived: C
+@@ concept | Concept: region of convergence
+The ROC of a sum is the overlap of the individual regions.
+@@ understanding | Understanding the question
+Find the ROC of each term and take their intersection.
+@@ solution | Step-by-step solution
+**Step 1:** $(1/3)^{|n|}$ is two-sided:
+- right part: $|z|>\tfrac13$
+- left part: $|z|<3$
+
+**Step 2:** $(1/2)^nu[n]$: $|z|>\tfrac12$
+
+**Step 3 - intersection:**
+$$\tfrac12<|z|<3$$
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+This is the ROC of the two-sided term alone and ignores the second term.
+@@ option B | incorrect
+The upper limit comes from the left-sided part, which is 3 and not 1/2.
+@@ option C | correct
+Both terms converge only in the ring between 1/2 and 3.
+@@ option D | incorrect
+The left-sided portion forces an outer boundary, which is missing here.
+@@ takeaways | GATE takeaway
+Right-sided: outside the pole; left-sided: inside the pole.
+
+=== 2012 | EC | 1 | EC | 29
+status: verified
+derived: A
+@@ concept | Concept: prime implicants
+A prime implicant is a product term that cannot be enlarged further on the K-map.
+@@ understanding | Understanding the question
+Group adjacent minterms into the largest possible blocks.
+@@ solution | Step-by-step solution
+**Step 1:** minterms are $010, 011, 100, 101$.
+
+**Step 2:** combine pairs that differ in one variable:
+- $010+011=\overline XY$
+- $100+101=X\overline Y$
+
+**Step 3:** the two groups cannot be merged further, so these are the prime implicants.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Both pairs are fully expanded groups that cannot be combined any further.
+@@ option B | incorrect
+The last two terms can be merged, so they are not prime implicants.
+@@ option C | incorrect
+The first two terms can be merged into a single two-variable term.
+@@ option D | incorrect
+These are the individual minterms, none of which is prime here.
+@@ takeaways | GATE takeaway
+If two terms differ in one complemented variable, merge them.
+
+=== 2012 | EC | 1 | EC | 30
+status: verified
+derived: C
+@@ concept | Concept: zeros on the imaginary axis
+A zero at s = ±jω blocks a sinusoid of that frequency.
+@@ understanding | Understanding the question
+Find the frequency at which the gain G(jω) becomes zero.
+@@ solution | Step-by-step solution
+**Step 1:** the output amplitude is $|G(j\omega)|$.
+
+**Step 2:** the factor $s^2+9$ becomes $9-\omega^2$.
+
+**Step 3:** it vanishes at $\omega=3$ rad/s, so the steady-state output is zero there.
+@@ final | Final answer
+**Option C - 3 rad/s.**
+@@ option A | incorrect
+The pole at −1 affects the gain at 1 rad/s but never makes it zero.
+@@ option B | incorrect
+The zero at −2 lies on the real axis, so it cannot null a sinusoid.
+@@ option C | correct
+The imaginary-axis zeros at ±j3 give exactly zero gain at this frequency.
+@@ option D | incorrect
+No numerator factor vanishes at 4 rad/s, so the output is non-zero.
+@@ takeaways | GATE takeaway
+Only zeros on the jω axis give complete rejection.
+
+=== 2012 | EC | 1 | EC | 31
+status: verified
+derived: A
+@@ concept | Concept: test source method
+With dependent sources, apply a test voltage and compute the current drawn.
+@@ formulas | Key formulas
+$Z=\dfrac{V_t}{I_t}$
+@@ understanding | Understanding the question
+Apply a test voltage at node 1 with respect to node 2 and write KCL.
+@@ solution | Step-by-step solution
+**Step 1:** apply $V$ at node 1. The path through 1 kΩ and 9 kΩ gives
+$$i_b=\frac{-V}{10\,\text{k}\Omega}$$
+
+**Step 2:** current fed into node 1 by that branch and the source is $i_b+99i_b=100i_b$.
+
+**Step 3 - KCL at node 1:**
+$$I_t+100i_b=\frac{V}{100}$$
+$$I_t=\frac V{100}+\frac{100V}{10000}=\frac V{50}$$
+
+**Step 4:** $Z=50\ \Omega$
+@@ final | Final answer
+**Option A - 50 Ω.**
+@@ option A | correct
+The 100 Ω resistor is in parallel with an equivalent 100 Ω from the source branch.
+@@ option B | incorrect
+This ignores the current supplied through the dependent source branch.
+@@ option C | incorrect
+A resistance in kilo-ohms cannot result, since 100 Ω is directly across the port.
+@@ option D | incorrect
+This simply adds the resistors and neglects how they are connected.
+@@ mistakes | Common mistakes
+Ignoring the dependent source, which gives about 99 Ω.
+@@ takeaways | GATE takeaway
+A source of (β)ib divides the series resistance by (β + 1).
+
+=== 2012 | EC | 1 | EC | 32
+status: verified
+derived: C
+@@ concept | Concept: nodal analysis
+Ideal voltage sources tie node voltages together, simplifying the KCL equations.
+@@ understanding | Understanding the question
+Use the voltage sources to relate the left and right nodes, then write KCL at the top node.
+@@ solution | Step-by-step solution
+**Step 1:** both 1∠0 V sources have + at the centre node O, so
+$$V_L=V_O-1=V_R=V$$
+
+**Step 2 - KCL at the top node** (1 A enters from the source):
+$$1=\frac{V_T-V}{1}+\frac{V_T-V}{j}$$
+
+**Step 3:** $V_T-V=\dfrac1{1-j}$
+
+**Step 4:**
+$$I_L=\frac{V_T-V}{j}=\frac1{j(1-j)}=\frac1{1+j}$$
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+This doubles the current, as if both current sources fed the inductor.
+@@ option B | incorrect
+The sign is wrong for the reference direction marked from top to right.
+@@ option C | correct
+KCL at the top node splits 1 A between 1 Ω and j1 Ω in this ratio.
+@@ option D | incorrect
+Current is not zero, since the source at the top node must go somewhere.
+@@ takeaways | GATE takeaway
+Equal left and right potentials make the two top elements parallel.
+
+=== 2012 | EC | 1 | EC | 33
+status: verified
+derived: C
+@@ concept | Concept: residue theorem
+The integral divided by 2πj equals the sum of residues inside the contour.
+@@ formulas | Key formulas
+$\dfrac1{2\pi j}\displaystyle\oint_Cf\,dz=\sum\text{Res}$
+@@ understanding | Understanding the question
+Decide which poles lie inside the circle centred at −1.
+@@ solution | Step-by-step solution
+**Step 1:** poles are at $z=-1$ and $z=-3$.
+
+**Step 2:** the circle $|z+1|=1$ covers points from $-2$ to $0$, so only $z=-1$ is inside.
+
+**Step 3:** its residue is the coefficient of $\dfrac1{z+1}$, which is **1**.
+@@ final | Final answer
+**Option C - 1.**
+@@ option A | incorrect
+−2 is the residue at z = −3, a pole that lies outside the contour.
+@@ option B | incorrect
+−1 is the sum of both residues, which would need a larger contour.
+@@ option C | correct
+Only the pole at −1 is enclosed, and its residue equals one.
+@@ option D | incorrect
+2 is the magnitude of the outside residue and does not count here.
+@@ takeaways | GATE takeaway
+Always check which poles are inside first.
+
+=== 2012 | EC | 1 | EC | 34
+status: verified
+derived: B
+@@ concept | Concept: maximum of independent variables
+max(X,Y) < a exactly when both X < a and Y < a.
+@@ formulas | Key formulas
+$P(\max<a)=P(X<a)\,P(Y<a)$
+@@ understanding | Understanding the question
+Find the probability for one variable and square it.
+@@ solution | Step-by-step solution
+**Step 1:** $P(X<\tfrac12)=\dfrac{1/2-(-1)}{2}=\dfrac34$
+
+**Step 2:** independence gives
+$$P(\max<\tfrac12)=\left(\tfrac34\right)^2=\tfrac9{16}$$
+@@ final | Final answer
+**Option B - 9/16.**
+@@ option A | incorrect
+3/4 is the probability for only one of the two variables.
+@@ option B | correct
+Both variables must lie below one half, giving three quarters squared.
+@@ option C | incorrect
+1/4 is the probability that one variable exceeds one half.
+@@ option D | incorrect
+2/3 does not correspond to any uniform-interval ratio in this problem.
+@@ takeaways | GATE takeaway
+For a maximum, multiply CDFs; for a minimum, multiply the tails.
+
+=== 2012 | EC | 1 | EC | 35
+status: verified
+derived: A
+@@ concept | Concept: complex powers
+Write the base in exponential form before raising it to a complex power.
+@@ formulas | Key formulas
+$j=e^{j\pi/2}$
+@@ understanding | Understanding the question
+Express √−1 in polar form and apply the exponent.
+@@ solution | Step-by-step solution
+**Step 1:** $x=j=e^{j\pi/2}$ (principal value).
+
+**Step 2:**
+$$j^j=\left(e^{j\pi/2}\right)^j=e^{j^2\pi/2}$$
+
+**Step 3:**
+$$=e^{-\pi/2}\approx0.208$$
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Since j squared is −1, the exponent becomes negative half of pi.
+@@ option B | incorrect
+The sign is lost if j squared is wrongly taken as positive one.
+@@ option C | incorrect
+Raising j to the power j does not give j back; the result is real.
+@@ option D | incorrect
+Only a zero exponent would give one, and the exponent here is j.
+@@ takeaways | GATE takeaway
+j to the power j is real: about 0.208.
+
+=== 2012 | EC | 1 | EC | 36
+status: verified
+derived: D
+@@ concept | Concept: mass action law
+In an n-type region the hole concentration is n_i squared divided by the donor density.
+@@ formulas | Key formulas
+$p=\dfrac{n_i^2}{N_D}$
+@@ understanding | Understanding the question
+Find the hole concentration and multiply by the volume in cm³.
+@@ solution | Step-by-step solution
+**Step 1:**
+$$p=\frac{10^{20}}{10^{19}}=10\text{ cm}^{-3}$$
+
+**Step 2:** volume $=1\ \mu\text m^3=10^{-12}$ cm³.
+
+**Step 3:**
+$$N=10\times10^{-12}=10^{-11}\approx0$$
+@@ final | Final answer
+**Option D - 0.**
+@@ option A | incorrect
+This is the number of electrons in the volume, not the number of holes.
+@@ option B | incorrect
+It does not match either the hole concentration or the total count.
+@@ option C | incorrect
+10 per cubic centimetre is the concentration, not the number in the source.
+@@ option D | correct
+The expected number is one hundred-billionth of a hole, effectively none.
+@@ mistakes | Common mistakes
+Stopping at the concentration 10 cm⁻³ and forgetting the tiny volume.
+@@ takeaways | GATE takeaway
+Check whether a concentration or a count is asked.
+
+=== 2012 | EC | 1 | EC | 37
+status: verified
+derived: B
+@@ concept | Concept: phase error in coherent detection
+A phase offset φ scales the correlator output by cos φ.
+@@ formulas | Key formulas
+$P_e=Q\left(\sqrt{\dfrac{2E}{N_0}}\cos\phi\right)$
+@@ understanding | Understanding the question
+Reduce the signal amplitude by the cosine of the phase error.
+@@ solution | Step-by-step solution
+**Step 1:** ideal BPSK has $P_e=Q(\sqrt{2E/N_0})$.
+
+**Step 2:** the offset multiplies the signal part by $\cos45^\circ=\dfrac1{\sqrt2}$; noise power is unchanged.
+
+**Step 3:**
+$$P_e=Q\left(\sqrt{\frac{2E}{N_0}}\cdot\frac1{\sqrt2}\right)=Q\left(\sqrt{\frac E{N_0}}\right)$$
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+This is the error probability with a perfectly synchronised oscillator.
+@@ option B | correct
+A 45 degree error halves the effective energy, giving E over N0.
+@@ option C | incorrect
+This would correspond to a phase error of 60 degrees instead.
+@@ option D | incorrect
+This needs the effective energy to drop to one eighth, far more than here.
+@@ takeaways | GATE takeaway
+Phase error costs a factor cos²φ in energy.
+
+=== 2012 | EC | 1 | EC | 38
+status: verified
+derived: C
+@@ concept | Concept: quarter-wave transformer
+Matching occurs when the length is an odd multiple of a quarter wavelength.
+@@ formulas | Key formulas
+$Z_0=\sqrt{Z_1Z_2}$, $\qquad l=(2m+1)\dfrac\lambda4$
+@@ understanding | Understanding the question
+Find a length that is an odd multiple of a quarter wavelength at both frequencies.
+@@ solution | Step-by-step solution
+**Step 1:** $\sqrt{50\times200}=100$ Ω, so this is a quarter-wave transformer.
+
+**Step 2:**
+- 429 MHz: $\lambda/4=17.5$ cm
+- 1 GHz: $\lambda/4=7.5$ cm
+
+**Step 3:** the length must be an **odd** multiple of both. $1.575$ m $=9\times17.5$ cm $=21\times7.5$ cm, and 9 and 21 are both odd.
+@@ final | Final answer
+**Option C - 1.58 m.**
+@@ option A | incorrect
+82.5 cm is 11 quarter waves at 1 GHz but not a whole multiple at 429 MHz.
+@@ option B | incorrect
+1.05 m is an even multiple (6 and 14), which gives no transformation.
+@@ option C | correct
+It is 9 quarter waves at one frequency and 21 at the other, both odd.
+@@ option D | incorrect
+1.75 m is 10 quarter waves at 429 MHz, an even number that fails to match.
+@@ takeaways | GATE takeaway
+Even multiples of λ/4 repeat the load; only odd multiples transform it.
+
+=== 2012 | EC | 1 | EC | 39
+status: verified
+derived: D
+@@ concept | Concept: system properties
+Time invariance requires a shifted input to give an equally shifted output.
+@@ understanding | Understanding the question
+Test time invariance and then look for a bounded input giving an unbounded output.
+@@ solution | Step-by-step solution
+**Time invariance:** the multiplier $\cos3\tau$ is fixed in time. Shifting $x$ does not shift the cosine, so the system is **time-varying**.
+
+**Stability:** take the bounded input $x(t)=\cos3t\,u(t)$:
+$$y(t)=\int_0^t\cos^2 3\tau\,d\tau$$
+which grows like $t/2$. So it is **unstable**.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+Both properties fail, because of the fixed cosine weight and the integrator.
+@@ option B | incorrect
+A suitable bounded input makes the output grow without limit.
+@@ option C | incorrect
+The fixed time-dependent multiplier destroys time invariance.
+@@ option D | correct
+The system varies with time and a bounded input can give unbounded output.
+@@ takeaways | GATE takeaway
+An integrator with a matching input is the standard instability test.
+
+=== 2012 | EC | 1 | EC | 40
+status: verified
+derived: A
+@@ concept | Concept: marginal stability
+A zero row in the Routh array gives sustained oscillation from the auxiliary equation.
+@@ formulas | Key formulas
+For $s^3+as^2+bs+c$: oscillation when $ab=c$, with $\omega^2=b$
+@@ understanding | Understanding the question
+Form the characteristic equation and apply the oscillation condition.
+@@ solution | Step-by-step solution
+**Step 1:**
+$$s^3+as^2+(2+K)s+(1+K)=0$$
+
+**Step 2:** frequency: $\omega^2=2+K=4\Rightarrow K=2$
+
+**Step 3:** marginal condition: $a(2+K)=1+K$
+
+**Step 4:** $a=\dfrac34=0.75$
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It gives an oscillation frequency of 2 and satisfies the marginal condition.
+@@ option B | incorrect
+With K = 3 the frequency would be the square root of 5, not 2.
+@@ option C | incorrect
+With K = 4 the frequency would be the square root of 6, not 2.
+@@ option D | incorrect
+K is right, but a = 0.5 gives an unstable loop rather than oscillation.
+@@ takeaways | GATE takeaway
+Cubic: product of inner coefficients equals product of outer ones.
+
+=== 2012 | EC | 1 | EC | 41
+status: verified
+derived: C
+@@ concept | Concept: inverse transform at the origin
+h(0) equals the integral of H divided by 2π.
+@@ formulas | Key formulas
+$h(0)=\dfrac1{2\pi}\displaystyle\int H(j\omega)\,d\omega$, $\quad\int_{-\infty}^\infty\dfrac{\sin a\omega}{\omega}d\omega=\pi$
+@@ understanding | Understanding the question
+Convert the product into a sum of sinc terms and integrate.
+@@ solution | Step-by-step solution
+**Step 1:** $2\cos\omega\sin2\omega=\sin3\omega+\sin\omega$
+
+**Step 2:**
+$$\int H\,d\omega=\pi+\pi=2\pi$$
+
+**Step 3:**
+$$h(0)=\frac{2\pi}{2\pi}=1$$
+@@ final | Final answer
+**Option C - 1.**
+@@ option A | incorrect
+1/4 does not arise from either of the two sinc integrals involved.
+@@ option B | incorrect
+1/2 is the contribution of just one of the two sinc terms.
+@@ option C | correct
+The two terms each contribute one half, adding up to one.
+@@ option D | incorrect
+2 would be obtained if the factor 1 over 2π were wrongly halved.
+@@ takeaways | GATE takeaway
+Each sin(aω)/ω term contributes 1/2 to h(0) for a > 0.
+
+=== 2012 | EC | 1 | EC | 42
+status: verified
+derived: D
+@@ concept | Concept: controllability matrix
+The system is controllable when [B AB A²B] has full rank.
+@@ formulas | Key formulas
+$Q_c=[B\ \ AB\ \ A^2B]$
+@@ understanding | Understanding the question
+Compute AB and A²B and find when the three columns are independent.
+@@ solution | Step-by-step solution
+**Step 1:** $B=(0,0,1)^T$
+
+**Step 2:** $AB=(0,a_2,0)^T$
+
+**Step 3:** $A^2B=(a_1a_2,0,0)^T$
+
+**Step 4:** the columns are independent only if $a_2\ne0$ and $a_1\ne0$. The value of $a_3$ does not matter.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+With a2 = 0 the vector AB is zero and the rank drops to one.
+@@ option B | incorrect
+With a1 = 0 the third column vanishes, leaving rank two.
+@@ option C | incorrect
+With a1 = 0 the state x1 cannot be influenced by the input.
+@@ option D | correct
+Both a1 and a2 are non-zero, which gives full rank even with a3 = 0.
+@@ takeaways | GATE takeaway
+Trace the chain u → x3 → x2 → x1: each link must be non-zero.
+
+=== 2012 | EC | 1 | EC | 43
+status: verified
+derived: A
+@@ concept | Concept: power transfer to an active load
+Maximise the total power entering circuit B, including what its source absorbs.
+@@ formulas | Key formulas
+$P=V_BI$, $\qquad V_B=10-2I$
+@@ understanding | Understanding the question
+Express the power into B in terms of the loop current and maximise it.
+@@ solution | Step-by-step solution
+**Step 1:** the 3 V source fixes the voltage across the capacitor, so the capacitor does not affect $I$.
+
+**Step 2:**
+$$P_B=(10-2I)I$$
+maximum at $I=2.5$ A.
+
+**Step 3:**
+$$I=\frac{10-3}{2+R}=2.5$$
+
+**Step 4:** $R=0.8\ \Omega$
+@@ final | Final answer
+**Option A - 0.8 Ω.**
+@@ option A | correct
+This value sets the current to 2.5 A, which maximises the power into B.
+@@ option B | incorrect
+It gives a current of about 2.06 A, short of the optimum value.
+@@ option C | incorrect
+This matches the source resistance but ignores the source inside circuit B.
+@@ option D | incorrect
+It gives a current near 1.46 A and clearly less power into circuit B.
+@@ mistakes | Common mistakes
+Applying R = 2 Ω from the passive maximum power theorem, which ignores the 3 V source.
+@@ takeaways | GATE takeaway
+Power into an active network is the port voltage times current.
+
+=== 2012 | EC | 1 | EC | 44
+status: verified
+derived: D
+@@ concept | Concept: impulse response jumps
+A unit impulse changes the first derivative by one while y stays continuous.
+@@ formulas | Key formulas
+$y'(0^+)-y'(0^-)=1$
+@@ understanding | Understanding the question
+Integrate the equation across the instant t = 0.
+@@ solution | Step-by-step solution
+**Step 1:** integrate from $0^-$ to $0^+$:
+$$\Big[y'\Big]+2\Big[y\Big]+\int y\,dt=1$$
+
+**Step 2:** $y$ is continuous, so its jump and the integral term are zero.
+
+**Step 3:** $y'(0^+)=y'(0^-)+1=1$
+@@ final | Final answer
+**Option D - 1.**
+@@ option A | incorrect
+−2 is the value of y before the impulse, not of its derivative after.
+@@ option B | incorrect
+The impulse is positive, so the slope jumps upward and not downward.
+@@ option C | incorrect
+The derivative cannot stay at zero because an impulse acts at t = 0.
+@@ option D | correct
+The unit impulse adds exactly one to the initial slope of zero.
+@@ takeaways | GATE takeaway
+For y'' + … = δ(t), y' jumps by 1 and y does not jump.

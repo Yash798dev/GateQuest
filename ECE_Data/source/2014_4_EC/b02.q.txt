@@ -1,0 +1,118 @@
+#Q 23 | Analog Circuits | Op-amp Circuits | Medium | 72
+The circuit shown represents
+(A) a bandpass filter
+(B) a voltage controlled oscillator
+(C) an amplitude modulator
+(D) a monostable multivibrator
+#FIG 72 0.16 0.096 0.56 0.206 | Op-amp with C2 and R2 to −2 V at the inverting input and C1, R1 positive feedback
+#Q 24 | Analog Circuits | Op-amp Circuits | Easy | 72
+For a given sample-and-hold circuit, if the value of the hold capacitor is increased, then
+(A) droop rate decreases and acquisition time decreases
+(B) droop rate decreases and acquisition time increases
+(C) droop rate increases and acquisition time decreases
+(D) droop rate increases and acquisition time increases
+#Q 25 | Digital Circuits | Combinational Circuits | Medium | 72
+In the circuit shown in the figure, if $C=0$, the expression for Y is
+(A) $Y=A\overline B+\overline AB$
+(B) $Y=A+B$
+(C) $Y=\overline A+\overline B$
+(D) $Y=AB$
+#FIG 72 0.155 0.415 0.575 0.538 | Gate network with NOT, NOR, OR, AND and NAND gates
+#Q 26 | Digital Circuits | Combinational Circuits | Easy | 73
+The output (Y) of the circuit shown in the figure is
+(A) $\overline A+\overline B+C$
+(B) $A+\overline B\cdot\overline C+A\cdot\overline C$
+(C) $\overline A+B+\overline C$
+(D) $A\cdot B\cdot\overline C$
+#FIG 73 0.155 0.096 0.612 0.438 | CMOS gate with parallel PMOS and series NMOS driven by A, B and C-bar
+#Q 27 | Networks, Signals and Systems | Discrete-time Signals | Medium | 73
+A Fourier transform pair is given by
+$$\left(\frac23\right)^nu[n+3]\ \overset{FT}{\Longleftrightarrow}\ \frac{A\,e^{-j6\pi f}}{1-\left(\frac23\right)e^{-j2\pi f}}$$
+where $u[n]$ denotes the unit step sequence. The values of A is _________.
+#Q 28 | Networks, Signals and Systems | LTI Systems | Easy | 73
+A real-valued signal $x(t)$ limited to the frequency band $|f|\le\dfrac W2$ is passed through a linear time invariant system whose frequency response is
+$$H(f)=\begin{cases}e^{-j4\pi f},&|f|\le\dfrac W2\\0,&|f|>\dfrac W2\end{cases}$$
+The output of the system is
+(A) $x(t+4)$
+(B) $x(t-4)$
+(C) $x(t+2)$
+(D) $x(t-2)$
+#Q 29 | Networks, Signals and Systems | Discrete-time Signals | Medium | 74
+The sequence $x[n]=0.5^nu[n]$, where $u[n]$ is the unit step sequence, is convolved with itself to obtain $y[n]$. Then $\sum_{n=-\infty}^{+\infty}y[n]$ is _______.
+#Q 30 | Control Systems | Frequency Response, Bode and Nyquist Plots | Easy | 74
+In a Bode magnitude plot, which one of the following slopes would be exhibited at high frequencies by a 4th order all-pole system?
+(A) −80 dB/decade
+(B) −40 dB/decade
+(C) +40 dB/decade
+(D) +80 dB/decade
+#Q 31 | Control Systems | Transient and Steady-state Analysis | Easy | 74
+For the second order closed-loop system shown in the figure, the natural frequency (in rad/s) is
+(A) 16
+(B) 4
+(C) 2
+(D) 1
+#FIG 74 0.215 0.265 0.71 0.395 | Unity negative feedback around 4/(s(s+4))
+#Q 32 | Communications | Random Processes | Easy | 74
+If calls arrive at a telephone exchange such that the time of arrival of any call is independent of the time of arrival of earlier or future calls, the probability distribution function of the total number of calls in a fixed time interval will be
+(A) Poisson
+(B) Gaussian
+(C) Exponential
+(D) Gamma
+#Q 33 | Communications | Analog Communications | Easy | 74
+In a double side-band (DSB) full carrier AM transmission system, if the modulation index is doubled, then the ratio of total sideband power to the carrier power increases by a factor of ______.
+#Q 34 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 74
+For an antenna radiating in free space, the electric field at a distance of 1 km is found to be 12 mV/m. Given that intrinsic impedance of the free space is $120\pi\ \Omega$, the magnitude of average power density due to this antenna at a distance of 2 km from the antenna (in nW/m²) is ____.
+#Q 35 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 74
+Match column A with column B.
+
+| Column A | Column B |
+|---|---|
+| 1. Point electromagnetic source | P. Highly directional |
+| 2. Dish antenna | Q. End fire |
+| 3. Yagi-Uda antenna | R. Isotropic |
+(A) 1 → P, 2 → Q, 3 → R
+(B) 1 → R, 2 → P, 3 → Q
+(C) 1 → Q, 2 → P, 3 → R
+(D) 1 → R, 2 → Q, 3 → P
+#Q 36 | Engineering Mathematics | Differential Equations | Medium | 75
+With initial values $y(0)=y'(0)=1$, the solution of the differential equation
+$$\frac{d^2y}{dx^2}+4\frac{dy}{dx}+4y=0$$
+at $x=1$ is _____.
+#Q 37 | Engineering Mathematics | Probability and Statistics | Medium | 75
+Parcels from sender S to receiver R pass sequentially through two post-offices. Each post-office has a probability $\dfrac15$ of losing an incoming parcel, independently of all other parcels. Given that a parcel is lost, the probability that it was lost by the second post-office is_________.
+#Q 38 | Networks, Signals and Systems | Continuous-time Signals | Easy | 75
+The unilateral Laplace transform of $f(t)$ is $\dfrac1{s^2+s+1}$. Which one of the following is the unilateral Laplace transform of $g(t)=t\cdot f(t)$?
+(A) $\dfrac{-s}{(s^2+s+1)^2}$
+(B) $\dfrac{-(2s+1)}{(s^2+s+1)^2}$
+(C) $\dfrac{s}{(s^2+s+1)^2}$
+(D) $\dfrac{2s+1}{(s^2+s+1)^2}$
+#Q 39 | Engineering Mathematics | Calculus | Medium | 75
+For a right angled triangle, if the sum of the lengths of the hypotenuse and a side is kept constant, in order to have maximum area of the triangle, the angle between the hypotenuse and the side is
+(A) 12°
+(B) 36°
+(C) 60°
+(D) 45°
+#Q 40 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 75
+The steady state output of the circuit shown in the figure is given by $y(t)=A(\omega)\sin(\omega t+\phi(\omega))$. If the amplitude $|A(\omega)|=0.25$, then the frequency ω is
+(A) $\dfrac1{\sqrt3RC}$
+(B) $\dfrac2{\sqrt3RC}$
+(C) $\dfrac1{RC}$
+(D) $\dfrac2{RC}$
+#FIG 75 0.285 0.547 0.70 0.676 | Source sin ωt with R, a capacitor C and two series capacitors, output across the upper one
+#Q 41 | Networks, Signals and Systems | Circuit Analysis | Medium | 75
+In the circuit shown in the figure, the value of $v_0(t)$ (in Volts) for $t\to\infty$ is ______.
+#FIG 75 0.155 0.774 0.52 0.907 | 10u(t) A source with dependent source 2ix in series with 5 Ω, 2 H inductor and 5 Ω load
+#Q 42 | Networks, Signals and Systems | Circuit Analysis | Medium | 76
+The equivalent resistance in the infinite ladder network shown in the figure, is $R_e$.
+
+The value of $R_e/R$ is ________
+#FIG 76 0.20 0.101 0.86 0.221 | Infinite ladder with first series resistor 2R followed by identical R-R sections
+#Q 43 | Networks, Signals and Systems | Circuit Analysis | Easy | 76
+For the two-port network shown in the figure, the impedance (Z) matrix (in Ω) is
+(A) $\begin{bmatrix}6&24\\42&9\end{bmatrix}$
+(B) $\begin{bmatrix}9&8\\8&24\end{bmatrix}$
+(C) $\begin{bmatrix}9&6\\6&24\end{bmatrix}$
+(D) $\begin{bmatrix}42&6\\6&60\end{bmatrix}$
+#FIG 76 0.37 0.29 0.675 0.387 | π network with 10 Ω, 30 Ω and 60 Ω
+#Q 44 | Electronic Devices | Energy Bands and Semiconductors | Medium | 76
+Consider a silicon sample doped with $N_D=1\times10^{15}$/cm³ donor atoms. Assume that the intrinsic carrier concentration $n_i=1.5\times10^{10}$/cm³. If the sample is additionally doped with $N_A=1\times10^{18}$/cm³ acceptor atoms, the approximate number of electrons/cm³ in the sample, at T=300 K, will be ______.

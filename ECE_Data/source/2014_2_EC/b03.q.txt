@@ -1,0 +1,113 @@
+#Q 45 | Electronic Devices | P-N Junction and Zener Diode | Medium | 32
+Consider an abrupt PN junction (at T = 300 K) shown in the figure. The depletion region width $X_n$ on the N-side of the junction is 0.2 µm and the permittivity of silicon ($\varepsilon_{si}$) is $1.044\times10^{-12}$ F/cm. At the junction, the approximate value of the peak electric field (in kV/cm) is _________.
+#FIG 32 0.163 0.765 0.887 0.895 | P+ N junction with depletion width Xn on the N side and ND = 10^16 per cm³
+#Q 46 | Electronic Devices | P-N Junction and Zener Diode | Medium | 33
+When a silicon diode having a doping concentration of $N_A=9\times10^{16}$ cm⁻³ on p-side and $N_D=1\times10^{16}$ cm⁻³ on n-side is reverse biased, the total depletion width is found to be 3 µm. Given that the permittivity of silicon is $1.04\times10^{-12}$ F/cm, the depletion width on the p-side and the maximum electric field in the depletion region, respectively, are
+(A) 2.7 µm and $2.3\times10^5$ V/cm
+(B) 0.3 µm and $4.15\times10^5$ V/cm
+(C) 0.3 µm and $0.42\times10^5$ V/cm
+(D) 2.1 µm and $0.42\times10^5$ V/cm
+#Q 47 | Analog Circuits | Diode Circuits | Medium | 33
+The diode in the circuit shown has $V_{on}=0.7$ Volts but is ideal otherwise. If $V_i=5\sin(\omega t)$ Volts, the minimum and maximum values of $V_o$ (in Volts) are, respectively,
+(A) −5 and 2.7
+(B) 2.7 and 5
+(C) −5 and 3.85
+(D) 1.3 and 5
+#FIG 33 0.445 0.284 0.61 0.418 | Series R1 = 1 kΩ from Vi to Vo, then R2 = 1 kΩ, diode and 2 V source to ground
+#Q 48 | Electronic Devices | MOS Capacitor and MOSFET | Medium | 33
+For the n-channel MOS transistor shown in the figure, the threshold voltage $V_{Th}$ is 0.8 V. Neglect channel length modulation effects. When the drain voltage $V_D=1.6$ V, the drain current $I_D$ was found to be 0.5 mA. If $V_D$ is adjusted to be 2 V by changing the values of R and $V_{DD}$, the new value of $I_D$ (in mA) is
+(A) 0.625
+(B) 0.75
+(C) 1.125
+(D) 1.5
+#FIG 33 0.475 0.543 0.59 0.646 | Diode-connected NMOS transistor with resistor R to VDD
+#Q 49 | Analog Circuits | BJT and MOSFET Amplifiers | Hard | 34
+For the MOSFETs shown in the figure, the threshold voltage $|V_t|=2$ V and $K=\dfrac12\mu C_{ox}\left(\dfrac WL\right)=0.1$ mA/V². The value of $I_D$ (in mA) is _______.
+#FIG 34 0.445 0.149 0.61 0.338 | PMOS and NMOS in series between +12 V and −5 V with gates biased by two 10 kΩ resistors
+#Q 50 | Digital Circuits | Sequential Circuits | Medium | 34
+In the circuit shown, choose the correct timing diagram of the output (y) from the given waveforms W1, W2, W3 and W4.
+(A) W1
+(B) W2
+(C) W3
+(D) W4
+#FIG 34 0.31 0.392 0.755 0.902 | Two negative-edge D flip-flops feeding an AND gate, with waveforms CLK, X1, X2 and W1 to W4
+#Q 51 | Digital Circuits | Sequential Circuits | Medium | 35
+The outputs of the two flip-flops Q1, Q2 in the figure shown are initialized to 0, 0. The sequence generated at Q1 upon application of clock signal is
+(A) 01110…
+(B) 01010…
+(C) 00110…
+(D) 01100…
+#FIG 35 0.153 0.136 0.555 0.272 | Two JK flip-flops cross-coupled with a common clock
+#Q 52 | Digital Circuits | Computer Organization | Medium | 35
+For the 8085 microprocessor, the interfacing circuit to input 8-bit digital data ($DI_0$ – $DI_7$) from an external device is shown in the figure. The instruction for correct data transfer is
+(A) MVI A, F8H
+(B) IN F8H
+(C) OUT F8H
+(D) LDA F8F8H
+#FIG 35 0.168 0.43 0.675 0.665 | 3-to-8 decoder and address gates selecting an input device for the 8085
+#Q 53 | Networks, Signals and Systems | Discrete-time Signals | Medium | 35
+Consider a discrete-time signal
+$$x[n]=\begin{cases}n&\text{for }0\le n\le10\\0&\text{otherwise}\end{cases}$$
+If $y[n]$ is the convolution of $x[n]$ with itself, the value of $y[4]$ is _________.
+#Q 54 | Networks, Signals and Systems | LTI Systems | Medium | 35
+The input-output relationship of a causal stable LTI system is given as
+$$y[n]=\alpha\,y[n-1]+\beta\,x[n]$$
+If the impulse response $h[n]$ of this system satisfies the condition $\sum_{n=0}^{\infty}h[n]=2$, the relationship between α and β is
+(A) $\alpha=1-\beta/2$
+(B) $\alpha=1+\beta/2$
+(C) $\alpha=2\beta$
+(D) $\alpha=-2\beta$
+#Q 55 | Networks, Signals and Systems | Continuous-time Signals | Medium | 36
+The value of the integral $\displaystyle\int_{-\infty}^{\infty}\operatorname{sinc}^2(5t)\,dt$ is ________.
+#Q 56 | Control Systems | State Variable Analysis | Easy | 36
+An unforced linear time invariant (LTI) system is represented by
+$$\begin{bmatrix}\dot x_1\\\dot x_2\end{bmatrix}=\begin{bmatrix}-1&0\\0&-2\end{bmatrix}\begin{bmatrix}x_1\\x_2\end{bmatrix}$$
+If the initial conditions are $x_1(0)=1$ and $x_2(0)=-1$, the solution of the state equation is
+(A) $x_1(t)=-1,\ x_2(t)=2$
+(B) $x_1(t)=-e^{-t},\ x_2(t)=2e^{-t}$
+(C) $x_1(t)=e^{-t},\ x_2(t)=-e^{-2t}$
+(D) $x_1(t)=-e^{-t},\ x_2(t)=-2e^{-t}$
+#Q 57 | Control Systems | Transient and Steady-state Analysis | Medium | 36
+The Bode asymptotic magnitude plot of a minimum phase system is shown in the figure.
+
+If the system is connected in a unity negative feedback configuration, the steady state error of the closed loop system, to a unit ramp input, is_________.
+#FIG 36 0.325 0.346 0.73 0.507 | Asymptotic Bode magnitude plot with slope −20 dB/decade up to 2 rad/s, flat to 10 rad/s, then −20 dB/decade
+#Q 58 | Control Systems | State Variable Analysis | Medium | 36
+Consider the state space system expressed by the signal flow diagram shown in the figure.
+
+The corresponding system is
+(A) always controllable
+(B) always observable
+(C) always stable
+(D) always unstable
+#FIG 36 0.31 0.612 0.745 0.742 | Signal flow graph in controllable canonical form with feedback gains a1, a2, a3 and output gains c1, c2, c3
+#Q 59 | Communications | Information Theory | Easy | 37
+The input to a 1-bit quantizer is a random variable X with pdf $f_X(x)=2e^{-2x}$ for $x\ge0$ and $f_X(x)=0$ for $x<0$. For outputs to be of equal probability, the quantizer threshold should be _____.
+#Q 60 | Communications | Digital Communications | Hard | 37
+Coherent orthogonal binary FSK modulation is used to transmit two equiprobable symbol waveforms $s_1(t)=\alpha\cos2\pi f_1t$ and $s_2(t)=\alpha\cos2\pi f_2t$, where α = 4 mV. Assume an AWGN channel with two-sided noise power spectral density $\dfrac{N_0}{2}=0.5\times10^{-12}$ W/Hz. Using an optimal receiver and the relation $Q(v)=\dfrac1{\sqrt{2\pi}}\int_v^\infty e^{-u^2/2}du$, the bit error probability for a data rate of 500 kbps is
+(A) Q(2)
+(B) $Q(2\sqrt2)$
+(C) Q(4)
+(D) $Q(4\sqrt2)$
+#Q 61 | Communications | Random Processes | Medium | 37
+The power spectral density of a real stationary random process $X(t)$ is given by
+$$S_X(f)=\begin{cases}\dfrac1W,&|f|\le W\\0,&|f|>W\end{cases}$$
+The value of the expectation $E\left[\pi X(t)X\left(t-\dfrac1{4W}\right)\right]$ is ________.
+#Q 62 | Communications | Analog Communications | Medium | 37
+In the figure, $M(f)$ is the Fourier transform of the message signal $m(t)$ where A = 100 Hz and B = 40 Hz. Given $v(t)=\cos(2\pi f_ct)$ and $w(t)=\cos(2\pi(f_c+A)t)$, where $f_c>A$. The cutoff frequencies of both the filters are $f_c$.
+
+The bandwidth of the signal at the output of the modulator (in Hz) is _____.
+#FIG 37 0.27 0.49 0.785 0.655 | Message spectrum and the chain multiplier, high-pass filter, multiplier, low-pass filter
+#Q 63 | Electromagnetics | Plane Waves and Properties | Medium | 37
+If the electric field of a plane wave is
+$$\vec E(z,t)=\hat x\,3\cos(\omega t-kz+30^\circ)-\hat y\,4\sin(\omega t-kz+45^\circ)\ \text{(mV/m)}$$
+the polarization state of the plane wave is
+(A) left elliptical
+(B) left circular
+(C) right elliptical
+(D) right circular
+#Q 64 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 38
+In the transmission line shown, the impedance $Z_{in}$ (in ohms) between node A and the ground is _________.
+#FIG 38 0.34 0.108 0.72 0.192 | 100 Ω resistor at node A in parallel with a half-wavelength 50 Ω line terminated in 50 Ω
+#Q 65 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 38
+For a rectangular waveguide of internal dimensions $a\times b$ ($a>b$), the cut-off frequency for the $TE_{11}$ mode is the arithmetic mean of the cut-off frequencies for $TE_{10}$ mode and $TE_{20}$ mode. If $a=\sqrt5$ cm, the value of b (in cm) is _____.

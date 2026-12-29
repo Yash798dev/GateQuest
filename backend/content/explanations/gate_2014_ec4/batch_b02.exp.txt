@@ -1,0 +1,577 @@
+# GATE 2014 EC-4 - b02
+
+=== 2014 | EC-4 | 4 | EC | 23
+status: verified
+derived: D
+@@ concept | Concept: multivibrators
+Positive feedback through a capacitor with one DC-stable state gives a single pulse for each trigger.
+@@ understanding | Understanding the question
+Recognise the circuit from its feedback and bias arrangement.
+@@ solution | Step-by-step solution
+**Positive feedback:** the output feeds the non-inverting input through $C_1$, so the op-amp acts regeneratively, not as a linear filter.
+
+**Bias:** the inverting input is held at $-2$ V, while the non-inverting input rests at 0 V. So there is exactly **one stable state**: output high (+12 V).
+
+**Trigger:** a pulse through $C_2$ flips the output; after a time set by $R_1C_1$ it returns by itself.
+
+This is a **monostable** multivibrator.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+A band-pass filter uses negative feedback and works in the linear region.
+@@ option B | incorrect
+There is no control voltage changing an oscillation frequency.
+@@ option C | incorrect
+There is no carrier and message multiplication in this circuit.
+@@ option D | correct
+One stable state with capacitive positive feedback defines a monostable.
+@@ takeaways | GATE takeaway
+Stable states: monostable has one, bistable two, astable none.
+
+=== 2014 | EC-4 | 4 | EC | 24
+status: verified
+derived: B
+@@ concept | Concept: sample and hold trade-off
+A larger capacitor holds charge better but takes longer to charge.
+@@ formulas | Key formulas
+Droop $\dfrac{dV}{dt}=\dfrac{I_{leak}}{C}$, charging time $\propto RC$
+@@ understanding | Understanding the question
+Decide the effect of the capacitor on both performance measures.
+@@ solution | Step-by-step solution
+**Droop (during hold):** leakage current discharges the capacitor at $I/C$. Larger $C$ → **smaller droop**.
+
+**Acquisition (during sample):** charging through the switch resistance has time constant $RC$. Larger $C$ → **longer acquisition**.
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+A bigger capacitor cannot charge faster through the same resistance.
+@@ option B | correct
+Droop falls as 1/C while the charging time constant grows with C.
+@@ option C | incorrect
+Both trends are reversed compared with the actual behaviour.
+@@ option D | incorrect
+Droop rate falls, rather than rises, when capacitance is increased.
+@@ takeaways | GATE takeaway
+Hold capacitor size trades speed for accuracy.
+
+=== 2014 | EC-4 | 4 | EC | 25
+status: verified
+derived: A
+@@ concept | Concept: gate reduction
+Substitute the known input first, then simplify gate by gate.
+@@ understanding | Understanding the question
+Set C = 0 and trace the signals to the output.
+@@ solution | Step-by-step solution
+**Step 1:** the inverter output is $\overline C=1$.
+
+**Step 2:** NOR gives $\overline{A+B}$; OR with $C=0$ leaves it unchanged.
+
+**Step 3:** OR with $AB$: $\overline A\,\overline B+AB$ (XNOR).
+
+**Step 4:** NAND with 1 inverts it:
+$$Y=\overline{AB+\overline A\,\overline B}=A\overline B+\overline AB$$
+@@ final | Final answer
+**Option A - XOR.**
+@@ option A | correct
+The final NAND inverts an XNOR, which gives the XOR of A and B.
+@@ option B | incorrect
+A + B is 1 when both inputs are 1, but the circuit gives 0 then.
+@@ option C | incorrect
+This is 1 for A = B = 0, where the circuit output is 0.
+@@ option D | incorrect
+AB is 1 only when both are 1, the case where Y is actually 0.
+@@ takeaways | GATE takeaway
+A NAND with one input at 1 is just an inverter.
+
+=== 2014 | EC-4 | 4 | EC | 26
+status: verified
+derived: A
+@@ concept | Concept: CMOS NAND
+Parallel PMOS with series NMOS implements a NAND of the gate signals.
+@@ understanding | Understanding the question
+Identify the gate type and apply De Morgan's theorem.
+@@ solution | Step-by-step solution
+**Step 1:** three PMOS in parallel and three NMOS in series form a **3-input NAND**.
+
+**Step 2:** the gate signals are $A$, $B$, $\overline C$:
+$$Y=\overline{A\cdot B\cdot\overline C}$$
+
+**Step 3 - De Morgan:**
+$$Y=\overline A+\overline B+C$$
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It is the complement of the product A·B·C', as a NAND gate gives.
+@@ option B | incorrect
+This expression does not equal the NAND of the three signals.
+@@ option C | incorrect
+The complements on B and C are not as De Morgan requires.
+@@ option D | incorrect
+This is the pull-down condition, the complement of the actual output.
+@@ takeaways | GATE takeaway
+Series NMOS = AND, and CMOS always inverts.
+
+=== 2014 | EC-4 | 4 | EC | 27
+status: verified
+derived: 3.36
+@@ concept | Concept: DTFT of a shifted exponential
+Start the geometric series at its first non-zero index.
+@@ formulas | Key formulas
+$\displaystyle\sum_{n=n_0}^\infty r^n=\frac{r^{n_0}}{1-r}$
+@@ understanding | Understanding the question
+Sum the series from n = −3 and read off the constant.
+@@ solution | Step-by-step solution
+**Step 1:** the sequence starts at $n=-3$:
+$$X(f)=\sum_{n=-3}^\infty\left(\tfrac23e^{-j2\pi f}\right)^n$$
+
+**Step 2:**
+$$X(f)=\frac{(2/3)^{-3}e^{+j6\pi f}}{1-\frac23e^{-j2\pi f}}$$
+
+**Step 3:** $A=(3/2)^3=\dfrac{27}{8}=3.375$
+
+**Note:** the exponent in the numerator should be $+j6\pi f$; the minus sign printed in the question is a misprint and does not change $A$.
+@@ final | Final answer
+**3.375**
+@@ takeaways | GATE takeaway
+Take the first term of the series as the numerator.
+
+=== 2014 | EC-4 | 4 | EC | 28
+status: verified
+derived: D
+@@ concept | Concept: time-shift property
+A linear phase e^(−j2πf·t0) delays the signal by t0.
+@@ formulas | Key formulas
+$x(t-t_0)\leftrightarrow X(f)e^{-j2\pi ft_0}$
+@@ understanding | Understanding the question
+Match the phase of H(f) to the delay formula.
+@@ solution | Step-by-step solution
+**Step 1:** the whole signal lies inside the passband, so the magnitude is unchanged.
+
+**Step 2:**
+$$2\pi t_0=4\pi\Rightarrow t_0=2$$
+
+**Step 3:** output $=x(t-2)$.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+A positive shift would need a positive exponent and also the value 4.
+@@ option B | incorrect
+The delay is 4π divided by 2π, which is 2 and not 4.
+@@ option C | incorrect
+The negative exponent indicates a delay, not an advance.
+@@ option D | correct
+The linear phase corresponds to a delay of exactly 2 units.
+@@ takeaways | GATE takeaway
+Divide the phase slope by −2πf to get the delay.
+
+=== 2014 | EC-4 | 4 | EC | 29
+status: verified
+derived: 3.9
+@@ concept | Concept: sum of a convolution
+The sum of y equals the product of the sums of the two sequences.
+@@ formulas | Key formulas
+$\sum y=Y(1)=X(1)^2$
+@@ understanding | Understanding the question
+Use the value of the transform at z = 1.
+@@ solution | Step-by-step solution
+There is no need to evaluate the convolution itself; only the two individual sums are needed. **Step 1:**
+$$\sum x[n]=\frac{1}{1-0.5}=2$$
+
+**Step 2:** convolution multiplies transforms, so
+$$\sum y[n]=2\times2=4$$
+@@ final | Final answer
+**4**
+@@ takeaways | GATE takeaway
+No need to compute y[n]: multiply the DC gains.
+
+=== 2014 | EC-4 | 4 | EC | 30
+status: verified
+derived: A
+@@ concept | Concept: Bode slopes
+Every pole contributes −20 dB per decade beyond its corner.
+@@ understanding | Understanding the question
+Multiply the number of poles by the slope of one pole.
+@@ solution | Step-by-step solution
+At high frequency every pole contributes fully to the slope. **Step 1:** the system has four poles and no zeros.
+
+**Step 2:**
+$$4\times(-20)=-80\text{ dB/decade}$$
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+Four poles each add -20 dB per decade, giving -80 in total.
+@@ option B | incorrect
+A slope of -40 dB per decade belongs to a system with only two more poles than zeros.
+@@ option C | incorrect
+Poles make the magnitude fall, so the slope cannot be positive.
+@@ option D | incorrect
+A rising slope would need four zeros instead of four poles.
+@@ takeaways | GATE takeaway
+High-frequency slope = −20 × (poles − zeros) dB/decade.
+
+=== 2014 | EC-4 | 4 | EC | 31
+status: verified
+derived: C
+@@ concept | Concept: standard second-order form
+The constant term of the characteristic polynomial is ωn squared.
+@@ formulas | Key formulas
+$\dfrac{\omega_n^2}{s^2+2\zeta\omega_ns+\omega_n^2}$
+@@ understanding | Understanding the question
+Form the closed-loop transfer function and compare.
+@@ solution | Step-by-step solution
+**Step 1:**
+$$T(s)=\frac{4}{s^2+4s+4}$$
+
+**Step 2:** $\omega_n^2=4\Rightarrow\omega_n=2$ rad/s
+
+**Also:** $2\zeta\omega_n=4$ gives $\zeta=1$, critically damped.
+@@ final | Final answer
+**Option C - 2.**
+@@ option A | incorrect
+16 is not the constant term of the characteristic equation.
+@@ option B | incorrect
+4 equals the natural frequency squared, not the frequency itself.
+@@ option C | correct
+The constant term of s squared + 4s + 4 is 4, and its square root gives 2 rad/s.
+@@ option D | incorrect
+A natural frequency of 1 would need a constant term of 1.
+@@ takeaways | GATE takeaway
+ωn = square root of the constant term.
+
+=== 2014 | EC-4 | 4 | EC | 32
+status: verified
+derived: A
+@@ concept | Concept: Poisson process
+Independent random arrivals produce a Poisson-distributed count in any fixed interval.
+@@ formulas | Key formulas
+$P(N=k)=\dfrac{(\lambda T)^ke^{-\lambda T}}{k!}$
+@@ understanding | Understanding the question
+Name the distribution of the number of independent arrivals.
+@@ solution | Step-by-step solution
+**Step 1:** we are counting arrivals, a **discrete** number.
+
+**Step 2:** independent arrivals at a steady average rate form a Poisson process.
+
+**Related:** the **time between** arrivals is exponential.
+@@ final | Final answer
+**Option A - Poisson.**
+@@ option A | correct
+The count of independent random arrivals in a window is Poisson.
+@@ option B | incorrect
+Gaussian is continuous and only approximates the count for large rates.
+@@ option C | incorrect
+Exponential describes the waiting time between calls, not their number.
+@@ option D | incorrect
+Gamma describes the waiting time until the k-th call.
+@@ takeaways | GATE takeaway
+Count → Poisson; gap → exponential; k-th arrival → Gamma.
+
+=== 2014 | EC-4 | 4 | EC | 33
+status: verified
+derived: 3.95
+@@ concept | Concept: AM power
+Sideband power is proportional to the square of the modulation index.
+@@ formulas | Key formulas
+$\dfrac{P_{SB}}{P_c}=\dfrac{\mu^2}{2}$
+@@ understanding | Understanding the question
+Compare the ratio before and after doubling the index.
+@@ solution | Step-by-step solution
+Carrier power is unaffected by modulation depth, while sideband power grows with it. **Step 1:** ratio $=\mu^2/2$.
+
+**Step 2:** with $2\mu$: $(2\mu)^2/2=4\times\mu^2/2$.
+
+**Factor** $=4$
+@@ final | Final answer
+**4**
+@@ takeaways | GATE takeaway
+Power goes with the square of the modulation index.
+
+=== 2014 | EC-4 | 4 | EC | 34
+status: verified
+derived: 47.6
+@@ concept | Concept: far-field decay
+The field falls as 1/r and the power density as 1/r squared.
+@@ formulas | Key formulas
+$S_{av}=\dfrac{E^2}{2\eta}$
+@@ understanding | Understanding the question
+Find the field at 2 km and then the power density.
+@@ solution | Step-by-step solution
+**Step 1:** $E\propto1/r$, so at 2 km $E=6$ mV/m (peak).
+
+**Step 2:**
+$$S=\frac{(6\times10^{-3})^2}{2\times120\pi}$$
+
+**Step 3:**
+$$S=4.77\times10^{-8}\text{ W/m}^2=47.7\text{ nW/m}^2$$
+@@ final | Final answer
+**47.7 nW/m²**
+@@ mistakes | Common mistakes
+Omitting the ½, which treats the peak value as rms.
+@@ takeaways | GATE takeaway
+Doubling the distance quarters the power density.
+
+=== 2014 | EC-4 | 4 | EC | 35
+status: verified
+derived: B
+@@ concept | Concept: antenna radiation patterns
+Each antenna type has a characteristic directivity.
+@@ understanding | Understanding the question
+Pair each source with its radiation pattern.
+@@ solution | Step-by-step solution
+| Source | Pattern | Reason |
+|---|---|---|
+| Point source | isotropic (R) | radiates equally in all directions |
+| Dish | highly directional (P) | the reflector forms a narrow beam |
+| Yagi-Uda | end fire (Q) | radiates along the axis of its elements |
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+A point source cannot be highly directional, as it has no preferred direction.
+@@ option B | correct
+All three pairs agree with the physical behaviour of each antenna.
+@@ option C | incorrect
+A point source is not an end-fire array, having no axis.
+@@ option D | incorrect
+A dish is not end fire and a Yagi is not isotropic in this pairing.
+@@ takeaways | GATE takeaway
+Point source = isotropic is the certain match to start with.
+
+=== 2014 | EC-4 | 4 | EC | 36
+status: verified
+derived: 0.53
+@@ concept | Concept: repeated roots with initial values
+Write the general solution and fit the two constants.
+@@ understanding | Understanding the question
+Solve the equation and evaluate it at x = 1.
+@@ solution | Step-by-step solution
+**Step 1:** $(m+2)^2=0$, so $y=(c_1+c_2x)e^{-2x}$.
+
+**Step 2:** $y(0)=1\Rightarrow c_1=1$.
+
+**Step 3:** $y'(0)=c_2-2c_1=1\Rightarrow c_2=3$.
+
+**Step 4:**
+$$y(1)=4e^{-2}=0.541$$
+@@ final | Final answer
+**0.541**
+@@ mistakes | Common mistakes
+Forgetting the product rule when differentiating (c₁ + c₂x)e^(−2x).
+@@ takeaways | GATE takeaway
+y'(0) = c₂ + m c₁ for a repeated root m.
+
+=== 2014 | EC-4 | 4 | EC | 37
+status: verified
+derived: 0.43
+@@ concept | Concept: conditional probability
+Restrict attention to lost parcels and find the share lost at the second stage.
+@@ formulas | Key formulas
+$P(B_2\mid\text{lost})=\dfrac{P(B_2)}{P(\text{lost})}$
+@@ understanding | Understanding the question
+Compute the chance of each way of losing a parcel.
+@@ solution | Step-by-step solution
+**Step 1:** lost at first: $0.2$.
+
+**Step 2:** lost at second (it must survive the first): $0.8\times0.2=0.16$.
+
+**Step 3:** total lost $=0.36$.
+
+**Step 4:**
+$$\frac{0.16}{0.36}=\frac49=0.444$$
+@@ final | Final answer
+**0.444**
+@@ mistakes | Common mistakes
+Using 0.2 for the second office without requiring the parcel to reach it.
+@@ takeaways | GATE takeaway
+Sequential stages: multiply by the survival probability of earlier stages.
+
+=== 2014 | EC-4 | 4 | EC | 38
+status: verified
+derived: D
+@@ concept | Concept: differentiation in s
+Multiplying by t in time means taking minus the derivative in s.
+@@ formulas | Key formulas
+$\mathcal L\{tf(t)\}=-\dfrac{dF}{ds}$
+@@ understanding | Understanding the question
+Differentiate F(s) with respect to s and then change the sign.
+@@ solution | Step-by-step solution
+The property links multiplication by t to differentiation in the s-domain. **Step 1:**
+$$\frac{dF}{ds}=\frac{-(2s+1)}{(s^2+s+1)^2}$$
+
+**Step 2:**
+$$G(s)=-\frac{dF}{ds}=\frac{2s+1}{(s^2+s+1)^2}$$
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+The numerator must be the derivative of the denominator, 2s + 1.
+@@ option B | incorrect
+This is dF/ds itself, missing the required minus sign.
+@@ option C | incorrect
+The constant term of the derivative has been dropped.
+@@ option D | correct
+It is minus the derivative of F(s), as the property requires.
+@@ takeaways | GATE takeaway
+Do not forget the minus sign in the multiply-by-t property.
+
+=== 2014 | EC-4 | 4 | EC | 39
+status: verified
+derived: C
+@@ concept | Concept: optimisation
+Express the area in one variable and set its derivative to zero.
+@@ understanding | Understanding the question
+Maximise the area subject to hypotenuse plus side equal to a constant.
+@@ solution | Step-by-step solution
+**Step 1:** side $a$, hypotenuse $h=k-a$. Other side $b=\sqrt{h^2-a^2}=\sqrt{k^2-2ka}$.
+
+**Step 2:** maximise $\text{Area}^2\propto a^2(k^2-2ka)$.
+
+**Step 3:**
+$$\frac{d}{da}(k^2a^2-2ka^3)=0\Rightarrow a=\frac k3$$
+
+**Step 4:** $h=\dfrac{2k}{3}$, so $\cos\theta=a/h=\tfrac12$, $\theta=60^\circ$.
+@@ final | Final answer
+**Option C - 60°.**
+@@ option A | incorrect
+At 12 degrees the triangle is very thin and its area is small.
+@@ option B | incorrect
+36 degrees does not satisfy the zero-derivative condition.
+@@ option C | correct
+The optimum has the hypotenuse twice the side, an angle of 60 degrees.
+@@ option D | incorrect
+45 degrees maximises area only when the hypotenuse alone is fixed.
+@@ takeaways | GATE takeaway
+Maximising Area² avoids the square root.
+
+=== 2014 | EC-4 | 4 | EC | 40
+status: verified
+derived: B
+@@ concept | Concept: capacitive divider
+Combine the capacitors, find the node voltage, then divide it.
+@@ formulas | Key formulas
+$C_{eq}=C+\dfrac C2=1.5C$
+@@ understanding | Understanding the question
+Find the amplitude at the output as a function of frequency.
+@@ solution | Step-by-step solution
+**Step 1:** the two series capacitors give $C/2$, in parallel with $C$: $1.5C$.
+
+**Step 2 - node voltage:**
+$$V=\frac{1}{1+j\omega R(1.5C)}$$
+
+**Step 3:** equal series capacitors split it, so $y=V/2$:
+$$|A|=\frac{0.5}{\sqrt{1+(1.5\omega RC)^2}}=0.25$$
+
+**Step 4:** $1.5\,\omega RC=\sqrt3\Rightarrow\omega=\dfrac{2}{\sqrt3RC}$
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+This gives 1.5ωRC = 0.87 and an amplitude of about 0.38.
+@@ option B | correct
+It makes the denominator equal to 2, so the amplitude is 0.25.
+@@ option C | incorrect
+At this frequency the amplitude is about 0.28, not 0.25.
+@@ option D | incorrect
+At this frequency the amplitude has already dropped to about 0.16.
+@@ takeaways | GATE takeaway
+Output is half of the node voltage: find where the node is at 0.5.
+
+=== 2014 | EC-4 | 4 | EC | 41
+status: verified
+derived: 31.24
+@@ concept | Concept: DC steady state
+After a long time an inductor behaves as a short circuit.
+@@ understanding | Understanding the question
+Short the inductor and solve the resulting resistive circuit.
+@@ solution | Step-by-step solution
+**Step 1:** as $t\to\infty$ the inductor is a short. Load current is $i_x$.
+
+**Step 2:** the other branch carries $10-i_x$.
+
+**Step 3 - equal voltage across both branches:**
+$$5i_x=2i_x+5(10-i_x)$$
+
+**Step 4:** $8i_x=50\Rightarrow i_x=6.25$ A
+
+$$v_0=5\times6.25=31.25\text{ V}$$
+@@ final | Final answer
+**31.25 V**
+@@ mistakes | Common mistakes
+Ignoring the dependent source and splitting the 10 A equally.
+@@ takeaways | GATE takeaway
+Never remove a dependent source; keep its controlling variable in the equations.
+
+=== 2014 | EC-4 | 4 | EC | 42
+status: verified
+derived: 2.60
+@@ concept | Concept: infinite ladders
+Removing one section of an infinite ladder leaves the same ladder.
+@@ formulas | Key formulas
+$X=R\parallel(R+X)$
+@@ understanding | Understanding the question
+Solve for the resistance of the repeating part, then add the first 2R.
+@@ solution | Step-by-step solution
+**Step 1:** let $X$ be the resistance seen after the $2R$.
+$$X=\frac{R(R+X)}{2R+X}$$
+
+**Step 2:**
+$$X^2+RX-R^2=0\Rightarrow X=\frac{\sqrt5-1}{2}R=0.618R$$
+
+**Step 3:**
+$$R_e=2R+0.618R=2.618R$$
+@@ final | Final answer
+**2.618**
+@@ mistakes | Common mistakes
+Including the unequal first resistor 2R inside the repeating section.
+@@ takeaways | GATE takeaway
+Infinite ladders often give the golden ratio.
+
+=== 2014 | EC-4 | 4 | EC | 43
+status: verified
+derived: C
+@@ concept | Concept: z-parameters
+Each parameter is found with the other port open.
+@@ formulas | Key formulas
+$z_{11}=\dfrac{V_1}{I_1}\Big|_{I_2=0}$, $\qquad z_{12}=\dfrac{V_1}{I_2}\Big|_{I_1=0}$
+@@ understanding | Understanding the question
+Open one port at a time and compute the impedances.
+@@ solution | Step-by-step solution
+**Port 2 open:**
+$$z_{11}=10\parallel(30+60)=\frac{10\times90}{100}=9$$
+
+**Port 1 open:**
+$$z_{22}=60\parallel(30+10)=\frac{60\times40}{100}=24$$
+
+**Transfer:**
+$$z_{12}=z_{21}=\frac{10\times60}{10+30+60}=6$$
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+A passive resistive network must have equal off-diagonal terms.
+@@ option B | incorrect
+The transfer impedance is 6 and not 8 for these resistor values.
+@@ option C | correct
+All four terms follow from the open-circuit definitions.
+@@ option D | incorrect
+These are sums of resistors rather than parallel combinations.
+@@ takeaways | GATE takeaway
+For a π network, z12 = (R1·R2)/(sum of all three).
+
+=== 2014 | EC-4 | 4 | EC | 44
+status: verified
+derived: 224.9
+@@ concept | Concept: compensation
+The net doping decides the majority type; the minority follows from mass action.
+@@ formulas | Key formulas
+$p\approx N_A-N_D$, $\qquad n=\dfrac{n_i^2}{p}$
+@@ understanding | Understanding the question
+Find the net acceptor doping and then the electron concentration.
+@@ solution | Step-by-step solution
+**Step 1:** $N_A\gg N_D$, so the sample is **p-type** with
+$$p=10^{18}-10^{15}\approx9.99\times10^{17}$$
+
+**Step 2:**
+$$n=\frac{2.25\times10^{20}}{9.99\times10^{17}}=225\text{ cm}^{-3}$$
+@@ final | Final answer
+**225**
+@@ mistakes | Common mistakes
+Answering with the donor concentration; after compensation the electrons are minority carriers.
+@@ takeaways | GATE takeaway
+Heavier doping wins: compute net doping first.

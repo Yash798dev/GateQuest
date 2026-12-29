@@ -1,0 +1,504 @@
+@Q 23 | Analog Circuits | Diode Circuits | Medium | 4
+The diodes and capacitors in the circuit shown are ideal. The voltage v(t) across the diode D1 is
+(A) $\cos(\omega t)-1$
+(B) $\sin(\omega t)$
+(C) $1-\cos(\omega t)$
+(D) $1-\sin(\omega t)$
+#FIG 4 0.32 0.243 0.645 0.353 | Voltage doubler with C1, D1, D2 and C2 driven by cos(ωt)
+%C clamper circuit :: C1 with D1 shifts the sinusoid so that its positive peak sits at zero.
+%U Identify the clamping action of C1 and D1 in steady state.
+%S **Step 1:** D1 conducts whenever $v>0$, so $v$ can never exceed 0 V.
+
+**Step 2:** during the first positive peak, $C_1$ charges to the peak value, 1 V.
+
+**Step 3:** thereafter $C_1$ keeps that 1 V, so
+$$v(t)=\cos\omega t-1$$
+
+D2 and $C_2$ then detect the negative peak of $-2$ V (voltage doubler).
+%F **Option A.**
+%oA The waveform is clamped with its maximum at 0 V, as the diode D1 requires.
+%oB A pure sine swings positive, which the conducting diode D1 does not allow.
+%oC This is never negative, but D1 prevents the node from rising above zero.
+%oD This also stays positive and would keep D1 permanently conducting.
+%T Clamper: the diode direction tells which peak sits at zero.
+@Q 24 | Digital Circuits | Combinational Circuits | Medium | 4
+In the circuit shown
+(A) $Y=\overline A\,\overline B+\overline C$
+(B) $Y=(A+B)C$
+(C) $Y=(\overline A+\overline B)\overline C$
+(D) $Y=AB+C$
+#FIG 4 0.39 0.40 0.575 0.575 | CMOS gate with PMOS A and B in series parallel to C, and NMOS C in series with A parallel B
+%C CMOS gate analysis :: The output is the complement of the condition that turns the pull-down network on.
+%U Read the pull-down network and complement it.
+%S **Step 1:** pull-down is $C$ in series with $(A\parallel B)$: it conducts when $C(A+B)=1$.
+
+**Step 2:**
+$$Y=\overline{C(A+B)}$$
+
+**Step 3 - De Morgan:**
+$$Y=\overline C+\overline A\,\overline B$$
+
+**Check:** the pull-up (A, B in series, parallel with C) gives the same expression.
+%F **Option A.**
+%oA It is the complement of the pull-down condition C(A + B), as CMOS requires.
+%oB This is the pull-down condition itself, without the inversion at the output.
+%oC The AND and OR operations are interchanged compared with the actual network.
+%oD A static CMOS gate is inverting, so a non-inverted form cannot be correct.
+%T Series NMOS means AND, parallel means OR, then invert.
+@Q 25 | Communications | Information Theory | Medium | 4
+A source alphabet consists of N symbols with the probability of the first two symbols being the same. A source encoder increases the probability of the first symbol by a small amount ε and decreases that of the second by ε. After encoding, the entropy of the source
+(A) increases
+(B) remains the same
+(C) increases only if N = 2
+(D) decreases
+%C entropy and uniformity :: For a fixed total probability, entropy is largest when the two probabilities are equal.
+%M $H=-\sum p_i\log_2p_i$
+%U Compare the entropy before and after making two equal probabilities unequal.
+%S **Step 1:** only two terms change: $p,p\to p+\varepsilon,\ p-\varepsilon$.
+
+**Step 2:** the function $-x\log x$ is **concave**, so
+$$f(p+\varepsilon)+f(p-\varepsilon)<2f(p)$$
+
+**Step 3:** the entropy therefore **decreases**, for any $N$.
+%F **Option D - decreases.**
+%oA Entropy rises when probabilities become more equal, and here they become less equal.
+%oB The two terms do not compensate each other, because the function is curved.
+%oC Concavity applies for every alphabet size, so N = 2 is not special here.
+%oD Moving away from equal probabilities reduces the uncertainty of the source.
+%T More uneven probabilities mean lower entropy.
+@Q 26 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 4
+A coaxial cable with an inner diameter of 1 mm and outer diameter of 2.4 mm is filled with a dielectric of relative permittivity 10.89. Given $\mu_0=4\pi\times10^{-7}$ H/m, $\varepsilon_0=\dfrac{10^{-9}}{36\pi}$ F/m, the characteristic impedance of the cable is
+(A) 330 Ω
+(B) 100 Ω
+(C) 143.3 Ω
+(D) 43.4 Ω
+%C coaxial line impedance :: It depends on the ratio of the diameters and the dielectric constant.
+%M $Z_0=\dfrac{60}{\sqrt{\varepsilon_r}}\ln\dfrac{D}{d}$
+%U Substitute the diameters and the relative permittivity.
+%S **Given:** $D/d=2.4$, $\sqrt{10.89}=3.3$.
+
+**Step 1:**
+$$Z_0=\frac{60}{3.3}\ln2.4$$
+
+**Step 2:**
+$$Z_0=18.18\times0.875=15.9\ \Omega$$
+
+None of the options equals 15.9 Ω, so **marks were awarded to all**.
+%F **Marks to All** - the correct value is about 15.9 Ω.
+%oA This is far larger than any coaxial line with these dimensions could have.
+%oB 100 Ω would need a much larger diameter ratio than 2.4 with this dielectric.
+%oC This is about nine times the value given by the coaxial line formula.
+%oD 43.4 Ω is closer in order but still does not follow from the given data.
+%R Official key: Marks to All; computed value 15.9 ohm is not among the options.
+%T Z0 of coax = (60/√εr) ln(D/d).
+@Q 27 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Hard | 4
+The radiation pattern of an antenna in spherical co-ordinates is given by
+$$F(\theta)=\cos^4\theta;\quad0\le\theta\le\pi/2$$
+The directivity of the antenna is
+(A) 10 dB
+(B) 12.6 dB
+(C) 11.5 dB
+(D) 18 dB
+%C directivity from a field pattern :: The power pattern is the square of the field pattern.
+%M $D=\dfrac{4\pi}{\displaystyle\int\!\!\int|F|^2\,d\Omega}$
+%U Square the field pattern, integrate over the upper hemisphere and convert to dB.
+%S **Step 1:** $F(\theta)$ is a **field** pattern, so power $\propto\cos^8\theta$.
+
+**Step 2:**
+$$\int d\Omega\,|F|^2=2\pi\int_0^{\pi/2}\cos^8\theta\sin\theta\,d\theta=\frac{2\pi}{9}$$
+
+**Step 3:**
+$$D=\frac{4\pi}{2\pi/9}=18$$
+
+**Step 4:** $10\log_{10}18=12.6$ dB
+%F **Option B - 12.6 dB.**
+%X Treating F as the power pattern (10 dB), or writing 18 as 18 dB without conversion.
+%oA This results from taking the given function as the power pattern instead.
+%oB A directivity of 18 expressed on a decibel scale gives 12.6 dB.
+%oC This value does not follow from either interpretation of the pattern.
+%oD 18 is the directivity as a plain ratio, not its value in decibels.
+%T Field pattern: square it before integrating.
+@Q 28 | Networks, Signals and Systems | Discrete-time Signals | Medium | 5
+If $x[n]=(1/3)^{|n|}-(1/2)^nu[n]$, then the region of convergence (ROC) of its Z-transform in the Z-plane will be
+(A) $\tfrac13<|z|<3$
+(B) $\tfrac13<|z|<\tfrac12$
+(C) $\tfrac12<|z|<3$
+(D) $\tfrac13<|z|$
+%C region of convergence :: The ROC of a sum is the overlap of the individual regions.
+%U Find the ROC of each term and take their intersection.
+%S **Step 1:** $(1/3)^{|n|}$ is two-sided:
+- right part: $|z|>\tfrac13$
+- left part: $|z|<3$
+
+**Step 2:** $(1/2)^nu[n]$: $|z|>\tfrac12$
+
+**Step 3 - intersection:**
+$$\tfrac12<|z|<3$$
+%F **Option C.**
+%oA This is the ROC of the two-sided term alone and ignores the second term.
+%oB The upper limit comes from the left-sided part, which is 3 and not 1/2.
+%oC Both terms converge only in the ring between 1/2 and 3.
+%oD The left-sided portion forces an outer boundary, which is missing here.
+%T Right-sided: outside the pole; left-sided: inside the pole.
+@Q 29 | Digital Circuits | Number Representations | Easy | 5
+In the sum of products function $f(X,Y,Z)=\sum(2,3,4,5)$, the prime implicants are
+(A) $\overline XY,\ X\overline Y$
+(B) $\overline XY,\ X\overline Y\,\overline Z,\ X\overline YZ$
+(C) $\overline XY\overline Z,\ \overline XYZ,\ X\overline Y$
+(D) $\overline XY\overline Z,\ \overline XYZ,\ X\overline Y\,\overline Z,\ X\overline YZ$
+%C prime implicants :: A prime implicant is a product term that cannot be enlarged further on the K-map.
+%U Group adjacent minterms into the largest possible blocks.
+%S **Step 1:** minterms are $010, 011, 100, 101$.
+
+**Step 2:** combine pairs that differ in one variable:
+- $010+011=\overline XY$
+- $100+101=X\overline Y$
+
+**Step 3:** the two groups cannot be merged further, so these are the prime implicants.
+%F **Option A.**
+%oA Both pairs are fully expanded groups that cannot be combined any further.
+%oB The last two terms can be merged, so they are not prime implicants.
+%oC The first two terms can be merged into a single two-variable term.
+%oD These are the individual minterms, none of which is prime here.
+%T If two terms differ in one complemented variable, merge them.
+@Q 30 | Control Systems | Frequency Response, Bode and Nyquist Plots | Easy | 5
+A system with transfer function
+$$G(s)=\frac{(s^2+9)(s+2)}{(s+1)(s+3)(s+4)}$$
+is excited by $\sin(\omega t)$. The steady-state output of the system is zero at
+(A) ω = 1 rad/s
+(B) ω = 2 rad/s
+(C) ω = 3 rad/s
+(D) ω = 4 rad/s
+%C zeros on the imaginary axis :: A zero at s = ±jω blocks a sinusoid of that frequency.
+%U Find the frequency at which the gain G(jω) becomes zero.
+%S **Step 1:** the output amplitude is $|G(j\omega)|$.
+
+**Step 2:** the factor $s^2+9$ becomes $9-\omega^2$.
+
+**Step 3:** it vanishes at $\omega=3$ rad/s, so the steady-state output is zero there.
+%F **Option C - 3 rad/s.**
+%oA The pole at −1 affects the gain at 1 rad/s but never makes it zero.
+%oB The zero at −2 lies on the real axis, so it cannot null a sinusoid.
+%oC The imaginary-axis zeros at ±j3 give exactly zero gain at this frequency.
+%oD No numerator factor vanishes at 4 rad/s, so the output is non-zero.
+%T Only zeros on the jω axis give complete rejection.
+@Q 31 | Networks, Signals and Systems | Circuit Analysis | Medium | 5
+The impedance looking into nodes 1 and 2 in the given circuit is
+(A) 50 Ω
+(B) 100 Ω
+(C) 5 kΩ
+(D) 10.1 kΩ
+#FIG 5 0.41 0.375 0.64 0.503 | 9 kΩ, 1 kΩ, 100 Ω and a dependent current source 99ib
+%C test source method :: With dependent sources, apply a test voltage and compute the current drawn.
+%M $Z=\dfrac{V_t}{I_t}$
+%U Apply a test voltage at node 1 with respect to node 2 and write KCL.
+%S **Step 1:** apply $V$ at node 1. The path through 1 kΩ and 9 kΩ gives
+$$i_b=\frac{-V}{10\,\text{k}\Omega}$$
+
+**Step 2:** current fed into node 1 by that branch and the source is $i_b+99i_b=100i_b$.
+
+**Step 3 - KCL at node 1:**
+$$I_t+100i_b=\frac{V}{100}$$
+$$I_t=\frac V{100}+\frac{100V}{10000}=\frac V{50}$$
+
+**Step 4:** $Z=50\ \Omega$
+%F **Option A - 50 Ω.**
+%X Ignoring the dependent source, which gives about 99 Ω.
+%oA The 100 Ω resistor is in parallel with an equivalent 100 Ω from the source branch.
+%oB This ignores the current supplied through the dependent source branch.
+%oC A resistance in kilo-ohms cannot result, since 100 Ω is directly across the port.
+%oD This simply adds the resistors and neglects how they are connected.
+%T A source of (β)ib divides the series resistance by (β + 1).
+@Q 32 | Networks, Signals and Systems | Circuit Analysis | Medium | 5
+In the circuit shown below, the current through the inductor is
+(A) $\dfrac2{1+j}$ A
+(B) $\dfrac{-1}{1+j}$ A
+(C) $\dfrac1{1+j}$ A
+(D) 0 A
+#FIG 5 0.38 0.549 0.675 0.753 | Diamond network with two voltage sources, two current sources, resistors, inductor and capacitor
+%C nodal analysis :: Ideal voltage sources tie node voltages together, simplifying the KCL equations.
+%U Use the voltage sources to relate the left and right nodes, then write KCL at the top node.
+%S **Step 1:** both 1∠0 V sources have + at the centre node O, so
+$$V_L=V_O-1=V_R=V$$
+
+**Step 2 - KCL at the top node** (1 A enters from the source):
+$$1=\frac{V_T-V}{1}+\frac{V_T-V}{j}$$
+
+**Step 3:** $V_T-V=\dfrac1{1-j}$
+
+**Step 4:**
+$$I_L=\frac{V_T-V}{j}=\frac1{j(1-j)}=\frac1{1+j}$$
+%F **Option C.**
+%oA This doubles the current, as if both current sources fed the inductor.
+%oB The sign is wrong for the reference direction marked from top to right.
+%oC KCL at the top node splits 1 A between 1 Ω and j1 Ω in this ratio.
+%oD Current is not zero, since the source at the top node must go somewhere.
+%T Equal left and right potentials make the two top elements parallel.
+@Q 33 | Engineering Mathematics | Complex Analysis | Easy | 5
+Given $f(z)=\dfrac1{z+1}-\dfrac2{z+3}$. If C is a counterclockwise path in the z-plane such that $|z+1|=1$, the value of
+$$\frac1{2\pi j}\oint_Cf(z)\,dz$$
+is
+(A) −2
+(B) −1
+(C) 1
+(D) 2
+%C residue theorem :: The integral divided by 2πj equals the sum of residues inside the contour.
+%M $\dfrac1{2\pi j}\displaystyle\oint_Cf\,dz=\sum\text{Res}$
+%U Decide which poles lie inside the circle centred at −1.
+%S **Step 1:** poles are at $z=-1$ and $z=-3$.
+
+**Step 2:** the circle $|z+1|=1$ covers points from $-2$ to $0$, so only $z=-1$ is inside.
+
+**Step 3:** its residue is the coefficient of $\dfrac1{z+1}$, which is **1**.
+%F **Option C - 1.**
+%oA −2 is the residue at z = −3, a pole that lies outside the contour.
+%oB −1 is the sum of both residues, which would need a larger contour.
+%oC Only the pole at −1 is enclosed, and its residue equals one.
+%oD 2 is the magnitude of the outside residue and does not count here.
+%T Always check which poles are inside first.
+@Q 34 | Engineering Mathematics | Probability and Statistics | Easy | 6
+Two independent random variables X and Y are uniformly distributed in the interval [–1, 1]. The probability that max[X, Y] is less than 1/2 is
+(A) 3/4
+(B) 9/16
+(C) 1/4
+(D) 2/3
+%C maximum of independent variables :: max(X,Y) < a exactly when both X < a and Y < a.
+%M $P(\max<a)=P(X<a)\,P(Y<a)$
+%U Find the probability for one variable and square it.
+%S **Step 1:** $P(X<\tfrac12)=\dfrac{1/2-(-1)}{2}=\dfrac34$
+
+**Step 2:** independence gives
+$$P(\max<\tfrac12)=\left(\tfrac34\right)^2=\tfrac9{16}$$
+%F **Option B - 9/16.**
+%oA 3/4 is the probability for only one of the two variables.
+%oB Both variables must lie below one half, giving three quarters squared.
+%oC 1/4 is the probability that one variable exceeds one half.
+%oD 2/3 does not correspond to any uniform-interval ratio in this problem.
+%T For a maximum, multiply CDFs; for a minimum, multiply the tails.
+@Q 35 | Engineering Mathematics | Complex Analysis | Easy | 6
+If $x=\sqrt{-1}$, then the value of $x^x$ is
+(A) $e^{-\pi/2}$
+(B) $e^{\pi/2}$
+(C) x
+(D) 1
+%C complex powers :: Write the base in exponential form before raising it to a complex power.
+%M $j=e^{j\pi/2}$
+%U Express √−1 in polar form and apply the exponent.
+%S **Step 1:** $x=j=e^{j\pi/2}$ (principal value).
+
+**Step 2:**
+$$j^j=\left(e^{j\pi/2}\right)^j=e^{j^2\pi/2}$$
+
+**Step 3:**
+$$=e^{-\pi/2}\approx0.208$$
+%F **Option A.**
+%oA Since j squared is −1, the exponent becomes negative half of pi.
+%oB The sign is lost if j squared is wrongly taken as positive one.
+%oC Raising j to the power j does not give j back; the result is real.
+%oD Only a zero exponent would give one, and the exponent here is j.
+%T j to the power j is real: about 0.208.
+@Q 36 | Electronic Devices | Carrier Transport | Easy | 6
+The source of a silicon ($n_i=10^{10}$ per cm³) n-channel MOS transistor has an area of 1 sq µm and a depth of 1 µm. If the dopant density in the source is $10^{19}$/cm³, the number of holes in the source region with the above volume is approximately
+(A) $10^7$
+(B) 100
+(C) 10
+(D) 0
+%C mass action law :: In an n-type region the hole concentration is n_i squared divided by the donor density.
+%M $p=\dfrac{n_i^2}{N_D}$
+%U Find the hole concentration and multiply by the volume in cm³.
+%S **Step 1:**
+$$p=\frac{10^{20}}{10^{19}}=10\text{ cm}^{-3}$$
+
+**Step 2:** volume $=1\ \mu\text m^3=10^{-12}$ cm³.
+
+**Step 3:**
+$$N=10\times10^{-12}=10^{-11}\approx0$$
+%F **Option D - 0.**
+%X Stopping at the concentration 10 cm⁻³ and forgetting the tiny volume.
+%oA This is the number of electrons in the volume, not the number of holes.
+%oB It does not match either the hole concentration or the total count.
+%oC 10 per cubic centimetre is the concentration, not the number in the source.
+%oD The expected number is one hundred-billionth of a hole, effectively none.
+%T Check whether a concentration or a count is asked.
+@Q 37 | Communications | Digital Communications | Medium | 6
+A BPSK scheme operating over an AWGN channel with noise power spectral density of $N_0/2$, uses equiprobable signals $s_1(t)=\sqrt{\dfrac{2E}{T}}\sin(\omega_ct)$ and $s_2(t)=-\sqrt{\dfrac{2E}{T}}\sin(\omega_ct)$ over the symbol interval (0, T). If the local oscillator in a coherent receiver is ahead in phase by 45° with respect to the received signal, the probability of error in the resulting system is
+(A) $Q\left(\sqrt{\dfrac{2E}{N_0}}\right)$
+(B) $Q\left(\sqrt{\dfrac{E}{N_0}}\right)$
+(C) $Q\left(\sqrt{\dfrac{E}{2N_0}}\right)$
+(D) $Q\left(\sqrt{\dfrac{E}{4N_0}}\right)$
+%C phase error in coherent detection :: A phase offset φ scales the correlator output by cos φ.
+%M $P_e=Q\left(\sqrt{\dfrac{2E}{N_0}}\cos\phi\right)$
+%U Reduce the signal amplitude by the cosine of the phase error.
+%S **Step 1:** ideal BPSK has $P_e=Q(\sqrt{2E/N_0})$.
+
+**Step 2:** the offset multiplies the signal part by $\cos45^\circ=\dfrac1{\sqrt2}$; noise power is unchanged.
+
+**Step 3:**
+$$P_e=Q\left(\sqrt{\frac{2E}{N_0}}\cdot\frac1{\sqrt2}\right)=Q\left(\sqrt{\frac E{N_0}}\right)$$
+%F **Option B.**
+%oA This is the error probability with a perfectly synchronised oscillator.
+%oB A 45 degree error halves the effective energy, giving E over N0.
+%oC This would correspond to a phase error of 60 degrees instead.
+%oD This needs the effective energy to drop to one eighth, far more than here.
+%T Phase error costs a factor cos²φ in energy.
+@Q 38 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Hard | 6
+A transmission line with a characteristic impedance of 100 Ω is used to match a 50 Ω section to a 200 Ω section. If the matching is to be done both at 429 MHz and 1 GHz, the length of the transmission line can be approximately
+(A) 82.5 cm
+(B) 1.05 m
+(C) 1.58 m
+(D) 1.75 m
+%C quarter-wave transformer :: Matching occurs when the length is an odd multiple of a quarter wavelength.
+%M $Z_0=\sqrt{Z_1Z_2}$, $\qquad l=(2m+1)\dfrac\lambda4$
+%U Find a length that is an odd multiple of a quarter wavelength at both frequencies.
+%S **Step 1:** $\sqrt{50\times200}=100$ Ω, so this is a quarter-wave transformer.
+
+**Step 2:**
+- 429 MHz: $\lambda/4=17.5$ cm
+- 1 GHz: $\lambda/4=7.5$ cm
+
+**Step 3:** the length must be an **odd** multiple of both. $1.575$ m $=9\times17.5$ cm $=21\times7.5$ cm, and 9 and 21 are both odd.
+%F **Option C - 1.58 m.**
+%oA 82.5 cm is 11 quarter waves at 1 GHz but not a whole multiple at 429 MHz.
+%oB 1.05 m is an even multiple (6 and 14), which gives no transformation.
+%oC It is 9 quarter waves at one frequency and 21 at the other, both odd.
+%oD 1.75 m is 10 quarter waves at 429 MHz, an even number that fails to match.
+%T Even multiples of λ/4 repeat the load; only odd multiples transform it.
+@Q 39 | Networks, Signals and Systems | LTI Systems | Medium | 6
+The input x(t) and output y(t) of a system are related as $y(t)=\displaystyle\int_{-\infty}^tx(\tau)\cos(3\tau)\,d\tau$. The system is
+(A) time-invariant and stable
+(B) stable and not time-invariant
+(C) time-invariant and not stable
+(D) not time-invariant and not stable
+%C system properties :: Time invariance requires a shifted input to give an equally shifted output.
+%U Test time invariance and then look for a bounded input giving an unbounded output.
+%S **Time invariance:** the multiplier $\cos3\tau$ is fixed in time. Shifting $x$ does not shift the cosine, so the system is **time-varying**.
+
+**Stability:** take the bounded input $x(t)=\cos3t\,u(t)$:
+$$y(t)=\int_0^t\cos^2 3\tau\,d\tau$$
+which grows like $t/2$. So it is **unstable**.
+%F **Option D.**
+%oA Both properties fail, because of the fixed cosine weight and the integrator.
+%oB A suitable bounded input makes the output grow without limit.
+%oC The fixed time-dependent multiplier destroys time invariance.
+%oD The system varies with time and a bounded input can give unbounded output.
+%T An integrator with a matching input is the standard instability test.
+@Q 40 | Control Systems | Routh-Hurwitz Stability and Root Locus | Medium | 6
+The feedback system shown below oscillates at 2 rad/s when
+(A) K = 2 and a = 0.75
+(B) K = 3 and a = 0.75
+(C) K = 4 and a = 0.5
+(D) K = 2 and a = 0.5
+#FIG 6 0.31 0.706 0.735 0.801 | Unity feedback loop with K(s+1)/(s^3 + a s^2 + 2s + 1)
+%C marginal stability :: A zero row in the Routh array gives sustained oscillation from the auxiliary equation.
+%M For $s^3+as^2+bs+c$: oscillation when $ab=c$, with $\omega^2=b$
+%U Form the characteristic equation and apply the oscillation condition.
+%S **Step 1:**
+$$s^3+as^2+(2+K)s+(1+K)=0$$
+
+**Step 2:** frequency: $\omega^2=2+K=4\Rightarrow K=2$
+
+**Step 3:** marginal condition: $a(2+K)=1+K$
+
+**Step 4:** $a=\dfrac34=0.75$
+%F **Option A.**
+%oA It gives an oscillation frequency of 2 and satisfies the marginal condition.
+%oB With K = 3 the frequency would be the square root of 5, not 2.
+%oC With K = 4 the frequency would be the square root of 6, not 2.
+%oD K is right, but a = 0.5 gives an unstable loop rather than oscillation.
+%T Cubic: product of inner coefficients equals product of outer ones.
+@Q 41 | Networks, Signals and Systems | Continuous-time Signals | Medium | 6
+The Fourier transform of a signal h(t) is $H(j\omega)=(2\cos\omega)(\sin2\omega)/\omega$. The value of h(0) is
+(A) 1/4
+(B) 1/2
+(C) 1
+(D) 2
+%C inverse transform at the origin :: h(0) equals the integral of H divided by 2π.
+%M $h(0)=\dfrac1{2\pi}\displaystyle\int H(j\omega)\,d\omega$, $\quad\int_{-\infty}^\infty\dfrac{\sin a\omega}{\omega}d\omega=\pi$
+%U Convert the product into a sum of sinc terms and integrate.
+%S **Step 1:** $2\cos\omega\sin2\omega=\sin3\omega+\sin\omega$
+
+**Step 2:**
+$$\int H\,d\omega=\pi+\pi=2\pi$$
+
+**Step 3:**
+$$h(0)=\frac{2\pi}{2\pi}=1$$
+%F **Option C - 1.**
+%oA 1/4 does not arise from either of the two sinc integrals involved.
+%oB 1/2 is the contribution of just one of the two sinc terms.
+%oC The two terms each contribute one half, adding up to one.
+%oD 2 would be obtained if the factor 1 over 2π were wrongly halved.
+%T Each sin(aω)/ω term contributes 1/2 to h(0) for a > 0.
+@Q 42 | Control Systems | State Variable Analysis | Medium | 7
+The state variable description of an LTI system is given by
+$$\begin{pmatrix}\dot x_1\\\dot x_2\\\dot x_3\end{pmatrix}=\begin{pmatrix}0&a_1&0\\0&0&a_2\\a_3&0&0\end{pmatrix}\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}+\begin{pmatrix}0\\0\\1\end{pmatrix}u,\qquad y=\begin{pmatrix}1&0&0\end{pmatrix}x$$
+where y is the output and u is the input. The system is controllable for
+(A) $a_1\ne0,\ a_2=0,\ a_3\ne0$
+(B) $a_1=0,\ a_2\ne0,\ a_3\ne0$
+(C) $a_1=0,\ a_2\ne0,\ a_3=0$
+(D) $a_1\ne0,\ a_2\ne0,\ a_3=0$
+%C controllability matrix :: The system is controllable when [B AB A²B] has full rank.
+%M $Q_c=[B\ \ AB\ \ A^2B]$
+%U Compute AB and A²B and find when the three columns are independent.
+%S **Step 1:** $B=(0,0,1)^T$
+
+**Step 2:** $AB=(0,a_2,0)^T$
+
+**Step 3:** $A^2B=(a_1a_2,0,0)^T$
+
+**Step 4:** the columns are independent only if $a_2\ne0$ and $a_1\ne0$. The value of $a_3$ does not matter.
+%F **Option D.**
+%oA With a2 = 0 the vector AB is zero and the rank drops to one.
+%oB With a1 = 0 the third column vanishes, leaving rank two.
+%oC With a1 = 0 the state x1 cannot be influenced by the input.
+%oD Both a1 and a2 are non-zero, which gives full rank even with a3 = 0.
+%T Trace the chain u → x3 → x2 → x1: each link must be non-zero.
+@Q 43 | Networks, Signals and Systems | Circuit Analysis | Medium | 7
+Assuming both the voltage sources are in phase, the value of R for which maximum power is transferred from circuit A to circuit B is
+(A) 0.8 Ω
+(B) 1.4 Ω
+(C) 2 Ω
+(D) 2.8 Ω
+#FIG 7 0.365 0.351 0.71 0.487 | Circuit A: 10 V with 2 Ω; circuit B: R, −j1 capacitor and 3 V source
+%C power transfer to an active load :: Maximise the total power entering circuit B, including what its source absorbs.
+%M $P=V_BI$, $\qquad V_B=10-2I$
+%U Express the power into B in terms of the loop current and maximise it.
+%S **Step 1:** the 3 V source fixes the voltage across the capacitor, so the capacitor does not affect $I$.
+
+**Step 2:**
+$$P_B=(10-2I)I$$
+maximum at $I=2.5$ A.
+
+**Step 3:**
+$$I=\frac{10-3}{2+R}=2.5$$
+
+**Step 4:** $R=0.8\ \Omega$
+%F **Option A - 0.8 Ω.**
+%X Applying R = 2 Ω from the passive maximum power theorem, which ignores the 3 V source.
+%oA This value sets the current to 2.5 A, which maximises the power into B.
+%oB It gives a current of about 2.06 A, short of the optimum value.
+%oC This matches the source resistance but ignores the source inside circuit B.
+%oD It gives a current near 1.46 A and clearly less power into circuit B.
+%T Power into an active network is the port voltage times current.
+@Q 44 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 7
+Consider the differential equation
+$$\frac{d^2y(t)}{dt^2}+2\frac{dy(t)}{dt}+y(t)=\delta(t)$$
+with $y(0^-)=-2$ and $\left.\dfrac{dy}{dt}\right|_{0^-}=0$. The numerical value of $\left.\dfrac{dy}{dt}\right|_{0^+}$ is
+(A) −2
+(B) −1
+(C) 0
+(D) 1
+%C impulse response jumps :: A unit impulse changes the first derivative by one while y stays continuous.
+%M $y'(0^+)-y'(0^-)=1$
+%U Integrate the equation across the instant t = 0.
+%S **Step 1:** integrate from $0^-$ to $0^+$:
+$$\Big[y'\Big]+2\Big[y\Big]+\int y\,dt=1$$
+
+**Step 2:** $y$ is continuous, so its jump and the integral term are zero.
+
+**Step 3:** $y'(0^+)=y'(0^-)+1=1$
+%F **Option D - 1.**
+%oA −2 is the value of y before the impulse, not of its derivative after.
+%oB The impulse is positive, so the slope jumps upward and not downward.
+%oC The derivative cannot stay at zero because an impulse acts at t = 0.
+%oD The unit impulse adds exactly one to the initial slope of zero.
+%T For y'' + … = δ(t), y' jumps by 1 and y does not jump.

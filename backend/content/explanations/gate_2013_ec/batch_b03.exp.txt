@@ -1,0 +1,310 @@
+# GATE 2013 EC - b03
+
+=== 2013 | EC | 1 | EC | 56
+status: review
+derived: C
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: voltage divider bias
+With very high β the base current is negligible and the divider sets V_B.
+@@ formulas | Key formulas
+$V_B=V_{CC}\dfrac{R_2}{R_1+R_2}$, $\quad V_B=V_{BE}+I_ER_E$
+@@ understanding | Understanding the question
+Find the required base voltage and solve the divider.
+@@ solution | Step-by-step solution
+**Step 1:** $I_E\approx I_C=1$ mA, so $V_E=0.5$ V.
+
+**Step 2:** $V_B=0.5+0.7=1.2$ V.
+
+**Step 3:**
+$$\frac{3R_2}{60+R_2}=1.2$$
+
+**Step 4:** $1.8R_2=72\Rightarrow R_2=40$ kΩ
+@@ final | Final answer
+**Option C - 40 kΩ.**
+@@ option A | incorrect
+With 20 kΩ the base is at only 0.75 V and the current is far too small.
+@@ option B | incorrect
+With 30 kΩ the base is at 1.0 V, giving only about 0.6 mA.
+@@ option C | correct
+It sets the base at 1.2 V and the emitter current at 1 mA.
+@@ option D | incorrect
+With 50 kΩ the base voltage rises to about 1.36 V, so the current would exceed 1 mA.
+@@ takeaways | GATE takeaway
+High β: ignore base current and use the divider directly.
+
+=== 2013 | EC | 1 | EC | 57
+status: review
+derived: C
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: entropy of a sum
+First find the distribution of the sum, then apply the entropy formula.
+@@ formulas | Key formulas
+$H=-\sum p_i\log_2p_i$
+@@ understanding | Understanding the question
+List the possible values of U + V with their probabilities.
+@@ solution | Step-by-step solution
+**Step 1:**
+
+| U + V | −2 | 0 | 2 |
+|---|---|---|---|
+| probability | 1/4 | 1/2 | 1/4 |
+
+**Step 2:**
+$$H=\tfrac14(2)+\tfrac12(1)+\tfrac14(2)=1.5\text{ bits}$$
+@@ final | Final answer
+**Option C - 3/2.**
+@@ option A | incorrect
+3/4 does not arise from the three probabilities of the sum.
+@@ option B | incorrect
+One bit is the entropy of U alone, not of the sum.
+@@ option C | correct
+The three outcomes with weights 1/4, 1/2 and 1/4 give 1.5 bits.
+@@ option D | incorrect
+log 3 would apply only if all three values were equally likely.
+@@ takeaways | GATE takeaway
+Entropy is maximum, log N, only for equal probabilities.
+
+=== 2013 | EC | 1 | EC | 58
+status: review
+derived: D
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: error probability from pdfs
+Errors are the area of each pdf on the wrong side of the threshold.
+@@ formulas | Key formulas
+$P_e=\tfrac12P(Y>\tau\mid0)+\tfrac12P(Y<\tau\mid1)$
+@@ understanding | Understanding the question
+Find the area of each triangle on the wrong side of 1.
+@@ solution | Step-by-step solution
+**Bit 0:** its pdf ends at 1, so $P(Y>1\mid0)=0$.
+
+**Bit 1:** the pdf rises from 0 to 0.5 at 2; at 1 it is 0.25. Area below 1:
+$$\tfrac12\times1\times0.25=\tfrac18$$
+
+**Total:**
+$$P_e=\tfrac12\times\tfrac18=\tfrac1{16}$$
+@@ final | Final answer
+**Option D - 1/16.**
+@@ option A | incorrect
+An error rate of one half would mean that the receiver does no better than guessing.
+@@ option B | incorrect
+This is far larger than the small overlap area that exists below 1.
+@@ option C | incorrect
+One eighth is the conditional error for bit 1, before weighting by 1/2.
+@@ option D | correct
+Only bit 1 can be wrong, with conditional probability one eighth.
+@@ takeaways | GATE takeaway
+Weight each conditional error by its prior.
+
+=== 2013 | EC | 1 | EC | 59
+status: review
+derived: B
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: optimum threshold
+With equal priors the threshold is where the two pdfs cross.
+@@ formulas | Key formulas
+$f_0(\tau)=f_1(\tau)$
+@@ understanding | Understanding the question
+Write the two straight lines in the overlap region and intersect them.
+@@ solution | Step-by-step solution
+**Step 1:** in $0<y<1$: $f_0(y)=1-y$.
+
+**Step 2:** the rising side of bit 1: $f_1(y)=\dfrac y4$.
+
+**Step 3:**
+$$1-y=\frac y4\Rightarrow y=\frac45$$
+@@ final | Final answer
+**Option B - 4/5.**
+@@ option A | incorrect
+At 0.5 the pdf of bit 0 is still larger, so deciding 1 adds errors.
+@@ option B | correct
+The two densities are equal here, which minimises the total error area.
+@@ option C | incorrect
+At 1 the pdf of bit 0 is zero and bit 1 is being wrongly rejected.
+@@ option D | incorrect
+Above 1 only bit 1 can occur, so this increases its errors.
+@@ takeaways | GATE takeaway
+Equal priors: threshold at the pdf crossing.
+
+=== 2013 | EC | 1 | EC | 60
+status: review
+derived: D
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: circuits with ideal voltage sources
+The voltage source fixes the node voltage, so each branch current follows at once.
+@@ understanding | Understanding the question
+Find the currents in the resistors and apply KCL at the top node.
+@@ solution | Step-by-step solution
+**Step 1:** the top node is at 10 V, so $I_{1\Omega}=10$ A and $I_{2\Omega}=5$ A.
+
+**Step 2 - KCL:** $2=10+5+I_S\Rightarrow I_S=-13$ A.
+
+**Step 3:** the 2 A flows up through 5 Ω, so
+$$V_S=10+2\times5=20\text{ V}$$
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+Both signs are opposite to the reference directions marked in the figure.
+@@ option B | incorrect
+These values ignore the current taken by one of the resistors.
+@@ option C | incorrect
+The 2 Ω current of 5 A has not been included in the node equation.
+@@ option D | correct
+The source delivers 13 A against the arrow and the current source sees 20 V.
+@@ takeaways | GATE takeaway
+A resistor in series with a current source changes only its voltage.
+
+=== 2013 | EC | 1 | EC | 61
+status: review
+derived: C
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: ideal voltage source across a load
+The resistor voltage equals the source voltage whatever else is connected.
+@@ formulas | Key formulas
+$I=\dfrac VR$
+@@ understanding | Understanding the question
+Read the voltage across the 1 Ω resistor directly.
+@@ solution | Step-by-step solution
+**Step 1:** the 1 Ω resistor is directly across the ideal 10 V source.
+
+**Step 2:**
+$$I=\frac{10}{1}=10\text{ A}$$
+
+The current source and other resistors cannot change this voltage.
+@@ final | Final answer
+**Option C - 10 A.**
+@@ option A | incorrect
+2 A is the value of the current source, which mostly does not matter here.
+@@ option B | incorrect
+This results from treating the circuit as if the voltage source were removed.
+@@ option C | correct
+The ideal source holds 10 V across the 1 Ω resistor, so ten amperes flow through it.
+@@ option D | incorrect
+This wrongly adds the current source value to the resistor current.
+@@ takeaways | GATE takeaway
+Parallel elements across an ideal voltage source are independent.
+
+=== 2013 | EC | 1 | EC | 62
+status: review
+derived: C
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: Snell's law and wave vectors
+The angle follows from Snell's law, and the field is perpendicular to the direction of travel.
+@@ formulas | Key formulas
+$\sin\theta_i=\sqrt{\varepsilon_{r2}}\sin\theta_t$, $\qquad k_0=\dfrac{2\pi}{\lambda}$
+@@ understanding | Understanding the question
+Find the incidence angle, the wave number and a field direction normal to it.
+@@ solution | Step-by-step solution
+**Step 1:**
+$$\sin\theta_i=\sqrt{4.5}\sin19.2°=0.698\Rightarrow\theta_i\approx45°$$
+
+**Step 2:** $k_0=\dfrac{2\pi}{600\,\mu\text m}=\dfrac{\pi\times10^4}{3}$ rad/m
+
+**Step 3:** $\hat k_i=\dfrac{\hat a_x+\hat a_z}{\sqrt2}$, giving phase $\dfrac{\pi\times10^4(x+z)}{3\sqrt2}$.
+
+**Step 4:** the field must satisfy $\vec E\cdot\hat k=0$: $(\hat a_x-\hat a_z)/\sqrt2$.
+@@ final | Final answer
+**Option C.**
+@@ option A | incorrect
+An incidence angle of 60 degrees does not satisfy Snell's law here.
+@@ option B | incorrect
+This wave travels only along z and its field is not as drawn.
+@@ option C | correct
+Angle, phase and field direction all agree with the figure.
+@@ option D | incorrect
+Both the angle and the direction of propagation are wrong.
+@@ takeaways | GATE takeaway
+Check E · k = 0 for any plane wave option.
+
+=== 2013 | EC | 1 | EC | 63
+status: review
+derived: A
+note: No official key; option A's sign differs from the strict result, which has a negative coefficient.
+@@ concept | Concept: parallel polarisation reflection
+The Fresnel coefficient depends on the impedances and on both angles.
+@@ formulas | Key formulas
+$\Gamma_\parallel=\dfrac{\eta_2\cos\theta_t-\eta_1\cos\theta_i}{\eta_2\cos\theta_t+\eta_1\cos\theta_i}$
+@@ understanding | Understanding the question
+Compute the reflection coefficient and attach the reflected wave direction.
+@@ solution | Step-by-step solution
+**Step 1:** $\eta_2=\eta_1/\sqrt{4.5}=0.471\eta_1$.
+
+**Step 2:**
+$$\Gamma=\frac{0.471(0.944)-0.707}{0.471(0.944)+0.707}=-0.23$$
+
+**Step 3:** the reflected wave goes toward $+x$, $-z$: phase $(x-z)$.
+
+**Note:** strictly the reflected field is $-0.23\dfrac{E_0}{\sqrt2}(\hat a_x+\hat a_z)$, which is the direction drawn in the figure. Option A has the correct magnitude, direction of travel and polarisation line.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It has the magnitude 0.23 and the correct reflected direction of propagation.
+@@ option B | incorrect
+Total reflection with propagation only along z does not fit a dielectric boundary.
+@@ option C | incorrect
+The magnitude 0.44 does not follow from the Fresnel formula for this case.
+@@ option D | incorrect
+The phase describes the incident direction and the magnitude is unity.
+@@ takeaways | GATE takeaway
+For parallel polarisation use cos θt with η2 and cos θi with η1.
+
+=== 2013 | EC | 1 | EC | 64
+status: review
+derived: A
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: state equations from a signal flow graph
+Take each integrator output as a state and write its input.
+@@ understanding | Understanding the question
+Write the node signals in order and identify the integrator inputs.
+@@ solution | Step-by-step solution
+Let $x_1,x_2$ be the outputs of the two $1/s$ branches.
+
+**Step 1:** node 1: $u+x_1$; node 2: $-(u+x_1)$, so $\dot x_1=-x_1-u$.
+
+**Step 2:** node 3: node 2 $+\,x_2=-x_1+x_2-u$.
+
+**Step 3:** node 4 $=x_1-x_2+u$, so $\dot x_2=x_1-x_2+u$.
+
+**Step 4:** $y=$ node 4 $=x_1-x_2+u$.
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It matches both state equations and the output equation exactly.
+@@ option B | incorrect
+The coupling from x1 into the second state has the wrong sign.
+@@ option C | incorrect
+Both the coupling term and the direct term have wrong signs.
+@@ option D | incorrect
+The coupling appears in the wrong row and the direct term is negative.
+@@ takeaways | GATE takeaway
+State variable = output of each integrator.
+
+=== 2013 | EC | 1 | EC | 65
+status: review
+derived: A
+note: The source PDF has no official answer key. This answer was solved independently and has not been checked against an official key.
+@@ concept | Concept: exponential of a Jordan-type matrix
+Split A into a multiple of the identity plus a nilpotent part.
+@@ formulas | Key formulas
+$e^{(-I+N)t}=e^{-t}(I+Nt)$ when $N^2=0$
+@@ understanding | Understanding the question
+Separate the diagonal part and expand the remainder.
+@@ solution | Step-by-step solution
+**Step 1:** $A=-I+N$ with $N=\begin{bmatrix}0&0\\1&0\end{bmatrix}$.
+
+**Step 2:** $N^2=0$, so
+$$e^{At}=e^{-t}(I+Nt)$$
+
+**Step 3:**
+$$e^{At}=\begin{bmatrix}e^{-t}&0\\te^{-t}&e^{-t}\end{bmatrix}$$
+@@ final | Final answer
+**Option A.**
+@@ option A | correct
+It equals the identity at t = 0 and has the off-diagonal term with the right sign.
+@@ option B | incorrect
+The sign of the t e^(−t) term is opposite to the entry 1 in the matrix A.
+@@ option C | incorrect
+At t = 0 this is not the identity matrix, so it cannot be correct.
+@@ option D | incorrect
+The off-diagonal term is in the wrong corner and has the wrong sign.
+@@ takeaways | GATE takeaway
+φ(0) = I and φ′(0) = A: a quick two-step test.

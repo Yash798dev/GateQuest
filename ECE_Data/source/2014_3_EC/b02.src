@@ -1,0 +1,438 @@
+@Q 23 | Analog Circuits | Diode Circuits | Medium | 50
+The figure shows a half-wave rectifier. The diode D is ideal. The average steady-state current (in Amperes) through the diode is approximately ____________.
+#FIG 50 0.35 0.702 0.70 0.796 | Half-wave rectifier with 10 sin ωt at 50 Hz, 100 Ω load and 4 mF capacitor
+%C rectifier with capacitor filter :: In steady state the capacitor's average current is zero, so the diode average equals the load average.
+%M $I_{D,avg}=I_{R,avg}\approx\dfrac{V_m}{R}$
+%U Find the DC output voltage and the load current.
+%S **Step 1 - compare time constants:**
+$$RC=100\times4\times10^{-3}=0.4\text{ s}\gg T=20\text{ ms}$$
+So the output stays almost constant at the peak, $V_o\approx10$ V.
+
+**Step 2 - load current:** $I_R=10/100=0.1$ A.
+
+**Step 3 - charge balance:** over one period the capacitor gains and loses equal charge, so
+$$I_{D,avg}=I_R=0.1\text{ A}$$
+%F **0.1 A**
+%X Using $V_m/(\pi R)$, which applies only **without** the capacitor.
+%T Large capacitor: output ≈ peak, and average diode current equals load current.
+@Q 24 | Digital Circuits | Data Converters | Easy | 50
+An analog voltage in the range 0 to 8 V is divided in 16 equal intervals for conversion to 4-bit digital output. The maximum quantization error (in V) is _________
+%C quantization error :: Representing each interval by its midpoint gives an error of at most half a step.
+%M $\Delta=\dfrac{V_{range}}{2^n}$, $\qquad e_{max}=\dfrac\Delta2$
+%U Find the step size of the 4-bit converter and then halve it to get the worst error.
+%S **Step 1 - step size:**
+$$\Delta=\frac{8}{16}=0.5\text{ V}$$
+
+**Step 2 - maximum error** with mid-interval representation:
+$$\frac\Delta2=0.25\text{ V}$$
+%F **0.25 V**
+%X Quoting the full step 0.5 V, which applies to a truncating converter.
+%T GATE convention: maximum quantization error is half the step size.
+@Q 25 | Digital Circuits | Sequential Circuits | Easy | 51
+The circuit shown in the figure is a
+(A) Toggle Flip Flop
+(B) JK Flip Flop
+(C) SR Latch
+(D) Master-Slave D Flip Flop
+#FIG 51 0.155 0.107 0.775 0.221 | Two D latches in cascade with the second enable driven by the inverted clock
+%C master-slave construction :: Two latches enabled on opposite clock levels behave as an edge-triggered flip-flop.
+%U Recognise the structure formed by two D latches with complementary enables.
+%S **Clock high:** the first latch (master) is transparent and follows D. The second is disabled and holds.
+
+**Clock low:** the master holds, and the second latch (slave) copies it.
+
+The output therefore changes only at the **falling edge**: a **master-slave D flip-flop**.
+%F **Option D.**
+%oA A toggle flip-flop needs feedback from the output to the input, which is absent.
+%oB There are no J and K inputs or cross feedback in this circuit.
+%oC An SR latch has set and reset inputs and no clocked master-slave pair.
+%oD Complementary enables on two cascaded D latches give exactly this flip-flop.
+%T Master and slave must never be transparent at the same time.
+@Q 26 | Digital Circuits | Combinational Circuits | Medium | 51
+Consider the multiplexer based logic circuit shown in the figure.
+
+Which one of the following Boolean functions is realized by the circuit?
+(A) $F=W\overline{S_1}\,\overline{S_2}$
+(B) $F=WS_1+WS_2+S_1S_2$
+(C) $F=\overline{W}+S_1+S_2$
+(D) $F=W\oplus S_1\oplus S_2$
+#FIG 51 0.315 0.346 0.715 0.458 | Two cascaded 2:1 multiplexers with select lines S1 and S2
+%C MUX as XOR :: A 2:1 MUX with inputs A and A' and select S gives A XOR S.
+%M $Y=\overline SI_0+SI_1$
+%U Evaluate the output of each multiplexer in turn.
+%S **Step 1 - first MUX:**
+$$Y_1=\overline{S_1}W+S_1\overline W=W\oplus S_1$$
+
+**Step 2 - second MUX** has inputs $Y_1$ and $\overline{Y_1}$:
+$$F=\overline{S_2}Y_1+S_2\overline{Y_1}=Y_1\oplus S_2$$
+
+**Step 3:**
+$$F=W\oplus S_1\oplus S_2$$
+%F **Option D.**
+%oA A single AND term would be 1 for only one input combination, unlike this circuit.
+%oB This is the majority function, but the circuit is a parity function.
+%oC With W = 0 and both selects 0 the circuit outputs 0, not 1.
+%oD Each multiplexer acts as an XOR gate, giving a three-input XOR.
+%T MUX with (A, A') on its data lines = XOR with the select line.
+@Q 27 | Networks, Signals and Systems | Discrete-time Signals | Medium | 51
+Let $x(t)=\cos(10\pi t)+\cos(30\pi t)$ be sampled at 20 Hz and reconstructed using an ideal low-pass filter with cut-off frequency of 20 Hz. The frequency/frequencies present in the reconstructed signal is/are
+(A) 5 Hz and 15 Hz only
+(B) 10 Hz and 15 Hz only
+(C) 5 Hz, 10 Hz and 15 Hz only
+(D) 5 Hz only
+%C sampling and images :: Sampling repeats each frequency at k·fs ± f.
+%M Images of $f_0$: $kf_s\pm f_0$
+%U List all images below the filter cut-off.
+%S **Step 1 - signal frequencies:** 5 Hz and 15 Hz. $f_s=20$ Hz.
+
+**Step 2 - images.**
+
+| Original | Components up to 20 Hz |
+|---|---|
+| 5 Hz | 5, $20-5=15$ |
+| 15 Hz | 15, $20-15=5$ |
+
+**Step 3:** the filter passes 5 Hz and 15 Hz. The next images are at 25 Hz and above and are removed.
+%F **Option A.**
+%X Assuming aliasing removes 15 Hz. The filter cut-off (20 Hz) is above $f_s/2$, so the image at 15 Hz also passes.
+%oA Both frequencies lie below 20 Hz, one as original and one as image of the other.
+%oB No combination of 5, 15 and 20 produces a 10 Hz component.
+%oC There is no 10 Hz term in the sampled spectrum below the cut-off.
+%oD The 15 Hz component is also present, since the filter extends to 20 Hz.
+%T Always compare the filter cut-off with fs/2, not just the signal with fs/2.
+@Q 28 | Networks, Signals and Systems | LTI Systems | Medium | 51
+For an all-pass system $H(z)=\dfrac{(z^{-1}-b)}{(1-az^{-1})}$, where $\left|H(e^{-j\omega})\right|=1$, for all ω. If $\mathrm{Re}(a)\ne0$, $\mathrm{Im}(a)\ne0$, then b equals
+(A) $a$
+(B) $a^*$
+(C) $1/a^*$
+(D) $1/a$
+%C all-pass structure :: The zero of an all-pass filter is the conjugate reciprocal of its pole.
+%M $H(z)=\dfrac{z^{-1}-a^*}{1-az^{-1}}$
+%U Find b so that the magnitude is one at every frequency.
+%S **Step 1:** with $z=e^{j\omega}$ and $b=a^*$:
+$$|e^{-j\omega}-a^*|=|e^{j\omega}-a|$$
+
+**Step 2:** multiply by $|e^{-j\omega}|=1$:
+$$|e^{j\omega}-a|=|1-ae^{-j\omega}|$$
+
+So numerator and denominator have equal magnitude and $|H|=1$. Hence $b=a^*$.
+%F **Option B - $a^*$.**
+%oA For complex a, choosing b = a does not keep the magnitude constant.
+%oB The conjugate makes numerator and denominator magnitudes identical at all frequencies.
+%oC This places the zero so that numerator and denominator differ by a varying factor.
+%oD The reciprocal without conjugation also fails for complex values of a.
+%T All-pass: pole at p, zero at 1/p*.
+@Q 29 | Networks, Signals and Systems | Discrete-time Signals | Medium | 52
+A modulated signal is $y(t)=m(t)\cos(40000\pi t)$, where the baseband signal $m(t)$ has frequency components less than 5 kHz only. The minimum required rate (in kHz) at which $y(t)$ should be sampled to recover $m(t)$ is _______.
+%C bandpass sampling :: A carrier that is a multiple of the sampling rate folds the message straight down to baseband.
+%M Samples: $y(nT_s)=m(nT_s)\cos(2\pi f_cnT_s)$
+%U Find the smallest sampling rate that preserves m(t).
+%S **Step 1:** $f_c=20$ kHz, message bandwidth 5 kHz.
+
+**Step 2:** $m(t)$ itself needs at least $2\times5=10$ kHz.
+
+**Step 3 - try $f_s=10$ kHz:**
+$$\cos\left(2\pi\cdot20000\cdot\frac{n}{10000}\right)=\cos(4\pi n)=1$$
+
+So $y(nT_s)=m(nT_s)$: the samples are exactly the samples of the message.
+%F **10 kHz**
+%X Using $2f_{max}=50$ kHz, which is needed to rebuild $y(t)$ without knowing it is bandpass.
+%T For bandpass signals the minimum rate depends on bandwidth, not the highest frequency.
+@Q 30 | Control Systems | Transfer Function, Block Diagram and Signal Flow Graph | Easy | 52
+Consider the following block diagram in the figure.
+
+The transfer function $\dfrac{C(s)}{R(s)}$ is
+(A) $\dfrac{G_1G_2}{1+G_1G_2}$
+(B) $G_1G_2+G_1+1$
+(C) $G_1G_2+G_2+1$
+(D) $\dfrac{G_1}{1+G_1G_2}$
+#FIG 52 0.15 0.198 0.795 0.304 | Block diagram with G1, G2 and feed-forward paths from R into both summers
+%C feed-forward paths :: With no loops, the transfer function is the sum of the gains of all forward paths.
+%U Add the gains of every path from R to C.
+%S The arrows from $R$ go **into** the summers, so these are feed-forward paths and there is no loop.
+
+| Path | Gain |
+|---|---|
+| through $G_1$ and $G_2$ | $G_1G_2$ |
+| into the first summer, through $G_2$ | $G_2$ |
+| directly into the last summer | $1$ |
+
+$$\frac CR=G_1G_2+G_2+1$$
+%F **Option C.**
+%oA There is no feedback loop, so no denominator of this form can appear.
+%oB The direct path into the first summer passes through G2 and not through G1.
+%oC It is the sum of the three forward path gains in the diagram.
+%oD This is a closed-loop form, but all the branches here feed forward.
+%T Follow arrow directions before assuming a loop.
+@Q 31 | Control Systems | Transient and Steady-state Analysis | Medium | 52
+The input $-3e^{2t}u(t)$, where $u(t)$ is the unit step function, is applied to a system with transfer function $\dfrac{s-2}{s+3}$. If the initial value of the output is −2, then the value of the output at steady state is _______.
+%C pole-zero cancellation :: The zero at s = 2 cancels the growing input mode, leaving only decaying terms.
+%U Find the output as time goes to infinity.
+%S **Step 1 - input transform:** $R(s)=\dfrac{-3}{s-2}$.
+
+**Step 2 - forced response:**
+$$Y_f(s)=\frac{s-2}{s+3}\cdot\frac{-3}{s-2}=\frac{-3}{s+3}$$
+
+**Step 3 - natural response** from the initial condition has the same pole, $Ke^{-3t}$. The total is
+$$y(t)=-2e^{-3t}$$
+
+**Step 4:** $y(\infty)=0$
+%F **0**
+%X Thinking the output must blow up because the input grows. The system zero blocks that mode.
+%T A transfer zero at s = a completely blocks an input e^(at).
+@Q 32 | Communications | Analog Communications | Medium | 52
+The phase response of a passband waveform at the receiver is given by
+$$\varphi(f)=-2\pi\alpha(f-f_c)-2\pi\beta f_c$$
+where $f_c$ is the centre frequency, and α and β are positive constants. The actual signal propagation delay from the transmitter to receiver is
+(A) $\dfrac{\alpha-\beta}{\alpha+\beta}$
+(B) $\dfrac{\alpha\beta}{\alpha+\beta}$
+(C) $\alpha$
+(D) $\beta$
+%C group delay and phase delay :: The information travels with the envelope, whose delay is the group delay.
+%M $\tau_g=-\dfrac{1}{2\pi}\dfrac{d\varphi}{df}$, $\qquad\tau_p=-\dfrac{\varphi(f_c)}{2\pi f_c}$
+%U Find the delay experienced by the signal's envelope.
+%S **Step 1 - group delay:**
+$$\tau_g=-\frac1{2\pi}\frac{d\varphi}{df}=\alpha$$
+
+**Step 2 - phase delay** at the carrier: $\tau_p=\beta$. This is only the delay of the carrier's phase.
+
+**Step 3:** the message is in the envelope, so the signal delay is **α**.
+%F **Option C - α.**
+%oA This ratio has no meaning as a delay and does not follow from the phase slope.
+%oB This combination of the two constants is not produced by either delay formula.
+%oC The slope of the phase response gives the delay of the information.
+%oD β is the phase delay of the carrier, which carries no information.
+%T Envelope → group delay (slope). Carrier → phase delay (ratio).
+@Q 33 | Communications | Analog Communications | Easy | 52
+Consider an FM signal $f(t)=\cos[2\pi f_ct+\beta_1\sin2\pi f_1t+\beta_2\sin2\pi f_2t]$. The maximum deviation of the instantaneous frequency from the carrier frequency $f_c$ is
+(A) $\beta_1f_1+\beta_2f_2$
+(B) $\beta_1f_2+\beta_2f_1$
+(C) $\beta_1+\beta_2$
+(D) $f_1+f_2$
+%C instantaneous frequency :: It is the derivative of the total phase divided by 2π.
+%M $f_i=\dfrac1{2\pi}\dfrac{d\theta}{dt}$
+%U Differentiate the phase and find the largest departure from the carrier.
+%S **Step 1:**
+$$f_i=f_c+\beta_1f_1\cos2\pi f_1t+\beta_2f_2\cos2\pi f_2t$$
+
+**Step 2:** the deviation is largest when both cosines equal 1 together:
+$$\Delta f_{max}=\beta_1f_1+\beta_2f_2$$
+%F **Option A.**
+%oA Each tone contributes its own modulation index times its own frequency.
+%oB The indices are paired with the wrong tone frequencies here.
+%oC This sum has units of radians and is a phase deviation, not frequency.
+%oD The tone frequencies alone ignore how strongly each one modulates.
+%T Peak frequency deviation = β × fm for each tone.
+@Q 34 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 52
+Consider an air filled rectangular waveguide with a cross-section of 5 cm × 3 cm. For this waveguide, the cut-off frequency (in MHz) of $TE_{21}$ mode is _________.
+%C waveguide cut-off :: The mode numbers count half-wave variations across each dimension.
+%M $f_c=\dfrac c2\sqrt{\left(\dfrac ma\right)^2+\left(\dfrac nb\right)^2}$
+%U Apply the cut-off formula with m = 2 and n = 1.
+%S **Given:** $a=0.05$ m, $b=0.03$ m.
+
+**Step 1:** $m/a=40$, $n/b=33.33$ per metre.
+
+**Step 2:** $\sqrt{40^2+33.33^2}=52.07$
+
+**Step 3:**
+$$f_c=1.5\times10^8\times52.07=7.81\times10^9\text{ Hz}=7810\text{ MHz}$$
+%F **7810 MHz**
+%T c/2 = 1.5 × 10⁸ m/s; keep dimensions in metres.
+@Q 35 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Medium | 53
+In the following figure, the transmitter Tx sends a wideband modulated RF signal via a coaxial cable to the receiver Rx. The output impedance $Z_T$ of Tx, the characteristic impedance $Z_0$ of the cable and the input impedance $Z_R$ of Rx are all real.
+
+Which one of the following statements is **TRUE** about the distortion of the received signal due to impedance mismatch?
+(A) The signal gets distorted if $Z_R\ne Z_0$, irrespective of the value of $Z_T$
+(B) The signal gets distorted if $Z_T\ne Z_0$, irrespective of the value of $Z_R$
+(C) Signal distortion implies impedance mismatch at both ends: $Z_T\ne Z_0$ and $Z_R\ne Z_0$
+(D) Impedance mismatches do NOT result in signal distortion but reduce power transfer efficiency
+#FIG 53 0.288 0.135 0.775 0.216 | Transmitter and receiver connected by a coaxial cable of characteristic impedance Z0
+%C multiple reflections :: Distortion comes from delayed echoes reaching the receiver, which need two reflections.
+%M $\Gamma=\dfrac{Z-Z_0}{Z+Z_0}$, echo amplitude $\propto\Gamma_R\Gamma_T$
+%U Decide when a delayed copy of the signal reaches the receiver.
+%S **Step 1:** the wave reaches Rx. If $Z_R\ne Z_0$, part is reflected back.
+
+**Step 2:** the reflected wave reaches Tx. If $Z_T\ne Z_0$, part is reflected **again** towards Rx.
+
+**Step 3:** that echo arrives late and overlaps the direct signal, distorting a wideband signal.
+
+With either end matched, the echo never returns. So distortion requires mismatch at **both** ends.
+%F **Option C.**
+%oA If the transmitter is matched, the reflection from the receiver is absorbed there.
+%oB If the receiver is matched, nothing is reflected in the first place.
+%oC Only two reflections can create a delayed copy at the receiver.
+%oD Double mismatch produces echoes, which certainly distort a wideband signal.
+%T One matched end is enough to stop echoes.
+@Q 36 | Engineering Mathematics | Calculus | Easy | 53
+The maximum value of $f(x)=2x^3-9x^2+12x-3$ in the interval $0\le x\le3$ is _______.
+%C extrema on a closed interval :: Compare the function at stationary points and at both ends.
+%U Evaluate the function at all candidates and take the largest.
+%S **Step 1:** $f'(x)=6x^2-18x+12=6(x-1)(x-2)$
+
+**Step 2 - candidates:**
+
+| $x$ | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| $f(x)$ | −3 | 2 | 1 | **6** |
+
+The largest value is at the end point $x=3$.
+%F **6**
+%X Stopping at the local maximum $f(1)=2$ and forgetting the end points.
+%T On a closed interval, always test the end points.
+@Q 37 | Engineering Mathematics | Linear Algebra | Medium | 53
+Which one of the following statements is NOT true for a square matrix A?
+(A) If A is upper triangular, the eigenvalues of A are the diagonal elements of it
+(B) If A is real symmetric, the eigenvalues of A are always real and positive
+(C) If A is real, the eigenvalues of A and $A^T$ are always the same
+(D) If all the principal minors of A are positive, all the eigenvalues of A are also positive
+%C properties of eigenvalues :: A real symmetric matrix has real eigenvalues, but they need not be positive.
+%U Find the statement that can be shown false with a simple example.
+%S **Counter-example for (B):**
+$$A=\begin{bmatrix}-1&0\\0&-2\end{bmatrix}$$
+It is real symmetric, yet its eigenvalues are $-1$ and $-2$.
+
+(A) and (C) are standard facts. (D) is the positive-definiteness test intended for symmetric matrices.
+%F **Option B.**
+%oA The characteristic determinant of a triangular matrix is the product along the diagonal.
+%oB Symmetry guarantees real eigenvalues but says nothing about their sign.
+%oC A matrix and its transpose share the same characteristic polynomial.
+%oD This is the principal-minor test as intended for symmetric matrices.
+%T Symmetric ⇒ real. Positive definite ⇒ real and positive.
+@Q 38 | Engineering Mathematics | Probability and Statistics | Medium | 53
+A fair coin is tossed repeatedly till both head and tail appear at least once. The average number of tosses required is ______ .
+%C waiting time :: After the first toss, you wait for the opposite face, a geometric variable with mean 2.
+%M $E[\text{geometric}]=1/p$
+%U Find the expected number of tosses until both faces have been seen.
+%S **Step 1:** the first toss shows one face. That is 1 toss.
+
+**Step 2:** now wait for the **other** face. Each toss succeeds with $p=\tfrac12$, so the expected wait is $1/p=2$.
+
+**Step 3:**
+$$E=1+2=3$$
+%F **3**
+%T Break a waiting problem into stages and add the expected times.
+@Q 39 | Engineering Mathematics | Probability and Statistics | Medium | 53
+Let $X_1$, $X_2$, and $X_3$ be independent and identically distributed random variables with the uniform distribution on [0, 1]. The probability $P\{X_1+X_2\le X_3\}$ is ________.
+%C geometric probability :: The probability equals the volume of the region inside the unit cube.
+%U Condition on X3 and find the area of the triangle below it.
+%S **Step 1:** fix $X_3=z$. We need $X_1+X_2\le z$.
+
+**Step 2:** in the unit square this region is a right triangle of area $z^2/2$.
+
+**Step 3 - average over $z$:**
+$$P=\int_0^1\frac{z^2}{2}\,dz=\frac16=0.167$$
+%F **0.167**
+%T P(sum of n uniforms ≤ 1) = 1/n!; here the volume is 1/6.
+@Q 40 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 54
+Consider the building block called 'Network N' shown in the figure. Let C = 100 µF and R = 10 kΩ.
+
+Two such blocks are connected in cascade, as shown in the figure.
+
+The transfer function $\dfrac{V_3(s)}{V_1(s)}$ of the cascaded network is
+(A) $\dfrac{s}{1+s}$
+(B) $\dfrac{s^2}{1+3s+s^2}$
+(C) $\left(\dfrac{s}{1+s}\right)^2$
+(D) $\dfrac{s}{2+s}$
+#FIG 54 0.37 0.104 0.70 0.214 | Network N: series capacitor C and shunt resistor R
+#FIG 54 0.37 0.261 0.70 0.359 | Two Network N blocks in cascade
+%C loading between stages :: A second RC section draws current from the first, so the transfer functions cannot simply be multiplied.
+%M $sRC=s$ here, since $RC=10^4\times10^{-4}=1$ s
+%U Analyse the two sections together with node equations.
+%S **Step 1 - element values:** $RC=1$ s, so in units of $R$ the capacitor impedance is $1/s$.
+
+**Step 2 - second section:** with $V_x$ at the middle node,
+$$V_3=V_x\frac{s}{1+s}$$
+
+**Step 3 - KCL at the middle node:**
+$$s(V_1-V_x)=V_x+V_x\frac{s}{1+s}$$
+
+**Step 4:**
+$$V_x=\frac{s(1+s)}{s^2+3s+1}V_1$$
+
+**Step 5:**
+$$\frac{V_3}{V_1}=\frac{s^2}{s^2+3s+1}$$
+%F **Option B.**
+%X Squaring the single-stage result (option C), which ignores loading.
+%oA This is the response of a single block and not of the cascade.
+%oB The middle term 3s shows the loading of the first stage by the second.
+%oC Simple multiplication is valid only if a buffer separates the two stages.
+%oD The order of the cascade is two, so a first-order answer is impossible.
+%T Without a buffer, never multiply stage transfer functions.
+@Q 41 | Networks, Signals and Systems | Circuit Analysis | Medium | 54
+In the circuit shown in the figure, the value of node voltage $V_2$ is
+(A) 22 + j 2 V
+(B) 2 + j 22 V
+(C) 22 − j 2 V
+(D) 2 − j 22 V
+#FIG 54 0.295 0.475 0.76 0.655 | Supernode circuit with a 10 V source between V1 and V2, 4 A current source, capacitor, resistors and inductor
+%C supernode :: A voltage source between two non-reference nodes gives a constraint and one combined KCL equation.
+%M $V_1-V_2=10$; KCL around both nodes together
+%U Write the supernode equation and solve for V2.
+%S **Step 1 - constraint:** $V_1=V_2+10$.
+
+**Step 2 - KCL for the supernode** (the 4 Ω is inside it and cancels):
+$$4=\frac{V_1}{-j3}+\frac{V_2}{6}+\frac{V_2}{j6}$$
+
+**Step 3 - substitute:**
+$$4-\frac{j10}{3}=V_2\,\frac{1+j}{6}$$
+
+**Step 4:**
+$$V_2=\frac{24-j20}{1+j}=\frac{(24-j20)(1-j)}{2}=2-j22\text{ V}$$
+%F **Option D - 2 − j22 V.**
+%oA The real and imaginary parts are interchanged and one sign is wrong.
+%oB The imaginary part must be negative, from the capacitive branch.
+%oC This swaps the real and imaginary parts of the correct value.
+%oD It satisfies both the supernode KCL and the voltage source constraint.
+%T Elements in parallel with the source inside a supernode do not enter the KCL.
+@Q 42 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 54
+In the circuit shown in the figure, the angular frequency ω (in rad/s), at which the Norton equivalent impedance as seen from terminals b-b′ is purely resistive, is _________.
+#FIG 54 0.34 0.766 0.73 0.866 | 10 cos ωt source with 1 Ω, shunt 0.5 H inductor and series 1 F capacitor to terminals b and b′
+%C resonance of an equivalent impedance :: The impedance is resistive when its imaginary part is zero.
+%M $Z=\dfrac{1}{j\omega C}+\left(R\parallel j\omega L\right)$
+%U Find the equivalent impedance with the source shorted and set its reactance to zero.
+%S **Step 1 - short the voltage source.**
+$$Z=\frac{1}{j\omega}+\frac{j0.5\omega}{1+j0.5\omega}$$
+
+**Step 2 - rationalise:**
+$$\frac{j0.5\omega}{1+j0.5\omega}=\frac{0.25\omega^2+j0.5\omega}{1+0.25\omega^2}$$
+
+**Step 3 - imaginary part zero:**
+$$\frac{0.5\omega}{1+0.25\omega^2}=\frac1\omega$$
+
+**Step 4:** $0.25\omega^2=1\Rightarrow\omega=2$
+%F **2 rad/s**
+%X Using $1/\sqrt{LC}=1.41$, which ignores the resistor.
+%T With R in parallel, resonance shifts away from 1/√(LC).
+@Q 43 | Networks, Signals and Systems | Circuit Analysis | Easy | 55
+For the Y-network shown in the figure, the value of $R_1$ (in Ω) in the equivalent Δ-network is ____.
+#FIG 55 0.345 0.096 0.715 0.327 | Star of 5 Ω, 3 Ω and 7.5 Ω with the equivalent delta shown dotted
+%C star to delta :: Each delta arm is the sum of its two adjacent star arms plus their product over the third.
+%M $R_{12}=R_1+R_2+\dfrac{R_1R_2}{R_3}$
+%U Find the delta resistor between the 5 Ω and 3 Ω terminals.
+%S $R_1$ joins the terminals of the 5 Ω and 3 Ω arms; the third arm is 7.5 Ω.
+
+$$R_1=5+3+\frac{5\times3}{7.5}=8+2=10\ \Omega$$
+%F **10 Ω**
+%T The delta arm opposite a star arm has that arm in the denominator.
+@Q 44 | Electronic Devices | P-N Junction and Zener Diode | Medium | 55
+The donor and acceptor impurities in an abrupt junction silicon diode are $1\times10^{16}$ cm⁻³ and $5\times10^{18}$ cm⁻³, respectively. Assume that the intrinsic carrier concentration in silicon $n_i=1.5\times10^{10}$ cm⁻³ at 300 K, $\dfrac{kT}{q}=26$ mV and the permittivity of silicon $\epsilon_{si}=1.04\times10^{-12}$ F/cm. The built-in potential and the depletion width of the diode under thermal equilibrium conditions, respectively, are
+(A) 0.7 V and $1\times10^{-4}$ cm
+(B) 0.86 V and $1\times10^{-4}$ cm
+(C) 0.7 V and $3.3\times10^{-5}$ cm
+(D) 0.86 V and $3.3\times10^{-5}$ cm
+%C abrupt junction electrostatics :: Built-in potential comes from the doping product; width is set mainly by the lighter side.
+%M $V_{bi}=V_T\ln\dfrac{N_AN_D}{n_i^2}$, $\qquad W=\sqrt{\dfrac{2\epsilon V_{bi}}{q}\left(\dfrac1{N_A}+\dfrac1{N_D}\right)}$
+%U Compute the built-in potential and then the depletion width.
+%S **Step 1:**
+$$V_{bi}=0.026\ln\frac{5\times10^{18}\times10^{16}}{2.25\times10^{20}}=0.026\times33.0=0.86\text{ V}$$
+
+**Step 2:** $N_A\gg N_D$, so $\dfrac1{N_A}+\dfrac1{N_D}\approx10^{-16}$.
+
+**Step 3:**
+$$W=\sqrt{\frac{2\times1.04\times10^{-12}\times0.86}{1.6\times10^{-19}\times10^{16}}}=3.3\times10^{-5}\text{ cm}$$
+%F **Option D.**
+%oA Both values are wrong; 0.7 V is only a typical diode drop, not the built-in value.
+%oB The potential is right but the width is three times too large.
+%oC The width is right but the built-in potential must be about 0.86 V.
+%oD Both follow directly from the given dopings and constants.
+%T For a one-sided junction, use only the lighter doping in the width formula.

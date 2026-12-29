@@ -1,0 +1,1917 @@
+[
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 1,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Choose the most appropriate phrase from the options given below to complete the following sentence.\n\nThe aircraft ______________ take off as soon as its flight plan was filed.",
+    "options": {
+      "A": "is allowed to",
+      "B": "will be allowed to",
+      "C": "was allowed to",
+      "D": "has been allowed to"
+    },
+    "correct_answer": [
+      "C"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Verbal Aptitude - Grammar",
+    "explanation": "**Step 1 - find the clue.** The second clause says \"as soon as its flight plan **was filed**\". That is simple past.\n\n**Step 2 - match the tense.** The take-off permission happened right after the filing, so it also belongs to the past.\n\n**Step 3 - fill the blank.** \"The aircraft **was allowed to** take off as soon as its flight plan was filed.\"\n\n**Option C - was allowed to.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 6,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "\"Is allowed to\" is present tense and clashes with the past event \"was filed\".",
+      "B": "\"Will be allowed to\" points to the future, but the filing has already happened.",
+      "D": "\"Has been allowed to\" is present perfect and cannot be tied to a finished past moment like this."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 2,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Read the statements:\n\nAll women are entrepreneurs.\nSome women are doctors.\n\nWhich of the following conclusions can be logically inferred from the above statements?",
+    "options": {
+      "A": "All women are doctors",
+      "B": "All doctors are entrepreneurs",
+      "C": "All entrepreneurs are women",
+      "D": "Some entrepreneurs are doctors"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Analytical Aptitude - Logical Reasoning",
+    "explanation": "**Step 1 - picture the sets.** \"All women are entrepreneurs\" puts the whole set of women **inside** the set of entrepreneurs.\n\n**Step 2 - add the second fact.** \"Some women are doctors\" means at least one person is both a woman and a doctor.\n\n**Step 3 - combine.** That same person is a woman, so by Step 1 they are an entrepreneur. They are also a doctor. Therefore **at least one entrepreneur is a doctor**.\n\n**Option D - Some entrepreneurs are doctors.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 6,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "\"Some\" women being doctors never tells us that all of them are.",
+      "B": "There may be male doctors who are not entrepreneurs, so this is not forced.",
+      "C": "Entrepreneurs can include people who are not women; the statement cannot be reversed."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 3,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Choose the most appropriate word from the options given below to complete the following sentence.\n\nMany ancient cultures attributed disease to supernatural causes. However, modern science has largely helped _________ such notions.",
+    "options": {
+      "A": "impel",
+      "B": "dispel",
+      "C": "propel",
+      "D": "repel"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Verbal Aptitude - Vocabulary",
+    "explanation": "**Step 1 - read the signal word.** \"However\" tells us modern science acts **against** the old supernatural explanations.\n\n**Step 2 - find the verb used with beliefs.** We **dispel** myths, doubts, fears and notions.\n\n**Step 3 - complete the sentence.** \"Modern science has largely helped **dispel** such notions.\"\n\n**Option B - dispel.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 6,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "\"Impel\" means to urge or force someone into action, not to remove an idea.",
+      "C": "\"Propel\" means to push something forward, the opposite of removing a notion.",
+      "D": "\"Repel\" means to drive back an attacker or to disgust; it is not used for beliefs."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 4,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "The statistics of runs scored in a series by four batsmen are provided in the following table. Who is the most <u>consistent</u> batsman of these four?\n\n| Batsman | Average | Standard deviation |\n|---|---|---|\n| K | 31.2 | 5.21 |\n| L | 46.0 | 6.35 |\n| M | 54.4 | 6.22 |\n| N | 17.9 | 5.90 |",
+    "options": {
+      "A": "K",
+      "B": "L",
+      "C": "M",
+      "D": "N"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Quantitative Aptitude - Statistics",
+    "explanation": "**The reading used by the official key - compare standard deviations**\n\n| Batsman | $\\sigma$ |\n|---|---|\n| K | 5.21 (smallest) |\n| M | 6.22 |\n| N | 5.90 |\n| L | 6.35 |\n\nK has the smallest standard deviation, so the key answer is **K**.\n\n**The stricter statistical reading - compare $\\sigma/\\text{mean}$**\n\n| Batsman | $CV$ |\n|---|---|\n| K | $5.21/31.2 = 0.167$ |\n| L | $6.35/46.0 = 0.138$ |\n| M | $6.22/54.4 = 0.114$ |\n| N | $5.90/17.9 = 0.330$ |\n\nBy this measure **M** is the most consistent, because M's spread is small **relative to** a much higher average.\n\n**Official key: Option A - K** (by standard deviation).",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 6,
+    "verification": "needs_review",
+    "why_others_are_wrong": {
+      "B": "L has the largest standard deviation of the four, so L is not selected by the key.",
+      "C": "M has the lowest coefficient of variation and is the statistically better answer, but the key does not accept it.",
+      "D": "N has a high spread compared with a very low average and is the least consistent by CV."
+    },
+    "review_note": "The official key is K (smallest standard deviation). Judged by the coefficient of variation, M is the most consistent batsman."
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 5,
+    "section": "GA",
+    "type": "NAT",
+    "marks": 1,
+    "question": "What is the next number in the series?\n\n12, 35, 81, 173, 357, ____",
+    "options": null,
+    "correct_answer": null,
+    "subject": "General Aptitude",
+    "topic": "Quantitative Aptitude - Number Series",
+    "explanation": "**Step 1 - take differences.**\n\n| Terms | Difference |\n|---|---|\n| $35-12$ | 23 |\n| $81-35$ | 46 |\n| $173-81$ | 92 |\n| $357-173$ | 184 |\n\n**Step 2 - spot the rule.** The differences double each time: $23, 46, 92, 184$.\n\n**Step 3 - extend.** Next difference $=2\\times184=368$.\n\n$$357+368=725$$\n\n**Check with another view:** each term is $2\\times$ previous $+11$: $2(357)+11=725$.\n\n**725**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 6,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 725.0,
+    "accepted_max": 725.0
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 6,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Find the odd one from the following group:\n\nW,E,K,O  I,Q,W,A  F,N,T,X  N,V,B,D",
+    "options": {
+      "A": "W,E,K,O",
+      "B": "I,Q,W,A",
+      "C": "F,N,T,X",
+      "D": "N,V,B,D"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Analytical Aptitude - Coding",
+    "explanation": "**Step 1 - convert to positions**, adding 26 whenever the alphabet wraps past Z.\n\n| Group | Positions | Gaps |\n|---|---|---|\n| W,E,K,O | 23, 31, 37, 41 | **8, 6, 4** |\n| I,Q,W,A | 9, 17, 23, 27 | **8, 6, 4** |\n| F,N,T,X | 6, 14, 20, 24 | **8, 6, 4** |\n| N,V,B,D | 14, 22, 28, 30 | **8, 6, 2** |\n\n**Step 2 - compare.** Three groups use gaps $8,6,4$. The last one ends with a gap of 2.\n\n**Option D - N,V,B,D.**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 6,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "The gaps from W are 8, 6 and 4, the common pattern (the alphabet wraps after Z).",
+      "B": "The gaps are 8, 6 and 4, so it belongs with the majority.",
+      "C": "The gaps are 8, 6 and 4, the same as the other regular groups."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 7,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "For submitting tax returns, all resident males with annual income below Rs 10 lakh should fill up Form P and all resident females with income below Rs 8 lakh should fill up Form Q. All people with incomes above Rs 10 lakh should fill up Form R, except non residents with income above Rs 15 lakhs, who should fill up Form S. All others should fill Form T. An example of a person who should fill Form T is",
+    "options": {
+      "A": "a resident male with annual income Rs 9 lakh",
+      "B": "a resident female with annual income Rs 9 lakh",
+      "C": "a non-resident male with annual income Rs 16 lakh",
+      "D": "a non-resident female with annual income Rs 16 lakh"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Analytical Aptitude - Logical Reasoning",
+    "explanation": "**Step 1 - list the rules.**\n\n| Form | Who |\n|---|---|\n| P | resident male, income below 10 lakh |\n| Q | resident female, income below 8 lakh |\n| R | income above 10 lakh (except the S group) |\n| S | non-resident, income above 15 lakh |\n| T | everyone else |\n\n**Step 2 - test each person.**\n- Resident male, 9 lakh: below 10, so Form **P**.\n- Resident female, 9 lakh: not below 8, not above 10, so **no rule fits** and she files Form **T**.\n- Non-resident, 16 lakh (male or female): Form **S**.\n\n**Option B - a resident female with annual income Rs 9 lakh.**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 7,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "Income 9 lakh is below the male limit of 10 lakh, so this person files Form P.",
+      "C": "A non-resident earning above 15 lakh is told to file Form S.",
+      "D": "Gender does not matter for Form S, so this person also files Form S."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 8,
+    "section": "GA",
+    "type": "NAT",
+    "marks": 2,
+    "question": "A train that is 280 metres long, travelling at a uniform speed, crosses a platform in 60 seconds and passes a man standing on the platform in 20 seconds. What is the length of the platform in metres?",
+    "options": null,
+    "correct_answer": null,
+    "subject": "General Aptitude",
+    "topic": "Quantitative Aptitude - Time, Speed and Distance",
+    "explanation": "**Given:** train length $=280$ m, time past the man $=20$ s, time across the platform $=60$ s.\n\n**Step 1 - speed from the man.** A man has no length, so the train travels just its own length.\n$$v=\\frac{280}{20}=14 \\text{ m/s}$$\n\n**Step 2 - distance while crossing the platform.**\n$$d=v\\times t=14\\times 60=840 \\text{ m}$$\n\n**Step 3 - remove the train's length.**\n$$L_{platform}=840-280=560 \\text{ m}$$\n\n**Shortcut:** the time is 3 times longer, so the distance is 3 train lengths; the platform is 2 train lengths $=560$ m.\n\n**560 m**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 7,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 560.0,
+    "accepted_max": 560.0
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 9,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "The exports and imports (in crores of Rs.) of a country from 2000 to 2007 are given in the following bar chart. If the trade deficit is defined as excess of imports over exports, in which year is the trade deficit 1/5th of the exports?",
+    "options": {
+      "A": "2005",
+      "B": "2004",
+      "C": "2007",
+      "D": "2006"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Quantitative Aptitude - Data Interpretation",
+    "explanation": "Read the two bars for each candidate year and compute the ratio.\n\n| Year | Exports | Imports | Deficit | Deficit / Exports |\n|---|---|---|---|---|\n| 2004 | 70 | 80 | 10 | $1/7$ |\n| 2005 | 70 | 90 | 20 | $2/7$ |\n| 2006 | 100 | 120 | 20 | $\\mathbf{1/5}$ |\n| 2007 | 110 | 120 | 10 | $1/11$ |\n\nOnly **2006** gives exactly one fifth.\n\n**Option D - 2006.**",
+    "difficulty": "Easy",
+    "diagram": {
+      "description": "Bar chart of exports and imports from 2000 to 2007",
+      "source_page": 7,
+      "file_path": "/diagrams/ec/2014/2014_1_ec_q09.png",
+      "file_type": "image/png"
+    },
+    "source_page": 7,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "In 2005 the deficit is 20 on exports of 70, which is 2/7 and too large.",
+      "B": "In 2004 the deficit is 10 on exports of 70, which is 1/7.",
+      "C": "In 2007 the deficit is only 10 on exports of 110, which is 1/11."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 10,
+    "section": "GA",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "You are given three coins: one has heads on both faces, the second has tails on both faces, and the third has a head on one face and a tail on the other. You choose a coin at random and toss it, and it comes up heads. The probability that the other face is tails is",
+    "options": {
+      "A": "1/4",
+      "B": "1/3",
+      "C": "1/2",
+      "D": "2/3"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "General Aptitude",
+    "topic": "Quantitative Aptitude - Probability",
+    "explanation": "The \"other face is tails\" only for the normal coin HT.\n\n**Step 1 - chance of seeing heads with each coin.**\n\n| Coin | $P(\\text{coin})$ | $P(H\\mid\\text{coin})$ | Product |\n|---|---|---|---|\n| HH | 1/3 | 1 | 1/3 |\n| TT | 1/3 | 0 | 0 |\n| HT | 1/3 | 1/2 | 1/6 |\n\n**Step 2 - total probability of heads.** $P(H)=\\tfrac13+\\tfrac16=\\tfrac12$\n\n**Step 3 - Bayes.**\n$$P(HT\\mid H)=\\frac{1/6}{1/2}=\\frac13$$\n\n**Intuition:** there are 3 equally likely head **faces** (two on HH, one on HT). Only one of them has a tail behind it.\n\n**Option B - 1/3.**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 7,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "1/4 does not arise from any correct conditioning on the observed head.",
+      "C": "1/2 wrongly treats HH and HT as equally likely after a head is seen.",
+      "D": "2/3 is the probability that the other face is also heads, the complement."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 11,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "For matrices of same dimension $M$, $N$ and scalar $c$, which one of these properties DOES NOT ALWAYS hold?",
+    "options": {
+      "A": "$(M^T)^T = M$",
+      "B": "$(cM)^T = c(M)^T$",
+      "C": "$(M+N)^T = M^T + N^T$",
+      "D": "$MN = NM$"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Linear Algebra",
+    "explanation": "**Transpose rules** (always true): transposing twice returns the matrix, constants pass through, and the transpose of a sum is the sum of transposes.\n\n**Multiplication** is different. Take\n$$M=\\begin{bmatrix}0&1\\\\0&0\\end{bmatrix},\\quad N=\\begin{bmatrix}0&0\\\\1&0\\end{bmatrix}$$\n\nThen\n$$MN=\\begin{bmatrix}1&0\\\\0&0\\end{bmatrix},\\qquad NM=\\begin{bmatrix}0&0\\\\0&1\\end{bmatrix}$$\n\nSo $MN\\neq NM$ in general.\n\n**Option D - $MN = NM$ does not always hold.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 8,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "Swapping rows and columns twice restores the original matrix, so this always holds.",
+      "B": "A scalar multiplies every entry, so it is unaffected by transposing.",
+      "C": "Transpose acts entry by entry, so it distributes over addition."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 12,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 1,
+    "question": "In a housing society, half of the families have a single child per family, while the remaining half have two children per family. The probability that a child picked at random, has a sibling is _____",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Engineering Mathematics",
+    "topic": "Probability and Statistics",
+    "explanation": "**Step 1 - choose a convenient size.** Let there be $2n$ families.\n\n**Step 2 - count children.**\n\n| Family type | Families | Children | Have a sibling? |\n|---|---|---|---|\n| one child | $n$ | $n$ | no |\n| two children | $n$ | $2n$ | yes |\n\n**Step 3 - probability.**\n$$P(\\text{sibling})=\\frac{2n}{n+2n}=\\frac23\\approx0.667$$\n\n**0.667**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 8,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 0.65,
+    "accepted_max": 0.68
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 13,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "$C$ is a closed path in the $z$-plane given by $|z| = 3$. The value of the integral $\\displaystyle\\oint_C \\left(\\frac{z^2 - z + 4j}{z+2j}\\right) dz$ is",
+    "options": {
+      "A": "$-4\\pi(1+j2)$",
+      "B": "$4\\pi(3-j2)$",
+      "C": "$-4\\pi(3+j2)$",
+      "D": "$4\\pi(1-j2)$"
+    },
+    "correct_answer": [
+      "C"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Complex Analysis",
+    "explanation": "**Step 1 - find the pole.** $z+2j=0\\Rightarrow z=-2j$. Its distance from the origin is 2, which is less than 3, so it is **inside** $C$.\n\n**Step 2 - evaluate the numerator at the pole.**\n$$f(-2j)=(-2j)^2-(-2j)+4j$$\n$$=-4+2j+4j=-4+6j$$\n\n**Step 3 - multiply by $2\\pi j$.**\n$$I=2\\pi j(-4+6j)=-8\\pi j+12\\pi j^2=-12\\pi-8\\pi j$$\n\n**Step 4 - factor.** $I=-4\\pi(3+2j)$\n\n**Option C - $-4\\pi(3+j2)$.**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 8,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "This would need the numerator at the pole to differ from -4+6j, so it is an arithmetic slip.",
+      "B": "The real part must be negative after multiplying -4+6j by 2 pi j.",
+      "D": "The sign of the real part is wrong; j times 6j gives a negative real number."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 14,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 1,
+    "question": "A real $(4\\times4)$ matrix $A$ satisfies the equation $A^2 = I$, where $I$ is the $(4\\times4)$ identity matrix. The positive eigen value of $A$ is _________.",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Engineering Mathematics",
+    "topic": "Linear Algebra",
+    "explanation": "**Step 1 - start with an eigen pair.** $A\\mathbf{x}=\\lambda\\mathbf{x}$ with $\\mathbf{x}\\neq0$.\n\n**Step 2 - apply $A$ again.**\n$$A^2\\mathbf{x}=\\lambda A\\mathbf{x}=\\lambda^2\\mathbf{x}$$\n\n**Step 3 - use $A^2=I$.**\n$$\\lambda^2\\mathbf{x}=I\\mathbf{x}=\\mathbf{x}\\Rightarrow\\lambda^2=1$$\n\nSo $\\lambda=\\pm1$. The positive one is **1**.\n\n**1**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 8,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 0.99,
+    "accepted_max": 1.01
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 15,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 1,
+    "question": "Let $X_1$, $X_2$, and $X_3$ be independent and identically distributed random variables with the uniform distribution on $[0, 1]$. The probability $P\\{X_1 \\text{ is the largest}\\}$ is ________",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Engineering Mathematics",
+    "topic": "Probability and Statistics",
+    "explanation": "**Symmetry method.** Exactly one of $X_1, X_2, X_3$ is the largest (ties have probability zero). All three have the same chance, so\n$$P(X_1 \\text{ largest})=\\frac13$$\n\n**Check by integration.** If $X_1=x$, both others must be below $x$, with probability $x\\cdot x$:\n$$P=\\int_0^1 x^2\\,dx=\\frac13\\approx0.333$$\n\n**0.333**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 8,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 0.32,
+    "accepted_max": 0.34
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 16,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "For maximum power transfer between two cascaded sections of an electrical network, the relationship between the output impedance $Z_1$ of the first section to the input impedance $Z_2$ of the second section is",
+    "options": {
+      "A": "$Z_2 = Z_1$",
+      "B": "$Z_2 = -Z_1$",
+      "C": "$Z_2 = Z_1^*$",
+      "D": "$Z_2 = -Z_1^*$"
+    },
+    "correct_answer": [
+      "C"
+    ],
+    "subject": "Networks, Signals and Systems",
+    "topic": "Circuit Analysis",
+    "explanation": "Let $Z_1=R_1+jX_1$ and $Z_2=R_2+jX_2$. The power delivered to the second section is\n$$P=\\frac{|V|^2R_2}{(R_1+R_2)^2+(X_1+X_2)^2}$$\n\n**Step 1 - choose the reactance.** $P$ is largest when the reactances cancel: $X_2=-X_1$.\n\n**Step 2 - choose the resistance.** What remains, $\\dfrac{R_2}{(R_1+R_2)^2}$, peaks at $R_2=R_1$.\n\nTogether: $Z_2=R_1-jX_1=Z_1^*$.\n\n**Option C - $Z_2 = Z_1^*$.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 8,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "Equal impedances add the two reactances instead of cancelling them.",
+      "B": "A negative resistance would be needed, which a passive load cannot provide.",
+      "D": "This also demands a negative resistance and is not physically a passive match."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 17,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Consider the configuration shown in the figure which is a portion of a larger electrical network.\n\nFor $R = 1\\ \\Omega$ and currents $i_1 = 2$ A, $i_4 = -1$ A, $i_5 = -4$ A, which one of the following is **TRUE**?",
+    "options": {
+      "A": "$i_6 = 5$ A",
+      "B": "$i_3 = -4$ A",
+      "C": "Data is sufficient to conclude that the supposed currents are impossible",
+      "D": "Data is insufficient to identify the currents $i_2$, $i_3$, and $i_6$"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Networks, Signals and Systems",
+    "topic": "Circuit Analysis",
+    "explanation": "**Step 1 - enclose the whole triangle** in one imaginary boundary. Only three currents cross it: $i_4$, $i_5$ and $i_6$, all marked as entering.\n\n**Step 2 - apply KCL to the boundary.**\n$$i_4+i_5+i_6=0$$\n$$-1+(-4)+i_6=0\\Rightarrow i_6=5\\text{ A}$$\n\n**Step 3 - inner currents.** With $i_1=2$ A, the node equations at the three corners give $i_2=i_1+i_4=1$ A and $i_3=i_2+i_5=-3$ A. These also satisfy the third corner, so everything is consistent.\n\n**Option A - $i_6 = 5$ A.**",
+    "difficulty": "Medium",
+    "diagram": {
+      "description": "Triangle of three resistors R with branch currents i1, i2, i3 and external currents i4, i5, i6",
+      "source_page": 8,
+      "file_path": "/diagrams/ec/2014/2014_1_ec_q17.png",
+      "file_type": "image/png"
+    },
+    "source_page": 8,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "Solving the corner node equations gives i3 = -3 A, which is different from the -4 A stated here.",
+      "C": "All node equations can be satisfied at once, so the currents are possible.",
+      "D": "The currents are fully determined: i2 = 1 A, i3 = -3 A and i6 = 5 A."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 18,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 1,
+    "question": "When the optical power incident on a photodiode is 10 µW and the responsivity is 0.8 A/W, the photocurrent generated (in µA) is ________.",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Electronic Devices",
+    "topic": "Optoelectronic Devices",
+    "explanation": "**Given:** $P_{in}=10$ µW, $R=0.8$ A/W.\n\n**Step 1 - write the definition.** $R=\\dfrac{I_p}{P_{in}}$\n\n**Step 2 - solve for the current.**\n$$I_p=0.8\\ \\frac{\\text{A}}{\\text{W}}\\times 10\\ \\mu\\text{W}=8\\ \\mu\\text{A}$$\n\n**Unit check:** watts cancel and the micro prefix carries through.\n\n**8 µA**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 8,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 7.99,
+    "accepted_max": 8.01
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 19,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "In the figure, assume that the forward voltage drops of the PN diode $D_1$ and Schottky diode $D_2$ are 0.7 V and 0.3 V, respectively. If ON denotes conducting state of the diode and OFF denotes non-conducting state of the diode, then in the circuit,",
+    "options": {
+      "A": "both $D_1$ and $D_2$ are ON",
+      "B": "$D_1$ is ON and $D_2$ is OFF",
+      "C": "both $D_1$ and $D_2$ are OFF",
+      "D": "$D_1$ is OFF and $D_2$ is ON"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "Analog Circuits",
+    "topic": "Diode Circuits",
+    "explanation": "**Idea:** the Schottky diode turns on at a lower voltage (0.3 V), so test it first.\n\n**Step 1 - assume $D_2$ ON and $D_1$ OFF.**\n$$I=\\frac{10-0.3}{1000+20}=9.51\\text{ mA}$$\n\n**Step 2 - voltage at the middle node** (this is what $D_1$ sees).\n$$V=0.3+20\\times 9.51\\times10^{-3}=0.49\\text{ V}$$\n\n**Step 3 - check.** $0.49\\text{ V}<0.7\\text{ V}$, so $D_1$ really is **OFF**. $D_2$ carries a positive current, so it really is **ON**.\n\n**Option D - $D_1$ is OFF and $D_2$ is ON.**",
+    "difficulty": "Medium",
+    "diagram": {
+      "description": "10 V source with 1 kΩ resistor feeding diode D1, then 20 Ω in series with Schottky diode D2",
+      "source_page": 9,
+      "file_path": "/diagrams/ec/2014/2014_1_ec_q19.png",
+      "file_type": "image/png"
+    },
+    "source_page": 9,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "For D1 to conduct the node must reach 0.7 V, but it only reaches about 0.49 V.",
+      "B": "D1 cannot conduct first because D2 has the much lower turn-on voltage.",
+      "C": "With a 10 V source at least one diode must conduct."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 20,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "If fixed positive charges are present in the gate oxide of an n-channel enhancement type MOSFET, it will lead to",
+    "options": {
+      "A": "a decrease in the threshold voltage",
+      "B": "channel length modulation",
+      "C": "an increase in substrate leakage current",
+      "D": "an increase in accumulation capacitance"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Electronic Devices",
+    "topic": "MOS Capacitor and MOSFET",
+    "explanation": "**The physical picture.** An n-channel forms when enough electrons gather under the gate. A positive charge already sitting in the oxide pulls electrons to the surface on its own.\n\n**So the gate has less work to do**: a smaller gate voltage is enough to create the channel.\n\n**In equations:** $Q_{ox}>0$ makes the term $-Q_{ox}/C_{ox}$ negative, lowering $V_{FB}$ and therefore $V_T$.\n\n**Option A - a decrease in the threshold voltage.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 9,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "Channel length modulation depends on the drain voltage changing the pinch-off point.",
+      "C": "Substrate leakage is set by junctions and doping, not by fixed charge in the gate oxide.",
+      "D": "Accumulation capacitance is the oxide capacitance, fixed by thickness and permittivity."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 21,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "A good current buffer has",
+    "options": {
+      "A": "low input impedance and low output impedance",
+      "B": "low input impedance and high output impedance",
+      "C": "high input impedance and low output impedance",
+      "D": "high input impedance and high output impedance"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "Analog Circuits",
+    "topic": "BJT and MOSFET Amplifiers",
+    "explanation": "**At the input:** the source current should flow **into the buffer**, not back into the source resistance. A current takes the easier path, so the input impedance must be **low**.\n\n**At the output:** the buffer should behave like a current source whose current does not leak into its own output resistance. So the output impedance must be **high**.\n\n**Example:** the common-base (or common-gate) stage has exactly these properties.\n\n**Option B - low input impedance and high output impedance.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 9,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "A low output impedance would shunt the output current away from the load.",
+      "C": "This is the description of a good voltage buffer, such as an emitter follower.",
+      "D": "A high input impedance would stop the source current from entering the buffer."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 22,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "In the ac equivalent circuit shown in the figure, if $i_{in}$ is the input current and $R_F$ is very large, the type of feedback is",
+    "options": {
+      "A": "voltage-voltage feedback",
+      "B": "voltage-current feedback",
+      "C": "current-voltage feedback",
+      "D": "current-current feedback"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "Analog Circuits",
+    "topic": "BJT and MOSFET Amplifiers",
+    "explanation": "**Step 1 - output side.** $R_F$ is connected directly to the node $v_{out}$. If we short $v_{out}$ to ground, the feedback disappears. So the **output voltage** is sensed.\n\n**Step 2 - input side.** $R_F$ returns to the source of $M_1$, the same node where $i_{in}$ enters. Signals joined at one node add as **currents**.\n\n**Step 3 - size of the returned signal.** Since $R_F$ is large,\n$$i_f\\approx\\frac{v_{out}}{R_F}$$\na current proportional to the output voltage.\n\nSo it is **voltage-current** feedback (voltage sensing, current mixing, also called shunt-shunt).\n\n**Option B - voltage-current feedback.**",
+    "difficulty": "Medium",
+    "diagram": {
+      "description": "Two-stage MOSFET circuit with feedback resistor RF from vout to the source of M1",
+      "source_page": 9,
+      "file_path": "/diagrams/ec/2014/2014_1_ec_q22.png",
+      "file_type": "image/png"
+    },
+    "source_page": 9,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "Voltage mixing needs the feedback in series with the input, not at the same node.",
+      "C": "Current sensing would require the feedback to be taken in series with the output branch.",
+      "D": "The output is tapped at a voltage node, so it is not current that is sampled."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 23,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 1,
+    "question": "In the low-pass filter shown in the figure, for a cut-off frequency of 5 kHz, the value of $R_2$ (in kΩ) is _____________.",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Analog Circuits",
+    "topic": "Op-amp Circuits",
+    "explanation": "**Given:** $f_c=5$ kHz, $C=10$ nF, $R_1=1$ kΩ.\n\n**Step 1 - transfer function.** Feedback impedance is $R_2\\parallel C=\\dfrac{R_2}{1+j\\omega R_2C}$, so\n$$\\frac{V_o}{V_i}=-\\frac{R_2}{R_1}\\cdot\\frac{1}{1+j\\omega R_2C}$$\n\n**Step 2 - cut-off condition.** The magnitude falls to $1/\\sqrt2$ when $\\omega R_2C=1$.\n\n**Step 3 - solve.**\n$$R_2=\\frac{1}{2\\pi f_cC}=\\frac{1}{2\\pi\\times5000\\times10\\times10^{-9}}=3183\\ \\Omega$$\n\nSo $R_2\\approx3.18$ kΩ.\n\n**3.18 kΩ**",
+    "difficulty": "Easy",
+    "diagram": {
+      "description": "Inverting op-amp low-pass filter with R1 = 1 kΩ, R2 in parallel with C = 10 nF",
+      "source_page": 10,
+      "file_path": "/diagrams/ec/2014/2014_1_ec_q23.png",
+      "file_type": "image/png"
+    },
+    "source_page": 10,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 3.1,
+    "accepted_max": 3.26
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 24,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "In the following circuit employing pass transistor logic, all NMOS transistors are identical with a threshold voltage of 1 V. Ignoring the body-effect, the output voltages at P, Q and R are,",
+    "options": {
+      "A": "4 V, 3 V, 2 V",
+      "B": "5 V, 5 V, 5 V",
+      "C": "4 V, 4 V, 4 V",
+      "D": "5 V, 4 V, 3 V"
+    },
+    "correct_answer": [
+      "C"
+    ],
+    "subject": "Digital Circuits",
+    "topic": "Combinational Circuits",
+    "explanation": "**Stage 1 (node P).** Gate 5 V, input 5 V. The source rises until $V_{GS}=V_T$:\n$$V_P=\\min(5,\\,5-1)=4\\text{ V}$$\n\n**Stage 2 (node Q).** Gate 5 V again, input 4 V:\n$$V_Q=\\min(4,\\,5-1)=4\\text{ V}$$\n\n**Stage 3 (node R).**\n$$V_R=\\min(4,\\,5-1)=4\\text{ V}$$\n\n**Key point:** the limit comes from the **gate** voltage, which is 5 V for every transistor, so the drop happens only once.\n\n**Option C - 4 V, 4 V, 4 V.**",
+    "difficulty": "Medium",
+    "diagram": {
+      "description": "Three series NMOS pass transistors with all gates at 5 V, input 5 V, nodes P, Q and R",
+      "source_page": 10,
+      "file_path": "/diagrams/ec/2014/2014_1_ec_q24.png",
+      "file_type": "image/png"
+    },
+    "source_page": 10,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "The drop does not accumulate because every gate is independently held at 5 V.",
+      "B": "An NMOS cannot pass a full 5 V when its gate is also at 5 V.",
+      "D": "Node P cannot reach 5 V, since the first transistor already loses one threshold."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 25,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "The Boolean expression $(X+Y)(X+\\overline{Y}) + \\overline{(X\\overline{Y}) + \\overline{X}}$ simplifies to",
+    "options": {
+      "A": "$X$",
+      "B": "$Y$",
+      "C": "$XY$",
+      "D": "$X+Y$"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Digital Circuits",
+    "topic": "Combinational Circuits",
+    "explanation": "**Step 1 - first term.** Expanding,\n$$(X+Y)(X+\\overline Y)=X+X\\overline Y+XY+Y\\overline Y=X$$\n\n**Step 2 - second term, De Morgan.**\n$$\\overline{X\\overline Y+\\overline X}=\\overline{X\\overline Y}\\cdot X$$\n$$=(\\overline X+Y)\\cdot X=XY$$\n\n**Step 3 - add.** $X+XY=X(1+Y)=X$\n\n**Quick check:** with $X=0$ both terms are 0; with $X=1$ the first term is 1. So the result is $X$.\n\n**Option A - $X$.**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 10,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "The result does not follow Y; for X = 1, Y = 0 the value is 1.",
+      "C": "XY is only the second term; the first term X still has to be added.",
+      "D": "For X = 0, Y = 1 the expression is 0, but X + Y would be 1."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 26,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 1,
+    "question": "Five JK flip-flops are cascaded to form the circuit shown in Figure. Clock pulses at a frequency of 1 MHz are applied as shown. The frequency (in kHz) of the waveform at **Q3** is __________.",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Digital Circuits",
+    "topic": "Sequential Circuits",
+    "explanation": "**Step 1 - mode of each flip-flop.** $J=K=1$, so every one toggles.\n\n**Step 2 - clock chain.** The 1 MHz clock drives flip-flop 0; its output $Q_0$ clocks flip-flop 1; $Q_1$ clocks flip-flop 2, and so on.\n\n**Step 3 - divide repeatedly.**\n\n| Output | Frequency |\n|---|---|\n| $Q_0$ | 500 kHz |\n| $Q_1$ | 250 kHz |\n| $Q_2$ | 125 kHz |\n| $Q_3$ | **62.5 kHz** |\n\n**62.5 kHz**",
+    "difficulty": "Medium",
+    "diagram": {
+      "description": "Five JK flip-flops with J = K = 1 connected as a ripple counter, clock applied to the first",
+      "source_page": 10,
+      "file_path": "/diagrams/ec/2014/2014_1_ec_q26.png",
+      "file_type": "image/png"
+    },
+    "source_page": 10,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 62.4,
+    "accepted_max": 62.6
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 27,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "A discrete-time signal $x[n] = \\sin(\\pi^2 n)$, $n$ being an integer, is",
+    "options": {
+      "A": "periodic with period $\\pi$.",
+      "B": "periodic with period $\\pi^2$.",
+      "C": "periodic with period $\\pi/2$.",
+      "D": "not periodic."
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "Networks, Signals and Systems",
+    "topic": "Discrete-time Signals",
+    "explanation": "**Step 1 - identify the frequency.** $\\omega_0=\\pi^2$ rad/sample.\n\n**Step 2 - periodicity test.**\n$$\\frac{\\omega_0}{2\\pi}=\\frac{\\pi^2}{2\\pi}=\\frac{\\pi}{2}$$\n\n**Step 3 - conclude.** $\\pi/2$ is irrational, so no integers $N$ and $k$ satisfy $\\pi^2N=2\\pi k$. The sequence never repeats exactly.\n\n**Option D - not periodic.**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 10,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "A period must be an integer number of samples, and pi is not an integer.",
+      "B": "Pi squared is also not an integer, so it cannot be a discrete period.",
+      "C": "Pi over 2 is the frequency ratio, not a period, and it is irrational."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 28,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 1,
+    "question": "Consider two real valued signals, $x(t)$ band-limited to [−500 Hz, 500 Hz] and $y(t)$ band-limited to [−1 kHz, 1 kHz]. For $z(t) = x(t)\\cdot y(t)$, the Nyquist sampling frequency (in kHz) is ______.",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Networks, Signals and Systems",
+    "topic": "Continuous-time Signals",
+    "explanation": "**Step 1 - spectrum of a product.** $Z(f)=X(f)*Y(f)$.\n\n**Step 2 - support of a convolution.** The widths add:\n$$B_z=500+1000=1500\\text{ Hz}$$\n\n**Step 3 - Nyquist rate.**\n$$f_s=2\\times1500=3000\\text{ Hz}=3\\text{ kHz}$$\n\n**3 kHz**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 10,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 2.99,
+    "accepted_max": 3.01
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 29,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 1,
+    "question": "A continuous, linear time-invariant filter has an impulse response $h(t)$ described by\n$$h(t)=\\begin{cases}3 & \\text{for } 0\\le t\\le 3\\\\ 0 & \\text{otherwise}\\end{cases}$$\nWhen a constant input of value 5 is applied to this filter, the steady state output is _____.",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Networks, Signals and Systems",
+    "topic": "LTI Systems",
+    "explanation": "**Step 1 - convolution with a constant.**\n$$y(t)=\\int h(\\tau)\\,x(t-\\tau)\\,d\\tau=5\\int h(\\tau)\\,d\\tau$$\n\n**Step 2 - area of $h(t)$.** It is a rectangle of height 3 and width 3:\n$$\\int h=3\\times3=9$$\n\n**Step 3 - output.** $y_{ss}=5\\times9=45$\n\n**45**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 11,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 44.0,
+    "accepted_max": 46.0
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 30,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 1,
+    "question": "The forward path transfer function of a unity negative feedback system is given by\n$$G(s)=\\frac{K}{(s+2)(s-1)}$$\nThe value of $K$ which will place both the poles of the closed-loop system at the same location, is ______.",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Control Systems",
+    "topic": "Routh-Hurwitz Stability and Root Locus",
+    "explanation": "**Step 1 - characteristic equation.**\n$$(s+2)(s-1)+K=0$$\n$$s^2+s+(K-2)=0$$\n\n**Step 2 - zero discriminant.**\n$$1^2-4(K-2)=0$$\n$$K=\\frac94=2.25$$\n\n**Step 3 - check.** $s^2+s+0.25=(s+0.5)^2$, so both poles are at $s=-0.5$.\n\n**Root-locus view:** this is the breakaway point, midway between the open-loop poles $-2$ and $1$.\n\n**2.25**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 11,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 2.24,
+    "accepted_max": 2.26
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 31,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "Consider the feedback system shown in the figure. The Nyquist plot of $G(s)$ is also shown. Which one of the following conclusions is correct?",
+    "options": {
+      "A": "$G(s)$ is an all-pass filter",
+      "B": "$G(s)$ is a strictly proper transfer function",
+      "C": "$G(s)$ is a stable and minimum-phase transfer function",
+      "D": "The closed-loop system is unstable for sufficiently large and positive $k$"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "Control Systems",
+    "topic": "Frequency Response, Bode and Nyquist Plots",
+    "explanation": "**Step 1 - read the plot.** It is a circle whose centre is to the right of the origin. The origin lies inside it, and it is traversed **clockwise**. For small gain the point $-1$ is outside.\n\n**Step 2 - increase the gain.** The plot of $kG(j\\omega)$ is the same circle scaled by $k$. Its leftmost point is a negative real number, so for large $k$ it moves to the left of $-1$.\n\n**Step 3 - apply Nyquist.** The circle then encircles $-1$ clockwise, $N\\ge1$, so $Z=N+P\\ge1$: the closed loop has a right-half-plane pole and is **unstable**.\n\n**Option D - unstable for sufficiently large positive $k$.**",
+    "difficulty": "Medium",
+    "diagram": {
+      "description": "Unity feedback loop with gain k and G(s), with the Nyquist plot of G(jω), a circle that contains +1 but not −1",
+      "source_page": 11,
+      "file_path": "/diagrams/ec/2014/2014_1_ec_q31.png",
+      "file_type": "image/png"
+    },
+    "source_page": 11,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "An all-pass plot is a circle centred at the origin; this one is shifted to the right.",
+      "B": "A strictly proper function tends to zero at high frequency, but this plot does not end at the origin.",
+      "C": "The plot circles the origin clockwise, which signals a right-half-plane zero (or worse), not minimum phase."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 32,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 1,
+    "question": "In a code-division multiple access (CDMA) system with $N = 8$ chips, the maximum number of users who can be assigned mutually orthogonal signature sequences is ________",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Communications",
+    "topic": "Digital Communications",
+    "explanation": "**Idea:** each signature of 8 chips is a vector with 8 components.\n\n**Fact from linear algebra:** non-zero mutually orthogonal vectors are linearly independent, and an 8-dimensional space holds at most **8** independent vectors.\n\n**Can we reach 8?** Yes. The 8 rows of the $8\\times8$ Hadamard (Walsh) matrix are mutually orthogonal.\n\n**8**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 11,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 7.99,
+    "accepted_max": 8.01
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 33,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 1,
+    "question": "The capacity of a Binary Symmetric Channel (BSC) with cross-over probability 0.5 is ________",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Communications",
+    "topic": "Information Theory",
+    "explanation": "**Step 1 - entropy of the noise.**\n$$H(0.5)=-0.5\\log_2 0.5-0.5\\log_2 0.5=1\\text{ bit}$$\n\n**Step 2 - capacity.**\n$$C=1-1=0\\text{ bits per channel use}$$\n\n**Meaning:** with $p=0.5$ the output is a fair coin toss whatever was sent, so it carries **no information**.\n\n**0**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 11,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": -0.01,
+    "accepted_max": 0.01
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 34,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "A two-port network has scattering parameters given by $[S]=\\begin{bmatrix}s_{11}&s_{12}\\\\s_{21}&s_{22}\\end{bmatrix}$. If the port-2 of the two-port is short circuited, the $s_{11}$ parameter for the resultant one-port network is",
+    "options": {
+      "A": "$\\dfrac{s_{11}-s_{11}s_{22}+s_{12}s_{21}}{1+s_{22}}$",
+      "B": "$\\dfrac{s_{11}+s_{11}s_{22}-s_{12}s_{21}}{1+s_{22}}$",
+      "C": "$\\dfrac{s_{11}+s_{11}s_{22}+s_{12}s_{21}}{1-s_{22}}$",
+      "D": "$\\dfrac{s_{11}-s_{11}s_{22}+s_{12}s_{21}}{1-s_{22}}$"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "Electromagnetics",
+    "topic": "Transmission Lines, Waveguides and Antennas",
+    "explanation": "**Step 1 - the two-port equations.**\n$$b_1=s_{11}a_1+s_{12}a_2,\\qquad b_2=s_{21}a_1+s_{22}a_2$$\n\n**Step 2 - the short circuit.** A short reflects with $\\Gamma_L=-1$, so $a_2=-b_2$.\n\n**Step 3 - solve for $b_2$.**\n$$b_2=s_{21}a_1-s_{22}b_2\\Rightarrow b_2=\\frac{s_{21}a_1}{1+s_{22}}$$\n\n**Step 4 - substitute.**\n$$\\frac{b_1}{a_1}=s_{11}-\\frac{s_{12}s_{21}}{1+s_{22}}=\\frac{s_{11}+s_{11}s_{22}-s_{12}s_{21}}{1+s_{22}}$$\n\n**Option B.**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 11,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "The signs of the last two terms are reversed compared with the derivation.",
+      "C": "A denominator of 1 - s22 corresponds to an open circuit, not a short.",
+      "D": "This again uses the open-circuit denominator and wrong numerator signs."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 35,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 1,
+    "question": "The force on a point charge $+q$ kept at a distance $d$ from the surface of an infinite grounded metal plate in a medium of permittivity $\\epsilon$ is",
+    "options": {
+      "A": "0",
+      "B": "$\\dfrac{q^2}{16\\pi\\epsilon d^2}$ away from the plate",
+      "C": "$\\dfrac{q^2}{16\\pi\\epsilon d^2}$ towards the plate",
+      "D": "$\\dfrac{q^2}{4\\pi\\epsilon d^2}$ towards the plate"
+    },
+    "correct_answer": [
+      "C"
+    ],
+    "subject": "Electromagnetics",
+    "topic": "Maxwell's Equations",
+    "explanation": "**Step 1 - image charge.** Replace the plate by a charge $-q$ at distance $d$ **behind** the surface. This keeps the surface at zero potential.\n\n**Step 2 - separation.** The two charges are $r=2d$ apart.\n\n**Step 3 - Coulomb's law.**\n$$F=\\frac{q^2}{4\\pi\\epsilon(2d)^2}=\\frac{q^2}{16\\pi\\epsilon d^2}$$\n\n**Direction:** opposite charges attract, so the force points **towards the plate**.\n\n**Option C - $\\dfrac{q^2}{16\\pi\\epsilon d^2}$ towards the plate.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 11,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "The plate carries induced negative charge, so the force cannot be zero.",
+      "B": "The magnitude is right but the induced charge is negative, so the force is attractive.",
+      "D": "This uses the distance d to the plate instead of the distance 2d to the image."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 36,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "The Taylor series expansion of $3\\sin x + 2\\cos x$ is",
+    "options": {
+      "A": "$2+3x-x^2-\\dfrac{x^3}{2}+\\ldots$",
+      "B": "$2-3x+x^2-\\dfrac{x^3}{2}+\\ldots$",
+      "C": "$2+3x+x^2+\\dfrac{x^3}{2}+\\ldots$",
+      "D": "$2-3x-x^2+\\dfrac{x^3}{2}+\\ldots$"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Calculus",
+    "explanation": "**Step 1 - sine part.**\n$$3\\sin x=3x-\\frac{3x^3}{6}=3x-\\frac{x^3}{2}$$\n\n**Step 2 - cosine part.**\n$$2\\cos x=2-\\frac{2x^2}{2}=2-x^2$$\n\n**Step 3 - add in order of powers.**\n$$2+3x-x^2-\\frac{x^3}{2}+\\ldots$$\n\n**Option A.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 12,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "The linear term must be +3x because the slope of 3 sin x at zero is +3.",
+      "C": "Both the quadratic and cubic terms of sine and cosine series are negative.",
+      "D": "The linear term has the wrong sign and so does the cubic term."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 37,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "For a function $g(t)$, it is given that $\\displaystyle\\int_{-\\infty}^{+\\infty} g(t)e^{-j\\omega t}\\,dt=\\omega e^{-2\\omega^2}$ for any real value $\\omega$. If $y(t)=\\displaystyle\\int_{-\\infty}^{t} g(\\tau)\\,d\\tau$, then $\\displaystyle\\int_{-\\infty}^{+\\infty} y(t)\\,dt$ is",
+    "options": {
+      "A": "0",
+      "B": "$-j$",
+      "C": "$-\\dfrac{j}{2}$",
+      "D": "$\\dfrac{j}{2}$"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "Networks, Signals and Systems",
+    "topic": "Continuous-time Signals",
+    "explanation": "**Step 1 - what we want.** $\\int y(t)\\,dt=Y(0)$.\n\n**Step 2 - integration property.** Here $G(\\omega)=\\omega e^{-2\\omega^2}$, so $G(0)=0$ and the impulse term vanishes.\n$$Y(\\omega)=\\frac{G(\\omega)}{j\\omega}$$\n\n**Step 3 - simplify.**\n$$Y(\\omega)=\\frac{\\omega e^{-2\\omega^2}}{j\\omega}=-j\\,e^{-2\\omega^2}$$\n\n**Step 4 - set $\\omega=0$.** $Y(0)=-j$\n\n**Option B - $-j$.**",
+    "difficulty": "Hard",
+    "diagram": null,
+    "source_page": 12,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "G(0) is zero, but the area of y depends on the slope of G at zero.",
+      "C": "A factor of one half would appear only if the transform itself contained it.",
+      "D": "Both the factor of one half and the sign are wrong; 1/j equals -j."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 38,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 2,
+    "question": "The volume under the surface $z(x,y)=x+y$ and above the triangle in the x-y plane defined by $\\{0\\le y\\le x \\text{ and } 0\\le x\\le 12\\}$ is _________.",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Engineering Mathematics",
+    "topic": "Calculus",
+    "explanation": "**Step 1 - limits.** For each $x$ from 0 to 12, $y$ runs from 0 to $x$.\n\n**Step 2 - inner integral.**\n$$\\int_0^x (x+y)\\,dy=x^2+\\frac{x^2}{2}=\\frac{3x^2}{2}$$\n\n**Step 3 - outer integral.**\n$$V=\\int_0^{12}\\frac{3x^2}{2}\\,dx=\\frac{x^3}{2}\\Big|_0^{12}=\\frac{1728}{2}=864$$\n\n**864**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 12,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 862.0,
+    "accepted_max": 866.0
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 39,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 2,
+    "question": "Consider the matrix\n$$J_6=\\begin{bmatrix}0&0&0&0&0&1\\\\0&0&0&0&1&0\\\\0&0&0&1&0&0\\\\0&0&1&0&0&0\\\\0&1&0&0&0&0\\\\1&0&0&0&0&0\\end{bmatrix}$$\nwhich is obtained by reversing the order of the columns of the identity matrix $I_6$. Let $P=I_6+\\alpha J_6$, where $\\alpha$ is a non-negative real number. The value of $\\alpha$ for which $\\det(P)=0$ is ________.",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Engineering Mathematics",
+    "topic": "Linear Algebra",
+    "explanation": "**Step 1 - a property of $J$.** Reversing twice restores the order, so $J^2=I$. Hence its eigenvalues are only $\\pm1$.\n\n**Step 2 - eigenvalues of $P$.** They are $1+\\alpha\\lambda$, that is $1+\\alpha$ and $1-\\alpha$.\n\n**Step 3 - singular condition.** One of them must be zero. Since $\\alpha\\ge0$,\n$$1-\\alpha=0\\Rightarrow\\alpha=1$$\n\n**Visual check:** with $\\alpha=1$, the first and last rows of $P$ are identical, so the determinant is 0.\n\n**1**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 12,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 0.99,
+    "accepted_max": 1.01
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 40,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 2,
+    "question": "A Y-network has resistances of 10 Ω each in two of its arms, while the third arm has a resistance of 11 Ω. In the equivalent Δ-network, the lowest value (in Ω) among the three resistances is ________.",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Networks, Signals and Systems",
+    "topic": "Circuit Analysis",
+    "explanation": "**Step 1 - sum of products.**\n$$N=(10)(10)+(10)(11)+(11)(10)=320$$\n\n**Step 2 - which divisor gives the smallest value?** The largest one, 11 Ω.\n\n**Step 3 - compute.**\n$$R_{min}=\\frac{320}{11}=29.09\\ \\Omega$$\n\nThe other two are $320/10=32\\ \\Omega$ each.\n\n**29.09 Ω**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 12,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 29.08,
+    "accepted_max": 29.1
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 41,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "A 230 V rms source supplies power to two loads connected in parallel. The first load draws 10 kW at 0.8 leading power factor and the second one draws 10 kVA at 0.8 lagging power factor. The complex power delivered by the source is",
+    "options": {
+      "A": "(18 + j 1.5) kVA",
+      "B": "(18 − j 1.5) kVA",
+      "C": "(20 + j 1.5) kVA",
+      "D": "(20 − j 1.5) kVA"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "Networks, Signals and Systems",
+    "topic": "Circuit Analysis",
+    "explanation": "**Load 1:** given in **kW**, so $P_1=10$ kW. With $\\cos\\phi=0.8$, $\\tan\\phi=0.75$. Leading means capacitive:\n$$S_1=10-j7.5$$\n\n**Load 2:** given in **kVA**, so $|S_2|=10$.\n$$P_2=10(0.8)=8,\\qquad Q_2=10(0.6)=6$$\nLagging means inductive: $S_2=8+j6$.\n\n**Total:**\n$$S=(10+8)+j(-7.5+6)=18-j1.5\\text{ kVA}$$\n\n**Option B - (18 − j1.5) kVA.**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 12,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "The capacitive load supplies more reactive power than the inductive load absorbs, so Q is negative.",
+      "C": "The real power is 18 kW, not 20 kW, because the second load's 10 is apparent power.",
+      "D": "The reactive part is right but the real part wrongly adds 10 and 10."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 42,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 2,
+    "question": "A periodic variable x is shown in the figure as a function of time. The root-mean-square (rms) value of x is _________.",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Networks, Signals and Systems",
+    "topic": "Continuous-time Signals",
+    "explanation": "**Step 1 - describe one period.**\n$$x(t)=\\begin{cases}\\dfrac{2t}{T}&0\\le t<T/2\\\\0&T/2\\le t<T\\end{cases}$$\n\n**Step 2 - integrate the square.**\n$$\\int_0^{T/2}\\frac{4t^2}{T^2}dt=\\frac{4}{3T^2}\\cdot\\frac{T^3}{8}=\\frac{T}{6}$$\n\n**Step 3 - mean and root.**\n$$x_{rms}=\\sqrt{\\frac{T/6}{T}}=\\frac{1}{\\sqrt6}=0.408$$\n\n**0.408**",
+    "difficulty": "Easy",
+    "diagram": {
+      "description": "Periodic waveform rising linearly from 0 to 1 during T/2, then zero for T/2",
+      "source_page": 13,
+      "file_path": "/diagrams/ec/2014/2014_1_ec_q42.png",
+      "file_type": "image/png"
+    },
+    "source_page": 13,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 0.39,
+    "accepted_max": 0.42
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 43,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 2,
+    "question": "In the circuit shown in the figure, the value of capacitor C (in mF) needed to have critically damped response $i(t)$ is________.",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Networks, Signals and Systems",
+    "topic": "Time and Frequency Domain Analysis of Linear Circuits",
+    "explanation": "**Given:** $R=40\\ \\Omega$, $L=4$ H.\n\n**Step 1 - characteristic equation** from KVL:\n$$s^2+\\frac{40}{4}s+\\frac{1}{4C}=0$$\n\n**Step 2 - equal roots** need zero discriminant:\n$$10^2=\\frac{4}{4C}=\\frac1C$$\n\n**Step 3 - solve.** $C=0.01$ F $=10$ mF\n\n**Check:** $\\zeta=\\dfrac R2\\sqrt{\\dfrac CL}=20\\sqrt{0.0025}=1$\n\n**10 mF**",
+    "difficulty": "Medium",
+    "diagram": {
+      "description": "Series RLC loop with 40 Ω, 4 H and capacitor C",
+      "source_page": 13,
+      "file_path": "/diagrams/ec/2014/2014_1_ec_q43.png",
+      "file_type": "image/png"
+    },
+    "source_page": 13,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 9.99,
+    "accepted_max": 10.01
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 44,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 2,
+    "question": "A BJT is biased in forward active mode. Assume $V_{BE}=0.7$ V, $kT/q=25$ mV and reverse saturation current $I_S=10^{-13}$ A. The transconductance of the BJT (in mA/V) is __________.",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Electronic Devices",
+    "topic": "BJT",
+    "explanation": "**Step 1 - exponent.** $V_{BE}/V_T=700/25=28$.\n\n**Step 2 - collector current.**\n$$I_C=10^{-13}\\times e^{28}=10^{-13}\\times1.446\\times10^{12}=0.1446\\text{ A}$$\n\n**Step 3 - transconductance.**\n$$g_m=\\frac{0.1446}{0.025}=5.79\\text{ A/V}$$\n\n**Unit check:** this is $5.79$ **A/V**, or $5790$ mA/V. The official key accepts **5.7 to 5.9**, so the unit \"mA/V\" printed in the question is an error.\n\n**5.79** (the value is in A/V; the question's \"mA/V\" is a misprint).",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 13,
+    "verification": "needs_review",
+    "why_others_are_wrong": {},
+    "accepted_min": 5.7,
+    "accepted_max": 5.9,
+    "review_note": "The key value 5.79 is in A/V. In the unit printed in the question (mA/V) the correct value is about 5790."
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 45,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "The doping concentrations on the p-side and n-side of a silicon diode are $1\\times10^{16}$ cm⁻³ and $1\\times10^{17}$ cm⁻³, respectively. A forward bias of 0.3 V is applied to the diode. At T = 300 K, the intrinsic carrier concentration of silicon $n_i=1.5\\times10^{10}$ cm⁻³ and $\\dfrac{kT}{q}=26$ mV. The electron concentration at the edge of the depletion region on the p-side is",
+    "options": {
+      "A": "$2.3\\times10^{9}$ cm⁻³",
+      "B": "$1\\times10^{16}$ cm⁻³",
+      "C": "$1\\times10^{17}$ cm⁻³",
+      "D": "$2.25\\times10^{6}$ cm⁻³"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Electronic Devices",
+    "topic": "P-N Junction and Zener Diode",
+    "explanation": "**Step 1 - equilibrium electrons on the p-side** (minority carriers):\n$$n_{p0}=\\frac{n_i^2}{N_A}=\\frac{(1.5\\times10^{10})^2}{10^{16}}=2.25\\times10^4\\text{ cm}^{-3}$$\n\n**Step 2 - injection factor.**\n$$e^{0.3/0.026}=e^{11.54}\\approx1.03\\times10^5$$\n\n**Step 3 - multiply.**\n$$n_p=2.25\\times10^4\\times1.03\\times10^5\\approx2.3\\times10^9\\text{ cm}^{-3}$$\n\n**Option A - $2.3\\times10^{9}$ cm⁻³.**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 13,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "This is the acceptor doping, which is the hole concentration on the p-side.",
+      "C": "This is the electron concentration on the n-side, where they are majority carriers.",
+      "D": "It comes from a wrong division and ignores the exponential injection at 0.3 V."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 46,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 2,
+    "question": "A depletion type N-channel MOSFET is biased in its linear region for use as a voltage controlled resistor. Assume threshold voltage $V_{TH}=-0.5$ V, $V_{GS}=2.0$ V, $V_{DS}=5$ V, $W/L=100$, $C_{ox}=10^{-8}$ F/cm² and $\\mu_n=800$ cm²/V-s. The value of the resistance of the voltage controlled resistor (in Ω) is __________.",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Electronic Devices",
+    "topic": "MOS Capacitor and MOSFET",
+    "explanation": "**Step 1 - overdrive.** $V_{GS}-V_{TH}=2.0-(-0.5)=2.5$ V\n\n**Step 2 - the constant.**\n$$\\mu_nC_{ox}\\frac WL=800\\times10^{-8}\\times100=8\\times10^{-4}\\text{ A/V}^2$$\n\n**Step 3 - resistance.**\n$$r_{DS}=\\frac{1}{8\\times10^{-4}\\times2.5}=500\\ \\Omega$$\n\n**About $V_{DS}=5$ V:** it exceeds the overdrive of 2.5 V, so a real device would be in saturation there. The question says to treat it as a linear-region resistor, so the small-$V_{DS}$ formula is intended.\n\n**500 Ω**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 13,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 499.0,
+    "accepted_max": 501.0
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 47,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 2,
+    "question": "In the voltage regulator circuit shown in the figure, the op-amp is ideal. The BJT has $V_{BE}=0.7$ V and $\\beta=100$, and the zener voltage is 4.7 V. For a regulated output of 9 V, the value of R (in Ω) is _______.",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Analog Circuits",
+    "topic": "Op-amp Circuits",
+    "explanation": "**Step 1 - the reference.** The zener holds the non-inverting input at $V_+=4.7$ V.\n\n**Step 2 - virtual short.** Negative feedback makes $V_-=V_+=4.7$ V.\n\n**Step 3 - divider.** The op-amp draws no current, so\n$$9\\times\\frac{R}{1000+R}=4.7$$\n\n**Step 4 - solve.**\n$$9R=4700+4.7R\\Rightarrow R=\\frac{4700}{4.3}=1093\\ \\Omega$$\n\n**Note:** $V_{BE}$ and $\\beta$ are not needed; the feedback loop automatically drives the base to whatever voltage is required.\n\n**1093 Ω**",
+    "difficulty": "Medium",
+    "diagram": {
+      "description": "Series voltage regulator with op-amp, pass transistor, zener reference and feedback divider 1 kΩ and R",
+      "source_page": 14,
+      "file_path": "/diagrams/ec/2014/2014_1_ec_q47.png",
+      "file_type": "image/png"
+    },
+    "source_page": 14,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 1092.0,
+    "accepted_max": 1094.0
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 48,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "In the circuit shown, the op-amp has finite input impedance, infinite voltage gain and zero input offset voltage. The output voltage $V_{out}$ is",
+    "options": {
+      "A": "$-I_2(R_1+R_2)$",
+      "B": "$I_2R_2$",
+      "C": "$I_1R_2$",
+      "D": "$-I_1(R_1+R_2)$"
+    },
+    "correct_answer": [
+      "C"
+    ],
+    "subject": "Analog Circuits",
+    "topic": "Op-amp Circuits",
+    "explanation": "**Step 1 - non-inverting input.** It is tied directly to ground, so $V_+=0$.\n\n**Step 2 - infinite gain.** $V_-=V_+=0$.\n\n**Step 3 - current in $R_1$.** Both ends of $R_1$ are at 0 V, so **no current** flows in it.\n\n**Step 4 - KCL at the inverting node.** The current $I_1$ entering the op-amp must therefore come entirely through $R_2$:\n$$\\frac{V_{out}-0}{R_2}=I_1$$\n$$V_{out}=I_1R_2$$\n\n**Option C - $I_1R_2$.**",
+    "difficulty": "Medium",
+    "diagram": {
+      "description": "Op-amp with R1 to ground and R2 feedback, currents I1 into the inverting and I2 into the non-inverting input",
+      "source_page": 14,
+      "file_path": "/diagrams/ec/2014/2014_1_ec_q48.png",
+      "file_type": "image/png"
+    },
+    "source_page": 14,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "No current flows in R1, so R1 cannot appear in the answer.",
+      "B": "With finite input impedance I2 = -I1, so I2 R2 has the wrong sign.",
+      "D": "R1 carries no current so it cannot contribute, and the sign of the expression is also wrong."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 49,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 2,
+    "question": "For the amplifier shown in the figure, the BJT parameters are $V_{BE}=0.7$ V, $\\beta=200$, and thermal voltage $V_T=25$ mV. The voltage gain ($v_o/v_i$) of the amplifier is _______.",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Analog Circuits",
+    "topic": "BJT and MOSFET Amplifiers",
+    "explanation": "**DC analysis (capacitors open)**\n\n**Step 1 - Thevenin of the divider.**\n$$V_{th}=12\\times\\frac{11}{44}=3\\text{ V},\\qquad R_{th}=33\\parallel11=8.25\\text{ k}\\Omega$$\n\n**Step 2 - emitter current.** The emitter resistance is $1000+10=1010\\ \\Omega$.\n$$I_E=\\frac{3-0.7}{1010+\\dfrac{8250}{201}}=\\frac{2.3}{1051}=2.19\\text{ mA}$$\n\n**AC analysis ($C_E$ shorts $R_E$)**\n\n**Step 3 - intrinsic emitter resistance.** $r_e=25/2.19=11.4\\ \\Omega$\n\n**Step 4 - gain.** With $\\alpha=200/201$,\n$$A_v=-\\frac{0.995\\times5000}{11.4+10}\\approx-232$$\n\n**−232** (accepted range −240 to −230)",
+    "difficulty": "Hard",
+    "diagram": {
+      "description": "Common-emitter amplifier with divider bias R1 = 33 kΩ, R2 = 11 kΩ, RC = 5 kΩ, RS = 10 Ω and bypassed RE = 1 kΩ",
+      "source_page": 15,
+      "file_path": "/diagrams/ec/2014/2014_1_ec_q49.png",
+      "file_type": "image/png"
+    },
+    "source_page": 15,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": -240.0,
+    "accepted_max": -230.0
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 50,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "The output F in the digital logic circuit shown in the figure is",
+    "options": {
+      "A": "$F=\\overline{X}YZ+X\\overline{Y}Z$",
+      "B": "$F=\\overline{X}Y\\overline{Z}+X\\overline{Y}\\,\\overline{Z}$",
+      "C": "$F=\\overline{X}\\,\\overline{Y}Z+XYZ$",
+      "D": "$F=\\overline{X}\\,\\overline{Y}\\,\\overline{Z}+XYZ$"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Digital Circuits",
+    "topic": "Combinational Circuits",
+    "explanation": "**Step 1 - name the XOR output.** $A=X\\oplus Y=\\overline XY+X\\overline Y$\n\n**Step 2 - XNOR output.** $B=A\\odot Z=AZ+\\overline A\\,\\overline Z$\n\n**Step 3 - AND them.**\n$$F=A\\cdot B=A(AZ+\\overline A\\,\\overline Z)=AZ$$\nsince $A\\cdot A=A$ and $A\\cdot\\overline A=0$.\n\n**Step 4 - expand.**\n$$F=\\overline XYZ+X\\overline YZ$$\n\n**Option A.**",
+    "difficulty": "Medium",
+    "diagram": {
+      "description": "XOR of X and Y feeding both an XNOR with Z and an AND gate",
+      "source_page": 15,
+      "file_path": "/diagrams/ec/2014/2014_1_ec_q50.png",
+      "file_type": "image/png"
+    },
+    "source_page": 15,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "These terms have Z = 0, but the AND-XNOR path forces Z = 1.",
+      "C": "These terms have X equal to Y, where the XOR output and hence F is zero.",
+      "D": "Both terms have X equal to Y, so the first gate would output 0."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 51,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Consider the Boolean function, $F(w,x,y,z)=wy+xy+\\overline{w}xyz+\\overline{w}\\,\\overline{x}y+xz+\\overline{x}\\,\\overline{y}\\,\\overline{z}$. Which one of the following is the complete set of essential prime implicants?",
+    "options": {
+      "A": "$w,\\ y,\\ xz,\\ \\overline{x}\\,\\overline{z}$",
+      "B": "$w,\\ y,\\ xz$",
+      "C": "$y,\\ \\overline{x}\\,\\overline{y}\\,\\overline{z}$",
+      "D": "$y,\\ xz,\\ \\overline{x}\\,\\overline{z}$"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "Digital Circuits",
+    "topic": "Combinational Circuits",
+    "explanation": "**Step 1 - collect the terms containing $y$.**\n$$wy+xy+\\overline w\\,\\overline xy=y\\,(w+x+\\overline w\\,\\overline x)=y\\cdot1=y$$\nThe term $\\overline wxyz$ is absorbed by $y$.\n\n**Step 2 - what remains.**\n$$F=y+xz+\\overline x\\,\\overline y\\,\\overline z$$\n\n**Step 3 - enlarge the last term.** With $y$ already present, $\\overline x\\,\\overline z\\,\\overline y+y\\,\\overline x\\,\\overline z=\\overline x\\,\\overline z$. So\n$$F=y+xz+\\overline x\\,\\overline z$$\n\n**Step 4 - essential check.** Each of the three covers minterms the others cannot (for example $\\overline x\\,\\overline y\\,\\overline z$ is covered only by $\\overline x\\,\\overline z$). All three are **essential**.\n\n**Option D - $y,\\ xz,\\ \\overline{x}\\,\\overline{z}$.**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 15,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "w alone is not an implicant, since F can be 0 when w = 1.",
+      "B": "It includes the invalid term w and misses the group x'z'.",
+      "C": "x'y'z' is not prime because it can be enlarged to x'z'."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 52,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "The digital logic shown in the figure satisfies the given state diagram when Q1 is connected to input A of the XOR gate.\n\nSuppose the XOR gate is replaced by an XNOR gate. Which one of the following options preserves the state diagram?",
+    "options": {
+      "A": "Input A is connected to $\\overline{Q2}$",
+      "B": "Input A is connected to $Q2$",
+      "C": "Input A is connected to $\\overline{Q1}$ and S is complemented",
+      "D": "Input A is connected to $\\overline{Q1}$"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "Digital Circuits",
+    "topic": "Sequential Circuits",
+    "explanation": "**Step 1 - original next-state input.**\n$$D_2=Q_1\\oplus S$$\n\n**Step 2 - new gate.** $D_2=A\\odot S$. We need $A\\odot S=Q_1\\oplus S$.\n\n**Step 3 - use the identity.** $A\\odot S=\\overline A\\oplus S$, so we need $\\overline A=Q_1$.\n\n$$A=\\overline{Q_1}$$\n\nThe rest of the circuit is untouched, so the state diagram is preserved.\n\n**Option D - connect A to $\\overline{Q1}$.**",
+    "difficulty": "Medium",
+    "diagram": {
+      "description": "Two D flip-flops with an XOR gate, and the four-state transition diagram controlled by S",
+      "source_page": 16,
+      "file_path": "/diagrams/ec/2014/2014_1_ec_q52.png",
+      "file_type": "image/png"
+    },
+    "source_page": 16,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "Q2 is a different state variable, so the next-state function would change.",
+      "B": "Connecting A to Q2 removes the dependence on Q1 altogether, so the transitions change.",
+      "C": "Complementing both inputs cancels out, leaving an XNOR of Q1 and S, which is inverted."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 53,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Let $x[n]=\\left(-\\dfrac19\\right)^n u(n)-\\left(-\\dfrac13\\right)^n u(-n-1)$. The Region of Convergence (ROC) of the z-transform of $x[n]$",
+    "options": {
+      "A": "is $|z|>\\dfrac19$.",
+      "B": "is $|z|<\\dfrac13$.",
+      "C": "is $\\dfrac13>|z|>\\dfrac19$.",
+      "D": "does not exist."
+    },
+    "correct_answer": [
+      "C"
+    ],
+    "subject": "Networks, Signals and Systems",
+    "topic": "Discrete-time Signals",
+    "explanation": "**Step 1 - right-sided part.** $(-1/9)^nu[n]$ converges for $|z|>\\tfrac19$.\n\n**Step 2 - left-sided part.** $-(-1/3)^nu[-n-1]$ converges for $|z|<\\tfrac13$.\n\n**Step 3 - intersect.**\n$$\\frac19<|z|<\\frac13$$\n\nThe ring is non-empty, so the transform exists.\n\n**Option C.**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 16,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "This covers only the causal part and ignores the anti-causal restriction.",
+      "B": "This covers only the anti-causal part and ignores the causal restriction.",
+      "D": "The two regions do overlap because 1/9 is smaller than 1/3."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 54,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 2,
+    "question": "Consider a discrete time periodic signal $x[n]=\\sin\\left(\\dfrac{\\pi n}{5}\\right)$. Let $a_k$ be the complex Fourier series coefficients of $x[n]$. The coefficients $\\{a_k\\}$ are non-zero when $k=Bm\\pm1$, where $m$ is any integer. The value of B is______.",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Networks, Signals and Systems",
+    "topic": "Discrete-time Signals",
+    "explanation": "**Step 1 - period.**\n$$\\frac{\\pi}{5}N=2\\pi\\Rightarrow N=10$$\n\n**Step 2 - split the sine.**\n$$x[n]=\\frac{1}{2j}e^{j2\\pi n/10}-\\frac{1}{2j}e^{-j2\\pi n/10}$$\nSo $a_1=\\dfrac1{2j}$ and $a_{-1}=-\\dfrac1{2j}$.\n\n**Step 3 - repeat every 10.** Non-zero at $k=10m\\pm1$, so $B=10$.\n\n**10**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 16,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 9.99,
+    "accepted_max": 10.01
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 55,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "A system is described by the following differential equation, where $u(t)$ is the input to the system and $y(t)$ is the output of the system.\n$$\\dot y(t)+5y(t)=u(t)$$\nWhen $y(0)=1$ and $u(t)$ is a unit step function, $y(t)$ is",
+    "options": {
+      "A": "$0.2+0.8e^{-5t}$",
+      "B": "$0.2-0.2e^{-5t}$",
+      "C": "$0.8+0.2e^{-5t}$",
+      "D": "$0.8-0.8e^{-5t}$"
+    },
+    "correct_answer": [
+      "A"
+    ],
+    "subject": "Control Systems",
+    "topic": "Transient and Steady-state Analysis",
+    "explanation": "**Step 1 - final value.** At steady state $\\dot y=0$, so $5y=1$ and $y(\\infty)=0.2$.\n\n**Step 2 - time constant.** $\\tau=1/5$ s.\n\n**Step 3 - substitute.**\n$$y(t)=0.2+(1-0.2)e^{-5t}=0.2+0.8e^{-5t}$$\n\n**Check:** $y(0)=1$ ✓\n\n**Option A - $0.2+0.8e^{-5t}$.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 16,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "B": "This starts at 0, so it ignores the initial condition.",
+      "C": "It settles at 0.8, but the equation requires a final value of 0.2.",
+      "D": "It starts at 0 and settles at 0.8, violating both conditions."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 56,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Consider the state space model of a system, as given below\n$$\\begin{bmatrix}\\dot x_1\\\\\\dot x_2\\\\\\dot x_3\\end{bmatrix}=\\begin{bmatrix}-1&1&0\\\\0&-1&0\\\\0&0&-2\\end{bmatrix}\\begin{bmatrix}x_1\\\\x_2\\\\x_3\\end{bmatrix}+\\begin{bmatrix}0\\\\4\\\\0\\end{bmatrix}u;\\quad y=\\begin{bmatrix}1&1&1\\end{bmatrix}\\begin{bmatrix}x_1\\\\x_2\\\\x_3\\end{bmatrix}$$\nThe system is",
+    "options": {
+      "A": "controllable and observable",
+      "B": "uncontrollable and observable",
+      "C": "uncontrollable and unobservable",
+      "D": "controllable and unobservable"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "Control Systems",
+    "topic": "State Variable Analysis",
+    "explanation": "**Controllability**\n\nThe third state obeys $\\dot x_3=-2x_3$: the input never reaches it. So the third row of $Q_c$ is all zeros and rank $<3$. **Uncontrollable.**\n\n**Observability**\n\n**Step 1.** $C=[1\\ 1\\ 1]$\n\n**Step 2.** $CA=[-1\\ \\ 0\\ \\ -2]$\n\n**Step 3.** $CA^2=[1\\ \\ -1\\ \\ 4]$\n\n**Step 4 - determinant.**\n$$\\det\\begin{bmatrix}1&1&1\\\\-1&0&-2\\\\1&-1&4\\end{bmatrix}=1(0-2)-1(-4+2)+1(1-0)=1$$\nNon-zero, so rank is 3: **observable**.\n\n**Option B - uncontrollable and observable.**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 16,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "The state x3 cannot be influenced by the input, so it is not controllable.",
+      "C": "The observability determinant equals 1, so the system is observable.",
+      "D": "This reverses the two properties: the system is observable but it is not controllable."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 57,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 2,
+    "question": "The phase margin in degrees of $G(s)=\\dfrac{10}{(s+0.1)(s+1)(s+10)}$ calculated using the asymptotic Bode plot is ________.",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Control Systems",
+    "topic": "Frequency Response, Bode and Nyquist Plots",
+    "explanation": "**Step 1 - normal form.**\n$$G(s)=\\frac{10}{(0.1)(1)(10)}\\cdot\\frac{1}{(1+s/0.1)(1+s)(1+s/10)}$$\nDC gain $=10$, that is 20 dB.\n\n**Step 2 - magnitude asymptotes.** Flat at 20 dB up to 0.1, then −20 dB/decade. One decade later, at $\\omega=1$, the gain is **0 dB**. So $\\omega_{gc}=1$ rad/s.\n\n**Step 3 - asymptotic phase at $\\omega=1$.** Each pole's phase ramps from $0.1\\omega_p$ to $10\\omega_p$.\n\n| Pole | Phase at $\\omega=1$ |\n|---|---|\n| 0.1 | $-90^\\circ$ |\n| 1 | $-45^\\circ$ |\n| 10 | $0^\\circ$ |\n\n**Step 4.** $PM=180-135=45^\\circ$\n\n**45°**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 17,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 42.0,
+    "accepted_max": 48.0
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 58,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "For the following feedback system $G(s)=\\dfrac{1}{(s+1)(s+2)}$. The 2%-settling time of the step response is required to be less than 2 seconds.\n\nWhich one of the following compensators $C(s)$ achieves this?",
+    "options": {
+      "A": "$3\\left(\\dfrac{1}{s+5}\\right)$",
+      "B": "$5\\left(\\dfrac{0.03}{s}+1\\right)$",
+      "C": "$2(s+4)$",
+      "D": "$4\\left(\\dfrac{s+8}{s+3}\\right)$"
+    },
+    "correct_answer": [
+      "C"
+    ],
+    "subject": "Control Systems",
+    "topic": "Compensators and PID Controllers",
+    "explanation": "**Requirement:** all dominant poles must lie to the left of $s=-2$.\n\nCharacteristic equation: $1+C(s)G(s)=0$.\n\n**(C)** $(s+1)(s+2)+2(s+4)=0\\Rightarrow s^2+5s+10=0$\n$$s=-2.5\\pm j1.94,\\qquad t_s=\\frac{4}{2.5}=1.6\\text{ s}\\ \\checkmark$$\n\n**(A)** $s^3+8s^2+17s+13=0$ has a complex pair with real part about $-1.4$, so $t_s\\approx2.9$ s ✗\n\n**(B)** The integral term creates a very slow pole close to the origin, so settling takes far longer than 2 s ✗\n\n**(D)** $s^3+6s^2+15s+38=0$ has a pair with real part about $-0.7$, so $t_s\\approx5$ s ✗\n\n**Option C - $2(s+4)$.**",
+    "difficulty": "Hard",
+    "diagram": {
+      "description": "Unity negative feedback loop with compensator C(s) and plant G(s)",
+      "source_page": 17,
+      "file_path": "/diagrams/ec/2014/2014_1_ec_q58.png",
+      "file_type": "image/png"
+    },
+    "source_page": 17,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "The closed-loop pair is only about 1.4 units from the axis, so it settles in nearly 3 s.",
+      "B": "PI action with a tiny integral gain leaves a slow pole near the origin.",
+      "D": "The dominant pair has a small real part, so the response is oscillatory and slow."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 59,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Let X be a real-valued random variable with $E[X]$ and $E[X^2]$ denoting the mean values of X and $X^2$, respectively. The relation which always holds true is",
+    "options": {
+      "A": "$(E[X])^2>E[X^2]$",
+      "B": "$E[X^2]\\ge(E[X])^2$",
+      "C": "$E[X^2]=(E[X])^2$",
+      "D": "$E[X^2]>(E[X])^2$"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Probability and Statistics",
+    "explanation": "**Step 1 - variance.**\n$$\\operatorname{Var}(X)=E[(X-\\mu)^2]$$\n\n**Step 2 - it cannot be negative**, because $(X-\\mu)^2\\ge0$.\n\n**Step 3 - expand.**\n$$E[X^2]-\\mu^2\\ge0\\Rightarrow E[X^2]\\ge(E[X])^2$$\n\n**Equality** happens when $X$ is a constant, which is why the sign must be $\\ge$ and not $>$.\n\n**Option B.**",
+    "difficulty": "Easy",
+    "diagram": null,
+    "source_page": 17,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "It would require a negative variance, which is impossible.",
+      "C": "Equality holds only for a constant random variable, not always.",
+      "D": "The strict inequality fails when X is a constant with zero variance."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 60,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "Consider a random process $X(t)=\\sqrt2\\sin(2\\pi t+\\varphi)$, where the random phase $\\varphi$ is uniformly distributed in the interval $[0,2\\pi]$. The auto-correlation $E[X(t_1)X(t_2)]$ is",
+    "options": {
+      "A": "$\\cos(2\\pi(t_1+t_2))$",
+      "B": "$\\sin(2\\pi(t_1-t_2))$",
+      "C": "$\\sin(2\\pi(t_1+t_2))$",
+      "D": "$\\cos(2\\pi(t_1-t_2))$"
+    },
+    "correct_answer": [
+      "D"
+    ],
+    "subject": "Communications",
+    "topic": "Random Processes",
+    "explanation": "**Step 1 - write the product.**\n$$X(t_1)X(t_2)=2\\sin(2\\pi t_1+\\varphi)\\sin(2\\pi t_2+\\varphi)$$\n\n**Step 2 - product to sum.**\n$$=\\cos(2\\pi(t_1-t_2))-\\cos(2\\pi(t_1+t_2)+2\\varphi)$$\n\n**Step 3 - take the expectation.** The second term averages to zero over $\\varphi\\in[0,2\\pi]$.\n$$R_X=\\cos(2\\pi(t_1-t_2))$$\n\nThe result depends only on $t_1-t_2$, so the process is wide-sense stationary.\n\n**Option D.**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 17,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "A dependence on t1 + t2 disappears once the phase is averaged out.",
+      "B": "An autocorrelation must be even in the time difference, but sine is odd.",
+      "C": "It depends on t1 + t2 and is not a valid stationary autocorrelation."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 61,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 2,
+    "question": "Let $Q(\\sqrt\\gamma)$ be the BER of a BPSK system over an AWGN channel with two-sided noise power spectral density $N_0/2$. The parameter $\\gamma$ is a function of bit energy and noise power spectral density.\n\nA system with two independent and identical AWGN channels with noise power spectral density $N_0/2$ is shown in the figure. The BPSK demodulator receives the sum of outputs of both the channels.\n\nIf the BER of this system is $Q(b\\sqrt\\gamma)$, then the value of b is _____.",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Communications",
+    "topic": "Digital Communications",
+    "explanation": "**Step 1 - single channel.** $r=s+n$, giving $Q(\\sqrt\\gamma)$ with $\\gamma=2E_b/N_0$.\n\n**Step 2 - sum of two channels.**\n$$r=(s+n_1)+(s+n_2)=2s+(n_1+n_2)$$\n\n**Step 3 - signal energy.** Amplitude doubles, so energy becomes $4E_b$.\n\n**Step 4 - noise power.** The noises are independent, so their variances add: $2\\cdot\\dfrac{N_0}{2}$.\n\n**Step 5 - new SNR.** $\\gamma'=\\dfrac{4}{2}\\gamma=2\\gamma$, so\n$$\\text{BER}=Q(\\sqrt{2\\gamma})=Q(1.414\\sqrt\\gamma)$$\n\n**b = 1.414**",
+    "difficulty": "Hard",
+    "diagram": {
+      "description": "BPSK modulator feeding two parallel AWGN channels whose outputs are added before the demodulator",
+      "source_page": 18,
+      "file_path": "/diagrams/ec/2014/2014_1_ec_q61.png",
+      "file_type": "image/png"
+    },
+    "source_page": 18,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 1.4,
+    "accepted_max": 1.42
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 62,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 2,
+    "question": "A fair coin is tossed repeatedly until a 'Head' appears for the first time. Let L be the number of tosses to get this first 'Head'. The entropy H(L) in bits is ________.",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Communications",
+    "topic": "Information Theory",
+    "explanation": "**Step 1 - distribution.** $L=k$ means $k-1$ tails then a head:\n$$P(L=k)=\\left(\\tfrac12\\right)^k$$\n\n**Step 2 - information of each outcome.** $\\log_2(1/p_k)=k$ bits.\n\n**Step 3 - average.**\n$$H(L)=\\sum_{k=1}^{\\infty}\\frac{k}{2^k}=2\\text{ bits}$$\n\n**Intuition:** $H(L)$ equals the expected number of fair tosses needed, which is 2.\n\n**2 bits**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 18,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 1.99,
+    "accepted_max": 2.01
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 63,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 2,
+    "question": "In spherical coordinates, let $\\hat a_\\theta,\\hat a_\\phi$ denote unit vectors along the $\\theta,\\phi$ directions.\n$$\\mathbf E=\\frac{100}{r}\\sin\\theta\\cos(\\omega t-\\beta r)\\,\\hat a_\\theta\\ \\text{V/m}$$\nand\n$$\\mathbf H=\\frac{0.265}{r}\\sin\\theta\\cos(\\omega t-\\beta r)\\,\\hat a_\\phi\\ \\text{A/m}$$\nrepresent the electric and magnetic field components of the EM wave at large distances r from a dipole antenna, in free space. The average power (W) crossing the hemispherical shell located at $r=1$ km, $0\\le\\theta\\le\\pi/2$ is ________",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Electromagnetics",
+    "topic": "Transmission Lines, Waveguides and Antennas",
+    "explanation": "**Step 1 - average power density** (peak values, so include ½):\n$$S_{av}=\\frac12\\cdot\\frac{100\\times0.265}{r^2}\\sin^2\\theta=\\frac{13.25}{r^2}\\sin^2\\theta$$\n\n**Step 2 - multiply by the area element** $r^2\\sin\\theta\\,d\\theta\\,d\\phi$. The $r^2$ cancels, so the distance does not matter.\n\n**Step 3 - integrate.**\n$$P=13.25\\int_0^{2\\pi}d\\phi\\int_0^{\\pi/2}\\sin^3\\theta\\,d\\theta$$\n$$=13.25\\times2\\pi\\times\\frac23=55.5\\text{ W}$$\n\n**55.5 W**",
+    "difficulty": "Hard",
+    "diagram": null,
+    "source_page": 18,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 55.4,
+    "accepted_max": 55.6
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 64,
+    "section": "EC",
+    "type": "MCQ",
+    "marks": 2,
+    "question": "For a parallel plate transmission line, let v be the speed of propagation and Z be the characteristic impedance. Neglecting fringe effects, a reduction of the spacing between the plates by a factor of two results in",
+    "options": {
+      "A": "halving of v and no change in Z",
+      "B": "no changes in v and halving of Z",
+      "C": "no change in both v and Z",
+      "D": "halving of both v and Z"
+    },
+    "correct_answer": [
+      "B"
+    ],
+    "subject": "Electromagnetics",
+    "topic": "Transmission Lines, Waveguides and Antennas",
+    "explanation": "**Step 1 - line constants.**\n$$C'=\\frac{\\epsilon w}{d},\\qquad L'=\\frac{\\mu d}{w}$$\n\n**Step 2 - halve $d$.** $C'$ doubles and $L'$ halves.\n\n**Step 3 - speed.** $v=1/\\sqrt{L'C'}$: the product is unchanged, so $v$ is the **same**.\n\n**Step 4 - impedance.** $Z_0=\\sqrt{L'/C'}$: the ratio becomes one quarter, so $Z_0$ is **halved**.\n\n**Option B.**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 18,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {
+      "A": "The speed is set by the dielectric alone and cannot change with spacing.",
+      "C": "The impedance is proportional to the plate spacing, so it must change.",
+      "D": "Only the impedance halves; the speed stays at 1 over root mu epsilon."
+    }
+  },
+  {
+    "year": 2014,
+    "department": "EC",
+    "paper": "EC-1",
+    "session": 1,
+    "question_number": 65,
+    "section": "EC",
+    "type": "NAT",
+    "marks": 2,
+    "question": "The input impedance of a $\\dfrac{\\lambda}{8}$ section of a lossless transmission line of characteristic impedance 50 Ω is found to be real when the other end is terminated by a load $Z_L(=R+jX)$ Ω. If X is 30 Ω, the value of R (in Ω) is _______",
+    "options": null,
+    "correct_answer": null,
+    "subject": "Electromagnetics",
+    "topic": "Transmission Lines, Waveguides and Antennas",
+    "explanation": "**Step 1 - electrical length.** $\\beta l=\\dfrac{2\\pi}{\\lambda}\\cdot\\dfrac\\lambda8=45^\\circ$, so $\\tan\\beta l=1$.\n$$Z_{in}=50\\,\\frac{R+j(30+50)}{(50-30)+jR}$$\n\n**Step 2 - real condition.** Numerator and denominator must have the same angle:\n$$\\frac{80}{R}=\\frac{R}{20}$$\n\n**Step 3 - solve.** $R^2=1600\\Rightarrow R=40\\ \\Omega$\n\n**Shortcut:** $|Z_L|=\\sqrt{40^2+30^2}=50=Z_0$ ✓\n\n**40 Ω**",
+    "difficulty": "Medium",
+    "diagram": null,
+    "source_page": 18,
+    "verification": "official_key_matched",
+    "why_others_are_wrong": {},
+    "accepted_min": 39.0,
+    "accepted_max": 41.0
+  }
+]

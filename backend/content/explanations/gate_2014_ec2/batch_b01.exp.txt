@@ -1,0 +1,620 @@
+# GATE 2014 EC-2 - b01
+
+=== 2014 | EC-2 | 2 | GA | 1
+status: verified
+derived: B
+@@ concept | Concept: determiners
+"Both" refers to exactly two things taken together and takes a plural verb.
+@@ understanding | Understanding the question
+Pick the word that correctly refers to the two skills mentioned in the sentence.
+@@ solution | Step-by-step solution
+**Step 1 - count the subjects.** There are two: communication skills and interpersonal skills.
+
+**Step 2 - check the verb.** The verb is "are" (plural).
+
+**Step 3 - choose.** For two items with a plural verb, the word is **both**.
+@@ final | Final answer
+**Option B - both.**
+@@ option A | incorrect
+"Each" is used with a singular verb and treats the items one at a time.
+@@ option B | correct
+"Both" refers to two items together and agrees with the plural verb "are".
+@@ option C | incorrect
+"All" is used for three or more items, not for exactly two.
+@@ option D | incorrect
+"Either" means one of the two, which contradicts saying they are important in their own ways.
+@@ takeaways | GATE takeaway
+Two items: both. Three or more: all.
+
+=== 2014 | EC-2 | 2 | GA | 2
+status: verified
+derived: B
+@@ concept | Concept: first conditional
+In a real future condition, the "if" clause takes the simple present and the main clause takes "will".
+@@ understanding | Understanding the question
+Choose the correct tense for the "if" clause.
+@@ solution | Step-by-step solution
+**Step 1 - identify the structure.** "She **will** feel better **if** she ___" is a first conditional sentence.
+
+**Step 2 - apply the rule.** *If* + simple present, *will* + verb.
+
+**Step 3 - fill in.** "...if she **gets** some rest."
+@@ final | Final answer
+**Option B - gets some rest.**
+@@ option A | incorrect
+"Will" is not normally used inside the "if" clause of a condition.
+@@ option B | correct
+The simple present in the "if" clause pairs correctly with "will feel".
+@@ option C | incorrect
+The future continuous also puts "will" inside the condition, which is wrong.
+@@ option D | incorrect
+The present continuous describes an ongoing action, not the condition needed.
+@@ takeaways | GATE takeaway
+Never put "will" straight after "if" in a simple condition.
+
+=== 2014 | EC-2 | 2 | GA | 3
+status: verified
+derived: C
+@@ concept | Concept: commonly confused words
+"Bear" means tolerate, "bare" means uncovered; "lose" means be defeated, "loose" means not tight.
+@@ understanding | Understanding the question
+Select the correctly spelt pair that fits the meaning.
+@@ solution | Step-by-step solution
+**First blank:** she could not *tolerate* the thought, so the word is **bear**.
+
+**Second blank:** to be defeated in an election is to **lose** it, so the form is **losing**.
+@@ final | Final answer
+**Option C - bear, losing.**
+@@ option A | incorrect
+"Loosing" means setting free or making loose, so it cannot mean being defeated.
+@@ option B | incorrect
+Both words are wrong: "bare" means uncovered and "loosing" is the wrong verb.
+@@ option C | correct
+"Bear" means tolerate and "losing" means being defeated, which fits perfectly.
+@@ option D | incorrect
+"Bare" means to uncover and does not mean to tolerate a thought.
+@@ takeaways | GATE takeaway
+lose (one o) = not win; loose (two o) = not tight.
+
+=== 2014 | EC-2 | 2 | GA | 4
+status: verified
+derived: B
+@@ concept | Concept: fair and biased dice
+A fair die shows each face with relative frequency close to 1/6 over very many throws.
+@@ understanding | Understanding the question
+Name a die whose long-run frequencies are not all equal.
+@@ solution | Step-by-step solution
+**Step 1 - expected value.** A fair die gives $1/6\approx0.167$ for every face.
+
+**Step 2 - compare.** Faces 3 (0.152) and 6 (0.180) differ clearly from 0.167.
+
+**Step 3 - why it is not chance.** The number of throws is very large, so random fluctuation would be tiny. The die favours some faces: it is **biased**.
+@@ final | Final answer
+**Option B - biased.**
+@@ option A | incorrect
+"Irregular" describes a shape, not the statistical behaviour of outcomes.
+@@ option B | correct
+Unequal long-run frequencies are exactly what a biased die produces.
+@@ option C | incorrect
+A Gaussian is a continuous bell-shaped distribution, unrelated to a die.
+@@ option D | incorrect
+"Insufficient" has no meaning here; the data come from very many throws.
+@@ takeaways | GATE takeaway
+Fair means equal long-run frequency for every face.
+
+=== 2014 | EC-2 | 2 | GA | 5
+status: verified
+derived: 45
+@@ concept | Concept: ratio pattern
+When differences look irregular, check the ratio of consecutive terms.
+@@ understanding | Understanding the question
+Find the multiplying rule and use it for the missing term.
+@@ solution | Step-by-step solution
+**Step 1 - ratios of the known terms.**
+
+| Pair | Ratio |
+|---|---|
+| 3 / 2 | 1.5 |
+| 6 / 3 | 2 |
+| 15 / 6 | 2.5 |
+
+**Step 2 - pattern.** The multiplier rises by 0.5 each time, so next is 3.
+
+$$15\times3=45$$
+
+**Step 3 - check forward.** $45\times3.5=157.5$ and $157.5\times4=630$ ✓
+@@ final | Final answer
+**45**
+@@ takeaways | GATE takeaway
+Always verify the guess against the terms after the blank.
+
+=== 2014 | EC-2 | 2 | GA | 6
+status: verified
+derived: C
+@@ concept | Concept: letter gaps
+Convert letters to positions and compare the jumps, wrapping after Z.
+@@ understanding | Understanding the question
+Find the group whose jumps differ from the other three.
+@@ solution | Step-by-step solution
+| Group | Positions | Jumps |
+|---|---|---|
+| Q,W,Z,B | 17, 23, 26, 28 | **6, 3, 2** |
+| B,H,K,M | 2, 8, 11, 13 | **6, 3, 2** |
+| W,C,G,J | 23, 29, 33, 36 | **6, 4, 3** |
+| M,S,V,X | 13, 19, 22, 24 | **6, 3, 2** |
+
+(For letters after wrapping round, 26 has been added.)
+
+Only **W,C,G,J** breaks the 6, 3, 2 pattern.
+@@ final | Final answer
+**Option C - W,C,G,J.**
+@@ option A | incorrect
+Its jumps are 6, 3 and 2 after wrapping from Z to B, matching the common pattern.
+@@ option B | incorrect
+Its jumps are 6, 3 and 2, so it belongs with the majority.
+@@ option C | correct
+Its jumps are 6, 4 and 3, different from the other three groups.
+@@ option D | incorrect
+Its jumps are 6, 3 and 2, the same as the regular groups.
+@@ takeaways | GATE takeaway
+Add 26 after the alphabet wraps, then subtract neighbours.
+
+=== 2014 | EC-2 | 2 | GA | 7
+status: verified
+derived: D
+@@ concept | Concept: pairing logic
+If colours always come in fixed pairs, counts within a pair match but the two pair types are independent.
+@@ understanding | Understanding the question
+Work out which of the four statements about the light counts need not be true.
+@@ solution | Step-by-step solution
+**Intended reading:** each step is either a **red-blue** step or a **green-yellow** step.
+
+Suppose there are $m$ red-blue steps and $n$ green-yellow steps. Then
+
+| Colour | Count |
+|---|---|
+| Red, Blue | $m$ each |
+| Green, Yellow | $n$ each |
+
+- (A) $m=m$ ✓
+- (B) $n=n$ ✓
+- (C) $m+n=n+m$ ✓
+- (D) $2m=2n$, true only if $m=n$ ✗
+
+Nothing forces the two kinds of step to be equal in number.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+Every red light has a blue partner on its step, so these counts match in the intended pairing.
+@@ option B | incorrect
+Every green light has a yellow partner on its step, so these counts match.
+@@ option C | incorrect
+This adds the two matching pairs crosswise and is therefore true.
+@@ option D | correct
+It needs equally many red-blue and green-yellow steps, which is never stated.
+@@ takeaways | GATE takeaway
+Introduce variables m and n for the two pair types and test each statement.
+
+=== 2014 | EC-2 | 2 | GA | 8
+status: verified
+derived: 163
+@@ concept | Concept: consecutive numbers
+For equally spaced numbers, the average is the middle of the list.
+@@ formulas | Key formulas
+$\text{average}=\dfrac{\text{sum}}{\text{count}}$
+@@ understanding | Understanding the question
+Use the two averages to write down both lists, then add the two required numbers.
+@@ solution | Step-by-step solution
+**Odd numbers**
+
+**Step 1.** Average $=656/8=82$.
+
+**Step 2.** Eight consecutive odd numbers centred on 82: 75, 77, 79, 81, 83, 85, 87, 89. Smallest $=75$.
+
+**Even numbers**
+
+**Step 3.** Four consecutive even numbers centred on 87: 84, 86, 88, 90. Second largest $=88$.
+
+**Step 4.** $75+88=163$
+@@ final | Final answer
+**163**
+@@ mistakes | Common mistakes
+Picking the second smallest even number (86) instead of the second largest.
+@@ takeaways | GATE takeaway
+Average first; list the numbers symmetrically around it.
+
+=== 2014 | EC-2 | 2 | GA | 9
+status: verified
+derived: D
+@@ concept | Concept: ratio of shares
+Revenue per kg is proportional to revenue share divided by quantity share.
+@@ understanding | Understanding the question
+Compare the revenue-to-quantity ratio of the four items.
+@@ solution | Step-by-step solution
+The totals (250 crore and 500 thousand tonnes) are common to all items, so only the ratio of percentages matters.
+
+| Item | Revenue % | Quantity % | Ratio |
+|---|---|---|---|
+| 2 | 20 | 20 | 1.00 |
+| 3 | 23 | 19 | 1.21 |
+| 6 | 19 | 16 | 1.19 |
+| 5 | 20 | 12 | **1.67** |
+
+Item 5 earns the most per kilogram.
+@@ final | Final answer
+**Option D - Item 5.**
+@@ option A | incorrect
+Item 2 has equal shares of revenue and quantity, giving a ratio of only 1.
+@@ option B | incorrect
+Item 3 has the biggest revenue share but its ratio is only about 1.21.
+@@ option C | incorrect
+Item 6 has a ratio of about 1.19, below that of item 5.
+@@ option D | correct
+Item 5 earns 20 percent of revenue from just 12 percent of the quantity.
+@@ takeaways | GATE takeaway
+Skip the totals; compare percentage ratios.
+
+=== 2014 | EC-2 | 2 | GA | 10
+status: verified
+derived: A
+@@ concept | Concept: net flow rate
+With filling and draining together, the tank changes at the difference of the two rates.
+@@ formulas | Key formulas
+$\text{volume}=(\text{fill rate}-\text{drain rate})\times t$
+@@ understanding | Understanding the question
+Find the pumping rate needed to add half a tank in 10 minutes while draining.
+@@ solution | Step-by-step solution
+**Let the full tank be $V$.**
+
+**Step 1 - drain rate.** Half a tank empties in 30 min:
+$$d=\frac{V/2}{30}=\frac{V}{60}$$
+
+**Step 2 - required net rate.** The other half must be added in 10 min:
+$$f-d=\frac{V/2}{10}=\frac{V}{20}$$
+
+**Step 3 - pumping rate.**
+$$f=\frac{V}{20}+\frac{V}{60}=\frac{V}{15}$$
+
+**Step 4 - compare.** $\dfrac fd=\dfrac{60}{15}=4$
+@@ final | Final answer
+**Option A - 4 times the draining rate.**
+@@ option A | correct
+The net rate is 3 times the drain rate, so the pump must supply 4 times.
+@@ option B | incorrect
+Three times is the net rate and forgets that the drain stays open.
+@@ option C | incorrect
+A 2.5 times pump would give a net of only 1.5 times the drain rate.
+@@ option D | incorrect
+A 2 times pump would need 30 minutes to fill the other half.
+@@ takeaways | GATE takeaway
+Pump rate = required net rate + drain rate.
+
+=== 2014 | EC-2 | 2 | EC | 11
+status: verified
+derived: 199
+@@ concept | Concept: determinant of a product
+The determinant of a product equals the product of determinants.
+@@ formulas | Key formulas
+$\det(AB)=\det(A)\det(B)$
+@@ understanding | Understanding the question
+Find det(AB) from det(A) and det(B) using the product rule for determinants.
+@@ solution | Step-by-step solution
+**Given:** $\det A=5$, $\det B=40$.
+
+**Step 1 - rule** (for square matrices of equal size): $\det(AB)=\det A\cdot\det B$.
+
+**Step 2 - substitute.** $\det(AB)=5\times40=200$
+@@ final | Final answer
+**200**
+@@ mistakes | Common mistakes
+Adding the determinants; there is no such rule for sums or products.
+@@ takeaways | GATE takeaway
+det(AB) = det A · det B, but det(A + B) has no simple formula.
+
+=== 2014 | EC-2 | 2 | EC | 12
+status: verified
+derived: 49.9
+@@ concept | Concept: mean of a discrete uniform set
+For equally likely, equally spaced values, the mean is the average of the first and last.
+@@ formulas | Key formulas
+$E[X]=\dfrac{\text{first}+\text{last}}{2}$
+@@ understanding | Understanding the question
+Find the average of the odd numbers from 1 to 99.
+@@ solution | Step-by-step solution
+**Step 1 - list.** $1,3,5,\ldots,99$: there are 50 numbers.
+
+**Step 2 - sum.** The first $n$ odd numbers add to $n^2=2500$.
+
+**Step 3 - mean.**
+$$E[X]=\frac{2500}{50}=50$$
+
+**Shortcut:** $(1+99)/2=50$.
+@@ final | Final answer
+**50**
+@@ takeaways | GATE takeaway
+Symmetric set: the mean is the midpoint.
+
+=== 2014 | EC-2 | 2 | EC | 13
+status: verified
+derived: A
+@@ concept | Concept: maxima of a function
+At an interior maximum the derivative is zero and changes from positive to negative.
+@@ understanding | Understanding the question
+Differentiate, solve for the stationary point and confirm it is a maximum.
+@@ solution | Step-by-step solution
+**Step 1 - derivative.**
+$$f'(t)=-e^{-t}+4e^{-2t}$$
+
+**Step 2 - set to zero.**
+$$4e^{-2t}=e^{-t}\Rightarrow e^{-t}=\frac14\Rightarrow t=\ln4$$
+
+**Step 3 - confirm.** $f'(0)=3>0$, and for large $t$ the derivative is negative, so it is a maximum.
+
+**Value:** $f(\ln4)=\tfrac14-\tfrac18=\tfrac18$, larger than $f(0)=-1$.
+@@ final | Final answer
+**Option A - $t=\log_e4$.**
+@@ option A | correct
+The derivative vanishes there and changes sign from positive to negative.
+@@ option B | incorrect
+At ln 2 the derivative equals one half, so the function is still rising.
+@@ option C | incorrect
+At t = 0 the function equals -1, which is its minimum on this range.
+@@ option D | incorrect
+At ln 8 the derivative is negative, so the peak has already passed.
+@@ takeaways | GATE takeaway
+Substitute x = e^(−t) to turn exponential equations into polynomials.
+
+=== 2014 | EC-2 | 2 | EC | 14
+status: verified
+derived: C
+@@ concept | Concept: definition of e
+This limit is the classic definition of Euler's number.
+@@ formulas | Key formulas
+$\displaystyle\lim_{x\to\infty}\left(1+\frac kx\right)^x=e^k$
+@@ understanding | Understanding the question
+Evaluate the standard 1-to-the-infinity limit.
+@@ solution | Step-by-step solution
+This is the indeterminate form $1^\infty$.
+
+**Step 1 - take logs.** $\ln L=\lim x\ln\left(1+\dfrac1x\right)$
+
+**Step 2 - use** $\ln(1+u)\approx u$ for small $u=1/x$:
+$$\ln L=\lim x\cdot\frac1x=1$$
+
+**Step 3.** $L=e^1\approx2.718$
+@@ final | Final answer
+**Option C - $e$.**
+@@ option A | incorrect
+ln 2 is about 0.69, but the expression is always greater than 1.
+@@ option B | incorrect
+The base tends to 1 but the growing exponent keeps the limit above 1.
+@@ option C | correct
+This is the standard definition of Euler's number e, approximately 2.718.
+@@ option D | incorrect
+The base approaches 1 fast enough that the value stays finite.
+@@ takeaways | GATE takeaway
+Learn the standard limit (1 + k/x)^x → e^k; GATE reuses it with different values of k.
+
+=== 2014 | EC-2 | 2 | EC | 15
+status: verified
+derived: A
+@@ concept | Concept: repeated roots
+A quadratic has equal roots when its discriminant is zero.
+@@ formulas | Key formulas
+$am^2+bm+c=0$ has equal roots when $b^2=4ac$
+@@ understanding | Understanding the question
+Write the characteristic equation and apply the equal-root condition.
+@@ solution | Step-by-step solution
+**Step 1 - characteristic equation.** $m^2+2\alpha m+1=0$
+
+**Step 2 - discriminant.** $(2\alpha)^2-4(1)(1)=0$
+
+**Step 3 - solve.** $\alpha^2=1\Rightarrow\alpha=\pm1$
+@@ final | Final answer
+**Option A - ±1.**
+@@ option A | correct
+Both values make the discriminant zero, giving a double root at -α.
+@@ option B | incorrect
+With α = 0 the roots are +j and -j, which are different.
+@@ option C | incorrect
+α = ±j makes the discriminant -8, so the roots are distinct.
+@@ option D | incorrect
+α = ±1/2 gives a negative discriminant and a complex conjugate pair.
+@@ takeaways | GATE takeaway
+Equal roots ⇔ critical damping ⇔ discriminant zero.
+
+=== 2014 | EC-2 | 2 | EC | 16
+status: verified
+derived: D
+@@ concept | Concept: Norton equivalent
+Any linear two-terminal network behaves like a current source with an impedance across it.
+@@ understanding | Understanding the question
+Recall the form of the Norton equivalent.
+@@ solution | Step-by-step solution
+**Thevenin:** voltage source $V_{th}$ in **series** with $Z_{th}$.
+
+**Norton:** current source $I_N$ in **parallel** with the same impedance.
+
+They are linked by
+$$I_N=\frac{V_{th}}{Z_{th}}$$
+@@ final | Final answer
+**Option D - in parallel with a current source.**
+@@ option A | incorrect
+A series impedance does not change the current of an ideal source, so this is useless as a model.
+@@ option B | incorrect
+An impedance across an ideal voltage source has no effect on the terminals.
+@@ option C | incorrect
+This is the Thevenin form (voltage source in series), not the Norton form.
+@@ option D | correct
+It is the definition of the Norton equivalent circuit.
+@@ takeaways | GATE takeaway
+Thevenin = V in series; Norton = I in parallel.
+
+=== 2014 | EC-2 | 2 | EC | 17
+status: verified
+derived: 1.2
+@@ concept | Concept: initial conditions
+Capacitor voltage cannot jump, so its value just before switching also applies just after.
+@@ formulas | Key formulas
+$v_C(0^+)=v_C(0^-)$, $\qquad i_L(0^+)=i_L(0^-)$
+@@ understanding | Understanding the question
+Find the capacitor voltage before switching and use it just after.
+@@ solution | Step-by-step solution
+**Before closing** (steady DC: capacitor open, inductor short)
+
+**Step 1 - loop current.**
+$$I=\frac{10}{5+4+1}\text{ mA}=1\text{ mA}$$
+
+**Step 2 - capacitor voltage** (node after the 5 kΩ):
+$$v_C=10-1\times5=5\text{ V}$$
+
+**Just after closing**
+
+**Step 3.** The capacitor still holds 5 V. The switch connects the right end of the 4 kΩ to ground.
+
+**Step 4.**
+$$i=\frac{5-0}{4\text{ k}\Omega}=1.25\text{ mA}$$
+@@ final | Final answer
+**1.25 mA**
+@@ mistakes | Common mistakes
+Using the old loop current of 1 mA. The resistor current **can** jump; only $v_C$ and $i_L$ cannot.
+@@ takeaways | GATE takeaway
+At t = 0+, replace C by a voltage source and L by a current source.
+
+=== 2014 | EC-2 | 2 | EC | 18
+status: verified
+derived: D
+@@ concept | Concept: mass action law
+In equilibrium the product of electron and hole concentrations equals $n_i^2$.
+@@ formulas | Key formulas
+$n_0\approx N_D$, $\qquad p_0=\dfrac{n_i^2}{n_0}$
+@@ understanding | Understanding the question
+Find majority and minority carrier concentrations of n-type silicon.
+@@ solution | Step-by-step solution
+**Step 1 - majority carriers.** $N_D\gg n_i$, so $n_0\approx N_D=2.25\times10^{15}$ cm⁻³.
+
+**Step 2 - minority carriers.**
+$$p_0=\frac{(1.5\times10^{10})^2}{2.25\times10^{15}}=\frac{2.25\times10^{20}}{2.25\times10^{15}}=10^5\text{ cm}^{-3}$$
+
+**Sanity check:** donors raise electrons far above $n_i$ and suppress holes far below it.
+@@ final | Final answer
+**Option D.**
+@@ option A | incorrect
+The electron concentration must equal the donor density, not ten times a different figure.
+@@ option B | incorrect
+This describes a nearly p-type sample, although the doping is with donors.
+@@ option C | incorrect
+The hole concentration cannot stay at the intrinsic value once donors are added.
+@@ option D | correct
+It satisfies both n0 = ND and the mass action law n0 p0 = ni squared.
+@@ takeaways | GATE takeaway
+Always verify your pair against the mass action law n0·p0 = ni².
+
+=== 2014 | EC-2 | 2 | EC | 19
+status: verified
+derived: B
+@@ concept | Concept: effect of base recombination
+More recombination means more base current for the same collector current, so β falls.
+@@ formulas | Key formulas
+$BV_{CEO}=\dfrac{BV_{CBO}}{\beta^{1/n}}$
+@@ understanding | Understanding the question
+Trace how a lower current gain affects the listed quantities.
+@@ solution | Step-by-step solution
+**Step 1 - effect on β.** Recombination in the base uses up injected carriers and needs extra base current. So $\beta=I_C/I_B$ **decreases**.
+
+**Step 2 - effect on breakdown.** In common-emitter operation, avalanche current is amplified by β. A smaller β amplifies less, so it takes a higher voltage to run away:
+$$BV_{CEO}=\frac{BV_{CBO}}{\beta^{1/n}}\ \uparrow$$
+@@ final | Final answer
+**Option B - $BV_{CEO}$ increases.**
+@@ option A | incorrect
+More recombination lowers beta, since base current rises for the same collector current.
+@@ option B | correct
+A smaller beta gives less internal current multiplication, so breakdown occurs later.
+@@ option C | incorrect
+Recombination does not speed up transit; it cannot raise the cut-off frequency.
+@@ option D | incorrect
+Transconductance is set by the collector current and temperature, gm = IC/VT.
+@@ takeaways | GATE takeaway
+β and BVCEO move in opposite directions.
+
+=== 2014 | EC-2 | 2 | EC | 20
+status: verified
+derived: D
+@@ concept | Concept: doping techniques
+Ion implantation places dopants at a depth controlled by the ion energy.
+@@ understanding | Understanding the question
+Identify the process that introduces dopants to a shallow depth.
+@@ solution | Step-by-step solution
+**What a well needs:** dopant atoms placed **inside** the silicon.
+
+**Ion implantation** shoots dopant ions into the wafer. Depth depends on energy, so **low energy gives a shallow** well, and the dose sets the concentration.
+
+The other processes add or grow layers **on** the surface.
+@@ final | Final answer
+**Option D - low energy ion-implantation.**
+@@ option A | incorrect
+LPCVD deposits films such as polysilicon or nitride and does not dope a well.
+@@ option B | incorrect
+Sputtering deposits metal or removes material, not dopants into silicon.
+@@ option C | incorrect
+Dry oxidation grows silicon dioxide on the surface.
+@@ option D | correct
+It drives dopant ions to a small, well-controlled depth.
+@@ takeaways | GATE takeaway
+Energy controls depth, dose controls concentration.
+
+=== 2014 | EC-2 | 2 | EC | 21
+status: verified
+derived: B
+@@ concept | Concept: emitter degeneration
+$R_E$ senses the output current and returns a voltage in series with the input.
+@@ understanding | Understanding the question
+Identify what is sensed and how it is mixed at the input.
+@@ solution | Step-by-step solution
+**Step 1 - sensing.** The voltage across $R_E$ is $I_eR_E\approx I_oR_E$. It depends on the **output current**, not on $v_o$. Shorting $v_o$ does not remove it: **current sensing**.
+
+**Step 2 - mixing.** That voltage is in the input loop:
+$$v_{be}=v_b-I_oR_E$$
+A voltage is subtracted in the loop: **series mixing**.
+@@ final | Final answer
+**Option B - current series feedback.**
+@@ option A | incorrect
+Voltage shunt feedback needs a resistor from the output node back to the base.
+@@ option B | correct
+The output current is sampled and a proportional voltage is subtracted in the input loop.
+@@ option C | incorrect
+Shunt mixing would require the feedback to join the base node.
+@@ option D | incorrect
+Voltage series would sense the output voltage, but RE senses the current.
+@@ takeaways | GATE takeaway
+Unbypassed RE = current-series; collector-to-base resistor = voltage-shunt.
+
+=== 2014 | EC-2 | 2 | EC | 22
+status: verified
+derived: B
+@@ concept | Concept: common-mode rejection
+The tail resistance affects only the common-mode half circuit.
+@@ formulas | Key formulas
+$A_{cm}\approx\dfrac{R_C}{2R_E}$, $\quad A_d=g_mR_C$, $\quad CMRR=\dfrac{A_d}{A_{cm}}$
+@@ understanding | Understanding the question
+Predict how a larger tail resistance changes the gains.
+@@ solution | Step-by-step solution
+**Differential mode:** the emitter node is a virtual ground, so no signal current flows in $R_E$. $A_d=g_mR_C$ is **unchanged**.
+
+**Common mode:** each half sees $2R_E$ in its emitter:
+$$A_{cm}\approx\frac{R_C}{2R_E}$$
+A larger $R_E$ **reduces** $A_{cm}$.
+
+**Result:** $CMRR=A_d/A_{cm}$ **increases**.
+@@ final | Final answer
+**Option B - CMRR increases.**
+@@ option A | incorrect
+The common-mode gain is inversely related to RE, so it falls.
+@@ option B | correct
+Constant differential gain over a smaller common-mode gain gives a higher CMRR.
+@@ option C | incorrect
+The bias current is fixed by the current source, so gm and Ad do not rise.
+@@ option D | incorrect
+The ratio moves upward because the denominator shrinks.
+@@ takeaways | GATE takeaway
+Bigger tail resistance = better differential amplifier.

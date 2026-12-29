@@ -1,0 +1,106 @@
+#Q 23 | Analog Circuits | BJT and MOSFET Amplifiers | Medium | 29
+A cascade connection of two voltage amplifiers A1 and A2 is shown in the figure. The open-loop gain $A_{v0}$, input resistance $R_{in}$, and output resistance $R_o$ for A1 and A2 are as follows:
+
+A1: $A_{v0}=10$, $R_{in}=10$ kΩ, $R_o=1$ kΩ.
+A2: $A_{v0}=5$, $R_{in}=5$ kΩ, $R_o=200$ Ω.
+
+The approximate overall voltage gain $v_{out}/v_{in}$ is __________.
+#FIG 29 0.36 0.452 0.70 0.534 | Cascade of amplifiers A1 and A2 driving a 1 kΩ load
+#Q 24 | Digital Circuits | Combinational Circuits | Medium | 29
+For an n-variable Boolean function, the maximum number of prime implicants is
+(A) $2(n-1)$
+(B) $n/2$
+(C) $2^n$
+(D) $2^{(n-1)}$
+#Q 25 | Digital Circuits | Number Representations | Easy | 29
+The number of bytes required to represent the decimal number 1856357 in packed BCD (Binary Coded Decimal) form is __________.
+#Q 26 | Digital Circuits | Combinational Circuits | Easy | 29
+In a half-subtractor circuit with X and Y as inputs, the Borrow (M) and Difference (N = X - Y) are given by
+(A) $M=X\oplus Y,\ N=XY$
+(B) $M=XY,\ N=X\oplus Y$
+(C) $M=\overline{X}Y,\ N=X\oplus Y$
+(D) $M=X\overline{Y},\ N=\overline{X\oplus Y}$
+#Q 27 | Networks, Signals and Systems | Discrete-time Signals | Medium | 29
+An FIR system is described by the system function
+$$H(z)=1+\frac72z^{-1}+\frac32z^{-2}$$
+The system is
+(A) maximum phase
+(B) minimum phase
+(C) mixed phase
+(D) zero phase
+#Q 28 | Networks, Signals and Systems | Discrete-time Signals | Medium | 30
+Let $x[n]=x[-n]$. Let $X(z)$ be the z-transform of $x[n]$. If $0.5+j0.25$ is a zero of $X(z)$, which one of the following must also be a zero of $X(z)$.
+(A) $0.5-j0.25$
+(B) $1/(0.5+j0.25)$
+(C) $1/(0.5-j0.25)$
+(D) $2+j4$
+#Q 29 | Networks, Signals and Systems | Continuous-time Signals | Medium | 30
+Consider the periodic square wave in the figure shown.
+
+The ratio of the power in the 7th harmonic to the power in the 5th harmonic for this waveform is closest in value to _______.
+#FIG 30 0.385 0.168 0.678 0.272 | Square wave alternating between +1 and −1 with period 2
+#Q 30 | Control Systems | Transient and Steady-state Analysis | Easy | 30
+The natural frequency of an undamped second-order system is 40 rad/s. If the system is damped with a damping ratio 0.3, the damped natural frequency in rad/s is ________.
+#Q 31 | Control Systems | Transfer Function, Block Diagram and Signal Flow Graph | Easy | 30
+For the following system, when $X_1(s)=0$, the transfer function $\dfrac{Y(s)}{X_2(s)}$ is
+(A) $\dfrac{s+1}{s^2}$
+(B) $\dfrac1{s+1}$
+(C) $\dfrac{s+2}{s(s+1)}$
+(D) $\dfrac{s+1}{s(s+2)}$
+#FIG 30 0.165 0.413 0.87 0.558 | Feedback system with inputs X1 and X2, blocks s/(s+1) and 1/s
+#Q 32 | Communications | Information Theory | Medium | 30
+The capacity of a band-limited additive white Gaussian noise (AWGN) channel is given by $C=W\log_2\left(1+\dfrac{P}{\sigma^2W}\right)$ bits per second (bps), where W is the channel bandwidth, P is the average power received and $\sigma^2$ is the one-sided power spectral density of the AWGN.
+
+For a fixed $\dfrac{P}{\sigma^2}=1000$, the channel capacity (in kbps) with infinite bandwidth $(W\to\infty)$ is approximately
+(A) 1.44
+(B) 1.08
+(C) 0.72
+(D) 0.36
+#Q 33 | Communications | Analog Communications | Easy | 30
+Consider sinusoidal modulation in an AM system. Assuming no overmodulation, the modulation index (μ) when the maximum and minimum values of the envelope, respectively, are 3 V and 1 V, is ________.
+#Q 34 | Electromagnetics | Transmission Lines, Waveguides and Antennas | Easy | 31
+To maximize power transfer, a lossless transmission line is to be matched to a resistive load impedance via a λ/4 transformer as shown.
+
+The characteristic impedance (in Ω) of the λ/4 transformer is __________.
+#FIG 31 0.168 0.127 0.745 0.253 | Transmission line matched to a 100 Ω load through a quarter-wave transformer with input impedance 50 Ω
+#Q 35 | Electromagnetics | Plane Waves and Properties | Easy | 31
+Which one of the following field patterns represents a TEM wave travelling in the positive x direction?
+(A) $E=+8\hat y,\ H=-4\hat z$
+(B) $E=-2\hat y,\ H=-3\hat z$
+(C) $E=+2\hat z,\ H=+2\hat y$
+(D) $E=-3\hat y,\ H=+4\hat z$
+#Q 36 | Engineering Mathematics | Linear Algebra | Medium | 31
+The system of linear equations
+$$\begin{pmatrix}2&1&3\\3&0&1\\1&2&5\end{pmatrix}\begin{pmatrix}a\\b\\c\end{pmatrix}=\begin{pmatrix}5\\-4\\14\end{pmatrix}$$
+has
+(A) a unique solution
+(B) infinitely many solutions
+(C) no solution
+(D) exactly two solutions
+#Q 37 | Engineering Mathematics | Complex Analysis | Medium | 31
+The real part of an analytic function $f(z)$ where $z=x+jy$ is given by $e^{-y}\cos(x)$. The imaginary part of $f(z)$ is
+(A) $e^{y}\cos(x)$
+(B) $e^{-y}\sin(x)$
+(C) $-e^{y}\sin(x)$
+(D) $-e^{-y}\sin(x)$
+#Q 38 | Engineering Mathematics | Linear Algebra | Medium | 31
+The maximum value of the determinant among all $2\times2$ real symmetric matrices with trace 14 is ________.
+#Q 39 | Engineering Mathematics | Vector Analysis | Medium | 31
+If $\vec r=x\hat a_x+y\hat a_y+z\hat a_z$ and $|\vec r|=r$, then $\operatorname{div}\left(r^2\nabla(\ln r)\right)=$ ______.
+#Q 40 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 31
+A series LCR circuit is operated at a frequency different from its resonant frequency. The operating frequency is such that the current leads the supply voltage. The magnitude of current is half the value at resonance. If the values of L, C and R are 1 H, 1 F and 1 Ω, respectively, the operating angular frequency (in rad/s) is ________.
+#Q 41 | Networks, Signals and Systems | Circuit Analysis | Hard | 32
+In the h-parameter model of the 2-port network given in the figure shown, the value of $h_{22}$ (in S) is ______.
+#FIG 32 0.16 0.108 0.455 0.262 | Two π resistor networks, one with 3 Ω and one with 2 Ω resistors, connected in parallel at both ports
+#Q 42 | Networks, Signals and Systems | Time and Frequency Domain Analysis of Linear Circuits | Medium | 32
+In the figure shown, the capacitor is initially uncharged. Which one of the following expressions describes the current I(t) (in mA) for $t>0$?
+(A) $I(t)=\dfrac53\left(1-e^{-t/\tau}\right),\ \tau=\dfrac23$ msec
+(B) $I(t)=\dfrac52\left(1-e^{-t/\tau}\right),\ \tau=\dfrac23$ msec
+(C) $I(t)=\dfrac53\left(1-e^{-t/\tau}\right),\ \tau=3$ msec
+(D) $I(t)=\dfrac52\left(1-e^{-t/\tau}\right),\ \tau=3$ msec
+#FIG 32 0.16 0.326 0.44 0.421 | 5 V source with R1 = 1 kΩ, R2 = 2 kΩ and capacitor 1 µF in parallel with R2
+#Q 43 | Networks, Signals and Systems | Circuit Analysis | Easy | 32
+In the magnetically coupled circuit shown in the figure, 56 % of the total flux emanating from one coil links the other coil. The value of the mutual inductance (in H) is ______.
+#FIG 32 0.155 0.533 0.575 0.636 | Coupled coils of 4 H and 5 H with 10 Ω resistor, AC source and 1/16 F capacitor
+#Q 44 | Electronic Devices | Carrier Transport | Easy | 32
+Assume electronic charge $q=1.6\times10^{-19}$ C, $kT/q=25$ mV and electron mobility $\mu_n=1000$ cm²/V-s. If the concentration gradient of electrons injected into a P-type silicon sample is $1\times10^{21}$/cm⁴, the magnitude of electron diffusion current density (in A/cm²) is _________.

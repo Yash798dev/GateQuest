@@ -1,0 +1,365 @@
+# GATE 2014 EC-1 - b02
+
+=== 2014 | EC-1 | 1 | EC | 23
+status: verified
+derived: 3.1
+@@ concept | Concept: first-order active low-pass filter
+The cut-off is set only by the feedback elements $R_2$ and $C$.
+@@ formulas | Key formulas
+$\dfrac{V_o}{V_i}=-\dfrac{R_2/R_1}{1+j\omega R_2C}$, $\qquad f_c=\dfrac{1}{2\pi R_2C}$
+@@ understanding | Understanding the question
+Find the feedback resistor that puts the 3 dB point at 5 kHz.
+@@ solution | Step-by-step solution
+**Given:** $f_c=5$ kHz, $C=10$ nF, $R_1=1$ kΩ.
+
+**Step 1 - transfer function.** Feedback impedance is $R_2\parallel C=\dfrac{R_2}{1+j\omega R_2C}$, so
+$$\frac{V_o}{V_i}=-\frac{R_2}{R_1}\cdot\frac{1}{1+j\omega R_2C}$$
+
+**Step 2 - cut-off condition.** The magnitude falls to $1/\sqrt2$ when $\omega R_2C=1$.
+
+**Step 3 - solve.**
+$$R_2=\frac{1}{2\pi f_cC}=\frac{1}{2\pi\times5000\times10\times10^{-9}}=3183\ \Omega$$
+
+So $R_2\approx3.18$ kΩ.
+@@ final | Final answer
+**3.18 kΩ**
+@@ mistakes | Common mistakes
+Using $R_1$ in the cut-off formula. $R_1$ only changes the gain.
+@@ takeaways | GATE takeaway
+In the inverting low-pass filter, R1 sets gain and R2C sets bandwidth.
+
+=== 2014 | EC-1 | 1 | EC | 24
+status: verified
+derived: C
+@@ concept | Concept: NMOS threshold drop
+An NMOS pass transistor conducts only while $V_{GS}>V_T$, so it can pass at most $V_G-V_T$.
+@@ formulas | Key formulas
+$V_{out}=\min(V_{in},\,V_G-V_T)$
+@@ understanding | Understanding the question
+Track the highest voltage each transistor can pass.
+@@ solution | Step-by-step solution
+**Stage 1 (node P).** Gate 5 V, input 5 V. The source rises until $V_{GS}=V_T$:
+$$V_P=\min(5,\,5-1)=4\text{ V}$$
+
+**Stage 2 (node Q).** Gate 5 V again, input 4 V:
+$$V_Q=\min(4,\,5-1)=4\text{ V}$$
+
+**Stage 3 (node R).**
+$$V_R=\min(4,\,5-1)=4\text{ V}$$
+
+**Key point:** the limit comes from the **gate** voltage, which is 5 V for every transistor, so the drop happens only once.
+@@ final | Final answer
+**Option C - 4 V, 4 V, 4 V.**
+@@ option A | incorrect
+The drop does not accumulate because every gate is independently held at 5 V.
+@@ option B | incorrect
+An NMOS cannot pass a full 5 V when its gate is also at 5 V.
+@@ option C | correct
+Each node is limited to 5 minus 1 volts, and a 4 V input passes unchanged.
+@@ option D | incorrect
+Node P cannot reach 5 V, since the first transistor already loses one threshold.
+@@ mistakes | Common mistakes
+Subtracting 1 V at every stage. That happens only when each output drives the **gate** of the next transistor.
+@@ takeaways | GATE takeaway
+Series pass transistors with common gate voltage lose only one threshold in total.
+
+=== 2014 | EC-1 | 1 | EC | 25
+status: verified
+derived: A
+@@ concept | Concept: Boolean simplification
+Simplify each part separately, using De Morgan for the complemented bracket.
+@@ formulas | Key formulas
+$(X+Y)(X+\overline Y)=X$; $\quad\overline{A+B}=\overline A\,\overline B$; $\quad X+XY=X$
+@@ understanding | Understanding the question
+Reduce the two terms and then combine them.
+@@ solution | Step-by-step solution
+**Step 1 - first term.** Expanding,
+$$(X+Y)(X+\overline Y)=X+X\overline Y+XY+Y\overline Y=X$$
+
+**Step 2 - second term, De Morgan.**
+$$\overline{X\overline Y+\overline X}=\overline{X\overline Y}\cdot X$$
+$$=(\overline X+Y)\cdot X=XY$$
+
+**Step 3 - add.** $X+XY=X(1+Y)=X$
+
+**Quick check:** with $X=0$ both terms are 0; with $X=1$ the first term is 1. So the result is $X$.
+@@ final | Final answer
+**Option A - $X$.**
+@@ option A | correct
+Both truth-table tests and the algebra give the single variable X.
+@@ option B | incorrect
+The result does not follow Y; for X = 1, Y = 0 the value is 1.
+@@ option C | incorrect
+XY is only the second term; the first term X still has to be added.
+@@ option D | incorrect
+For X = 0, Y = 1 the expression is 0, but X + Y would be 1.
+@@ takeaways | GATE takeaway
+Test X = 0 and X = 1 to verify a simplification in seconds.
+
+=== 2014 | EC-1 | 1 | EC | 26
+status: verified
+derived: 62.4
+@@ concept | Concept: ripple counter
+A JK flip-flop with $J=K=1$ toggles on each clock edge and so divides the frequency by 2.
+@@ formulas | Key formulas
+$f_{Q_n}=\dfrac{f_{clk}}{2^{\,n+1}}$
+@@ understanding | Understanding the question
+Count how many divide-by-2 stages lie between the clock and Q3.
+@@ solution | Step-by-step solution
+**Step 1 - mode of each flip-flop.** $J=K=1$, so every one toggles.
+
+**Step 2 - clock chain.** The 1 MHz clock drives flip-flop 0; its output $Q_0$ clocks flip-flop 1; $Q_1$ clocks flip-flop 2, and so on.
+
+**Step 3 - divide repeatedly.**
+
+| Output | Frequency |
+|---|---|
+| $Q_0$ | 500 kHz |
+| $Q_1$ | 250 kHz |
+| $Q_2$ | 125 kHz |
+| $Q_3$ | **62.5 kHz** |
+@@ final | Final answer
+**62.5 kHz**
+@@ mistakes | Common mistakes
+Dividing by $2^3$. Numbering starts at $Q_0$, so $Q_3$ is the **fourth** stage.
+@@ takeaways | GATE takeaway
+Output Qn of a binary ripple counter runs at f/2^(n+1).
+
+=== 2014 | EC-1 | 1 | EC | 27
+status: verified
+derived: D
+@@ concept | Concept: periodicity of discrete sinusoids
+$\sin(\omega_0 n)$ is periodic only if $\omega_0/2\pi$ is a rational number.
+@@ formulas | Key formulas
+$N=\dfrac{2\pi k}{\omega_0}$ must be a positive integer
+@@ understanding | Understanding the question
+Check whether some integer number of samples repeats the signal.
+@@ solution | Step-by-step solution
+**Step 1 - identify the frequency.** $\omega_0=\pi^2$ rad/sample.
+
+**Step 2 - periodicity test.**
+$$\frac{\omega_0}{2\pi}=\frac{\pi^2}{2\pi}=\frac{\pi}{2}$$
+
+**Step 3 - conclude.** $\pi/2$ is irrational, so no integers $N$ and $k$ satisfy $\pi^2N=2\pi k$. The sequence never repeats exactly.
+@@ final | Final answer
+**Option D - not periodic.**
+@@ option A | incorrect
+A period must be an integer number of samples, and pi is not an integer.
+@@ option B | incorrect
+Pi squared is also not an integer, so it cannot be a discrete period.
+@@ option C | incorrect
+Pi over 2 is the frequency ratio, not a period, and it is irrational.
+@@ option D | correct
+The ratio of the frequency to 2 pi is irrational, so the samples never repeat.
+@@ mistakes | Common mistakes
+Treating it like a continuous sinusoid, which is always periodic. A discrete period must be a whole number of samples.
+@@ takeaways | GATE takeaway
+Discrete sinusoid periodic ⇔ frequency is a rational multiple of 2π.
+
+=== 2014 | EC-1 | 1 | EC | 28
+status: verified
+derived: 2.99
+@@ concept | Concept: product of signals
+Multiplying in time convolves the spectra, so the bandwidths add.
+@@ formulas | Key formulas
+$B_z=B_x+B_y$, $\qquad f_{Nyq}=2B_z$
+@@ understanding | Understanding the question
+Find the highest frequency in the product, then double it.
+@@ solution | Step-by-step solution
+**Step 1 - spectrum of a product.** $Z(f)=X(f)*Y(f)$.
+
+**Step 2 - support of a convolution.** The widths add:
+$$B_z=500+1000=1500\text{ Hz}$$
+
+**Step 3 - Nyquist rate.**
+$$f_s=2\times1500=3000\text{ Hz}=3\text{ kHz}$$
+@@ final | Final answer
+**3 kHz**
+@@ mistakes | Common mistakes
+Taking the larger bandwidth only (2 kHz). That rule is for a **sum** of signals, not a product.
+@@ takeaways | GATE takeaway
+Sum: take the maximum bandwidth. Product: add the bandwidths.
+
+=== 2014 | EC-1 | 1 | EC | 29
+status: verified
+derived: 44
+@@ concept | Concept: DC gain
+A constant input is multiplied by the area under the impulse response.
+@@ formulas | Key formulas
+$y_{ss}=A\displaystyle\int_{-\infty}^{\infty}h(t)\,dt = A\,H(0)$
+@@ understanding | Understanding the question
+Find the DC gain of the filter and multiply by the input level.
+@@ solution | Step-by-step solution
+**Step 1 - convolution with a constant.**
+$$y(t)=\int h(\tau)\,x(t-\tau)\,d\tau=5\int h(\tau)\,d\tau$$
+
+**Step 2 - area of $h(t)$.** It is a rectangle of height 3 and width 3:
+$$\int h=3\times3=9$$
+
+**Step 3 - output.** $y_{ss}=5\times9=45$
+@@ final | Final answer
+**45**
+@@ takeaways | GATE takeaway
+DC gain = H(0) = total area of h(t).
+
+=== 2014 | EC-1 | 1 | EC | 30
+status: verified
+derived: 2.24
+@@ concept | Concept: repeated roots
+A quadratic has two equal roots when its discriminant is zero.
+@@ formulas | Key formulas
+Closed loop: $1+G(s)=0$; equal roots when $b^2-4ac=0$
+@@ understanding | Understanding the question
+Form the characteristic equation and force a double root.
+@@ solution | Step-by-step solution
+**Step 1 - characteristic equation.**
+$$(s+2)(s-1)+K=0$$
+$$s^2+s+(K-2)=0$$
+
+**Step 2 - zero discriminant.**
+$$1^2-4(K-2)=0$$
+$$K=\frac94=2.25$$
+
+**Step 3 - check.** $s^2+s+0.25=(s+0.5)^2$, so both poles are at $s=-0.5$.
+
+**Root-locus view:** this is the breakaway point, midway between the open-loop poles $-2$ and $1$.
+@@ final | Final answer
+**2.25**
+@@ takeaways | GATE takeaway
+Equal closed-loop poles = breakaway point of the root locus.
+
+=== 2014 | EC-1 | 1 | EC | 31
+status: verified
+derived: D
+@@ concept | Concept: Nyquist criterion
+Increasing the gain scales the Nyquist plot; instability appears when it starts to encircle $-1$.
+@@ formulas | Key formulas
+$Z=N+P$, where $N$ = clockwise encirclements of $-1$
+@@ understanding | Understanding the question
+Read what the circular plot says about G(s) and about the closed loop.
+@@ solution | Step-by-step solution
+**Step 1 - read the plot.** It is a circle whose centre is to the right of the origin. The origin lies inside it, and it is traversed **clockwise**. For small gain the point $-1$ is outside.
+
+**Step 2 - increase the gain.** The plot of $kG(j\omega)$ is the same circle scaled by $k$. Its leftmost point is a negative real number, so for large $k$ it moves to the left of $-1$.
+
+**Step 3 - apply Nyquist.** The circle then encircles $-1$ clockwise, $N\ge1$, so $Z=N+P\ge1$: the closed loop has a right-half-plane pole and is **unstable**.
+@@ final | Final answer
+**Option D - unstable for sufficiently large positive $k$.**
+@@ option A | incorrect
+An all-pass plot is a circle centred at the origin; this one is shifted to the right.
+@@ option B | incorrect
+A strictly proper function tends to zero at high frequency, but this plot does not end at the origin.
+@@ option C | incorrect
+The plot circles the origin clockwise, which signals a right-half-plane zero (or worse), not minimum phase.
+@@ option D | correct
+Scaling the circle makes it enclose -1 clockwise, which creates an unstable closed-loop pole.
+@@ takeaways | GATE takeaway
+Gain k stretches the Nyquist plot about the origin; watch the negative real-axis crossing.
+
+=== 2014 | EC-1 | 1 | EC | 32
+status: verified
+derived: 7.99
+@@ concept | Concept: orthogonal codes
+Signature sequences of length $N$ are vectors in an $N$-dimensional space.
+@@ understanding | Understanding the question
+Find the largest number of mutually orthogonal sequences of length 8.
+@@ solution | Step-by-step solution
+**Idea:** each signature of 8 chips is a vector with 8 components.
+
+**Fact from linear algebra:** non-zero mutually orthogonal vectors are linearly independent, and an 8-dimensional space holds at most **8** independent vectors.
+
+**Can we reach 8?** Yes. The 8 rows of the $8\times8$ Hadamard (Walsh) matrix are mutually orthogonal.
+@@ final | Final answer
+**8**
+@@ takeaways | GATE takeaway
+Number of orthogonal users can never exceed the number of chips.
+
+=== 2014 | EC-1 | 1 | EC | 33
+status: verified
+derived: -0.01
+@@ concept | Concept: BSC capacity
+Capacity is the information that survives the noise: 1 minus the binary entropy of the error probability.
+@@ formulas | Key formulas
+$C=1-H(p)$, $\quad H(p)=-p\log_2p-(1-p)\log_2(1-p)$
+@@ understanding | Understanding the question
+Evaluate the capacity formula at p = 0.5.
+@@ solution | Step-by-step solution
+**Step 1 - entropy of the noise.**
+$$H(0.5)=-0.5\log_2 0.5-0.5\log_2 0.5=1\text{ bit}$$
+
+**Step 2 - capacity.**
+$$C=1-1=0\text{ bits per channel use}$$
+
+**Meaning:** with $p=0.5$ the output is a fair coin toss whatever was sent, so it carries **no information**.
+@@ final | Final answer
+**0**
+@@ takeaways | GATE takeaway
+A BSC is useless at p = 0.5 and perfect at p = 0 (or p = 1, just invert the bits).
+
+=== 2014 | EC-1 | 1 | EC | 34
+status: verified
+derived: B
+@@ concept | Concept: S-parameters with a load
+Terminating port 2 fixes the ratio of the wave returning into it to the wave leaving it.
+@@ formulas | Key formulas
+$\Gamma_{in}=s_{11}+\dfrac{s_{12}s_{21}\Gamma_L}{1-s_{22}\Gamma_L}$
+@@ understanding | Understanding the question
+Find the input reflection when port 2 is shorted.
+@@ solution | Step-by-step solution
+**Step 1 - the two-port equations.**
+$$b_1=s_{11}a_1+s_{12}a_2,\qquad b_2=s_{21}a_1+s_{22}a_2$$
+
+**Step 2 - the short circuit.** A short reflects with $\Gamma_L=-1$, so $a_2=-b_2$.
+
+**Step 3 - solve for $b_2$.**
+$$b_2=s_{21}a_1-s_{22}b_2\Rightarrow b_2=\frac{s_{21}a_1}{1+s_{22}}$$
+
+**Step 4 - substitute.**
+$$\frac{b_1}{a_1}=s_{11}-\frac{s_{12}s_{21}}{1+s_{22}}=\frac{s_{11}+s_{11}s_{22}-s_{12}s_{21}}{1+s_{22}}$$
+@@ final | Final answer
+**Option B.**
+@@ option A | incorrect
+The signs of the last two terms are reversed compared with the derivation.
+@@ option B | correct
+It follows directly from substituting a2 = -b2 into the two-port equations.
+@@ option C | incorrect
+A denominator of 1 - s22 corresponds to an open circuit, not a short.
+@@ option D | incorrect
+This again uses the open-circuit denominator and wrong numerator signs.
+@@ mistakes | Common mistakes
+Using $\Gamma_L=+1$, which is an open circuit.
+@@ takeaways | GATE takeaway
+Short: Γ = −1. Open: Γ = +1. Matched: Γ = 0.
+
+=== 2014 | EC-1 | 1 | EC | 35
+status: verified
+derived: C
+@@ concept | Concept: method of images
+A grounded plane can be replaced by an equal and opposite charge at the mirror position.
+@@ formulas | Key formulas
+$F=\dfrac{|q_1q_2|}{4\pi\epsilon r^2}$
+@@ understanding | Understanding the question
+Find the attraction between the charge and the induced charge on the plate.
+@@ solution | Step-by-step solution
+**Step 1 - image charge.** Replace the plate by a charge $-q$ at distance $d$ **behind** the surface. This keeps the surface at zero potential.
+
+**Step 2 - separation.** The two charges are $r=2d$ apart.
+
+**Step 3 - Coulomb's law.**
+$$F=\frac{q^2}{4\pi\epsilon(2d)^2}=\frac{q^2}{16\pi\epsilon d^2}$$
+
+**Direction:** opposite charges attract, so the force points **towards the plate**.
+@@ final | Final answer
+**Option C - $\dfrac{q^2}{16\pi\epsilon d^2}$ towards the plate.**
+@@ option A | incorrect
+The plate carries induced negative charge, so the force cannot be zero.
+@@ option B | incorrect
+The magnitude is right but the induced charge is negative, so the force is attractive.
+@@ option C | correct
+The image charge sits 2d away and has the opposite sign, giving exactly this force.
+@@ option D | incorrect
+This uses the distance d to the plate instead of the distance 2d to the image.
+@@ mistakes | Common mistakes
+Using $r=d$ instead of $2d$ (option D).
+@@ takeaways | GATE takeaway
+The image is as far behind the plane as the charge is in front of it.
