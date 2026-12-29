@@ -66,7 +66,7 @@ docker-compose exec backend npm run import -- --all
 - Backend API: http://localhost:3001
 - Health check: http://localhost:3001/health
 
-For push notifications, email and scheduled reminders, see [ENGAGEMENT.md](ENGAGEMENT.md).
+For push notifications and email campaigns, see [ENGAGEMENT.md](ENGAGEMENT.md).
 
 ## Manual Deployment
 

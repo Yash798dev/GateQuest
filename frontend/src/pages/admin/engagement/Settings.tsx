@@ -5,13 +5,12 @@ import { Card, CardBody, CardHeader } from '../../../components/ui/Card';
 import { Button } from '../../../components/ui/Button';
 import { Badge } from '../../../components/ui/Badge';
 import { Field, Input, Textarea, Toggle } from '../../../components/ui/Input';
-import { ErrorState, InlineNotice, PageSkeleton } from '../../../components/ui/Feedback';
+import { ErrorState, PageSkeleton } from '../../../components/ui/Feedback';
 import { formatDateTime } from '../../../lib/format';
 import { toast } from '../../../store/toastStore';
 import { Table, Td, useAdmin } from './shared';
 
 interface Values {
-  automationEnabled: boolean;
   pushEnabled: boolean;
   emailEnabled: boolean;
   inAppEnabled: boolean;
@@ -23,10 +22,6 @@ interface Values {
   challengeEnabled: boolean;
   challengeShowExplanation: boolean;
   challengeXp: number;
-  quietStartHour: number;
-  quietEndHour: number;
-  dailyPushCap: number;
-  dailyEmailCap: number;
   dailyEmailLimit: number;
   emailFooterAddress: string;
   quotes: string[];
@@ -41,8 +36,8 @@ interface Status {
   jobs: Array<{ id: string; job: string; runKey: string; status: string; runs: number; failures: number; finishedAt: string | null; summary: unknown; error: string | null }>;
 }
 
-type Flag = 'automationEnabled' | 'pushEnabled' | 'emailEnabled' | 'inAppEnabled' | 'permissionPromptEnabled' | 'notificationCentreEnabled' | 'inactiveDashboardEnabled' | 'challengeEnabled' | 'challengeShowExplanation';
-type NumberKey = 'challengeXp' | 'quietStartHour' | 'quietEndHour' | 'dailyPushCap' | 'dailyEmailCap' | 'dailyEmailLimit';
+type Flag = 'pushEnabled' | 'emailEnabled' | 'inAppEnabled' | 'permissionPromptEnabled' | 'notificationCentreEnabled' | 'inactiveDashboardEnabled' | 'challengeEnabled' | 'challengeShowExplanation';
+type NumberKey = 'challengeXp' | 'dailyEmailLimit';
 
 export function Settings() {
   const settings = useAdmin<Values>('/settings');
@@ -101,17 +96,11 @@ export function Settings() {
 
   return (
     <div className="space-y-4">
-      {!form.automationEnabled ? (
-        <InlineNotice tone="warning" title="Automated sending is off">
-          No reminders or challenge messages go out until you switch it on. Check the previews and send yourself a test first.
-        </InlineNotice>
-      ) : null}
       <Card>
         <CardHeader title="Switches" />
         <CardBody className="divide-y divide-border pt-2">
-          {toggle('automationEnabled', 'Automated sending', 'Master switch for every scheduled reminder and challenge message')}
           {toggle('pushEnabled', 'Browser push channel', 'Firebase Cloud Messaging')}
-          {toggle('emailEnabled', 'Email channel', 'Reminders and challenge emails')}
+          {toggle('emailEnabled', 'Email channel', 'Campaign emails')}
           {toggle('inAppEnabled', 'In-app channel', 'Messages in the notification bell')}
           {toggle('permissionPromptEnabled', 'Notification introduction', 'Shown once per browser after sign-in')}
           {toggle('notificationCentreEnabled', 'Notification bell', 'Header bell for every user')}
@@ -122,13 +111,9 @@ export function Settings() {
       </Card>
 
       <Card>
-        <CardHeader title="Limits and timing" description="Hours are India time" />
-        <CardBody className="grid gap-3 pt-3 sm:grid-cols-3">
-          {number('quietStartHour', 'Quiet from (hour)')}
-          {number('quietEndHour', 'Quiet until (hour)')}
+        <CardHeader title="Limits" />
+        <CardBody className="grid gap-3 pt-3 sm:grid-cols-2">
           {number('challengeXp', 'XP for answering a challenge')}
-          {number('dailyPushCap', 'Pushes per user per day')}
-          {number('dailyEmailCap', 'Emails per user per day')}
           {number('dailyEmailLimit', 'Total emails per day (provider quota)')}
         </CardBody>
       </Card>

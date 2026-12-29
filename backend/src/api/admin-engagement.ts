@@ -10,7 +10,7 @@ import { addDaysToKey, istDayKey } from '../utils/dates';
 import { extractKeys, sanitizeQuestion, questionListInclude } from '../services/questionService';
 import { dailySeries, funnel, overview, performance, readRange } from '../services/engagement/analytics';
 import { AUDIENCES, FactsFilter, SEGMENT_LABELS, countFacts, inactiveDays, queryFacts } from '../services/engagement/audience';
-import { CATEGORIES, CHANNELS, audienceFor, compose, ensureCampaigns, previewRecipients, processQueue, queueAdminSend, queueCustom } from '../services/engagement/campaigns';
+import { CATEGORIES, CHANNELS, compose, ensureCampaigns, previewRecipients, processQueue, queueSend } from '../services/engagement/campaigns';
 import { challengeStats, ensureChallenge, verifiedQuestionWhere } from '../services/engagement/challenge';
 import { emailConfigured, sendEmail } from '../services/engagement/email';
 import { cronSecret, frontendUrl, publicApiUrl, emailWebhookSecret, emailConfig } from '../services/engagement/env';
@@ -158,8 +158,7 @@ const campaignSchema = z.object({
   subjects: z.array(z.string().trim().min(2).max(150)).max(10).default([]),
   sendHour: z.number().int().min(0).max(23).default(10),
   cooldownDays: z.number().int().min(1).max(60).default(1),
-  maxPerUser: z.number().int().min(0).max(100).default(0),
-  scheduledAt: z.coerce.date().nullable().default(null)
+  maxPerUser: z.number().int().min(0).max(100).default(0)
 });
 
 router.get('/campaigns', handle(async (_req, res) => {
@@ -182,9 +181,8 @@ router.get('/campaigns', handle(async (_req, res) => {
 
 router.post('/campaigns', handle(async (req, res) => {
   const data = campaignSchema.parse(req.body);
-  if (data.scheduledAt && data.scheduledAt.getTime() < now().getTime() - 60_000) throw new Invalid('Pick a time in the future');
   const campaign = await prisma.campaign.create({
-    data: { ...data, type: 'custom', status: data.scheduledAt ? 'scheduled' : 'draft', createdById: req.userId }
+    data: { ...data, type: 'custom', status: 'draft', createdById: req.userId }
   });
   await audit(req, 'CAMPAIGN_CREATED', 'campaign', campaign.id);
   res.status(201).json(campaign);
@@ -199,20 +197,15 @@ async function campaignOr404(id: string) {
 router.patch('/campaigns/:id', handle(async (req, res) => {
   const campaign = await campaignOr404(req.params.id);
   const automated = campaign.type !== 'custom';
-  const input = campaignSchema.partial().extend({ status: z.enum(['active', 'paused', 'draft', 'scheduled']).optional() }).parse(req.body);
+  const input = campaignSchema.partial().parse(req.body);
   // `partial()` still applies defaults, so only keys the administrator actually sent are written.
   const data: Record<string, unknown> = {};
   for (const key of Object.keys(req.body ?? {})) if (key in input) data[key] = (input as Record<string, unknown>)[key];
   if (automated) {
     delete data.segment;
     delete data.userIds;
-    delete data.scheduledAt;
-    if (data.status && data.status !== 'active' && data.status !== 'paused') throw new Invalid('An automated campaign is either active or paused');
-  } else {
-    if (campaign.status === 'sent') throw new Invalid('A sent campaign cannot be changed. Create a new one.', 409);
-    const scheduledAt = 'scheduledAt' in data ? (data.scheduledAt as Date | null) : campaign.scheduledAt;
-    if (data.status === 'scheduled' && !scheduledAt) throw new Invalid('Choose a date and time first');
-    if (!data.status && 'scheduledAt' in data) data.status = scheduledAt ? 'scheduled' : 'draft';
+  } else if (campaign.status === 'sent') {
+    throw new Invalid('A sent campaign cannot be changed. Create a new one.', 409);
   }
   const updated = await prisma.campaign.update({ where: { id: campaign.id }, data });
   await audit(req, 'CAMPAIGN_UPDATED', 'campaign', campaign.id, { fields: Object.keys(data) });
@@ -221,7 +214,7 @@ router.patch('/campaigns/:id', handle(async (req, res) => {
 
 router.delete('/campaigns/:id', handle(async (req, res) => {
   const campaign = await campaignOr404(req.params.id);
-  if (campaign.type !== 'custom') throw new Invalid('Built-in campaigns can be paused, not deleted', 409);
+  if (campaign.type !== 'custom') throw new Invalid('Ready-made campaigns cannot be deleted', 409);
   if (campaign.status === 'sent') throw new Invalid('Sent campaigns are kept as history', 409);
   await prisma.campaign.delete({ where: { id: campaign.id } });
   await audit(req, 'CAMPAIGN_DELETED', 'campaign', campaign.id);
@@ -278,7 +271,7 @@ router.post('/campaigns/:id/test', handle(async (req, res) => {
 
 router.get('/campaigns/:id/recipients', handle(async (req, res) => {
   const campaign = await campaignOr404(req.params.id);
-  const plan = await previewRecipients(campaign, req.query.mode === 'send');
+  const plan = await previewRecipients(campaign);
   const reaching = (channel: string) => plan.filter(p => p.channels[channel] === null).length;
   const search = typeof req.query.search === 'string' ? req.query.search.trim().toLowerCase() : '';
   const matching = search ? plan.filter(p => `${p.user.fullName} ${p.user.email}`.toLowerCase().includes(search)) : plan;
@@ -296,30 +289,24 @@ router.get('/campaigns/:id/recipients', handle(async (req, res) => {
   });
 }));
 
-/** Bulk send. The caller must repeat the recipient count it showed the administrator. */
+/** Sends the queue in the background until nothing is due, so a large send does not wait for a job run. */
+async function drainQueue() {
+  while (Object.keys(await processQueue(100)).length) { /* next batch */ }
+}
+
+/** The only way messages go out. The caller must repeat the recipient count it showed the administrator. */
 router.post('/campaigns/:id/send', handle(async (req, res) => {
   const campaign = await campaignOr404(req.params.id);
   const expected = z.number().int().min(0).parse(req.body?.confirmRecipients);
-  if (campaign.type !== 'custom') {
-    if (campaign.status !== 'active') throw new Invalid('Resume this campaign before sending it', 409);
-    const reaching = (await previewRecipients(campaign, true)).filter(p => Object.values(p.channels).includes(null)).length;
-    if (!reaching) throw new Invalid('Nobody can receive this right now', 409);
-    if (expected !== reaching) throw new Invalid(`This would now reach ${reaching} users. Review and confirm again.`, 409);
-    const queued = await queueAdminSend(campaign);
-    await audit(req, 'CAMPAIGN_SENT', 'campaign', campaign.id, { recipients: reaching, queued, manual: true });
-    res.json({ queued, dispatched: await processQueue(100) });
-    return undefined;
-  }
-  const audience = await audienceFor(campaign);
-  if (!audience.length) throw new Invalid('Nobody matches this audience', 409);
-  if (expected !== audience.length) throw new Invalid(`The audience is now ${audience.length} users. Review and confirm again.`, 409);
-  // Claim before queueing so a double click cannot send twice.
-  const claim = await prisma.campaign.updateMany({ where: { id: campaign.id, status: { in: ['draft', 'scheduled'] } }, data: { status: 'sent' } });
-  if (!claim.count) throw new Invalid('This campaign has already been sent or is paused', 409);
-  const queued = await queueCustom(campaign);
-  await audit(req, 'CAMPAIGN_SENT', 'campaign', campaign.id, { recipients: audience.length, queued });
-  // Send the first batch now; the scheduler finishes anything larger.
-  const dispatched = await processQueue(100);
+  const reaching = (await previewRecipients(campaign)).filter(p => Object.values(p.channels).includes(null)).length;
+  if (!reaching) throw new Invalid('Nobody can receive this right now. Open Recipients to see why.', 409);
+  if (expected !== reaching) throw new Invalid(`This would now reach ${reaching} users. Review and confirm again.`, 409);
+  const queued = await queueSend(campaign);
+  if (campaign.type === 'custom') await prisma.campaign.update({ where: { id: campaign.id }, data: { status: 'sent' } });
+  await audit(req, 'CAMPAIGN_SENT', 'campaign', campaign.id, { recipients: reaching, queued });
+  // Report the first batch now; the rest follows without keeping the request open.
+  const dispatched = await processQueue(25);
+  void drainQueue().catch(e => console.error('Send queue failed:', (e as Error).message));
   res.json({ queued, dispatched });
 }));
 

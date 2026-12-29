@@ -41,9 +41,12 @@ const at = (days: number, hourIst = 11) => __testClock.freeze(new Date(START.get
 const emails: OutgoingEmail[] = [];
 const pushes: Array<{ token: string; message: PushMessage }> = [];
 
-async function automationOn(admin: TestDevice, extra: Record<string, unknown> = {}) {
-  const res = await admin.put('/api/admin/engagement/settings', { automationEnabled: true, ...extra });
-  expect(res.status).toBe(200);
+/** Press "Send now" on a ready-made campaign, confirming the count shown. */
+async function sendNow(admin: TestDevice, type: string) {
+  const list = await admin.get('/api/admin/engagement/campaigns');
+  const id = list.body.campaigns.find((c: { type: string }) => c.type === type).id;
+  const who = await admin.get(`/api/admin/engagement/campaigns/${id}/recipients`);
+  return admin.post(`/api/admin/engagement/campaigns/${id}/send`, { confirmRecipients: who.body.reaching });
 }
 /** Sessions idle out after a day of test time, so sign in again after moving the clock. */
 const relogin = async (device: TestDevice, email: string) => expect((await device.login(email)).status).toBe(200);
@@ -80,94 +83,64 @@ describeDb('engagement', () => {
     __testClock.reset();
   });
 
-  it('sends nothing until an administrator switches automation on', async () => {
+  it('sends nothing by itself, whatever the time or how long a learner is away', async () => {
     await newStudent('new@test.local');
     await registeredAt('new@test.local', new Date(now().getTime() - 2 * DAY));
+    await runTick();
+    at(8);
     await runTick();
     expect(await prisma.delivery.count()).toBe(0);
   });
 
-  it('reminds a learner with no attempts once, and stops after their first question', async () => {
+  it('sends to the eligible learners when the administrator presses Send now, once a day', async () => {
     const { device: admin } = await makeAdmin();
     const { device, userId } = await newStudent('quiet@test.local');
     await registeredAt('quiet@test.local', new Date(now().getTime() - 4 * DAY));
     await device.post('/api/push/subscribe', { token: `live-token-${'a'.repeat(30)}` });
     await device.post('/api/push/subscribe', { token: `dead-token-${'b'.repeat(30)}` });
-    await automationOn(admin, { dailyPushCap: 5, dailyEmailCap: 5 });
+    at(0, 23);
 
-    await runTick();
-    await runTick();
-    const first = await sentBy('first_question');
-    expect(first.map(d => d.channel).sort()).toEqual(['email', 'inapp', 'push']);
-    const mail = emails.find(e => e.subject.match(/first|One question/i))!;
+    expect((await sendNow(admin, 'first_question')).status).toBe(200);
+    expect((await sentBy('first_question')).map(d => d.channel).sort()).toEqual(['email', 'inapp', 'push']);
+    const mail = emails[0];
     expect(mail.to).toBe('quiet@test.local');
     expect(mail.html).toContain('which structure follows LIFO');
     expect(mail.html).toContain('/app/pyq?questionId=');
-    expect(mail.html).toContain('/unsubscribe?token=');
     expect(mail.html).not.toContain('last in, first out');
-    // The invalid token is retired, the live one is used.
     expect(await prisma.pushSubscription.count({ where: { userId, revokedReason: 'INVALID_TOKEN' } })).toBe(1);
     expect(pushes.every(p => p.token.startsWith('live'))).toBe(true);
 
+    expect((await sendNow(admin, 'first_question')).status).toBe(409);
+    // Another campaign the same day is not held back by the first one.
+    expect((await sendNow(admin, 'daily_challenge')).status).toBe(200);
+    expect(emails).toHaveLength(2);
+
     await solve(userId, now());
-    at(4);
-    await runTick();
-    expect((await sentBy('first_question')).length).toBe(3);
-    expect((await sentBy('inactive_3')).length).toBeGreaterThan(0);
+    expect((await sendNow(admin, 'first_question')).status).toBe(409);
   });
 
-  it('lets an administrator send an automated campaign at once, without doubling up', async () => {
+  it('honours unsubscribes', async () => {
     const { device: admin } = await makeAdmin();
-    await newStudent('now@test.local');
-    await registeredAt('now@test.local', new Date(now().getTime() - 4 * DAY));
-    // 23:00 India time and automation off: neither stops a send made by hand.
-    at(0, 23);
-    const list = await admin.get('/api/admin/engagement/campaigns');
-    const id = list.body.campaigns.find((c: { type: string }) => c.type === 'daily_challenge').id;
-    const who = await admin.get(`/api/admin/engagement/campaigns/${id}/recipients?mode=send`);
-    expect(who.body).toMatchObject({ reaching: 1, email: 1 });
-    expect((await admin.post(`/api/admin/engagement/campaigns/${id}/send`, { confirmRecipients: 1 })).status).toBe(200);
-    expect(emails).toHaveLength(1);
-    expect((await admin.post(`/api/admin/engagement/campaigns/${id}/send`, { confirmRecipients: 1 })).status).toBe(409);
-    expect(emails).toHaveLength(1);
-  });
-
-  it('honours daily caps, quiet hours and unsubscribes', async () => {
-    const { device: admin } = await makeAdmin();
-    const { device } = await newStudent('caps@test.local');
-    await registeredAt('caps@test.local', new Date(now().getTime() - 4 * DAY));
-    await automationOn(admin);
-
-    at(0, 23);
-    await runTick();
-    expect(await prisma.delivery.count()).toBe(0);
-
-    at(0, 11);
-    await runTick();
-    // Both the reminder and the challenge want to email; the cap allows one, and the reminder wins.
-    expect(emails).toHaveLength(1);
+    const { device } = await newStudent('stop@test.local');
+    await sendNow(admin, 'daily_challenge');
     const token = /unsubscribe\?token=([^"&]+)/.exec(emails[0].html)![1];
     expect((await request(app).post('/api/email/unsubscribe').send({ token: `${token}x` })).status).toBe(400);
     expect((await request(app).post(`/api/email/unsubscribe?token=${token}`)).status).toBe(200);
-    at(3);
-    await runTick();
-    expect(emails).toHaveLength(1);
-    await relogin(device, 'caps@test.local');
+    at(1);
+    await relogin(device, 'stop@test.local');
     expect((await device.get('/api/preferences')).body.emailEnabled).toBe(false);
   });
 
   it('retries a temporary email failure and records a bounce from a signed webhook', async () => {
     const { device: admin } = await makeAdmin();
     await newStudent('retry@test.local');
-    await registeredAt('retry@test.local', new Date(now().getTime() - 4 * DAY));
-    await automationOn(admin);
     let fail = true;
     setEmailSenderForTests(async e => {
       if (fail) return { ok: false, retryable: true, error: 'HTTP 500' };
       emails.push(e);
       return { ok: true, id: 'msg_bounce' };
     });
-    await runTick();
+    await sendNow(admin, 'daily_challenge');
     expect((await prisma.delivery.findFirstOrThrow({ where: { channel: 'email', status: 'queued' } })).attempts).toBe(1);
     fail = false;
     at(0, 12);
@@ -301,7 +274,7 @@ describeDb('engagement', () => {
     expect((await request(app).post('/api/jobs/tick').set('x-cron-secret', 'wrong')).status).toBe(401);
     const ok = await request(app).post('/api/jobs/tick').set('x-cron-secret', process.env.CRON_SECRET);
     expect(ok.status).toBe(200);
-    expect(await prisma.jobRun.count({ where: { status: 'ok' } })).toBe(5);
+    expect(await prisma.jobRun.count({ where: { status: 'ok' } })).toBe(3);
     delete process.env.CRON_SECRET;
   });
 });

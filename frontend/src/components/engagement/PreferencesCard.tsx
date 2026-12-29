@@ -6,7 +6,7 @@ import { useEngagementStore } from '../../store/engagementStore';
 import { toast } from '../../store/toastStore';
 import { Card, CardBody, CardHeader } from '../ui/Card';
 import { Button } from '../ui/Button';
-import { Field, Select, Toggle } from '../ui/Input';
+import { Toggle } from '../ui/Input';
 import { InlineNotice } from '../ui/Feedback';
 
 interface Preferences {
@@ -14,12 +14,8 @@ interface Preferences {
   dailyChallenge: boolean;
   practiceReminders: boolean;
   emailEnabled: boolean;
-  reminderHour: number | null;
-  frequency: 'normal' | 'low';
   devices: number;
 }
-
-const hourLabel = (h: number) => `${((h + 11) % 12) + 1}:00 ${h < 12 ? 'AM' : 'PM'}`;
 
 export function PreferencesCard() {
   const push = useEngagementStore((s) => s.data?.push);
@@ -78,7 +74,7 @@ export function PreferencesCard() {
   return (
     <div id="notifications" className="scroll-mt-20">
       <Card>
-        <CardHeader title="Notifications" description="Choose what reaches you, and when" icon={<Bell className="h-4 w-4" />} />
+        <CardHeader title="Notifications" description="Choose what reaches you" icon={<Bell className="h-4 w-4" />} />
         <CardBody className="space-y-3 pt-3">
           {!push?.available ? (
             <InlineNotice tone="info">Browser notifications are not switched on for this site yet.</InlineNotice>
@@ -101,22 +97,8 @@ export function PreferencesCard() {
           <div className="divide-y divide-border">
             {row('Browser push notifications', 'Messages on this and your other devices', 'pushEnabled')}
             {row('Daily challenge', 'The question of the day', 'dailyChallenge')}
-            {row('Practice reminders', 'Only when you have not practised', 'practiceReminders')}
+            {row('Practice reminders', 'Study reminders', 'practiceReminders')}
             {row('Email notifications', 'Challenges and reminders in your inbox', 'emailEnabled')}
-          </div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Field label="Preferred reminder time (IST)">
-              <Select value={prefs.reminderHour ?? ''} onChange={(e) => void save({ reminderHour: e.target.value === '' ? null : Number(e.target.value) })}>
-                <option value="">Recommended time</option>
-                {Array.from({ length: 14 }, (_, i) => i + 8).map((h) => <option key={h} value={h}>{hourLabel(h)}</option>)}
-              </Select>
-            </Field>
-            <Field label="Frequency">
-              <Select value={prefs.frequency} onChange={(e) => void save({ frequency: e.target.value as Preferences['frequency'] })}>
-                <option value="normal">Normal</option>
-                <option value="low">Low: at most twice a week</option>
-              </Select>
-            </Field>
           </div>
         </CardBody>
       </Card>

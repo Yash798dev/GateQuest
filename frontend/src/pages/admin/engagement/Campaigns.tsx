@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Eye, Monitor, Pause, Pencil, Play, Plus, Send, Smartphone, Trash2, Users } from 'lucide-react';
+import { Eye, Monitor, Pencil, Plus, Send, Smartphone, Trash2, Users } from 'lucide-react';
 import { api, getErrorMessage } from '../../../lib/api';
 import { Card, CardBody, CardHeader } from '../../../components/ui/Card';
 import { Button } from '../../../components/ui/Button';
@@ -7,7 +7,6 @@ import { Badge } from '../../../components/ui/Badge';
 import { Checkbox, Field, Input, Select, Textarea } from '../../../components/ui/Input';
 import { Modal } from '../../../components/ui/Modal';
 import { ErrorState, InlineNotice, PageSkeleton } from '../../../components/ui/Feedback';
-import { formatDateTime } from '../../../lib/format';
 import { toast } from '../../../store/toastStore';
 import { useAdmin } from './shared';
 import { Recipients } from './Recipients';
@@ -31,7 +30,6 @@ interface Campaign {
   sendHour: number;
   cooldownDays: number;
   maxPerUser: number;
-  scheduledAt: string | null;
   createdAt: string;
   stats: Record<string, number>;
 }
@@ -55,12 +53,9 @@ const AUDIENCE_LABELS: Record<string, string> = {
 };
 const VARIABLES = '{{user_name}} {{total_questions_attempted}} {{last_practice_date}} {{recommended_subject}} {{recommended_topic}} {{challenge_question}} {{current_streak}} {{motivational_message}} {{preparation_tip}}';
 
-/** datetime-local works in the administrator's own timezone; the server stores the instant. */
-const toLocalInput = (iso: string | null) => (iso ? new Date(new Date(iso).getTime() - new Date().getTimezoneOffset() * 60_000).toISOString().slice(0, 16) : '');
-
 const blank = (userIds: string[]) => ({
   id: '', automated: false, name: '', segment: 'all', userIds, channels: ['inapp'], category: 'announcement', title: '', body: '', emailBody: '',
-  ctaLabel: 'OPEN GATEQUEST', ctaPath: '/app', subjects: [] as string[], sendHour: 10, cooldownDays: 1, maxPerUser: 0, scheduledAt: null as string | null
+  ctaLabel: 'OPEN GATEQUEST', ctaPath: '/app', subjects: [] as string[], sendHour: 10, cooldownDays: 1, maxPerUser: 0
 });
 type Draft = ReturnType<typeof blank>;
 
@@ -107,25 +102,23 @@ export function Campaigns({ selectedUsers, onClearSelected }: { selectedUsers: s
   const openPreview = (campaign: Campaign) =>
     run(async () => setPreview({ campaign, content: await api.get<Preview>(`/admin/engagement/campaigns/${campaign.id}/preview`) }));
   const openSend = (campaign: Campaign) =>
-    run(async () => setConfirm({ campaign, ...(await api.get<{ total: number; reaching: number; push: number; email: number }>(`/admin/engagement/campaigns/${campaign.id}/recipients?mode=send`)) }));
+    run(async () => setConfirm({ campaign, ...(await api.get<{ total: number; reaching: number; push: number; email: number }>(`/admin/engagement/campaigns/${campaign.id}/recipients`)) }));
 
   if (error) return <Card><ErrorState message={error} onRetry={() => void load()} /></Card>;
   if (!data) return <PageSkeleton />;
-  // an automated campaign counts only those it can reach; your own campaign counts its whole audience
-  const count = confirm ? (confirm.campaign.automated ? confirm.reaching : confirm.total) : 0;
+  const count = confirm?.reaching ?? 0;
 
   const card = (c: Campaign) => (
     <Card key={c.id}>
       <CardBody className="space-y-2 p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h4 className="font-semibold text-foreground">{c.name}</h4>
-          <Badge tone={c.status === 'active' || c.status === 'sent' ? 'success' : c.status === 'paused' ? 'warning' : 'neutral'}>{c.status}</Badge>
+          {c.automated ? null : <Badge tone={c.status === 'sent' ? 'success' : 'neutral'}>{c.status}</Badge>}
         </div>
         <p className="line-clamp-2 text-xs text-muted-foreground">{c.title} · {c.body}</p>
         <p className="text-2xs text-muted-foreground">
           {c.channels.join(', ')}
-          {c.automated ? ` · from ${c.sendHour}:00 IST · every ${c.cooldownDays}d${c.maxPerUser ? ` · max ${c.maxPerUser}` : ''}` : ` · ${c.userIds.length ? `${c.userIds.length} chosen users` : AUDIENCE_LABELS[c.segment]}`}
-          {c.scheduledAt && c.status === 'scheduled' ? ` · ${formatDateTime(c.scheduledAt)}` : ''}
+          {c.automated ? '' : ` · ${c.userIds.length ? `${c.userIds.length} chosen users` : AUDIENCE_LABELS[c.segment]}`}
         </p>
         <p className="text-2xs text-muted-foreground">
           History: {Object.keys(c.stats).length ? Object.entries(c.stats).map(([k, v]) => `${v} ${k}`).join(', ') : 'nothing sent yet'}
@@ -133,29 +126,14 @@ export function Campaigns({ selectedUsers, onClearSelected }: { selectedUsers: s
         <div className="flex flex-wrap gap-2 pt-1">
           <Button size="sm" variant="outline" leftIcon={<Eye className="h-3.5 w-3.5" />} onClick={() => void openPreview(c)}>Preview</Button>
           <Button size="sm" variant="outline" leftIcon={<Users className="h-3.5 w-3.5" />} onClick={() => setPeople(c)}>{c.status === 'sent' ? 'Sent to' : 'Recipients'}</Button>
-          {c.status !== 'sent' ? (
+          {c.automated || c.status !== 'sent' ? (
             <Button size="sm" variant="outline" leftIcon={<Pencil className="h-3.5 w-3.5" />} onClick={() => setDraft({ ...blank([]), ...c, emailBody: c.emailBody ?? '' })}>Edit</Button>
           ) : null}
-          {c.automated && c.status === 'active' ? (
-            <Button size="sm" leftIcon={<Send className="h-3.5 w-3.5" />} onClick={() => void openSend(c)}>Send now</Button>
-          ) : null}
-          {c.automated ? (
-            <Button size="sm" variant="outline" loading={busy} leftIcon={c.status === 'active' ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-              onClick={() => void run(() => api.patch(`/admin/engagement/campaigns/${c.id}`, { status: c.status === 'active' ? 'paused' : 'active' }))}>
-              {c.status === 'active' ? 'Pause' : 'Resume'}
+          <Button size="sm" leftIcon={<Send className="h-3.5 w-3.5" />} onClick={() => void openSend(c)}>Send now</Button>
+          {!c.automated && c.status !== 'sent' ? (
+            <Button size="sm" variant="ghost" aria-label="Delete campaign" onClick={() => { if (window.confirm(`Delete "${c.name}"?`)) void run(() => api.del(`/admin/engagement/campaigns/${c.id}`), 'Deleted'); }}>
+              <Trash2 className="h-3.5 w-3.5" />
             </Button>
-          ) : c.status !== 'sent' ? (
-            <>
-              <Button size="sm" leftIcon={<Send className="h-3.5 w-3.5" />} onClick={() => void openSend(c)}>Send now</Button>
-              {c.status === 'scheduled' || c.status === 'paused' ? (
-                <Button size="sm" variant="outline" onClick={() => void run(() => api.patch(`/admin/engagement/campaigns/${c.id}`, { status: c.status === 'paused' ? (c.scheduledAt ? 'scheduled' : 'draft') : 'paused' }))}>
-                  {c.status === 'paused' ? 'Resume' : 'Pause'}
-                </Button>
-              ) : null}
-              <Button size="sm" variant="ghost" aria-label="Delete campaign" onClick={() => { if (window.confirm(`Delete "${c.name}"?`)) void run(() => api.del(`/admin/engagement/campaigns/${c.id}`), 'Deleted'); }}>
-                <Trash2 className="h-3.5 w-3.5" />
-              </Button>
-            </>
           ) : null}
         </div>
       </CardBody>
@@ -172,7 +150,7 @@ export function Campaigns({ selectedUsers, onClearSelected }: { selectedUsers: s
           Those channels are skipped until the server variables are set.
         </InlineNotice>
       ) : null}
-      <CardHeader className="!px-0 !pt-0" title="Automated sequences" description="Pause, retime or rewrite them. They only run while automation is switched on in Settings." />
+      <CardHeader className="!px-0 !pt-0" title="Ready-made campaigns" description="Nothing is sent by itself. Press Send now when you want one to go out." />
       <div className="grid gap-3 lg:grid-cols-2">{data.campaigns.filter((c) => c.automated).map(card)}</div>
       <div className="flex items-center justify-between gap-2 pt-2">
         <h3 className="text-card font-bold text-foreground">Your campaigns</h3>
@@ -186,27 +164,16 @@ export function Campaigns({ selectedUsers, onClearSelected }: { selectedUsers: s
           <div className="space-y-3">
             <Field label="Campaign name" required><Input value={draft.name} onChange={(e) => set({ name: e.target.value })} /></Field>
             {!draft.automated ? (
-              <div className="grid gap-3 sm:grid-cols-2">
-                <Field label="Audience">
-                  {draft.userIds.length ? (
-                    <p className="text-sm text-foreground">{draft.userIds.length} chosen users <button className="ml-2 text-xs text-brand underline" onClick={() => set({ userIds: [] })}>use a segment instead</button></p>
-                  ) : (
-                    <Select value={draft.segment} onChange={(e) => set({ segment: e.target.value })}>
-                      {data.audiences.map((a) => <option key={a} value={a}>{AUDIENCE_LABELS[a] ?? a}</option>)}
-                    </Select>
-                  )}
-                </Field>
-                <Field label="Schedule (optional)" hint="Leave empty to send by hand">
-                  <Input type="datetime-local" value={toLocalInput(draft.scheduledAt)} onChange={(e) => set({ scheduledAt: e.target.value ? new Date(e.target.value).toISOString() : null })} />
-                </Field>
-              </div>
-            ) : (
-              <div className="grid gap-3 sm:grid-cols-3">
-                <Field label="Send from (IST hour)"><Input type="number" min={0} max={23} value={draft.sendHour} onChange={(e) => set({ sendHour: Number(e.target.value) })} /></Field>
-                <Field label="Days between messages"><Input type="number" min={1} max={60} value={draft.cooldownDays} onChange={(e) => set({ cooldownDays: Number(e.target.value) })} /></Field>
-                <Field label="Max per inactive spell" hint="0 = no limit"><Input type="number" min={0} max={100} value={draft.maxPerUser} onChange={(e) => set({ maxPerUser: Number(e.target.value) })} /></Field>
-              </div>
-            )}
+              <Field label="Audience">
+                {draft.userIds.length ? (
+                  <p className="text-sm text-foreground">{draft.userIds.length} chosen users <button className="ml-2 text-xs text-brand underline" onClick={() => set({ userIds: [] })}>use a segment instead</button></p>
+                ) : (
+                  <Select value={draft.segment} onChange={(e) => set({ segment: e.target.value })}>
+                    {data.audiences.map((a) => <option key={a} value={a}>{AUDIENCE_LABELS[a] ?? a}</option>)}
+                  </Select>
+                )}
+              </Field>
+            ) : null}
             <div className="grid gap-3 sm:grid-cols-2">
               <Field label="Channels">
                 <div className="flex flex-wrap gap-2">
@@ -278,9 +245,9 @@ export function Campaigns({ selectedUsers, onClearSelected }: { selectedUsers: s
           <div className="space-y-3">
             <p className="text-sm text-muted-foreground">
               “{confirm.campaign.title}” goes by {confirm.campaign.channels.join(', ')}. Of {confirm.total} users, {confirm.push} will get push and {confirm.email} will get email. This cannot be undone.
-              {confirm.campaign.automated ? ' Sending now ignores the send time and per-user daily limits. Opt-outs still apply, and nobody gets this campaign twice today.' : ''}
+              {' Opt-outs apply, and nobody gets this campaign twice in one day.'}
             </p>
-            <Recipients campaignId={confirm.campaign.id} forSend />
+            <Recipients campaignId={confirm.campaign.id} />
           </div>
         ) : null}
       </Modal>

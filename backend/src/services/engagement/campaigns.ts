@@ -2,7 +2,7 @@ import crypto from 'crypto';
 import { Campaign, Delivery, Prisma } from '@prisma/client';
 import prisma from '../../config/database';
 import { now } from '../clock';
-import { dayDiffKeys, istDayKey, startOfIstDayUtc } from '../../utils/dates';
+import { istDayKey, startOfIstDayUtc } from '../../utils/dates';
 import { DEPARTMENTS, DepartmentCode, toDepartment } from '../department';
 import { UserFacts, queryFacts } from './audience';
 import { challengeStats, ensureChallenge, recommendQuestion } from './challenge';
@@ -22,15 +22,6 @@ export const AUTOMATED_TYPES = ['welcome', 'first_question', 'inactive_3', 'inac
 const DAY = 24 * 60 * 60 * 1000;
 const HOUR = 60 * 60 * 1000;
 const MAX_ATTEMPTS = 3;
-
-export const istHour = (at: Date = now()) => new Date(at.getTime() + 330 * 60 * 1000).getUTCHours();
-
-export function inQuietHours(settings: EngagementSettings, at: Date = now()): boolean {
-  const hour = istHour(at);
-  const { quietStartHour: start, quietEndHour: end } = settings;
-  if (start === end) return false;
-  return start < end ? hour >= start && hour < end : hour >= start || hour < end;
-}
 
 type Seed = Pick<Campaign, 'key' | 'name' | 'type' | 'channels' | 'category' | 'title' | 'body' | 'emailBody' | 'ctaLabel' | 'ctaPath' | 'subjects' | 'sendHour' | 'cooldownDays' | 'maxPerUser'>;
 
@@ -173,8 +164,6 @@ export const channelAllowed = (channel: string, type: string, user: UserFacts, s
 // ------------------------------------------------------------------ queue
 
 const COUNTED = ['queued', 'sending', 'sent', 'delivered'];
-/** Marks a delivery an administrator sent by hand. */
-const MANUAL = 'manual:';
 
 export interface PlannedUser {
   user: UserFacts;
@@ -183,95 +172,57 @@ export interface PlannedUser {
 }
 
 /**
- * Decides who gets what. Queueing and the administrator's recipient list both use this, so the list
- * cannot disagree with what is sent. `ignoreHour` answers "who today" before the send hour arrives.
+ * Decides who gets what when an administrator presses Send now. Queueing and the recipient list both use
+ * this, so the list cannot disagree with what is sent. Nothing is ever sent on a schedule.
  */
 async function planCampaign(
   campaign: Campaign,
   users: UserFacts[],
   settings: EngagementSettings,
-  today: ChallengeToday,
-  // `adminSend`: an automated campaign sent by hand. Same audience, but no send hour or frequency limits.
-  options: { manual?: boolean; ignoreHour?: boolean; adminSend?: boolean } = {}
+  today: ChallengeToday
 ): Promise<{ rows: Prisma.DeliveryCreateManyInput[]; plan: PlannedUser[] }> {
   const at = now();
   const day = istDayKey(at);
-  const automated = campaign.type !== 'custom' && !options.manual && !options.adminSend;
   const channels = campaign.channels.filter(c => CHANNELS.includes(c as Channel));
 
-  const [history, recent, emailsToday] = await Promise.all([
+  const [history, emailsToday] = await Promise.all([
     prisma.delivery.findMany({
-      where: { campaignId: campaign.id, createdAt: { gte: new Date(at.getTime() - 120 * DAY) } },
-      select: { userId: true, channel: true, createdAt: true, status: true }
-    }),
-    prisma.delivery.findMany({
-      where: { createdAt: { gte: new Date(at.getTime() - 7 * DAY) }, status: { in: COUNTED }, channel: { in: ['push', 'email'] } },
-      select: { userId: true, channel: true, createdAt: true, campaign: { select: { type: true } } }
+      where: { campaignId: campaign.id, createdAt: { gte: startOfIstDayUtc(day) } },
+      select: { userId: true, channel: true, status: true }
     }),
     prisma.delivery.count({ where: { channel: 'email', status: { in: COUNTED }, createdAt: { gte: startOfIstDayUtc(day) } } })
   ]);
-  const sentBefore = new Map<string, Date[]>();
   const rowsToday = new Map<string, number>();
   const gotToday = new Set<string>();
   for (const h of history) {
     const key = `${h.userId}|${h.channel}`;
-    sentBefore.set(key, [...(sentBefore.get(key) ?? []), h.createdAt]);
-    if (istDayKey(h.createdAt) !== day) continue;
     rowsToday.set(key, (rowsToday.get(key) ?? 0) + 1);
     if (COUNTED.includes(h.status)) gotToday.add(key);
-  }
-  const todayCount = new Map<string, number>();
-  const weekCount = new Map<string, number>();
-  for (const r of recent) {
-    if (r.campaign.type === 'welcome') continue;
-    const key = `${r.userId}|${r.channel}`;
-    weekCount.set(key, (weekCount.get(key) ?? 0) + 1);
-    if (istDayKey(r.createdAt) === day) todayCount.set(key, (todayCount.get(key) ?? 0) + 1);
   }
 
   let emailBudget = settings.dailyEmailLimit - emailsToday;
   const rows: Prisma.DeliveryCreateManyInput[] = [];
   const plan: PlannedUser[] = [];
   for (const user of users) {
-    if ((automated || options.adminSend) && !matchesType(campaign.type, user, today)) continue;
-    // A learner's preferred time replaces the campaign hour for the two daily habits.
-    const personal = campaign.type === 'daily_challenge' || campaign.type === 'practice_reminder' ? user.reminderHour : null;
-    if (automated && !options.ignoreHour && campaign.type !== 'welcome' && istHour(at) < (personal ?? campaign.sendHour)) continue;
-
+    if (!matchesType(campaign.type, user, today)) continue;
     const outcome: Record<string, string | null> = {};
     plan.push({ user, channels: outcome });
     for (const channel of channels) {
-      const blocked = (outcome[channel] = channelBlock(channel, campaign.type, user, settings));
-      if (blocked) continue;
-      const skip = (reason: string) => { outcome[channel] = reason; };
       const key = `${user.id}|${channel}`;
-      const previous = sentBefore.get(key) ?? [];
-      if (automated) {
-        if (previous.some(d => dayDiffKeys(istDayKey(d), day) < campaign.cooldownDays)) { skip('Already sent recently'); continue; }
-        // "Maximum per user" restarts once the learner practises again.
-        const streakStart = user.lastAttemptAt?.getTime() ?? 0;
-        if (campaign.maxPerUser > 0 && previous.filter(d => d.getTime() > streakStart).length >= campaign.maxPerUser) { skip('Reached this campaign’s maximum'); continue; }
-        if (channel !== 'inapp' && campaign.type !== 'welcome') {
-          if ((todayCount.get(key) ?? 0) >= (channel === 'push' ? settings.dailyPushCap : settings.dailyEmailCap)) { skip('Daily limit per user reached'); continue; }
-          if (user.frequency === 'low' && (weekCount.get(key) ?? 0) >= 2) { skip('Asked for fewer messages'); continue; }
-        }
-      }
       // A second click must not send twice; a failed or skipped message can be tried again.
-      if (options.adminSend && gotToday.has(key)) { skip('Already sent today'); continue; }
-      if (channel === 'email') {
-        if (emailBudget <= 0) { skip('Total email limit for today reached'); continue; }
-        emailBudget--;
+      let blocked = channelBlock(channel, campaign.type, user, settings) ?? (gotToday.has(key) ? 'Already sent today' : null);
+      if (!blocked && channel === 'email') {
+        if (emailBudget <= 0) blocked = 'Total email limit for today reached';
+        else emailBudget--;
       }
-      todayCount.set(key, (todayCount.get(key) ?? 0) + 1);
-      weekCount.set(key, (weekCount.get(key) ?? 0) + 1);
+      outcome[channel] = blocked;
+      if (blocked) continue;
       rows.push({
         campaignId: campaign.id,
         userId: user.id,
         channel,
         // The count of today's rows makes two simultaneous clicks build the same key.
-        dedupeKey: `${campaign.id}:${user.id}:${channel}:${
-          campaign.type === 'custom' ? 'once' : options.adminSend ? `${MANUAL}${day}:${rowsToday.get(key) ?? 0}` : day
-        }`,
+        dedupeKey: `${campaign.id}:${user.id}:${channel}:${day}:${rowsToday.get(key) ?? 0}`,
         clickToken: crypto.randomBytes(12).toString('base64url'),
         createdAt: at,
         nextAttemptAt: at
@@ -281,83 +232,27 @@ async function planCampaign(
   return { rows, plan };
 }
 
-/**
- * Adds this campaign's messages to the queue. Safe to call any number of times: the dedupe key and the
- * cooldown make a second call a no-op.
- */
-export async function queueCampaign(
-  campaign: Campaign,
-  users: UserFacts[],
-  settings: EngagementSettings,
-  today: ChallengeToday,
-  options: { manual?: boolean; adminSend?: boolean } = {}
-): Promise<number> {
-  const { rows } = await planCampaign(campaign, users, settings, today, options);
-  if (!rows.length) return 0;
-  return (await prisma.delivery.createMany({ data: rows, skipDuplicates: true })).count;
-}
-
-/** An automated campaign's facts for today, choosing the challenge first if it needs one. */
-async function automatedContext(campaign: Campaign, settings: EngagementSettings) {
-  if (settings.challengeEnabled && (campaign.type === 'daily_challenge' || campaign.type === 'incomplete_challenge')) {
-    for (const department of Object.keys(DEPARTMENTS) as DepartmentCode[]) await ensureChallenge(istDayKey(now()), department);
-  }
-  return { users: await queryFacts({}), today: await challengeToday(settings) };
-}
-
-/**
- * The people a campaign would reach if it went out today. Nothing is queued.
- * `adminSend` answers for the Send now button of an automated campaign.
- */
-export async function previewRecipients(campaign: Campaign, adminSend = false): Promise<PlannedUser[]> {
-  const settings = await getEngagementSettings();
-  if (campaign.type === 'custom') {
-    return (await planCampaign(campaign, await audienceFor(campaign), settings, await challengeToday(settings), { manual: true })).plan;
-  }
-  const { users, today } = await automatedContext(campaign, settings);
-  return (await planCampaign(campaign, users, settings, today, adminSend ? { adminSend } : { ignoreHour: true })).plan;
-}
-
-/** Send now for an automated campaign: queues today's eligible learners whatever the hour. */
-export async function queueAdminSend(campaign: Campaign): Promise<number> {
-  const settings = await getEngagementSettings();
-  const { users, today } = await automatedContext(campaign, settings);
-  return queueCampaign(campaign, users, settings, today, { adminSend: true });
-}
-
-/** Automated campaigns whose hour has arrived. Re-engagement runs first so it wins the daily cap. */
-export async function queueAutomated(): Promise<Record<string, number>> {
-  const settings = await getEngagementSettings();
-  const queued: Record<string, number> = {};
-  if (!settings.automationEnabled || inQuietHours(settings)) return queued;
-  await ensureCampaigns();
-  const campaigns = await prisma.campaign.findMany({ where: { status: 'active', type: { not: 'custom' } } });
-  const order = ['welcome', 'inactive_7', 'inactive_3', 'first_question', 'incomplete_challenge', 'daily_challenge', 'practice_reminder'];
-  campaigns.sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type));
-  const [users, today] = await Promise.all([queryFacts({}), challengeToday(settings)]);
-  for (const campaign of campaigns) {
-    const count = await queueCampaign(campaign, users, settings, today);
-    if (count) queued[campaign.type] = count;
-  }
-  return queued;
-}
-
 export const audienceFor = (campaign: Pick<Campaign, 'segment' | 'userIds'>) =>
   queryFacts(campaign.userIds.length ? { userIds: campaign.userIds } : { audience: campaign.segment });
 
-/** A campaign an administrator wrote, sent now (after confirmation) or when its schedule arrives. */
-export async function queueCustom(campaign: Campaign): Promise<number> {
+async function planFor(campaign: Campaign) {
   const settings = await getEngagementSettings();
-  const count = await queueCampaign(campaign, await audienceFor(campaign), settings, await challengeToday(settings), { manual: true });
-  await prisma.campaign.update({ where: { id: campaign.id }, data: { status: 'sent' } });
-  return count;
+  if (settings.challengeEnabled && (campaign.type === 'daily_challenge' || campaign.type === 'incomplete_challenge')) {
+    for (const department of Object.keys(DEPARTMENTS) as DepartmentCode[]) await ensureChallenge(istDayKey(now()), department);
+  }
+  // A campaign you wrote has its own audience; a ready-made one finds its learners by their activity.
+  const users = campaign.type === 'custom' ? await audienceFor(campaign) : await queryFacts({});
+  return planCampaign(campaign, users, settings, await challengeToday(settings));
 }
 
-export async function queueDueSchedules(): Promise<number> {
-  const due = await prisma.campaign.findMany({ where: { type: 'custom', status: 'scheduled', scheduledAt: { lte: now() } } });
-  let total = 0;
-  for (const campaign of due) total += await queueCustom(campaign);
-  return total;
+/** The people a campaign would reach if sent now. Nothing is queued. */
+export const previewRecipients = async (campaign: Campaign): Promise<PlannedUser[]> => (await planFor(campaign)).plan;
+
+/** Puts a campaign's messages in the send queue. Returns how many were added. */
+export async function queueSend(campaign: Campaign): Promise<number> {
+  const { rows } = await planFor(campaign);
+  if (!rows.length) return 0;
+  return (await prisma.delivery.createMany({ data: rows, skipDuplicates: true })).count;
 }
 
 // ------------------------------------------------------------------ what
@@ -570,17 +465,13 @@ export async function processQueue(limit = 200): Promise<Record<string, number>>
   const today = await challengeToday(settings);
 
   for (const delivery of due) {
-    const automated = delivery.campaign.type !== 'custom' && !delivery.dedupeKey.includes(MANUAL);
-    // Automated messages wait out quiet hours; an administrator's own send goes when they say.
-    if (automated && delivery.campaign.type !== 'welcome' && inQuietHours(settings)) continue;
     const claimed = await prisma.delivery.updateMany({ where: { id: delivery.id, status: 'queued' }, data: { status: 'sending' } });
     if (!claimed.count) continue;
 
     const user = facts.get(delivery.userId);
     // Circumstances may have changed since queueing (first question solved, unsubscribed, campaign paused).
     const reason = !user ? 'Account no longer eligible'
-      : delivery.campaign.status === 'paused' ? 'Campaign paused'
-      : automated && now().getTime() - delivery.createdAt.getTime() > DAY ? 'Expired before it could be sent'
+      : now().getTime() - delivery.createdAt.getTime() > DAY ? 'Expired before it could be sent'
       : delivery.campaign.type !== 'custom' && delivery.campaign.type !== 'welcome' && !matchesType(delivery.campaign.type, user, today) ? 'No longer applies'
       : !channelAllowed(delivery.channel, delivery.campaign.type, user, settings) ? 'Channel turned off or unavailable'
       : null;

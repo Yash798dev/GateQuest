@@ -29,7 +29,7 @@ const Person = ({ name, email }: { name: string; email: string }) => (
   </div>
 );
 
-function EligibleList({ campaignId, forSend }: { campaignId: string; forSend?: boolean }) {
+function EligibleList({ campaignId }: { campaignId: string }) {
   const [typed, setTyped] = useState('');
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(0);
@@ -37,14 +37,14 @@ function EligibleList({ campaignId, forSend }: { campaignId: string; forSend?: b
     const timer = window.setTimeout(() => { setSearch(typed); setPage(0); }, 300);
     return () => window.clearTimeout(timer);
   }, [typed]);
-  const { data, error, load } = useAdmin<Eligible>(`/campaigns/${campaignId}/recipients?page=${page}&search=${encodeURIComponent(search)}${forSend ? '&mode=send' : ''}`);
+  const { data, error, load } = useAdmin<Eligible>(`/campaigns/${campaignId}/recipients?page=${page}&search=${encodeURIComponent(search)}`);
 
   if (error) return <ErrorState message={error} onRetry={() => void load()} />;
   if (!data) return <PageSkeleton />;
   return (
     <div className="space-y-2">
       <p className="text-xs text-muted-foreground">
-        {data.total} users match today · will get: {data.push} push, {data.email} email, {data.inapp} in-app
+        {data.total} users match right now · will get: {data.push} push, {data.email} email, {data.inapp} in-app
       </p>
       <Input placeholder="Search name or email" aria-label="Search recipients" value={typed} onChange={(e) => setTyped(e.target.value)} />
       <ul className="divide-y divide-border rounded-xl border border-border">
@@ -94,8 +94,8 @@ function SentList({ campaignId }: { campaignId: string }) {
   );
 }
 
-/** Who a campaign would reach today, and (with `history`) who it has already gone to. */
-export function Recipients({ campaignId, history, sentOnly, forSend }: { campaignId: string; history?: boolean; sentOnly?: boolean; forSend?: boolean }) {
+/** Who a campaign would reach now, and (with `history`) who it has already gone to. */
+export function Recipients({ campaignId, history, sentOnly }: { campaignId: string; history?: boolean; sentOnly?: boolean }) {
   const [view, setView] = useState<'eligible' | 'sent'>(sentOnly ? 'sent' : 'eligible');
   return (
     <div className="space-y-3">
@@ -105,7 +105,7 @@ export function Recipients({ campaignId, history, sentOnly, forSend }: { campaig
           <Button size="sm" variant={view === 'sent' ? 'subtle' : 'outline'} onClick={() => setView('sent')}>Already sent</Button>
         </div>
       ) : null}
-      {view === 'eligible' ? <EligibleList campaignId={campaignId} forSend={forSend} /> : <SentList campaignId={campaignId} />}
+      {view === 'eligible' ? <EligibleList campaignId={campaignId} /> : <SentList campaignId={campaignId} />}
     </div>
   );
 }

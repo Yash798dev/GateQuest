@@ -2,7 +2,7 @@ import prisma from '../../config/database';
 import { now } from '../clock';
 import { DEPARTMENTS, DepartmentCode } from '../department';
 import { addDaysToKey, istDayKey } from '../../utils/dates';
-import { processQueue, queueAutomated, queueDueSchedules } from './campaigns';
+import { processQueue } from './campaigns';
 import { ensureChallenge } from './challenge';
 import { getEngagementSettings } from './settings';
 
@@ -66,8 +66,6 @@ let running: Promise<Record<string, unknown>> | null = null;
 export function runTick(): Promise<Record<string, unknown>> {
   running ??= (async () => ({
     challenges: await run('daily_challenge_selection', prepareChallenges),
-    scheduled: await run('scheduled_campaigns', async () => ({ queued: await queueDueSchedules() })),
-    automated: await run('automated_campaigns', queueAutomated),
     dispatch: await run('send_queue', () => processQueue()),
     cleanup: await run('cleanup', cleanup)
   }))().finally(() => {

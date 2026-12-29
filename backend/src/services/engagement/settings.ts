@@ -3,12 +3,9 @@ import prisma from '../../config/database';
 import { DEFAULT_QUOTES, DEFAULT_TIPS } from './content';
 
 const KEY = 'engagement';
-const hour = z.number().int().min(0).max(23);
 const text = (max: number) => z.string().trim().min(1).max(max);
 
 export const engagementSettingsSchema = z.object({
-  /** Master switch for every automated send. Off until an administrator turns it on. */
-  automationEnabled: z.boolean(),
   pushEnabled: z.boolean(),
   emailEnabled: z.boolean(),
   inAppEnabled: z.boolean(),
@@ -28,10 +25,6 @@ export const engagementSettingsSchema = z.object({
   challengeEnabled: z.boolean(),
   challengeShowExplanation: z.boolean(),
   challengeXp: z.number().int().min(0).max(100),
-  quietStartHour: hour,
-  quietEndHour: hour,
-  dailyPushCap: z.number().int().min(1).max(10),
-  dailyEmailCap: z.number().int().min(1).max(5),
   /** Provider quota guard: total emails the platform sends per India-time day. */
   dailyEmailLimit: z.number().int().min(1).max(100000),
   emailFooterAddress: z.string().trim().max(200),
@@ -42,7 +35,6 @@ export const engagementSettingsSchema = z.object({
 export type EngagementSettings = z.infer<typeof engagementSettingsSchema>;
 
 export const DEFAULT_SETTINGS: EngagementSettings = {
-  automationEnabled: false,
   pushEnabled: true,
   emailEnabled: true,
   inAppEnabled: true,
@@ -62,10 +54,6 @@ export const DEFAULT_SETTINGS: EngagementSettings = {
   challengeEnabled: true,
   challengeShowExplanation: true,
   challengeXp: 10,
-  quietStartHour: 22,
-  quietEndHour: 8,
-  dailyPushCap: 2,
-  dailyEmailCap: 1,
   dailyEmailLimit: 90,
   emailFooterAddress: '',
   quotes: DEFAULT_QUOTES,

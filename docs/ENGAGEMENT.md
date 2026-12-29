@@ -3,8 +3,7 @@
 Push notifications, email reminders, the notification bell, the Daily Brain Challenge and the admin
 Engagement Center. Every channel is optional: with its variables missing it is skipped and the rest works.
 
-**Automated sending is off after deployment.** Nothing is sent on a schedule until an administrator
-switches it on (Admin > Engagement > Settings & system).
+**Nothing is sent on a schedule.** A campaign goes out only when an administrator presses **Send now**.
 
 ## 1. Deploy
 
@@ -19,7 +18,7 @@ first created, so **on an existing service add them yourself** in the backend's 
 |---|---|---|
 | `FRONTEND_URL` | no | Site address, e.g. the static site URL. Used in all links |
 | `PUBLIC_API_URL` | no | Backend address without `/api`. Used for one-click unsubscribe |
-| `CRON_SECRET` | yes | 16 or more random characters that you generate |
+| `CRON_SECRET` | yes | Optional. Only for calling the jobs endpoint; 16 or more random characters |
 | `FIREBASE_API_KEY` | no | Firebase web app config |
 | `FIREBASE_PROJECT_ID` | no | Firebase web app config |
 | `FIREBASE_MESSAGING_SENDER_ID` | no | Firebase web app config |
@@ -31,7 +30,7 @@ first created, so **on an existing service add them yourself** in the backend's 
 | `EMAIL_FROM` | no | `GateQuest <updates@your-domain>` on a verified domain |
 | `EMAIL_REPLY_TO` | no | Optional |
 | `EMAIL_WEBHOOK_SECRET` | **yes** | See section 3 |
-| `ENGAGEMENT_SCHEDULER` | no | Optional. `false` stops the in-process timer |
+| `ENGAGEMENT_SCHEDULER` | no | Optional. `false` stops the retry and cleanup timer |
 
 The frontend needs no new variables; it reads the public Firebase values from the API.
 
@@ -78,33 +77,26 @@ The free plan allows 300 emails a day.
 A bounce or spam report switches that user's email off. "Total emails per day" (default 90) protects
 your provider quota; set it to what your plan allows.
 
-## 4. Scheduled jobs
+## 4. Sending
 
-The server runs the jobs every 10 minutes **while it is awake**. A free Render web service sleeps, so an
-outside caller is needed. All jobs are safe to run repeatedly.
+In Admin > Engagement > Campaigns, every campaign has **Send now**. It lists who will receive it and why
+others will not, then asks for confirmation.
 
-**GitHub Actions (included):** `.github/workflows/engagement-tick.yml` runs about every 15 minutes. Add the
-repository secrets `ENGAGEMENT_API_URL` and `CRON_SECRET`. Schedules only run from the default branch,
-can start late, and GitHub disables them in public repositories after 60 days without activity.
+- Ready-made campaigns go to the learners who match right now (for example, the daily challenge skips
+  anyone who has answered). Campaigns you write go to the audience you chose.
+- Unsubscribes, each learner's notification settings and the total daily email limit still apply.
+- One learner gets a campaign at most once a day. A failed message can be sent again.
+- Sending continues in the background after the first batch.
 
-**Alternative:** a Render Cron Job (paid) or any scheduler running
-`curl -X POST "$API/api/jobs/tick" -H "x-cron-secret: $CRON_SECRET"`.
+While the server is awake it also retries temporary failures, prepares the daily challenge and removes
+stale push tokens. `POST /api/jobs/tick` (header `x-cron-secret`) does the same on demand. No scheduler is
+required.
 
-Keeping a free service awake this way uses more of the monthly free instance hours.
+## 5. Before the first send
 
-Jobs: challenge selection (today and tomorrow), due campaigns, automated reminders, send queue (3 tries),
-cleanup of stale tokens and interrupted sends. Results and failures appear under Settings & system.
-
-## 5. Before switching automation on
-
-Existing users count as subscribed to email until they unsubscribe, and they did not see the notice now
-shown at registration. Switching automation on can write to long-inactive accounts. Check this is
-acceptable under the privacy terms you gave them.
-
-1. Settings & system: every badge says "set".
-2. Campaigns: **Preview** each sequence and send yourself a test.
-3. Allow notifications on your own device and confirm a test push arrives.
-4. Pause any sequence you do not want, then switch on **Automated sending**.
+1. Settings & system: the badges for the channels you use say "set".
+2. Campaigns: **Preview** and send yourself a test.
+3. Check **Recipients**. Existing users count as subscribed to email until they unsubscribe.
 
 ## 6. Admin guide (Admin > Engagement)
 
@@ -112,10 +104,10 @@ acceptable under the privacy terms you gave them.
 |---|---|
 | Overview | Active, inactive, challenge, push, email and activation figures for a date range |
 | Users & segments | Filter, search, sort, open a user's history, select users, export CSV |
-| Campaigns | Edit, preview, test, pause or resume the automated sequences; create, schedule and send your own |
+| Campaigns | Edit, preview, test and send the ready-made campaigns; create and send your own |
 | Daily challenge | Preview, pick, schedule, change or disable a day's question; participants and accuracy |
 | Analytics | Sent, delivered, bounced, clicked, returns, first-question conversion, funnel, D1/D7/D30 |
-| Settings & system | Switches for every feature, quiet hours, limits, popup and dashboard wording, job status |
+| Settings & system | Switches for every feature, limits, popup and dashboard wording, job status |
 
 ## 7. Limits of this version
 
@@ -123,4 +115,4 @@ acceptable under the privacy terms you gave them.
 - One challenge per department per day, the same for everyone in it.
 - The challenge explanation is free by default; turn it off in Settings if it should follow Premium rules.
 - "Returned" and "attempted" are what happened within 48 hours of a send, not proof the message caused it.
-- A campaign sends the first 100 at once; the rest go out on later job runs.
+- There is no scheduled or automatic sending.
