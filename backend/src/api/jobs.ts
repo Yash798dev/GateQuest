@@ -4,7 +4,7 @@ import prisma from '../config/database';
 import { now } from '../services/clock';
 import { runTick } from '../services/engagement/jobs';
 import { cronSecret, emailConfig, emailWebhookSecret } from '../services/engagement/env';
-import { parseResendWebhook, parseSendgridWebhook } from '../services/engagement/email';
+import { parseBrevoWebhook, parseResendWebhook, parseSendgridWebhook } from '../services/engagement/email';
 
 /** Called by an external scheduler, which also wakes a sleeping free-plan server. */
 export async function tickHandler(req: Request, res: Response) {
@@ -21,9 +21,12 @@ export async function tickHandler(req: Request, res: Response) {
 export async function emailWebhookHandler(req: Request, res: Response) {
   const provider = emailConfig()?.provider ?? (process.env.EMAIL_PROVIDER || '').toLowerCase();
   const headers = req.headers as Record<string, string | undefined>;
-  const events = provider === 'sendgrid'
-    ? parseSendgridWebhook(req.body, headers, emailWebhookSecret())
-    : parseResendWebhook(req.body, headers, emailWebhookSecret());
+  const given = String(req.query.secret ?? '') || String(headers.authorization ?? '').replace(/^Bearer /i, '');
+  const events = provider === 'brevo'
+    ? parseBrevoWebhook(req.body, given, emailWebhookSecret())
+    : provider === 'sendgrid'
+      ? parseSendgridWebhook(req.body, headers, emailWebhookSecret())
+      : parseResendWebhook(req.body, headers, emailWebhookSecret());
   if (!events) return res.status(401).json({ error: 'Invalid signature' });
 
   for (const event of events) {
@@ -37,6 +40,9 @@ export async function emailWebhookHandler(req: Request, res: Response) {
       await prisma.delivery.updateMany({ where: { id: delivery.id, openedAt: null }, data: { openedAt: at } });
     } else if (event.type === 'clicked') {
       await prisma.delivery.updateMany({ where: { id: delivery.id, clickedAt: null }, data: { clickedAt: at } });
+    } else if (event.type === 'unsubscribed') {
+      const data = { emailEnabled: false, unsubscribedAt: at };
+      await prisma.notificationPreference.upsert({ where: { userId: delivery.userId }, create: { userId: delivery.userId, ...data }, update: data });
     } else if (event.type === 'failed') {
       await prisma.delivery.update({ where: { id: delivery.id }, data: { status: 'failed', error: 'Dropped by the email provider' } });
     } else {

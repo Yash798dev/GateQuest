@@ -26,7 +26,7 @@ first created, so **on an existing service add them yourself** in the backend's 
 | `FIREBASE_APP_ID` | no | Firebase web app config |
 | `FIREBASE_VAPID_KEY` | no | Web Push certificate, public key |
 | `FIREBASE_SERVICE_ACCOUNT_JSON` | **yes** | Service account key file (JSON, or base64 of it) |
-| `EMAIL_PROVIDER` | no | `resend` or `sendgrid` |
+| `EMAIL_PROVIDER` | no | `brevo`, `resend` or `sendgrid` |
 | `EMAIL_API_KEY` | **yes** | Provider API key, sending permission only |
 | `EMAIL_FROM` | no | `GateQuest <updates@your-domain>` on a verified domain |
 | `EMAIL_REPLY_TO` | no | Optional |
@@ -48,6 +48,22 @@ All five web values **and** the service account are needed. The site must be ser
 (localhost also works), with `/firebase-messaging-sw.js` at the root of the site.
 
 ## 3. Email
+
+### Brevo
+
+1. Create an account and verify a sender under Senders, domains & dedicated IPs. Authenticate a domain you
+   own for reliable delivery; a free-mail sender such as Gmail may be rewritten or filtered.
+2. Create an **API key** (not an SMTP key) under SMTP & API. Set `EMAIL_PROVIDER=brevo`, `EMAIL_API_KEY`
+   and `EMAIL_FROM` (the verified sender).
+3. Under Security > Authorized IPs, turn off blocking of unknown IP addresses for API keys, or the server
+   can be refused.
+4. Set `EMAIL_WEBHOOK_SECRET` to 16 or more random characters, and add a transactional webhook to
+   `<PUBLIC_API_URL>/api/webhooks/email?secret=<EMAIL_WEBHOOK_SECRET>` for delivered, hard bounce, invalid,
+   blocked, error, spam, opened, click and unsubscribed. Brevo does not sign webhooks; the secret protects it.
+
+The free plan allows 300 emails a day.
+
+### Resend or SendGrid
 
 1. Create a Resend or SendGrid account and **verify a domain you own**.
 2. Add the DNS records the provider shows (SPF and DKIM), and a DMARC record, for example
@@ -103,7 +119,7 @@ acceptable under the privacy terms you gave them.
 
 ## 7. Limits of this version
 
-- Amazon SES is not supported (Resend and SendGrid only).
+- Amazon SES is not supported (Brevo, Resend and SendGrid only).
 - One challenge per department per day, the same for everyone in it.
 - The challenge explanation is free by default; turn it off in Settings if it should follow Premium rules.
 - "Returned" and "attempted" are what happened within 48 hours of a send, not proof the message caused it.

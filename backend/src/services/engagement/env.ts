@@ -34,7 +34,7 @@ export function emailConfig() {
   const provider = read('EMAIL_PROVIDER').toLowerCase();
   const apiKey = read('EMAIL_API_KEY');
   const from = read('EMAIL_FROM');
-  if (!['resend', 'sendgrid'].includes(provider) || !apiKey || !from) return null;
-  return { provider: provider as 'resend' | 'sendgrid', apiKey, from, replyTo: read('EMAIL_REPLY_TO') };
+  if (!['resend', 'sendgrid', 'brevo'].includes(provider) || !apiKey || !from) return null;
+  return { provider: provider as 'resend' | 'sendgrid' | 'brevo', apiKey, from, replyTo: read('EMAIL_REPLY_TO') };
 }
 export const emailWebhookSecret = () => read('EMAIL_WEBHOOK_SECRET');

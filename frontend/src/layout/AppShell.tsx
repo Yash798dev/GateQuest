@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion, useIsPresent } from 'framer-motion';
 import {
-  BarChart3,
+  BookOpen,
   ChevronRight,
   Flame,
   HelpCircle,
@@ -189,8 +189,8 @@ function MobileNav({ onMenu }: { onMenu: () => void }) {
   const items = [
     { to: '/app', label: 'Home', icon: Home, end: true },
     { to: '/app/practice', label: 'Practice', icon: Target },
-    { to: '/app/mock-tests', label: 'Mocks', icon: Timer },
-    { to: '/app/analytics', label: 'Stats', icon: BarChart3 }
+    { to: '/app/pyq', label: 'PYQs', icon: BookOpen },
+    { to: '/app/mock-tests', label: 'Mocks', icon: Timer }
   ];
   return (
     <nav data-tour="mobile-nav" className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 backdrop-blur-xl md:hidden">

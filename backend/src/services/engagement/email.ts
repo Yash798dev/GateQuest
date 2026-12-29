@@ -25,36 +25,62 @@ function fromParts(from: string) {
   return match ? { name: match[1].replace(/^"|"$/g, '') || undefined, email: match[2] } : { email: from };
 }
 
+function requestFor(config: NonNullable<ReturnType<typeof emailConfig>>, email: OutgoingEmail): { url: string; headers: Record<string, string>; body: object } {
+  const bearer = { Authorization: `Bearer ${config.apiKey}` };
+  if (config.provider === 'resend') {
+    return {
+      url: 'https://api.resend.com/emails',
+      headers: { ...bearer, 'Idempotency-Key': email.idempotencyKey },
+      body: { from: config.from, to: [email.to], subject: email.subject, html: email.html, text: email.text, headers: email.headers, ...(config.replyTo && { reply_to: config.replyTo }) }
+    };
+  }
+  if (config.provider === 'brevo') {
+    return {
+      url: 'https://api.brevo.com/v3/smtp/email',
+      headers: { 'api-key': config.apiKey },
+      body: {
+        sender: fromParts(config.from),
+        to: [{ email: email.to }],
+        ...(config.replyTo && { replyTo: { email: config.replyTo } }),
+        subject: email.subject,
+        htmlContent: email.html,
+        textContent: email.text,
+        headers: email.headers
+      }
+    };
+  }
+  return {
+    url: 'https://api.sendgrid.com/v3/mail/send',
+    headers: bearer,
+    body: {
+      personalizations: [{ to: [{ email: email.to }] }],
+      from: fromParts(config.from),
+      ...(config.replyTo && { reply_to: { email: config.replyTo } }),
+      subject: email.subject,
+      content: [{ type: 'text/plain', value: email.text }, { type: 'text/html', value: email.html }],
+      headers: email.headers,
+      // Our own links already carry click references; provider rewriting would only hide the domain.
+      tracking_settings: { click_tracking: { enable: false } }
+    }
+  };
+}
+
 const providerSender: EmailSender = async email => {
   const config = emailConfig();
   if (!config) return { ok: false, retryable: false, error: 'Email provider is not configured' };
   const resend = config.provider === 'resend';
-  const body = resend
-    ? { from: config.from, to: [email.to], subject: email.subject, html: email.html, text: email.text, headers: email.headers, ...(config.replyTo && { reply_to: config.replyTo }) }
-    : {
-        personalizations: [{ to: [{ email: email.to }] }],
-        from: fromParts(config.from),
-        ...(config.replyTo && { reply_to: { email: config.replyTo } }),
-        subject: email.subject,
-        content: [{ type: 'text/plain', value: email.text }, { type: 'text/html', value: email.html }],
-        headers: email.headers,
-        // Our own links already carry click references; provider rewriting would only hide the domain.
-        tracking_settings: { click_tracking: { enable: false } }
-      };
+  const request = requestFor(config, email);
   try {
-    const response = await fetch(resend ? 'https://api.resend.com/emails' : 'https://api.sendgrid.com/v3/mail/send', {
+    const response = await fetch(request.url, {
       method: 'POST',
-      headers: {
-        Authorization: `Bearer ${config.apiKey}`,
-        'Content-Type': 'application/json',
-        ...(resend && { 'Idempotency-Key': email.idempotencyKey })
-      },
-      body: JSON.stringify(body),
+      headers: { 'Content-Type': 'application/json', ...request.headers },
+      body: JSON.stringify(request.body),
       signal: AbortSignal.timeout(15_000)
     });
     const text = await response.text();
     if (response.ok) {
-      const id = resend ? (JSON.parse(text || '{}') as { id?: string }).id : response.headers.get('x-message-id') ?? undefined;
+      const json = (config.provider === 'sendgrid' ? {} : JSON.parse(text || '{}')) as { id?: string; messageId?: string };
+      const id = resend ? json.id : config.provider === 'brevo' ? json.messageId : response.headers.get('x-message-id') ?? undefined;
       return { ok: true, id };
     }
     return { ok: false, retryable: response.status >= 500 || response.status === 429, error: `HTTP ${response.status}: ${text.slice(0, 300)}` };
@@ -67,7 +93,7 @@ export const sendEmail: EmailSender = email => (override ?? providerSender)(emai
 
 export interface EmailEvent {
   messageId: string;
-  type: 'delivered' | 'bounced' | 'complained' | 'opened' | 'clicked' | 'failed';
+  type: 'delivered' | 'bounced' | 'complained' | 'opened' | 'clicked' | 'failed' | 'unsubscribed';
 }
 
 const safeEqual = (a: string, b: string) => a.length === b.length && crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
@@ -110,4 +136,23 @@ export function parseSendgridWebhook(raw: Buffer, headers: Record<string, string
     const type = types[e.event ?? ''];
     return type && e.sg_message_id ? [{ type, messageId: e.sg_message_id.split('.')[0] }] : [];
   });
+}
+
+/** Brevo does not sign its webhooks, so the caller must present our own secret (in the URL or as a bearer token). */
+export function parseBrevoWebhook(raw: Buffer, given: string, secret: string): EmailEvent[] | null {
+  if (secret.length < 16 || !safeEqual(given, secret)) return null;
+  const types: Record<string, EmailEvent['type']> = {
+    delivered: 'delivered', hard_bounce: 'bounced', invalid_email: 'bounced', spam: 'complained',
+    opened: 'opened', unique_opened: 'opened', click: 'clicked', blocked: 'failed', error: 'failed', unsubscribed: 'unsubscribed'
+  };
+  try {
+    const body = JSON.parse(raw.toString('utf8')) as object;
+    const events = (Array.isArray(body) ? body : [body]) as Array<{ event?: string; 'message-id'?: string }>;
+    return events.flatMap(e => {
+      const type = types[e.event ?? ''];
+      return type && e['message-id'] ? [{ type, messageId: e['message-id'] }] : [];
+    });
+  } catch {
+    return null;
+  }
 }
