@@ -5,6 +5,24 @@ import rateLimit from 'express-rate-limit';
 import config from './config/env';
 import { now } from './services/clock';
 import { authenticate, optionalAuth, requireAdmin } from './middleware/auth';
+import adminEngagement from './api/admin-engagement';
+import { emailWebhookHandler, tickHandler } from './api/jobs';
+import {
+  dismissNotification,
+  getChallenge,
+  getChallengeHistory,
+  getEngagementState,
+  getPreferences,
+  readOneNotification,
+  recordClick,
+  recordPermission,
+  recordPopup,
+  submitChallenge,
+  subscribePush,
+  unsubscribeEmail,
+  unsubscribePush,
+  updatePreferences
+} from './api/engagement';
 import { requireFeature } from './middleware/access';
 import { FEATURE_KEYS } from './services/access/featureRegistry';
 import {
@@ -136,6 +154,8 @@ app.use((_req, res, next) => {
 });
 // Razorpay webhook needs the RAW body for signature verification: mount it before the JSON parser.
 app.use('/api/billing/webhook', webhookRouter);
+// Email provider events are signed over the raw bytes too.
+app.post('/api/webhooks/email', express.raw({ type: '*/*', limit: '1mb' }), emailWebhookHandler);
 app.use(express.json({ limit: '5mb' }));
 app.use(express.urlencoded({ extended: true, limit: '5mb' }));
 
@@ -251,6 +271,24 @@ app.post('/api/session/heartbeat', authenticate, heartbeat);
 app.get('/api/notifications', authenticate, getMyNotifications);
 app.post('/api/notifications/read', authenticate, markMyNotificationsRead);
 
+// ---------------- Engagement ----------------
+app.get('/api/engagement/state', authenticate, getEngagementState);
+app.post('/api/engagement/permission', authenticate, recordPermission);
+app.post('/api/engagement/popup', authenticate, recordPopup);
+app.post('/api/engagement/click', recordClick);
+app.post('/api/push/subscribe', authenticate, subscribePush);
+app.post('/api/push/unsubscribe', authenticate, unsubscribePush);
+app.get('/api/preferences', authenticate, getPreferences);
+app.put('/api/preferences', authenticate, updatePreferences);
+app.post('/api/email/unsubscribe', unsubscribeEmail);
+app.post('/api/notifications/:id/read', authenticate, readOneNotification);
+app.delete('/api/notifications/:id', authenticate, dismissNotification);
+app.get('/api/challenge/history', authenticate, getChallengeHistory);
+app.get('/api/challenge/today', authenticate, getChallenge);
+app.get('/api/challenge/:id', authenticate, getChallenge);
+app.post('/api/challenge/:id/submit', authenticate, submitChallenge);
+app.post('/api/jobs/tick', tickHandler);
+
 // ---------------- Admin ----------------
 const admin = express.Router();
 admin.use(authenticate, requireAdmin);
@@ -292,6 +330,7 @@ admin.put('/billing/settings', updateSettings);
 admin.get('/billing/features', listFeaturesAdmin);
 admin.put('/billing/features/:key', updateFeature);
 admin.use('/videos', adminVideos);
+admin.use('/engagement', adminEngagement);
 app.use('/api/admin', admin);
 
 // ---------------- Fallbacks ----------------

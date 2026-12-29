@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   GraduationCap,
   MessageSquareHeart,
+  Megaphone,
   Activity,
   AlertTriangle,
   BarChart3,
@@ -56,8 +57,9 @@ import { BillingPanel } from './admin/BillingPanel';
 import { DepartmentPanel } from './admin/DepartmentPanel';
 import { FeedbackPanel } from './admin/FeedbackPanel';
 import { VideoPanel } from './admin/VideoPanel';
+import { EngagementPanel } from './admin/engagement/EngagementPanel';
 
-type AdminTab = 'overview' | 'users' | 'departments' | 'feedback' | 'security' | 'billing' | 'quality' | 'dataset' | 'system' | 'videos';
+type AdminTab = 'overview' | 'users' | 'departments' | 'feedback' | 'security' | 'billing' | 'quality' | 'dataset' | 'system' | 'videos' | 'engagement';
 
 const QUALITY_FLAGS = [
   { value: 'all_flagged', label: 'All flagged' },
@@ -347,6 +349,7 @@ export default function Admin() {
           { value: 'users', label: 'Users', count: usersTotal, icon: <Users className="h-3.5 w-3.5" /> },
           { value: 'departments', label: 'Department requests', count: departmentPending, icon: <GraduationCap className="h-3.5 w-3.5" /> },
           { value: 'feedback', label: 'Feedback', count: newFeedback, icon: <MessageSquareHeart className="h-3.5 w-3.5" /> },
+          { value: 'engagement', label: 'Engagement', icon: <Megaphone className="h-3.5 w-3.5" /> },
           { value: 'videos', label: 'Video lessons', icon: <Video className="h-3.5 w-3.5" /> },
           { value: 'security', label: 'Security alerts', icon: <ShieldAlert className="h-3.5 w-3.5" /> },
           { value: 'billing', label: 'Subscriptions & payments', icon: <Zap className="h-3.5 w-3.5" /> },
@@ -541,6 +544,7 @@ export default function Admin() {
 
       {tab === 'feedback' ? <FeedbackPanel onChanged={loadNewFeedback} /> : null}
       {tab === 'videos' ? <VideoPanel /> : null}
+      {tab === 'engagement' ? <EngagementPanel /> : null}
       {tab === 'security' ? <SecurityPanel /> : null}
       {tab === 'billing' ? <BillingPanel /> : null}
       {tab === 'departments' ? <DepartmentPanel onChanged={loadDepartmentPending} /> : null}

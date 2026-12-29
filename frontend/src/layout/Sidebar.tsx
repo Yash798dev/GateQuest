@@ -6,6 +6,7 @@ import {
   BarChart3,
   BookOpen,
   Bot,
+  BrainCircuit,
   CalendarDays,
   Crown,
   GraduationCap,
@@ -40,6 +41,7 @@ const SECTIONS: Array<{ title: string; items: NavItem[] }> = [
     title: 'Start here',
     items: [
       { to: '/app', label: 'Dashboard', icon: Home, end: true },
+      { to: '/app/challenge', label: 'Daily challenge', icon: BrainCircuit },
       { to: '/app/subjects', label: 'Learn by subject', icon: Layers }
     ]
   },

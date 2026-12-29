@@ -60,6 +60,35 @@ services:
         value: "30"
       - key: ADMIN_ALERT_WEBHOOK_URL
         sync: false
+      # --- Engagement: push, email and scheduled jobs (docs/ENGAGEMENT.md). Never commit values. ---
+      - key: FRONTEND_URL
+        sync: false
+      - key: PUBLIC_API_URL
+        sync: false
+      - key: CRON_SECRET
+        sync: false
+      - key: FIREBASE_API_KEY
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: FIREBASE_MESSAGING_SENDER_ID
+        sync: false
+      - key: FIREBASE_APP_ID
+        sync: false
+      - key: FIREBASE_VAPID_KEY
+        sync: false
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false
+      - key: EMAIL_PROVIDER
+        sync: false
+      - key: EMAIL_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: EMAIL_REPLY_TO
+        sync: false
+      - key: EMAIL_WEBHOOK_SECRET
+        sync: false
 
   - type: web
     name: gate-quest-frontend

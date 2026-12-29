@@ -1,4 +1,5 @@
 import { Response } from 'express';
+import { markQuestionViewed } from '../services/engagement/activity';
 import prisma from '../config/database';
 import { AuthRequest } from '../middleware/auth';
 import { canUse } from '../middleware/access';
@@ -153,6 +154,7 @@ export const getQuestionById = async (req: AuthRequest, res: Response) => {
       include: questionDetailInclude
     });
     if (!question) return res.status(404).json({ error: 'Question not found' });
+    if (req.userId) await markQuestionViewed(req.userId);
 
     const [states, related] = await Promise.all([
       getQuestionStates(req.userId, [id]),

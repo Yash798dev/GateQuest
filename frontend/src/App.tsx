@@ -31,6 +31,10 @@ import Devices from './pages/Devices';
 import DeviceReplacement from './pages/auth/DeviceReplacement';
 import NotFound from './pages/NotFound';
 import Feedback from './pages/Feedback';
+import Challenge from './pages/Challenge';
+import Notifications from './pages/Notifications';
+import Unsubscribe from './pages/Unsubscribe';
+import { ClickTracker } from './components/engagement/ClickTracker';
 
 function ScrollToTop() {
   const location = useLocation();
@@ -89,6 +93,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
     <BrowserRouter>
       <ScrollToTop />
+      <ClickTracker />
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/login" element={<PublicOnly><Login /></PublicOnly>} />
@@ -96,6 +101,7 @@ export default function App() {
         <Route path="/forgot-password" element={<PublicOnly><ForgotPassword /></PublicOnly>} />
         <Route path="/reset-password" element={<PublicOnly><ResetPassword /></PublicOnly>} />
         <Route path="/device-replacement" element={<DeviceReplacement />} />
+        <Route path="/unsubscribe" element={<Unsubscribe />} />
 
         <Route
           path="/app"
@@ -122,6 +128,9 @@ export default function App() {
           <Route path="premium" element={<Premium />} />
           <Route path="devices" element={<Devices />} />
           <Route path="feedback" element={<Feedback />} />
+          <Route path="challenge" element={<Challenge />} />
+          <Route path="challenge/:id" element={<Challenge />} />
+          <Route path="notifications" element={<Notifications />} />
           <Route
             path="admin"
             element={

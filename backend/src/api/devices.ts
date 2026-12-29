@@ -26,11 +26,19 @@ export const heartbeat = async (req: AuthRequest, res: Response) => {
 };
 
 export const getMyNotifications = async (req: AuthRequest, res: Response) => {
-  const [items, unread] = await Promise.all([
-    prisma.notification.findMany({ where: { audience: 'USER', userId: req.userId! }, orderBy: { createdAt: 'desc' }, take: 30 }),
-    prisma.notification.count({ where: { audience: 'USER', userId: req.userId!, readAt: null } })
+  const category = typeof req.query.category === 'string' ? req.query.category : undefined;
+  const page = Math.max(0, Number.parseInt(String(req.query.page ?? '0'), 10) || 0);
+  const mine = { audience: 'USER' as const, userId: req.userId!, dismissedAt: null };
+  const [items, unread, total] = await Promise.all([
+    prisma.notification.findMany({ where: { ...mine, ...(category && { category }) }, orderBy: { createdAt: 'desc' }, take: 30, skip: page * 30 }),
+    prisma.notification.count({ where: { ...mine, readAt: null } }),
+    prisma.notification.count({ where: { ...mine, ...(category && { category }) } })
   ]);
-  return res.json({ unread, notifications: items.map(n => ({ id: n.id, type: n.type, title: n.title, body: n.body, readAt: n.readAt, createdAt: n.createdAt })) });
+  return res.json({
+    unread,
+    total,
+    notifications: items.map(n => ({ id: n.id, type: n.type, category: n.category, link: n.link, title: n.title, body: n.body, readAt: n.readAt, createdAt: n.createdAt }))
+  });
 };
 
 export const markMyNotificationsRead = async (req: AuthRequest, res: Response) => {

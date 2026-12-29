@@ -13,6 +13,7 @@ import { api, getErrorMessage } from '../lib/api';
 import type { HomeResponse, User } from '../lib/types';
 import { getInitials } from '../lib/format';
 import { PageHeader } from '../components/ui/PageHeader';
+import { PreferencesCard } from '../components/engagement/PreferencesCard';
 import { Card, CardBody, CardHeader } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
@@ -305,6 +306,7 @@ export default function Profile() {
           </details>
         </div>
       </div>
+      <PreferencesCard />
     </div>
   );
 }

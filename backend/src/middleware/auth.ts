@@ -4,6 +4,7 @@ import config from '../config/env';
 import prisma from '../config/database';
 import { now } from '../services/clock';
 import { sha256Hex } from '../utils/email';
+import { touchActivity } from '../services/engagement/activity';
 import { AccessDecision, EntitlementSnapshot, Principal } from '../services/access/entitlement';
 import { verifyRequestProof } from '../services/security/deviceCrypto';
 import { DepartmentCode, toDepartment } from '../services/department';
@@ -114,6 +115,7 @@ export const authenticate = async (req: AuthRequest, res: Response, next: NextFu
     req.userId = resolved.principal.user.id;
     req.user = { id: resolved.principal.user.id, email: resolved.email, isAdmin: resolved.isAdmin, department: resolved.department };
     req.auth = { principal: resolved.principal, sessionId: resolved.sessionId, deviceId: resolved.deviceId, token: resolved.token };
+    await touchActivity(resolved.principal.user.id);
     return next();
   } catch (error) {
     if (error instanceof AuthFailure) {
@@ -129,6 +131,7 @@ export const optionalAuth = async (req: AuthRequest, _res: Response, next: NextF
     req.userId = resolved.principal.user.id;
     req.user = { id: resolved.principal.user.id, email: resolved.email, isAdmin: resolved.isAdmin, department: resolved.department };
     req.auth = { principal: resolved.principal, sessionId: resolved.sessionId, deviceId: resolved.deviceId, token: resolved.token };
+    await touchActivity(resolved.principal.user.id);
   } catch {
     // Anonymous callers (and invalid tokens) simply continue unauthenticated on public routes.
   }

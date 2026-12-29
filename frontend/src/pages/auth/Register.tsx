@@ -165,7 +165,8 @@ export default function Register() {
 
         <p className="text-center text-2xs leading-5 text-muted-foreground">
           By creating an account you agree to use the question bank for personal preparation. GATE QUEST is an
-          independent tool and is not affiliated with any examination authority.
+          independent tool and is not affiliated with any examination authority. We email you study reminders and daily
+          challenges; you can unsubscribe at any time.
         </p>
       </form>
     </AuthLayout>

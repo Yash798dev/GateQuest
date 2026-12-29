@@ -8,6 +8,7 @@ import { paymentsConfigured } from './services/billing/gateway';
 import { runMaintenance } from './services/videos/library';
 import { youtubeKey } from './services/videos/youtube';
 import { autoEnabled, runAutoStep } from './services/videos/auto';
+import { runTick } from './services/engagement/jobs';
 
 const PORT = config.port;
 const server = app.listen(PORT, () => {
@@ -50,4 +51,12 @@ if (autoEnabled()) {
   setInterval(() => {
     runAutoStep().catch(e => console.error('Video auto-fill failed:', e.message));
   }, 60 * 1000).unref();
+}
+
+// Engagement jobs while the server is awake. The external scheduler (POST /api/jobs/tick) covers the hours
+// it would otherwise sleep; every job is safe to run twice.
+if (process.env.ENGAGEMENT_SCHEDULER !== 'false') {
+  const tick = () => runTick().catch(e => console.error('Engagement tick failed:', e.message));
+  setTimeout(tick, 90 * 1000).unref();
+  setInterval(tick, 10 * 60 * 1000).unref();
 }

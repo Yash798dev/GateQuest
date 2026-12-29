@@ -28,6 +28,8 @@ import { HelpGuide } from '../components/HelpGuide';
 import { ProductTour } from '../components/ProductTour';
 import { PlanChip, PlanStatusCard } from '../components/premium/PremiumUI';
 import { useAccessStore } from '../store/accessStore';
+import { EngagementLayer } from '../components/engagement/EngagementLayer';
+import { NotificationBell } from '../components/engagement/notifications';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { Avatar, BrandMark, SidebarContent } from './Sidebar';
 
@@ -93,6 +95,8 @@ function Topbar({ onMenu, onHelp }: { onMenu: () => void; onHelp: () => void }) 
           <HelpCircle className="h-3.5 w-3.5" />
           <span className="hidden md:inline">Guide</span>
         </button>
+
+        <NotificationBell />
 
         <button
           onClick={toggleTheme}
@@ -369,6 +373,7 @@ export function AppShell() {
       <MobileNav onMenu={() => setDrawerOpen(true)} />
       <HelpGuide open={helpOpen} onClose={() => setHelpOpen(false)} />
       <ProductTour />
+      <EngagementLayer />
     </div>
   );
 }

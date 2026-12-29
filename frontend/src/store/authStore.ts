@@ -3,6 +3,8 @@ import { persist } from 'zustand/middleware';
 import { api, fetchDeviceChallenge, setAuthToken } from '../lib/api';
 import { buildDeviceProof } from '../lib/deviceKey';
 import { useAccessStore } from './accessStore';
+import { useEngagementStore } from './engagementStore';
+import { forgetPushToken, storedPushToken } from '../lib/push';
 import type { AuthResponse, User } from '../lib/types';
 import { tourPending } from './tourStore';
 
@@ -58,10 +60,13 @@ export const useAuthStore = create<AuthState>()(
       logout: (options) => {
         // Ask the server to revoke the session first (best effort); the device slot stays registered.
         if (options?.server !== false && get().token) {
-          void api.post('/auth/logout').catch(() => undefined);
+          // the server also retires this browser's push token, so a shared computer stays private
+          void api.post('/auth/logout', { pushToken: storedPushToken() ?? undefined }).catch(() => undefined);
+          forgetPushToken();
         }
         setAuthToken(null);
         useAccessStore.getState().reset();
+        useEngagementStore.getState().reset();
         set({ token: null, user: null, notice: options?.notice ?? null });
       },
 

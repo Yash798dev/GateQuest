@@ -350,6 +350,13 @@ export const logout = async (req: AuthRequest, res: Response) => {
   try {
     const resolved = await resolveAuth(req);
     await revokeSession(resolved.sessionId, 'USER_LOGOUT');
+    const pushToken = String(req.body?.pushToken ?? '');
+    if (pushToken) {
+      await prisma.pushSubscription.updateMany({
+        where: { token: pushToken, userId: resolved.principal.user.id, revokedAt: null },
+        data: { revokedAt: new Date(), revokedReason: 'LOGOUT' }
+      });
+    }
   } catch {
     // Already invalid or missing token: nothing to revoke.
   }

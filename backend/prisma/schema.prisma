@@ -133,6 +133,7 @@ model Question {
   videoConcepts        QuestionVideoConcept[]
   videoMappings        VideoMapping[]
   videoFeedback        VideoFeedback[]
+  dailyChallenges      DailyChallenge[]
 
   @@unique([sessionId, questionNumber])
   @@index([sessionId])
@@ -292,8 +293,15 @@ model User {
   departmentRequests DepartmentChangeRequest[]
   notifications    Notification[]
   videoFeedback    VideoFeedback[]
+  engagement             UserEngagement?
+  activityDays           UserActivityDay[]
+  notificationPreference NotificationPreference?
+  pushSubscriptions      PushSubscription[]
+  deliveries             Delivery[]
+  challengeParticipations ChallengeParticipation[]
 
   @@index([email])
+  @@index([createdAt])
   @@index([canonicalEmail])
   @@index([displayName])
   @@map("users")
@@ -342,6 +350,7 @@ model UserQuestionAttempt {
   @@index([attemptedAt])
   @@index([userId, questionId])
   @@index([userId, sessionId])
+  @@index([userId, attemptedAt])
   @@map("user_question_attempts")
 }
 
@@ -818,6 +827,9 @@ model Notification {
   title     String
   body      String
   data      Json?
+  category    String             @default("account")
+  link        String?
+  dismissedAt DateTime?          @map("dismissed_at")
   readAt    DateTime?            @map("read_at")
   createdAt DateTime             @default(now()) @map("created_at")
 
@@ -1114,4 +1126,173 @@ model VideoApiUsage {
   searchCalls Int    @default(0) @map("search_calls")
 
   @@map("video_api_usage")
+}
+
+// ---------------------------------------------------------------------------------------------
+// Engagement: activity, preferences, push, campaigns, daily challenge and job monitoring.
+// ---------------------------------------------------------------------------------------------
+model UserEngagement {
+  userId                String    @id @map("user_id")
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lastVisitAt           DateTime? @map("last_visit_at")
+  firstQuestionViewedAt DateTime? @map("first_question_viewed_at")
+  pushPermission        String    @default("unknown") @map("push_permission")
+  permissionPromptedAt  DateTime? @map("permission_prompted_at")
+  exitPopupShown        Int       @default(0) @map("exit_popup_shown")
+  exitPopupClicked      Int       @default(0) @map("exit_popup_clicked")
+
+  @@map("user_engagement")
+}
+
+/// One row per user per India-time day with a signed-in request: the basis of DAU and retention.
+model UserActivityDay {
+  userId String @map("user_id")
+  day    String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, day])
+  @@index([day])
+  @@map("user_activity_days")
+}
+
+model NotificationPreference {
+  userId            String    @id @map("user_id")
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pushEnabled       Boolean   @default(true) @map("push_enabled")
+  dailyChallenge    Boolean   @default(true) @map("daily_challenge")
+  practiceReminders Boolean   @default(true) @map("practice_reminders")
+  emailEnabled      Boolean   @default(true) @map("email_enabled")
+  reminderHour      Int?      @map("reminder_hour")
+  frequency         String    @default("normal")
+  unsubscribedAt    DateTime? @map("unsubscribed_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+
+  @@map("notification_preferences")
+}
+
+model PushSubscription {
+  id            String    @id @default(uuid())
+  userId        String    @map("user_id")
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token         String    @unique
+  userAgent     String?   @map("user_agent")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  lastSeenAt    DateTime  @default(now()) @map("last_seen_at")
+  revokedAt     DateTime? @map("revoked_at")
+  revokedReason String?   @map("revoked_reason")
+
+  @@index([userId, revokedAt])
+  @@map("push_subscriptions")
+}
+
+model Campaign {
+  id           String     @id @default(uuid())
+  /// Set for the built-in automated campaigns; null for campaigns an administrator creates.
+  key          String?    @unique
+  name         String
+  type         String
+  segment      String     @default("all")
+  userIds      String[]   @default([]) @map("user_ids")
+  channels     String[]
+  category     String     @default("practice")
+  title        String
+  body         String     @db.Text
+  emailBody    String?    @map("email_body") @db.Text
+  ctaLabel     String     @map("cta_label")
+  ctaPath      String     @map("cta_path")
+  subjects     String[]   @default([])
+  status       String     @default("active")
+  sendHour     Int        @default(10) @map("send_hour")
+  cooldownDays Int        @default(1) @map("cooldown_days")
+  maxPerUser   Int        @default(0) @map("max_per_user")
+  scheduledAt  DateTime?  @map("scheduled_at")
+  createdById  String?    @map("created_by_id")
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+  deliveries   Delivery[]
+
+  @@index([status])
+  @@map("campaigns")
+}
+
+/// One message to one user on one channel. `dedupeKey` is what makes every job safe to re-run.
+model Delivery {
+  id                String    @id @default(uuid())
+  campaignId        String    @map("campaign_id")
+  campaign          Campaign  @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  userId            String    @map("user_id")
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  channel           String
+  status            String    @default("queued")
+  dedupeKey         String    @unique @map("dedupe_key")
+  clickToken        String    @unique @map("click_token")
+  subject           String?
+  variant           Json?
+  providerMessageId String?   @map("provider_message_id")
+  error             String?
+  attempts          Int       @default(0)
+  nextAttemptAt     DateTime  @default(now()) @map("next_attempt_at")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  sentAt            DateTime? @map("sent_at")
+  deliveredAt       DateTime? @map("delivered_at")
+  openedAt          DateTime? @map("opened_at")
+  clickedAt         DateTime? @map("clicked_at")
+
+  @@index([status, nextAttemptAt])
+  @@index([userId, createdAt])
+  @@index([campaignId, createdAt])
+  @@index([providerMessageId])
+  @@map("deliveries")
+}
+
+model DailyChallenge {
+  id             String                   @id @default(uuid())
+  day            String
+  departmentCode String                   @map("department_code")
+  questionId     String                   @map("question_id")
+  question       Question                 @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  enabled        Boolean                  @default(true)
+  source         String                   @default("auto")
+  createdAt      DateTime                 @default(now()) @map("created_at")
+  updatedAt      DateTime                 @updatedAt @map("updated_at")
+  participations ChallengeParticipation[]
+
+  @@unique([day, departmentCode])
+  @@map("daily_challenges")
+}
+
+model ChallengeParticipation {
+  id               String         @id @default(uuid())
+  challengeId      String         @map("challenge_id")
+  challenge        DailyChallenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  userId           String         @map("user_id")
+  user             User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  openedAt         DateTime       @default(now()) @map("opened_at")
+  submittedAt      DateTime?      @map("submitted_at")
+  userAnswer       String?        @map("user_answer")
+  isCorrect        Boolean?       @map("is_correct")
+  timeTakenSeconds Int?           @map("time_taken_seconds")
+  xpEarned         Int            @default(0) @map("xp_earned")
+
+  @@unique([challengeId, userId])
+  @@index([userId, submittedAt])
+  @@map("challenge_participations")
+}
+
+/// Monitoring: one row per job per India-time day.
+model JobRun {
+  id         String    @id @default(uuid())
+  job        String
+  runKey     String    @map("run_key")
+  status     String
+  runs       Int       @default(1)
+  failures   Int       @default(0)
+  startedAt  DateTime  @map("started_at")
+  finishedAt DateTime? @map("finished_at")
+  summary    Json?
+  error      String?
+
+  @@unique([job, runKey])
+  @@index([startedAt])
+  @@map("job_runs")
 }

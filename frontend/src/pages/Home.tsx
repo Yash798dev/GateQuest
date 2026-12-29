@@ -20,6 +20,8 @@ import { api, getErrorMessage } from '../lib/api';
 import type { HomeResponse, QuestsResponse } from '../lib/types';
 import { formatNumber, formatPercent, relativeTime } from '../lib/format';
 import { useAuthStore } from '../store/authStore';
+import { useEngagementStore } from '../store/engagementStore';
+import { InactiveDashboard } from '../components/engagement/InactiveDashboard';
 import { toast } from '../store/toastStore';
 import { Card, CardBody, CardHeader } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
@@ -111,6 +113,8 @@ export default function HomePage() {
   const [error, setError] = useState<string | null>(null);
   const [claiming, setClaiming] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
+  const engagement = useEngagementStore((s) => s.data);
+  const engagementLoaded = useEngagementStore((s) => s.loaded);
 
   const load = useCallback(async () => {
     setError(null);
@@ -153,7 +157,7 @@ export default function HomePage() {
     [quests]
   );
 
-  if (loading) {
+  if (loading || (data?.stats.totalAttempts === 0 && !engagementLoaded)) {
     return <PageSkeleton />;
   }
 
@@ -163,6 +167,10 @@ export default function HomePage() {
         <ErrorState message={error ?? undefined} onRetry={() => { setLoading(true); void load(); }} />
       </Card>
     );
+  }
+
+  if (data.stats.totalAttempts === 0 && engagement?.inactiveDashboard) {
+    return <InactiveDashboard state={engagement} home={data} />;
   }
 
   const stats = data.stats;
