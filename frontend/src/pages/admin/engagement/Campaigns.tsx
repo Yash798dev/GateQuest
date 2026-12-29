@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Eye, Monitor, Pause, Pencil, Play, Plus, Send, Smartphone, Trash2 } from 'lucide-react';
+import { Eye, Monitor, Pause, Pencil, Play, Plus, Send, Smartphone, Trash2, Users } from 'lucide-react';
 import { api, getErrorMessage } from '../../../lib/api';
 import { Card, CardBody, CardHeader } from '../../../components/ui/Card';
 import { Button } from '../../../components/ui/Button';
@@ -10,6 +10,7 @@ import { ErrorState, InlineNotice, PageSkeleton } from '../../../components/ui/F
 import { formatDateTime } from '../../../lib/format';
 import { toast } from '../../../store/toastStore';
 import { useAdmin } from './shared';
+import { Recipients } from './Recipients';
 
 interface Campaign {
   id: string;
@@ -70,6 +71,7 @@ export function Campaigns({ selectedUsers, onClearSelected }: { selectedUsers: s
   const [width, setWidth] = useState<'desktop' | 'mobile'>('desktop');
   const [confirm, setConfirm] = useState<{ campaign: Campaign; total: number; push: number; email: number } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [people, setPeople] = useState<Campaign | null>(null);
 
   // arriving from the users table with a selection opens a message to exactly those people
   useEffect(() => {
@@ -128,6 +130,7 @@ export function Campaigns({ selectedUsers, onClearSelected }: { selectedUsers: s
         </p>
         <div className="flex flex-wrap gap-2 pt-1">
           <Button size="sm" variant="outline" leftIcon={<Eye className="h-3.5 w-3.5" />} onClick={() => void openPreview(c)}>Preview</Button>
+          <Button size="sm" variant="outline" leftIcon={<Users className="h-3.5 w-3.5" />} onClick={() => setPeople(c)}>{c.status === 'sent' ? 'Sent to' : 'Recipients'}</Button>
           {c.status !== 'sent' ? (
             <Button size="sm" variant="outline" leftIcon={<Pencil className="h-3.5 w-3.5" />} onClick={() => setDraft({ ...blank([]), ...c, emailBody: c.emailBody ?? '' })}>Edit</Button>
           ) : null}
@@ -257,15 +260,22 @@ export function Campaigns({ selectedUsers, onClearSelected }: { selectedUsers: s
         ) : null}
       </Modal>
 
-      <Modal open={Boolean(confirm)} onClose={() => setConfirm(null)} size="sm" title="Send to everyone in this audience?"
+      <Modal open={Boolean(people)} onClose={() => setPeople(null)} size="lg" title={people?.name} description="Who this campaign reaches">
+        {people ? <Recipients campaignId={people.id} history sentOnly={people.status === 'sent'} /> : null}
+      </Modal>
+
+      <Modal open={Boolean(confirm)} onClose={() => setConfirm(null)} size="lg" title="Send to everyone in this audience?"
         footer={<div className="flex justify-end gap-2"><Button variant="ghost" onClick={() => setConfirm(null)}>Cancel</Button>
           <Button loading={busy} disabled={!confirm?.total} onClick={() => void run(() => api.post(`/admin/engagement/campaigns/${confirm!.campaign.id}/send`, { confirmRecipients: confirm!.total }), 'Campaign sent').then(() => setConfirm(null))}>
             Send to {confirm?.total} users
           </Button></div>}>
         {confirm ? (
-          <p className="text-sm text-muted-foreground">
-            “{confirm.campaign.title}” goes by {confirm.campaign.channels.join(', ')}. Of {confirm.total} users, {confirm.push} can receive push and {confirm.email} can receive email. This cannot be undone.
-          </p>
+          <div className="space-y-3">
+            <p className="text-sm text-muted-foreground">
+              “{confirm.campaign.title}” goes by {confirm.campaign.channels.join(', ')}. Of {confirm.total} users, {confirm.push} will get push and {confirm.email} will get email. This cannot be undone.
+            </p>
+            <Recipients campaignId={confirm.campaign.id} />
+          </div>
         ) : null}
       </Modal>
     </div>

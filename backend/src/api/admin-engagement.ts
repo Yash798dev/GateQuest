@@ -10,7 +10,7 @@ import { addDaysToKey, istDayKey } from '../utils/dates';
 import { extractKeys, sanitizeQuestion, questionListInclude } from '../services/questionService';
 import { dailySeries, funnel, overview, performance, readRange } from '../services/engagement/analytics';
 import { AUDIENCES, FactsFilter, SEGMENT_LABELS, countFacts, inactiveDays, queryFacts } from '../services/engagement/audience';
-import { CATEGORIES, CHANNELS, audienceFor, compose, ensureCampaigns, processQueue, queueCustom } from '../services/engagement/campaigns';
+import { CATEGORIES, CHANNELS, audienceFor, compose, ensureCampaigns, previewRecipients, processQueue, queueCustom } from '../services/engagement/campaigns';
 import { challengeStats, ensureChallenge, verifiedQuestionWhere } from '../services/engagement/challenge';
 import { emailConfigured, sendEmail } from '../services/engagement/email';
 import { cronSecret, frontendUrl, publicApiUrl, emailWebhookSecret, emailConfig } from '../services/engagement/env';
@@ -61,14 +61,15 @@ router.get('/deliveries', handle(async (req, res) => {
   if (typeof req.query.status === 'string' && req.query.status) where.status = req.query.status;
   if (typeof req.query.channel === 'string' && req.query.channel) where.channel = req.query.channel;
   if (typeof req.query.userId === 'string' && req.query.userId) where.userId = req.query.userId;
+  if (typeof req.query.campaignId === 'string' && req.query.campaignId) where.campaignId = req.query.campaignId;
   const [rows, total] = await Promise.all([
-    prisma.delivery.findMany({ where, orderBy: { createdAt: 'desc' }, take: 25, skip: page * 25, include: { campaign: { select: { name: true } }, user: { select: { email: true } } } }),
+    prisma.delivery.findMany({ where, orderBy: { createdAt: 'desc' }, take: 25, skip: page * 25, include: { campaign: { select: { name: true } }, user: { select: { email: true, fullName: true } } } }),
     prisma.delivery.count({ where })
   ]);
   res.json({
     total,
     deliveries: rows.map(r => ({
-      id: r.id, campaign: r.campaign.name, email: r.user.email, channel: r.channel, status: r.status, subject: r.subject, error: r.error,
+      id: r.id, campaign: r.campaign.name, email: r.user.email, name: r.user.fullName, channel: r.channel, status: r.status, subject: r.subject, error: r.error,
       attempts: r.attempts, createdAt: r.createdAt, sentAt: r.sentAt, deliveredAt: r.deliveredAt, openedAt: r.openedAt, clickedAt: r.clickedAt
     }))
   });
@@ -277,11 +278,19 @@ router.post('/campaigns/:id/test', handle(async (req, res) => {
 
 router.get('/campaigns/:id/recipients', handle(async (req, res) => {
   const campaign = await campaignOr404(req.params.id);
-  const users = await audienceFor(campaign);
+  const plan = await previewRecipients(campaign);
+  const reaching = (channel: string) => plan.filter(p => p.channels[channel] === null).length;
+  const search = typeof req.query.search === 'string' ? req.query.search.trim().toLowerCase() : '';
+  const matching = search ? plan.filter(p => `${p.user.fullName} ${p.user.email}`.toLowerCase().includes(search)) : plan;
+  const page = Math.max(0, Math.floor(Number(req.query.page)) || 0);
   res.json({
-    total: users.length,
-    push: users.filter(u => u.hasPushDevice && u.pushEnabled).length,
-    email: users.filter(u => u.emailEnabled).length
+    // total is everyone in the audience; the send confirmation repeats it
+    total: plan.length,
+    push: reaching('push'),
+    email: reaching('email'),
+    inapp: reaching('inapp'),
+    matching: matching.length,
+    users: matching.slice(page * 25, page * 25 + 25).map(p => ({ id: p.user.id, name: p.user.fullName, email: p.user.email, channels: p.channels }))
   });
 }));
 

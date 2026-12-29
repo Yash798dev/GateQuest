@@ -3,7 +3,7 @@ import { Campaign, Delivery, Prisma } from '@prisma/client';
 import prisma from '../../config/database';
 import { now } from '../clock';
 import { dayDiffKeys, istDayKey, startOfIstDayUtc } from '../../utils/dates';
-import { toDepartment } from '../department';
+import { DEPARTMENTS, DepartmentCode, toDepartment } from '../department';
 import { UserFacts, queryFacts } from './audience';
 import { challengeStats, ensureChallenge, recommendQuestion } from './challenge';
 import { fillTemplate, leastRecentlyUsed, plainText, teaser } from './content';
@@ -150,30 +150,47 @@ export function matchesType(type: string, user: UserFacts, today: ChallengeToday
   }
 }
 
-export function channelAllowed(channel: string, type: string, user: UserFacts, settings: EngagementSettings): boolean {
-  if (channel === 'inapp') return settings.inAppEnabled;
+/** Why this learner cannot get this campaign on this channel, or null when they can. */
+export function channelBlock(channel: string, type: string, user: UserFacts, settings: EngagementSettings): string | null {
+  if (channel === 'inapp') return settings.inAppEnabled ? null : 'In-app messages are switched off';
   if (type === 'daily_challenge' || type === 'incomplete_challenge') {
-    if (!user.dailyChallenge) return false;
-  } else if (type !== 'welcome' && type !== 'custom' && !user.practiceReminders) return false;
-  if (channel === 'push') return settings.pushEnabled && pushConfigured() && user.hasPushDevice && user.pushEnabled;
-  return settings.emailEnabled && emailConfigured() && user.emailEnabled;
+    if (!user.dailyChallenge) return 'Turned challenge messages off';
+  } else if (type !== 'welcome' && type !== 'custom' && !user.practiceReminders) return 'Turned practice reminders off';
+  if (channel === 'push') {
+    if (!settings.pushEnabled) return 'Push is switched off';
+    if (!pushConfigured()) return 'Push is not set up on the server';
+    if (!user.hasPushDevice) return 'No browser has allowed notifications';
+    return user.pushEnabled ? null : 'Turned push off';
+  }
+  if (!settings.emailEnabled) return 'Email is switched off';
+  if (!emailConfigured()) return 'Email is not set up on the server';
+  return user.emailEnabled ? null : 'Unsubscribed from email';
 }
+
+export const channelAllowed = (channel: string, type: string, user: UserFacts, settings: EngagementSettings) =>
+  channelBlock(channel, type, user, settings) === null;
 
 // ------------------------------------------------------------------ queue
 
 const COUNTED = ['queued', 'sending', 'sent', 'delivered'];
 
+export interface PlannedUser {
+  user: UserFacts;
+  /** Per channel: null means a message goes out, otherwise the reason it does not. */
+  channels: Record<string, string | null>;
+}
+
 /**
- * Adds this campaign's messages to the queue. Safe to call any number of times: the dedupe key and the
- * cooldown make a second call a no-op.
+ * Decides who gets what. Queueing and the administrator's recipient list both use this, so the list
+ * cannot disagree with what is sent. `ignoreHour` answers "who today" before the send hour arrives.
  */
-export async function queueCampaign(
+async function planCampaign(
   campaign: Campaign,
   users: UserFacts[],
   settings: EngagementSettings,
   today: ChallengeToday,
-  options: { manual?: boolean } = {}
-): Promise<number> {
+  options: { manual?: boolean; ignoreHour?: boolean } = {}
+): Promise<{ rows: Prisma.DeliveryCreateManyInput[]; plan: PlannedUser[] }> {
   const at = now();
   const day = istDayKey(at);
   const automated = campaign.type !== 'custom' && !options.manual;
@@ -206,28 +223,33 @@ export async function queueCampaign(
 
   let emailBudget = settings.dailyEmailLimit - emailsToday;
   const rows: Prisma.DeliveryCreateManyInput[] = [];
+  const plan: PlannedUser[] = [];
   for (const user of users) {
     if (automated && !matchesType(campaign.type, user, today)) continue;
     // A learner's preferred time replaces the campaign hour for the two daily habits.
     const personal = campaign.type === 'daily_challenge' || campaign.type === 'practice_reminder' ? user.reminderHour : null;
-    if (automated && campaign.type !== 'welcome' && istHour(at) < (personal ?? campaign.sendHour)) continue;
+    if (automated && !options.ignoreHour && campaign.type !== 'welcome' && istHour(at) < (personal ?? campaign.sendHour)) continue;
 
+    const outcome: Record<string, string | null> = {};
+    plan.push({ user, channels: outcome });
     for (const channel of channels) {
-      if (!channelAllowed(channel, campaign.type, user, settings)) continue;
+      const blocked = (outcome[channel] = channelBlock(channel, campaign.type, user, settings));
+      if (blocked) continue;
+      const skip = (reason: string) => { outcome[channel] = reason; };
       const key = `${user.id}|${channel}`;
       const previous = sentBefore.get(key) ?? [];
       if (automated) {
-        if (previous.some(d => dayDiffKeys(istDayKey(d), day) < campaign.cooldownDays)) continue;
+        if (previous.some(d => dayDiffKeys(istDayKey(d), day) < campaign.cooldownDays)) { skip('Already sent recently'); continue; }
         // "Maximum per user" restarts once the learner practises again.
         const streakStart = user.lastAttemptAt?.getTime() ?? 0;
-        if (campaign.maxPerUser > 0 && previous.filter(d => d.getTime() > streakStart).length >= campaign.maxPerUser) continue;
+        if (campaign.maxPerUser > 0 && previous.filter(d => d.getTime() > streakStart).length >= campaign.maxPerUser) { skip('Reached this campaign’s maximum'); continue; }
         if (channel !== 'inapp' && campaign.type !== 'welcome') {
-          if ((todayCount.get(key) ?? 0) >= (channel === 'push' ? settings.dailyPushCap : settings.dailyEmailCap)) continue;
-          if (user.frequency === 'low' && (weekCount.get(key) ?? 0) >= 2) continue;
+          if ((todayCount.get(key) ?? 0) >= (channel === 'push' ? settings.dailyPushCap : settings.dailyEmailCap)) { skip('Daily limit per user reached'); continue; }
+          if (user.frequency === 'low' && (weekCount.get(key) ?? 0) >= 2) { skip('Asked for fewer messages'); continue; }
         }
       }
       if (channel === 'email') {
-        if (emailBudget <= 0) continue;
+        if (emailBudget <= 0) { skip('Total email limit for today reached'); continue; }
         emailBudget--;
       }
       todayCount.set(key, (todayCount.get(key) ?? 0) + 1);
@@ -243,8 +265,34 @@ export async function queueCampaign(
       });
     }
   }
+  return { rows, plan };
+}
+
+/**
+ * Adds this campaign's messages to the queue. Safe to call any number of times: the dedupe key and the
+ * cooldown make a second call a no-op.
+ */
+export async function queueCampaign(
+  campaign: Campaign,
+  users: UserFacts[],
+  settings: EngagementSettings,
+  today: ChallengeToday,
+  options: { manual?: boolean } = {}
+): Promise<number> {
+  const { rows } = await planCampaign(campaign, users, settings, today, options);
   if (!rows.length) return 0;
   return (await prisma.delivery.createMany({ data: rows, skipDuplicates: true })).count;
+}
+
+/** The people a campaign would reach if it went out today. Nothing is queued. */
+export async function previewRecipients(campaign: Campaign): Promise<PlannedUser[]> {
+  const settings = await getEngagementSettings();
+  const custom = campaign.type === 'custom';
+  if (settings.challengeEnabled && (campaign.type === 'daily_challenge' || campaign.type === 'incomplete_challenge')) {
+    for (const department of Object.keys(DEPARTMENTS) as DepartmentCode[]) await ensureChallenge(istDayKey(now()), department);
+  }
+  const users = custom ? await audienceFor(campaign) : await queryFacts({});
+  return (await planCampaign(campaign, users, settings, await challengeToday(settings), { manual: custom, ignoreHour: true })).plan;
 }
 
 /** Automated campaigns whose hour has arrived. Re-engagement runs first so it wins the daily cap. */

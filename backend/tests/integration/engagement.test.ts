@@ -236,11 +236,19 @@ describeDb('engagement', () => {
 
     const preview = await admin.get(`/api/admin/engagement/campaigns/${id}/preview`);
     expect(preview.body.email.html).toContain('Hello Test');
+    const who = await admin.get(`/api/admin/engagement/campaigns/${id}/recipients`);
+    expect(who.body).toMatchObject({ total: 1, email: 1, inapp: 1, matching: 1 });
+    expect(who.body.users[0]).toMatchObject({ email: 'camp@test.local', channels: { email: null, inapp: null } });
+    expect((await student.get(`/api/admin/engagement/campaigns/${id}/recipients`)).status).toBe(403);
+    expect((await admin.get(`/api/admin/engagement/campaigns/${id}/recipients?search=nobody`)).body).toMatchObject({ total: 1, matching: 0 });
     expect((await admin.post(`/api/admin/engagement/campaigns/${id}/send`, { confirmRecipients: 7 })).status).toBe(409);
     const sent = await admin.post(`/api/admin/engagement/campaigns/${id}/send`, { confirmRecipients: 1 });
     expect(sent.body.dispatched).toEqual({ sent: 2 });
     expect((await admin.post(`/api/admin/engagement/campaigns/${id}/send`, { confirmRecipients: 1 })).status).toBe(409);
     expect(emails).toHaveLength(1);
+    const history = await admin.get(`/api/admin/engagement/deliveries?campaignId=${id}`);
+    expect(history.body.total).toBe(2);
+    expect(history.body.deliveries[0]).toMatchObject({ email: 'camp@test.local', status: 'sent' });
 
     const inbox = await student.get('/api/notifications?category=announcement');
     expect(inbox.body.unread).toBe(1);
