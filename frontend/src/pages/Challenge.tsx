@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, BookOpen, BrainCircuit, CheckCircle2, Clock, Flame, Layers, Timer, XCircle, Zap } from 'lucide-react';
 import { api, getErrorMessage } from '../lib/api';
@@ -87,11 +87,11 @@ export default function Challenge() {
     loadHistory();
   }, [load, loadHistory]);
 
-  const submit = async () => {
-    if (!data || !choice) return;
+  const submit = async (answer: string | null = choice) => {
+    if (!data || !answer) return;
     setBusy(true);
     try {
-      setData(await api.post<ChallengeData>(`/challenge/${data.id}/submit`, { answer: choice }));
+      setData(await api.post<ChallengeData>(`/challenge/${data.id}/submit`, { answer }));
       loadHistory();
       void refresh();
       void fetchMe();
@@ -102,6 +102,24 @@ export default function Challenge() {
       setBusy(false);
     }
   };
+
+  // An option tapped in an email arrives as ?pick=B: answer with it once, then tidy the address.
+  const [params, setParams] = useSearchParams();
+  const picked = useRef<string | null>(null);
+  useEffect(() => {
+    const pick = params.get('pick');
+    if (!pick || !data || data.id !== id || picked.current === data.id) return;
+    picked.current = data.id;
+    const rest = new URLSearchParams(params);
+    rest.delete('pick');
+    setParams(rest, { replace: true });
+    if (data.result?.submitted) {
+      toast.info('You already answered this challenge', 'Your first answer is the one that counts.');
+    } else if (data.open && data.question.options?.some((o) => o.optionLabel === pick)) {
+      setChoice(pick);
+      void submit(pick);
+    }
+  }, [data]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (error) {
     return (
@@ -198,7 +216,7 @@ export default function Challenge() {
           </div>
           {data.open ? (
             <>
-              <Button className="mt-4 w-full" size="lg" disabled={!choice} loading={busy} onClick={submit}>Submit Answer</Button>
+              <Button className="mt-4 w-full" size="lg" disabled={!choice} loading={busy} onClick={() => void submit()}>Submit Answer</Button>
               <p className="mt-2 text-center text-2xs text-muted-foreground">One answer per day. The correct answer appears after you submit.</p>
             </>
           ) : null}

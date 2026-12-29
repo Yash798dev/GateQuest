@@ -22,7 +22,7 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: JWT_EXPIRES_IN
-        value: 24h
+        value: 72h
       - key: CORS_ORIGIN
         sync: false
       - key: RATE_LIMIT_WINDOW_MS
@@ -55,7 +55,7 @@ services:
       - key: DEVICE_LIMIT
         value: "2"
       - key: SESSION_IDLE_TIMEOUT_MINUTES
-        value: "1440"
+        value: "4320"
       - key: SESSION_TAKEOVER_IDLE_MINUTES
         value: "30"
       - key: ADMIN_ALERT_WEBHOOK_URL

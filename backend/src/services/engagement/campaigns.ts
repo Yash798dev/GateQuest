@@ -356,7 +356,12 @@ export async function compose(campaign: Campaign, user: UserFacts, ref: string, 
           subject: question.subject.subjectName,
           topic: question.topic.topicName,
           text: plainText(question.questionText),
-          options: question.options.map(o => ({ label: o.optionLabel, text: plainText(o.optionText) }))
+          options: question.options.map(o => ({
+            label: o.optionLabel,
+            text: plainText(o.optionText),
+            // The challenge can be answered from the mail: the link names this day's challenge and the choice.
+            url: path.startsWith('/app/challenge/') ? `${frontendUrl()}${withRef(`${path}?pick=${encodeURIComponent(o.optionLabel)}`, ref)}` : undefined
+          }))
         }
       : undefined,
     features: campaign.type === 'welcome'

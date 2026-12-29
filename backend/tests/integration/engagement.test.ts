@@ -114,6 +114,9 @@ describeDb('engagement', () => {
     // Another campaign the same day is not held back by the first one.
     expect((await sendNow(admin, 'daily_challenge')).status).toBe(200);
     expect(emails).toHaveLength(2);
+    // Each option of the challenge is a link that answers it on the site.
+    for (const option of 'ABCD') expect(emails[1].html).toMatch(new RegExp(`/app/challenge/[^"?]+\\?pick=${option}&amp;ref=`));
+    expect(emails[0].html).not.toContain('?pick=');
 
     await solve(userId, now());
     expect((await sendNow(admin, 'first_question')).status).toBe(409);

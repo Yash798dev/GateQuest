@@ -12,7 +12,7 @@ export interface EmailModel {
   greeting: string;
   intro: string;
   cta: { label: string; url: string };
-  question?: { subject: string; topic: string; text: string; options: Array<{ label: string; text: string }> };
+  question?: { subject: string; topic: string; text: string; options: Array<{ label: string; text: string; url?: string }> };
   features?: Array<{ title: string; text: string }>;
   stats?: Array<{ label: string; value: string }>;
   quote?: string;
@@ -54,15 +54,20 @@ function button(label: string, url: string, color: string) {
 </td></tr></table>`;
 }
 
+/** Mail apps run no scripts, so an answerable option is simply a link that opens the site. */
+const link = (url: string | undefined, inner: string) =>
+  url ? `<a href="${escapeHtml(url)}" target="_blank" style="display:block;color:inherit;text-decoration:none;">${inner}</a>` : inner;
+
 function questionCard(q: NonNullable<EmailModel['question']>, accent: string) {
   const options = q.options
     .map(o => `<tr><td style="padding:0 0 8px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #dfe3f3;border-radius:10px;background:#ffffff;"><tr>
-<td width="44" align="center" style="padding:11px 0;font-weight:700;color:${accent};font-size:14px;">${escapeHtml(o.label)}</td>
-<td style="padding:11px 12px 11px 0;font-size:14px;line-height:20px;color:${INK};">${escapeHtml(o.text)}</td></tr></table></td></tr>`)
+<td width="44" align="center" style="padding:11px 0;font-weight:700;color:${accent};font-size:14px;">${link(o.url, escapeHtml(o.label))}</td>
+<td style="padding:11px 12px 11px 0;font-size:14px;line-height:20px;color:${INK};">${link(o.url, escapeHtml(o.text))}</td></tr></table></td></tr>`)
     .join('');
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4f5ff;border:1px solid #e2e4f8;border-radius:16px;"><tr><td style="padding:20px 18px 12px;">
 <p style="margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:${accent};">${escapeHtml(q.subject)} &middot; ${escapeHtml(q.topic)}</p>
 <p style="margin:0 0 16px;font-size:16px;line-height:24px;font-weight:600;color:${NAVY};white-space:pre-line;">${escapeHtml(q.text)}</p>
+${q.options.some(o => o.url) ? `<p style="margin:0 0 10px;font-size:13px;font-weight:700;color:${accent};">Tap your answer to see if you are right:</p>` : ''}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${options}</table></td></tr></table>`;
 }
 
@@ -120,7 +125,7 @@ ${model.footerAddress ? `<br>${escapeHtml(model.footerAddress)}` : ''}</td></tr>
 
   const text = [
     model.heading, '', model.greeting, model.intro,
-    model.question ? `\n${model.question.subject} - ${model.question.topic}\n${model.question.text}\n${model.question.options.map(o => `${o.label}. ${o.text}`).join('\n')}` : '',
+    model.question ? `\n${model.question.subject} - ${model.question.topic}\n${model.question.text}\n${model.question.options.map(o => `${o.label}. ${o.text}${o.url ? `\n   Answer ${o.label}: ${o.url}` : ''}`).join('\n')}` : '',
     model.stats?.map(s => `${s.label}: ${s.value}`).join('\n') ?? '',
     model.features?.map(f => `- ${f.title}: ${f.text}`).join('\n') ?? '',
     `\n${model.cta.label}: ${model.cta.url}`,
